@@ -316,19 +316,26 @@ So the **entire conjecture MD (all $q=2^k$) is a theorem for blow-up graphs**, o
 the hard instances — Ramsey-type graphs — are precisely those with no twins. Any proof of MD
 in general must therefore exploit something other than vertex multiplicity.
 
-### 7.2 Hypergraph reformulation of the mod-4 condition [Proved, verified]
+### 7.2 What the quadratic bit is — and one route that does *not* work
 
-Let $H$ be the $3$-uniform hypergraph on $V(G)$ with hyperedges $\{v,u,u'\}$ for every $v$ and
-every pair $u,u'\in N(v)$. Then $Q_v(\mathbf 1_U)=\#\{$hyperedges at $v$ inside $U\}$, so by
-Identity 5.1, for $U\subseteq V$:
-$$\deg^G_U(v)\equiv c \!\!\pmod 4\iff
-\deg^G_U(v)\equiv c\!\!\pmod 2\ \wedge\ \deg^H_U(v)\equiv\lfloor c/2\rfloor\!\!\pmod 2 .$$
-(Verified on 3000 random instances.) **Mod-4 regularity in $G$ is simultaneous parity of
-degrees in $G$ and in the derived hypergraph $H$** — the quadratic bit becomes a *linear*
-(hypergraph-degree) condition. This suggests the tool that is missing: a Ferber–Krivelevich
-theorem for hypergraphs ("every hypergraph has a linearly sized induced subhypergraph with all
-degrees odd"), which does not appear in the literature. That is a clean, named, likely more
-tractable open problem to which L1 reduces.
+Since $Q_v(\mathbf 1_U)=\binom{s}{2}$ with $s=\deg^G_U(v)$, the "carry" is a *function of the
+degree itself*, not an independent combinatorial statistic. Consequently:
+
+**A hypergraph route does not give leverage.** One is tempted to read $Q_v$ as a degree in the
+derived $3$-uniform hypergraph with hyperedges $\{v,u,u'\}$, $u,u'\in N(v)$, and then ask for a
+Ferber–Krivelevich theorem for hypergraphs. This is circular: the quantity $\binom{s}{2}\bmod2$
+is determined by $s\bmod4$, so "odd hypergraph degree" *is* a condition on $s \bmod 4$ — the
+thing we are trying to produce. (Also, $\{v,u,u'\}$ is not well defined as an unlabelled
+hyperedge: a triangle yields the same triple from three different centres.) Identity 5.1 is a
+re-encoding of $s\bmod 4$ into two bits, not a new structure.
+
+**What does survive: the polynomial method.** As a *polynomial in the indicator variables*
+$y_u$, $Q_v(y)=\sum_{u<u'\in N(v)}y_uy_{u'}$ is a genuine quadratic form over $\mathbb F_2$.
+So L1 really is a system of $\mathbb F_2$ equations of degree $\le2$, and tools for such systems
+apply. In particular, on the **absorption subsystem** (few constraints, many variables) the
+total degree is $3k$ against $|W|$ variables, so $3k<|W|$ puts one in the Chevalley–Warning /
+Ax–Katz regime — precisely the regime where the polynomial method fails on the *global* problem
+(total degree $\approx2n$ versus $n$ variables). That inversion is the one genuine opening here.
 
 ## 9. Honest limitations
 

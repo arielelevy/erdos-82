@@ -106,11 +106,14 @@ s mod 4 = 2·Q_v(1_R) + L_v(1_R)  (mod 4),    Q_v(y) = Σ_{u<u' ∈ N(v)} y_u y_
 
 O sea: **el acarreo es una forma cuadrática sobre F₂** (la 2ª simétrica elemental).
 
-- **Reformulación a hipergrafos** *(verificada, 3000 tests)*: con `H` el hipergrafo 3-uniforme
-  de hiperaristas `{v,u,u'}` (u,u' ∈ N(v)), se tiene que *grado ≡ c mod 4 en G* ⟺ *paridad
-  simultánea del grado en G y del grado en H*. El bit cuadrático se vuelve un grado (lineal)
-  de hipergrafo. Falta la herramienta: **un Ferber–Krivelevich para hipergrafos**, que no
-  existe en la literatura — un problema abierto limpio y probablemente más tratable.
+- **Una vía descartada (con razón):** `Q_v` está *determinado por el grado* (`Q_v = C(s,2)` con
+  `s = deg_U(v)`), así que no es una estadística independiente. Leerlo como "grado en un
+  hipergrafo derivado" y pedir un Ferber–Krivelevich para hipergrafos es **circular**: pedir
+  `Q_v` impar *es* pedir una condición sobre `s mod 4`, que es justo lo que queremos producir.
+  Lo que **sí** sobrevive es la vía polinómica: como *polinomio* en las variables indicadoras,
+  `Q_v(y)` es una forma cuadrática genuina sobre F₂, y en el subsistema de absorción (pocas
+  restricciones, muchas variables: grado total `3k` contra `|W|`) se entra al régimen de
+  Chevalley–Warning — exactamente donde el método polinómico *fallaba* en el problema global.
 - **Lema 7.1 (absorción por vecinos privados)** *(demostrado)*: si cada vértice "malo" tiene
   ≥3 vecinos en el absorbedor que son *privados*, cualquier objetivo mod 4 es alcanzable
   (se incluyen 0–3 privados por malo; al ser privados las correcciones son independientes).

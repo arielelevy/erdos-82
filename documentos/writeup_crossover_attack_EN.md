@@ -124,7 +124,7 @@ counting problem: with $|W|=\varepsilon|U_0|$ and $k$ small relative to the mini
 private neighbours are abundant. Note the extremal graphs have **growing minimum degree**
 ($2,3,3$ for $n=16,18,20$), the regime where this is plausible.
 
-**Honest caveat (measured).** At the small sizes available ($n\le24$, $|W|\le10$) the
+**Caveat (measured).** At the small sizes available ($n\le24$, $|W|\le10$) the
 hypothesis of Lemma 7.1 is *rarely satisfied* — neighbourhoods overlap too much — although
 correction usually exists anyway for weaker reasons (11/12 sampled cases). One sampled case
 (extremal $n=20$, $k=3$, $|W|=10$) admitted **no** correcting $R$: absorption genuinely can
@@ -337,7 +337,7 @@ total degree is $3k$ against $|W|$ variables, so $3k<|W|$ puts one in the Cheval
 Ax–Katz regime — precisely the regime where the polynomial method fails on the *global* problem
 (total degree $\approx2n$ versus $n$ variables). That inversion is the one genuine opening here.
 
-## 9. Honest limitations
+## 9. Limitations
 
 The reformulation does not reduce the difficulty of #82: proving $q^\*=\omega(\log n)$ is
 equivalent to the conjecture. What is genuinely gained is (a) a **proved, structure-free base**

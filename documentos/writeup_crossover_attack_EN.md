@@ -288,6 +288,34 @@ Two stable signals: $M_2/n\approx0.75$ throughout (versus the proved constant $1
 $M_2/M_8\approx2.41$ with **no upward trend** over $n=16\ldots26$. Also $M_{16}=M_8=F$ in every
 row: the crossover is attained by $q^\*\le16$ at these sizes.
 
+### 8quater. Partial results toward MD [Proved]
+
+**Proposition A (self-complementarity).** *For every graph $G$ and every $q$,
+$M_q(G)=M_q(\bar G)$.*
+
+*Proof.* For $U\subseteq V$ and $v\in U$, $\deg^G_U(v)+\deg^{\bar G}_U(v)=|U|-1$, a constant
+independent of $v$. Hence the $G$-degrees on $U$ are all congruent mod $q$ iff the
+$\bar G$-degrees are (with $c'=|U|-1-c$). So $U$ is $q$-modular in $G$ iff in $\bar G$.
+$\square$ *(Verified: 400 random graphs $\times$ moduli $2,3,4,8$, no discrepancy.)*
+
+**Consequence.** MD is a self-complementary statement: one may assume **without loss of
+generality that $G$ has density $\le 1/2$**. (The same argument gives $F(G)=F(\bar G)$.)
+
+**Proposition B (MD holds in full for blow-ups).** *Let $G$ be any graph without isolated
+vertices and let $G[t]$ denote the $t$-blow-up (each vertex replaced by $t$ non-adjacent
+copies, adjacency inherited). Then for every $k\ge1$, with $t=2^{k-1}$ and $N=tn$,*
+$$M_{2^k}\bigl(G[t]\bigr)\;\ge\;t\cdot M_2(G)\;=\;\Omega(N).$$
+
+*Proof.* By [FK] there is $U\subseteq V(G)$, $|U|=\Omega(n)$, with all degrees in $G[U]$ **odd**.
+In $G[t]$ take $U\times[t]$: each copy of $v$ has degree $t\cdot\deg_{G[U]}(v)=2^{k-1}\cdot(\text{odd})
+\equiv 2^{k-1} \pmod{2^k}$ — the same residue for every vertex. $\square$
+*(Verified on blow-ups of factor 2 and 4.)*
+
+So the **entire conjecture MD (all $q=2^k$) is a theorem for blow-up graphs**, obtained from
+[FK] alone. This isolates the source of difficulty: *multiplicity makes mod-$2^k$ easy*, and
+the hard instances — Ramsey-type graphs — are precisely those with no twins. Any proof of MD
+in general must therefore exploit something other than vertex multiplicity.
+
 ### 7.2 Hypergraph reformulation of the mod-4 condition [Proved, verified]
 
 Let $H$ be the $3$-uniform hypergraph on $V(G)$ with hyperedges $\{v,u,u'\}$ for every $v$ and

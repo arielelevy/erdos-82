@@ -1,0 +1,13 @@
+=== MD:  ¿existe conjunto q-modular de tamaño >= n/q? (c=1) ===
+grafo               n   q  objetivo | resultado
+----------------------------------------------------------
+Bollobas-AKS       30   2        15 | SI  (|U|=23, MD ok)
+Bollobas-AKS       30   4         8 | SI  (|U|=11, MD ok)
+Bollobas-AKS       30   8         4 | SI  (|U|=11, MD ok)
+G(n,1/2)           30   2        15 | SI  (|U|=18, MD ok)
+G(n,1/2)           30   4         8 | SI  (|U|=10, MD ok)
+G(n,1/2)           30   8         4 | SI  (|U|=4, MD ok)
+Bollobas-AKS       40   2        20 | SI  (|U|=26, MD ok)
+Bollobas-AKS       40   4        10 | SI  (|U|=10, MD ok)
+Bollobas-AKS       40   8         5 | SI  (|U|=13, MD ok)
+G(n,1/2)           40   2        20 | SI  (|U|=20, MD ok)

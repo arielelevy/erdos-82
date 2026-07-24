@@ -6,3 +6,7 @@
  8     2304     511 | 2049   1795   1543   1295   1055   831   | 512 | 1.198
 10    11264    2047 | 10241  9219   8199   7183   6175   5183  | 2048| 1.146
 12    53248    8191 | 49153  45059  40967  36879  32799  28735 | 8192| 1.113
+14   245760   32767 | 229377 212995 196615 180239 163871 147519| 32768| 1.092
+
+Lectura: si C (factor por nivel) crece con n -> el decaimiento se empina (AKS exige C>=2).
+Si C se queda acotado -> cota polinomica (conjetura verdadera con exponente 1/(1+log2 C)).

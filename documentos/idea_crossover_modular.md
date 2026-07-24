@@ -1,7 +1,7 @@
 # Ataque a Erdős #82 vía la escalera modular y el "método del cruce"
 
 **Fecha**: julio 2026. **Estatus**: reformulación nueva + una dirección demostrable + un
-experimento decisivo. NO es una demostración. Honestidad: la dirección difícil sigue siendo
+experimento decisivo. NO es una demostración. La dirección difícil sigue siendo
 equivalente a #82; lo nuevo es un ángulo *limpio, medible y libre de estructura*.
 
 ---
@@ -243,7 +243,7 @@ controlar el decaimiento B, modelar el paso "subir de regularidad mod q a mod 2q
 subconjunto" como un evento de **pro-concentración del vector de grados sobre la diagonal**,
 usando reverse-Littlewood-Offord de alta dimensión (progreso reciente: He-Juskevicius-
 Narayanan-Spiro 2024 arXiv:2408.11034 en R²; Juškevičius-Kurauskas 2024). Eslabón débil
-honesto: el reverse-LO de ALTA dimensión sobre la diagonal no existe aún y es plausiblemente
+Eslabón débil: el reverse-LO de ALTA dimensión sobre la diagonal no existe aún y es plausiblemente
 tan difícil como #82. Pero traduce el crux a un lenguaje (anticoncentración inversa) donde
 la comunidad avanza — cambio de terreno con herramientas vivas, no solución.
 

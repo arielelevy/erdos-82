@@ -135,7 +135,7 @@ Los scripts no se conservan automáticamente. Si querés guardarlos, copiá su c
 
 ---
 
-## Cierre honesto
+## Cierre
 
 El resultado parcial es real y útil. La conjetura completa no se va a resolver en una sesión, ni en un mes, probablemente ni en años. Si decidís invertir tiempo en esto, que sea con plan claro y sin sacrificar lo que importa más: tu salud, tu pareja, tu trabajo cotidiano.
 

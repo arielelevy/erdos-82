@@ -84,7 +84,7 @@ Por tanto, mejorar la frontera requiere una herramienta **distinta** de Ramsey c
 
 3. **Las herramientas modernas no aplican aquí**: como verificamos en sesión previa (DRC, containers asimétricos, sparse pseudorandom), las técnicas estándar de las últimas dos décadas asumen estructura previa. El caso ω ≥ Ω(log n / log log n) no la tiene.
 
-## Limitaciones honestas
+## Limitaciones
 
 1. **Probable folklore**: este resultado es elemental (sólo usa Erdős–Szekeres y Stirling). Es muy probable que sea conocido por expertos en off-diagonal Ramsey / Erdős–Rogers, aunque la conexión explícita con #82 no aparece en las referencias revisadas.
 

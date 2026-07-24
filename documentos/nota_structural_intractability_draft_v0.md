@@ -263,7 +263,7 @@ A possibility worth flagging: *generative search*. The recent framework of Romer
 
 We make no claim that this approach will resolve #82. We observe only that, *given* the systematic failure of structure-assuming tools, structure-discovering tools — search, learned construction, computational extremal exploration — are the natural complement.
 
-## §10. Honest limitations of this note
+## §10. Limitations of this note
 
 We have not proved that #82 is intractable. We have catalogued thirteen tools and given, for each, a structural reason for non-applicability or non-efficacy. The catalog is not exhaustive: tools we have not surveyed include hypergraph regularity, fractional edge-density methods, semidefinite relaxations, and approaches via the polynomial method (Croot-Lev-Pach, Ellenberg-Gijswijt). We expect — but have not verified — that these reduce to one of the failure modes already identified.
 

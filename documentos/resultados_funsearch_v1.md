@@ -95,7 +95,7 @@ resolvieron:
 sin poda). El grafo tiene $\omega=\alpha=5$ y grados de 2 a 12 (irregular, tipo Ramsey).
 Guardado en `resultados_funsearch/polished_n16.json`.
 
-## 6. Veredicto honesto
+## 6. Veredicto
 
 - El **solver es confiable** (124/124 vs fuerza bruta + literatura).
 - La **búsqueda alcanza el óptimo verdadero** con el pipeline correcto: energía-con-conteo

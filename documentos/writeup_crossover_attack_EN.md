@@ -238,6 +238,13 @@ Moreover $c$ is *smallest at $q=2$* (1.45–1.60) and grows with $q$ (2.3–5.3 
 **the tightest instance of MD is precisely the case already proved.** For the structured family
 the slack is enormous ($c$ up to 59 at $q=128$).
 
+*The constant matters: $c=1$ is too aggressive.* Since $n/q$ is exactly where the first-moment
+count turns over (item (c)), the value $c=1$ sits **at** the threshold, and for a binomial
+random host it need not be attained: a feasibility search for a $4$-modular set of size
+$\lceil n/4\rceil=10$ in $G(40,1/2)$ did not succeed. That is consistent with MD — which asserts
+only *some* constant $c>0$ — but it means the conjecture should not be read with $c=1$, and that
+random hosts (not the extremal ones) are where the constant is smallest at moderate $q$.
+
 **(e) Independent calibration at large $n$.** For the disjoint-clique family, $M_q$ is exactly
 computable by
 $M_q=\max_c\sum_i\max\{k\le s_i: k\equiv c{+}1 \ (q)\}$,
@@ -336,6 +343,46 @@ apply. In particular, on the **absorption subsystem** (few constraints, many var
 total degree is $3k$ against $|W|$ variables, so $3k<|W|$ puts one in the Chevalley–Warning /
 Ax–Katz regime — precisely the regime where the polynomial method fails on the *global* problem
 (total degree $\approx2n$ versus $n$ variables). That inversion is the one genuine opening here.
+
+### 7.3 The polynomial method: what it gives, and the exact point where it stops
+
+Write the absorption system over $\mathbb F_2$ in the variables $y_u$, $u\in W$ ($m=|W|$):
+for each constrained vertex $v_i$, $L_i(y)=a_i$ (degree 1) and $Q_i(y)=b_i$ (degree 2).
+
+**Chevalley–Warning is not enough by itself.** With $k$ constrained vertices the total degree is
+$3k$; if $3k<m$ then the number of solutions is $\equiv0\pmod 2$ — which excludes $N=1$ but not
+$N=0$. Existence needs a count, not a divisibility.
+
+**Lemma 7.2 (rank criterion for absorption) [Proved via $\mathbb F_2$ Gauss sums].** *Let
+$v_1,\dots,v_k$ be vertices with prescribed targets $t_i\in\mathbb Z/4$. Suppose the linear
+forms $L_i$ are linearly independent and, for every non-empty $T\subseteq[k]$, the symmetric
+bilinear form associated with $Q_T=\sum_{i\in T}Q_i$ has $\mathbb F_2$-rank $r_T\ge 4k+2$. Then
+there exists $R\subseteq W$ with $|N(v_i)\cap R|\equiv t_i \pmod 4$ for every $i$.*
+
+*Proof sketch.* Expanding indicators,
+$N=2^{-2k}\sum_{y}\prod_i(1+(-1)^{L_i(y)-a_i})(1+(-1)^{Q_i(y)-b_i})
+=2^{m-2k}+\mathrm{err}$, and each error term is an exponential sum of an $\mathbb F_2$
+quadratic form, which is either $0$ or $\pm2^{m-r_T/2}$. Hence
+$|\mathrm{err}|\le 2^{m-2k}\sum_{T\ne\emptyset}2^{-r_T/2}<2^{m-2k}$ under the rank hypothesis,
+so $N>0$. $\square$ *(Verified: 60 random instances, no violation.)*
+
+Note $Q_i$'s bilinear form is $J-I$ on $N(v_i)\cap W$, whose $\mathbb F_2$-rank is
+$|N(v_i)\cap W|$ or that minus one. So the hypothesis says, in essence, **each constrained
+vertex needs $\gtrsim 4k$ absorber-neighbours** — strictly weaker than the privacy hypothesis
+of Lemma 7.1 (no disjointness required).
+
+**Where it stops: self-reference.** Lemma 7.2 solves "hit prescribed residues at $k$
+*designated* vertices". Full absorption is different: toggling $W$ also moves the degrees of the
+*already-correct* survivors, so the constraints apply to **every** survivor, and the leftover
+absorber vertices $W\setminus R$ are survivors too. Thus $k\approx|U_0|$ while $m=|W|<|U_0|$,
+giving $3k\gg m$: the counting inverts and Lemma 7.2 no longer applies. The constraint set
+depends on the very set being chosen.
+
+**This pins down what a proof of L1 must do.** The difficulty is a *self-referential* system
+(constraints on the set being selected) carrying a *quadratic* term. Linear algebra handles the
+self-reference but not the quadratic term (this is exactly why [FK] works at $q=2$ and stops
+there); the polynomial method handles the quadratic term but not the self-reference. Neither
+tool covers both, and covering both simultaneously is the genuinely new ingredient required.
 
 ## 9. Limitations
 

@@ -1,0 +1,10 @@
+kernel ganador θ=[0.21938824 0.40716316 0.56411138 0.36272875]
+
+   n | F_kernel | F_Bollobás |  ratio | F/sqrt(n) kernel
+------------------------------------------------------------
+  24 |      8.0 |       10.5 |  0.762 | 1.633
+  28 |     10.5 |       12.5 |  0.840 | 1.984
+  32 |     10.5 |       13.0 |  0.808 | 1.856
+
+Si el ratio se mantiene <1 al crecer n -> la construcción escala mejor que Bollobás.
+Si vuelve hacia 1 -> era solo mejora de constante.

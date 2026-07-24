@@ -1,0 +1,2 @@
+n=22: M2=16 M4=11 M8=7 | monotono=True | 2->4=1.45 4->8=1.57
+n=24: M2=19 M4=24 M8=7 | monotono=False | 2->4=0.79 4->8=3.43  <-- TIMEOUT, descartar

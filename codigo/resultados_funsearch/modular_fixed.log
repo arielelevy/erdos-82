@@ -1,0 +1,18 @@
+=== 1. compute_Mq CORREGIDO (con verificación) ===
+  n=22: M2=16 M4=10 M8=7 | monotono=True | 2->4=1.60 4->8=1.43
+  n=24: M2=18 M4=11 M8=7 | monotono=True | 2->4=1.64 4->8=1.57
+
+=== 2. Corazón de L1a: absorbedor vs k malos (conteo |W| vs 2k) ===
+   (predicción: éxito cuando |W| >~ 2k, por conteo 2^|W| >> 4^k)
+   k=1 |W|= 4 (|W|/2k=2.0): éxito 18/25
+   k=1 |W|= 6 (|W|/2k=3.0): éxito 21/25
+   k=1 |W|= 8 (|W|/2k=4.0): éxito 24/25
+   k=1 |W|=10 (|W|/2k=5.0): éxito 25/25
+   k=2 |W|= 4 (|W|/2k=1.0): éxito 9/25
+   k=2 |W|= 6 (|W|/2k=1.5): éxito 15/25
+   k=2 |W|= 8 (|W|/2k=2.0): éxito 23/25
+   k=2 |W|=10 (|W|/2k=2.5): éxito 24/25
+   k=3 |W|= 4 (|W|/2k=0.7): éxito 4/25
+   k=3 |W|= 6 (|W|/2k=1.0): éxito 8/25
+   k=3 |W|= 8 (|W|/2k=1.3): éxito 19/25
+   k=3 |W|=10 (|W|/2k=1.7): éxito 20/25

@@ -1,0 +1,30 @@
+[
+  {
+    "n": 16,
+    "sa_best_F": 6,
+    "random_min": 6,
+    "random_mean": 7.0,
+    "bollobas_min": 8
+  },
+  {
+    "n": 18,
+    "sa_best_F": 7,
+    "random_min": 8,
+    "random_mean": 9.333333333333334,
+    "bollobas_min": 9
+  },
+  {
+    "n": 20,
+    "sa_best_F": 8,
+    "random_min": 9,
+    "random_mean": 9.333333333333334,
+    "bollobas_min": 10
+  },
+  {
+    "n": 26,
+    "sa_best_F": 9,
+    "random_min": 11,
+    "random_mean": 11.333333333333334,
+    "bollobas_min": 10
+  }
+]

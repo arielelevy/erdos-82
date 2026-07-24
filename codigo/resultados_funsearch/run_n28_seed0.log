@@ -1,0 +1,15 @@
+=== FunSearch Erdős #82 | n=28 pop=40 gens=12 ===
+gen  0 | fast min= 5 mean= 7.1 | exact(top2) best=12 | global best F=12 | 31.4s
+gen  1 | fast min= 5 mean= 6.1 | exact(top2) best=12 | global best F=12 | 31.9s
+gen  2 | fast min= 5 mean= 6.0 | exact(top2) best=12 | global best F=12 | 32.3s
+gen  3 | fast min= 5 mean= 6.0 | exact(top2) best=12 | global best F=12 | 32.8s
+gen  4 | fast min= 5 mean= 5.8 | exact(top2) best=12 | global best F=12 | 33.2s
+gen  5 | fast min= 5 mean= 5.8 | exact(top2) best=12 | global best F=12 | 33.6s
+gen  6 | fast min= 5 mean= 6.0 | exact(top2) best=12 | global best F=12 | 34.0s
+gen  7 | fast min= 5 mean= 6.0 | exact(top2) best=12 | global best F=12 | 34.4s
+gen  8 | fast min= 5 mean= 5.8 | exact(top2) best=12 | global best F=12 | 34.9s
+gen  9 | fast min= 5 mean= 5.8 | exact(top2) best=12 | global best F=12 | 35.3s
+gen 10 | fast min= 5 mean= 5.9 | exact(top2) best=12 | global best F=12 | 35.7s
+gen 11 | fast min= 5 mean= 6.0 | exact(top2) best=12 | global best F=12 | 36.2s
+
+Guardado en resultados_funsearch/best_n28_seed0.json

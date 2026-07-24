@@ -1,0 +1,6 @@
+  n=20 arranque M4=10 (M4/n=0.50)
+    step 24: nuevo min M4=9 (M4/n=0.45)
+    step 33: nuevo min M4=8 (M4/n=0.40)
+==> n=20: MENOR M4=8 (M4/n=0.400)
+  n=22 arranque M4=10 (M4/n=0.45)
+==> n=22: MENOR M4=10 (M4/n=0.455)

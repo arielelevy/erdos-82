@@ -1,0 +1,6 @@
+=== minimizar M_4 en n=16 (50 pasos) ===
+  n=16 arranque M4=7 (M4/n=0.44)
+    step 2: nuevo min M4=6 (M4/n=0.38)
+
+==> n=16: MENOR M_4 hallado = 6  (M4/n = 0.375)
+    (si M4/n se mantiene lejos de 0 => M4=Omega(n) worst-case, peldaño seguro)

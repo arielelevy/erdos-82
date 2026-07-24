@@ -1,0 +1,10 @@
+  n |  M2  M4  M8 M16 |   F | escalera (colapso M2->F)
+----------------------------------------------------------------
+ 16 |  12   6   5   5 |   5 | 12→6→5→5→5
+ 18 |  14   8   6   6 |   6 | 14→8→6→6→6
+ 20 |  16   8   6   6 |   6 | 16→8→6→6→6
+ 24 |  19  24   7   7 |   7 | 19→24→7→7→7
+ 26 |  18  26  26   8 |   8 | 18→26→26→8→8
+
+Interpretación: si M2 >> F pero cada paso /q solo pierde factor chico,
+el lifting diádico es prometedor. Si M2 ya ≈ F, no hay 'holgura modular' que explotar.

@@ -1,0 +1,28 @@
+=== Búsqueda SA (F exacto) Erdős #82 | n=24 steps=150 ===
+seed inicial: F=10  (mejor de 7 semillas)
+  step   0: NUEVO MEJOR F=9  (T=1.500, 34.4s)
+step   0 | cur F=9 best F=9 | T=1.466 | acc=1/1 | 34.4s
+step   7 | cur F=10 best F=9 | T=1.251 | acc=7/8 | 68.0s
+step  14 | cur F=10 best F=9 | T=1.068 | acc=14/15 | 99.9s
+step  21 | cur F=10 best F=9 | T=0.911 | acc=20/22 | 130.4s
+step  28 | cur F=10 best F=9 | T=0.777 | acc=27/29 | 160.6s
+step  35 | cur F=10 best F=9 | T=0.663 | acc=33/36 | 192.5s
+step  42 | cur F=10 best F=9 | T=0.566 | acc=40/43 | 223.3s
+step  49 | cur F=10 best F=9 | T=0.483 | acc=47/50 | 268.6s
+step  56 | cur F=9 best F=9 | T=0.412 | acc=54/57 | 317.5s
+step  63 | cur F=9 best F=9 | T=0.351 | acc=61/64 | 346.5s
+step  70 | cur F=9 best F=9 | T=0.300 | acc=68/71 | 382.1s
+step  77 | cur F=9 best F=9 | T=0.256 | acc=73/78 | 409.8s
+step  84 | cur F=9 best F=9 | T=0.218 | acc=76/85 | 438.4s
+step  91 | cur F=9 best F=9 | T=0.186 | acc=81/92 | 468.8s
+step  98 | cur F=9 best F=9 | T=0.159 | acc=87/99 | 495.4s
+step 105 | cur F=9 best F=9 | T=0.136 | acc=93/106 | 526.3s
+step 112 | cur F=9 best F=9 | T=0.116 | acc=96/113 | 557.7s
+step 119 | cur F=9 best F=9 | T=0.099 | acc=98/120 | 591.1s
+step 126 | cur F=9 best F=9 | T=0.084 | acc=101/127 | 624.0s
+step 133 | cur F=9 best F=9 | T=0.072 | acc=104/134 | 661.7s
+step 140 | cur F=9 best F=9 | T=0.061 | acc=107/141 | 710.0s
+step 147 | cur F=9 best F=9 | T=0.052 | acc=111/148 | 742.5s
+
+=== FIN n=24: mejor F=9 | 156 grafos evaluados | 750.3s ===
+Guardado en resultados_funsearch/best_n24_sa.json

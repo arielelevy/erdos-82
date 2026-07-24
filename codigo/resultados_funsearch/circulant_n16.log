@@ -1,0 +1,7 @@
+=== circulantes en n=16 (probando los 2^7... conjuntos) ===
+  nuevo mejor: C_16([1])  F=16
+
+MEJOR circulante: C_16([1])  F=16
+distribución de F entre circulantes: {16: 255}
+verificación F(C_16([1])) = 16  (testigo |S|=16)
+guardado resultados_funsearch/best_circulant_n16.json

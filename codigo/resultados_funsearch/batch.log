@@ -1,0 +1,117 @@
+
+########## n=16 ##########
+seed inicial: F=7  (mejor de 7 semillas)
+step   0 | cur F=7 best F=7 | T=1.438 | acc=0/1 | 6.8s
+step   4 | cur F=7 best F=7 | T=1.213 | acc=4/5 | 10.3s
+step   8 | cur F=7 best F=7 | T=1.023 | acc=7/9 | 13.0s
+step  12 | cur F=8 best F=7 | T=0.863 | acc=11/13 | 16.6s
+step  16 | cur F=8 best F=7 | T=0.728 | acc=14/17 | 20.9s
+step  20 | cur F=8 best F=7 | T=0.614 | acc=18/21 | 24.9s
+step  24 | cur F=7 best F=7 | T=0.518 | acc=21/25 | 29.0s
+step  28 | cur F=7 best F=7 | T=0.437 | acc=23/29 | 32.9s
+  step  32: NUEVO MEJOR F=6  (T=0.385, 37.0s)
+step  32 | cur F=6 best F=6 | T=0.369 | acc=26/33 | 37.0s
+step  36 | cur F=6 best F=6 | T=0.311 | acc=27/37 | 40.1s
+step  40 | cur F=6 best F=6 | T=0.262 | acc=28/41 | 44.2s
+step  44 | cur F=6 best F=6 | T=0.221 | acc=29/45 | 48.4s
+step  48 | cur F=6 best F=6 | T=0.187 | acc=30/49 | 53.9s
+step  52 | cur F=6 best F=6 | T=0.158 | acc=32/53 | 58.7s
+step  56 | cur F=6 best F=6 | T=0.133 | acc=32/57 | 62.7s
+step  60 | cur F=6 best F=6 | T=0.112 | acc=35/61 | 66.4s
+step  64 | cur F=6 best F=6 | T=0.095 | acc=37/65 | 68.6s
+step  68 | cur F=6 best F=6 | T=0.080 | acc=38/69 | 73.2s
+step  72 | cur F=6 best F=6 | T=0.067 | acc=40/73 | 77.8s
+step  76 | cur F=6 best F=6 | T=0.057 | acc=41/77 | 82.0s
+
+=== FIN n=16: mejor F=6 | 81 grafos evaluados | 84.2s ===
+Guardado en resultados_funsearch/best_n16_sa.json
+n=16: SA=6  random_min=6  bollobas_min=8
+
+########## n=18 ##########
+seed inicial: F=8  (mejor de 7 semillas)
+step   0 | cur F=8 best F=8 | T=1.438 | acc=1/1 | 12.4s
+step   4 | cur F=9 best F=8 | T=1.213 | acc=5/5 | 18.3s
+step   8 | cur F=9 best F=8 | T=1.023 | acc=9/9 | 26.5s
+step  12 | cur F=8 best F=8 | T=0.863 | acc=12/13 | 34.7s
+step  16 | cur F=8 best F=8 | T=0.728 | acc=15/17 | 46.5s
+step  20 | cur F=8 best F=8 | T=0.614 | acc=19/21 | 54.5s
+step  24 | cur F=8 best F=8 | T=0.518 | acc=23/25 | 62.6s
+step  28 | cur F=8 best F=8 | T=0.437 | acc=27/29 | 69.8s
+  step  30: NUEVO MEJOR F=7  (T=0.419, 73.3s)
+step  32 | cur F=7 best F=7 | T=0.369 | acc=31/33 | 76.8s
+step  36 | cur F=7 best F=7 | T=0.311 | acc=33/37 | 84.4s
+step  40 | cur F=7 best F=7 | T=0.262 | acc=37/41 | 91.8s
+step  44 | cur F=7 best F=7 | T=0.221 | acc=40/45 | 99.1s
+step  48 | cur F=7 best F=7 | T=0.187 | acc=41/49 | 106.8s
+step  52 | cur F=7 best F=7 | T=0.158 | acc=44/53 | 114.5s
+step  56 | cur F=7 best F=7 | T=0.133 | acc=48/57 | 120.6s
+step  60 | cur F=7 best F=7 | T=0.112 | acc=50/61 | 128.8s
+step  64 | cur F=7 best F=7 | T=0.095 | acc=54/65 | 136.4s
+step  68 | cur F=7 best F=7 | T=0.080 | acc=57/69 | 144.4s
+step  72 | cur F=7 best F=7 | T=0.067 | acc=60/73 | 149.9s
+step  76 | cur F=7 best F=7 | T=0.057 | acc=61/77 | 156.9s
+
+=== FIN n=18: mejor F=7 | 84 grafos evaluados | 162.4s ===
+Guardado en resultados_funsearch/best_n18_sa.json
+n=18: SA=7  random_min=8  bollobas_min=9
+
+########## n=20 ##########
+seed inicial: F=8  (mejor de 7 semillas)
+step   0 | cur F=8 best F=8 | T=1.450 | acc=1/1 | 15.1s
+step   5 | cur F=9 best F=8 | T=1.223 | acc=4/6 | 23.8s
+step  10 | cur F=9 best F=8 | T=1.032 | acc=8/11 | 33.1s
+step  15 | cur F=8 best F=8 | T=0.870 | acc=13/16 | 42.3s
+step  20 | cur F=8 best F=8 | T=0.734 | acc=16/21 | 51.1s
+step  25 | cur F=8 best F=8 | T=0.619 | acc=19/26 | 62.8s
+step  30 | cur F=8 best F=8 | T=0.523 | acc=24/31 | 74.3s
+step  35 | cur F=8 best F=8 | T=0.441 | acc=29/36 | 82.7s
+step  40 | cur F=8 best F=8 | T=0.372 | acc=32/41 | 93.1s
+step  45 | cur F=8 best F=8 | T=0.314 | acc=37/46 | 105.4s
+step  50 | cur F=8 best F=8 | T=0.265 | acc=40/51 | 119.1s
+step  55 | cur F=8 best F=8 | T=0.223 | acc=41/56 | 133.0s
+step  60 | cur F=8 best F=8 | T=0.188 | acc=41/61 | 147.6s
+step  65 | cur F=8 best F=8 | T=0.159 | acc=45/66 | 164.1s
+step  70 | cur F=8 best F=8 | T=0.134 | acc=48/71 | 177.3s
+step  75 | cur F=8 best F=8 | T=0.113 | acc=51/76 | 188.4s
+step  80 | cur F=8 best F=8 | T=0.095 | acc=54/81 | 197.8s
+step  85 | cur F=8 best F=8 | T=0.080 | acc=58/86 | 211.8s
+step  90 | cur F=8 best F=8 | T=0.068 | acc=63/91 | 225.0s
+step  95 | cur F=8 best F=8 | T=0.057 | acc=66/96 | 240.5s
+
+=== FIN n=20: mejor F=8 | 105 grafos evaluados | 250.6s ===
+Guardado en resultados_funsearch/best_n20_sa.json
+n=20: SA=8  random_min=9  bollobas_min=10
+
+########## n=26 ##########
+seed inicial: F=10  (mejor de 7 semillas)
+step   0 | cur F=10 best F=10 | T=1.438 | acc=1/1 | 122.4s
+step   4 | cur F=10 best F=10 | T=1.213 | acc=5/5 | 202.4s
+step   8 | cur F=10 best F=10 | T=1.023 | acc=9/9 | 277.1s
+step  12 | cur F=10 best F=10 | T=0.863 | acc=10/13 | 361.3s
+  step  14: NUEVO MEJOR F=9  (T=0.827, 421.3s)
+step  16 | cur F=10 best F=9 | T=0.728 | acc=14/17 | 459.6s
+step  20 | cur F=10 best F=9 | T=0.614 | acc=17/21 | 555.3s
+step  24 | cur F=10 best F=9 | T=0.518 | acc=19/25 | 637.3s
+step  28 | cur F=10 best F=9 | T=0.437 | acc=20/29 | 717.6s
+step  32 | cur F=10 best F=9 | T=0.369 | acc=23/33 | 815.9s
+step  36 | cur F=10 best F=9 | T=0.311 | acc=27/37 | 917.9s
+step  40 | cur F=10 best F=9 | T=0.262 | acc=31/41 | 1030.8s
+step  44 | cur F=10 best F=9 | T=0.221 | acc=35/45 | 1131.7s
+step  48 | cur F=10 best F=9 | T=0.187 | acc=37/49 | 1217.7s
+step  52 | cur F=10 best F=9 | T=0.158 | acc=37/53 | 1298.3s
+step  56 | cur F=10 best F=9 | T=0.133 | acc=37/57 | 1383.0s
+step  60 | cur F=10 best F=9 | T=0.112 | acc=41/61 | 1495.2s
+step  64 | cur F=10 best F=9 | T=0.095 | acc=44/65 | 1572.5s
+step  68 | cur F=10 best F=9 | T=0.080 | acc=48/69 | 1649.1s
+step  72 | cur F=9 best F=9 | T=0.067 | acc=50/73 | 1732.4s
+step  76 | cur F=9 best F=9 | T=0.057 | acc=52/77 | 1820.8s
+
+=== FIN n=26: mejor F=9 | 85 grafos evaluados | 1873.0s ===
+Guardado en resultados_funsearch/best_n26_sa.json
+n=26: SA=9  random_min=11  bollobas_min=10
+
+=== RESUMEN ===
+{'n': 16, 'sa_best_F': 6, 'random_min': 6, 'random_mean': 7.0, 'bollobas_min': 8}
+{'n': 18, 'sa_best_F': 7, 'random_min': 8, 'random_mean': 9.333333333333334, 'bollobas_min': 9}
+{'n': 20, 'sa_best_F': 8, 'random_min': 9, 'random_mean': 9.333333333333334, 'bollobas_min': 10}
+{'n': 26, 'sa_best_F': 9, 'random_min': 11, 'random_mean': 11.333333333333334, 'bollobas_min': 10}

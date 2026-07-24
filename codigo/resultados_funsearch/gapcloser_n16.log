@@ -1,0 +1,40 @@
+=== gap_closer n=16 objetivo F<=5 (10 reinicios x 250 pasos) ===
+step    0 | curF=7 curC=3 | bestF=7 | T=2.97
+step   10 | curF=7 curC=2 | bestF=7 | T=2.66
+step   20 | curF=7 curC=6 | bestF=7 | T=2.39
+  step 28: NUEVO MEJOR F=6
+step   30 | curF=6 curC=51 | bestF=6 | T=2.14
+step   40 | curF=6 curC=44 | bestF=6 | T=1.92
+step   50 | curF=6 curC=39 | bestF=6 | T=1.73
+step   60 | curF=6 curC=28 | bestF=6 | T=1.55
+step   70 | curF=6 curC=24 | bestF=6 | T=1.39
+step   80 | curF=6 curC=24 | bestF=6 | T=1.25
+step   90 | curF=6 curC=22 | bestF=6 | T=1.12
+step  100 | curF=6 curC=21 | bestF=6 | T=1.00
+step  110 | curF=6 curC=24 | bestF=6 | T=0.90
+step  120 | curF=6 curC=33 | bestF=6 | T=0.81
+step  130 | curF=6 curC=33 | bestF=6 | T=0.73
+step  140 | curF=6 curC=18 | bestF=6 | T=0.65
+step  150 | curF=6 curC=19 | bestF=6 | T=0.58
+step  160 | curF=6 curC=13 | bestF=6 | T=0.52
+step  170 | curF=6 curC=13 | bestF=6 | T=0.47
+step  180 | curF=6 curC=9 | bestF=6 | T=0.42
+step  190 | curF=6 curC=15 | bestF=6 | T=0.38
+step  200 | curF=6 curC=16 | bestF=6 | T=0.34
+step  210 | curF=6 curC=33 | bestF=6 | T=0.31
+step  220 | curF=6 curC=34 | bestF=6 | T=0.27
+step  230 | curF=6 curC=35 | bestF=6 | T=0.25
+step  240 | curF=6 curC=26 | bestF=6 | T=0.22
+ reinicio 0: F=6
+ reinicio 1: F=6
+ reinicio 2: F=6
+ reinicio 3: F=6
+ reinicio 4: F=6
+ reinicio 5: F=6
+ reinicio 6: F=6
+ reinicio 7: F=6
+ reinicio 8: F=6
+ reinicio 9: F=6
+
+==> gap_closer n=16: mejor F=6 (objetivo 5)
+guardado resultados_funsearch/gapcloser_n16.json

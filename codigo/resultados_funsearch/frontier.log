@@ -1,0 +1,11 @@
+
+########## n=18 (4 trials) ##########
+  arranque: F=6 C=58
+step    0 | curF=6 curC=56 | bestF=6 bestC=56 | T=1.98
+step   25 | curF=6 curC=32 | bestF=6 bestC=32 | T=1.54
+step   50 | curF=6 curC=21 | bestF=6 bestC=21 | T=1.20
+step   75 | curF=6 curC=18 | bestF=6 bestC=18 | T=0.93
+step  100 | curF=6 curC=13 | bestF=6 bestC=13 | T=0.72
+step  125 | curF=6 curC=9 | bestF=6 bestC=9 | T=0.56
+step  150 | curF=6 curC=9 | bestF=6 bestC=9 | T=0.44
+step  175 | curF=6 curC=9 | bestF=6 bestC=9 | T=0.52

@@ -1,0 +1,14 @@
+=== n=26 pipeline bueno ===
+gap_closer -> F=9
+  arranque: F=9 C=23
+step    0 | curF=9 curC=10 | bestF=9 bestC=10 | T=1.98
+step   25 | curF=9 curC=8 | bestF=9 bestC=7 | T=1.54
+step   50 | curF=9 curC=5 | bestF=9 bestC=3 | T=1.20
+step   75 | curF=8 curC=94 | bestF=8 bestC=94 | T=0.93
+step  100 | curF=8 curC=86 | bestF=8 bestC=86 | T=0.72
+step  125 | curF=8 curC=71 | bestF=8 bestC=71 | T=0.56
+step  150 | curF=8 curC=55 | bestF=8 bestC=55 | T=0.44
+step  175 | curF=8 curC=50 | bestF=8 bestC=50 | T=0.34
+polish -> F=8
+VERIFICADO f(26) <= 8
+guardado

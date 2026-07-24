@@ -1,0 +1,16 @@
+=== Parte A: f_ilp vs f_exact (fuerza bruta) ===
+
+  n=8: OK hasta acá (24 casos, 0 mismatches, 19s)
+  n=10: OK hasta acá (48 casos, 0 mismatches, 29s)
+  n=12: OK hasta acá (72 casos, 0 mismatches, 41s)
+  n=14: OK hasta acá (96 casos, 0 mismatches, 64s)
+  n=16: OK hasta acá (120 casos, 0 mismatches, 113s)
+
+  Grafos estructurados:
+    Paley(13): ILP=13  OK
+    Paley(17): ILP=17  OK
+    Turan(12,3): ILP=12  OK
+    Turan(15,3): ILP=15  OK
+
+=== RESULTADO: 124/124 correctos, 0 mismatches ===
+f_ilp es exactamente correcto.

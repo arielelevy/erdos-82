@@ -1,0 +1,31 @@
+=== pipeline n=17 objetivo f(17)=6 | 3 trials ===
+
+--- trial 0 ---
+  *** ALCANZADO objetivo F=6 en step 58 ***
+  gap_closer -> F=6
+  arranque: F=6 C=52
+  step 0: F=6 C=40
+  *** F=6 <= objetivo 6 en step 0 ***
+  polish     -> F=6
+
+--- trial 1 ---
+  *** ALCANZADO objetivo F=6 en step 16 ***
+  gap_closer -> F=6
+  arranque: F=6 C=46
+step    0 | curF=6 curC=46 | bestF=6 bestC=46 | T=1.98
+  step 3: F=6 C=45
+  *** F=6 <= objetivo 6 en step 3 ***
+  polish     -> F=6
+
+--- trial 2 ---
+  *** ALCANZADO objetivo F=6 en step 1 ***
+  gap_closer -> F=6
+  arranque: F=6 C=45
+  step 0: F=6 C=43
+  *** F=6 <= objetivo 6 en step 0 ***
+  polish     -> F=6
+
+==> n=17: resultados por trial = [6, 6, 6]
+==> alcanzaron f(17)=6: 3/3
+==> mejor grafo VERIFICADO F=6
+guardado resultados_funsearch/pipeline_n17.json

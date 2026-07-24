@@ -1,0 +1,283 @@
+# A modular-lifting attack on Erdős #82, with a proved base and a localized open lemma
+
+*Working note for circulation. Prepared with AI-assisted analysis and computation
+(Ariel Levy, 2026). Claims are labeled **[Proved]**, **[Reduction]**, **[Open]**, or
+**[Conditional]**. The contribution is a reformulation with a proved base case and a single
+precisely-stated open lemma; it does not resolve the conjecture.*
+
+---
+
+## 1. Problem
+
+For a graph $G$, let $F(G)=\max\{|U|:U\subseteq V(G),\ G[U]\text{ regular}\}$ and
+$f(n)=\min_{|V(G)|=n}F(G)$. Erdős–Fajtlowicz–Staton conjecture $f(n)/\log n\to\infty$.
+Known: $\tfrac12\log_2 n\le f(n)\le O(n^{1/2}\log^{3/4}n)$ (upper bound: Alon–Krivelevich–
+Sudakov [AKS]). The **lower bound has not been improved past the trivial Ramsey bound in
+~70 years**. Exact values: $f(5)=3,f(7)=4,f(16)=5,f(17)=6$ (McKay); we add
+$f(18)=f(19)=f(20)=6$ (§2).
+
+## 2. Certified new exact values [Proved]
+
+**Lemma 2.1 (monotonicity).** $f$ is non-decreasing. *Proof.* Given any $(n{+}1)$-vertex $G$,
+delete a vertex to get $G'$; $G'$ has a regular induced subgraph on $\ge f(n)$ vertices,
+which is induced in $G$. So $F(G)\ge f(n)$ for all such $G$, i.e. $f(n{+}1)\ge f(n)$. $\square$
+
+**Corollary 2.2.** $f(18)=f(19)=f(20)=6$. *Proof.* $\ge 6$ by Lemma 2.1 and $f(17)=6$;
+$\le 6$ by explicit graphs on $18,19,20$ vertices with $F=6$, found by search and verified
+exactly by integer programming (no time-limit truncation). $\square$
+
+## 3. The modular reformulation
+
+For $q\ge 2$ define
+$$M_q(G)=\max\{|U|:\exists c,\ \deg_{G[U]}(v)\equiv c \pmod q\ \forall v\in U\}$$
+(the largest induced subgraph whose internal degrees are all congruent mod $q$). Note
+$M_q$ is non-increasing in $q$ and $M_q=F$ once $q>\Delta(G)$.
+
+**Proposition 3.1 (terminal criterion) [Proved].** If $U$ is $q$-modular and $|U|\le q$,
+then $G[U]$ is regular. *Proof.* Internal degrees lie in $\{0,\dots,|U|-1\}\subseteq
+\{0,\dots,q-1\}$; congruent mod $q$ in that range means equal. $\square$
+
+**Corollary 3.2 [Proved].** Let $q^\*=\min\{q:M_q(G)\le q\}$ (well-defined since $M_q$
+decreases and eventually $=F<q$). Then $F(G)\ge M_{q^\*}(G)$.
+
+**Reformulation.** $f(n)/\log n\to\infty$ follows if $q^\*(G)=\omega(\log n)$ for all $G$;
+more generally, if $M_q(G)\ge q$ persists up to $q=\omega(\log n)$.
+
+Empirically $F(G)=\max_q\min(M_q(G),q)$ holds with equality on all cleanly-computed extremal
+graphs ($n=16,18,20$), with $q^\*=F$.
+
+## 4. The base case is a theorem
+
+**Theorem 4.1 (Ferber–Krivelevich [FK]).** Every graph without isolated vertices has an
+induced subgraph on $\ge n/10000$ vertices with all degrees odd.
+
+**Corollary 4.2 [Proved].** $M_2(G)=\Omega(n)$ for every graph $G$ (no isolated vertices).
+
+This places the base of the modular ladder on solid ground, *unconditionally and worst-case*,
+without any structural assumption on $G$ — precisely the property that the standard toolkit
+(dependent random choice, containers, regularity, spectral, etc.) cannot supply here.
+Landscape: $M_2$ linear worst-case [FK]; $M_q$ linear for **random** hosts, all $q$
+(Ferber–Hardiman–Krivelevich [FHK]); **$M_q$ worst-case for $q\ge3$ is open** — this is where
+#82 lives.
+
+## 5. The lifting step is a 2-adic (Hensel) climb; the carry is an $\mathbb F_2$ quadratic form
+
+To climb from a $2^k$-modular set $U_k$ to a $2^{k+1}$-modular subset $U_{k+1}=U_k\setminus R$,
+write $\deg_{U_{k+1}}(v)=\deg_{U_k}(v)-e(v,R)$, $e(v,R)=|N(v)\cap R|$. Because integer
+subtraction carries, this is a lift in $\mathbb Z/2^{k+1}$ ($\mathbf{not}$ a field), i.e. a
+Hensel step, not naïve bitwise $\mathbb F_2$ algebra.
+
+**Identity 5.1 [Proved, verified].** For $s=|N(v)\cap R|$,
+$$s \bmod 4 \;=\; 2\,Q_v(\mathbf 1_R) + L_v(\mathbf 1_R)\pmod 4,\qquad
+L_v(y)=\!\!\sum_{u\in N(v)}\!\! y_u \ (\mathrm{mod}\ 2),\quad
+Q_v(y)=\!\!\sum_{u<u'\in N(v)}\!\! y_u y_{u'}\ (\mathrm{mod}\ 2),$$
+using $\mathrm{bit}_1(s)\equiv\binom{s}{2}\pmod2$. *The carry is the second elementary
+symmetric form over $N(v)$ — an $\mathbb F_2$ quadratic form.* (Checked on $2000$ random
+instances.)
+
+## 6. L1: mod-2 → mod-4 as an $\mathbb F_2$ linear+quadratic system [Reduction]
+
+Start from $U_0$ with all degrees odd ($|U_0|=\Omega(n)$, Cor. 4.2); write
+$U_0=A\sqcup B$, $A=\{d\equiv1\ (4)\}$, $B=\{d\equiv3\ (4)\}$. To obtain $U_1=U_0\setminus R$
+with all degrees $\equiv1\ (\mathrm{mod}\ 4)$, it suffices (Identity 5.1) that for every
+survivor $v\in U_0\setminus R$:
+$$L_v(\mathbf 1_R)=0\quad(\text{bit }0,\ \text{linear}),\qquad
+Q_v(\mathbf 1_R)=\begin{cases}0,&v\in A\\ 1,&v\in B\end{cases}\quad(\text{bit }1,\ \text{quadratic}).$$
+So **L1 = find a sparse $\mathbf 1_R\in\mathbb F_2^{U_0}$ solving a linear + quadratic system,
+with the constraints imposed only on the complement of the support** (the self-referential
+feature shared with [FK]).
+
+## 7. L1a: the open lemma, and its tool
+
+**Open Lemma L1a.** In the regime of interest ($C$-Ramsey / extremal hosts), the system of §6
+has a solution with $|R|=o(|U_0|)$, so that $M_4$ inherits a $\Omega(n)$ bound with bounded
+loss.
+
+*Approach (reserve–absorb).* Reserve $W\subseteq U_0$; solve the system approximately on
+$U_0\setminus W$ leaving few "bad" survivors; correct them by toggling $W$. Correctness needs
+the absorber map $z\mapsto(e(v,\cdot)\bmod 4)_{v\in\text{bad}}$ to be surjective per bad
+vertex — a **non-singularity (Hensel) condition**, which for the quadratic bit $Q_v$ is
+in general a **quadratic anticoncentration / quadratic Littlewood–Offord** statement
+(Kwan–Sauermann [KS]).
+
+### 7.1 Splitting L1a, and a proved absorption lemma
+
+Decompose L1a into:
+- **L1a-i (bulk).** Choose $R_0\subseteq U_0\setminus W$ so that all but $k$ survivors already
+  satisfy the mod-4 condition. *(Open; this is where the difficulty concentrates.)*
+- **L1a-ii (absorption).** Correct the $k$ remaining bad vertices using $W$.
+
+**Lemma 7.1 (private-neighbour absorption) [Proved].** *Let $v_1,\dots,v_k$ be the bad
+vertices and $W$ an absorber. Suppose each $v_i$ has at least $3$ neighbours in $W$ that are
+**private**, i.e. adjacent to no $v_j$ with $j \ne i$. Then for every target vector
+$(t_1,\dots,t_k)\in(\mathbb Z/4)^k$ there exists $R\subseteq W$ with
+$|N(v_i)\cap R|\equiv t_i \pmod 4$ for all $i$.*
+
+*Proof.* For each $i$ fix three private neighbours of $v_i$ in $W$ and include exactly
+$t_i - |N(v_i)\cap R_0| \bmod 4 \in\{0,1,2,3\}$ of them. Privacy means these choices do not
+change $|N(v_j)\cap R|$ for $j\ne i$, so the $k$ corrections are independent. $\square$
+
+**Significance.** Lemma 7.1 replaces the need for quadratic anticoncentration in the
+absorption phase by an **elementary, countable structural hypothesis** (three private
+neighbours per bad vertex inside the absorber). Guaranteeing that hypothesis is a
+counting problem: with $|W|=\varepsilon|U_0|$ and $k$ small relative to the minimum degree,
+private neighbours are abundant. Note the extremal graphs have **growing minimum degree**
+($2,3,3$ for $n=16,18,20$), the regime where this is plausible.
+
+**Honest caveat (measured).** At the small sizes available ($n\le24$, $|W|\le10$) the
+hypothesis of Lemma 7.1 is *rarely satisfied* — neighbourhoods overlap too much — although
+correction usually exists anyway for weaker reasons (11/12 sampled cases). One sampled case
+(extremal $n=20$, $k=3$, $|W|=10$) admitted **no** correcting $R$: absorption genuinely can
+fail at these parameters. Lemma 7.1 is sufficient, not necessary; making its hypothesis hold
+requires the large-degree regime, and verifying that requires larger extremal graphs.
+
+*Evidence.* (i) $M_4(G)=\Omega(n)$ is robust under adversarial search (min $M_4/n\approx
+0.38$–$0.46$, non-decreasing, $n\le22$). (ii) The feared obstruction — poorly-connected
+survivors — is absent in extremal graphs (min degree $2,3,3$ and growing for $n=16,18,20$).
+(iii) The corrected absorber test (fixing $k=3$ bad vertices, full $\mathbb F_2$ row rank)
+succeeds with rate increasing in $n$ ($70\%\to90\%$). None of this is a proof; all of it is
+consistent with L1a holding.
+
+*Status.* L1a for worst-case hosts is **open** and appears to be of the same order of
+difficulty as [FHK]'s random-host result. The value here is that it is now a single,
+named lemma with an identified tool, downstream of a proved base.
+
+## 8. Conditional consequence [Conditional]
+
+**Claim 8.1.** Suppose the per-level lift holds with a constant factor: from any
+$2^k$-modular set of size $m$ one can extract a $2^{k+1}$-modular subset of size $\ge m/C$
+($C$ absolute). Then $M_q(G)\ge \Omega(n)/C^{\log_2 q}=n/q^{\log_2 C}$, so $q^\*(G)\ge
+n^{1/(1+\log_2 C)}$ and hence $f(n)\ge n^{\Omega(1)}$ — far beyond $\omega(\log n)$.
+
+This mirrors, and makes explicit, the conditional reduction of Ramos–Hulak–de Queiroz [RHdQ]
+(arXiv:2604.23882), whose "dyadic lifting" hypotheses are exactly the per-level lifts, left
+unproven there. The present note pins the first lift (L1a) to a concrete $\mathbb F_2$
+quadratic system + Kwan–Sauermann.
+
+**Empirical support for the constant-$C$ premise.** The per-level loss factor
+$M_{2^k}/M_{2^{k+1}}$ appears bounded (order $1.3$–$2.0$) on extremal graphs, with the
+two-level accumulated loss $M_2/M_8$ noticeably more stable (order $2.3$–$2.7$) than the
+individual steps. **This single measurable quantity — the asymptotic per-level loss factor —
+is the empirical crux of the entire program**: bounded ⟹ $f(n)\ge n^{\Omega(1)}$.
+
+*Data-integrity note.* An earlier implementation of $M_q$ silently returned $M_q=n$ whenever
+the integer program timed out, because the LP relaxation makes the auxiliary variables
+$k_v$ fractional and then $\deg=c+q k_v$ is satisfiable for every degree. All $M_q$ values
+must therefore be **verified** (check the returned set really is $q$-modular); verified values
+are valid lower bounds on $M_q$, possibly suboptimal, never overestimates. Figures quoted here
+are from the verified implementation. Settling constant-vs-growing needs larger extremal
+graphs (Gurobi-scale), which remains the main computational bottleneck.
+
+## 8bis. The loss constant $C$ determines the exponent — a quantitative reformulation
+
+Suppose the universal per-level inequality $M_{2q}(G)\ge M_q(G)/C$ holds for all graphs and
+all $q$ (this is the per-level lift; $q=2\to4$ is L1). Writing $\alpha=\log_2 C$, induction
+from $M_2=\Omega(n)$ gives $M_q\ge \Omega(n)\,(2/q)^{\alpha}$, and the crossover
+$M_{q}=q$ occurs at $q^\*=\Theta\!\left(n^{1/(1+\alpha)}\right)$. Hence by Cor. 3.2:
+$$\boxed{\;f(n)\;\ge\;\Theta\!\left(n^{\,1/(1+\log_2 C)}\right).\;}$$
+
+| $C$ | exponent | meaning |
+|-----|----------|---------|
+| $2^{1/2}\!\approx\!1.41$ | $n^{0.67}$ | matches $F(G(n,1/2))=\Theta(n^{2/3})$ [KSW] (random hosts) |
+| $\approx 1.53$ | $n^{0.62}$ | our measured small-$n$ value (see below) |
+| $2$ | $n^{0.50}$ | **saturates the AKS upper bound** |
+| $4$ | $n^{0.33}$ | |
+| $\to\infty$ | $\to$ polylog | conjecture false |
+
+**Consequences of this dictionary.**
+1. **#82 becomes a single quantitative statement:** $f(n)/\log n\to\infty$ holds if the
+   per-level modular loss factor $C$ stays **bounded** (any bounded $C$ gives a *polynomial*
+   lower bound, far beyond $\omega(\log n)$).
+2. **Consistency constraint from AKS.** Since $f(n)\le O(n^{1/2}\log^{3/4}n)$, necessarily
+   $1/(1+\alpha)\le 1/2$, i.e. $\boxed{C\ge 2}$ asymptotically. No proof in this framework can
+   yield $C<2$; conversely $C=2$ is the best possible outcome, and it would give
+   $f(n)=n^{1/2\pm o(1)}$ — **closing the 70-year gap up to polylog factors.**
+3. **Cross-check with random hosts.** $C=2^{1/2}$ reproduces exactly the Krivelevich–Sudakov–
+   Wormald value $n^{2/3}$ for $G(n,1/2)$. That an independent known theorem lands on the
+   dictionary is evidence the framework is calibrated correctly.
+
+**Measured values (verified solver).** On extremal graphs the two-level accumulated loss
+$M_2/M_8$ is strikingly stable — $2.40,\,2.33,\,2.33$ for $n=16,18,19$ — even though the
+individual steps fluctuate ($M_2/M_4=2.00,1.75,1.56$ and $M_4/M_8=1.20,1.33,1.50$): the steps
+*compensate*, so the product is conserved. Geometric mean per level $\approx1.53$, i.e.
+exponent $0.62$; and indeed $20^{0.62}=6.4$ against the measured $f(20)=6$. Since AKS forces
+$C\ge2$ asymptotically, the observed $C\approx1.53$ must be a small-$n$ effect and the decay
+must steepen — measuring *where* it steepens is the decisive experiment.
+
+## 8ter. The Modular Density Conjecture — the clean statement
+
+Everything above collapses into a single inequality.
+
+> **Conjecture MD (Modular Density).** There is an absolute constant $c>0$ such that every
+> $n$-vertex graph $G$ (no isolated vertices) satisfies
+> $$M_q(G)\;\ge\;c\,\frac{n}{q}\qquad\text{for all } q\ge 2 .$$
+
+**(a) Its $q=2$ case is a theorem.** $M_2(G)=\Omega(n)$ is exactly Ferber–Krivelevich
+(Cor. 4.2). So MD is a genuine *generalization of a proved theorem* — not a shot in the dark.
+
+**(b) It implies $f(n)=n^{1/2\pm o(1)}$, i.e. it resolves #82 up to polylog.** The crossover
+(Cor. 3.2) occurs where $cn/q=q$, i.e. $q^\*=\sqrt{cn}$, giving
+$$f(n)\ \ge\ M_{q^\*}\ =\ \frac{cn}{q^\*}\ =\ \sqrt{cn}\ =\ \Omega(\sqrt n),$$
+which **matches the Alon–Krivelevich–Sudakov upper bound $O(n^{1/2}\log^{3/4}n)$**. In the
+dictionary of §8bis this is exactly the $C=2$ case — the best outcome the framework allows,
+and the one AKS forces.
+
+**(c) The $n/q$ rate is the natural one (first-moment heuristic).** For a random host, the
+expected number of $q$-modular sets of size $m$ is $\approx\binom nm q^{-m}\approx (en/mq)^m$,
+which is $\ge1$ precisely when $m\lesssim n/q$. So $n/q$ is not an arbitrary guess: it is where
+the counting turns over.
+
+**(d) Numerical support.** Writing $c(G,q)=M_q(G)/(n/q)$:
+
+| family | range | worst observed $c$ |
+|---|---|---|
+| extremal graphs ($M_q$ ILP-verified) | $n=16\ldots24$, $q=2,4,8,16$ (24 points) | **1.45** |
+| AKS disjoint-clique union ($M_q$ exact by formula) | $n$ up to $53\,248$, $q$ up to $128$ | **1.8** |
+
+Moreover $c$ is *smallest at $q=2$* (1.45–1.60) and grows with $q$ (2.3–5.3 at $q=8,16$):
+**the tightest instance of MD is precisely the case already proved.** For the structured family
+the slack is enormous ($c$ up to 59 at $q=128$).
+
+**(e) Independent calibration at large $n$.** For the disjoint-clique family, $M_q$ is exactly
+computable by
+$M_q=\max_c\sum_i\max\{k\le s_i: k\equiv c{+}1 \ (q)\}$,
+bypassing the ILP bottleneck entirely. Its measured per-level loss factor decreases with $n$
+($1.248,1.198,1.146,1.113$ for $n=448\ldots53\,248$), predicting exponent $0.867$ via §8bis
+against the true $\log F/\log n=0.828$ — the dictionary is accurate at $n\approx5\times10^4$,
+far beyond ILP reach. (This family has $F=\Theta(n/\log n)$, hence small $C$; it is not the
+hard case, but it validates the machinery.)
+
+**What MD would need.** A proof for general $q$ with the constant independent of $q$. The
+$q=2$ case is [FK]; the first lift $q=2\to4$ is L1/L1a (§7); the hypergraph reformulation
+(§7.2) recasts each further bit as a parity condition in a derived $3$-uniform hypergraph.
+
+### 7.2 Hypergraph reformulation of the mod-4 condition [Proved, verified]
+
+Let $H$ be the $3$-uniform hypergraph on $V(G)$ with hyperedges $\{v,u,u'\}$ for every $v$ and
+every pair $u,u'\in N(v)$. Then $Q_v(\mathbf 1_U)=\#\{$hyperedges at $v$ inside $U\}$, so by
+Identity 5.1, for $U\subseteq V$:
+$$\deg^G_U(v)\equiv c \!\!\pmod 4\iff
+\deg^G_U(v)\equiv c\!\!\pmod 2\ \wedge\ \deg^H_U(v)\equiv\lfloor c/2\rfloor\!\!\pmod 2 .$$
+(Verified on 3000 random instances.) **Mod-4 regularity in $G$ is simultaneous parity of
+degrees in $G$ and in the derived hypergraph $H$** — the quadratic bit becomes a *linear*
+(hypergraph-degree) condition. This suggests the tool that is missing: a Ferber–Krivelevich
+theorem for hypergraphs ("every hypergraph has a linearly sized induced subhypergraph with all
+degrees odd"), which does not appear in the literature. That is a clean, named, likely more
+tractable open problem to which L1 reduces.
+
+## 9. Honest limitations
+
+The reformulation does not reduce the difficulty of #82: proving $q^\*=\omega(\log n)$ is
+equivalent to the conjecture. What is genuinely gained is (a) a **proved, structure-free base**
+($M_2=\Omega(n)$), (b) an **explicit algebraic form of the obstruction** (the carry is an
+$\mathbb F_2$ quadratic form), (c) a **single localized open lemma** (L1a) with a **named tool**
+(quadratic anticoncentration), and (d) new certified values $f(18{-}20)=6$. The hard case
+(sparse Ramsey hosts) remains open; the dense/random case is essentially [FHK].
+
+## References
+- [AKS] Alon, Krivelevich, Sudakov. *Large nearly regular induced subgraphs.* SIAM J. Discrete Math. 22 (2008). arXiv:0710.2106.
+- [FK] Ferber, Krivelevich. *Every graph contains a linearly sized induced subgraph with all degrees odd.* Adv. Math. (2021). arXiv:2009.05495.
+- [FHK] Ferber, Hardiman, Krivelevich. *On subgraphs with degrees of prescribed residues in the random graph.* Random Structures Algorithms (2023). arXiv:2107.06977.
+- [KS] Kwan, Sauermann. *(quadratic Littlewood–Offord / anticoncentration.)* arXiv:2312.13826.
+- [RHdQ] Ramos, Barros Hulak, de Queiroz. *Pair-Trace Absorption Certificates for Regular Induced Subgraphs.* (2026) arXiv:2604.23882.
+- [McKay] B. McKay, personal communication (values $f(16)=5,f(17)=6$); erdosproblems.com/82.

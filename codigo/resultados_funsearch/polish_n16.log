@@ -1,0 +1,19 @@
+=== polish n=16 objetivo F<=5, 700 pasos, desde F=6 ===
+  arranque: F=6 C=50
+step    0 | curF=6 curC=50 | bestF=6 bestC=50 | T=1.98
+step   25 | curF=6 curC=29 | bestF=6 bestC=29 | T=1.54
+step   50 | curF=6 curC=14 | bestF=6 bestC=13 | T=1.20
+step   75 | curF=6 curC=4 | bestF=6 bestC=4 | T=0.93
+step  100 | curF=6 curC=6 | bestF=6 bestC=4 | T=0.72
+step  125 | curF=6 curC=5 | bestF=6 bestC=4 | T=0.85
+step  150 | curF=6 curC=2 | bestF=6 bestC=2 | T=0.66
+step  175 | curF=6 curC=3 | bestF=6 bestC=2 | T=0.52
+step  200 | curF=6 curC=2 | bestF=6 bestC=2 | T=0.61
+step  225 | curF=6 curC=1 | bestF=6 bestC=1 | T=0.47
+  step 228: F=5 C=43
+  *** F=5 <= objetivo 5 en step 228 ***
+ pulido 0: F=5
+
+==> polish n=16: mejor F=5
+VERIFICADO F=5
+guardado resultados_funsearch/polished_n16.json

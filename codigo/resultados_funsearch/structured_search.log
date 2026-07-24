@@ -1,0 +1,23 @@
+=== búsqueda de construcciones parametrizadas (kernel inhomogéneo) ===
+Bollobás ref F por n: {16: 8.0, 20: 10.0, 24: 10.5}
+arranque θ=[0.25 0.5  0.   0.  ] score=0.942 F={16: 7.0, 20: 9.5, 24: 10.5}
+  step   0: NUEVO MEJOR score=0.914 θ=(0.269,0.480,0.096,0.016) F={16: 7.5, 20: 9.0, 24: 9.5}
+step   0 | score=0.914 best=0.914 | T=0.148
+  step   1: NUEVO MEJOR score=0.865 θ=(0.189,0.534,0.290,0.156) F={16: 7.5, 20: 8.0, 24: 9.0}
+  step   4: NUEVO MEJOR score=0.833 θ=(0.249,0.684,0.271,0.353) F={16: 7.5, 20: 8.0, 24: 8.0}
+  step  12: NUEVO MEJOR score=0.823 θ=(0.000,0.775,0.682,0.500) F={16: 6.5, 20: 8.0, 24: 9.0}
+  step  16: NUEVO MEJOR score=0.807 θ=(0.210,0.325,0.864,0.266) F={16: 6.5, 20: 8.0, 24: 8.5}
+step  20 | score=0.892 best=0.807 | T=0.121
+step  40 | score=0.845 best=0.807 | T=0.099
+  step  43: NUEVO MEJOR score=0.754 θ=(0.219,0.407,0.564,0.363) F={16: 6.0, 20: 7.5, 24: 8.0}
+step  60 | score=0.816 best=0.754 | T=0.081
+step  80 | score=0.823 best=0.754 | T=0.066
+step 100 | score=0.893 best=0.754 | T=0.054
+
+=== MEJOR CONSTRUCCIÓN ===
+  p(x) = clip(0.2194 + 0.4072·x + 0.5641·x², 0.03, 0.97)
+  W(x,y) = clip(p(x)·p(y) + 0.3627·|x-y|, 0.03, 0.97),   x = i/(n-1)
+  score (F/F_Bollobás promedio) = 0.754   <-- MEJORA
+  F por n: {16: 6.0, 20: 7.5, 24: 8.0}
+  Bollobás ref: {16: 8.0, 20: 10.0, 24: 10.5}
+guardado resultados_funsearch/best_construction.json

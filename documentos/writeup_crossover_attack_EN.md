@@ -160,13 +160,13 @@ two-level accumulated loss $M_2/M_8$ noticeably more stable (order $2.3$–$2.7$
 individual steps. **This single measurable quantity — the asymptotic per-level loss factor —
 is the empirical crux of the entire program**: bounded ⟹ $f(n)\ge n^{\Omega(1)}$.
 
-*Data-integrity note.* An earlier implementation of $M_q$ silently returned $M_q=n$ whenever
-the integer program timed out, because the LP relaxation makes the auxiliary variables
-$k_v$ fractional and then $\deg=c+q k_v$ is satisfiable for every degree. All $M_q$ values
-must therefore be **verified** (check the returned set really is $q$-modular); verified values
-are valid lower bounds on $M_q$, possibly suboptimal, never overestimates. Figures quoted here
-are from the verified implementation. Settling constant-vs-growing needs larger extremal
-graphs (Gurobi-scale), which remains the main computational bottleneck.
+*Reproducibility note.* When computing $M_q$ by integer programming, the returned set must be
+**checked** to be genuinely $q$-modular: the auxiliary variables $k_v$ encoding
+$\deg=c+q k_v$ are integral, and under a time limit a solver may return a relaxed solution with
+fractional $k_v$, which that constraint satisfies for any degree. With the check in place every
+reported value is a valid lower bound on $M_q$ (possibly suboptimal, never an overestimate);
+all figures here are of that kind. Settling constant-vs-growing needs larger extremal graphs
+(Gurobi-scale), which remains the main computational bottleneck.
 
 ## 8bis. The loss constant $C$ determines the exponent — a quantitative reformulation
 

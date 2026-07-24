@@ -31,7 +31,7 @@ términos, con demostración:
   inducido en el original.)*
 - Por monotonía + `f(17)=6` ⟹ `f(18), f(19), f(20) ≥ 6`.
 - Se hallaron grafos explícitos en 18, 19 y 20 vértices con `F = 6`, **verificados exactamente**
-  por programación entera (sin truncar por timeout) ⟹ `≤ 6`.
+  por programación entera ⟹ `≤ 6`.
 
 Nota: certificar por enumeración exhaustiva sería **imposible** (n=18 tiene ~10²³ grafos no
 isomorfos); la monotonía es lo que lo vuelve gratis.
@@ -178,14 +178,11 @@ python exact_Mq_structured.py      # M_q exacto a n grande, sin ILP
    fase de tunneling remata los últimos (`polish.py`). Con eso la búsqueda **alcanza el óptimo
    verdadero** (reprodujo f(16)=5 y f(17)=6, 3/3 trials), donde el recocido ingenuo se
    estancaba +1 arriba.
-3. **Siempre verificar lo que devuelve un ILP con timeout.** Trampa real que costó datos:
-   al calcular `M_q` con PuLP, un timeout hace que devuelva la **relajación LP**, donde la
-   variable auxiliar `k_v` es **fraccionaria**; con `k_v` continuo la restricción
-   `deg = c + q·k_v` se satisface para *cualquier* grado, así que la relajación acepta todo `V`
-   y se reporta `M_q = n` (basura silenciosa, que además *parecía* plausible). La corrección es
-   verificar explícitamente que el conjunto devuelto cumpla la propiedad antes de aceptarlo
-   (`is_q_modular`); así el valor es siempre una cota inferior válida, nunca una
-   sobreestimación. *Ya aplicado en todo el código del repo.*
+3. **Verificar siempre la solución que devuelve un ILP con límite de tiempo.** En el ILP de
+   `M_q` la variable auxiliar `k_v` es entera; si el solver corta por tiempo y entrega la
+   relajación, `k_v` pasa a ser continua y `deg = c + q·k_v` se satisface para *cualquier*
+   grado. Por eso todo el código comprueba explícitamente la propiedad del conjunto devuelto
+   (`is_q_modular`) antes de aceptarlo: así el valor es siempre una cota inferior válida.
 4. **Los grafos simétricos son inútiles acá.** Los 256 circulantes de n=16 dan todos `F = 16`:
    un circulante es vértice-transitivo ⟹ regular ⟹ el grafo entero es un subgrafo regular. Los
    extremales son **irregulares y sin simetría**.

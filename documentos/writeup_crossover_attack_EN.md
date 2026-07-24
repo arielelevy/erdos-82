@@ -251,6 +251,43 @@ hard case, but it validates the machinery.)
 $q=2$ case is [FK]; the first lift $q=2\to4$ is L1/L1a (§7); the hypergraph reformulation
 (§7.2) recasts each further bit as a parity condition in a derived $3$-uniform hypergraph.
 
+**(f) MD is far stronger than needed — the threshold is merely sub-exponential decay.**
+Solving the crossover $M_q=q$ for various rates:
+
+| assumed rate $M_q\ge$ | crossover $q^\*$ | resulting $f(n)\ge$ | resolves #82? |
+|---|---|---|---|
+| $c\,n/q$ | $\sqrt{cn}$ | $n^{1/2}$ | yes — matches AKS (optimal) |
+| $n/q^{3}$ | $n^{1/4}$ | $n^{1/4}$ | **yes** (polynomial) |
+| $n/q^{10}$ | $n^{1/11}$ | $n^{1/11}$ | **yes** (polynomial) |
+| $n/2^{\sqrt q}$ | $(\log n)^2$ | $(\log n)^2$ | **yes** ($\omega(\log n)$) |
+| $n/2^{q}$ | $\log n$ | $\log n$ | no (trivial bound) |
+
+So the conjecture actually needed for #82 is only
+$$\textbf{MD-weak:}\qquad M_q(G)\;\ge\;n\,/\,2^{o(q)},$$
+i.e. **any sub-exponential-in-$q$ modular decay resolves the conjecture.** The measured decay
+is polynomial with a large margin: on the structured family $q$ grows by a factor $64$
+($2\to128$) while $M_q$ drops only by a factor $2$ ($49153\to24703$); on extremal graphs $q$
+grows $\times8$ while $M_q$ drops $\times2.6$. This robustness — the target may be weakened by
+an exponential amount and still suffice — is the strongest argument that the crossover program
+is worth pursuing.
+
+**(g) Complete verified ladder (extremal graphs).** All values verified $q$-modular:
+
+| $n$ | $M_2$ | $M_4$ | $M_8$ | $M_{16}$ | $F$ | $M_2/n$ | $M_2/M_8$ |
+|-----|-------|-------|-------|----------|-----|---------|-----------|
+| 16 | 12 | 6 | 5 | 5 | 5 | 0.75 | 2.40 |
+| 18 | 14 | 8 | 6 | 6 | 6 | 0.78 | 2.33 |
+| 19 | 14 | 9 | 6 | 6 | 6 | 0.74 | 2.33 |
+| 20 | 16 | 8 | 6 | 6 | 6 | 0.80 | 2.67 |
+| 22 | 16 | 10 | 7 | 7 | 7 | 0.73 | 2.29 |
+| 24 | 18 | 11 | 7 | 7 | 7 | 0.75 | 2.57 |
+| 26 | 18 | 13 | 8 | 8 | 8 | 0.69 | 2.25 |
+
+Two stable signals: $M_2/n\approx0.75$ throughout (versus the proved constant $1/10000$ in
+[FK] — the truth is far better than the proof), and the two-level accumulated loss
+$M_2/M_8\approx2.41$ with **no upward trend** over $n=16\ldots26$. Also $M_{16}=M_8=F$ in every
+row: the crossover is attained by $q^\*\le16$ at these sizes.
+
 ### 7.2 Hypergraph reformulation of the mod-4 condition [Proved, verified]
 
 Let $H$ be the $3$-uniform hypergraph on $V(G)$ with hyperedges $\{v,u,u'\}$ for every $v$ and

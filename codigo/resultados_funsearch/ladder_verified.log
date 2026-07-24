@@ -6,3 +6,9 @@
  20 |  16   8   6   6 |   6 | True  | 2.00  1.33 | 2.67
  22 |  16  10   7   7 |   7 | True  | 1.60  1.43 | 2.29
  24 |  18  11   7   7 |   7 | True  | 1.64  1.57 | 2.57
+ 26 |  18  13   8   8 |   8 | True  | 1.38  1.62 | 2.25
+
+promedio 2->4: 1.70   4->8: 1.43   acumulado 2->8: 2.41
+M2/n por n: 16:0.75, 18:0.78, 19:0.74, 20:0.80, 22:0.73, 24:0.75, 26:0.69
+
+Todos los valores VERIFICADOS q-modulares (cotas inferiores válidas de M_q).

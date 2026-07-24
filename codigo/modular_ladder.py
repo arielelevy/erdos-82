@@ -17,8 +17,26 @@ import numpy as np
 import pulp
 
 
+def is_q_modular(G, U, q):
+    """¿G[U] tiene todos los grados internos ≡ mismo valor mod q?"""
+    if len(U) == 0:
+        return True
+    U = list(U)
+    sub = G[np.ix_(U, U)]
+    return len(set((sub.sum(1) % q).tolist())) == 1
+
+
 def compute_Mq(G, q, time_limit=20.0):
-    """Mayor subgrafo inducido con todos los grados internos ≡ mismo c (mod q)."""
+    """
+    Mayor subgrafo inducido con todos los grados internos ≡ mismo c (mod q).
+
+    IMPORTANTE: la solución devuelta por el ILP se VERIFICA antes de aceptarse. Sin esa
+    verificación, un timeout hace que PuLP entregue la relajación LP, donde la variable
+    auxiliar k_v es fraccionaria; con k_v continuo la restricción deg = c + q*k_v se
+    satisface para CUALQUIER grado, así que la relajación acepta todo V y se reportaría
+    M_q = n (basura). Con verificación, el valor devuelto es siempre una cota inferior
+    válida de M_q (posiblemente subóptima si el ILP no cerró, nunca una sobreestimación).
+    """
     n = G.shape[0]
     M = n
     best = 0
@@ -33,14 +51,13 @@ def compute_Mq(G, q, time_limit=20.0):
             # si x_v=1: deg - q*k_v = c   (=> deg ≡ c mod q)
             prob += deg - q * k[v] - c <= M * (1 - x[v])
             prob += c + q * k[v] - deg <= M * (1 - x[v])
-        prob += pulp.lpSum(x) >= best  # poda
         prob.solve(pulp.PULP_CBC_CMD(msg=0, timeLimit=time_limit))
-        if prob.status in (1, 0):
-            try:
-                val = int(sum(int(x[v].value() or 0) for v in range(n)))
-                best = max(best, val)
-            except Exception:
-                pass
+        try:
+            U = [v for v in range(n) if (x[v].value() or 0) > 0.5]
+        except Exception:
+            continue
+        if len(U) > best and is_q_modular(G, U, q):   # <-- verificación imprescindible
+            best = len(U)
     return best
 
 

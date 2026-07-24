@@ -144,8 +144,8 @@ codigo/
   solve_pipeline.py          Pipeline completo (gap_closer → polish)
   frontier_to30.py           Frontera de valores f(n) (resumible)
 
-  modular_ladder.py          Escalera modular M_q  ⚠️ ver nota sobre el bug
-  modular_fixed.py           ✅ compute_Mq_safe (VERIFICADO) + test del núcleo de L1a
+  modular_ladder.py          Escalera modular M_q (con verificación de la solución del ILP)
+  modular_fixed.py           compute_Mq_safe + test del núcleo de L1a (absorción)
   redo_ladder.py             Reproceso de toda la escalera con el solver verificado
   exact_Mq_structured.py     M_q EXACTO por fórmula en cliques disjuntas (salta el ILP)
   minimize_m4.py             Búsqueda adversarial que intenta destruir M₄
@@ -178,12 +178,14 @@ python exact_Mq_structured.py      # M_q exacto a n grande, sin ILP
    fase de tunneling remata los últimos (`polish.py`). Con eso la búsqueda **alcanza el óptimo
    verdadero** (reprodujo f(16)=5 y f(17)=6, 3/3 trials), donde el recocido ingenuo se
    estancaba +1 arriba.
-3. **⚠️ Bug importante (corregido):** `modular_ladder.compute_Mq` devuelve **basura (M_q = n)**
-   al hacer timeout, porque PuLP entrega la relajación LP donde la variable auxiliar `k_v` es
-   **fraccionaria**, y con `k_v` continuo `deg = c + q·k_v` se satisface para *cualquier* grado.
-   Usar siempre `modular_fixed.compute_Mq_safe`, que **verifica** que el conjunto devuelto sea
-   realmente q-modular. Con verificación los valores son cotas inferiores válidas (nunca
-   sobreestimaciones).
+3. **Siempre verificar lo que devuelve un ILP con timeout.** Trampa real que costó datos:
+   al calcular `M_q` con PuLP, un timeout hace que devuelva la **relajación LP**, donde la
+   variable auxiliar `k_v` es **fraccionaria**; con `k_v` continuo la restricción
+   `deg = c + q·k_v` se satisface para *cualquier* grado, así que la relajación acepta todo `V`
+   y se reporta `M_q = n` (basura silenciosa, que además *parecía* plausible). La corrección es
+   verificar explícitamente que el conjunto devuelto cumpla la propiedad antes de aceptarlo
+   (`is_q_modular`); así el valor es siempre una cota inferior válida, nunca una
+   sobreestimación. *Ya aplicado en todo el código del repo.*
 4. **Los grafos simétricos son inútiles acá.** Los 256 circulantes de n=16 dan todos `F = 16`:
    un circulante es vértice-transitivo ⟹ regular ⟹ el grafo entero es un subgrafo regular. Los
    extremales son **irregulares y sin simetría**.
@@ -191,7 +193,7 @@ python exact_Mq_structured.py      # M_q exacto a n grande, sin ILP
    calcula exacto (`exact_Mq_structured.py`), lo que dio datos a `n = 53.248` — 2000× más
    grande que el alcance del ILP — y validó el diccionario del exponente.
 
-## Limitaciones honestas
+## Limitaciones
 
 - **No se resuelve la conjetura.** Probar MD para `q` general sigue abierto; el primer paso
   (`q=2→4`) es el lema L1/L1a.

@@ -1,3 +1,31 @@
 === Ataque adversarial a MD (q=4): buscar G que rompa M_4 >= n/4 ===
 (MD con c=1 se rompe si M_4/n < 0.25)
 
+  n=28 arranque M4=0 (M4/n=0.00)
+==> n=28: menor M_4 hallado = 0  | M_4/n = 0.000  | MD(c=1): ROTA!
+  n=32 arranque M4=0 (M4/n=0.00)
+Traceback (most recent call last):
+  File "<string>", line 8, in <module>
+    g,m4=anneal_min_m4(n,steps,t,seed=0)
+         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Teorema\codigo\minimize_m4.py", line 34, in anneal_min_m4
+    hE = E(H)
+  File "D:\Apps\Teorema\codigo\minimize_m4.py", line 23, in E
+    def E(G): return compute_Mq(G, 4, time_limit=ilp_t)
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Teorema\codigo\modular_ladder.py", line 54, in compute_Mq
+    prob.solve(pulp.PULP_CBC_CMD(msg=0, timeLimit=time_limit))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ArielLevy\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pulp\pulp.py", line 2407, in solve
+    status = solver.actualSolve(self, **kwargs)
+  File "C:\Users\ArielLevy\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pulp\apis\coin_api.py", line 406, in actualSolve
+    return super().actualSolve(lp, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\ArielLevy\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pulp\apis\coin_api.py", line 153, in actualSolve
+    return self.solve_CBC(lp, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\ArielLevy\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pulp\apis\coin_api.py", line 234, in solve_CBC
+    raise PulpSolverError(
+    ...<2 lines>...
+    )
+pulp.apis.core.PulpSolverError: Pulp: Error while trying to execute, use msg=True for more detailsC:\Users\ArielLevy\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pulp\apis\../solverdir/cbc/win/i64/cbc.exe

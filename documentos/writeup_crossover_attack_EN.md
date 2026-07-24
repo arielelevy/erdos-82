@@ -384,6 +384,61 @@ self-reference but not the quadratic term (this is exactly why [FK] works at $q=
 there); the polynomial method handles the quadratic term but not the self-reference. Neither
 tool covers both, and covering both simultaneously is the genuinely new ingredient required.
 
+### 7.4 What [FK]'s proof actually uses — and the sharp form of L1
+
+Reading the proof of [FK] (arXiv:2009.05495v3) identifies the two engines, and neither is the
+kind of ad-hoc linearisation one might guess.
+
+**Engine 1 — Gallai's theorem** (classical; [FK, Thm 1]): *every graph admits a partition
+$V=V_1\cup V_2$ with all degrees even in **both** $G[V_1]$ and $G[V_2]$; and a partition
+$V=V_o\cup V_e$ with all degrees even in $G[V_e]$ and all odd in $G[V_o]$.* This is an
+$\mathbb F_2$ linear-algebra fact, and it immediately gives an all-even induced subgraph on
+$\ge n/2$ vertices (tight for a path).
+
+**Engine 2 — the random-parity trick.** Repeatedly, for a set $D$ and a *uniformly random*
+$D'\subseteq D$, one uses $\Pr[\,d(u,D')\text{ odd}\,]=\tfrac12$ *exactly* (a non-zero
+$\mathbb F_2$ functional takes each value with probability $1/2$), then applies linearity of
+expectation. E.g. [FK, Lem 2.2]: $f_o(G)\ge\alpha(G)/2$; [FK, Lem 2.3]: a semi-induced matching
+with expansion $k$ gives $f_o(G)\ge k/4$.
+
+**The architecture** is a structural dichotomy on $L=L(G;\beta)$, the set of vertices having a
+neighbour whose neighbourhood differs substantially. If $|L|$ is small, the non-$L$ vertices have
+near-identical neighbourhoods and the graph is *locally almost a blow-up*, giving clusters
+$R(v)$ and $f_o\ge n/61$ [FK, Lem 2.5]; otherwise matchings with expansion apply.
+(Note the resonance with Proposition B: blow-up-like structure is what makes parity easy.)
+
+**Consequence — the sharp form of L1.** A mod-4 analogue needs both engines:
+- *Engine 2 generalises.* For a random $D'$, $|N(v)\cap D'|\sim\mathrm{Bin}(d,\tfrac12)$, whose
+  distribution mod 4 converges to uniform exponentially in $d$; so
+  $\Pr[\,\cdot\equiv c\ (4)]=\tfrac14+O(2^{-\Omega(d)})$. This costs constants and needs degrees
+  bounded below — acceptable in the relevant regime.
+- *Engine 1 is the crux.* One needs a **Gallai theorem mod 4**: *every graph has an induced
+  subgraph on $\Omega(n)$ vertices with all degrees $\equiv0\pmod 4$.*
+
+This is the sharp reformulation: **L1 is essentially "generalise Gallai's theorem from mod 2 to
+mod 4"**. That is a self-contained, classical, elementary-looking statement about a 60-year-old
+theorem whose $\mathbb F_2$ proof is completely understood — a far better-defined target than
+"extend [FK]". Note it is also exactly MD at $q=4$ specialised to the residue $c=0$.
+
+### 7.5 Approaches ruled out by explicit test [negative results]
+
+Four natural routes were attempted and each fails for an identified, *measured* reason. Recording
+them should save duplicated effort.
+
+1. **Work over $\mathbb F_p$, $p$ prime (a field), instead of $\mathbb Z/4$.** Fails: the
+   indicator vector must lie in $\{0,1\}$, which is *free* over $\mathbb F_2$ but a genuine
+   constraint in $\mathbb F_p$ for $p>2$; linear algebra returns solutions in all of $\mathbb F_p$.
+2. **Read the carry as a hypergraph degree and invoke a hypergraph [FK].** Fails: circular
+   (§7.2).
+3. **Kill the self-reference with a global surrogate**, e.g. $(A+I)x=0$ over $\mathbb F_2$
+   together with $Q_v(x)=0$ for all $v$. Fails badly: exhaustive enumeration over 14 random
+   graphs found **no non-zero solution at all**; moreover $\ker_{\mathbb F_2}(A+I)$ is trivial
+   for $\approx44\%$ of random graphs, so this surrogate cannot even reproduce the $q=2$ theorem.
+4. **Greedy iterative deletion** (repeatedly delete a vertex whose current degree is
+   $\not\equiv c$). Fails: the surviving set collapses to size $O(1)$ — measured means
+   $2.0,1.5,1.5,1.2$ for $n=40,80,160,320$ at $q=2$ — off by a factor $n$ from the truth, so it
+   cannot be the mechanism even for parity.
+
 ## 9. Limitations
 
 The reformulation does not reduce the difficulty of #82: proving $q^\*=\omega(\log n)$ is

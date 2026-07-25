@@ -465,6 +465,41 @@ solidly linear at $\approx0.3n$ — the behaviour the engine requires. (These ar
 bounds; short time limits depress them, e.g. a 25 s run reported $0.16n$ at $n=32$ where 200 s
 gives $0.28$–$0.38n$, so the apparent decay with $n$ is largely a solver artefact.)
 
+### 7.4bis Multiplicity-based modulus reduction: Gallai mod 4 for blow-ups [Proved]
+
+The five failures of §7.5 all try to extend linear algebra to $\mathbb Z/4$. The following
+instead **circumvents** $\mathbb Z/4$, using graph structure to lower the modulus.
+
+**Proposition C.** *Let $H$ be any graph and $G=H[2]$ its $2$-blow-up (each vertex replaced by
+two non-adjacent copies). Then $G$ has an induced subgraph on $\ge|V(G)|/2$ vertices with all
+degrees $\equiv0\pmod4$.*
+
+*Proof.* Choose $S\subseteq V(H)$ inducing all-even degrees with $|S|\ge|V(H)|/2$ (Gallai). Let
+$U=\{$both copies of $v: v\in S\}$. For $v\in U$ with class $\bar v$,
+$\deg_G(v,U)=2\deg_H(\bar v,S)$, which is $\equiv0\pmod 4$ exactly because
+$\deg_H(\bar v,S)$ is even. And $|U|=2|S|\ge|V(G)|/2$. $\square$
+*(Verified on 12 instances; ratios $|U|/n=0.50$–$0.82$.)*
+
+The mechanism is worth naming, because it is the only one here that survives contact with mod 4:
+
+> **Multiplicity-based modulus reduction.** A twin class of size $2$ makes every degree even by
+> construction, so the factor $2$ *absorbs one level of the modulus*: a mod-$2^{k}$ condition on
+> $G$ becomes a mod-$2^{k-1}$ condition on the quotient. Iterating lands in $\mathbb F_2$, where
+> linear algebra works. **No arithmetic over $\mathbb Z/4$ is required at any point.**
+
+This aligns with [FK]'s own architecture, and suggests attacking Gallai mod 4 along the same
+dichotomy:
+
+| [FK] branch | status for mod 4 |
+|---|---|
+| $|L|$ small: graph is locally almost a blow-up | **Proposition C handles the exact case**; the near-twin case needs the approximation analysis that [FK, Lem 2.5] performs for mod 2 |
+| $|L|$ large: matchings with expansion | open |
+
+Two bounded gaps rather than a wall: (i) upgrade Proposition C from exact twins to the
+near-twins produced by [FK, Lem 2.5]; (ii) find the mod-4 analogue of the expansion branch
+([FK, Lem 2.3]), where the random-parity trick generalises (§7.4) but the Gallai application
+inside it does not yet.
+
 ### 7.5 Approaches ruled out by explicit test [negative results]
 
 Four natural routes were attempted and each fails for an identified, *measured* reason. Recording

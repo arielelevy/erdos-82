@@ -17,3 +17,4 @@ step  275 | curF=7 curC=3 | bestF=7 bestC=3 | T=0.19
   arranque: F=8 C=22
 step    0 | curF=8 curC=22 | bestF=8 bestC=22 | T=1.98
 step   25 | curF=8 curC=12 | bestF=8 bestC=12 | T=1.54
+step   50 | curF=8 curC=10 | bestF=8 bestC=10 | T=1.20

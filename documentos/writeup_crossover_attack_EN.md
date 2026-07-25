@@ -420,7 +420,37 @@ mod 4"**. That is a self-contained, classical, elementary-looking statement abou
 theorem whose $\mathbb F_2$ proof is completely understood — a far better-defined target than
 "extend [FK]". Note it is also exactly MD at $q=4$ specialised to the residue $c=0$.
 
-**Numerical evidence for Gallai mod 4.** Largest induced subgraph with *all degrees $\equiv0$*
+**Why Gallai works, and the precise triple failure mod 4 [derived and verified].** Writing
+$x=\mathbf 1_{V_1}$, the requirement "both sides all-even" is $(Ax)_v=(1+x_v)d_v$ over
+$\mathbb F_2$, i.e. the *linear* system
+$$(A+D)x=d,\qquad D=\mathrm{diag}(d \bmod 2).$$
+Solvability follows from a clean lemma: *for $M$ symmetric over $\mathbb F_2$ with
+$\delta=\mathrm{diag}(M)$, the system $Mx=\delta$ is always solvable* — because
+$z^\top Mz=z^\top\delta \pmod 2$ (the cross terms $2\sum_{i<j}M_{ij}z_iz_j$ vanish), so
+$Mz=0\Rightarrow z^\top\delta=0$, giving $\delta\perp\ker M$ and hence $\delta\in\mathrm{Im}\,M$.
+*(Verified: solvable in 300/300 instances; the identity holds in all; the resulting partition has
+both sides all-even in 60/60.)*
+
+Over $\mathbb Z/4$ the identity acquires exactly the carry term of Identity 5.1,
+$$z^\top Mz=z^\top\delta+2\,Q(z)\pmod 4,$$
+*(verified, 0 failures)* — the obstruction is literally the same quadratic form $Q$ found
+independently in §5. But **three** ingredients fail at once, not one: (i) the cross terms no
+longer vanish; (ii) the duality step $\delta\perp\ker M\Rightarrow\delta\in\mathrm{Im}\,M$ is a
+*field* fact and is invalid over the ring $\mathbb Z/4$; (iii) the constraint $x\in\{0,1\}$ is
+free over $\mathbb F_2$ but a genuine restriction over $\mathbb Z/4$. Consistently, an attempt to
+salvage (i) alone via isotropic subspaces of $Q$ fails: over 40 instances, $Q\equiv0$ on
+$\ker M$ did **not** predict solvability (12 cases with $Q\equiv0$ and no solution).
+
+**Important correction to the target: the partition form does not generalise.** Brute force shows
+the mod-4 *partition* statement (both sides all $\equiv0$) is usually **unsolvable**. Since [FK]
+only needs the *subset* form, the correct target is
+> **Gallai mod 4 (subset form).** Every graph has an induced subgraph on $\Omega(n)$ vertices
+> with all degrees $\equiv0\pmod4$.
+
+which is what the data below supports. Attempting to prove a mod-4 partition analogue would be
+wasted effort.
+
+**Numerical evidence for Gallai mod 4 (subset form).** Largest induced subgraph with *all degrees $\equiv0$*
 (so residue $c=0$ only, the strict analogue of Gallai's all-even statement), computed and
 verified on random hosts:
 

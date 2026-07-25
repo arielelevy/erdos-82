@@ -633,6 +633,33 @@ Ramsey-like hosts that are the relevant regime. The fraction shrinks with densit
 but density is precisely where $\alpha(G[N(u)])\le2$ takes over and the clique branch applies.
 This is evidence, not proof, that the last link holds.
 
+**The joint witness cannot hold unconditionally — and the exception is exactly the clique branch.**
+Restated inside the neighbourhood, with $H=G[N(u)]$ on $d$ vertices, one needs three independent
+vertices of $H$ whose $H$-neighbourhoods leave $\ge\beta' d$ uncovered. Take
+$H=\overline{T}$, the complement of a triangle factor ($d/3$ disjoint triangles). The only
+independent triples of $H$ are the triangles of $T$, and each covers all but its own three
+vertices, so the escape is exactly $3$:
+
+| $d$ | 9 | 15 | 24 | 30 | 36 |
+|---|---|---|---|---|---|
+| max escape / $d$ | 0.333 | 0.200 | 0.125 | 0.100 | 0.083 |
+| $=3/d$ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| $\omega(H)/d$ | 0.333 | 0.333 | 0.333 | 0.333 | 0.333 |
+
+The escape ratio tends to $0$, so no unconditional proportional bound is possible. But
+$\omega(H)=d/3$ throughout: the family that defeats the joint witness is precisely one carrying a
+**proportional clique**, which settles mod 4 for free. So the correct statement is a dichotomy:
+
+> **Conjecture JW (joint witness).** There are constants $\beta',\gamma>0$ such that for every
+> graph $H$, either some independent triple of $H$ leaves $\ge\beta'|V(H)|$ vertices uncovered, or
+> $\omega(H)\ge\gamma|V(H)|$.
+
+Verified on the adversarial families that could break it — complements of triangle factors, of
+$K_4$-factors, of a perfect matching (where $\alpha\le2$, so no triple exists at all and
+$\omega=d/2$) — as well as on random hosts. **Conjecture JW is the single remaining open link in
+the chain**; note it is a statement about *one neighbourhood*, with no reference to $F$, $M_q$ or
+mod-4 arithmetic, which makes it markedly more elementary than anything upstream of it.
+
 ### 7.5 Approaches ruled out by explicit test [negative results]
 
 Four natural routes were attempted and each fails for an identified, *measured* reason. Recording

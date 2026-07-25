@@ -11,3 +11,11 @@ AUDITORIA 1: ¿es AJUSTADO el corolario del cruce F(G) >= M_{q*}?
   resultados_funsearch\best_n2   22 |   18   11    8    8 |   8    8 | +0 <-- AJUSTADO
   resultados_funsearch\best_n2   24 |   18   10    9    9 |  16    9 | +0 <-- AJUSTADO
   resultados_funsearch\best_n2   26 |   20   10   10   10 |  16   10 | +0 <-- AJUSTADO
+  resultados_funsearch\best_n2   28 |   22   12   12   12 |  16   12 | +0 <-- AJUSTADO
+  resultados_funsearch\certify   21 |   16   10    6    6 |   8    6 | +0 <-- AJUSTADO
+  resultados_funsearch\certify   22 |   18   11    6    6 |   8    6 | +0 <-- AJUSTADO
+  resultados_funsearch\certify   23 |   17   11    6    6 |   8    6 | +0 <-- AJUSTADO
+  resultados_funsearch\frontie   18 |   14    8    6    6 |   8    6 | +0 <-- AJUSTADO
+  resultados_funsearch\frontie   19 |   14    9    6    6 |   8    6 | +0 <-- AJUSTADO
+  resultados_funsearch\frontie   20 |   16    8    6    6 |   8    6 | +0 <-- AJUSTADO
+  resultados_funsearch\frontie   22 |   16   11    7    7 |   8    7 | +0 <-- AJUSTADO

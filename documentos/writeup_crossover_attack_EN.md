@@ -609,6 +609,27 @@ $$\Bigl|N(u)\setminus\bigl(N(w_1)\cup N(w_2)\cup N(w_3)\bigr)\Bigr|\;\ge\;\beta'
 Whether large $|L|$ forces such a triple is the open point — a sharper and more tractable question
 than L1 itself, but a genuine one rather than bookkeeping.
 
+**Two facts about the joint witness.**
+
+*Unconditionally the escape set is non-empty.* If $w_1,w_2,w_3\in N(u)$ are pairwise
+non-adjacent then $w_i\notin N(w_i)$ and $w_i\notin N(w_j)$ for $j\ne i$, so
+$\{w_1,w_2,w_3\}\subseteq N(u)\setminus\bigl(N(w_1)\cup N(w_2)\cup N(w_3)\bigr)$: the mates
+themselves escape, giving escape $\ge3$ always. That is not proportional, but it rules out
+degeneracy.
+
+*Numerically the escape is a constant fraction, for every vertex.* Taking for each $u$ the best
+independent triple in $N(u)$ and recording
+$|N(u)\setminus\bigcup_i N(w_i)|/d(u)$, the **minimum over all $u$** is:
+
+| host | $G(50,0.2)$ | $G(50,0.35)$ | $G(50,0.5)$ | $G(80,0.5)$ | $G(50,0.7)$ | Paley(37) | Paley(41) |
+|---|---|---|---|---|---|---|---|
+| min escape | 0.636 | 0.438 | 0.318 | 0.294 | 0.150 | 0.278 | 0.250 |
+
+So $\beta'\approx0.15$ holds across densities and, notably, on Paley graphs — the pseudorandom,
+Ramsey-like hosts that are the relevant regime. The fraction shrinks with density, as expected,
+but density is precisely where $\alpha(G[N(u)])\le2$ takes over and the clique branch applies.
+This is evidence, not proof, that the last link holds.
+
 ### 7.5 Approaches ruled out by explicit test [negative results]
 
 Four natural routes were attempted and each fails for an identified, *measured* reason. Recording

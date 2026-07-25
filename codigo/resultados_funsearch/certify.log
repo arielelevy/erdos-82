@@ -1,2 +1,14 @@
 
 ##### n=21: buscando testigo con F=6 #####
+  arranque: F=8 C=17
+step    0 | curF=8 curC=17 | bestF=8 bestC=17 | T=1.98
+step   25 | curF=8 curC=8 | bestF=8 bestC=8 | T=1.54
+step   50 | curF=8 curC=2 | bestF=8 bestC=2 | T=1.20
+step   75 | curF=8 curC=4 | bestF=8 bestC=2 | T=0.93
+step  100 | curF=8 curC=1 | bestF=8 bestC=1 | T=1.10
+step  125 | curF=8 curC=2 | bestF=8 bestC=1 | T=0.85
+step  150 | curF=7 curC=12 | bestF=7 bestC=12 | T=0.66
+step  175 | curF=7 curC=8 | bestF=7 bestC=8 | T=0.52
+step  200 | curF=7 curC=6 | bestF=7 bestC=6 | T=0.40
+step  225 | curF=7 curC=4 | bestF=7 bestC=4 | T=0.31
+step  250 | curF=7 curC=3 | bestF=7 bestC=3 | T=0.24

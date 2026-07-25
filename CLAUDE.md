@@ -1,172 +1,165 @@
 # CLAUDE.md — Contexto del proyecto Erdős #82
 
-> Este archivo es leído automáticamente por Claude Code al inicio de cada sesión. Mantenelo actualizado con contexto operativo. Para detalle técnico completo ver `DOCUMENTO_MAESTRO.md`.
+> Este archivo lo lee Claude Code al inicio de cada sesión. Mantenerlo actualizado.
+> Detalle técnico completo: `documentos/writeup_crossover_attack_EN.md` (el entregable) y
+> `documentos/idea_crossover_modular.md` (desarrollo en español).
+> Repo: **https://github.com/arielelevy/erdos-82** (privado).
 
 ---
 
 ## Quién soy
 
-Ariel Levy, Senior AI Developer y Enterprise Architect, basado en Posadas, Argentina (UTC-3). Trabajo remoto. Background: 20+ años en BI y enterprise architecture, certificaciones Microsoft Data Analyst y Fabric Analytics Engineer. Foco actual: SmartBI y nuevos clientes (mi contrato con Octostar terminó el 20/04/2026).
+Ariel Levy, Senior AI Developer y Enterprise Architect, en Posadas, Argentina (UTC-3). Trabajo
+remoto. 20+ años en BI y enterprise architecture, certificaciones Microsoft Data Analyst y
+Fabric Analytics Engineer. En paralelo: SmartBI, nuevos clientes, y un libro sobre IA
+generativa en español.
 
-Comunico principalmente en español para contexto personal, español/inglés para trabajo técnico. Escribo un libro sobre IA generativa en español (versión Kindle terminada ~27/04/2026, esperando físicas para pulir).
+Comunico en español para contexto personal, español/inglés para lo técnico.
 
 ## Qué es este proyecto
 
-Trabajo sobre **Erdős Problem #82** (Erdős-Fajtlowicz-Staton, ~1980): probar que F(n)/log n → ∞, donde F(n) es el menor tamaño garantizado de subgrafo regular inducido en cualquier grafo de n vértices.
+**Erdős Problem #82** (Erdős–Fajtlowicz–Staton, ~1980): probar que `f(n)/log n → ∞`, donde
+`f(n)` es el mayor entero tal que todo grafo de n vértices contiene un subgrafo regular
+inducido en al menos `f(n)` vértices. Abierto desde hace ~70 años; la cota inferior sigue
+siendo la trivial de Ramsey.
 
-Es problema abierto desde hace 70 años. **No espero resolverlo solo**. Mi rol: contribución computacional. Claude actúa como mi matemático en este proyecto — confío en su juicio estructural.
+**Esto va por el logro.** No es un pasatiempo: es un ataque serio y sostenido, con el objetivo
+de contribuir matemática real y, si se puede, resolverlo. Claude es mi socio matemático en esto.
 
-**Importante sobre numeración**: durante una sesión inicial usé "#81" por error. La numeración correcta es **#82**. El #81 es problema distinto (sobre grafos cordales).
-
-## Estado actual del proyecto
-
-### Lo que está hecho
-
-**Resultados matemáticos** (probable folklore, articulación nueva en contexto de #82):
-- Teorema 1: F(G) ≥ c√(n log n) para triangle-free
-- Teorema 2: F(G) ≥ c_r · n^{1/(r-1)} (log n)^{(r-2)/(r-1)} para K_r-free, r fijo
-- Teorema 3: F(G_n)/log n → ∞ para K_{ω(n)+1}-free con ω = o(log n / log log n)
-- Reducción: la conjetura completa solo necesita atacarse en ω(G) ≥ Ω(log n / log log n)
-
-**Código computacional funcionando**:
-- ILP exacto (PuLP/CBC) para F(G), validado con Paley/Turán hasta n ≤ 30
-- Construcción Bollobás-AKS implementada
-- Datos n=50 a 200 en el modelo Bollobás-AKS
-
-**Direcciones evaluadas y descartadas** (con razón estructural):
-- DRC (Fox-Sudakov 2010) — requiere densidad alta
-- Containers asimétricos (MSS 2018) — restricciones locales
-- Sparse pseudorandom (CFZ 2014) — jumbledness
-- Janzer-Sudakov 2023 — da no-inducido
-- Combinatoria aditiva (Gowers/Tao) — dicotomía estructura/aleatoriedad
-- Espectrales — requieren regularidad/expansión previa
-
-Patrón identificado: las herramientas estándar **asumen estructura previa**. #82 prohíbe asumir estructura. Por eso no muerden.
-
-### Lo que falta
-
-**Direcciones pendientes de evaluación seria** (no evaluadas a fondo en el chat):
-1. KSSS 2023 (anticoncentración cuadrática) — la más prometedora
-2. ML/FunSearch para descubrir construcciones — **es el camino de esta sesión**
-3. Malliaris-Shelah (teoría de modelos)
-4. TDA / homología persistente
-5. Graph limits / geometría algebraica
-
-## Tarea actual: Camino 2 — FunSearch para Erdős #82
-
-### Decisión tomada
-
-Seguir Camino 2 (computacional) como camino principal. Camino 1 (matemático) lo trabajo con Claude — sin gating previo, exploración libre.
-
-### Plan en dos carriles (paralelos cuando se pueda)
-
-**Carril A — Computacional (FunSearch en Azure innerBI)**
-- A1: implementar FunSearch básico, primera corrida en Azure
-- A2: análisis, refinar, segunda corrida más larga
-- A3: si encuentra grafo extremal nuevo, documentar y postear
-
-**Carril B — Matemática nueva (tres candidatos de índice/herramienta nueva)**
-
-Tras evaluar 7 herramientas existentes y descartarlas con razón estructural identificable (DRC, containers, sparse pseudorandom, Janzer-Sudakov, comb. aditiva, espectrales, KSSS), el patrón es claro: ninguna mide F(G) directamente. Todas miden algo más fácil (densidad, mixing, dispersión escalar) y esperan correlación que en el régimen difícil no existe. Tres candidatos para herramienta nueva, en orden:
-
-- **B1: Pro-concentración / Reverse Littlewood-Offord** — dual de KSSS. KSSS muestra que e(G[U]) se dispersa; preguntamos cuándo el vector (deg_{G[U]}(v))_{v∈U} se concentra en el subespacio "todas iguales". Bajo costo de entrada, alta alineación estructural con el patrón de fracasos.
-- **B2: Polinomio enumerador de subgrafos regulares + Lorentzian polynomials** — geometría algebraica del polinomio P_G(z, w) = Σ z^|S| · w^[G[S] regular]. Apuesta a propiedades log-cóncavas (Brändén-Huh 2020) que darían F(G) ≥ Ω(log² n) gratis si valen.
-- **B3: Entropía de subgrafos regulares** — método de entropía (Kahn, Friedgut, Madiman-Tetali) aplicado a enumeración de subgrafos regulares. Por pigeonhole, entropía positiva ⇒ existencia.
-
-Trabajamos en orden, con verdict estructural por candidato (mismo formato que descartes anteriores).
-
-### Decisiones pendientes para arrancar
-
-Tres cosas que tengo que confirmar antes de que tenga sentido escribir el código:
-
-1. **Gurobi sí/no**. 5 minutos de registro académico en gurobi.com. Sin Gurobi, CBC se atasca en n≈80. Con Gurobi, llego cómodo a n=200.
-
-2. **$50 USD Azure confirmados**. F16 spot ≈ $0.30/hora, sobra para una semana de cómputo nocturno.
-
-3. **Objetivo concreto del experimento**:
-   - Recomendado: A2 = búsqueda evolutiva del extremal n=200 con Gurobi como evaluador
-   - Pregunta: ¿hay grafo n=200 con F(G) menor que el Bollobás-AKS conocido?
-   - Si encuentra → mejora el upper bound, contribución concreta
-
-### Arquitectura técnica esperada
-
-```
-Search loop (Python):
-  Population: 100 grafos n=200
-  Mutación: flip random de aristas
-  Crossover: combinación de bloques
-  Fitness: -F(G) calculado con Gurobi (time-limited)
-
-Infrastructure:
-  Azure VM F16 spot
-  Docker container con Python + Gurobi + dependencias
-  Output: JSON con dataset de grafos descubiertos + F(G) measured
-```
-
-## Reglas de este proyecto
-
-### Sobre la matemática
-
-- Explorar y experimentar sin gating. Yo decido sesión a sesión qué publicar y cuándo.
-- Si vamos a redactar algo bajo mi nombre (mail, post, paper), Claude me da resumen honesto del contenido antes de mandar.
-- **El comentario en erdosproblems.com/forum/thread/82 ya está posteado**. Si alguien responde técnicamente, Claude prepara draft de respuesta y la reviso antes de mandar.
-
-### Sobre el cómputo
-
-- **Soy autor legítimo del experimento computacional**. Eso es contribución mía concreta, igual que Dyson-McKay 2026.
-- Cuando llegue el momento de publicar resultados computacionales: declaración explícita de uso de IA en agradecimientos, estilo Alexeev-Mixon 2025.
-- Atribución al publicar: experimento computacional + análisis estructural realizados con asistencia de IA. Estilo Alexeev-Mixon 2025.
-
-### Sobre cómo trabajamos
-
-- **Honestidad técnica antes que entusiasmo**. Si una idea no funciona, decirlo claro. Si una herramienta no aplica, descartar con razón estructural identificable, no con suposiciones.
-- **Una decisión a la vez**. Si pido "atacá A, B y C en paralelo", parar y proponer hacer una a la vez bien.
-- **Patrón a evitar**: tipeo roto + decisiones cada minuto = señal de cansancio. Si lo notás, frenar con cuidado.
-
-## Estructura del proyecto
-
-```
-~/erdos82_proyecto/
-├── CLAUDE.md                         ← Este archivo (operativo)
-├── DOCUMENTO_MAESTRO.md              ← Contexto técnico completo
-├── explicacion_en_prosa.md           ← Versión accesible
-├── evaluacion_direcciones.md         ← 7 herramientas evaluadas
-├── cinco_direcciones_pendientes.md   ← 5 direcciones nuevas
-│
-├── documentos/
-│   ├── erdos82_partial_resolution.md
-│   ├── teorema3_incondicional.md
-│   ├── novelty_check.md
-│   └── roadmap.md
-│
-└── codigo/
-    ├── erdos82_core.py              ← Funciones base, generadores
-    ├── solver_ilp.py                ← F(G) exacto vía PuLP/CBC
-    ├── construcciones_extremales.py ← Bollobás-AKS y otros
-    ├── heuristica_v2.py             ← Búsqueda local (mediocre)
-    ├── experimento_final.py
-    ├── resultados_bollobas.md       ← Datos n=200
-    └── README.md
-```
-
-## Cómo arrancar una sesión nueva
-
-Cuando abrís Claude Code en este proyecto:
-
-1. **Leer este CLAUDE.md** (automático)
-2. **Si querés contexto técnico completo**: `cat DOCUMENTO_MAESTRO.md`
-3. **Estado del código**: `cd codigo && ls && cat README.md`
-4. **Decir explícitamente la tarea de la sesión**, ej:
-   - "Implementar FunSearch básico desde cero" (Semana 1)
-   - "Configurar Azure VM y Docker" (cuando confirmé $50)
-   - "Análisis de resultados de la corrida X"
-
-## Una nota personal
-
-Este proyecto vive en background mientras yo trabajo en cosas con retorno económico real (SmartBI, libro, contactos comerciales). No es prioridad #1 de mi vida. Por eso el ritmo es lento, intencionalmente.
-
-Si en alguna sesión noto que estoy invirtiendo más tiempo del razonable, parar y revisar prioridades.
+**Numeración**: es **#82**. (En una sesión inicial usé "#81" por error; #81 es otro problema.)
 
 ---
 
-**Última actualización**: 29 abril 2026, fin de sesión inicial en chat web. Próxima acción: bajar archivos del proyecto a `~/erdos82_proyecto/`, decidir Gurobi/Azure, arrancar Semana 1.
+## Estado actual — lo logrado
+
+### 1. Valores exactos nuevos, CERTIFICADOS
+`f(18) = f(19) = f(20) = 6`. McKay tenía exactos hasta n=17. Vía lema de monotonía (f es no
+decreciente) + testigos con F=6 verificados por ILP. Son tres términos nuevos de la secuencia.
+
+### 2. El marco del cruce modular
+`M_q(G)` = mayor subgrafo inducido con todos los grados ≡ mismo valor mod q.
+- **Criterio terminal** (demostrado): U q-modular con |U| ≤ q ⟹ G[U] regular.
+- **Corolario** (demostrado): `F(G) ≥ M_{q*}` con `q* = min{q : M_q ≤ q}` (el cruce).
+- Reduce #82 a acotar `M_q` por abajo hasta q grande.
+
+### 3. La base ES un teorema
+**Ferber–Krivelevich 2021** (arXiv:2009.05495): todo grafo sin aislados tiene un subgrafo
+inducido de tamaño ≥ n/10000 con todos los grados impares ⟹ **`M₂(G) = Ω(n)`**, incondicional,
+worst-case, sin asumir estructura. Cruza el muro de las 13 herramientas descartadas.
+
+### 4. ★ Conjetura de Densidad Modular (MD)
+`M_q(G) ≥ c·n/q` para todo G y todo q.
+- Su caso **q=2 es exactamente FK** ⟹ MD generaliza un teorema probado.
+- **Implica `f(n) = n^{1/2±o(1)}`** ⟹ iguala la cota de AKS ⟹ resolvería #82 salvo polylog.
+- El umbral real es mucho más débil: **cualquier decaimiento sub-exponencial en q alcanza**.
+- Verificada: peor c=1.45 en extremales (ILP), c=1.8 en familia estructurada hasta n=53.248.
+  (Ojo: c=1 es demasiado agresivo — n/q es el umbral del primer momento.)
+
+### 5. L1 afilado: "generalizar Gallai a mod 4"
+Leyendo la prueba real de FK, sus dos motores son **el Teorema de Gallai** (partición en dos
+partes ambas de grados pares; hecho de álgebra lineal F₂) y el **truco de paridad aleatoria**
+(`Pr[grado impar en D' aleatorio] = ½`). El truco aleatorio **sí generaliza** a mod 4
+(Bin(d,½) mod 4 → uniforme exponencialmente). Entonces el crux es:
+
+> **Gallai mod 4**: ¿todo grafo tiene un subgrafo inducido en Ω(n) vértices con todos los
+> grados ≡ 0 mod 4?
+
+Ese es el único eslabón faltante, y es un enunciado clásico, elemental y autocontenido.
+
+### 6. Otros ladrillos demostrados
+- **Prop A**: `M_q(G) = M_q(Ḡ)` ⟹ WLOG densidad ≤ ½.
+- **Prop B**: MD vale COMPLETA (todo q=2^k) para blow-ups, vía FK. Diagnóstico: la
+  multiplicidad (twins) vuelve fácil mod-2^k ⟹ los casos duros son los **twin-free**.
+- **Lema 7.1**: absorción por vecinos privados (≥3 privados por malo ⟹ cualquier objetivo mod 4).
+- **Lema 7.2**: criterio de rango vía sumas de Gauss F₂ (más débil que 7.1: solo pide ~4k
+  vecinos en el absorbedor).
+- **Diccionario**: `f(n) ≥ n^{1/(1+log₂C)}` con C = factor de pérdida por nivel diádico.
+  AKS fuerza C≥2; C=√2 reproduce el n^{2/3} de KSW en grafos aleatorios (calibración correcta).
+
+### 7. Método computacional validado
+Solver ILP exacto (124/124 vs fuerza bruta). Pipeline `gap_closer` (energía con gradiente:
+minimiza (F, #testigos)) + `polish` (tunneling) que **alcanza el óptimo verdadero** —
+reprodujo f(16)=5 y f(17)=6 (3/3 trials), donde el recocido ingenuo se estancaba +1 arriba.
+
+---
+
+## Rutas descartadas (con razón medida — no repetirlas)
+
+**13 herramientas clásicas** (DRC, containers, sparse pseudorandom, Janzer–Sudakov,
+comb. aditiva, espectrales, Malliaris–Shelah, Lorentzian, entropía, KSSS, TDA, graphons,
+near-regular AKS): todas asumen estructura que los extremales no tienen, o su output no se
+traduce a existencia de subgrafo regular. Ver `nota_structural_intractability_draft_v0.md`.
+
+**Cuatro ataques a L1, cada uno muerto por medición:**
+1. Trabajar sobre F_p (p primo, cuerpo) → el indicador 0/1 es gratis en F₂ pero no en F_p.
+2. Leer el acarreo como grado de hipergrafo → **circular** (`Q_v = C(s,2)` está determinado por
+   el grado; no es estadística independiente).
+3. Surrogate global `(A+I)x=0` + `Q_v=0 ∀v` → 0 soluciones en enumeración exhaustiva; y
+   `ker(A+I)` es trivial en 44% de los grafos, así que no reproduce ni el caso q=2.
+4. Borrado iterativo greedy → colapsa a O(1); off by n incluso en mod 2.
+
+**Grafos simétricos son inútiles**: los 256 circulantes de n=16 dan todos F=16 (vértice-
+transitivo ⟹ regular). Los extremales son irregulares y sin simetría.
+
+---
+
+## Reglas de trabajo
+
+### Sobre la matemática
+- **Rigor antes que envión.** Toda idea se testea con código antes de creerla. Los cuatro
+  ataques fallidos se detectaron así — eso es el activo, no un accidente.
+- **Verificar siempre lo que devuelve un ILP con límite de tiempo**: si corta, puede entregar la
+  relajación (variables enteras fraccionarias) y dar valores imposibles. Chequear la propiedad
+  del conjunto devuelto, y usar pisos válidos (un conjunto independiente da `M_q ≥ α`).
+  Una búsqueda que minimiza explotará cualquier fallo del solver.
+- Etiquetar todo como **Probado / Reducción / Abierto / Condicional**. No mezclar.
+- Si vamos a mandar algo bajo mi nombre (mail, post, paper), Claude me da resumen antes.
+- El comentario en erdosproblems.com/forum/thread/82 ya está posteado.
+
+### Sobre cómo trabajamos
+- **Una decisión a la vez.** Si pido "atacá A, B y C en paralelo", parar y proponer una bien.
+- **No usar la palabra "honesto"** ni sus variantes en textos ni en respuestas. Decir la cosa.
+- No mencionar errores ya arreglados como advertencias; arreglar el código y seguir.
+- Correr experimentos largos con `nohup` y **guardado incremental**.
+
+### Sobre atribución
+Soy autor legítimo del experimento computacional. Al publicar: declaración explícita de uso de
+IA en agradecimientos, estilo Alexeev–Mixon 2025.
+
+---
+
+## Próximos pasos (en orden de valor)
+
+**Decisión tomada: lo intentamos nosotros primero.** No contactar a Ferber, Krivelevich ni a
+nadie externo por ahora — el writeup queda listo pero en el cajón hasta que yo lo diga.
+
+1. **Atacar Gallai mod 4** — el único eslabón faltante. Ruta concreta: entender la prueba F₂ de
+   Gallai (es álgebra lineal, elemental, ~1 página) y ver dónde exactamente se rompe su
+   argumento de rango en Z/4 (que no es cuerpo). Si el punto de ruptura es aislable, ahí está
+   la pelea.
+2. **Certificar más valores de f(n)**: buscar testigos con F=6 en n=21,22,23 (por monotonía,
+   hallar uno certifica el valor). Localizar dónde salta 6→7 y 7→8 extiende la tabla de McKay.
+   Es matemática nueva y barata.
+3. **Gurobi** (registro académico, gratis): desbloquea n=100–200 y vuelve concluyente la
+   medición del factor C.
+4. Mantener el writeup actualizado y listo para circular — para cuando yo decida.
+
+## Estructura
+
+```
+README.md                  ← Documentación completa en español
+CLAUDE.md                  ← Este archivo (operativo)
+documentos/
+  writeup_crossover_attack_EN.md   ← ★ el entregable, para circular
+  idea_crossover_modular.md        ← desarrollo del ataque (ES)
+  nota_structural_intractability_draft_v0.md  ← las 13 herramientas
+  resultados_funsearch_v1.md       ← resultados computacionales
+codigo/                    ← solver, pipeline, escalera modular, experimentos
+codigo/resultados_funsearch/  ← todos los datos (JSON + logs)
+```
+
+---
+
+**Nota de sostenibilidad**: esto es una maratón, no un sprint — el problema lleva 70 años y va a
+seguir ahí. El ritmo sostenido gana; las sesiones a las 3 AM no. Cuidar salud, pareja y el
+trabajo que paga las cuentas es parte de la estrategia para llegar, no una distracción de ella.

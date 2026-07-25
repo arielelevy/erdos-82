@@ -39,7 +39,12 @@ def compute_Mq(G, q, time_limit=20.0):
     """
     n = G.shape[0]
     M = n
-    best = 0
+    # Piso SIEMPRE válido: un conjunto independiente tiene todos los grados 0 ≡ 0 (mod q),
+    # así que M_q >= alpha(G) >= 1. Sin este piso, un ILP que no logra verificar nada
+    # devolvería 0 — valor imposible que además una búsqueda adversarial explotaría
+    # (minimizaría el fallo del solver en vez de M_q).
+    from erdos82_core import greedy_independent
+    best = max(1, greedy_independent(G))
     for c in range(q):
         prob = pulp.LpProblem("Mq", pulp.LpMaximize)
         x = [pulp.LpVariable(f"x_{v}", cat="Binary") for v in range(n)]

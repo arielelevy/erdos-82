@@ -790,10 +790,49 @@ verification, not new ideas:
    $|X_i|\ge c|V\setminus V_i|$ survives when each step consumes four vertices and the escape is
    $d^{1-o(1)}$ rather than proportional.
 3. **The induction beyond $q=4$.** L1 gives mod-2 $\to$ mod-4; MD needs every level, i.e. the same
-   argument iterated up the $2$-adic tower with the losses controlled.
+   argument iterated up the $2$-adic tower with the losses controlled. *(The accumulation is
+   computed in §7.8 below; the per-level construction is what remains to be written.)*
 
 Each of these is a calculation of the kind [FK] performs, not a missing concept — which is a very
 different situation from where this note began.
+
+### 7.8 Accumulation up the tower: the losses are affordable, but only just
+
+Two losses occur per level $2^k\to2^{k+1}$:
+- **Residue selection.** A degree already $\equiv c \pmod{2^k}$ is one of two values mod $2^{k+1}$
+  ($c$ or $c+2^k$), so keeping the right class costs a factor $2$ — *independent of $k$*.
+- **Escape.** In a $C$-Ramsey host $\alpha(G)=O(\log n)$, so in §7.7 one has $s=O(\log n)$ and
+  $m=R(4,s{+}1)=O(\log^3 n)$, giving $K_4\ge(d/m)^4$ and
+  $$\text{escape}\;\ge\;\frac{4K_4}{T_3}\;\ge\;\frac{c\,d}{\log^{12} n}.$$
+  So the loss is **polylogarithmic in $n$**, not $d^{o(1)}$ in a vague sense.
+
+Write $L=2c^{-1}\log^{12}n$ for the per-level factor. Then $M_q\ge n/L^{\log_2 q}$, and the crossover
+$M_q=q$ gives
+$$\log q^\*=\frac{\log n}{1+\log_2 L}=\Theta\!\Bigl(\frac{\log n}{\log\log n}\Bigr),
+\qquad\text{i.e.}\qquad q^\*=n^{\Theta(1/\log\log n)} .$$
+Since $\log q^\*/\log\log n=\Theta\bigl(\log n/(\log\log n)^2\bigr)\to\infty$, we get
+$q^\*/\log n\to\infty$: **the conjecture would follow, with the quasi-polynomial bound
+$f(n)\ge n^{\Theta(1/\log\log n)}$** — far short of the $\sqrt n$ of sharp MD, but far beyond
+$\log n$.
+
+**Where the threshold actually lies.** Evaluating $\log q^\*=\log n/(1+\log_2 L)$ for different
+per-level losses:
+
+| per-level loss $L$ | $1+\log_2L$ | $\log q^\*$ | verdict |
+|---|---|---|---|
+| $\log^a n$ (polylog) | $O(\log\log n)$ | $\Theta(\log n/\log\log n)$ | **wins**: $q^\*=n^{\Theta(1/\log\log n)}$ |
+| $2^{(\log n)^b},\ b<1$ | $\Theta((\log n)^b)$ | $\Theta((\log n)^{1-b})$ | wins for $b<1$ |
+| $n^{\varepsilon}$ | $\Theta(\varepsilon\log n)$ | $\Theta(1/\varepsilon)=O(1)$ | **loses**: $q^\*=O(1)$ |
+
+So the real threshold is a *quasi-polynomial* per-level loss, and the Ramsey derivation lands
+comfortably on the good side — but a loss of $n^{\varepsilon}$ for any fixed $\varepsilon>0$ would
+destroy the argument entirely. This is the sharpest quantitative constraint in the programme, and it
+is why §7.7 needed $m=O(\log^3 n)$ rather than a generic $d^{o(1)}$.
+
+**Quantitative caveat.** The conclusion is asymptotic with an enormous threshold: with
+$L=2\log^{12}n$ the ratio $q^\*/\log n$ only exceeds $1$ around $n\approx10^{320}$ (values
+$0.043,0.034,0.040,0.093,0.77,66$ for $n=10^{20},\dots,10^{640}$). Legitimate for a conjecture about
+limits, but of no numerical content.
 
 ### 7.5 Approaches ruled out by explicit test [negative results]
 

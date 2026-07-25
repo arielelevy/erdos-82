@@ -65,3 +65,15 @@ step  225 | curF=7 curC=8 | bestF=7 bestC=8 | T=0.47
 step  250 | curF=7 curC=6 | bestF=7 bestC=6 | T=0.37
 step  275 | curF=7 curC=6 | bestF=7 bestC=6 | T=0.29
   trial 0: gap=8 -> polish=7
+  arranque: F=8 C=30
+step    0 | curF=8 curC=30 | bestF=8 bestC=30 | T=1.98
+step   25 | curF=8 curC=6 | bestF=8 bestC=6 | T=1.54
+step   50 | curF=8 curC=6 | bestF=8 bestC=3 | T=1.20
+step   75 | curF=7 curC=22 | bestF=7 bestC=22 | T=0.93
+step  100 | curF=7 curC=21 | bestF=7 bestC=20 | T=0.72
+step  125 | curF=7 curC=2 | bestF=7 bestC=2 | T=0.56
+  step 149: F=6 C=266
+  *** F=6 <= objetivo 6 en step 149 ***
+  trial 1: gap=8 -> polish=6
+==> n=23: mejor F=6 | VERIFICADO F=6
+    *** f(23) = 6 CERTIFICADO (>= por monotonia, <= por este testigo) ***

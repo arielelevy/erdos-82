@@ -562,6 +562,29 @@ $U$, not degree-1 in $G$, so it is not excluded in Ramsey-type hosts; the model 
 pendants only for cleanliness.) **Establishing that large $|L|$ forces a 3-private-neighbour
 system with expansion is the remaining step of gap (ii).**
 
+**A dichotomy that supplies the structure.** [FK]'s Theorem 3 grows the matching by a process:
+$X_i=N(U_i)\setminus(W_i\cup N(W_i))$, $V_i=V\setminus N(U_i\cup W_i)$, run while $|V_i|\ge n/2$,
+maintaining $|X_i|\ge|V\setminus V_i|/40$, with three exits ($|X_i|$ large $\to$ Lem 2.3; many
+isolated vertices $\to$ Lem 2.2; $|L|$ small $\to$ Lem 2.5). Crucially $V_i$ vertices have **no**
+neighbours among covered vertices, so to grow a *$3$-star* at $u\in V_i$ it suffices that
+$N(u)\cap V_i$ contain **three pairwise non-adjacent** vertices — then each of the three has $u$
+as its only covered neighbour, exactly the private-toggle hypothesis of Lemma 7.1.
+
+So either some $u$ has three independent neighbours — and the $3$-star process runs — or
+$\alpha(G[N(u)])\le2$ for every $u$. In the latter case $\overline{G[N(u)]}$ is triangle-free, so
+by Ramsey $\omega(G[N(u)])=\Omega(\sqrt{d(u)})$, giving a clique of order $\Omega(\sqrt{\Delta})$;
+and **cliques settle mod 4 for free**: a clique of order $k$ has all degrees $k-1$, so keeping
+$k\equiv1\pmod4$ vertices gives all degrees $\equiv0\pmod4$.
+
+*Measured:* the structure is not merely present but abundant — in $G(30,\frac12)$, $G(40,\frac12)$,
+$G(30,0.8)$ and Paley$(29)$, Paley$(37)$, **every** vertex has three independent neighbours.
+
+What remains for gap (ii) is therefore quantitative rather than structural: rerun [FK]'s process
+adding a vertex plus three private neighbours per step (consuming $4$ vertices instead of $2$) and
+check the invariant $|X_i|\ge c|V\setminus V_i|$ survives with a worse constant. Constants are
+irrelevant to linearity, so this is bookkeeping of the kind [FK] already carries out — not a new
+idea.
+
 ### 7.5 Approaches ruled out by explicit test [negative results]
 
 Four natural routes were attempted and each fails for an identified, *measured* reason. Recording

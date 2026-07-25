@@ -51,3 +51,8 @@ step  275 | curF=7 curC=2 | bestF=7 bestC=2 | T=0.19
     *** f(22) = 6 CERTIFICADO (>= por monotonia, <= por este testigo) ***
 
 ##### n=23: buscando testigo con F=6 #####
+  arranque: F=8 C=43
+step    0 | curF=8 curC=36 | bestF=8 bestC=36 | T=1.98
+step   25 | curF=8 curC=5 | bestF=8 bestC=5 | T=1.54
+step   50 | curF=8 curC=4 | bestF=8 bestC=2 | T=1.20
+step   75 | curF=8 curC=1 | bestF=8 bestC=1 | T=1.41

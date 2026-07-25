@@ -783,9 +783,26 @@ form as well ($\approx0.17$ on Paley), but only $d^{1-o(1)}$ is *derived*.
 discharged: JW$''$ (weakened) is a consequence of classical Ramsey bounds plus the averaging
 identity. The chain is nevertheless **not** a proof of #82. What remains is written-out
 verification, not new ideas:
-1. **Gap (i) quantitative.** Proposition C must be carried from exact twins to the near-twin
-   clusters of [FK, Lem 2.5]; the mechanism and its robustness are verified, the estimates are not
-   written.
+1. **Gap (i) — a genuine gap, not bookkeeping (corrected).** Carrying Proposition C from exact
+   twins to the near-twin clusters of [FK, Lem 2.5] does **not** reduce to estimates. Two attempts
+   and why each fails:
+   - *Discard the defective pairs.* With exact twins every chosen pair contributes $0$ or $2$ to each
+     degree; a near-twin pair can contribute $1$, and writing
+     $\deg_U(v)=2e_v+t_v$ the defect $t_v$ must be controlled. Each noise edge spoils $O(1)$ pairs
+     (measured: $\approx1$–$2$ spoiled pairs per flip), so discarding costs $O(\text{noise})$ — fine
+     for $O(1)$ noise, but in [FK, Lem 2.5] the noise inside a cluster is *proportional*
+     ($|N(u)\triangle N(w)|\le3\beta|N(u)\cap N(w)|$, i.e. $\Theta(\beta nd)$ edges), so the discard
+     costs $\gg n$. **Fails.**
+   - *Use a clique inside the cluster.* [FK] shows each $U_i$ has a vertex of degree
+     $\ge0.9|R_i|$, so $U_i$ is a near-clique, and a clique of order $k\equiv1\ (4)$ would settle
+     mod 4. But a near-clique missing a *fixed fraction* of its edges has no proportional clique:
+     measured $\omega/s=0.60,0.50,0.35,0.21$ for $s=20,40,80,160$ at $10\%$ missing — decaying.
+     So this yields $o(s)$ per cluster. **Fails.**
+
+   What is actually needed is a mod-4 analogue of [FK, Lem 2.1] ($f_o(G)\ge\Delta(G)/2$), whose proof
+   applies **Gallai to a neighbourhood** — which at mod 4 is circular, since Gallai mod 4 is the
+   statement being proved. **This circularity is unresolved and is the most serious gap in the
+   programme.**
 2. **Gap (ii) bookkeeping.** [FK]'s process must be rerun with $3$-stars, checking the invariant
    $|X_i|\ge c|V\setminus V_i|$ survives when each step consumes four vertices and the escape is
    $d^{1-o(1)}$ rather than proportional.
@@ -793,8 +810,11 @@ verification, not new ideas:
    argument iterated up the $2$-adic tower with the losses controlled. *(The accumulation is
    computed in §7.8 below; the per-level construction is what remains to be written.)*
 
-Each of these is a calculation of the kind [FK] performs, not a missing concept — which is a very
-different situation from where this note began.
+**Revised assessment.** Item 3 is done (§7.8). Item 2 is plausibly bookkeeping: the mechanism is
+verified and the structure is now derived (§7.7), leaving the invariant recomputation. Item 1 is
+**not** bookkeeping — it carries an unresolved circularity (a mod-4 analogue of [FK, Lem 2.1] would
+itself require Gallai mod 4). So the programme has one genuine conceptual gap remaining, in the
+small-$|L|$ branch, and an earlier draft of this note understated it.
 
 ### 7.8 Accumulation up the tower: the losses are affordable, but only just
 

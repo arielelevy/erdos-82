@@ -751,9 +751,49 @@ the actual escape. The $K_4$ density is itself stable, $K_4(K)/d^4\approx3\cdot1
 with $K_4=\Omega(d^4)$. (For Paley(13), Paley(17) the bound is vacuous because $\omega(K)=3$ leaves
 no $K_4$ at all — a small-$d$ artefact: in the Ramsey regime $\omega(K)=\alpha(H)\to\infty$.)
 
-**Status of the chain.** Every link is now either proved or reduced to a statement in an established
-area: the last one, JW$''$, follows from $K_4(K)=\Omega(d^4)$ for Ramsey $K$ — a Ramsey–Turán
-counting question, with the averaging identity supplying the bridge.
+### 7.7 The $K_4$ count closes, via classical Ramsey numbers [Derivation]
+
+The required $K_4$ count does not need Ramsey–Turán machinery — plain Ramsey numbers suffice.
+
+**Step 1.** If $K$ is $K_4$-free with $\alpha(K)\le s$, then by definition of the Ramsey number
+$d<R(4,s+1)$. Since $R(4,t)=O(t^3)$, this gives $d=O(s^3)$, i.e. $s=\Omega(d^{1/3})$.
+
+**Step 2.** Hence a host with $\alpha(K)\le d^{o(1)}\ll d^{1/3}$ **cannot be $K_4$-free**. More: since
+$\alpha$ is monotone under taking subsets, *every* subset of size $m\ge R(4,s+1)=O(s^3)=d^{o(1)}$
+already contains a $K_4$.
+
+**Step 3 (counting).** Each $K_4$ lies in exactly $\binom{d-4}{m-4}$ subsets of size $m$, and every
+such subset contains at least one, so
+$$K_4(K)\;\ge\;\frac{\binom{d}{m}}{\binom{d-4}{m-4}}\;=\;\frac{d(d-1)(d-2)(d-3)}{m(m-1)(m-2)(m-3)}\;\approx\;\Bigl(\frac dm\Bigr)^{4}\;=\;d^{4-o(1)} .$$
+
+**Step 4 (averaging, §7.6).** Therefore some triangle of $K$ has at least
+$4K_4(K)/T_3(K)\ge 4d^{4-o(1)}/(d^3/6)=d^{1-o(1)}$ common neighbours:
+$$\textbf{escape}\;\ge\;d^{1-o(1)}.$$
+
+*(Consistency check: all $K_4$-free graphs tested have $\alpha$ far above $d^{1/3}$ —
+$\alpha/d^{1/3}=1.75,2.77,2.29,3.22$ for triangle factors $t=4,8$ and Turán $T(18,3),T(30,3)$.)*
+
+So JW$''$ holds in the slightly weakened form escape $\ge d^{1-o(1)}$ rather than $\beta'd$ — and
+**that weakening is affordable**: by the threshold analysis of §8ter(f) the programme tolerates
+losses far larger than $n^{o(1)}$ (anything sub-exponential in $q$ suffices), so an $n^{o(1)}$ factor
+does not endanger the polynomial conclusion. The numerics are consistent with the stronger constant
+form as well ($\approx0.17$ on Paley), but only $d^{1-o(1)}$ is *derived*.
+
+**Status of the chain — what is closed and what is not.** With §7.7 the last *conjectural* link is
+discharged: JW$''$ (weakened) is a consequence of classical Ramsey bounds plus the averaging
+identity. The chain is nevertheless **not** a proof of #82. What remains is written-out
+verification, not new ideas:
+1. **Gap (i) quantitative.** Proposition C must be carried from exact twins to the near-twin
+   clusters of [FK, Lem 2.5]; the mechanism and its robustness are verified, the estimates are not
+   written.
+2. **Gap (ii) bookkeeping.** [FK]'s process must be rerun with $3$-stars, checking the invariant
+   $|X_i|\ge c|V\setminus V_i|$ survives when each step consumes four vertices and the escape is
+   $d^{1-o(1)}$ rather than proportional.
+3. **The induction beyond $q=4$.** L1 gives mod-2 $\to$ mod-4; MD needs every level, i.e. the same
+   argument iterated up the $2$-adic tower with the losses controlled.
+
+Each of these is a calculation of the kind [FK] performs, not a missing concept — which is a very
+different situation from where this note began.
 
 ### 7.5 Approaches ruled out by explicit test [negative results]
 

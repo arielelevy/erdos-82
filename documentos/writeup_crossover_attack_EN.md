@@ -720,6 +720,41 @@ It is a statement about independent triples in a Ramsey graph — **markedly mor
 anything upstream of it in the chain**, with a predicted constant and no numerical evidence against
 it.
 
+### 7.6 A proof strategy for JW$''$: averaging reduces it to a $K_4$ count
+
+Work in $K=\overline H$, where the escape set of an independent triple of $H$ is the common
+neighbourhood in $K$ of the corresponding triangle. Counting pairs (triangle, common neighbour) —
+each $K_4$ contributes exactly four — gives the identity
+$$\sum_{\text{triangles } xyz \text{ of } K}\bigl|N(x)\cap N(y)\cap N(z)\bigr| \;=\; 4\,K_4(K),$$
+hence the **average** common neighbourhood over triangles is $4K_4(K)/T_3(K)$, and some triangle
+attains at least the average. Since trivially $T_3(K)\le d^3/6$:
+$$\boxed{\;K_4(K)=\Omega(d^4)\ \Longrightarrow\ \text{some triangle has } \Omega(d) \text{ common neighbours}\ \Longrightarrow\ \text{JW}''.\;}$$
+
+So JW$''$ reduces to a **counting statement**: does a Ramsey graph $K$ (i.e. $\alpha(K),\omega(K)\le
+d^{o(1)}$) contain $\Omega(d^4)$ copies of $K_4$? This is squarely a **Ramsey–Turán** question, a
+developed area: graphs with small independence number and density above the Ramsey–Turán threshold
+are forced to contain $K_4$, and supersaturation upgrades one copy to many. Note plain density does
+*not* suffice — the Turán density of $K_4$ is $2/3$ — which is exactly why the small-$\alpha$
+hypothesis is doing the work.
+
+**Numerical check of the averaging bound** (it is a guaranteed lower bound on the max escape):
+
+| $H$ | $d$ | $T_3(K)$ | $K_4(K)$ | $4K_4/T_3$ | $/d$ | measured max escape$/d$ |
+|---|---|---|---|---|---|---|
+| Paley(29) | 29 | 406 | 203 | 2.00 | 0.069 | 0.172 |
+| Paley(37) | 37 | 888 | 555 | 2.50 | 0.068 | 0.189 |
+| $G(20,\frac12)$ | 20 | 104 | 45 | 1.73 | 0.087 | 0.400 |
+| $G(30,\frac12)$ | 30 | 500 | 425 | 3.40 | 0.113 | 0.333 |
+
+The bound stabilises at $\approx0.07d$, comfortably $\Omega(d)$ and (as expected for a bound) below
+the actual escape. The $K_4$ density is itself stable, $K_4(K)/d^4\approx3\cdot10^{-4}$, consistent
+with $K_4=\Omega(d^4)$. (For Paley(13), Paley(17) the bound is vacuous because $\omega(K)=3$ leaves
+no $K_4$ at all — a small-$d$ artefact: in the Ramsey regime $\omega(K)=\alpha(H)\to\infty$.)
+
+**Status of the chain.** Every link is now either proved or reduced to a statement in an established
+area: the last one, JW$''$, follows from $K_4(K)=\Omega(d^4)$ for Ramsey $K$ — a Ramsey–Turán
+counting question, with the averaging identity supplying the bridge.
+
 ### 7.5 Approaches ruled out by explicit test [negative results]
 
 Four natural routes were attempted and each fails for an identified, *measured* reason. Recording

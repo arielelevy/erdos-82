@@ -81,6 +81,16 @@ Aplicar la dicotomia exacta de Ferber-Krivelevich y escribir por separado las do
    producen la perdida polilogaritmica.
 2. Rama `|L|` chica: encontrar un subconjunto mod-4 grande en los clusters casi-gemelos.
 
+Para cada cluster casi-clique `C`, pasar al grafo de defectos `H=complemento(G[C])`. Para todo
+`S` incluido en `C` y todo `v` en `S`,
+
+`deg_{G[S]}(v)=|S|-1-deg_{H[S]}(v)`.
+
+El termino `|S|-1` es comun, luego `G[S]` es 4-modular si y solo si `H[S]` es 4-modular. La
+pregunta local se convierte en entender la estructura adicional que FK impone sobre `H`, mas
+alla de una cota de grado maximo. Un matching, un ciclo o un grafo disperso pueden tener rango
+lineal; por tanto `casi-clique` no implica por si solo `rango bajo`.
+
 ### Fase 3: seleccion conjunta en la rama casi-gemela
 
 1. Completar la verificacion independiente HiGHS/CBC/Z3 del contraejemplo candidato con `P`
@@ -90,6 +100,15 @@ Aplicar la dicotomia exacta de Ferber-Krivelevich y escribir por separado las do
    complemento.
 3. Buscar la hipotesis estructural minima que elimina los contraejemplos. Cada formulacion debe
    sobrevivir busqueda adversarial antes de intentar su demostracion.
+
+El CSP exacto usa variables `x_v` en `{0,1}` y un residuo comun `c`:
+
+`x_v=1  =>  sum_{u en N_H(v)} x_u = c (mod 4)`.
+
+El objetivo adicional es `sum_v x_v >= m/polylog(n)`. No es un sistema fijo de ecuaciones para
+todos los vertices: el soporte de `x` decide cuales restricciones estan activas. Al descomponer el
+grado como `L_v(x)+2Q_v(x)`, el factor de activacion `x_v` conserva la autorreferencia y puede
+elevar el grado algebraico; no debe desaparecer en la formulacion teorica.
 
 ### Fase 4: dicotomia rango-estructura
 
@@ -117,6 +136,17 @@ Esta dicotomia es por ahora una arquitectura, no un lema. Sus dos riesgos princi
 - El rango bajo de una combinacion de formas cuadraticas no implica automaticamente clases de
   gemelos. Hace falta un teorema inverso que convierta rango bajo en pocos patrones vecinales,
   un cociente controlable o multiplicidades aprovechables.
+
+Para rango alto, la salida correcta es un conteo positivo en una rebanada de Hamming
+`|x|=r`, idealmente `r` cercano a `m/2` o al menos `m/polylog(n)`. Las herramientas candidatas
+son Fourier sobre la rebanada, polinomios de Krawtchouk, comparacion Bernoulli-hipergeometrica o
+un segundo momento de soluciones de peso fijo.
+
+Para rango bajo, no exigir inmediatamente gemelos exactos. Una salida inversa suficiente seria:
+despues de eliminar una fraccion controlada quedan pocos patrones de vecindarios, dimension baja
+del espacio generado por las filas, neighborhood diversity acotada, un cociente pequeno o un
+blow-up aproximado. A partir de ahi, la cadena deseada es
+`cociente -> Gallai -> multiplicidad -> absorcion de defectos`.
 
 ### Fase 5: protocolo computacional para cada lema
 
@@ -151,6 +181,15 @@ Extraer linea por linea las hipotesis, construcciones intermedias y salida exact
 Ferber-Krivelevich. A partir de esa estructura completa, formular el lema minimo `2->4` necesario
 para sus clusters. No iniciar otra busqueda teorica hasta saber exactamente que entrega FK y que
 conclusion de rango-estructura bastaria para cerrar esa rama.
+
+La extraccion debe producir una tabla con: tamano de cluster, fraccion cubierta, aristas entre
+clusters, grado interno minimo, diferencia simetrica de vecindarios, si esas vecindades son
+internas o globales, dependencia en `beta` y posibilidad de tomar `beta=beta(n)`. El resultado de
+esa lectura decide la ruta:
+
+1. Si FK entrega pocos tipos vecinales o estructura de cociente, continuar con rango-estructura.
+2. Si solo entrega un grafo de defectos arbitrario de grado pequeno, reconsiderar la rama y buscar
+   anticoncentracion global o una descomposicion distinta.
 
 ## 4. Objetivo computacional independiente
 

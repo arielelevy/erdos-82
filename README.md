@@ -351,19 +351,31 @@ M₄(G) ≥ n/polylog(n).
 Plan de trabajo, en orden:
 
 1. **Extraer el Lema 2.5 de FK línea por línea.** Registrar todas las hipótesis y toda la
-   estructura de sus clusters; `Δ(complemento)≤0.15n` es un sustituto demasiado débil.
+   estructura de sus clusters: tamaño, fracción cubierta, aristas entre clusters, grado interno,
+   diferencia simétrica de vecindarios y dependencia en `β`. Hay que determinar si la cercanía
+   vecinal es interna, externa o global; `Δ(complemento)≤0.15n` es un sustituto demasiado débil.
 2. **Cerrar la auditoría del contraejemplo candidato.** Exigir coincidencia independiente de
    HiGHS, CBC y Z3; si se confirma, guardar matriz, semilla y hash.
 3. **Elegir núcleo y absorbedor conjuntamente.** Abandonar el lema falso o demasiado fuerte
    “todo `P` fijado se extiende”. Buscar directamente `P,R` con `G[P∪R]` 4-modular y
    `|P∪R|≥|cluster|/polylog(n)`.
 4. **Atacar una dicotomía rango-estructura.** Escribir
-   `deg_U(v) mod 4 = L_v(x)+2Q_v(x)` y separar:
+   `x_v=1 ⇒ deg_U(v)≡c (mod 4)`. El factor `x_v` es la autorreferencia y no debe omitirse.
+   Después escribir el segundo bit como `L_v(x)+2Q_v(x)` y separar:
    rango cuadrático alto, tratado por Fourier/sumas de Gauss con control del tamaño de `U`; o
    rango bajo, convertido mediante un teorema inverso en casi-gemelos, cociente o multiplicidad.
+   En rango alto hay que contar soluciones en una rebanada de Hamming, no sólo probar que existe
+   alguna. En rango bajo, el primer objetivo es obtener pocos patrones vecinales tras eliminar
+   una fracción controlada, no saltar directamente a gemelos exactos.
 5. **Ensamblar las dos ramas de FK.** La rama `|L|` grande debe conservar la pérdida
    polilogarítmica; la rama `|L|` chica debe aportar el nuevo lema conjunto.
 6. **Generalizar sólo después.** Una vez probado `2→4`, estudiar uniformidad `q→2q`; no antes.
+
+Normalización local clave: si `C` es un cluster casi-clique y `H=Ḡ[C]` es su grafo de defectos,
+entonces para `S⊆C` se tiene
+`deg_{G[S]}(v)=|S|-1-deg_{H[S]}(v)`. Por tanto `G[S]` es 4-modular si y sólo si `H[S]` es
+4-modular. La pregunta decisiva es qué estructura adicional entrega FK sobre `H`; un grafo
+disperso puede tener rango lineal, así que “casi-clique” por sí solo no implica rango bajo.
 
 En paralelo, pero como objetivo independiente, `extend_rge7.py` intenta encontrar un grafo en
 `R_{≥7}(30)` y mejorar `N_{≥7}≥30` a `N_{≥7}≥31`. Sería un resultado computacional publicable,

@@ -1,0 +1,49 @@
+========================================================================
+1) SOLVER: f_ilp == f_exact (fuerza bruta)
+  [PASA] f_ilp coincide con fuerza bruta  (9/9)
+
+2) CRITERIO TERMINAL: U q-modular con |U| <= q  =>  G[U] regular
+  [PASA] criterio terminal  (83 casos q-modulares, 0 fallas)
+
+3) PROP A: q-modularidad invariante bajo complemento
+  [PASA] M_q(G) = M_q(complemento)  (800 chequeos)
+
+4) IDENTIDAD 5.1: s mod 4 = 2*Q + L
+  [PASA] identidad del acarreo  (1500 tests)
+
+5) GALLAI: Mx=diag(M) soluble; particion todo-par
+1) LEMA: M simetrica sobre F2, delta=diag(M) => Mx=delta siempre soluble
+2) IDENTIDAD que lo hace funcionar: z^T M z = z^T delta  (mod 2)
+3) Y sobre Z/4 la identidad ADQUIERE un termino: z^T M z = z^T delta + 2*Q(z)
+
+  (1) Mx=delta soluble: 300/300  (fallos: 0)
+  (2) identidad F2  z^T M z = z^T delta: fallos = 0
+  (3) sobre Z/4  z^T M z = z^T delta + 2Q(z): fallos = 0
+
+Verificamos ademas que la x hallada da la particion de Gallai:
+  particiones con AMBOS lados de grados pares: 60/60
+  [PASA] Mx=diag(M) siempre soluble  (150 grafos)
+  [PASA] particion de Gallai todo-par en ambos lados  (150 grafos)
+
+6) PROP B y C: blow-ups
+  [PASA] Prop B: blow-up de conjunto impar es 2^k-modular
+  [PASA] Prop C: Gallai mod 4 en 2-blow-ups  (ratio medio 0.68, >=0.5: True)
+
+7) LEMA 7.1: absorcion por vecinos privados
+  [PASA] Lema 7.1 (hipotesis => existe correccion)  (39 casos aplicables)
+
+8) MONOTONIA: todo 2q-modular es q-modular
+  [PASA] 2q-modular implica q-modular  (90 casos)
+
+9) IDENTIDAD DE PROMEDIADO: suma sobre triangulos = 4*K4
+  [PASA] identidad de promediado exacta  (25 grafos)
+
+10) VALORES CERTIFICADOS: testigos con F=6 para n=18..22
+  [PASA] F(testigo n=18) == 6  (F=6)
+  [PASA] F(testigo n=19) == 6  (F=6)
+  [PASA] F(testigo n=20) == 6  (F=6)
+  [PASA] F(testigo n=21) == 6  (F=6)
+  [PASA] F(testigo n=22) == 6  (F=6)
+
+========================================================================
+RESULTADO: 16/16 tests PASAN

@@ -5,3 +5,19 @@
   36    26    16    15 |  1.62  1.07    1.317 |     True | 14.9
   44    28    14    19 |  2.00  0.74    1.214 |     True | 149.7
   52    29    12    16 |  2.42  0.75    1.346 |    False | 169.9
+  60    26     7    16 |  3.71  0.44    1.275 |    False | 191.0
+
+=== TENDENCIA DE C ===
+  n= 30: C=1.384  =>  exponente predicho f(n) ~ n^0.681
+  n= 36: C=1.317  =>  exponente predicho f(n) ~ n^0.716
+  n= 44: C=1.214  =>  exponente predicho f(n) ~ n^0.781
+  n= 52: C=1.346  =>  exponente predicho f(n) ~ n^0.700
+  n= 60: C=1.275  =>  exponente predicho f(n) ~ n^0.741
+
+variación de C entre n=30 y n=60: -0.110
+  C creciente hacia 2  => f(n) ~ sqrt(n), #82 esencialmente cerrado
+  C acotado            => cota polinómica, #82 verdadera
+  C disparándose       => la conjetura MD (y el marco) en riesgo
+
+MD (c=1) se cumple en todos los puntos: False
+total: 191.0 min | datos en resultados_funsearch/big_run_C.json

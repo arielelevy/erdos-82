@@ -521,6 +521,47 @@ blow-up (i.e. breaking exact twinhood) degrades the ratio gracefully rather than
 (entries are $|U|/N$ for the largest verified all-$\equiv0\bmod4$ set). The conclusion stays
 **linear** under near-twin noise, which is what a quantitative version of gap (i) would need.
 
+### 7.4ter Gap (ii): a mod-4 mechanism for the expansion branch
+
+[FK, Lem 2.3] handles the large-$|L|$ branch: given a semi-induced matching with parts $U,W$ and
+$|N(U)\setminus(W\cup N(W))|\ge k$, one gets $f_o(G)\ge k/4$. Its two moving parts are
+(a) each $u\in U_0$ owns a **private $+1$ toggle** (its matching partner, adjacent to nothing else
+covered), which repairs $u$'s parity; and (b) the far side $X$ is fixed by Gallai (even inside)
+plus odd degree into $U_0$.
+
+The mod-4 translation replaces each part:
+- (a) a private $+1$ toggle becomes **three private neighbours**, giving a shift in
+  $\{0,1,2,3\}=\mathbb Z/4$ — exactly Lemma 7.1;
+- (b) the nested Gallai call would be *circular* at mod 4 (it would need the very statement being
+  proved). Taking $X_1$ **independent** removes it: internal degrees are $0\equiv0$, so the
+  residue of $x$ is entirely $\deg(x,U_0)$, and one keeps the residue class
+  $X_1=\{x: \deg(x,U_0)\equiv1 \ (4)\}$, of expected size $|X|/4$.
+
+Then each $u$ is repaired by including $(1-\deg(u,X_1))\bmod4\in\{0,1,2,3\}$ of its private
+neighbours, and those private neighbours themselves have degree $1\equiv1$. Every degree is
+$\equiv1\pmod 4$.
+
+**Numerical check of the mechanism** (all degrees $\equiv1\bmod4$, verified):
+
+| $|U|$ | $|X|$ | $n$ | $|S|$ | $|S|/n$ |
+|---|---|---|---|---|---|
+| 4 | 12 | 28 | 16 | 0.57 |
+| 6 | 20 | 44 | 20 | 0.45 |
+| 8 | 28 | 60 | 28 | 0.47 |
+| 10 | 40 | 80 | 36 | 0.45 |
+| 12 | 60 | 108 | 44 | 0.41 |
+
+The ratio stays bounded below, i.e. the output is **linear**.
+
+**What this does and does not establish.** It shows the *mechanism* transfers: given the
+structure, mod 4 is achievable with a linear-sized output, and the circularity is avoidable. It
+does **not** show a general graph contains the structure. In [FK] that is the content of the main
+proof — large $|L|$ forces a semi-induced matching with expansion. The mod-4 requirement is
+stronger: three $U$-private neighbours per $u$ rather than one. (Note "private" is relative to
+$U$, not degree-1 in $G$, so it is not excluded in Ramsey-type hosts; the model above used literal
+pendants only for cleanliness.) **Establishing that large $|L|$ forces a 3-private-neighbour
+system with expansion is the remaining step of gap (ii).**
+
 ### 7.5 Approaches ruled out by explicit test [negative results]
 
 Four natural routes were attempted and each fails for an identified, *measured* reason. Recording

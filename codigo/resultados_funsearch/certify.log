@@ -44,3 +44,10 @@ step  200 | curF=7 curC=6 | bestF=7 bestC=6 | T=0.40
 step  225 | curF=7 curC=6 | bestF=7 bestC=6 | T=0.31
 step  250 | curF=7 curC=3 | bestF=7 bestC=3 | T=0.24
 step  275 | curF=7 curC=2 | bestF=7 bestC=2 | T=0.19
+  step 297: F=6 C=182
+  *** F=6 <= objetivo 6 en step 297 ***
+  trial 0: gap=8 -> polish=6
+==> n=22: mejor F=6 | VERIFICADO F=6
+    *** f(22) = 6 CERTIFICADO (>= por monotonia, <= por este testigo) ***
+
+##### n=23: buscando testigo con F=6 #####

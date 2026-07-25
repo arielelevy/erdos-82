@@ -1,9 +1,11 @@
 """
 redo_ladder.py — REHACER toda la escalera modular con el solver VERIFICADO.
 
-Los datos previos usaban modular_ladder.compute_Mq, que devuelve basura (M_q=n) al hacer
-timeout (relajación LP con k_v fraccionario). Acá se rehace todo con compute_Mq_safe, que
-verifica que el conjunto sea realmente q-modular.
+Se rehace la escalera con el solver VERIFICADO y con HiGHS en vez de CBC. Dos razones:
+(1) sin verificar, un timeout hace que PuLP entregue la relajación LP (k_v fraccionario) y se
+reportaría M_q = n, basura; (2) CBC subestima -- medido en bench_solvers.py, HiGHS halla
+conjuntos estrictamente mas grandes con el mismo presupuesto. Como de esta escalera sale el
+factor de perdida C que alimenta el diccionario del exponente, la subestimacion importa.
 
 IMPORTANTE: los valores verificados son COTAS INFERIORES válidas de M_q (pueden ser
 subóptimos si el ILP no cerró, nunca sobreestimaciones).
@@ -21,7 +23,7 @@ FILES = [
     ("resultados_funsearch/frontier_n24.json", 24),
     ("resultados_funsearch/frontier_n26_pipeline.json", 26),
 ]
-T = 20.0
+T = 120.0   # HiGHS aprovecha mas tiempo que CBC; vale darselo
 
 def load(p):
     d = json.load(io.open(p, encoding="utf-8"))

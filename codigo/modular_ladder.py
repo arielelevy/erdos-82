@@ -26,7 +26,7 @@ def is_q_modular(G, U, q):
     return len(set((sub.sum(1) % q).tolist())) == 1
 
 
-def compute_Mq(G, q, time_limit=20.0):
+def compute_Mq(G, q, time_limit=20.0, solver="HiGHS"):
     """
     Mayor subgrafo inducido con todos los grados internos ≡ mismo c (mod q).
 
@@ -36,6 +36,11 @@ def compute_Mq(G, q, time_limit=20.0):
     satisface para CUALQUIER grado, así que la relajación acepta todo V y se reportaría
     M_q = n (basura). Con verificación, el valor devuelto es siempre una cota inferior
     válida de M_q (posiblemente subóptima si el ILP no cerró, nunca una sobreestimación).
+
+    SOLVER: por defecto HiGHS, no CBC. Medido en bench_solvers.py, con el mismo presupuesto
+    HiGHS halla conjuntos estrictamente más grandes (s=44: 20 vs 17 ; s=56: 24 vs 21), y CBC
+    reportaba estado "Optimal" devolviendo el valor peor — su flag no sirve de certificado.
+    Consecuencia: todo M_q medido con CBC es una SUBESTIMACIÓN y conviene recalcularlo.
     """
     n = G.shape[0]
     M = n
@@ -56,7 +61,10 @@ def compute_Mq(G, q, time_limit=20.0):
             # si x_v=1: deg - q*k_v = c   (=> deg ≡ c mod q)
             prob += deg - q * k[v] - c <= M * (1 - x[v])
             prob += c + q * k[v] - deg <= M * (1 - x[v])
-        prob.solve(pulp.PULP_CBC_CMD(msg=0, timeLimit=time_limit))
+        if solver == "HiGHS":
+            prob.solve(pulp.HiGHS(msg=False, timeLimit=time_limit))
+        else:
+            prob.solve(pulp.PULP_CBC_CMD(msg=0, timeLimit=time_limit))
         try:
             U = [v for v in range(n) if (x[v].value() or 0) > 0.5]
         except Exception:

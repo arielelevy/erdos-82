@@ -178,7 +178,7 @@ O sea: **si la cadena se completara, daría `f(n) ≥ n^{Θ(1/log log n)}`** —
 | identidad de promediado + derivación Ramsey | ✅ demostrado |
 | la cuenta de la torre y su umbral | ✅ demostrado |
 | rama expansión mod 4 | ✅ **cerrada** — degradación polylog, consistente con la torre |
-| **rama `\|L\|` chico mod 4** | ❌ **ABIERTO — circularidad** |
+| **rama `\|L\|` chico mod 4** | ❌ **ABIERTO** — pero ahora el obstáculo es la autorreferencia (§11), no la circularidad |
 
 **El hueco.** La rama `|L|` chico de FK produce clusters casi-clique y les aplica su Lema 2.1
 (`f_o ≥ Δ/2`), cuya prueba aplica **Gallai a un vecindario** — en mod 4 eso es el enunciado
@@ -219,6 +219,50 @@ más que un clique. Pero el rango es corto y **no decide** el límite. Con cotas
 heurísticas se llega a `s = 400` (`M_4/s` de 0.43 a 0.20, decae lento), pero ahí el valor está
 dominado por el clique y tampoco distingue "tiende a constante" de "tiende a 0". **Decidirlo
 necesita un solver mejor, no más CPU** (ver Limitaciones).
+
+### 11. ★ Herramienta nueva: absorción por suma cero (Davenport) sobre `Z_4`
+
+Las siete rutas muertas son todas de dos familias: **álgebra lineal sobre un cuerpo**, o
+**absorción local**. Y las tres fallas mod 4 diagnosticadas en §7 son fallas *de cuerpo*
+(`2 ≠ 0`, la dualidad, `x∈{0,1}` no libre). Faltaba una herramienta que no fuera ninguna de las
+dos cosas.
+
+Leyendo Scott, *On graph decompositions modulo k*, su Lema 2 usa el teorema de
+**van Emde Boas–Kruyswijk / Meshulam** sobre la **constante de Davenport** de un grupo abeliano
+finito: toda sucesión suficientemente larga tiene una subsucesión de **suma cero**. Scott lo usa
+asignando a cada arista `xy` el vector `1(x)+1(y) ∈ Z_k^S`; una subsucesión de suma cero *es* un
+subgrafo con grados divisibles por `k`.
+
+*(Nota: el teorema de Scott en sí no sirve directo — es partición de **aristas** en subgrafos,
+no subconjuntos **inducidos** de vértices, así que no da `M_k ≥ n/k` por palomar. Lo que sirve es
+la maquinaria.)*
+
+**Por qué esta herramienta es distinta:**
+
+1. **No necesita cuerpo.** Funciona sobre `Z_4` directamente ⟹ ataca de frente la falla (2).
+2. **Maneja `Ω(n)` vértices malos**, no `O(1)`. Ese era el asesino: tras aplicar Gallai mod 2
+   quedan `≈ s/4` vértices con el segundo bit mal — lineal en `s` — y el Lema 7.1 (vecinos
+   privados) solo aguanta pocos.
+
+**Lema 7.3 candidato, medido** (`zerosum_absorption.py`): dados `B` malos, absorbedor `W` y
+objetivos **arbitrarios** `t_v ∈ Z_4`, ¿existe `R ⊆ W` con `|N(v)∩R| ≡ t_v (mod 4)` para todo
+`v ∈ B`?
+
+| `\|B\|` | ratio 1.5 | 2.0 | **3.0** | 4.0 |
+|---|---|---|---|---|
+| 5 | 42% | 50% | 92% | 100% |
+| 8 | 8% | 67% | **100%** | 100% |
+| 12 | 17% | 50% | **100%** | 100% |
+| 16 | 0% | 67% | **100%** | 100% |
+
+**El umbral es una razón CONSTANTE ≈ 3 y no crece con `b`** — exactamente `D(Z_4^b) ≈ 3b+1`.
+Con `b ≈ s/4` eso pide `|W| ≈ 3s/4`: linealmente compatible con el presupuesto. Es la primera
+vez en el ataque que los órdenes cierran.
+
+**Lo que NO está resuelto.** Falta la **autorreferencia**: `R` corrige los grados de `B`, pero
+los vértices de `R` también deben terminar con el grado correcto, y eso no es un problema de
+suma cero puro. La rama sigue **abierta**; lo que cambió es que hay una herramienta con el orden
+de magnitud correcto, y un obstáculo concreto y aislado en vez de una circularidad.
 
 ## Estructura del repositorio
 

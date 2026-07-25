@@ -1,0 +1,7 @@
+¿ES CIERTO GALLAI MOD 4?  M4_0 exacto (HiGHS, 300 s/residuo)
+
+Pregunta: ¿es M4_0 genuinamente > max(alpha, piso clique)?
+Mod 2 el abismo es enorme (n/2 vs alpha). Si mod 4 colapsa al piso, L1 muere.
+
+familia               n | alpha omega     piso |   M4_0  M4_0/n   opt? |     M_4   M_4/n | veredicto
+--------------------------------------------------------------------------------------------------------------------

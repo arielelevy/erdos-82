@@ -2,3 +2,9 @@ CBC vs HiGHS en el MIP de M_4 (limite 90 s por residuo)
 
     s |    CBC    opt?    M_4/s     seg |  HiGHS    opt?    M_4/s     seg | ganador
 --------------------------------------------------------------------------------------------
+   44 |     17    True    0.386   360.6 |     20    True    0.455   360.1 | HiGHS
+   56 |     21    True    0.375   360.6 |     24    True    0.429   360.1 | HiGHS
+   70 |     29    True    0.414   360.6 |     29    True    0.414   360.2 | empate
+
+Si HiGHS cierra a optimo donde CBC no, el cuello era el SOLVER, no la CPU:
+conviene cambiar de solver antes de comprar computo.

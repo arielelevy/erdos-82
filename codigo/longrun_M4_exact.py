@@ -9,6 +9,11 @@ peeling es mas debil que la cota trivial del clique. Acá se le da MUCHO tiempo 
 por residuo) para empujar el rango alcanzable, y se toma siempre el maximo con la cota del
 clique para que un fallo del solver nunca se confunda con decaimiento.
 
+SOLVER: HiGHS, no CBC. Medido en bench_solvers.py, HiGHS halla conjuntos ESTRICTAMENTE mas
+grandes con el mismo presupuesto (s=44: 20 vs 17 ; s=56: 24 vs 21). Ojo: CBC reportaba estado
+"Optimal" mientras devolvia el valor peor, asi que su flag de optimalidad no sirve como
+certificado -- razon adicional para verificar el conjunto devuelto en todos los casos.
+
 Guardado incremental: si se corta, lo hecho queda en longrun_M4_exact.json.
 """
 import json
@@ -19,7 +24,7 @@ import pulp
 from nearclique_mod4 import near_clique, omega_greedy, clique_mod4_floor
 
 OUT = "resultados_funsearch/longrun_M4_exact.json"
-SIZES = [56, 70, 84, 100]
+SIZES = [70, 84, 100, 120, 150]
 TIME_PER_RESIDUE = 1800.0          # 30 min por residuo => 2 h por instancia
 INSTANCES = 1
 
@@ -40,7 +45,7 @@ def M4_exact_lower(G, tlim, floor):
             prob += deg - 4 * k[v] - c <= n * (1 - x[v])
             prob += c + 4 * k[v] - deg <= n * (1 - x[v])
         prob += pulp.lpSum(x) >= best          # poda: solo interesa mejorar
-        prob.solve(pulp.PULP_CBC_CMD(msg=0, timeLimit=tlim))
+        prob.solve(pulp.HiGHS(msg=False, timeLimit=tlim))
         try:
             U = [v for v in range(n) if (x[v].value() or 0) > 0.5]
         except Exception:

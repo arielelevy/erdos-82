@@ -654,11 +654,36 @@ $\omega(H)=d/3$ throughout: the family that defeats the joint witness is precise
 > graph $H$, either some independent triple of $H$ leaves $\ge\beta'|V(H)|$ vertices uncovered, or
 > $\omega(H)\ge\gamma|V(H)|$.
 
-Verified on the adversarial families that could break it — complements of triangle factors, of
-$K_4$-factors, of a perfect matching (where $\alpha\le2$, so no triple exists at all and
-$\omega=d/2$) — as well as on random hosts. **Conjecture JW is the single remaining open link in
-the chain**; note it is a statement about *one neighbourhood*, with no reference to $F$, $M_q$ or
-mod-4 arithmetic, which makes it markedly more elementary than anything upstream of it.
+Verified on complements of triangle factors and of $K_4$-factors, and on random hosts.
+
+**However, JW in that universal form is false, and the failure mode identifies the correct
+statement.** Let $T$ be triangle-free and $H=\overline T$. Then $\alpha(H)=\omega(T)=2$, so $H$ has
+**no independent triple at all** and the first branch is vacuous; and $\omega(H)=\alpha(T)$, which
+for an optimal triangle-free $T$ is only $\Theta(\sqrt{d\log d})=o(d)$ (Ramsey $R(3,t)$), so the
+second branch fails too. *(Verified on $H=\overline{\text{Petersen}}$: $d=10$, $\alpha(H)=2$, no
+independent triple, $\omega(H)=4$.)*
+
+But this family cannot occur in the regime that matters. If $\alpha(H)\le2$ then $\overline H$ is
+triangle-free, so $\omega(H)=\alpha(\overline H)=\Omega(\sqrt{d\log d})$ — a clique of order
+$\Omega(\sqrt{d\log d})$ inside $N(u)$, hence in $G$. In a $C$-Ramsey host $\omega(G)=O(\log n)$,
+so $\sqrt{d\log d}=O(\log n)$ forces $d=O(\log^2 n)$: **only low-degree vertices can have
+$\alpha(G[N(u)])\le2$.** Equivalently, in a Ramsey host every vertex of degree $\ge\mathrm{polylog}$
+does have independent triples in its neighbourhood. *(Verified: $\omega(H)/\sqrt d=0.89,1.26,1.73$
+on $\overline{C_5}$, $\overline{\text{Petersen}}$, $\overline{\text{matching}}$.)*
+
+> **Conjecture JW$'$ (corrected form — the single remaining open link).** There is $\beta'>0$
+> such that every graph $H$ on $d$ vertices with $\omega(H)\le\sqrt d$ has an independent triple
+> $w_1,w_2,w_3$ with
+> $$\bigl|V(H)\setminus(N(w_1)\cup N(w_2)\cup N(w_3))\bigr|\;\ge\;\beta' d .$$
+
+The hypothesis $\omega(H)\le\sqrt d$ excludes exactly the counterexample family (which needs
+$\omega\ge c\sqrt{d\log d}$) and is satisfied automatically in the Ramsey regime where #82 lives.
+Measured escape in that regime: $0.231$, $0.176$ on Paley$(13)$, Paley$(17)$ and $0.375$, $0.450$
+on $G(16,\frac12)$, $G(20,\frac12)$.
+
+Note what JW$'$ is *not* about: it mentions neither $F$, nor $M_q$, nor mod-4 arithmetic, nor #82.
+It is a statement about independent triples and cliques in a single graph — **markedly more
+elementary than anything upstream of it in the chain.**
 
 ### 7.5 Approaches ruled out by explicit test [negative results]
 

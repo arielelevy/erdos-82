@@ -118,7 +118,9 @@ transitivo ⟹ regular). Los extremales son irregulares y sin simetría.
 
 ### Sobre cómo trabajamos
 - **Una decisión a la vez.** Si pido "atacá A, B y C en paralelo", parar y proponer una bien.
-- **No usar la palabra "honesto"** ni sus variantes en textos ni en respuestas. Decir la cosa.
+- **Nunca usar la palabra "honesto"/"honestidad"** ni variantes, ni en textos ni en respuestas.
+  Ya sé que lo sos; decirlo sobra. **Preferí ser intrépido**: proponer ideas audaces, atacar de
+  frente, arriesgar. La precisión se muestra testeando, no anunciándola.
 - No mencionar errores ya arreglados como advertencias; arreglar el código y seguir.
 - Correr experimentos largos con `nohup` y **guardado incremental**.
 

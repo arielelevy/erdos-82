@@ -500,6 +500,27 @@ near-twins produced by [FK, Lem 2.5]; (ii) find the mod-4 analogue of the expans
 ([FK, Lem 2.3]), where the random-parity trick generalises (§7.4) but the Gallai application
 inside it does not yet.
 
+**Gap (i) looks tractable — two reasons.**
+
+*First, the cluster structure is stronger than "near-twins".* [FK, Lem 2.5] produces clusters
+$U_i$ that are pairwise disjoint **with no edges between different clusters**. On such a
+decomposition the mod-4 condition is solved cluster by cluster, independently; and inside a
+cluster all neighbourhoods nearly coincide, so the cluster is nearly complete or nearly empty.
+Both are easy: an independent cluster has all degrees $0\equiv0\ (4)$; a clique of order $s$
+gives all degrees $\equiv0\ (4)$ by keeping $k\equiv1\ (4)$ vertices, losing at most $3$.
+
+*Second, Proposition C is numerically robust to perturbation.* Adding random edge flips to a
+blow-up (i.e. breaking exact twinhood) degrades the ratio gracefully rather than destroying it:
+
+| blow-up | $N$ | flips $0$ | $2$ | $5$ | $10$ |
+|---|---|---|---|---|---|
+| $H_8[2]$ | 16 | $0.88$ | $0.62$ | $0.56$ | $0.50$ |
+| $H_{10}[2]$ | 20 | $0.80$ | $0.60$ | $0.60$ | $0.50$ |
+| $H_8[3]$ | 24 | $0.79$ | $0.67$ | $0.58$ | $0.46$ |
+
+(entries are $|U|/N$ for the largest verified all-$\equiv0\bmod4$ set). The conclusion stays
+**linear** under near-twin noise, which is what a quantitative version of gap (i) would need.
+
 ### 7.5 Approaches ruled out by explicit test [negative results]
 
 Four natural routes were attempted and each fails for an identified, *measured* reason. Recording

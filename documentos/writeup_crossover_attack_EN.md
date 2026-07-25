@@ -11,23 +11,22 @@ precisely-stated open lemma; it does not resolve the conjecture.*
 
 For a graph $G$, let $F(G)=\max\{|U|:U\subseteq V(G),\ G[U]\text{ regular}\}$ and
 $f(n)=\min_{|V(G)|=n}F(G)$. Erdős–Fajtlowicz–Staton conjecture $f(n)/\log n\to\infty$.
-Known: $\tfrac12\log_2 n\le f(n)\le O(n^{1/2}\log^{3/4}n)$ (upper bound: Alon–Krivelevich–
-Sudakov [AKS]). The **lower bound has not been improved past the trivial Ramsey bound in
-~70 years**. Exact values: $f(5)=3,f(7)=4,f(16)=5,f(17)=6$ (McKay); we add
-$f(18)=\dots=f(22)=6$ (§2).
+The general lower bound has not improved asymptotically past the Ramsey bound. Dyson–McKay [DM]
+prove $f(n)\le\sqrt{163n/9}$ for all sufficiently large $n$. Their threshold results imply
+$f(16)=4$, $f(17)=\cdots=f(20)=5$, and $5\le f(n)\le6$ for $21\le n\le29$.
 
-## 2. Certified new exact values [Proved]
+## 2. Small values and computational witnesses
 
 **Lemma 2.1 (monotonicity).** $f$ is non-decreasing. *Proof.* Given any $(n{+}1)$-vertex $G$,
 delete a vertex to get $G'$; $G'$ has a regular induced subgraph on $\ge f(n)$ vertices,
 which is induced in $G$. So $F(G)\ge f(n)$ for all such $G$, i.e. $f(n{+}1)\ge f(n)$. $\square$
 
-**Corollary 2.2.** $f(18)=f(19)=f(20)=f(21)=f(22)=6$. *Proof.* $\ge6$ by Lemma 2.1 together with
-$f(17)=6$; $\le6$ by explicit graphs on $18,19,20,21,22$ vertices with $F=6$, found by search and
-verified exactly by integer programming (up to 120 s per degree). $\square$
+**Dyson–McKay thresholds [Proved externally].** $N_{\ge5}=17$, $N_{\ge6}\ge21$, and
+$N_{\ge7}\ge30$. Inverting $f(n)=\max\{k:n\ge N_{\ge k}\}$ gives the values and intervals above.
 
-These are **five new terms** of the sequence; the published exact values stop at $n=17$. The
-jump from $6$ to $7$ therefore occurs at some $n\ge23$.
+**Local computation [Witnesses only].** The search found graphs with $F(G)=6$ at orders
+$21,22,23$. They prove $f(n)\le6$ there but not equality. An earlier draft incorrectly combined
+these witnesses with $f(17)=6$; the correct value is $f(17)=5$.
 
 ## 3. The modular reformulation
 
@@ -46,8 +45,8 @@ decreases and eventually $=F<q$). Then $F(G)\ge M_{q^\*}(G)$.
 **Reformulation.** $f(n)/\log n\to\infty$ follows if $q^\*(G)=\omega(\log n)$ for all $G$;
 more generally, if $M_q(G)\ge q$ persists up to $q=\omega(\log n)$.
 
-Empirically $F(G)=\max_q\min(M_q(G),q)$ holds with equality on all cleanly-computed extremal
-graphs ($n=16,18,20$), with $q^\*=F$.
+Empirically $F(G)=\max_q\min(M_q(G),q)$ holds with equality on the computed low-$F$ candidate
+graphs tested. This is evidence about those instances, not an extremal theorem.
 
 ## 4. The base case is a theorem
 
@@ -183,7 +182,7 @@ $$\boxed{\;f(n)\;\ge\;\Theta\!\left(n^{\,1/(1+\log_2 C)}\right).\;}$$
 |-----|----------|---------|
 | $2^{1/2}\!\approx\!1.41$ | $n^{0.67}$ | matches $F(G(n,1/2))=\Theta(n^{2/3})$ [KSW] (random hosts) |
 | $\approx 1.53$ | $n^{0.62}$ | our measured small-$n$ value (see below) |
-| $2$ | $n^{0.50}$ | **saturates the AKS upper bound** |
+| $2$ | $n^{0.50}$ | **matches the Dyson–McKay order bound** |
 | $4$ | $n^{0.33}$ | |
 | $\to\infty$ | $\to$ polylog | conjecture false |
 
@@ -191,7 +190,7 @@ $$\boxed{\;f(n)\;\ge\;\Theta\!\left(n^{\,1/(1+\log_2 C)}\right).\;}$$
 1. **#82 becomes a single quantitative statement:** $f(n)/\log n\to\infty$ holds if the
    per-level modular loss factor $C$ stays **bounded** (any bounded $C$ gives a *polynomial*
    lower bound, far beyond $\omega(\log n)$).
-2. **Consistency constraint from AKS.** Since $f(n)\le O(n^{1/2}\log^{3/4}n)$, necessarily
+2. **Consistency constraint from Dyson–McKay.** Since $f(n)=O(n^{1/2})$, necessarily
    $1/(1+\alpha)\le 1/2$, i.e. $\boxed{C\ge 2}$ asymptotically. No proof in this framework can
    yield $C<2$; conversely $C=2$ is the best possible outcome, and it would give
    $f(n)=n^{1/2\pm o(1)}$ — **closing the 70-year gap up to polylog factors.**
@@ -203,7 +202,8 @@ $$\boxed{\;f(n)\;\ge\;\Theta\!\left(n^{\,1/(1+\log_2 C)}\right).\;}$$
 $M_2/M_8$ is strikingly stable — $2.40,\,2.33,\,2.33$ for $n=16,18,19$ — even though the
 individual steps fluctuate ($M_2/M_4=2.00,1.75,1.56$ and $M_4/M_8=1.20,1.33,1.50$): the steps
 *compensate*, so the product is conserved. Geometric mean per level $\approx1.53$, i.e.
-exponent $0.62$; and indeed $20^{0.62}=6.4$ against the measured $f(20)=6$. Since AKS forces
+exponent $0.62$; this is only a finite-size calibration against measured values of $F(G)$. Since
+Dyson–McKay forces
 $C\ge2$ asymptotically, the observed $C\approx1.53$ must be a small-$n$ effect and the decay
 must steepen — measuring *where* it steepens is the decisive experiment.
 
@@ -224,12 +224,12 @@ residue class, so the classical and elementary Gallai bound suffices and gives t
 constant.) So MD is a genuine *generalization of a proved theorem*, and its base case holds with
 exactly the constant MD asks for — not a shot in the dark.
 
-**(b) It implies $f(n)=n^{1/2\pm o(1)}$, i.e. it resolves #82 up to polylog.** The crossover
+**(b) It implies $f(n)=\Theta(\sqrt n)$, hence resolves #82.** The crossover
 (Cor. 3.2) occurs where $cn/q=q$, i.e. $q^\*=\sqrt{cn}$, giving
 $$f(n)\ \ge\ M_{q^\*}\ =\ \frac{cn}{q^\*}\ =\ \sqrt{cn}\ =\ \Omega(\sqrt n),$$
-which **matches the Alon–Krivelevich–Sudakov upper bound $O(n^{1/2}\log^{3/4}n)$**. In the
+which **matches the Dyson–McKay upper bound in order**. In the
 dictionary of §8bis this is exactly the $C=2$ case — the best outcome the framework allows,
-and the one AKS forces.
+and the one the current upper bound forces.
 
 **(c) The $n/q$ rate is the natural one (first-moment heuristic).** For a random host, the
 expected number of $q$-modular sets of size $m$ is $\approx\binom nm q^{-m}\approx (en/mq)^m$,
@@ -272,7 +272,7 @@ Solving the crossover $M_q=q$ for various rates:
 
 | assumed rate $M_q\ge$ | crossover $q^\*$ | resulting $f(n)\ge$ | resolves #82? |
 |---|---|---|---|
-| $c\,n/q$ | $\sqrt{cn}$ | $n^{1/2}$ | yes — matches AKS (optimal) |
+| $c\,n/q$ | $\sqrt{cn}$ | $n^{1/2}$ | yes — matches Dyson–McKay in order |
 | $n/q^{3}$ | $n^{1/4}$ | $n^{1/4}$ | **yes** (polynomial) |
 | $n/q^{10}$ | $n^{1/11}$ | $n^{1/11}$ | **yes** (polynomial) |
 | $n/2^{\sqrt q}$ | $(\log n)^2$ | $(\log n)^2$ | **yes** ($\omega(\log n)$) |
@@ -933,13 +933,14 @@ The reformulation does not reduce the difficulty of #82: proving $q^\*=\omega(\l
 equivalent to the conjecture. What is genuinely gained is (a) a **proved, structure-free base**
 ($M_2=\Omega(n)$), (b) an **explicit algebraic form of the obstruction** (the carry is an
 $\mathbb F_2$ quadratic form), (c) a **single localized open lemma** (L1a) with a **named tool**
-(quadratic anticoncentration), and (d) new certified values $f(18{-}20)=6$. The hard case
+(quadratic anticoncentration). The hard case
 (sparse Ramsey hosts) remains open; the dense/random case is essentially [FHK].
 
 ## References
+- [DM] P. W. Dyson, B. D. McKay. *Ramsey numbers for regular induced subgraphs.* arXiv:2604.08215v2 (2026).
 - [AKS] Alon, Krivelevich, Sudakov. *Large nearly regular induced subgraphs.* SIAM J. Discrete Math. 22 (2008). arXiv:0710.2106.
 - [FK] Ferber, Krivelevich. *Every graph contains a linearly sized induced subgraph with all degrees odd.* Adv. Math. (2021). arXiv:2009.05495.
 - [FHK] Ferber, Hardiman, Krivelevich. *On subgraphs with degrees of prescribed residues in the random graph.* Random Structures Algorithms (2023). arXiv:2107.06977.
 - [KS] Kwan, Sauermann. *(quadratic Littlewood–Offord / anticoncentration.)* arXiv:2312.13826.
 - [RHdQ] Ramos, Barros Hulak, de Queiroz. *Pair-Trace Absorption Certificates for Regular Induced Subgraphs.* (2026) arXiv:2604.23882.
-- [McKay] B. McKay, personal communication (values $f(16)=5,f(17)=6$); erdosproblems.com/82.
+- [Data] Dyson–McKay regular-induced-subgraph samples; erdosproblems.com/82.

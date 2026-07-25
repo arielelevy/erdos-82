@@ -36,7 +36,7 @@ import numpy as np
 import pulp
 
 OUT = "resultados_funsearch/gallai_mod4_truth.json"
-TLIM = 300.0
+TLIM = None
 
 
 # ---------------------------------------------------------------- familias
@@ -123,7 +123,7 @@ def omega_greedy(G, tries=400, rng=None):
     return best
 
 
-def solve_mod4(G, residue, tlim, floor):
+def solve_mod4(G, residue, time_limit=None, floor=0, require_optimal=True):
     """
     Mayor U con todos los grados internos ≡ residue (mod 4), por ILP exacto (HiGHS).
     residue=None => cualquier residuo comun (se prueban los 4 y se toma el mejor).
@@ -144,9 +144,16 @@ def solve_mod4(G, residue, tlim, floor):
             deg = pulp.lpSum(x[u] for u in range(n) if G[v, u])
             prob += deg - 4 * k[v] - c <= n * (1 - x[v])
             prob += c + 4 * k[v] - deg <= n * (1 - x[v])
-        prob.solve(pulp.HiGHS(msg=False, timeLimit=tlim))
-        if pulp.LpStatus[prob.status] != "Optimal":
+        slv = pulp.HiGHS(msg=False) if time_limit is None else pulp.HiGHS(
+            msg=False, timeLimit=time_limit)
+        prob.solve(slv)
+        closed = prob.sol_status in (pulp.LpSolutionOptimal, pulp.LpSolutionInfeasible)
+        if not closed:
             opt = False
+            if require_optimal:
+                raise RuntimeError(
+                    "HiGHS no cerro residuo %d: status=%s, solution=%s" %
+                    (c, pulp.LpStatus[prob.status], pulp.LpSolution[prob.sol_status]))
         try:
             U = [v for v in range(n) if (x[v].value() or 0) > 0.5]
         except Exception:
@@ -164,7 +171,7 @@ def solve_mod4(G, residue, tlim, floor):
 def clique_floor_mod4(w, residue):
     """Un clique de orden k tiene todos los grados k-1. Piso valido para el residuo pedido."""
     if residue is None:
-        return max(0, w - ((w - 1) % 4))
+        return w
     k = residue + 1
     while k + 4 <= w:
         k += 4
@@ -186,7 +193,7 @@ if __name__ == "__main__":
     for s in [40, 56, 70]:
         cases.append(("casi-clique s=%d" % s, g_near_clique(s, 3 + s)))
 
-    print("¿ES CIERTO GALLAI MOD 4?  M4_0 exacto (HiGHS, %.0f s/residuo)" % TLIM, flush=True)
+    print("¿ES CIERTO GALLAI MOD 4? M4_0 exacto (HiGHS, sin limite)", flush=True)
     print()
     print("Pregunta: ¿es M4_0 genuinamente > max(alpha, piso clique)?", flush=True)
     print("Mod 2 el abismo es enorme (n/2 vs alpha). Si mod 4 colapsa al piso, L1 muere.", flush=True)

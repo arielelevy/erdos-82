@@ -1,8 +1,8 @@
 """
-certify_f24.py — Certificar f(24) = 6 buscando un testigo con F=6.
+certify_f24.py — Buscar un testigo de la cota f(24) <= 6.
 
-Por monotonia (f no decreciente) y f(23)=6 ya certificado: f(n) >= 6 para todo n >= 23.
-Luego un grafo de 24 vertices con F=6 VERIFICADO certifica f(24)=6.
+Dyson-McKay ya implican 5 <= f(24) <= 6. Un grafo con F(G)=6 reproduce la cota superior,
+pero no decide si el valor exacto es 5 o 6.
 
 Presupuesto AMPLIO (sin apuro): 14 trials, mas pasos de recocido y de pulido que en n=23,
 porque el espacio crece y el testigo se vuelve mas raro a medida que n se acerca al salto 6->7.
@@ -12,7 +12,7 @@ import json
 import numpy as np
 from gap_closer import anneal as gap_anneal
 from polish import polish
-from solver_ilp import f_ilp_for_degree_witness
+from solver_ilp import f_ilp_exact
 
 OUT = "resultados_funsearch/certify_n24.json"
 N = 24
@@ -20,13 +20,8 @@ TARGET = 6
 TRIALS = 14
 
 
-def verify_F(G, tlim=120.0):
-    md = int(G.sum(1).max())
-    best = 1
-    for d in range(md + 1):
-        sz, _ = f_ilp_for_degree_witness(G, d, time_limit=tlim, lower_bound=0)
-        best = max(best, sz)
-    return best
+def verify_F(G):
+    return f_ilp_exact(G)
 
 
 def save(G, bestF, verified=None, trial=None):
@@ -58,11 +53,10 @@ if __name__ == "__main__":
     Fv = verify_F(gbest)
     save(gbest, best, verified=Fv, trial=trial)
     print(flush=True)
-    print("==> n=%d: mejor F hallado=%s | VERIFICADO por ILP: F=%d" % (N, best, Fv), flush=True)
+    print("==> n=%d: mejor F hallado=%s | F(G) exacto=%d" % (N, best, Fv), flush=True)
     if Fv == TARGET:
-        print("    *** f(24) = 6 CERTIFICADO ***", flush=True)
-        print("    (>= 6 por monotonia desde f(23)=6 ; <= 6 por este testigo)", flush=True)
+        print("    testigo de f(24) <= 6; junto con Dyson-McKay: 5 <= f(24) <= 6", flush=True)
     else:
-        print("    no se hallo testigo con F=6: f(24) queda acotado en [6, %d]" % Fv, flush=True)
-        print("    (esto NO decide el salto: es un limite de la busqueda, no una cota inferior)",
+        print("    no se hallo un testigo con F(G)=6; esto no mejora la cota conocida", flush=True)
+        print("    (es un limite de la busqueda, no una cota inferior)",
               flush=True)

@@ -8,7 +8,7 @@ Solución: energía lexicográfica (F(G), c) donde c = nº de subconjuntos regul
 tamaño F(G). Minimizar c hasta 0 hace que F baje solo. Eso convierte la meseta en descenso.
 Además los flips se dirigen a vértices que aparecen en muchos testigos.
 
-Objetivo: reproducir f(16)=5.
+Objetivo historico: hallar grafos de orden 16 con F(G) pequeno. Dyson-McKay dan f(16)=4.
 """
 import sys
 import json

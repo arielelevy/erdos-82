@@ -1,6 +1,6 @@
-# Búsqueda evolutiva de grafos extremales para Erdős #82 — Resultados v1 (validado)
+# Búsqueda evolutiva de grafos de bajo F para Erdős #82 — Resultados v1 corregidos
 
-**Fecha**: julio 2026. **Estado**: método implementado y **validado contra ground truth**.
+**Fecha**: julio 2026. **Estado**: documento histórico corregido con Dyson–McKay v2.
 **Código**: `codigo/funsearch.py`, `verify_result.py`, `validate_solver.py`, `true_fn.py`,
 `multi_restart.py`, `targeted_attempt.py`. **Datos**: `codigo/resultados_funsearch/`.
 
@@ -18,8 +18,8 @@ exhaustiva + dos solvers independientes que el mínimo real para $n=5$ es 3 (un 
 más 2 vértices aislados no tiene subgrafo regular de tamaño 4), y la literatura da
 $f(5)=3$. Bajo "mayor que" estricto daría 2. Luego la convención es "al menos".
 
-**Ground truth** (erdosproblems.com; Fajtlowicz–McColgan–Reid–Staton 1995; McKay):
-$$f(5)=3,\quad f(7)=4,\quad f(16)=5,\quad f(17)=6.$$
+**Ground truth actualizado** (Dyson–McKay 2026):
+$$f(5)=3,\quad f(7)=4,\quad f(16)=4,\quad f(17)=\cdots=f(20)=5.$$
 
 ## 2. Hallazgo metodológico: fitness barato NO sirve
 
@@ -42,8 +42,8 @@ $f(4)=2,\ f(5)=3,\ f(6)=3,\ f(7)=4$ — idéntico a los valores publicados. (`tr
 
 | $n$ | $f(n)$ real | SA ciego (6 reinicios) | SA dirigido (6 reinicios) | veredicto |
 |-----|-------------|------------------------|---------------------------|-----------|
-| 16  | **5**       | 6 (0/12 llegan a 5)    | 6                         | **+1 arriba** |
-| 17  | **6**       | 6 (1/6 llega; 5/6 → 7) | —                         | alcanza (raro) |
+| 16  | **4**       | 6                       | 6                         | **+2 arriba** |
+| 17  | **5**       | 6                       | —                         | **+1 arriba** |
 
 El óptimo verdadero vive en cuencas **raras** que el multi-arranque a veces encuentra
 ($n=17$, 1 de 6) y a veces no ($n=16$, 0 de 12 con el presupuesto usado). Los movimientos
@@ -60,10 +60,10 @@ están ~1 por encima del verdadero.
 
 | $n$ | $G(n,1/2)$ min | Bollobás min | **SA (nuestro)** | $f(n)$ real | $F/\log_2 n$ |
 |-----|----------------|--------------|------------------|-------------|--------------|
-| 16  | 6              | 8            | 6                | **5**       | 1.50 |
-| 17  | —              | —            | 6                | **6**       | 1.47 |
-| 18  | 8              | 9            | 7                | ?           | 1.68 |
-| 20  | 9              | 10           | 8                | ?           | 1.85 |
+| 16  | 6              | 8            | 6                | **4**       | 1.50 |
+| 17  | —              | —            | 6                | **5**       | 1.47 |
+| 18  | 8              | 9            | 7                | **5**       | 1.68 |
+| 20  | 9              | 10           | 8                | **5**       | 1.85 |
 | 22  | 10             | ~11          | 8                | ?           | 1.79 |
 | 24  | 11             | 11           | 9                | ?           | 1.96 |
 | 26  | 11             | 10           | 9                | ?           | 1.91 |
@@ -91,25 +91,22 @@ resolvieron:
    testigos con descenso + kicks + reheating. **Llegó a $c=0$ ⇒ $F=5$ en el paso 228.**
    (`polish.py`)
 
-**RESULTADO: reproducido $f(16)=5$, verificado exactamente** (`verify_result.py`, 60 s/grado,
-sin poda). El grafo tiene $\omega=\alpha=5$ y grados de 2 a 12 (irregular, tipo Ramsey).
+**RESULTADO:** se halló un grafo de orden 16 con $F(G)=5$. El mínimo real es $f(16)=4$;
+por tanto el pipeline quedó una unidad por encima.
 Guardado en `resultados_funsearch/polished_n16.json`.
 
 ## 6. Veredicto
 
 - El **solver es confiable** (124/124 vs fuerza bruta + literatura).
-- La **búsqueda alcanza el óptimo verdadero** con el pipeline correcto: energía-con-conteo
-  + pulido-con-tunneling. Reprodujo $f(16)=5$, el valor exacto de McKay. El "techo +1" del
-  SA ingenuo NO era fundamental; era falta de gradiente.
+- La búsqueda mejora con energía-con-conteo + pulido, pero no alcanzó los mínimos de
+  Dyson–McKay en órdenes 16 y 17.
 - Los valores de la tabla §4 (SA ingenuo) son cotas superiores; con el pipeline nuevo
   varios probablemente bajan 1. **Falta re-correr la tabla con el método ganador.**
 
 ## 6bis. Robustez confirmada en $n=17$
 
-Pipeline completo (gap_closer → polish), 3 trials independientes: **3/3 alcanzan
-$f(17)=6$**, verificado (`solve_pipeline.py`, `resultados_funsearch/pipeline_n17.json`).
-Comparar con el SA ingenuo, que sólo lo lograba 1/6. El pipeline reproduce el óptimo exacto
-contra TODO el ground truth disponible: $f(16)=5$ y $f(17)=6$. Método validado end-to-end.
+Pipeline completo (gap_closer → polish), 3 trials independientes: 3/3 hallan grafos con
+$F(G)=6$ en orden 17. Como $f(17)=5$, esto no alcanza el óptimo.
 
 ## 7. Próximos pasos
 
@@ -119,7 +116,7 @@ contra TODO el ground truth disponible: $f(16)=5$ y $f(17)=6$. Método validado 
    atasca ~$n=80$. Decisión del autor.
 3. Recién con el pipeline validado a más escala tiene sentido gastar Azure en $n$ grande.
 
-## 7bis. VALORES EXACTOS CERTIFICADOS: f(18)=f(19)=f(20)=6
+## 7bis. Corrección de valores pequeños
 
 Resultado con estatus de teorema (no solo cota superior), vía un lema elemental:
 
@@ -128,15 +125,10 @@ vértices, borrar un vértice da G' en n vértices, que contiene un subgrafo reg
 de tamaño ≥ f(n); ese subgrafo es inducido en G. Luego F(G) ≥ f(n) para todo G, así que
 f(n+1) ≥ f(n). ∎
 
-**Certificación.** McKay probó f(17)=6. Por monotonía, f(18) ≥ f(19) ≥ f(20) ≥ 6.
-Nuestra búsqueda halló grafos en 18, 19 y 20 vértices con F=6, **verificados exactamente**
-(ILP a 90 s/grado, sin poda; `frontier_n{18,19,20}.json`). Luego f(n) ≤ 6 para esos n.
-Por lo tanto:
-$$\boxed{f(18) = f(19) = f(20) = 6}$$
-Tres términos exactos nuevos más allá de McKay (que publicó hasta n=17). El aporte
-computacional esencial fue *hallar y verificar* los grafos testigo con F=6 (no trivial:
-agregar vértices tiende a subir F). f(22) queda en {6,7} (tenemos testigo F=7 verificado
-pero no se puede fijar la cota inferior con monotonía).
+Dyson–McKay prueban `N_{≥5}=17` y `N_{≥6}≥21`, luego
+$$\boxed{f(18)=f(19)=f(20)=5}.$$
+Los grafos locales con `F(G)=6` no son extremales. Para `21≤n≤29`, sus datos dan
+`5≤f(n)≤6`.
 
 ## 8. Frontera de valores f(n) (cotas superiores por búsqueda)
 
@@ -144,8 +136,8 @@ Extendiendo más allá de McKay (exacto hasta n=17) con el pipeline validado:
 
 | n | 16 | 17 | 18 | 19 | 20 | 22 |
 |---|----|----|----|----|----|----|
-| f(n) | **5** | **6** | ≤6 | ≤6 | ≤6 | ≤7 |
-| confianza | exacto | exacto | 3/3 | 3/3 | 2/2 | 1/2 |
+| f(n) | **4** | **5** | **5** | **5** | **5** | 5..6 |
+| fuente | DM | DM | DM | DM | DM | DM + testigos |
 
 (16,17 exactos verificados; 18-20 con convergencia 3/3 o 2/2 → alta confianza; 22 menos
 firme.) Nota: el SA ingenuo daba n=20→8; el pipeline da 6 (era +2 flojo). Código:
@@ -174,16 +166,15 @@ Gradiente cuadrático (más fuerte que el lineal de Bollobás) + término de dis
 
 **Veredicto: mejor CONSTANTE, no mejor exponente.** El ratio es plano (~0.80), no decrece.
 La construcción bate a Bollobás por ~20% de forma estable y reproducible, pero con la misma
-ley F ~ √n. **NO mejora la cota asintótica O(√n log^{3/4}n) de AKS**; no es un resultado
-teórico. Para tocar la conjetura haría falta un kernel cuyo ratio *decrezca* con n — no
+ley F ~ √n. No mejora la cota actual de Dyson–McKay ni constituye un resultado teórico.
+Para tocar la conjetura haría falta un kernel cuyo ratio *decrezca* con n — no
 hallado en la familia producto+distancia.
 
 ## 10. Balance de la sesión
 
-- **Método validado**: solver exacto (124/124), búsqueda que alcanza el óptimo real
-  (f(16)=5, f(17)=6 reproducidos y verificados).
-- **Frontera extendida**: f(18)-f(22) como cotas superiores de alta confianza (más allá de
-  McKay).
+- **Modelos validados en rango pequeño**: coincidencia con fuerza bruta; un timeout no certifica
+  optimalidad.
+- **Frontera computacional**: testigos de cota superior, no valores nuevos de `f(n)`.
 - **Construcción**: mejora de constante (~20%) sobre Bollobás, sin mejora asintótica.
 - **La conjetura sigue intacta** — como era de esperar en un problema de 70 años. La
   computación aquí es exploratoria y de soporte, no resolutiva.

@@ -3,7 +3,7 @@ circulant_search.py — Búsqueda exhaustiva de circulantes (Cayley sobre Z_n) c
 
 Un circulante C_n(S) tiene i~j sii (i-j mod n) in ±S, S subset de {1..floor(n/2)}.
 En n=16 hay 2^8=256 circulantes. Los grafos extremales de Ramsey suelen ser circulantes,
-así que probamos TODOS buscando F(G) mínimo. Objetivo: reproducir f(16)=5.
+así que probamos TODOS buscando F(G) pequeño. Dyson-McKay dan f(16)=4.
 """
 import sys
 import numpy as np

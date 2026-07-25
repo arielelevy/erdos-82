@@ -11,8 +11,9 @@ f(n) / log n  →  ∞
 ```
 
 **Estado del arte.** La cota inferior sigue siendo la trivial de Ramsey, `f(n) ≥ ½·log₂ n`,
-sin mejora en 70 años. La cota superior es `f(n) ≤ O(n^{1/2} log^{3/4} n)`
-(Alon–Krivelevich–Sudakov 2008). Toda la dificultad está en la **cota inferior**.
+sin mejora asintótica general. Dyson–McKay (2026) probaron
+`f(n) ≤ √(163n/9)` para `n` suficientemente grande, eliminando el factor logarítmico de la
+cota anterior de Alon–Krivelevich–Sudakov. Toda la dificultad está en la **cota inferior**.
 
 Autor: **Ariel Levy**. Experimento computacional y análisis realizados con asistencia de IA
 (estilo Alexeev–Mixon 2025).
@@ -21,23 +22,22 @@ Autor: **Ariel Levy**. Experimento computacional y análisis realizados con asis
 
 ## Resultados de este repositorio
 
-### 1. Valores exactos nuevos: `f(18) = … = f(23) = 6` ✅ *(certificados)*
+Estado operativo y plan actual: [`documentos/estado_y_plan_2026-07-25.md`](documentos/estado_y_plan_2026-07-25.md).
 
-McKay tenía los valores exactos hasta `n = 17` (`f(16)=5`, `f(17)=6`). Acá se extienden **seis**
-términos, con demostración:
+### 1. Valores pequeños y frontera computacional
 
-- **Lema de monotonía:** `f` es no decreciente. *(Al borrar un vértice de un grafo de n+1
-  vértices, el subgrafo regular inducido garantizado en el de n vértices sigue siendo
-  inducido en el original.)*
-- Por monotonía + `f(17)=6` ⟹ `f(n) ≥ 6` para todo `n ≥ 17`.
-- Se hallaron grafos explícitos en 18, 19, 20, 21, 22 y 23 vértices con `F = 6`, **verificados
-  exactamente** por programación entera (hasta 120 s por grado) ⟹ `≤ 6`.
+Dyson–McKay (arXiv:2604.08215v2) determinan `N_{≥5}=17` y prueban `N_{≥6}≥21` y
+`N_{≥7}≥30`, donde `N_{≥k}` es el menor `n` tal que todo grafo de orden `n` contiene un
+regular inducido de orden al menos `k`. Como `f(n)=max{k:n≥N_{≥k}}`, se obtiene:
 
-Son **seis términos nuevos** de la secuencia. McKay llegaba a `n = 17`. El salto `6 → 7` está
-en `n ≥ 24`; la búsqueda de un testigo en `n = 24` está en curso.
+```
+f(16)=4,       f(17)=f(18)=f(19)=f(20)=5,
+5 ≤ f(n) ≤ 6  para 21 ≤ n ≤ 29.
+```
 
-Nota: certificar por enumeración exhaustiva sería **imposible** (n=18 tiene ~10²³ grafos no
-isomorfos); la monotonía es lo que lo vuelve gratis.
+Los grafos de este repositorio con `F(G)=6` en órdenes 21, 22 y 23 son testigos independientes
+de la cota `f(n)≤6`, no valores exactos nuevos. Una versión anterior confundía `F(G)` con el
+mínimo `f(n)` y partía de valores incorrectos para `f(16),f(17)`; esa conclusión queda retirada.
 
 ### 2. La reformulación del cruce modular
 
@@ -69,7 +69,7 @@ M₂(G) ≥ n/2      para todo grafo — es MD en q=2 con la constante EXACTA c=
   residuo importa (p.ej. en la Prop B).
 
 Esto es clave: las 13 herramientas estándar evaluadas antes (DRC, containers, regularidad,
-espectrales, etc.) fallan **porque asumen estructura que los grafos extremales no tienen**.
+espectrales, etc.) fallan porque asumen estructura que los candidatos difíciles no tienen.
 Gallai y FK cruzan ese muro.
 
 ### 4. ★ Conjetura de Densidad Modular (resultado central)
@@ -82,12 +82,11 @@ Conjetura MD:   M_q(G) ≥ c · n/q     para todo grafo G y todo q
   Teorema de Gallai da una partición en dos partes de grados pares, así que la parte mayor es un
   conjunto 2-modular de orden ≥ n/2, o sea `M₂(G) ≥ n/2`. (FK es el enunciado *impar*, más duro;
   MD admite cualquier clase de residuo.) ⟹ MD *generaliza un teorema clásico y elemental*.
-- **Implica `f(n) = n^{1/2 ± o(1)}`**: el cruce cae en `q* = √(cn)`, dando
-  `f(n) ≥ cn/q* = √(cn) = Ω(√n)`, que **iguala la cota superior de AKS** ⟹ resolvería #82
-  salvo factores polilogarítmicos.
+- **Implica `f(n) = Θ(√n)`**: el cruce cae en `q* = √(cn)`, dando
+  `f(n) ≥ √(cn)`, y Dyson–McKay dan la cota superior del mismo orden.
 - **La tasa `n/q` es la natural** (primer momento): el número esperado de conjuntos
   q-modulares de tamaño `m` es `≈ C(n,m)·q^{-m} ≈ (en/mq)^m ≥ 1 ⟺ m ≲ n/q`.
-- **Verificada numéricamente:** peor `c = 1.45` en 24 puntos de grafos extremales
+- **Medida en una muestra finita:** peor `c = 1.45` en 24 puntos de candidatos de bajo `F`
   (n=16..24, q=2..16, ILP verificado) y `c = 1.8` en la familia de cliques disjuntas hasta
   **n = 53.248** (M_q exacto por fórmula).
 - Detalle notable: `c` es **mínimo en q=2** (1.45–1.60) y crece con q (2.3–5.3) ⟹ **la
@@ -97,7 +96,7 @@ Conjetura MD:   M_q(G) ≥ c · n/q     para todo grafo G y todo q
 
 | tasa supuesta `M_q ≥` | `f(n) ≥` | ¿resuelve #82? |
 |---|---|---|
-| `c·n/q` | `n^{1/2}` | sí — iguala AKS (óptimo) |
+| `c·n/q` | `n^{1/2}` | sí — iguala el orden de Dyson–McKay |
 | `n/q^{10}` | `n^{1/11}` | **sí** (polinómica) |
 | `n/2^{√q}` | `(log n)²` | **sí** (≫ log n) |
 | `n/2^{q}` | `log n` | no (cota trivial) |
@@ -170,7 +169,8 @@ O sea: **si la cadena se completara, daría `f(n) ≥ n^{Θ(1/log log n)}`** —
 
 | pieza | estado |
 |---|---|
-| `f(18)=…=f(23)=6` | ✅ demostrado |
+| `f(16)=4`, `f(17)=…=f(20)=5` | ✅ Dyson–McKay + inversión de `N_{≥k}` |
+| `5≤f(n)≤6`, `21≤n≤29` | ✅ cotas; no valores exactos |
 | criterio terminal y cruce `F ≥ M_{q*}` | ✅ demostrado |
 | `M₂ ≥ n/2` (= MD en q=2 con c=1) | ✅ demostrado (Gallai) |
 | Props A, B, C (complemento, blow-ups) | ✅ demostrado |
@@ -244,7 +244,7 @@ la maquinaria.)*
    quedan `≈ s/4` vértices con el segundo bit mal — lineal en `s` — y el Lema 7.1 (vecinos
    privados) solo aguanta pocos.
 
-**Lema 7.3 candidato, medido** (`zerosum_absorption.py`): dados `B` malos, absorbedor `W` y
+**Motor candidato, medido** (`zerosum_absorption.py`): dados `B` malos, absorbedor `W` y
 objetivos **arbitrarios** `t_v ∈ Z_4`, ¿existe `R ⊆ W` con `|N(v)∩R| ≡ t_v (mod 4)` para todo
 `v ∈ B`?
 
@@ -255,9 +255,9 @@ objetivos **arbitrarios** `t_v ∈ Z_4`, ¿existe `R ⊆ W` con `|N(v)∩R| ≡ 
 | 12 | 17% | 50% | **100%** | 100% |
 | 16 | 0% | 67% | **100%** | 100% |
 
-**El umbral es una razón CONSTANTE ≈ 3 y no crece con `b`** — exactamente `D(Z_4^b) ≈ 3b+1`.
-Con `b ≈ s/4` eso pide `|W| ≈ 3s/4`: linealmente compatible con el presupuesto. Es la primera
-vez en el ataque que los órdenes cierran.
+Para `b≤16`, razones 3–4 dieron 100% en la muestra. En `b=20` el solver limitado no cerró;
+esos fallos no prueban infactibilidad. La constante de Davenport garantiza una subsuma cero,
+no el alcance de objetivos arbitrarios, así que la tabla es evidencia finita y no un lema.
 
 **Lo que NO está resuelto.** Falta la **autorreferencia**: `R` corrige los grados de `B`, pero
 los vértices de `R` también deben terminar con el grado correcto, y eso no es un problema de
@@ -272,14 +272,14 @@ Nunca habiamos chequeado si el corolario `F(G) >= M_{q*}` es **ajustado** o si p
 | grafo | n | `M2` | `M4` | `M8` | `M16` | `q*` | `F` | `F - M_{q*}` |
 |---|---|---|---|---|---|---|---|---|
 | circulante | 16 | 16 | 16 | 16 | 16 | 16 | 16 | **0** |
-| extremal | 16 | 12 | 8 | 6 | 6 | 8 | 6 | **0** |
-| extremal | 18 | 15 | 10 | 7 | 7 | 8 | 7 | **0** |
-| extremal | 20 | 14 | 10 | 8 | 8 | 8 | 8 | **0** |
-| extremal | 22 | 18 | 11 | 8 | 8 | 8 | 8 | **0** |
-| extremal | 24 | 18 | 10 | 9 | 9 | 16 | 9 | **0** |
+| candidato bajo `F` | 16 | 12 | 8 | 6 | 6 | 8 | 6 | **0** |
+| candidato bajo `F` | 18 | 15 | 10 | 7 | 7 | 8 | 7 | **0** |
+| candidato bajo `F` | 20 | 14 | 10 | 8 | 8 | 8 | 8 | **0** |
+| candidato bajo `F` | 22 | 18 | 11 | 8 | 8 | 8 | 8 | **0** |
+| candidato bajo `F` | 24 | 18 | 10 | 9 | 9 | 16 | 9 | **0** |
 
 **`F = M_{q*}` exactamente, 6 de 6.** No es una cota inferior floja: da el valor exacto. O sea
-que **el marco del cruce no pierde informacion en los extremales**: si se prueba el teorema del
+que **el marco del cruce no pierde información en estas instancias**: si se prueba el teorema del
 ascenso, se cobra el resultado completo, sin una perdida escondida entre `M_{q*}` y `F` que se
 coma la ganancia. Es la validacion mas fuerte que tiene el enfoque.
 
@@ -323,23 +323,14 @@ algebra lineal sobre `F2`, y eso esta estructuralmente clavado en `q=2`: no se u
 teoria de suma cero funciona sobre `Z_m` para **cualquier** `m` (Davenport de `Z_m^b`). Es la
 unica herramienta del arsenal que puede dar el hito 5, no solo el 4.
 
-**Medicion de la autorreferencia** (`selfreference_attack.py`). Umbral de la razon `|W|/|P|` con
-las condiciones autorreferenciales impuestas:
-
-| P | ratio 4 | 6 | 9 | 12 |
-|---|---|---|---|---|
-| 4 | 30% | 80% | **100%** | 100% |
-| 6 | 10% | 80% | **100%** | 100% |
-| 8 | 0% | 40% | 90% | *(midiendo)* |
-
-El umbral esta en razon ~9 (un 3x sobre el 3 de Davenport puro). En `|P|=4` y `6` es el mismo;
-en `|P|=8` bajo a 90%, que puede ser ruido o el arranque de un decaimiento. **Sin veredicto hasta
-que cierre el test de escala**: si el umbral crece con `|P|`, la ruta muere como las otras siete.
-
-Dos cosas medidas y descartadas en el camino: el **prefiltrado** de `W` a `|N(w) cap P| = 0 (mod 4)`
-**empeora** (achica `W` por factor 4 y mata la libertad de suma cero), y **maximizar `|R|` es al
-reves**: las condiciones autorreferenciales son una por vertice *de* `R`, asi que hay que
-**minimizar** `|R|`.
+**Medición corregida de la autorreferencia.** El barrido original convertía timeout en
+infactibilidad. El modelo corregido es de factibilidad pura, corre sin límite y coincide 288/288
+con fuerza bruta. En hosts `G(n,1/2)`, `|P|=8` cerró 8/8 en razones 9 y 12; `|P|=10` seguía
+en ejecución al redactar esta versión. Esto descarta el diagnóstico anterior de colapso, pero no
+prueba un lema uniforme. En casi-cliques apareció una instancia con `P` fijado declarada
+infactible por HiGHS; queda como **contraejemplo candidato** hasta completar verificación
+independiente con CBC y Z3. Aunque se confirme, sólo refuta “todo `P` se extiende”: el conjunto
+final todavía puede requerir elegir `P` y `R` conjuntamente.
 
 ## Estructura del repositorio
 
@@ -398,7 +389,7 @@ pip install numpy pulp
 
 cd codigo
 python validate_solver.py          # valida el solver contra fuerza bruta
-python solve_pipeline.py 17 6 3    # busca un grafo extremal en n=17 (objetivo f(17)=6)
+python solve_pipeline.py 17 6 3    # busca un grafo concreto con F(G)<=6
 python verify_result.py resultados_funsearch/polished_n16.json   # verificación rigurosa
 python redo_ladder.py              # escalera modular M_q verificada
 python exact_Mq_structured.py      # M_q exacto a n grande, sin ILP
@@ -422,17 +413,16 @@ python tower_calculation.py        # la cuenta de la torre y su umbral
    usar el valor **exacto**.
 2. **F(G) es entero con mesetas ⟹ hace falta un gradiente.** Minimizar además el *número* de
    subgrafos regulares de tamaño F convierte la meseta en descenso (`gap_closer.py`), y una
-   fase de tunneling remata los últimos (`polish.py`). Con eso la búsqueda **alcanza el óptimo
-   verdadero** (reprodujo f(16)=5 y f(17)=6, 3/3 trials), donde el recocido ingenuo se
-   estancaba +1 arriba.
+   fase de tunneling remata los últimos (`polish.py`). Produjo grafos con `F=5` en `n=16` y
+   `F=6` en `n=17`; Dyson–McKay muestran que los mínimos son 4 y 5. El pipeline mejoró la
+   búsqueda, pero quedó una unidad por encima del óptimo.
 3. **Verificar siempre la solución que devuelve un ILP con límite de tiempo.** En el ILP de
    `M_q` la variable auxiliar `k_v` es entera; si el solver corta por tiempo y entrega la
    relajación, `k_v` pasa a ser continua y `deg = c + q·k_v` se satisface para *cualquier*
    grado. Por eso todo el código comprueba explícitamente la propiedad del conjunto devuelto
    (`is_q_modular`) antes de aceptarlo: así el valor es siempre una cota inferior válida.
 4. **Los grafos simétricos son inútiles acá.** Los 256 circulantes de n=16 dan todos `F = 16`:
-   un circulante es vértice-transitivo ⟹ regular ⟹ el grafo entero es un subgrafo regular. Los
-   extremales son **irregulares y sin simetría**.
+   un circulante es vértice-transitivo ⟹ regular ⟹ el grafo entero es un subgrafo regular.
 5. **Un test puede estar sesgado de cinco maneras distintas antes de medir lo que se cree.** En
    el test de casi-cliques hubo que eliminar: complemento regular (volvía el host casi-regular),
    vértices de grado 0 (formaban un clique escondido), tope fijo que no escalaba con `s`,
@@ -447,13 +437,9 @@ python tower_calculation.py        # la cuenta de la torre y su umbral
 
 ## Limitaciones
 
-- **No se resuelve la conjetura.** Falta romper la circularidad de la rama `|L|` chico (§10).
-  La rama de expansión sí quedó cerrada (degradación polylog).
-- **Nada de esto pasó por revisión de un matemático.** En el desarrollo se descartaron 9 rutas y
-  se refutaron 2 conjeturas propias, siempre por medición; las piezas que quedaron en pie tienen
-  demostración escrita (`documentos/demostraciones_paso_a_paso.md`) y verificación computacional
-  (`codigo/test_all_claims.py`, 16/16), pero la probabilidad de un hueco no detectado no es baja.
-  El eslabón menos verificado es la contabilidad de la rama de expansión.
+- **No se resuelve la conjetura.** Falta la rama `|L|` chico (§10), y el ascenso uniforme en `q`.
+- **La suite computacional verifica identidades y modelos, no teoremas universales por sí sola.**
+  Las afirmaciones matemáticas deben apoyarse en una demostración independiente del solver.
 - El programa daría `f(n) ≥ n^{Θ(1/log log n)}`, no el `√n` del MD fuerte, y con **umbral
   asintótico enorme** (`q*/log n` recién pasa 1 cerca de `n ≈ 10³²⁰`).
 - **Cuello de botella computacional: es el solver, no la CPU.** CBC hace `F(G)` exacto hasta
@@ -470,6 +456,8 @@ python tower_calculation.py        # la cuenta de la torre y su umbral
 - **[Caro]** Y. Caro. *On induced subgraphs with odd degrees.* Discrete Math. 132 (1994), 23–28.
 - **[Scott]** A. D. Scott. *Large induced subgraphs with all degrees odd.* Combin. Probab. Comput.
   1 (1992), 335–349; y *On induced subgraphs with all degrees odd.* Graphs Combin. 17 (2001).
+- **[DM]** P. W. Dyson, B. D. McKay. *Ramsey numbers for regular induced subgraphs.* (2026)
+  [arXiv:2604.08215v2](https://arxiv.org/abs/2604.08215v2)
 - **[AKS]** Alon, Krivelevich, Sudakov. *Large nearly regular induced subgraphs.* SIAM J.
   Discrete Math. 22 (2008). [arXiv:0710.2106](https://arxiv.org/abs/0710.2106)
 - **[FK]** Ferber, Krivelevich. *Every graph contains a linearly sized induced subgraph with
@@ -484,5 +472,5 @@ python tower_calculation.py        # la cuenta de la torre y su umbral
   the Erdős–McKay conjecture.* Forum of Math. Pi 11 (2023).
 - **[RHdQ]** Ramos, Barros Hulak, de Queiroz. *Pair-Trace Absorption Certificates for Regular
   Induced Subgraphs.* (2026) [arXiv:2604.23882](https://arxiv.org/abs/2604.23882)
-- Valores exactos `f(n)`, `n ≤ 17`: Fajtlowicz–McColgan–Reid–Staton (1995) y McKay;
-  ver [erdosproblems.com/82](https://www.erdosproblems.com/82)
+- Datos y muestras de `N_k,N_{≥k}`: Dyson–McKay y
+  [erdosproblems.com/82](https://www.erdosproblems.com/82)

@@ -1,23 +1,16 @@
-"""
-certify_f21.py — Certificar nuevos valores exactos de f(n) buscando testigos con F=6.
+"""Busca grafos de orden 21, 22 y 23 con F(G)=6.
 
-Por monotonía (f no decreciente) y f(20)=6: f(n) >= 6 para todo n >= 20.
-Luego si hallamos un grafo de n vertices con F=6 VERIFICADO, queda f(n)=6 CERTIFICADO.
-Objetivo: n=21,22,23 (nunca se corrio n=21; en n=22 lo mejor hallado fue 7).
-Localizar donde f salta de 6 a 7 extiende la tabla de McKay (exacta solo hasta n=17).
+Un grafo con F(G)=6 sólo demuestra f(n)<=6. Dyson-McKay dan la cota inferior f(n)>=5
+en este rango; por tanto la salida es un testigo de 5<=f(n)<=6, no un valor exacto.
 """
 import json, sys
 import numpy as np
 from gap_closer import anneal as gap_anneal
 from polish import polish
-from solver_ilp import f_ilp_for_degree_witness
+from solver_ilp import f_ilp_exact
 
-def verify_F(G, tlim=90.0):
-    md = int(G.sum(1).max()); best = 1
-    for d in range(md + 1):
-        sz, _ = f_ilp_for_degree_witness(G, d, time_limit=tlim, lower_bound=0)
-        best = max(best, sz)
-    return best
+def verify_F(G):
+    return f_ilp_exact(G)
 
 TARGET = 6
 for n in [21, 22, 23]:
@@ -32,12 +25,12 @@ for n in [21, 22, 23]:
         if best <= TARGET:
             break
     Fv = verify_F(gbest)
-    print(f"==> n={n}: mejor F={best} | VERIFICADO F={Fv}", flush=True)
+    print(f"==> n={n}: mejor F={best} | F(G) exacto={Fv}", flush=True)
     if Fv == TARGET:
-        print(f"    *** f({n}) = {TARGET} CERTIFICADO (>= por monotonia, <= por este testigo) ***", flush=True)
+        print(f"    testigo de f({n}) <= {TARGET}; con Dyson-McKay: 5 <= f({n}) <= 6", flush=True)
     else:
-        print(f"    (no se hallo testigo F={TARGET}; f({n}) queda en [{TARGET},{Fv}])", flush=True)
+        print(f"    no se hallo un testigo con F(G)={TARGET}", flush=True)
     json.dump({"n": n, "best_F_found": int(best), "verified_F": int(Fv),
-               "certified": bool(Fv == TARGET),
+               "upper_bound_witness": bool(Fv == TARGET), "certified": False,
                "best_graph_upper": np.triu(gbest, 1).astype(int).tolist()},
               open(f"resultados_funsearch/certify_n{n}.json", "w"), indent=2)

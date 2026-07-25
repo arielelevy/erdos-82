@@ -26,7 +26,7 @@ def is_q_modular(G, U, q):
     return len(set((sub.sum(1) % q).tolist())) == 1
 
 
-def compute_Mq(G, q, time_limit=20.0, solver="HiGHS"):
+def compute_Mq(G, q, time_limit=20.0, solver="HiGHS", require_optimal=False):
     """
     Mayor subgrafo inducido con todos los grados internos ≡ mismo c (mod q).
 
@@ -62,9 +62,18 @@ def compute_Mq(G, q, time_limit=20.0, solver="HiGHS"):
             prob += deg - q * k[v] - c <= M * (1 - x[v])
             prob += c + q * k[v] - deg <= M * (1 - x[v])
         if solver == "HiGHS":
-            prob.solve(pulp.HiGHS(msg=False, timeLimit=time_limit))
+            slv = pulp.HiGHS(msg=False) if time_limit is None else pulp.HiGHS(
+                msg=False, timeLimit=time_limit)
+            prob.solve(slv)
         else:
-            prob.solve(pulp.PULP_CBC_CMD(msg=0, timeLimit=time_limit))
+            slv = pulp.PULP_CBC_CMD(msg=0) if time_limit is None else pulp.PULP_CBC_CMD(
+                msg=0, timeLimit=time_limit)
+            prob.solve(slv)
+        closed = prob.sol_status in (pulp.LpSolutionOptimal, pulp.LpSolutionInfeasible)
+        if require_optimal and not closed:
+            raise RuntimeError(
+                "el solver no cerro M_%d, residuo %d: status=%s, solution=%s" %
+                (q, c, pulp.LpStatus[prob.status], pulp.LpSolution[prob.sol_status]))
         try:
             U = [v for v in range(n) if (x[v].value() or 0) > 0.5]
         except Exception:
@@ -72,6 +81,11 @@ def compute_Mq(G, q, time_limit=20.0, solver="HiGHS"):
         if len(U) > best and is_q_modular(G, U, q):   # <-- verificación imprescindible
             best = len(U)
     return best
+
+
+def compute_Mq_exact(G, q, solver="HiGHS"):
+    """M_q exacto, sin limite de tiempo y exigiendo cierre en cada residuo."""
+    return compute_Mq(G, q, time_limit=None, solver=solver, require_optimal=True)
 
 
 def load(path):

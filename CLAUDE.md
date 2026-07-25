@@ -32,10 +32,11 @@ de contribuir matemática real y, si se puede, resolverlo. Claude es mi socio ma
 
 ## Estado actual — lo logrado
 
-### 1. Valores exactos nuevos, CERTIFICADOS
-`f(18) = f(19) = f(20) = f(21) = f(22) = 6`. McKay tenía exactos hasta n=17. Vía lema de
-monotonía (f es no decreciente, luego f(n) ≥ f(17) = 6) + testigos con F=6 verificados por ILP
-(120 s/grado). **Cinco términos nuevos de la secuencia.** El salto 6→7 está en n ≥ 23.
+### 1. Valores pequeños, corregidos con Dyson–McKay 2026
+Dyson–McKay prueban `N_{≥5}=17`, `N_{≥6}≥21`, `N_{≥7}≥30`. Como
+`f(n)=max{k:n≥N_{≥k}}`, se sigue `f(16)=4`, `f(17)=...=f(20)=5` y `5≤f(n)≤6` para
+`21≤n≤29`. Los grafos locales con `F(G)=6` en `n=21,22,23` sólo son testigos de cota
+superior. Nunca inferir un valor exacto de `f(n)` únicamente desde un valor de `F(G)`.
 
 ### 2. El marco del cruce modular
 `M_q(G)` = mayor subgrafo inducido con todos los grados ≡ mismo valor mod q.
@@ -44,16 +45,16 @@ monotonía (f es no decreciente, luego f(n) ≥ f(17) = 6) + testigos con F=6 ve
 - Reduce #82 a acotar `M_q` por abajo hasta q grande.
 
 ### 3. La base ES un teorema
-**Ferber–Krivelevich 2021** (arXiv:2009.05495): todo grafo sin aislados tiene un subgrafo
-inducido de tamaño ≥ n/10000 con todos los grados impares ⟹ **`M₂(G) = Ω(n)`**, incondicional,
-worst-case, sin asumir estructura. Cruza el muro de las 13 herramientas descartadas.
+**Gallai** da una partición en dos partes que inducen grados pares, luego `M₂(G)≥n/2`.
+Ferber–Krivelevich 2021 prueba el enunciado impar y aporta la arquitectura de dicotomía.
 
 ### 4. ★ Conjetura de Densidad Modular (MD)
 `M_q(G) ≥ c·n/q` para todo G y todo q.
-- Su caso **q=2 es exactamente FK** ⟹ MD generaliza un teorema probado.
-- **Implica `f(n) = n^{1/2±o(1)}`** ⟹ iguala la cota de AKS ⟹ resolvería #82 salvo polylog.
+- Su caso **q=2 es Gallai con c=1**.
+- **Implica `f(n) = Θ(sqrt(n))`** al combinar con la cota superior de Dyson–McKay.
 - El umbral real es mucho más débil: **cualquier decaimiento sub-exponencial en q alcanza**.
-- Verificada: peor c=1.45 en extremales (ILP), c=1.8 en familia estructurada hasta n=53.248.
+- Medida: peor c=1.45 en candidatos computacionales de bajo F, c=1.8 en familia estructurada
+  hasta n=53.248. Es evidencia finita, no verificación de MD.
   (Ojo: c=1 es demasiado agresivo — n/q es el umbral del primer momento.)
 
 ### 5. L1 afilado: "generalizar Gallai a mod 4"
@@ -75,12 +76,13 @@ Ese es el único eslabón faltante, y es un enunciado clásico, elemental y auto
 - **Lema 7.2**: criterio de rango vía sumas de Gauss F₂ (más débil que 7.1: solo pide ~4k
   vecinos en el absorbedor).
 - **Diccionario**: `f(n) ≥ n^{1/(1+log₂C)}` con C = factor de pérdida por nivel diádico.
-  AKS fuerza C≥2; C=√2 reproduce el n^{2/3} de KSW en grafos aleatorios (calibración correcta).
+  Dyson–McKay fuerza C≥2; C=√2 reproduce el n^{2/3} de KSW en grafos aleatorios.
 
-### 7. Método computacional validado
-Solver ILP exacto (124/124 vs fuerza bruta). Pipeline `gap_closer` (energía con gradiente:
-minimiza (F, #testigos)) + `polish` (tunneling) que **alcanza el óptimo verdadero** —
-reprodujo f(16)=5 y f(17)=6 (3/3 trials), donde el recocido ingenuo se estancaba +1 arriba.
+### 7. Método computacional
+Los modelos ILP coinciden con fuerza bruta en el rango validado, pero un límite de tiempo sólo
+produce una cota/testigo, nunca optimalidad. El pipeline halló `F=5` en `n=16` y `F=6` en
+`n=17`; los mínimos reales son 4 y 5, así que quedó una unidad por encima. Los modelos
+modulares/autorreferenciales corregidos coinciden 288/288 con fuerza bruta.
 
 ---
 
@@ -88,7 +90,7 @@ reprodujo f(16)=5 y f(17)=6 (3/3 trials), donde el recocido ingenuo se estancaba
 
 **13 herramientas clásicas** (DRC, containers, sparse pseudorandom, Janzer–Sudakov,
 comb. aditiva, espectrales, Malliaris–Shelah, Lorentzian, entropía, KSSS, TDA, graphons,
-near-regular AKS): todas asumen estructura que los extremales no tienen, o su output no se
+near-regular AKS): todas asumen estructura que los candidatos difíciles no tienen, o su output no se
 traduce a existencia de subgrafo regular. Ver `nota_structural_intractability_draft_v0.md`.
 
 **Cuatro ataques a L1, cada uno muerto por medición:**
@@ -100,7 +102,7 @@ traduce a existencia de subgrafo regular. Ver `nota_structural_intractability_dr
 4. Borrado iterativo greedy → colapsa a O(1); off by n incluso en mod 2.
 
 **Grafos simétricos son inútiles**: los 256 circulantes de n=16 dan todos F=16 (vértice-
-transitivo ⟹ regular). Los extremales son irregulares y sin simetría.
+transitivo ⟹ regular).
 
 ---
 
@@ -124,6 +126,10 @@ transitivo ⟹ regular). Los extremales son irregulares y sin simetría.
   frente, arriesgar. La precisión se muestra testeando, no anunciándola.
 - No mencionar errores ya arreglados como advertencias; arreglar el código y seguir.
 - Correr experimentos largos con `nohup` y **guardado incremental**.
+- **Nunca correr un solver o experimento largo en una llamada interactiva.** Lanzarlo siempre
+  desacoplado en segundo plano, redirigir stdout/stderr a logs, guardar checkpoints incrementales
+  y registrar el PID. Las consultas de estado deben ser comandos cortos separados, para mantener
+  la conversación disponible mientras el cálculo continúa.
 - **No commitear/pushear en cada cambio.** Trabajar local y hacer commit cuando yo lo pida o
   cuando se cierre algo importante (un resultado, un experimento largo, fin de sesión).
 
@@ -138,16 +144,12 @@ IA en agradecimientos, estilo Alexeev–Mixon 2025.
 **Decisión tomada: lo intentamos nosotros primero.** No contactar a Ferber, Krivelevich ni a
 nadie externo por ahora — el writeup queda listo pero en el cajón hasta que yo lo diga.
 
-1. **Atacar Gallai mod 4** — el único eslabón faltante. Ruta concreta: entender la prueba F₂ de
-   Gallai (es álgebra lineal, elemental, ~1 página) y ver dónde exactamente se rompe su
-   argumento de rango en Z/4 (que no es cuerpo). Si el punto de ruptura es aislable, ahí está
-   la pelea.
-2. **Certificar más valores de f(n)**: buscar testigos con F=6 en n=21,22,23 (por monotonía,
-   hallar uno certifica el valor). Localizar dónde salta 6→7 y 7→8 extiende la tabla de McKay.
-   Es matemática nueva y barata.
-3. **Gurobi** (registro académico, gratis): desbloquea n=100–200 y vuelve concluyente la
-   medición del factor C.
-4. Mantener el writeup actualizado y listo para circular — para cuando yo decida.
+1. **Rama |L| chica**: elegir conjuntamente núcleo y absorbedor dentro de los clusters
+   casi-gemelos de FK. El lema más fuerte con `P` fijado tiene un contraejemplo candidato.
+2. **Búsqueda `N_{≥7}≥31`**: extender la muestra pública de grafos de orden 29 mediante cortes
+   incrementales. Es un objetivo computacional independiente de resolver #82.
+3. **Uniformidad `q→2q`**: sólo después de cerrar el nivel 2→4 en la rama |L| chica.
+4. Mantener README/writeup alineados con Dyson–McKay y separar siempre `F(G)` de `f(n)`.
 
 ## Estructura
 

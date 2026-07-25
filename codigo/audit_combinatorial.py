@@ -10,7 +10,7 @@ AUDITORIA 1 — ¿es ajustado el corolario del cruce, o pierde?
   desigualdad es floja. Si pierde mucho, el marco entero esta perdiendo informacion.
 
 AUDITORIA 2 — ¿de donde viene REALMENTE la base en q=2?
-  CLAUDE.md dice "el caso q=2 de MD es exactamente Ferber-Krivelevich". Eso hay que revisarlo:
+  La atribucion historica a Ferber-Krivelevich era incorrecta:
   MD en q=2 pide un subgrafo inducido lineal con todos los grados ≡ MISMO valor mod 2. Todo-par
   sirve, y eso es GALLAI (n/2, elemental, algebra lineal F_2). FK prueba todo-IMPAR, que es mas
   dificil y da n/10000. Para MD, Gallai es 5000 veces mejor Y mas elemental.
@@ -29,8 +29,8 @@ import glob
 import math
 import numpy as np
 
-from modular_ladder import compute_Mq, is_q_modular
-from solver_ilp import f_ilp_for_degree_witness
+from modular_ladder import compute_Mq_exact, is_q_modular
+from solver_ilp import f_ilp_exact
 
 findings = []
 
@@ -58,13 +58,8 @@ def load_graphs():
     return out
 
 
-def exact_F(G, tlim=90.0):
-    md = int(G.sum(1).max())
-    best = 1
-    for deg in range(md + 1):
-        sz, _ = f_ilp_for_degree_witness(G, deg, time_limit=tlim, lower_bound=0)
-        best = max(best, sz)
-    return best
+def exact_F(G):
+    return f_ilp_exact(G)
 
 
 if __name__ == "__main__":
@@ -86,7 +81,7 @@ if __name__ == "__main__":
         n = G.shape[0]
         if n > 30:
             continue
-        M = {q: compute_Mq(G, q, time_limit=60.0) for q in [2, 4, 8, 16, 32]}
+        M = {q: compute_Mq_exact(G, q) for q in [2, 4, 8, 16, 32]}
         qstar = None
         for q in [2, 4, 8, 16, 32]:
             if M[q] <= q:
@@ -113,7 +108,7 @@ if __name__ == "__main__":
     if total and tight == total:
         print("  RESULTADO: el corolario es EXACTAMENTE AJUSTADO en %d/%d grafos (F = M_{q*})."
               % (tight, total))
-        print("  El marco del cruce no pierde nada en los extremales que tenemos: no es solo una")
+        print("  El marco del cruce no pierde nada en los candidatos computados: no es solo una")
         print("  cota inferior, da el valor exacto. Fuerte validacion del enfoque.")
     elif total:
         print("  RESULTADO: ajustado en %d/%d. Perdida media %.2f." %
@@ -129,9 +124,8 @@ if __name__ == "__main__":
     print()
     print("  Todo-par YA satisface 'mismo valor mod 2'. Para MD, Gallai es 5000x mejor.")
     hole("ATRIBUCION",
-         "CLAUDE.md dice 'el caso q=2 de MD es exactamente FK'. Es incorrecto: el caso q=2 "
-         "sale de GALLAI (n/2, elemental), no de FK (n/10000, dificil). FK aporta el METODO "
-         "(la arquitectura de dicotomia que intentamos levantar), no el enunciado.")
+         "El caso q=2 sale de GALLAI (n/2, elemental), no de FK (n/10000). FK aporta el "
+         "METODO (la arquitectura de dicotomia), no la base de MD.")
     print()
     print("  Consecuencia doble:")
     print("   (+) la base de MD es MAS solida y mas elemental de lo que decia el writeup")
@@ -144,7 +138,7 @@ if __name__ == "__main__":
         n = G.shape[0]
         if n > 30:
             continue
-        m2 = compute_Mq(G, 2, time_limit=60.0)
+        m2 = compute_Mq_exact(G, 2)
         slack.append((name, n, m2, m2 / n))
         if m2 < math.ceil(n / 2):
             hole("HUECO", "%s: M_2=%d < ceil(n/2)=%d, contradice Gallai" %
@@ -195,7 +189,7 @@ if __name__ == "__main__":
         n = G.shape[0]
         if n > 26:
             continue
-        M = [compute_Mq(G, q, time_limit=45.0) for q in [2, 4, 8, 16]]
+        M = [compute_Mq_exact(G, q) for q in [2, 4, 8, 16]]
         for i in range(len(M) - 1):
             if M[i] < M[i + 1]:
                 bad_mono += 1

@@ -1,12 +1,10 @@
 """
 multi_restart.py — Parte C: ¿puede la búsqueda alcanzar el F(n) verdadero?
 
-La validación mostró que un SA solo se atasca ~1 por encima del óptimo (SA=6 en n=16,
-verdadero f(16)=5). Probamos si con múltiples reinicios independientes + más pasos +
-saltos más grandes (max_flips) + T0 más alto, la búsqueda alcanza el óptimo conocido.
+La validación histórica usó un ground truth incorrecto. Dyson-McKay dan f(16)=4 y f(17)=5;
+los valores hallados por este buscador deben leerse como F(G) de candidatos concretos.
 
-Ground truth de la literatura (Fajtlowicz-McColgan-Reid-Staton 1995; McKay):
-    f(5)=3, f(7)=4, f(16)=5, f(17)=6.
+Ground truth actualizado: f(5)=3, f(7)=4, f(16)=4, f(17)=5.
 """
 import sys
 from funsearch import anneal_graph

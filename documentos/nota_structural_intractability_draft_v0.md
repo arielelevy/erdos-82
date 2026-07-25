@@ -6,7 +6,7 @@
 
 ## Abstract
 
-Erdős, Fajtlowicz, and Staton conjectured around 1980 that $F(n)/\log n \to \infty$, where $F(n)$ is the largest integer such that every $n$-vertex graph contains a regular induced subgraph on at least $F(n)$ vertices. Despite seventy years of activity, the gap between the trivial Ramsey lower bound $F(n) \geq \tfrac{1}{2}\log_2 n$ and the upper bound $F(n) \leq O(n^{1/2} \log^{3/4} n)$ of Alon, Krivelevich, and Sudakov has not been improved. We catalog thirteen distinct combinatorial tools — six standard and seven recent or speculative — and identify, for each, an explicit *structural reason* why it fails to bound $F(n)$ from below. The pattern that emerges is that every available tool requires of the input graph a property (density, jumbledness, stability, etc.) that the extremal graphs of $F(n)$ provably lack, or produces an output (regularity partition, near-regular subgraph, scalar anti-concentration) that does not translate to $F(G)$ existence. We argue that any resolution of #82 must operate without the standard decomposition/factorization/relaxation primitives.
+Erdős, Fajtlowicz, and Staton conjectured around 1980 that $F(n)/\log n \to \infty$, where $F(n)$ is the largest integer such that every $n$-vertex graph contains a regular induced subgraph on at least $F(n)$ vertices. The general lower bound remains the Ramsey bound, while Dyson and McKay proved $F(n)\le\sqrt{163n/9}$ for all sufficiently large $n$. We catalog thirteen distinct combinatorial tools and identify, for each, an explicit structural reason why it fails to improve the lower bound.
 
 ## §1. Introduction
 
@@ -18,9 +18,11 @@ Trivially $F(G) \geq \alpha(G) \geq \tfrac{1}{2}\log_2 n$ via Ramsey's theorem. 
 
 > $F(n)/\log n \to \infty$ as $n \to \infty$.
 
-The best upper bound to date,
-$$F(n) \leq O\bigl(n^{1/2} (\log n)^{3/4}\bigr),$$
-is due to Alon, Krivelevich, and Sudakov [AKS], improving on Bollobás's earlier construction. Recent computational work of Dyson and McKay [DM] (2026) gives exact values for $n \leq 30$ and refines the constant in the upper bound. The conjecture remains open after seventy years.
+The best upper bound to date is
+$$F(n) \leq \sqrt{163n/9}$$
+for all sufficiently large $n$, due to Dyson and McKay [DM]. Their threshold results also imply
+$F(16)=4$, $F(17)=\cdots=F(20)=5$, and $5\le F(n)\le6$ for $21\le n\le29$ in this note's
+notation. The conjecture remains open.
 
 ### 1.2. Reduction to the high-clique regime
 

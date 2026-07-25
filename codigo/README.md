@@ -9,13 +9,14 @@ F(n) = min{F(G) : |V(G)| = n}.
 
 **Conjetura Erdős–Fajtlowicz–Staton (1980)**: F(n) / log n → ∞.
 
-Esta conjetura está abierta desde hace 70 años. Mejor cota inferior conocida: F(n) ≥ ½ log₂ n (Ramsey trivial). Mejor cota superior conocida: F(n) ≤ O(n^{1/2} log^{3/4} n) (Alon–Krivelevich–Sudakov 2008).
+Esta conjetura está abierta. La mejor cota inferior general sigue siendo la de Ramsey. Dyson–McKay
+(2026) prueban `F(n) ≤ √(163n/9)` para `n` suficientemente grande.
 
 ## Archivos
 
 - `erdos82_core.py` — Funciones básicas: f_exact_smart (búsqueda exhaustiva), generadores (Paley, Turán, aleatorio), cotas teóricas
 - `heuristica_v2.py` — Heurística de búsqueda local (rápida pero no óptima)
-- `solver_ilp.py` — **El bueno**: cálculo exacto vía programación entera (PuLP/CBC)
+- `solver_ilp.py` — ILP; es exacto sólo cuando el solver cierra, sin timeout
 - `experimento_final.py` — Experimento completo con tablas
 
 ## Uso rápido
@@ -67,7 +68,7 @@ Mediciones con ILP exacto, 3 muestras por n:
 
 1. **F/log n crece** de 2.6 a 3.3 (en este rango). Consistente con la conjetura F(n)/log n → ∞.
 2. **F/n^(2/3) ≈ 1.27 estable**. Coherente con Krivelevich–Sudakov–Wormald (2008): F(G(n,1/2)) = Θ(n^{2/3}).
-3. **F está LEJOS** del upper bound AKS (5·n^{1/2}·log^{3/4} n ≈ 30-55 en este rango). Eso es porque G(n,1/2) **no es** el grafo extremal — el extremal es la construcción de Bollobás.
+3. `G(n,1/2)` es un benchmark, no un candidato conocido a minimizar `F(G)`.
 
 ## Próximos experimentos sugeridos
 
@@ -85,7 +86,7 @@ Mediciones con ILP exacto, 3 muestras por n:
 ## Dependencias
 
 ```
-pip install numpy pulp
+pip install numpy pulp highspy z3-solver
 ```
 
 (PuLP usa CBC, viene incluido.)

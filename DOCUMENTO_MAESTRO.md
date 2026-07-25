@@ -1,6 +1,6 @@
 # Erdős Problem #82 — Documento Maestro
 
-**Última actualización**: 29 de abril de 2026  
+**Última actualización**: 25 de julio de 2026
 **Autor**: Ariel Levy (con asistencia computacional de Claude)
 
 > **Nota sobre la numeración**: durante parte de la sesión inicial este problema se llamó "#81" por error. La numeración correcta en la base de Bloom (https://www.erdosproblems.com) es **#82**. El #81 es otro problema (sobre particiones de aristas en grafos cordales). Toda la matemática del proyecto es válida — solo cambia el número de referencia.
@@ -28,8 +28,8 @@ Erdős, Fajtlowicz y Staton (c. 1980) preguntaron:
 
 Estado de conocimiento previo:
 - **Cota inferior trivial** (Ramsey): F(n) ≥ ½ log₂ n
-- **Cota superior** (Alon-Krivelevich-Sudakov 2008): F(n) ≤ O(n^{1/2} log^{3/4} n)
-- **Avance reciente** (Dyson-McKay, abril 2026): valores exactos de F(n) para n ≤ ~30 vía cómputo
+- **Cota superior** (Dyson–McKay 2026): F(n) ≤ √(163n/9) para n suficientemente grande
+- **Valores pequeños**: `f(16)=4`, `f(17)=...=f(20)=5`; `5≤f(n)≤6` para `21≤n≤29`
 
 La conjetura sigue **abierta desde hace 70 años**.
 

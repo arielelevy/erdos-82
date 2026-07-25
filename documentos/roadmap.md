@@ -14,8 +14,7 @@ Documento de cierre de sesión. Para retomar con la cabeza fresca.
 
 Estado del arte en una línea:
 - Cota inferior: $F(n) \geq \Omega(\log n)$ (Ramsey trivial)
-- Cota superior: $F(n) \leq O(n^{1/2} \log^{3/4} n)$ (Alon–Krivelevich–Sudakov, 2008)
-- Avance reciente abril 2026: Dyson–McKay refinan cota superior
+- Cota superior: $F(n) \leq \sqrt{163n/9}$ para n grande (Dyson–McKay, 2026)
 
 ### 2. Ramas exploradas y descartadas
 
@@ -81,7 +80,7 @@ Atacar el caso $\omega(G) \to \infty$. Esto es el problema completo en su forma 
 
 1. Probar $F(G) \geq \log n \cdot \log\log n$ para todo $G$ (mejora cuantitativa pequeña sobre Ramsey, sin condiciones)
 2. Probar la conjetura para grafos con $\omega(G) \leq (\log n)^c$ para algún $c$ moderado
-3. Mejorar la cota superior de AKS, removiendo el factor $\log^{3/4} n$
+3. Cerrar la rama casi-gemela del ascenso modular `2→4`
 
 **Herramientas candidatas** que NO se han aplicado al problema:
 - Método de containers (Balogh–Morris–Samotij; Saxton–Thomason)

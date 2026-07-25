@@ -337,7 +337,7 @@ def anneal_targeted(n: int, steps: int = 200, n_seeds: int = 8,
     que fija F). En vez de flipear aristas al azar, flipeamos aristas *dentro de S*
     (o incidentes a S) para romper ese subgrafo regular específico — la presión de
     búsqueda va exactamente donde importa. Motivación: el SA ciego se atasca ~1 arriba
-    del óptimo (f(16)=5 pero SA=6) porque casi ningún flip aleatorio toca el testigo.
+    del mejor valor hallado porque casi ningún flip aleatorio toca el testigo.
     """
     from solver_ilp import f_ilp_witness
     rng = np.random.default_rng(seed)

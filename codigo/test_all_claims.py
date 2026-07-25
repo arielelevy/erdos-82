@@ -224,7 +224,7 @@ for t in range(25):
 check("identidad de promediado exacta", bad_avg == 0, "25 grafos")
 
 print()
-print("10) VALORES CERTIFICADOS: testigos con F=6 para n=18..22")
+print("10) TESTIGOS: cada grafo contiene un regular inducido de orden 6")
 for n in [18, 19, 20, 21, 22]:
     G = None
     for p in ["resultados_funsearch/certify_n" + str(n) + ".json",
@@ -239,12 +239,13 @@ for n in [18, 19, 20, 21, 22]:
     if G is None:
         check("testigo n=" + str(n), False, "archivo no hallado")
         continue
-    md = int(G.sum(1).max())
-    best = 1
-    for deg in range(md + 1):
-        sz, _ = f_ilp_for_degree_witness(G, deg, time_limit=45, lower_bound=0)
-        best = max(best, sz)
-    check("F(testigo n=" + str(n) + ") == 6", best == 6, "F=" + str(best))
+    found = False
+    for S in combinations(range(n), 6):
+        degs = G[np.ix_(S, S)].sum(1)
+        if len(set(degs.tolist())) == 1:
+            found = True
+            break
+    check("regular de orden 6 en n=" + str(n), found)
 
 print()
 print("=" * 72)

@@ -6,11 +6,12 @@ para verificar línea por línea. Al final, el hueco abierto enunciado con preci
 Notación: `F(G) = max{|U| : G[U] regular}`, `f(n) = min{F(G) : |V(G)|=n}`.
 `M_q(G) = max{|U| : ∃c, deg_{G[U]}(v) ≡ c (mod q) ∀v∈U}` ("U es q-modular").
 
-Cada resultado está verificado computacionalmente en `codigo/test_all_claims.py` (16/16).
+La suite `codigo/test_all_claims.py` verifica identidades y modelos finitos; no sustituye una
+demostración de afirmaciones universales ni certifica mínimos de `f(n)`.
 
 ---
 
-## 1. Los valores exactos nuevos
+## 1. Valores pequeños y monotonía
 
 ### Lema 1.1 (monotonía). `f` es no decreciente.
 
@@ -23,22 +24,15 @@ Cada resultado está verificado computacionalmente en `codigo/test_all_claims.py
    Luego `G[U]` es regular y `|U| ≥ f(n)`, o sea `F(G) ≥ f(n)`.
 5. Como `G` era arbitrario, `f(n+1) = min_G F(G) ≥ f(n)`. ∎
 
-### Teorema 1.2. `f(18) = f(19) = f(20) = f(21) = f(22) = 6`.
+### Proposición 1.2 (inversión de Dyson–McKay).
+`f(16)=4`, `f(17)=f(18)=f(19)=f(20)=5`, y `5≤f(n)≤6` para `21≤n≤29`.
 
-**Demostración.**
-1. *(Cota inferior.)* McKay estableció `f(17) = 6`. Por el Lema 1.1 aplicado repetidamente,
-   `f(n) ≥ f(17) = 6` para todo `n ≥ 17`. En particular `f(n) ≥ 6` para `n = 18,…,22`.
-2. *(Cota superior.)* Para cada `n ∈ {18,19,20,21,22}` exhibimos un grafo `G_n` explícito
-   (en `codigo/resultados_funsearch/`) con `F(G_n) = 6`.
-3. La verificación de `F(G_n) = 6` es exacta: para cada grado `d` de `0` a `Δ(G_n)` se resuelve
-   el programa entero "máximo `|U|` con `G_n[U]` exactamente `d`-regular" y se toma el máximo
-   sobre `d`. El conjunto devuelto se **comprueba** regular antes de aceptarse.
-4. De 2–3: `f(n) ≤ F(G_n) = 6`. Con 1: `f(n) = 6`. ∎
+**Demostración.** Dyson–McKay prueban `N_{≥5}=17`, `N_{≥6}≥21` y `N_{≥7}≥30`, con
+`f(n)=max{k:n≥N_{≥k}}`. Esto da los valores hasta 20 y la cota inferior 5 hasta 29. Sus
+grafos de orden 29 en `R_{≥7}` y sus subgrafos inducidos dan la cota superior 6 hasta 29. ∎
 
-**Observación.** Certificar por enumeración exhaustiva sería imposible (`n=18` tiene ~10²³
-grafos no isomorfos); el Lema 1.1 es lo que vuelve gratis la cota inferior.
-
-**Corolario 1.3.** El salto de `6` a `7` ocurre en algún `n ≥ 23`.
+**Computación local.** Los grafos almacenados con `F(G)=6` en órdenes 21, 22 y 23 son testigos
+independientes de `f(n)≤6`; no prueban igualdad.
 
 ---
 
@@ -292,7 +286,7 @@ supera `1` cerca de `n ≈ 10³²⁰`. Legítimo para un enunciado asintótico, 
 
 ## 9. EL HUECO ABIERTO
 
-Todo lo anterior está demostrado. Lo que **falta** para cerrar la cadena:
+Las proposiciones algebraicas anteriores tienen demostración. Lo que **falta** para cerrar la cadena:
 
 ### 9.1 Lo que falta enunciado con precisión
 
@@ -331,7 +325,7 @@ en lugar de 2 y comprobar que el invariante `|X_i| ≥ c|V∖V_i|` sobrevive.
 
 | pieza | estado |
 |---|---|
-| `f(18)=…=f(22)=6` | **demostrado** (§1) |
+| valores/rangos pequeños de la Proposición 1.2 | **Dyson–McKay + inversión** (§1) |
 | criterio terminal y cruce `F ≥ M_{q*}` | **demostrado** (§2) |
 | `M₂ ≥ n/2` (MD en `q=2` con `c=1`) | **demostrado** vía Gallai (§3) |
 | el acarreo es cuadrático; las 3 fallas de cuerpo | **demostrado** (§4) |
@@ -343,5 +337,5 @@ en lugar de 2 y comprobar que el invariante `|X_i| ≥ c|V∖V_i|` sobrevive.
 | rama expansión mod 4 | mecanismo verificado; falta contabilidad (§9.3) |
 | **rama `\|L\|` chico mod 4** | **ABIERTO — circularidad** (§9.1–9.2) |
 
-Todo lo marcado "demostrado" está además verificado computacionalmente en
-`codigo/test_all_claims.py` (16/16 pasan).
+Las pruebas computacionales son controles de regresión; la justificación matemática es la
+demostración indicada en cada fila.

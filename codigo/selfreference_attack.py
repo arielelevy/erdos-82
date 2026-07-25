@@ -30,9 +30,8 @@ regimenes y se comparan las tasas de exito:
                         El filtro cuesta mas de lo que ahorra. Se mantiene en el test como
                         control negativo.
 
-Si la tasa del modo 2 cae a ~0, la autorreferencia es fatal y hay que cambiar de idea.
-Si se mantiene a razon |W|/|P| constante (aunque mas alta que 3), la ruta sigue viva y el
-precio de la autorreferencia es un factor constante -- que es justo lo que la torre tolera.
+Una instancia solo se cuenta como negativa si el solver DEMUESTRA infactibilidad. Un limite de
+tiempo no decide nada y se reporta por separado. Las corridas decisivas no usan limite.
 
 Todo R devuelto se VERIFICA contra TODAS las condiciones del modo antes de contarse como exito.
 """
@@ -41,28 +40,32 @@ import numpy as np
 import pulp
 
 OUT = "resultados_funsearch/selfreference_attack.json"
+FEASIBLE = "feasible"
+INFEASIBLE = "infeasible"
+UNKNOWN = "unknown"
 
 
-def solve(G, P, W, mode, tlim=45.0):
+def solve(G, P, W, mode, time_limit=None):
     """
     Busca R incluido en W. mode in {"soloP", "completo", "prefiltrado"}.
-    Devuelve (exito, R). El R se verifica explicitamente antes de devolver exito.
+    Devuelve (estado, R), con estado feasible/infeasible/unknown. El R se verifica
+    explicitamente. Por defecto resuelve sin limite de tiempo.
     """
     P = list(P)
     if mode == "prefiltrado":
         W = [w for w in W if sum(1 for u in P if G[w, u]) % 4 == 0]
     W = list(W)
     if not W:
-        return False, None
+        R = []
+        ok = all(sum(1 for u in P if G[v, u]) % 4 == 0 for v in P)
+        return (FEASIBLE, R) if ok else (INFEASIBLE, None)
     n4 = len(W) // 4 + 2
 
     prob = pulp.LpProblem("selfref", pulp.LpMinimize)
     x = {u: pulp.LpVariable("x%d" % u, cat="Binary") for u in W}
-    # MINIMIZAR |R|, no maximizar. Las condiciones autorreferenciales son una por vertice DE R,
-    # asi que un R grande maximiza justo las restricciones que estorban. Restricciones totales =
-    # |P| + |R|, y Davenport pide |W| ~ 3(|P|+|R|): conviene R chico. Con |R| ~ |P| (el minimo
-    # para poder acertar un objetivo arbitrario en Z_4^|P|) queda |W| ~ 6|P|, razon constante.
-    prob += pulp.lpSum(x.values())
+    # Es un problema de existencia. Objetivo constante: cualquier R factible cierra el MIP;
+    # minimizar |R| exigia probar optimalidad innecesaria y producia falsos negativos por timeout.
+    prob += 0
 
     # condiciones de P: |N(v) cap R| ≡ -deg_P(v) (mod 4)
     for v in P:
@@ -84,27 +87,33 @@ def solve(G, P, W, mode, tlim=45.0):
             prob += expr <= M * (1 - x[v])
             prob += -expr <= M * (1 - x[v])
 
-    prob.solve(pulp.HiGHS(msg=False, timeLimit=tlim))
-    if pulp.LpStatus[prob.status] != "Optimal":
-        return False, None
-    try:
-        R = [u for u in W if (x[u].value() or 0) > 0.5]
-    except Exception:
-        return False, None
-    if not R:
-        return False, None
+    slv = pulp.HiGHS(msg=False) if time_limit is None else pulp.HiGHS(
+        msg=False, timeLimit=time_limit)
+    prob.solve(slv)
+    # Una x completamente ausente de restricciones queda en None; elegirla como 0 es valido.
+    # Las variables presentes en el modelo deben tener valor entero si hay incumbent MIP.
+    values = {u: (0.0 if x[u].value() is None else x[u].value()) for u in W}
+    integral = all(abs(value - round(value)) < 1e-7 for value in values.values())
+    R = [u for u in W if values[u] > 0.5] if integral else None
 
     # ---- verificacion explicita (nunca confiar en el estado del solver) ----
-    for v in P:
-        degP = sum(1 for u in P if G[v, u])
-        if (degP + sum(1 for u in R if G[v, u])) % 4 != 0:
-            return False, None
-    if mode in ("completo", "prefiltrado"):
-        for v in R:
-            deg = sum(1 for u in P if G[v, u]) + sum(1 for u in R if G[v, u] and u != v)
-            if deg % 4 != 0:
-                return False, None
-    return True, R
+    if R is not None:
+        valid = True
+        for v in P:
+            degP = sum(1 for u in P if G[v, u])
+            if (degP + sum(1 for u in R if G[v, u])) % 4 != 0:
+                valid = False
+        if mode in ("completo", "prefiltrado"):
+            for v in R:
+                deg = sum(1 for u in P if G[v, u]) + sum(
+                    1 for u in R if G[v, u] and u != v)
+                if deg % 4 != 0:
+                    valid = False
+        if valid:
+            return FEASIBLE, R
+    if prob.sol_status == pulp.LpSolutionInfeasible:
+        return INFEASIBLE, None
+    return UNKNOWN, None
 
 
 if __name__ == "__main__":
@@ -127,7 +136,8 @@ if __name__ == "__main__":
         for ratio in [4.0, 6.0, 9.0, 12.0]:
             w = int(round(ratio * p))
             n = p + w + 10
-            cnt = {"soloP": 0, "completo": 0, "prefiltrado": 0}
+            cnt = {m: {FEASIBLE: 0, INFEASIBLE: 0, UNKNOWN: 0}
+                   for m in ("soloP", "completo", "prefiltrado")}
             for t in range(TRIALS):
                 A = (rng.random((n, n)) < 0.5).astype(int)
                 A = np.triu(A, 1)
@@ -136,12 +146,12 @@ if __name__ == "__main__":
                 P = perm[:p].tolist()
                 W = perm[p:p + w].tolist()
                 for mode in ("soloP", "completo", "prefiltrado"):
-                    ok, R = solve(G, P, W, mode)
-                    if ok:
-                        cnt[mode] += 1
+                    status, R = solve(G, P, W, mode)
+                    cnt[mode][status] += 1
             print("%4d %6.1f %5d | %5d/%2d %8d/%2d %10d/%2d" %
-                  (p, ratio, w, cnt["soloP"], TRIALS, cnt["completo"], TRIALS,
-                   cnt["prefiltrado"], TRIALS), flush=True)
+                  (p, ratio, w, cnt["soloP"][FEASIBLE], TRIALS,
+                   cnt["completo"][FEASIBLE], TRIALS,
+                   cnt["prefiltrado"][FEASIBLE], TRIALS), flush=True)
             rows.append({"P": p, "ratio": ratio, "W": w, "trials": TRIALS,
                          "soloP": cnt["soloP"], "completo": cnt["completo"],
                          "prefiltrado": cnt["prefiltrado"]})
@@ -150,20 +160,18 @@ if __name__ == "__main__":
     print(flush=True)
     print("=== VEREDICTO ===", flush=True)
     for r in rows:
-        base = r["soloP"] / r["trials"]
-        full = r["completo"] / r["trials"]
-        pre = r["prefiltrado"] / r["trials"]
+        base = r["soloP"][FEASIBLE] / r["trials"]
+        full = r["completo"][FEASIBLE] / r["trials"]
+        pre = r["prefiltrado"][FEASIBLE] / r["trials"]
         print("  |P|=%2d ratio=%.1f: piso %.0f%% -> completo %.0f%% -> prefiltrado %.0f%%" %
               (r["P"], r["ratio"], 100 * base, 100 * full, 100 * pre), flush=True)
     print(flush=True)
-    best_full = max((r["completo"] / r["trials"] for r in rows), default=0)
+    best_full = max((r["completo"][FEASIBLE] / r["trials"] for r in rows), default=0)
     if best_full >= 0.8:
-        print("La autorreferencia NO es fatal: con razon constante la instancia sigue siendo", flush=True)
-        print("factible. Su precio es un factor constante, que es lo que la torre tolera.", flush=True)
+        print("Se hallaron testigos con razon constante en estas instancias.", flush=True)
+        print("Esto es evidencia computacional, no una cota uniforme en |P|.", flush=True)
     elif best_full > 0.2:
-        print("La autorreferencia cuesta CARO pero no mata: hace falta razon mas alta.", flush=True)
-        print("Medir donde esta el nuevo umbral antes de decidir.", flush=True)
+        print("Hay instancias factibles y no factibles en la muestra; no hay veredicto asintotico.",
+              flush=True)
     else:
-        print("La autorreferencia es FATAL en esta formulacion: la factibilidad se derrumba.", flush=True)
-        print("Habria que atacar por la via recursiva (R mod-4-regular internamente) en vez", flush=True)
-        print("de pedir las dos cosas a la vez.", flush=True)
+        print("La muestra tiene pocos testigos, pero no prueba crecimiento del umbral.", flush=True)

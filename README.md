@@ -325,12 +325,52 @@ unica herramienta del arsenal que puede dar el hito 5, no solo el 4.
 
 **Medición corregida de la autorreferencia.** El barrido original convertía timeout en
 infactibilidad. El modelo corregido es de factibilidad pura, corre sin límite y coincide 288/288
-con fuerza bruta. En hosts `G(n,1/2)`, `|P|=8` cerró 8/8 en razones 9 y 12; `|P|=10` seguía
-en ejecución al redactar esta versión. Esto descarta el diagnóstico anterior de colapso, pero no
-prueba un lema uniforme. En casi-cliques apareció una instancia con `P` fijado declarada
-infactible por HiGHS; queda como **contraejemplo candidato** hasta completar verificación
-independiente con CBC y Z3. Aunque se confirme, sólo refuta “todo `P` se extiende”: el conjunto
-final todavía puede requerir elegir `P` y `R` conjuntamente.
+con fuerza bruta. En hosts `G(n,1/2)`:
+
+- `|P|=8`: 8/8 factibles en razón 9 y 8/8 en razón 12; corrida terminada.
+- `|P|=10`: 5/8 trials completos al último checkpoint, todos factibles en razones 9 y 12;
+  proceso exacto sin timeout todavía activo (`selfreference_scale_exact_p10.log`).
+- `|P|=12`: detenido durante el primer trial para liberar CPU; sin conclusión.
+
+Esto descarta el diagnóstico anterior de colapso, pero no prueba un lema uniforme. En
+casi-cliques apareció una instancia con `P` fijado declarada infactible por HiGHS. La auditoría
+independiente está activa: HiGHS reprodujo `infeasible`, CBC sigue resolviendo y Z3 queda después
+(`audit_nearclique_counterexample.log`). Hasta que los tres cierren, es un **contraejemplo
+candidato**. Aunque se confirme, sólo refuta “todo `P` se extiende”: el conjunto final todavía
+puede requerir elegir `P` y `R` conjuntamente.
+
+### 14. Próximos pasos
+
+La prioridad no es aumentar muestras ni avanzar a `q=8`: es cerrar rigurosamente el primer
+ascenso `2→4`. El objetivo suficiente es
+
+```
+M₄(G) ≥ n/polylog(n).
+```
+
+Plan de trabajo, en orden:
+
+1. **Extraer el Lema 2.5 de FK línea por línea.** Registrar todas las hipótesis y toda la
+   estructura de sus clusters; `Δ(complemento)≤0.15n` es un sustituto demasiado débil.
+2. **Cerrar la auditoría del contraejemplo candidato.** Exigir coincidencia independiente de
+   HiGHS, CBC y Z3; si se confirma, guardar matriz, semilla y hash.
+3. **Elegir núcleo y absorbedor conjuntamente.** Abandonar el lema falso o demasiado fuerte
+   “todo `P` fijado se extiende”. Buscar directamente `P,R` con `G[P∪R]` 4-modular y
+   `|P∪R|≥|cluster|/polylog(n)`.
+4. **Atacar una dicotomía rango-estructura.** Escribir
+   `deg_U(v) mod 4 = L_v(x)+2Q_v(x)` y separar:
+   rango cuadrático alto, tratado por Fourier/sumas de Gauss con control del tamaño de `U`; o
+   rango bajo, convertido mediante un teorema inverso en casi-gemelos, cociente o multiplicidad.
+5. **Ensamblar las dos ramas de FK.** La rama `|L|` grande debe conservar la pérdida
+   polilogarítmica; la rama `|L|` chica debe aportar el nuevo lema conjunto.
+6. **Generalizar sólo después.** Una vez probado `2→4`, estudiar uniformidad `q→2q`; no antes.
+
+En paralelo, pero como objetivo independiente, `extend_rge7.py` intenta encontrar un grafo en
+`R_{≥7}(30)` y mejorar `N_{≥7}≥30` a `N_{≥7}≥31`. Sería un resultado computacional publicable,
+pero no sustituye el ataque a la cota inferior asintótica de #82.
+
+Plan detallado y reglas de evidencia:
+[`documentos/estado_y_plan_2026-07-25.md`](documentos/estado_y_plan_2026-07-25.md).
 
 ## Estructura del repositorio
 

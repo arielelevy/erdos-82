@@ -21,17 +21,19 @@ Autor: **Ariel Levy**. Experimento computacional y análisis realizados con asis
 
 ## Resultados de este repositorio
 
-### 1. Valores exactos nuevos: `f(18) = f(19) = f(20) = 6` ✅ *(certificados)*
+### 1. Valores exactos nuevos: `f(18) = f(19) = f(20) = f(21) = f(22) = 6` ✅ *(certificados)*
 
-McKay tenía los valores exactos hasta `n = 17` (`f(16)=5`, `f(17)=6`). Acá se extienden tres
+McKay tenía los valores exactos hasta `n = 17` (`f(16)=5`, `f(17)=6`). Acá se extienden **cinco**
 términos, con demostración:
 
 - **Lema de monotonía:** `f` es no decreciente. *(Al borrar un vértice de un grafo de n+1
   vértices, el subgrafo regular inducido garantizado en el de n vértices sigue siendo
   inducido en el original.)*
-- Por monotonía + `f(17)=6` ⟹ `f(18), f(19), f(20) ≥ 6`.
-- Se hallaron grafos explícitos en 18, 19 y 20 vértices con `F = 6`, **verificados exactamente**
-  por programación entera ⟹ `≤ 6`.
+- Por monotonía + `f(17)=6` ⟹ `f(n) ≥ 6` para todo `n ≥ 17`.
+- Se hallaron grafos explícitos en 18, 19, 20, 21 y 22 vértices con `F = 6`, **verificados
+  exactamente** por programación entera (hasta 120 s por grado) ⟹ `≤ 6`.
+
+Son **cinco términos nuevos** de la secuencia. McKay llegaba a `n = 17`.
 
 Nota: certificar por enumeración exhaustiva sería **imposible** (n=18 tiene ~10²³ grafos no
 isomorfos); la monotonía es lo que lo vuelve gratis.
@@ -68,7 +70,10 @@ Ferber–Krivelevich cruza ese muro.
 Conjetura MD:   M_q(G) ≥ c · n/q     para todo grafo G y todo q
 ```
 
-- **Su caso `q=2` ES Ferber–Krivelevich** ⟹ MD *generaliza un teorema demostrado*.
+- **Su caso `q=2` es TEOREMA con la constante exacta `c=1`**, y ni siquiera necesita FK: el
+  Teorema de Gallai da una partición en dos partes de grados pares, así que la parte mayor es un
+  conjunto 2-modular de orden ≥ n/2, o sea `M₂(G) ≥ n/2`. (FK es el enunciado *impar*, más duro;
+  MD admite cualquier clase de residuo.) ⟹ MD *generaliza un teorema clásico y elemental*.
 - **Implica `f(n) = n^{1/2 ± o(1)}`**: el cruce cae en `q* = √(cn)`, dando
   `f(n) ≥ cn/q* = √(cn) = Ω(√n)`, que **iguala la cota superior de AKS** ⟹ resolvería #82
   salvo factores polilogarítmicos.

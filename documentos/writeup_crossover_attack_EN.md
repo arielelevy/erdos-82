@@ -14,7 +14,7 @@ $f(n)=\min_{|V(G)|=n}F(G)$. Erdős–Fajtlowicz–Staton conjecture $f(n)/\log n
 Known: $\tfrac12\log_2 n\le f(n)\le O(n^{1/2}\log^{3/4}n)$ (upper bound: Alon–Krivelevich–
 Sudakov [AKS]). The **lower bound has not been improved past the trivial Ramsey bound in
 ~70 years**. Exact values: $f(5)=3,f(7)=4,f(16)=5,f(17)=6$ (McKay); we add
-$f(18)=f(19)=f(20)=6$ (§2).
+$f(18)=\dots=f(22)=6$ (§2).
 
 ## 2. Certified new exact values [Proved]
 
@@ -22,9 +22,12 @@ $f(18)=f(19)=f(20)=6$ (§2).
 delete a vertex to get $G'$; $G'$ has a regular induced subgraph on $\ge f(n)$ vertices,
 which is induced in $G$. So $F(G)\ge f(n)$ for all such $G$, i.e. $f(n{+}1)\ge f(n)$. $\square$
 
-**Corollary 2.2.** $f(18)=f(19)=f(20)=6$. *Proof.* $\ge 6$ by Lemma 2.1 and $f(17)=6$;
-$\le 6$ by explicit graphs on $18,19,20$ vertices with $F=6$, found by search and verified
-exactly by integer programming (no time-limit truncation). $\square$
+**Corollary 2.2.** $f(18)=f(19)=f(20)=f(21)=f(22)=6$. *Proof.* $\ge6$ by Lemma 2.1 together with
+$f(17)=6$; $\le6$ by explicit graphs on $18,19,20,21,22$ vertices with $F=6$, found by search and
+verified exactly by integer programming (up to 120 s per degree). $\square$
+
+These are **five new terms** of the sequence; the published exact values stop at $n=17$. The
+jump from $6$ to $7$ therefore occurs at some $n\ge23$.
 
 ## 3. The modular reformulation
 

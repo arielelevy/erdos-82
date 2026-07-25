@@ -33,8 +33,9 @@ de contribuir matemática real y, si se puede, resolverlo. Claude es mi socio ma
 ## Estado actual — lo logrado
 
 ### 1. Valores exactos nuevos, CERTIFICADOS
-`f(18) = f(19) = f(20) = 6`. McKay tenía exactos hasta n=17. Vía lema de monotonía (f es no
-decreciente) + testigos con F=6 verificados por ILP. Son tres términos nuevos de la secuencia.
+`f(18) = f(19) = f(20) = f(21) = f(22) = 6`. McKay tenía exactos hasta n=17. Vía lema de
+monotonía (f es no decreciente, luego f(n) ≥ f(17) = 6) + testigos con F=6 verificados por ILP
+(120 s/grado). **Cinco términos nuevos de la secuencia.** El salto 6→7 está en n ≥ 23.
 
 ### 2. El marco del cruce modular
 `M_q(G)` = mayor subgrafo inducido con todos los grados ≡ mismo valor mod q.

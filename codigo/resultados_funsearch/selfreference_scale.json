@@ -18,5 +18,45 @@
     "soloP": 8,
     "completo": 8,
     "tasa": 1.0
+  },
+  {
+    "P": 10,
+    "ratio": 9.0,
+    "W": 90,
+    "n": 110,
+    "trials": 8,
+    "soloP": 8,
+    "completo": 3,
+    "tasa": 0.375
+  },
+  {
+    "P": 10,
+    "ratio": 12.0,
+    "W": 120,
+    "n": 140,
+    "trials": 8,
+    "soloP": 8,
+    "completo": 6,
+    "tasa": 0.75
+  },
+  {
+    "P": 12,
+    "ratio": 9.0,
+    "W": 108,
+    "n": 130,
+    "trials": 8,
+    "soloP": 8,
+    "completo": 1,
+    "tasa": 0.125
+  },
+  {
+    "P": 12,
+    "ratio": 12.0,
+    "W": 144,
+    "n": 166,
+    "trials": 8,
+    "soloP": 8,
+    "completo": 0,
+    "tasa": 0.0
   }
 ]

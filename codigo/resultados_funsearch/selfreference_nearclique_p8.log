@@ -1,0 +1,8 @@
+LEMA DE EXTENSION DENSA, EXACTO: |P|=8, |W|=72
+familia        trial n  Delta(C) estado       |R| |U|/n
+------------------------------------------------------------------
+random-varied      0 80        12 feasible     10 0.225
+random-varied      1 80        12 infeasible  None     -
+random-varied      2 80        12 feasible      6 0.175
+random-varied      3 80        12 feasible      6 0.175
+random-varied      4 80        12 feasible      6 0.175

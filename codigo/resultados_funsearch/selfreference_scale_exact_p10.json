@@ -1,0 +1,112 @@
+[
+  {
+    "P": 10,
+    "trial": 0,
+    "ratio": 9,
+    "W": 90,
+    "n_host": 130,
+    "soloP": "feasible",
+    "completo": "feasible",
+    "R_soloP": 16,
+    "R_completo": 8
+  },
+  {
+    "P": 10,
+    "trial": 0,
+    "ratio": 12,
+    "W": 120,
+    "n_host": 130,
+    "soloP": "feasible",
+    "completo": "feasible",
+    "R_soloP": 14,
+    "R_completo": 8
+  },
+  {
+    "P": 10,
+    "trial": 1,
+    "ratio": 9,
+    "W": 90,
+    "n_host": 130,
+    "soloP": "feasible",
+    "completo": "feasible",
+    "R_soloP": 4,
+    "R_completo": 5
+  },
+  {
+    "P": 10,
+    "trial": 1,
+    "ratio": 12,
+    "W": 120,
+    "n_host": 130,
+    "soloP": "feasible",
+    "completo": "feasible",
+    "R_soloP": 4,
+    "R_completo": 7
+  },
+  {
+    "P": 10,
+    "trial": 2,
+    "ratio": 9,
+    "W": 90,
+    "n_host": 130,
+    "soloP": "feasible",
+    "completo": "feasible",
+    "R_soloP": 14,
+    "R_completo": 9
+  },
+  {
+    "P": 10,
+    "trial": 2,
+    "ratio": 12,
+    "W": 120,
+    "n_host": 130,
+    "soloP": "feasible",
+    "completo": "feasible",
+    "R_soloP": 20,
+    "R_completo": 7
+  },
+  {
+    "P": 10,
+    "trial": 3,
+    "ratio": 9,
+    "W": 90,
+    "n_host": 130,
+    "soloP": "feasible",
+    "completo": "feasible",
+    "R_soloP": 4,
+    "R_completo": 5
+  },
+  {
+    "P": 10,
+    "trial": 3,
+    "ratio": 12,
+    "W": 120,
+    "n_host": 130,
+    "soloP": "feasible",
+    "completo": "feasible",
+    "R_soloP": 4,
+    "R_completo": 5
+  },
+  {
+    "P": 10,
+    "trial": 4,
+    "ratio": 9,
+    "W": 90,
+    "n_host": 130,
+    "soloP": "feasible",
+    "completo": "feasible",
+    "R_soloP": 81,
+    "R_completo": 7
+  },
+  {
+    "P": 10,
+    "trial": 4,
+    "ratio": 12,
+    "W": 120,
+    "n_host": 130,
+    "soloP": "feasible",
+    "completo": "feasible",
+    "R_soloP": 52,
+    "R_completo": 8
+  }
+]

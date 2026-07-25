@@ -1,1 +1,9 @@
 n=24: buscando testigo F=6 (presupuesto amplio, 14 trials)
+  arranque: F=8 C=103
+step    0 | curF=8 curC=103 | bestF=8 bestC=103 | T=1.98
+step   25 | curF=8 curC=81 | bestF=8 bestC=81 | T=1.54
+step   50 | curF=8 curC=79 | bestF=8 bestC=79 | T=1.20
+step   75 | curF=8 curC=40 | bestF=8 bestC=40 | T=0.93
+step  100 | curF=8 curC=44 | bestF=8 bestC=40 | T=0.72
+step  125 | curF=8 curC=22 | bestF=8 bestC=22 | T=0.85
+step  150 | curF=8 curC=22 | bestF=8 bestC=22 | T=0.66

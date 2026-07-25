@@ -1,0 +1,26 @@
+AUTORREFERENCIA EXACTA, SIN LIMITE: |P|=8
+W_9 contenido en W_12; estados: feasible/infeasible; unknown es error.
+trial ratio  |W| | soloP       completo     |R|
+----------------------------------------------------------
+    0     9   72 | feasible    feasible       4
+    0    12   96 | feasible    feasible       5
+    1     9   72 | feasible    feasible       5
+    1    12   96 | feasible    feasible       4
+    2     9   72 | feasible    feasible       3
+    2    12   96 | feasible    feasible       3
+    3     9   72 | feasible    feasible      10
+    3    12   96 | feasible    feasible      10
+    4     9   72 | feasible    feasible       7
+    4    12   96 | feasible    feasible       6
+    5     9   72 | feasible    feasible      11
+    5    12   96 | feasible    feasible      10
+    6     9   72 | feasible    feasible       3
+    6    12   96 | feasible    feasible       3
+    7     9   72 | feasible    feasible       6
+    7    12   96 | feasible    feasible       5
+
+ratio  9, soloP   : feasible=8/8, infeasible=0/8
+ratio  9, completo: feasible=8/8, infeasible=0/8
+ratio 12, soloP   : feasible=8/8, infeasible=0/8
+ratio 12, completo: feasible=8/8, infeasible=0/8
+Resultado finito exacto; no implica por si solo una cota uniforme en |P|.

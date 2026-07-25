@@ -1,0 +1,62 @@
+[
+  {
+    "P": 8,
+    "W": 72,
+    "n": 80,
+    "family": "random-varied",
+    "trial": 0,
+    "max_complement_degree": 12,
+    "status": "feasible",
+    "R": 10,
+    "U": 18,
+    "ratio_U": 0.225
+  },
+  {
+    "P": 8,
+    "W": 72,
+    "n": 80,
+    "family": "random-varied",
+    "trial": 1,
+    "max_complement_degree": 12,
+    "status": "infeasible",
+    "R": null,
+    "U": null,
+    "ratio_U": null
+  },
+  {
+    "P": 8,
+    "W": 72,
+    "n": 80,
+    "family": "random-varied",
+    "trial": 2,
+    "max_complement_degree": 12,
+    "status": "feasible",
+    "R": 6,
+    "U": 14,
+    "ratio_U": 0.175
+  },
+  {
+    "P": 8,
+    "W": 72,
+    "n": 80,
+    "family": "random-varied",
+    "trial": 3,
+    "max_complement_degree": 12,
+    "status": "feasible",
+    "R": 6,
+    "U": 14,
+    "ratio_U": 0.175
+  },
+  {
+    "P": 8,
+    "W": 72,
+    "n": 80,
+    "family": "random-varied",
+    "trial": 4,
+    "max_complement_degree": 12,
+    "status": "feasible",
+    "R": 6,
+    "U": 14,
+    "ratio_U": 0.175
+  }
+]

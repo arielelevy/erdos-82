@@ -1,0 +1,13 @@
+[
+  {
+    "P": 12,
+    "trial": 0,
+    "ratio": 9,
+    "W": 108,
+    "n_host": 156,
+    "soloP": "feasible",
+    "completo": "feasible",
+    "R_soloP": 6,
+    "R_completo": 9
+  }
+]

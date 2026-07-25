@@ -1,0 +1,19 @@
+LEMA DE EXTENSION DENSA, EXACTO: |P|=6, |W|=54
+familia        trial n  Delta(C) estado       |R| |U|/n
+------------------------------------------------------------------
+random-varied      0 60         9 feasible     12 0.300
+random-varied      1 60         9 feasible     12 0.300
+random-varied      2 60         9 feasible      3 0.150
+random-varied      3 60         9 feasible      8 0.233
+random-varied      4 60         9 feasible      4 0.167
+random-varied      5 60         9 feasible      3 0.150
+clique-blocks      0 60         9 feasible      4 0.167
+clique-blocks      1 60         9 feasible      3 0.150
+clique-blocks      2 60         9 feasible     18 0.400
+clique-blocks      3 60         9 feasible     38 0.733
+clique-blocks      4 60         9 feasible      3 0.150
+clique-blocks      5 60         9 feasible      3 0.150
+
+random-varied : factible 6/6
+clique-blocks : factible 6/6
+Si aparece un infactible, el lema en esta forma es falso.

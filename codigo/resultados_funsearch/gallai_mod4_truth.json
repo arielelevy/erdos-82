@@ -12,5 +12,33 @@
     "ratio_M_4": 0.4666666666666667,
     "supera_piso": true,
     "min": 25.0
+  },
+  {
+    "familia": "aleatorio n=40",
+    "n": 40,
+    "alpha": 6,
+    "omega": 6,
+    "piso_res0": 6,
+    "M4_0": 10,
+    "ratio_M4_0": 0.25,
+    "cerro_optimo": true,
+    "M_4_any": 11,
+    "ratio_M_4": 0.275,
+    "supera_piso": true,
+    "min": 50.0
+  },
+  {
+    "familia": "aleatorio n=50",
+    "n": 50,
+    "alpha": 8,
+    "omega": 8,
+    "piso_res0": 8,
+    "M4_0": 8,
+    "ratio_M4_0": 0.16,
+    "cerro_optimo": true,
+    "M_4_any": 9,
+    "ratio_M_4": 0.18,
+    "supera_piso": false,
+    "min": 74.9
   }
 ]

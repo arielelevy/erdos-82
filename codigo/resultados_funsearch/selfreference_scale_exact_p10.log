@@ -1,0 +1,14 @@
+AUTORREFERENCIA EXACTA, SIN LIMITE: |P|=10
+W_9 contenido en W_12; estados: feasible/infeasible; unknown es error.
+trial ratio  |W| | soloP       completo     |R|
+----------------------------------------------------------
+    0     9   90 | feasible    feasible       8
+    0    12  120 | feasible    feasible       8
+    1     9   90 | feasible    feasible       5
+    1    12  120 | feasible    feasible       7
+    2     9   90 | feasible    feasible       9
+    2    12  120 | feasible    feasible       7
+    3     9   90 | feasible    feasible       5
+    3    12  120 | feasible    feasible       5
+    4     9   90 | feasible    feasible       7
+    4    12  120 | feasible    feasible       8

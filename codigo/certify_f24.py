@@ -37,6 +37,8 @@ def save(G, bestF, verified=None, trial=None):
 
 
 if __name__ == "__main__":
+    from joblock import single_instance
+    single_instance(__file__)
     print("n=%d: buscando testigo F=%d (presupuesto amplio, %d trials)" % (N, TARGET, TRIALS),
           flush=True)
     best = None

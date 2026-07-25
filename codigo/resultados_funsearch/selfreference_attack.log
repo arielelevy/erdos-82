@@ -1,0 +1,37 @@
+ATAQUE A LA AUTORREFERENCIA: cuanto cuesta imponer las condiciones de R
+
+modo soloP      = suma cero pura (el piso, ya medido: umbral razon ~3)
+modo completo   = + las condiciones autorreferenciales de R (lo que hace falta)
+modo prefiltrado= completo, con W restringido a |N(w) cap P| ≡ 0 (mod 4)
+
+ |P|  ratio   |W| |    soloP    completo   prefiltrado
+------------------------------------------------------------
+   4    4.0    16 |    10/10        3/10          0/10
+   4    6.0    24 |     9/10        8/10          1/10
+   4    9.0    36 |    10/10       10/10          1/10
+   4   12.0    48 |    10/10       10/10          0/10
+   6    4.0    24 |    10/10        1/10          1/10
+   6    6.0    36 |    10/10        8/10          0/10
+   6    9.0    54 |    10/10       10/10          2/10
+   6   12.0    72 |    10/10       10/10          4/10
+   8    4.0    32 |    10/10        0/10          0/10
+   8    6.0    48 |    10/10        4/10          1/10
+   8    9.0    72 |    10/10        9/10          0/10
+   8   12.0    96 |    10/10        8/10          0/10
+
+=== VEREDICTO ===
+  |P|= 4 ratio=4.0: piso 100% -> completo 30% -> prefiltrado 0%
+  |P|= 4 ratio=6.0: piso 90% -> completo 80% -> prefiltrado 10%
+  |P|= 4 ratio=9.0: piso 100% -> completo 100% -> prefiltrado 10%
+  |P|= 4 ratio=12.0: piso 100% -> completo 100% -> prefiltrado 0%
+  |P|= 6 ratio=4.0: piso 100% -> completo 10% -> prefiltrado 10%
+  |P|= 6 ratio=6.0: piso 100% -> completo 80% -> prefiltrado 0%
+  |P|= 6 ratio=9.0: piso 100% -> completo 100% -> prefiltrado 20%
+  |P|= 6 ratio=12.0: piso 100% -> completo 100% -> prefiltrado 40%
+  |P|= 8 ratio=4.0: piso 100% -> completo 0% -> prefiltrado 0%
+  |P|= 8 ratio=6.0: piso 100% -> completo 40% -> prefiltrado 10%
+  |P|= 8 ratio=9.0: piso 100% -> completo 90% -> prefiltrado 0%
+  |P|= 8 ratio=12.0: piso 100% -> completo 80% -> prefiltrado 0%
+
+La autorreferencia NO es fatal: con razon constante la instancia sigue siendo
+factible. Su precio es un factor constante, que es lo que la torre tolera.

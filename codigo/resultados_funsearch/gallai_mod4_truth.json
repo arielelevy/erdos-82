@@ -1,0 +1,16 @@
+[
+  {
+    "familia": "aleatorio n=30",
+    "n": 30,
+    "alpha": 6,
+    "omega": 6,
+    "piso_res0": 6,
+    "M4_0": 13,
+    "ratio_M4_0": 0.43333333333333335,
+    "cerro_optimo": true,
+    "M_4_any": 14,
+    "ratio_M_4": 0.4666666666666667,
+    "supera_piso": true,
+    "min": 25.0
+  }
+]

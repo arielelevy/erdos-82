@@ -46,3 +46,21 @@ Lo decisivo: que el umbral sea una RAZON CONSTANTE, no que crezca con b.
     |B|= 20  |W|= 10  (|W|/|B|=0.50) -> exito  0/12  (0%)
     |B|= 20  |W|= 20  (|W|/|B|=1.00) -> exito  0/12  (0%)
     |B|= 20  |W|= 30  (|W|/|B|=1.50) -> exito  0/12  (0%)
+    |B|= 20  |W|= 40  (|W|/|B|=2.00) -> exito  2/12  (17%)
+    |B|= 20  |W|= 60  (|W|/|B|=3.00) -> exito  2/12  (17%)
+    |B|= 20  |W|= 80  (|W|/|B|=4.00) -> exito  1/12  (8%)
+
+=== UMBRAL POR b ===
+(menor razon |W|/|B| con 100%% de exito)
+  b=  3 -> 4.0
+  b=  5 -> 4.0
+  b=  8 -> 3.0
+  b= 12 -> 3.0
+  b= 16 -> 3.0
+  b= 20 -> ninguna razon probada alcanza
+
+VEREDICTO: el umbral NO es una razon constante (crece con b, o no alcanza).
+Entonces la suma cero tampoco escala y esta ruta muere como las otras siete.
+
+RECORDATORIO: esto mide el MOTOR de absorcion. Falta la autorreferencia (los
+vertices de R tambien deben quedar con grado correcto). No cierra la rama.

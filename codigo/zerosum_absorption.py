@@ -87,6 +87,8 @@ def sweep(n, b, ratios, trials, rng, tlim=30.0):
 
 
 if __name__ == "__main__":
+    from joblock import single_instance
+    single_instance(__file__)
     rng = np.random.default_rng(2024)
     print("LEMA 7.3 CANDIDATO: absorcion por suma cero sobre Z_4", flush=True)
     print("Prediccion de Davenport: D(Z_4^b) ~ 3b+1, o sea |W| ~ 3|B| deberia alcanzar.",

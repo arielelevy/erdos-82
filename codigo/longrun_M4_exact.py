@@ -59,6 +59,8 @@ def M4_exact_lower(G, tlim, floor):
 
 
 if __name__ == "__main__":
+    from joblock import single_instance
+    single_instance(__file__)
     rng = np.random.default_rng(12345)
     t0 = time.time()
     rows = []

@@ -1,0 +1,7 @@
+¿ES CONSTANTE EL UMBRAL DE LA AUTORREFERENCIA?
+
+Umbral hallado antes: razon 9 da 100%% en |P|=4 y en |P|=6 (el mismo).
+Aca se fija la razon y se hace crecer |P|. Si sigue en 100%%, es constante.
+
+ |P|  ratio   |W|     n |     soloP    completo | lectura
+--------------------------------------------------------------------------

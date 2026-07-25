@@ -51,7 +51,7 @@ mod q**. Entonces:
 
 Es decir: **#82 se reduce a acotar por abajo `M_q` hasta `q` grande**.
 
-### 3. La base ya es un teorema
+### 3. La base ya es un teorema (y sale de Gallai, no de FK)
 
 Dos resultados clásicos dan la base de la escalera, **incondicionalmente y sin asumir estructura**:
 
@@ -263,6 +263,83 @@ vez en el ataque que los órdenes cierran.
 los vértices de `R` también deben terminar con el grado correcto, y eso no es un problema de
 suma cero puro. La rama sigue **abierta**; lo que cambió es que hay una herramienta con el orden
 de magnitud correcto, y un obstáculo concreto y aislado en vez de una circularidad.
+
+### 12. Auditoria: el marco del cruce no pierde nada
+
+Nunca habiamos chequeado si el corolario `F(G) >= M_{q*}` es **ajustado** o si pierde. Auditado
+(`audit_combinatorial.py`), con `F` exacto por ILP y la escalera recalculada con HiGHS:
+
+| grafo | n | `M2` | `M4` | `M8` | `M16` | `q*` | `F` | `F - M_{q*}` |
+|---|---|---|---|---|---|---|---|---|
+| circulante | 16 | 16 | 16 | 16 | 16 | 16 | 16 | **0** |
+| extremal | 16 | 12 | 8 | 6 | 6 | 8 | 6 | **0** |
+| extremal | 18 | 15 | 10 | 7 | 7 | 8 | 7 | **0** |
+| extremal | 20 | 14 | 10 | 8 | 8 | 8 | 8 | **0** |
+| extremal | 22 | 18 | 11 | 8 | 8 | 8 | 8 | **0** |
+| extremal | 24 | 18 | 10 | 9 | 9 | 16 | 9 | **0** |
+
+**`F = M_{q*}` exactamente, 6 de 6.** No es una cota inferior floja: da el valor exacto. O sea
+que **el marco del cruce no pierde informacion en los extremales**: si se prueba el teorema del
+ascenso, se cobra el resultado completo, sin una perdida escondida entre `M_{q*}` y `F` que se
+coma la ganancia. Es la validacion mas fuerte que tiene el enfoque.
+
+**Correccion de atribucion (hallada en la misma auditoria).** Se venia diciendo que *el caso q=2
+de MD es exactamente Ferber-Krivelevich*. **Es incorrecto.** MD en `q=2` pide grados `= mismo
+valor mod 2`, y **todo-par ya lo satisface**: eso es **Gallai**, `M2 >= n/2`, elemental, algebra
+lineal sobre `F2`. FK prueba todo-**impar**, que es mas difícil y da `n/10000`. Para MD, Gallai es
+5000x mejor *y* mas elemental. Corta en dos direcciones:
+
+- **(+)** la base de MD es mas solida y elemental de lo que decia el writeup;
+- **(-)** se debilita el argumento "MD generaliza un teorema difícil ya probado": en `q=2` el
+  teorema que generaliza es elemental. El salto real sigue estando en `q >= 3`.
+
+El valor de FK para este ataque es **metodologico** (la arquitectura de dicotomia que estamos
+levantando), no el enunciado.
+
+### 13. El camino a la resolucion
+
+Todo el problema se reduce a **un solo enunciado**. Con `C` = perdida por nivel diadico:
+
+```
+f(n) >= n^{1/(1+log2 C)}
+```
+
+- `C = polylog(n)` implica `f(n) >= n^{Theta(1/log log n)}` implica **#82 resuelto** (aplasta `log n`)
+- `C = n^eps` implica `f(n) >= O(1)` implica nada
+
+> **TEOREMA DEL ASCENSO (el objetivo):** para todo `q`, `M_{2q}(G) >= M_q(G) / polylog(n)`.
+
+| # | hito | estado |
+|---|---|---|
+| 1 | Gallai mod 4 es cierto | midiendo (`gallai_mod4_truth.py`) |
+| 2 | rama de expansion mod 4 | CERRADA (degradacion polylog) |
+| 3 | autorreferencia a razon constante | midiendo (`selfreference_scale.py`) |
+| 4 | rama L chico implica **ascenso 2 a 4** | falta |
+| 5 | **uniformidad en `q`** (todo `q` a `2q`) | falta |
+| 6 | ensamblar, `C = polylog`, #82 | mecanico si 4 y 5 |
+
+**Por que el hito 5 es la razon para apostar a la suma cero.** Toda la artilleria previa era
+algebra lineal sobre `F2`, y eso esta estructuralmente clavado en `q=2`: no se uniformiza. La
+teoria de suma cero funciona sobre `Z_m` para **cualquier** `m` (Davenport de `Z_m^b`). Es la
+unica herramienta del arsenal que puede dar el hito 5, no solo el 4.
+
+**Medicion de la autorreferencia** (`selfreference_attack.py`). Umbral de la razon `|W|/|P|` con
+las condiciones autorreferenciales impuestas:
+
+| P | ratio 4 | 6 | 9 | 12 |
+|---|---|---|---|---|
+| 4 | 30% | 80% | **100%** | 100% |
+| 6 | 10% | 80% | **100%** | 100% |
+| 8 | 0% | 40% | 90% | *(midiendo)* |
+
+El umbral esta en razon ~9 (un 3x sobre el 3 de Davenport puro). En `|P|=4` y `6` es el mismo;
+en `|P|=8` bajo a 90%, que puede ser ruido o el arranque de un decaimiento. **Sin veredicto hasta
+que cierre el test de escala**: si el umbral crece con `|P|`, la ruta muere como las otras siete.
+
+Dos cosas medidas y descartadas en el camino: el **prefiltrado** de `W` a `|N(w) cap P| = 0 (mod 4)`
+**empeora** (achica `W` por factor 4 y mata la libertad de suma cero), y **maximizar `|R|` es al
+reves**: las condiciones autorreferenciales son una por vertice *de* `R`, asi que hay que
+**minimizar** `|R|`.
 
 ## Estructura del repositorio
 

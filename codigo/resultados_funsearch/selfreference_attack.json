@@ -1,0 +1,110 @@
+[
+  {
+    "P": 4,
+    "ratio": 4.0,
+    "W": 16,
+    "trials": 10,
+    "soloP": 10,
+    "completo": 3,
+    "prefiltrado": 0
+  },
+  {
+    "P": 4,
+    "ratio": 6.0,
+    "W": 24,
+    "trials": 10,
+    "soloP": 9,
+    "completo": 8,
+    "prefiltrado": 1
+  },
+  {
+    "P": 4,
+    "ratio": 9.0,
+    "W": 36,
+    "trials": 10,
+    "soloP": 10,
+    "completo": 10,
+    "prefiltrado": 1
+  },
+  {
+    "P": 4,
+    "ratio": 12.0,
+    "W": 48,
+    "trials": 10,
+    "soloP": 10,
+    "completo": 10,
+    "prefiltrado": 0
+  },
+  {
+    "P": 6,
+    "ratio": 4.0,
+    "W": 24,
+    "trials": 10,
+    "soloP": 10,
+    "completo": 1,
+    "prefiltrado": 1
+  },
+  {
+    "P": 6,
+    "ratio": 6.0,
+    "W": 36,
+    "trials": 10,
+    "soloP": 10,
+    "completo": 8,
+    "prefiltrado": 0
+  },
+  {
+    "P": 6,
+    "ratio": 9.0,
+    "W": 54,
+    "trials": 10,
+    "soloP": 10,
+    "completo": 10,
+    "prefiltrado": 2
+  },
+  {
+    "P": 6,
+    "ratio": 12.0,
+    "W": 72,
+    "trials": 10,
+    "soloP": 10,
+    "completo": 10,
+    "prefiltrado": 4
+  },
+  {
+    "P": 8,
+    "ratio": 4.0,
+    "W": 32,
+    "trials": 10,
+    "soloP": 10,
+    "completo": 0,
+    "prefiltrado": 0
+  },
+  {
+    "P": 8,
+    "ratio": 6.0,
+    "W": 48,
+    "trials": 10,
+    "soloP": 10,
+    "completo": 4,
+    "prefiltrado": 1
+  },
+  {
+    "P": 8,
+    "ratio": 9.0,
+    "W": 72,
+    "trials": 10,
+    "soloP": 10,
+    "completo": 9,
+    "prefiltrado": 0
+  },
+  {
+    "P": 8,
+    "ratio": 12.0,
+    "W": 96,
+    "trials": 10,
+    "soloP": 10,
+    "completo": 8,
+    "prefiltrado": 0
+  }
+]

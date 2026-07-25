@@ -172,6 +172,8 @@ def clique_floor_mod4(w, residue):
 
 
 if __name__ == "__main__":
+    from joblock import single_instance
+    single_instance(__file__)
     cases = []
     for n in [30, 40, 50, 60]:
         cases.append(("aleatorio n=%d" % n, g_random(n, 11 + n)))

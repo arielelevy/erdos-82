@@ -64,6 +64,11 @@ anterior satisface `M_{q/2}>q/2`, luego `M_q>q/(2L)`. La cota iterada situa el c
 `q=n^{Theta(1/log log n)}` y por el criterio terminal
 `F(G)>=n^{Theta(1/log log n)}/polylog(n)=omega(log n)`.
 
+**Precision sobre monotonicidad.** No se debe afirmar que `M_q` decrece para modulos arbitrarios.
+La inclusion segura es `M_q(G)>=M_{2q}(G)`, porque congruencia modulo `2q` implica congruencia
+modulo `q`. Toda la prueba debe formularse sobre la escalera diadica `2,4,8,16,...` y usar el
+primer cruce diadico.
+
 ### Fase 2: atacar solamente `2->4`
 
 No intentar aun `q=8` ni MD completa. El objetivo intermedio es
@@ -105,6 +110,14 @@ La meta es una alternativa demostrable:
 
 `anticoncentracion de alto rango` **o** `estructura casi-gemela explotable`.
 
+Esta dicotomia es por ahora una arquitectura, no un lema. Sus dos riesgos principales son:
+
+- El rango alto debe garantizar una solucion **grande**, no solamente una solucion no vacia.
+  Conviene estudiar un conteo con peso, por ejemplo un generador que registre `|x|`.
+- El rango bajo de una combinacion de formas cuadraticas no implica automaticamente clases de
+  gemelos. Hace falta un teorema inverso que convierta rango bajo en pocos patrones vecinales,
+  un cociente controlable o multiplicidades aprovechables.
+
 ### Fase 5: protocolo computacional para cada lema
 
 1. Comparar el modelo con fuerza bruta en tamanos pequenos.
@@ -128,6 +141,16 @@ Concentrar el esfuerzo teorico en una sola pregunta:
 
 Pausar como lineas principales el aumento de muestras aleatorias, la busqueda de la constante
 optima de MD, el ascenso a `q=8` y la extension de nucleos `P` arbitrarios.
+
+La busqueda `N_{>=7}>=31` queda como proyecto computacional secundario: puede producir un
+resultado publicable, pero no debe desplazar el ataque a la cota inferior asintotica.
+
+### Proxima accion unica
+
+Extraer linea por linea las hipotesis, construcciones intermedias y salida exacta del Lema 2.5 de
+Ferber-Krivelevich. A partir de esa estructura completa, formular el lema minimo `2->4` necesario
+para sus clusters. No iniciar otra busqueda teorica hasta saber exactamente que entrega FK y que
+conclusion de rango-estructura bastaria para cerrar esa rama.
 
 ## 4. Objetivo computacional independiente
 

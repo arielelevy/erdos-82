@@ -49,15 +49,85 @@ valor para la demostracion asintotica.
 
 ## 3. Plan principal
 
+### Fase 1: congelar el teorema suficiente
+
+El objetivo global es el siguiente enunciado, que es suficiente pero no se conoce que sea
+equivalente a #82:
+
+> **Ascenso diadico uniforme.** Existe una constante `A>0` tal que para todo grafo `G` de orden
+> `n` y toda potencia de dos `q`,
+> `M_{2q}(G) >= M_q(G)/(log n)^A`.
+
+Escribir formalmente la implicacion antes de atacar el lema. Con `L=(log n)^A`, Gallai da
+`M_2>=n/2` y la iteracion da `M_{2^k}>=n/(2L^{k-1})`. En el primer cruce diadico `q`, el nivel
+anterior satisface `M_{q/2}>q/2`, luego `M_q>q/(2L)`. La cota iterada situa el cruce en
+`q=n^{Theta(1/log log n)}` y por el criterio terminal
+`F(G)>=n^{Theta(1/log log n)}/polylog(n)=omega(log n)`.
+
+### Fase 2: atacar solamente `2->4`
+
+No intentar aun `q=8` ni MD completa. El objetivo intermedio es
+
+`M_4(G) >= n/polylog(n)`.
+
+Aplicar la dicotomia exacta de Ferber-Krivelevich y escribir por separado las dos ramas:
+
+1. Rama `|L|` grande: completar la prueba con triples privados y verificar los invariantes que
+   producen la perdida polilogaritmica.
+2. Rama `|L|` chica: encontrar un subconjunto mod-4 grande en los clusters casi-gemelos.
+
+### Fase 3: seleccion conjunta en la rama casi-gemela
+
 1. Completar la verificacion independiente HiGHS/CBC/Z3 del contraejemplo candidato con `P`
-   fijado. Si se confirma, registrar su matriz y hash como resultado negativo.
-2. Reemplazar el modelo de extension de `P` por un modelo de seleccion conjunta de `P` y `R` que
-   incorpore las hipotesis completas del cluster de FK, no solo grado maximo del complemento.
-3. Buscar la hipotesis estructural minima que elimina los contraejemplos. Cada candidato debe
-   probarse primero por busqueda adversarial y luego formularse como lema.
-4. Intentar la demostracion solo despues de que la formulacion sobreviva familias aleatorias,
-   por bloques y busqueda minimizante.
-5. Una vez cerrado `2->4`, estudiar la uniformidad `q->2q`; no antes.
+   fijado. Si se confirma, registrar matriz, semilla y hash como resultado negativo.
+2. Abandonar como objetivo el lema "todo `P` se extiende". Reemplazarlo por seleccion conjunta
+   de `P` y `R`, incorporando todas las hipotesis del cluster FK y no solo el grado maximo del
+   complemento.
+3. Buscar la hipotesis estructural minima que elimina los contraejemplos. Cada formulacion debe
+   sobrevivir busqueda adversarial antes de intentar su demostracion.
+
+### Fase 4: dicotomia rango-estructura
+
+Escribir las condiciones mod 4 como
+
+`deg_U(v) mod 4 = L_v(x) + 2 Q_v(x)`.
+
+Separar dos casos:
+
+1. **Rango cuadratico alto.** Usar Fourier/sumas de Gauss para contar selecciones conjuntas que
+   satisfacen las congruencias. El conteo debe controlar tambien el peso de `x`, para garantizar
+   un conjunto de orden al menos `m/polylog(n)` y no solamente una solucion no vacia.
+2. **Rango cuadratico bajo.** Probar un teorema inverso: una combinacion de rango bajo de los
+   `Q_v` debe forzar dependencia entre vecindarios, clases grandes de casi-gemelos o un cociente
+   donde la reduccion por multiplicidad y Gallai sean aplicables.
+
+La meta es una alternativa demostrable:
+
+`anticoncentracion de alto rango` **o** `estructura casi-gemela explotable`.
+
+### Fase 5: protocolo computacional para cada lema
+
+1. Comparar el modelo con fuerza bruta en tamanos pequenos.
+2. Buscar contraejemplos sin timeout en familias aleatorias, por bloques y casi-cliques.
+3. Verificar toda infactibilidad decisiva con dos formulaciones independientes.
+4. Formular el lema solo despues de que sobreviva la busqueda minimizante.
+5. Intentar la prueba teorica recien entonces.
+
+### Fase 6: uniformidad
+
+Una vez cerrado `2->4`, reemplazar `Z_4` por `Z_{2q}`, identificar el siguiente bit del grado y
+verificar que las perdidas no crezcan exponencialmente con `q`. La teoria de suma cero puede ser
+parte del mecanismo, pero no resuelve por si sola la autorreferencia inducida.
+
+### Decision operativa
+
+Concentrar el esfuerzo teorico en una sola pregunta:
+
+> ¿Puede probarse `M_4(G)>=n/polylog(n)` mediante una dicotomia entre rango cuadratico alto y
+> estructura casi-gemela?
+
+Pausar como lineas principales el aumento de muestras aleatorias, la busqueda de la constante
+optima de MD, el ascenso a `q=8` y la extension de nucleos `P` arbitrarios.
 
 ## 4. Objetivo computacional independiente
 

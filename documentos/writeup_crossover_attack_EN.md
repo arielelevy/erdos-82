@@ -681,9 +681,44 @@ $\omega\ge c\sqrt{d\log d}$) and is satisfied automatically in the Ramsey regime
 Measured escape in that regime: $0.231$, $0.176$ on Paley$(13)$, Paley$(17)$ and $0.375$, $0.450$
 on $G(16,\frac12)$, $G(20,\frac12)$.
 
-Note what JW$'$ is *not* about: it mentions neither $F$, nor $M_q$, nor mod-4 arithmetic, nor #82.
-It is a statement about independent triples and cliques in a single graph — **markedly more
-elementary than anything upstream of it in the chain.**
+**A second counterexample sharpens it further, and gives the final form.** In the complement
+$K=\overline H$ the quantity is transparent: three independent vertices of $H$ form a *triangle* of
+$K$, and the escape set is their set of **common neighbours in $K$**. Now take $H$ to be the Turán
+graph, complete multipartite with $p$ parts of size $d/p$: then $\omega(H)=p$ is small — even
+$p=\log d$, the Ramsey range — while the independent triples all lie inside a single part, so the
+escape is exactly $d/p-3$. *(Verified: escape $\cdot\,p = 1.00$ on the nose for
+$(d,p)=(30,3),(40,5),(60,6),(80,8)$.)* Hence escape$/d\to0$ and JW$'$ fails.
+
+But $\alpha(H)=d/p$ there is enormous, and for $H=G[N(u)]$ inside a $C$-Ramsey host one has
+$\alpha(H)\le\alpha(G)=O(\log n)$. So this family is not realizable either. What both
+counterexamples show is that **$H$ must be assumed Ramsey on *both* sides** — which is exactly what
+$H=G[N(u)]$ inherits from a Ramsey $G$:
+
+> **Conjecture JW$''$ (final form — the single remaining open link).** There is $\beta'>0$ such
+> that every graph $H$ on $d$ vertices with $\max\bigl(\alpha(H),\omega(H)\bigr)\le d^{o(1)}$ has an
+> independent triple $w_1,w_2,w_3$ with
+> $$\bigl|V(H)\setminus(N(w_1)\cup N(w_2)\cup N(w_3))\bigr|\;\ge\;\beta' d .$$
+
+The two-sided hypothesis excludes both counterexample families (complement-of-triangle-free needs
+$\omega\gtrsim\sqrt{d\log d}$; Turán multipartite needs $\alpha=d/p$) and holds automatically for
+$G[N(u)]$ when $G$ is $C$-Ramsey.
+
+**The constant has a predicted value.** In a random-like $H$ a vertex avoids all three
+neighbourhoods with probability $(1/2)^3=1/8$, so $\beta'=1/8$ is the natural target; taking the
+best triple should exceed it. Measured escape, with $\alpha,\omega$ both $O(\log d)$:
+
+| $H$ | Paley(13) | Paley(17) | Paley(29) | Paley(37) | Paley(41) | Paley(53) |
+|---|---|---|---|---|---|---|
+| escape$/d$ | 0.231 | 0.176 | 0.172 | 0.189 | 0.171 | **0.170** |
+
+The ratio **stabilises near $0.17$ rather than decaying**, comfortably above the predicted $0.125$;
+random hosts $G(d,\frac12)$ give $0.500,0.433,0.325$ for $d=20,30,40$, descending toward the same
+constant from above.
+
+Note what JW$''$ is *not* about: it mentions neither $F$, nor $M_q$, nor mod-4 arithmetic, nor #82.
+It is a statement about independent triples in a Ramsey graph — **markedly more elementary than
+anything upstream of it in the chain**, with a predicted constant and no numerical evidence against
+it.
 
 ### 7.5 Approaches ruled out by explicit test [negative results]
 

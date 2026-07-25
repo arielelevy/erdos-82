@@ -59,3 +59,6 @@ step   75 | curF=8 curC=1 | bestF=8 bestC=1 | T=1.41
 step  100 | curF=8 curC=4 | bestF=8 bestC=1 | T=1.10
 step  125 | curF=7 curC=30 | bestF=7 bestC=30 | T=1.29
 step  150 | curF=7 curC=24 | bestF=7 bestC=23 | T=1.01
+step  175 | curF=7 curC=10 | bestF=7 bestC=10 | T=0.78
+step  200 | curF=7 curC=10 | bestF=7 bestC=10 | T=0.61
+step  225 | curF=7 curC=8 | bestF=7 bestC=8 | T=0.47

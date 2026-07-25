@@ -212,8 +212,14 @@ Everything above collapses into a single inequality.
 > $n$-vertex graph $G$ (no isolated vertices) satisfies
 > $$M_q(G)\;\ge\;c\,\frac{n}{q}\qquad\text{for all } q\ge 2 .$$
 
-**(a) Its $q=2$ case is a theorem.** $M_2(G)=\Omega(n)$ is exactly Ferber–Krivelevich
-(Cor. 4.2). So MD is a genuine *generalization of a proved theorem* — not a shot in the dark.
+**(a) Its $q=2$ case is a theorem — with the sharp constant $c=1$, and it does not even need
+[FK].** Gallai's theorem gives a partition into two all-even parts, so the larger part is a
+$2$-modular set of order $\ge n/2$:
+$$M_2(G)\;\ge\;n/2\qquad\text{for every graph } G,$$
+which is precisely MD at $q=2$ with $c=1$. ([FK] is the harder *odd* statement; MD allows any
+residue class, so the classical and elementary Gallai bound suffices and gives the better
+constant.) So MD is a genuine *generalization of a proved theorem*, and its base case holds with
+exactly the constant MD asks for — not a shot in the dark.
 
 **(b) It implies $f(n)=n^{1/2\pm o(1)}$, i.e. it resolves #82 up to polylog.** The crossover
 (Cor. 3.2) occurs where $cn/q=q$, i.e. $q^\*=\sqrt{cn}$, giving

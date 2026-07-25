@@ -18,14 +18,18 @@ print("-" * 70)
 for r in rows:
     n = r["n"]; M = {2: r["M2"], 4: r["M4"], 8: r["M8"]}
     raw = f"{M[2]:>3} {M[4]:>3} {M[8]:>3}"
-    M[4] = max(M[4], M[8]); M[2] = max(M[2], M[4])          # propagacion
+    M[4] = max(M[4], M[8])
+    # Piso de GALLAI: todo grafo tiene un subgrafo inducido todo-par en >= n/2 vertices,
+    # luego M_2 >= ceil(n/2) es TEOREMA (y es exactamente MD con c=1 en q=2).
+    M[2] = max(M[2], M[4], -(-n // 2))                      # propagacion + piso Gallai
     C = (M[2] / max(M[8], 1)) ** 0.5
     e = 1 / (1 + math.log2(C)) if C > 1 else float("inf")
     md = all(M[q] >= n / q for q in (2, 4, 8))
     print(f"{n:>4} | {raw:>12} | {M[2]:>3} {M[4]:>3} {M[8]:>3}  | {C:>6.3f} | "
           f"n^{e:>8.3f} | {md}")
 print()
-print("MD se cumple en todos los puntos:",
-      all(all(max(r['M4'], r['M8']) >= r['n'] / q if q == 4 else
-              (max(r['M2'], r['M4'], r['M8']) if q == 2 else r['M8']) >= r['n'] / q
-              for q in (2, 4, 8)) for r in rows))
+def md_ok(r):
+    n = r["n"]
+    m8 = r["M8"]; m4 = max(r["M4"], m8); m2 = max(r["M2"], m4, -(-n // 2))
+    return m2 >= n / 2 and m4 >= n / 4 and m8 >= n / 8
+print("MD se cumple en todos los puntos:", all(md_ok(r) for r in rows))

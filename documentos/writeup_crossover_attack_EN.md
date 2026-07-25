@@ -803,6 +803,18 @@ verification, not new ideas:
    applies **Gallai to a neighbourhood** — which at mod 4 is circular, since Gallai mod 4 is the
    statement being proved. **This circularity is unresolved and is the most serious gap in the
    programme.**
+
+   *Four routes were tried and each fails for a measured reason.* (a) Discarding defective pairs —
+   fails, the noise inside an [FK] cluster is proportional. (b) Extracting a clique from the cluster —
+   fails, a near-clique missing a fixed fraction has $\omega/s	o0$ (measured $0.21$ at $s=160$).
+   (c) Passing to the complement, which has max degree $\le3eta spprox0.15s$, and taking an
+   independent set there — fails, that yields only $O(1)$ vertices. (d) Hoping the branch is vacuous
+   in the Ramsey regime — **fails**: it does activate. Concretely $|L(G;	frac1{20})|/n=0$ for
+   $K_{30}$ while it is $1$ for $K_{12}$ and for Paley and binomial hosts of every size tested, so the
+   branch fires exactly for hosts built from cliques of order $>1/eta=20$; there the *explicit*
+   construction (keep $k\equiv1mod4$ per clique) does give a constant fraction — measured
+   $0.62$–$1.00$ — but only for **exact** cliques, which is precisely what (b) shows the clusters are
+   not.
 2. **Gap (ii) bookkeeping.** [FK]'s process must be rerun with $3$-stars, checking the invariant
    $|X_i|\ge c|V\setminus V_i|$ survives when each step consumes four vertices and the escape is
    $d^{1-o(1)}$ rather than proportional.

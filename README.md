@@ -102,8 +102,8 @@ del programa.
 ### 6. Estructura del ascenso: Hensel 2-ádico y el acarreo cuadrático
 
 Subir de mod `2^k` a mod `2^{k+1}` **no** es álgebra lineal bit a bit: hay **acarreos**
-(`Z/2^k` no es cuerpo), así que es un **lift de Hensel**. El acarreo se escribe exacto
-*(identidad verificada en 2000 tests)*: para `s = |N(v) ∩ R|`,
+(`Z/2^k` no es cuerpo), así que es un **lift de Hensel**. El acarreo se escribe exacto:
+para `s = |N(v) ∩ R|`,
 
 ```
 s mod 4 = 2·Q_v(1_R) + L_v(1_R)  (mod 4),    Q_v(y) = Σ_{u<u' ∈ N(v)} y_u y_u'  (mod 2)
@@ -111,20 +111,84 @@ s mod 4 = 2·Q_v(1_R) + L_v(1_R)  (mod 4),    Q_v(y) = Σ_{u<u' ∈ N(v)} y_u y_
 
 O sea: **el acarreo es una forma cuadrática sobre F₂** (la 2ª simétrica elemental).
 
-- **Una vía descartada (con razón):** `Q_v` está *determinado por el grado* (`Q_v = C(s,2)` con
-  `s = deg_U(v)`), así que no es una estadística independiente. Leerlo como "grado en un
-  hipergrafo derivado" y pedir un Ferber–Krivelevich para hipergrafos es **circular**: pedir
-  `Q_v` impar *es* pedir una condición sobre `s mod 4`, que es justo lo que queremos producir.
-  Lo que **sí** sobrevive es la vía polinómica: como *polinomio* en las variables indicadoras,
-  `Q_v(y)` es una forma cuadrática genuina sobre F₂, y en el subsistema de absorción (pocas
-  restricciones, muchas variables: grado total `3k` contra `|W|`) se entra al régimen de
-  Chevalley–Warning — exactamente donde el método polinómico *fallaba* en el problema global.
-- **Lema 7.1 (absorción por vecinos privados)** *(demostrado)*: si cada vértice "malo" tiene
-  ≥3 vecinos en el absorbedor que son *privados*, cualquier objetivo mod 4 es alcanzable
-  (se incluyen 0–3 privados por malo; al ser privados las correcciones son independientes).
-  Reemplaza la necesidad de anticoncentración cuadrática por una hipótesis elemental y contable.
+### 7. Cómo funciona realmente Ferber–Krivelevich, y las tres fallas mod 4
 
----
+Leyendo la prueba, sus dos motores son el **Teorema de Gallai** (partición en dos partes de
+grados pares — álgebra lineal sobre F₂) y el **truco de paridad aleatoria**
+(`Pr[grado impar en D' aleatorio] = ½` exacto). La arquitectura es una dicotomía sobre
+`L(G;β) = {v : ∃u∼v con |N(u)∖N(v)| ≥ β|N(u)∪N(v)|}`.
+
+Y la prueba de Gallai usa **tres** hechos de cuerpo, y `Z/4` rompe **los tres**:
+1. Los términos cruzados `2·Σ_{i<j}` se anulan (`2=0` en F₂). En `Z/4` sobreviven como `2Q(z)`
+   — exactamente el acarreo.
+2. `δ ⊥ ker(M) ⟹ δ ∈ Im(M)` es dualidad de **espacios vectoriales**; falla sobre el anillo `Z/4`.
+3. `x ∈ {0,1}` es gratis sobre F₂ (`{0,1} = F₂`), pero es restricción real sobre `Z/4`.
+
+Por eso parchear una sola no alcanza.
+
+### 8. Los dos lemas de absorción y el testigo conjunto
+
+- **Lema 7.1** *(demostrado)*: si cada vértice "malo" tiene ≥3 vecinos **privados** en el
+  absorbedor, cualquier objetivo mod 4 es alcanzable (incluir 0–3 privados; al ser privados las
+  correcciones son independientes).
+- **Lema 7.2** *(demostrado, vía sumas de Gauss sobre F₂)*: si las formas lineales son
+  independientes y toda combinación `Q_T` tiene rango ≥ 4k+2, el sistema tiene solución. Más
+  débil que 7.1: pide solo ~4k vecinos en el absorbedor, sin privacidad.
+- **Testigo conjunto** *(derivado vía Ramsey clásico)*: `R(4,t)=O(t³)` ⟹ un host con
+  `α ≤ d^{o(1)}` no puede ser K₄-libre ⟹ `#K₄ ≥ d^{4−o(1)}` ⟹ por la identidad de promediado
+  (`Σ_{triángulos} |vecinos comunes| = 4·K₄`, exacta) **algún triángulo tiene ≥ d^{1−o(1)}
+  vecinos comunes**.
+
+### 9. La torre 2-ádica: la cuenta, y el umbral
+
+Dos pérdidas por nivel: selección de residuo (factor 2, **independiente de k**) y escape
+(`c·d/log¹²n` en host Ramsey, **polilogarítmica**). Con factor `L` por nivel,
+`M_q ≥ n/L^{log₂q}` y el cruce da
+
+```
+log q* = log n / (1 + log₂ L)
+```
+
+| pérdida por nivel | log q* | veredicto |
+|---|---|---|
+| `log^a n` (polylog) | Θ(log n / log log n) | ✅ **gana**: `q* = n^{Θ(1/log log n)} = ω(log n)` |
+| `2^{(log n)^b}`, b<1 | Θ((log n)^{1−b}) | ✅ gana |
+| `n^ε` (ε fijo) | Θ(1/ε) = O(1) | ❌ **destruye el argumento** |
+
+O sea: **si la cadena se completara, daría `f(n) ≥ n^{Θ(1/log log n)}`** — muy por encima de
+`log n`. *(Caveat: asintótico con umbral enorme; `q*/log n` recién pasa 1 cerca de `n ≈ 10³²⁰`.)*
+
+### 10. Estado del ataque: qué está probado y qué falta
+
+| pieza | estado |
+|---|---|
+| `f(18)=…=f(22)=6` | ✅ demostrado |
+| criterio terminal y cruce `F ≥ M_{q*}` | ✅ demostrado |
+| `M₂ ≥ n/2` (= MD en q=2 con c=1) | ✅ demostrado (Gallai) |
+| Props A, B, C (complemento, blow-ups) | ✅ demostrado |
+| Lemas de absorción 7.1 y 7.2 | ✅ demostrado |
+| identidad de promediado + derivación Ramsey | ✅ demostrado |
+| la cuenta de la torre y su umbral | ✅ demostrado |
+| rama expansión mod 4 | 🔨 mecanismo verificado (salida lineal); falta contabilidad |
+| **rama `\|L\|` chico mod 4** | ❌ **ABIERTO — circularidad** |
+
+**El hueco.** La rama `|L|` chico de FK produce clusters casi-clique y les aplica su Lema 2.1
+(`f_o ≥ Δ/2`), cuya prueba aplica **Gallai a un vecindario** — en mod 4 eso es el enunciado
+que se quiere probar. **Circular.**
+
+**Cinco rutas intentadas, cada una descartada por razón medida:**
+
+| ruta | falla porque |
+|---|---|
+| descartar pares defectuosos | el ruido en un cluster de FK es **proporcional** (`Θ(βnd)`), no `O(1)` ⟹ cuesta ≫ n |
+| extraer un clique del cluster | casi-clique con fracción fija faltante no tiene clique proporcional: `ω/s = 0.60, 0.50, 0.35, 0.21` para `s=20,40,80,160` |
+| complemento (grado máx ≈ 0.15s) + independiente | da solo `O(1)` vértices |
+| esperar que la rama sea vacía | **se activa**: `\|L\|/n = 0` en `K₃₀` (vs 1 en `K₁₂`, Paley, aleatorios) |
+| descomponer en condiciones mod 2 sobre pares | la 1ª (`t_v` par) es lineal ✓, pero la 2ª pide el **segundo bit del conteo de defectos** — el acarreo reaparece |
+
+La última **localiza** el hueco: toda la dificultad de la rama se concentra en el segundo bit
+del conteo de defectos. Si se pudieran elegir pares con `t_v ≡ 0` exacto (no solo par), la
+condición 2 sería lineal y la rama cerraría.
 
 ## Estructura del repositorio
 
@@ -132,6 +196,7 @@ O sea: **el acarreo es una forma cuadrática sobre F₂** (la 2ª simétrica ele
 documentos/
   writeup_crossover_attack_EN.md      ← ★ Nota formal (EN) para circular; afirmaciones
                                          etiquetadas Probado / Reducción / Abierto / Condicional
+  demostraciones_paso_a_paso.md      ★ cada demostración desarrollada línea por línea (ES)
   idea_crossover_modular.md              Desarrollo completo del ataque (ES)
   nota_structural_intractability_draft_v0.md
                                          Catálogo de 13+ herramientas y por qué fallan
@@ -157,6 +222,15 @@ codigo/
   redo_ladder.py             Reproceso de toda la escalera con el solver verificado
   exact_Mq_structured.py     M_q EXACTO por fórmula en cliques disjuntas (salta el ILP)
   minimize_m4.py             Búsqueda adversarial que intenta destruir M₄
+  test_all_claims.py         ★ suite de verificación: TODAS las afirmaciones (16/16 pasan)
+  gallai_mechanism.py        Gallai derivado y verificado (Mx = diag(M) sobre F₂)
+  twin_reduction.py          Prop C: Gallai mod 4 en blow-ups
+  expansion_mod4.py          rama expansión mod 4 (3 privados + X independiente)
+  joint_witness.py           testigo conjunto: escape sobre triples independientes
+  averaging_proof.py         identidad de promediado (Σ = 4·K₄)
+  ramsey_closes.py           el conteo de K₄ vía R(4,t)=O(t³)
+  tower_calculation.py       la cuenta de la torre 2-ádica y su umbral
+  route5_pair_reduction.py   ruta 5: mod 4 = dos condiciones mod 2 sobre pares
   resultados_funsearch/      Todos los datos (JSON + logs)
 ```
 

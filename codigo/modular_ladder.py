@@ -100,3 +100,26 @@ if __name__ == "__main__":
     json.dump(rows, open("resultados_funsearch/modular_ladder.json", "w"), indent=2)
     print("\nInterpretación: si M2 >> F pero cada paso /q solo pierde factor chico,")
     print("el lifting diádico es prometedor. Si M2 ya ≈ F, no hay 'holgura modular' que explotar.")
+
+
+def absorber_can_fix(G, W, bad, targets):
+    """
+    ¿Existe R subconjunto de W con |N(v) cap R| ≡ targets[i] (mod 4) para cada bad[i]?
+    Fuerza bruta sobre los subconjuntos de W (usar solo con |W| chico).
+    Es el test del nucleo del Lema 7.1 (absorcion por vecinos privados).
+    """
+    W = list(W)
+    rows = [[1 if G[v, u] else 0 for u in W] for v in bad]
+    for mask in range(1 << len(W)):
+        ok = True
+        for i in range(len(bad)):
+            s = 0
+            for j, a in enumerate(rows[i]):
+                if a and (mask >> j) & 1:
+                    s += 1
+            if s % 4 != targets[i]:
+                ok = False
+                break
+        if ok:
+            return True
+    return False

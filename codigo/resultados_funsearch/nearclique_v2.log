@@ -1,0 +1,17 @@
+Gallai mod 4 en casi-cliques con complemento IRREGULAR (test corregido)
+Piso valido: conjunto independiente. Asi un valor bajo es decaimiento real, no fallo.
+
+    s comp frac    comp grados    alpha |    |U|    |U|/s
+------------------------------------------------------------
+  --- complemento con grado maximo ~ 0.15 s ---
+   20      0.15           0..3        2 |     10    0.500
+   32      0.15           0..4        3 |     17    0.531
+   44      0.15           0..6        3 |     17    0.386
+
+  --- complemento con grado maximo ~ 0.10 s ---
+   20      0.10           0..2        2 |     13    0.650
+   32      0.10           0..3        3 |     17    0.531
+   44      0.10           0..4        3 |     15    0.341
+
+Ahora los grados del complemento VARIAN (columna 'comp grados'), que es el caso
+relevante. Si |U|/s se mantiene, la rama es verdadera y el hueco es de demostracion.

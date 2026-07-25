@@ -1,0 +1,5 @@
+Corrida LARGA: M_4 exacto en casi-cliques fieles a FK, 1800 s por residuo
+MD con c=1 pide M_4 >= 0.250 s ; la cota del clique se usa como piso
+
+    s   cap  inst |  omega piso cliq |     M_4    M_4/s     c |     min | MD>=0.25
+----------------------------------------------------------------------------------------

@@ -124,6 +124,8 @@ transitivo ⟹ regular). Los extremales son irregulares y sin simetría.
   frente, arriesgar. La precisión se muestra testeando, no anunciándola.
 - No mencionar errores ya arreglados como advertencias; arreglar el código y seguir.
 - Correr experimentos largos con `nohup` y **guardado incremental**.
+- **No commitear/pushear en cada cambio.** Trabajar local y hacer commit cuando yo lo pida o
+  cuando se cierre algo importante (un resultado, un experimento largo, fin de sesión).
 
 ### Sobre atribución
 Soy autor legítimo del experimento computacional. Al publicar: declaración explícita de uso de

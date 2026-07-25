@@ -1,0 +1,4 @@
+CBC vs HiGHS en el MIP de M_4 (limite 90 s por residuo)
+
+    s |    CBC    opt?    M_4/s     seg |  HiGHS    opt?    M_4/s     seg | ganador
+--------------------------------------------------------------------------------------------

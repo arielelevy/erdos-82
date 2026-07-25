@@ -163,7 +163,7 @@ check("Prop C: Gallai mod 4 en 2-blow-ups", bad_C == 0,
 
 print()
 print("7) LEMA 7.1: absorcion por vecinos privados")
-from modular_fixed import absorber_can_fix
+from modular_ladder import absorber_can_fix
 bad_71 = 0
 applies = 0
 for t in range(60):

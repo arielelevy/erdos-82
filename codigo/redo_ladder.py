@@ -10,7 +10,7 @@ subóptimos si el ILP no cerró, nunca sobreestimaciones).
 """
 import json, io
 import numpy as np
-from modular_fixed import compute_Mq_safe, is_q_modular
+from modular_ladder import compute_Mq, is_q_modular
 
 FILES = [
     ("resultados_funsearch/polished_n16.json", 16),
@@ -37,7 +37,7 @@ for path, n in FILES:
     except Exception as e:
         print(f"{n:>3} | (falta: {path})")
         continue
-    M = {q: compute_Mq_safe(G, q, time_limit=T) for q in [2, 4, 8, 16]}
+    M = {q: compute_Mq(G, q, time_limit=T) for q in [2, 4, 8, 16]}
     mono = M[2] >= M[4] >= M[8] >= M[16]
     r24 = M[2] / max(M[4], 1)
     r48 = M[4] / max(M[8], 1)

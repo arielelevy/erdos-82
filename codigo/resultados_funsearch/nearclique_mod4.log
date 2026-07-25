@@ -1,0 +1,19 @@
+Gallai mod 4 en CASI-CLIQUES (el tipo de cluster que produce FK)
+Pregunta: la fraccion |U|/s se mantiene o decae?
+
+     s  comp frac  comp maxdeg |      |U|    |U|/s | veredicto
+----------------------------------------------------------------------
+  --- complemento con grado maximo ~ 0.15 s ---
+    20       0.15            3 |       11    0.550 | ok
+    32       0.15            4 |       11    0.344 | ok
+    44       0.15            6 |       15    0.341 | ok
+    56       0.15            8 |        1    0.018 | BAJO
+
+  --- complemento con grado maximo ~ 0.10 s ---
+    20       0.10            2 |       10    0.500 | ok
+    32       0.10            3 |       32    1.000 | ok
+    44       0.10            4 |       15    0.341 | ok
+    56       0.10            5 |       14    0.250 | BAJO
+
+Si |U|/s se mantiene acotado por abajo => la rama es VERDADERA y el hueco es
+solo de demostracion. Si decae => la rama esta rota y MD estaria en riesgo.

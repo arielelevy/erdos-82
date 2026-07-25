@@ -866,6 +866,48 @@ $L=2\log^{12}n$ the ratio $q^\*/\log n$ only exceeds $1$ around $n\approx10^{320
 $0.043,0.034,0.040,0.093,0.77,66$ for $n=10^{20},\dots,10^{640}$). Legitimate for a conjecture about
 limits, but of no numerical content.
 
+### 7.4quater Route 5: the gap localises to the second bit of the defect count
+
+Inside a near-twin cluster, pair up `U` into `P_1,...,P_m` and choose a subset `S` of pairs. For a
+surviving vertex `v` set `e_v = #{j in S : v sees both}` and `t_v = #{j in S : v sees exactly one}`
+(the defect). Then `deg_U(v) = 2e_v + t_v`, so
+$$\deg_U(v)\equiv0\ (4)\iff t_v\equiv0\ (2)\ \wedge\ e_v+t_v/2\equiv0\ (2).$$
+*(Decomposition verified on 2688 vertices.)*
+
+Crucially **both `e_v` and `t_v` are linear forms in `1_S` over F₂** — their coefficients depend
+only on the graph, not on `S` (verified). Hence:
+- the first condition, `t_v` even, is **linear** over F₂ — Gallai territory;
+- the second needs `t_v/2 mod 2`, the **second bit of the defect count**, which by Identity 5.1
+  is $inom{t_v}{2}mod2$ — **quadratic** in `1_S`.
+
+So route 5 does not close the gap but pins it down: *the entire mod-4 difficulty of the small-|L|
+branch sits in the second bit of the defect count*, now over `m = s/2` variables (pairs) rather
+than `s`. Were the pairs choosable with `t_v = 0` exactly (not merely even), condition two would be
+linear and the branch would close.
+
+### 7.4quinquies Is the small-|L| conclusion even true? The tests are inconclusive
+
+It matters whether the small-|L| conclusion holds at all: if it failed, MD itself would be in
+doubt. Three successive experiments were run on near-cliques (the cluster type [FK, Lem 2.5]
+produces), and **each revealed a bias in the previous one** — the honest outcome is that the
+question is *not settled* at accessible sizes.
+
+| version | construction | result | why it does not settle the question |
+|---|---|---|---|
+| v1 | complement filled to a uniform cap | ratios $0.34$–$1.00$ | complement came out near-**regular**, making the host near-regular and mod 4 trivial (one instance returned $1.000$) |
+| v2 | complement degrees uniform in $[0,	ext{cap}]$ | $0.34$–$0.65$ | a $1/	ext{cap}$ fraction of vertices had complement-degree $0$; those form a **clique**, and a clique of order $k\equiv1\ (4)$ settles mod 4 for free |
+| v3/v4 | complement degrees in $[1,	ext{cap}]$, cap scaled to $0.15s$ | $|U|pprox\omega$ at the larger sizes ($s{=}32$: $|U|=14$ vs clique $13$; $s{=}44$: $22$ vs $21$) | at these $s$ the complement max degree is only $3$–$5$ in absolute terms, so $lpha(\overline{U})$ is still large and **the clique explains the whole answer** |
+
+The decisive regime is $s$ large enough that $\Delta_{\overline U}=0.15s$ is large *in absolute
+terms*; then $lpha(\overline U)pprox1/0.15pprox6.7$ is **constant**, so cliques give only
+$O(1)$. If $|U|pprox\omega$ persists there, then $|U|=O(1)$ and **the branch fails** — which
+would put MD itself in question. Reaching that regime needs $s\gtrsim100$ with exact $M_4$, i.e.
+Gurobi-scale computation; CBC does not get there.
+
+**So the earlier claim in this note that "the branch is true, the gap is only one of proof" was
+premature and is withdrawn.** What is established is only that the tests at reachable sizes are
+dominated by the clique term and therefore say nothing about the hard regime.
+
 ### 7.5 Approaches ruled out by explicit test [negative results]
 
 Four natural routes were attempted and each fails for an identified, *measured* reason. Recording

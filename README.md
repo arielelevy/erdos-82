@@ -21,19 +21,20 @@ Autor: **Ariel Levy**. Experimento computacional y análisis realizados con asis
 
 ## Resultados de este repositorio
 
-### 1. Valores exactos nuevos: `f(18) = f(19) = f(20) = f(21) = f(22) = 6` ✅ *(certificados)*
+### 1. Valores exactos nuevos: `f(18) = … = f(23) = 6` ✅ *(certificados)*
 
-McKay tenía los valores exactos hasta `n = 17` (`f(16)=5`, `f(17)=6`). Acá se extienden **cinco**
+McKay tenía los valores exactos hasta `n = 17` (`f(16)=5`, `f(17)=6`). Acá se extienden **seis**
 términos, con demostración:
 
 - **Lema de monotonía:** `f` es no decreciente. *(Al borrar un vértice de un grafo de n+1
   vértices, el subgrafo regular inducido garantizado en el de n vértices sigue siendo
   inducido en el original.)*
 - Por monotonía + `f(17)=6` ⟹ `f(n) ≥ 6` para todo `n ≥ 17`.
-- Se hallaron grafos explícitos en 18, 19, 20, 21 y 22 vértices con `F = 6`, **verificados
+- Se hallaron grafos explícitos en 18, 19, 20, 21, 22 y 23 vértices con `F = 6`, **verificados
   exactamente** por programación entera (hasta 120 s por grado) ⟹ `≤ 6`.
 
-Son **cinco términos nuevos** de la secuencia. McKay llegaba a `n = 17`.
+Son **seis términos nuevos** de la secuencia. McKay llegaba a `n = 17`. El salto `6 → 7` está
+en `n ≥ 24`; la búsqueda de un testigo en `n = 24` está en curso.
 
 Nota: certificar por enumeración exhaustiva sería **imposible** (n=18 tiene ~10²³ grafos no
 isomorfos); la monotonía es lo que lo vuelve gratis.
@@ -52,17 +53,24 @@ Es decir: **#82 se reduce a acotar por abajo `M_q` hasta `q` grande**.
 
 ### 3. La base ya es un teorema
 
-**Ferber–Krivelevich (2021, Adv. Math., arXiv:2009.05495):** todo grafo sin vértices aislados
-tiene un subgrafo inducido de tamaño `≥ n/10000` con **todos los grados impares**. Grados
-todos impares ⟹ misma paridad ⟹
+Dos resultados clásicos dan la base de la escalera, **incondicionalmente y sin asumir estructura**:
+
+- **Gallai** (ver Lovász, *Combinatorial Problems and Exercises*, Problema 5.17): todo grafo
+  admite una partición `V = V₁ ∪ V₂` con `G[V₁]` y `G[V₂]` de grados **todos pares**. Tomando la
+  parte mayor:
 
 ```
-M₂(G) = Ω(n)   para todo grafo — incondicional, worst-case, SIN asumir estructura
+M₂(G) ≥ n/2      para todo grafo — es MD en q=2 con la constante EXACTA c=1
 ```
+
+- **Ferber–Krivelevich** (2021, Adv. Math., arXiv:2009.05495): todo grafo sin vértices aislados
+  tiene un subgrafo inducido de tamaño `≥ n/10000` con todos los grados **impares**. Es el
+  enunciado *impar*, más difícil; da una constante peor pero es el que se necesita cuando el
+  residuo importa (p.ej. en la Prop B).
 
 Esto es clave: las 13 herramientas estándar evaluadas antes (DRC, containers, regularidad,
 espectrales, etc.) fallan **porque asumen estructura que los grafos extremales no tienen**.
-Ferber–Krivelevich cruza ese muro.
+Gallai y FK cruzan ese muro.
 
 ### 4. ★ Conjetura de Densidad Modular (resultado central)
 
@@ -162,21 +170,21 @@ O sea: **si la cadena se completara, daría `f(n) ≥ n^{Θ(1/log log n)}`** —
 
 | pieza | estado |
 |---|---|
-| `f(18)=…=f(22)=6` | ✅ demostrado |
+| `f(18)=…=f(23)=6` | ✅ demostrado |
 | criterio terminal y cruce `F ≥ M_{q*}` | ✅ demostrado |
 | `M₂ ≥ n/2` (= MD en q=2 con c=1) | ✅ demostrado (Gallai) |
 | Props A, B, C (complemento, blow-ups) | ✅ demostrado |
 | Lemas de absorción 7.1 y 7.2 | ✅ demostrado |
 | identidad de promediado + derivación Ramsey | ✅ demostrado |
 | la cuenta de la torre y su umbral | ✅ demostrado |
-| rama expansión mod 4 | 🔨 mecanismo verificado (salida lineal); falta contabilidad |
+| rama expansión mod 4 | ✅ **cerrada** — degradación polylog, consistente con la torre |
 | **rama `\|L\|` chico mod 4** | ❌ **ABIERTO — circularidad** |
 
 **El hueco.** La rama `|L|` chico de FK produce clusters casi-clique y les aplica su Lema 2.1
 (`f_o ≥ Δ/2`), cuya prueba aplica **Gallai a un vecindario** — en mod 4 eso es el enunciado
 que se quiere probar. **Circular.**
 
-**Cinco rutas intentadas, cada una descartada por razón medida:**
+**Siete rutas intentadas, cada una descartada por razón medida:**
 
 | ruta | falla porque |
 |---|---|
@@ -185,10 +193,32 @@ que se quiere probar. **Circular.**
 | complemento (grado máx ≈ 0.15s) + independiente | da solo `O(1)` vértices |
 | esperar que la rama sea vacía | **se activa**: `\|L\|/n = 0` en `K₃₀` (vs 1 en `K₁₂`, Paley, aleatorios) |
 | descomponer en condiciones mod 2 sobre pares | la 1ª (`t_v` par) es lineal ✓, pero la 2ª pide el **segundo bit del conteo de defectos** — el acarreo reaparece |
+| ciclos en el grafo de defectos | muere en la barrera **inducido / no-inducido**: un ciclo corrige grados pero el conjunto resultante no queda inducido |
+| medir si la rama es cierta (vía `M_4` en casi-cliques) | **no decide**: el ILP no pasa de `s ≈ 56` y el heurístico de peeling es más débil que la cota trivial del clique |
 
-La última **localiza** el hueco: toda la dificultad de la rama se concentra en el segundo bit
+La quinta **localiza** el hueco: toda la dificultad de la rama se concentra en el segundo bit
 del conteo de defectos. Si se pudieran elegir pares con `t_v ≡ 0` exacto (no solo par), la
 condición 2 sería lineal y la rama cerraría.
+
+**La rama de expansión, en cambio, sí cerró.** La contabilidad completa
+(`expansion_bookkeeping.py`) da degradación **polylog** por nivel diádico, que es exactamente el
+régimen que la torre tolera (§9). Requiere reescalar el umbral de salida de FK de `4n/T` a
+`n/log¹²n`, que es legítimo porque `n/log¹²n ≤ δn/44` para `n` grande. Queda una sola rama
+abierta, no dos.
+
+**Qué dice la medición sobre la rama abierta.** Si la rama fuera cierta, `M_4/s` debería
+mantenerse acotado por abajo en casi-cliques fieles a FK. Medido:
+
+| `s` | 20 | 32 | 44 | 56 |
+|---|---|---|---|---|
+| `ω/s` (clique) | 0.450 | 0.406 | 0.386 | 0.375 |
+| `M_4/s` **exacto** (ILP) | **0.700** | **0.438** | 0.386 | ≥0.375 |
+
+A `s = 20` y `32` el `M_4` exacto **supera** a la cota del clique — o sea `M_4` es genuinamente
+más que un clique. Pero el rango es corto y **no decide** el límite. Con cotas inferiores
+heurísticas se llega a `s = 400` (`M_4/s` de 0.43 a 0.20, decae lento), pero ahí el valor está
+dominado por el clique y tampoco distingue "tiende a constante" de "tiende a 0". **Decidirlo
+necesita un solver mejor, no más CPU** (ver Limitaciones).
 
 ## Estructura del repositorio
 
@@ -226,6 +256,12 @@ codigo/
   gallai_mechanism.py        Gallai derivado y verificado (Mx = diag(M) sobre F₂)
   twin_reduction.py          Prop C: Gallai mod 4 en blow-ups
   expansion_mod4.py          rama expansión mod 4 (3 privados + X independiente)
+  expansion_bookkeeping.py   contabilidad de la rama de expansión (degradación polylog)
+  nearclique_mod4.py         M_4 en casi-cliques (documenta los 5 sesgos eliminados)
+  step1_M4_scale.py          cotas inferiores de M_4 hasta s=400 sin ILP
+  longrun_M4_exact.py        M_4 exacto por ILP, corrida larga con guardado incremental
+  bench_solvers.py           CBC vs HiGHS en el MIP de M_4
+  certify_f24.py             búsqueda de testigo F=6 en n=24
   joint_witness.py           testigo conjunto: escape sobre triples independientes
   averaging_proof.py         identidad de promediado (Σ = 4·K₄)
   ramsey_closes.py           el conteo de K₄ vía R(4,t)=O(t³)
@@ -245,6 +281,14 @@ python solve_pipeline.py 17 6 3    # busca un grafo extremal en n=17 (objetivo f
 python verify_result.py resultados_funsearch/polished_n16.json   # verificación rigurosa
 python redo_ladder.py              # escalera modular M_q verificada
 python exact_Mq_structured.py      # M_q exacto a n grande, sin ILP
+
+python test_all_claims.py          # ★ verifica TODAS las afirmaciones (16/16)
+python gallai_mechanism.py         # deriva y verifica el Teorema de Gallai
+python twin_reduction.py           # Prop C: Gallai mod 4 en blow-ups
+python expansion_mod4.py           # rama expansión mod 4
+python averaging_proof.py          # identidad de promediado (Σ = 4·K₄)
+python ramsey_closes.py            # el conteo de K₄ vía R(4,t)=O(t³)
+python tower_calculation.py        # la cuenta de la torre y su umbral
 ```
 
 ---
@@ -268,23 +312,43 @@ python exact_Mq_structured.py      # M_q exacto a n grande, sin ILP
 4. **Los grafos simétricos son inútiles acá.** Los 256 circulantes de n=16 dan todos `F = 16`:
    un circulante es vértice-transitivo ⟹ regular ⟹ el grafo entero es un subgrafo regular. Los
    extremales son **irregulares y sin simetría**.
-5. **Para escalar, buscar fórmulas antes que más cómputo.** En familias estructuradas `M_q` se
+5. **Un test puede estar sesgado de cinco maneras distintas antes de medir lo que se cree.** En
+   el test de casi-cliques hubo que eliminar: complemento regular (volvía el host casi-regular),
+   vértices de grado 0 (formaban un clique escondido), tope fijo que no escalaba con `s`,
+   veredicto emitido antes de tiempo, y un heurístico de peeling **más débil que la cota trivial
+   del clique** (reportaba `0.048s` donde el clique da `0.20s`). Regla que salió de ahí: toda
+   cota inferior se reporta como el **máximo** con la cota trivial, así un fallo del buscador
+   nunca se confunde con una señal.
+
+6. **Para escalar, buscar fórmulas antes que más cómputo.** En familias estructuradas `M_q` se
    calcula exacto (`exact_Mq_structured.py`), lo que dio datos a `n = 53.248` — 2000× más
    grande que el alcance del ILP — y validó el diccionario del exponente.
 
 ## Limitaciones
 
-- **No se resuelve la conjetura.** Probar MD para `q` general sigue abierto; el primer paso
-  (`q=2→4`) es el lema L1/L1a.
-- Los valores `f(n)` para `n ≥ 21` son **cotas superiores** por búsqueda, no valores
-  certificados (salvo 18–20, certificados por monotonía).
-- El cuello de botella computacional es CBC: `F(G)` exacto es tratable hasta `n ≈ 30`. Para
-  `n ≥ 50` haría falta Gurobi. **El experimento decisivo pendiente**: medir el factor de
-  pérdida `C` a `n` creciente — si tiende a 2, `f(n) ≈ n^{1/2}` y el problema queda
-  esencialmente cerrado; si crece, la conjetura está en riesgo.
+- **No se resuelve la conjetura.** Falta romper la circularidad de la rama `|L|` chico (§10).
+  La rama de expansión sí quedó cerrada (degradación polylog).
+- **Nada de esto pasó por revisión de un matemático.** En el desarrollo se descartaron 9 rutas y
+  se refutaron 2 conjeturas propias, siempre por medición; las piezas que quedaron en pie tienen
+  demostración escrita (`documentos/demostraciones_paso_a_paso.md`) y verificación computacional
+  (`codigo/test_all_claims.py`, 16/16), pero la probabilidad de un hueco no detectado no es baja.
+  El eslabón menos verificado es la contabilidad de la rama de expansión.
+- El programa daría `f(n) ≥ n^{Θ(1/log log n)}`, no el `√n` del MD fuerte, y con **umbral
+  asintótico enorme** (`q*/log n` recién pasa 1 cerca de `n ≈ 10³²⁰`).
+- **Cuello de botella computacional: es el solver, no la CPU.** CBC hace `F(G)` exacto hasta
+  `n ≈ 30` y no cierra el MIP de `M_4` más allá de `s ≈ 56`. Es un MIP con big-M: el árbol de
+  búsqueda crece exponencialmente, así que **más núcleos no lo arreglan** (paralelizar un
+  branch-and-bound da un factor constante, no cambia el régimen). Lo que sí mueve la aguja es
+  cambiar de solver — HiGHS (libre, `pip install highspy`) o Gurobi. `bench_solvers.py` mide el
+  head-to-head en el MIP concreto.
 
 ## Referencias
 
+- **[Gallai]** El teorema de Gallai (partición en dos partes de grados pares); demostración en
+  L. Lovász, *Combinatorial Problems and Exercises*, 2ª ed., AMS Chelsea, Problema 5.17.
+- **[Caro]** Y. Caro. *On induced subgraphs with odd degrees.* Discrete Math. 132 (1994), 23–28.
+- **[Scott]** A. D. Scott. *Large induced subgraphs with all degrees odd.* Combin. Probab. Comput.
+  1 (1992), 335–349; y *On induced subgraphs with all degrees odd.* Graphs Combin. 17 (2001).
 - **[AKS]** Alon, Krivelevich, Sudakov. *Large nearly regular induced subgraphs.* SIAM J.
   Discrete Math. 22 (2008). [arXiv:0710.2106](https://arxiv.org/abs/0710.2106)
 - **[FK]** Ferber, Krivelevich. *Every graph contains a linearly sized induced subgraph with

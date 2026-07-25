@@ -1,0 +1,23 @@
+Busqueda intensiva de testigo F=6 en n=23 (12 trials)
+  arranque: F=8 C=43
+step    0 | curF=8 curC=43 | bestF=8 bestC=43 | T=1.98
+step   25 | curF=8 curC=12 | bestF=8 bestC=11 | T=1.54
+step   50 | curF=8 curC=5 | bestF=8 bestC=4 | T=1.20
+step   75 | curF=8 curC=2 | bestF=8 bestC=2 | T=0.93
+step  100 | curF=8 curC=2 | bestF=8 bestC=2 | T=0.72
+step  125 | curF=7 curC=21 | bestF=7 bestC=21 | T=0.56
+step  150 | curF=7 curC=19 | bestF=7 bestC=19 | T=0.44
+step  175 | curF=7 curC=19 | bestF=7 bestC=19 | T=0.34
+step  200 | curF=7 curC=17 | bestF=7 bestC=17 | T=0.27
+step  225 | curF=7 curC=12 | bestF=7 bestC=12 | T=0.21
+step  250 | curF=7 curC=11 | bestF=7 bestC=11 | T=0.16
+step  275 | curF=7 curC=7 | bestF=7 bestC=7 | T=0.12
+step  300 | curF=7 curC=2 | bestF=7 bestC=2 | T=0.10
+step  325 | curF=7 curC=1 | bestF=7 bestC=1 | T=0.08
+step  350 | curF=7 curC=1 | bestF=7 bestC=1 | T=0.06
+step  375 | curF=7 curC=1 | bestF=7 bestC=1 | T=0.07
+  step 385: F=6 C=254
+  *** F=6 <= objetivo 6 en step 385 ***
+  trial 0: gap=8 -> polish=6
+==> n=23: mejor F=6 | VERIFICADO F=6
+    *** f(23)=6 CERTIFICADO ***

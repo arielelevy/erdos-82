@@ -12,3 +12,8 @@ step  175 | curF=7 curC=8 | bestF=7 bestC=8 | T=0.52
 step  200 | curF=7 curC=6 | bestF=7 bestC=6 | T=0.40
 step  225 | curF=7 curC=4 | bestF=7 bestC=4 | T=0.31
 step  250 | curF=7 curC=3 | bestF=7 bestC=3 | T=0.24
+step  275 | curF=7 curC=3 | bestF=7 bestC=3 | T=0.19
+  trial 0: gap=8 -> polish=7
+  arranque: F=8 C=22
+step    0 | curF=8 curC=22 | bestF=8 bestC=22 | T=1.98
+step   25 | curF=8 curC=12 | bestF=8 bestC=12 | T=1.54

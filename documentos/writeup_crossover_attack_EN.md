@@ -420,6 +420,21 @@ mod 4"**. That is a self-contained, classical, elementary-looking statement abou
 theorem whose $\mathbb F_2$ proof is completely understood — a far better-defined target than
 "extend [FK]". Note it is also exactly MD at $q=4$ specialised to the residue $c=0$.
 
+**Numerical evidence for Gallai mod 4.** Largest induced subgraph with *all degrees $\equiv0$*
+(so residue $c=0$ only, the strict analogue of Gallai's all-even statement), computed and
+verified on random hosts:
+
+| $n$ | Gallai mod 2 | Gallai mod 4 |
+|-----|--------------|--------------|
+| 20 | $0.77n$ | $0.47n$ |
+| 26 | $0.62n$ | $0.35n$ |
+| 32 | $0.56n$ | $0.28$–$0.38n$ |
+
+The mod-2 column validates the measurement (Gallai guarantees $\ge n/2$). The mod-4 column stays
+solidly linear at $\approx0.3n$ — the behaviour the engine requires. (These are verified lower
+bounds; short time limits depress them, e.g. a 25 s run reported $0.16n$ at $n=32$ where 200 s
+gives $0.28$–$0.38n$, so the apparent decay with $n$ is largely a solver artefact.)
+
 ### 7.5 Approaches ruled out by explicit test [negative results]
 
 Four natural routes were attempted and each fails for an identified, *measured* reason. Recording

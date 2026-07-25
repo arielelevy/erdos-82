@@ -81,6 +81,19 @@ Aplicar la dicotomia exacta de Ferber-Krivelevich y escribir por separado las do
    producen la perdida polilogaritmica.
 2. Rama `|L|` chica: encontrar un subconjunto mod-4 grande en los clusters casi-gemelos.
 
+Separar dos objetivos que no deben mezclarse:
+
+> **Objetivo local.** Para cada cluster pertinente `C` de FK,
+> `M_4(G[C]) >= |C|/polylog(n)`.
+
+> **Objetivo de ensamblaje.** Los clusters útiles cubren masa suficiente y sus soluciones locales
+> pueden combinarse perdiendo a lo sumo un factor polilogaritmico.
+
+El ensamblaje debe verificar, no asumir, la masa total cubierta y las aristas entre clusters. Si
+no hay aristas cruzadas, las soluciones locales pueden unirse una vez igualado su residuo comun;
+seleccionar uno de los cuatro residuos cuesta como maximo un factor 4. Una salida local siempre
+de residuo cero evitaria incluso esa perdida.
+
 Para cada cluster casi-clique `C`, pasar al grafo de defectos `H=complemento(G[C])`. Para todo
 `S` incluido en `C` y todo `v` en `S`,
 
@@ -110,6 +123,12 @@ todos los vertices: el soporte de `x` decide cuales restricciones estan activas.
 grado como `L_v(x)+2Q_v(x)`, el factor de activacion `x_v` conserva la autorreferencia y puede
 elevar el grado algebraico; no debe desaparecer en la formulacion teorica.
 
+Hay una tension real: fijar `P` conserva un sistema cuadratico pero la extension universal parece
+demasiado fuerte; elegir todo el soporte simultaneamente evita ese requisito pero la activacion
+puede producir terminos cubicos. Una formulacion intermedia plausible es contar pares `(P,R)` o
+probar que una proporcion positiva de nucleos pertenecientes a una familia estructurada admite
+absorcion.
+
 ### Fase 4: dicotomia rango-estructura
 
 Escribir las condiciones mod 4 como
@@ -137,10 +156,23 @@ Esta dicotomia es por ahora una arquitectura, no un lema. Sus dos riesgos princi
   gemelos. Hace falta un teorema inverso que convierta rango bajo en pocos patrones vecinales,
   un cociente controlable o multiplicidades aprovechables.
 
+La negacion de la hipotesis de alto rango requiere cuidado. Si el argumento de Gauss pide rango
+alto para toda combinacion no vacia `Q_T=sum_{v en T}Q_v`, su negacion solo afirma que existe un
+`T` con rango bajo. Ese certificado puede aparecer por cancelacion sin comprimir toda la familia.
+El objeto a estudiar para ese `T` tiene forma aproximada `A^T D_T A` sobre `F_2`, con correccion
+diagonal; sus entradas cuentan modulo 2 vecinos comunes dentro de `T`. Un objetivo inverso mas
+plausible es: rango bajo para un `T` combinatoriamente relevante implica pocos perfiles de
+incidencia respecto de `T` despues de eliminar una fraccion controlada.
+
 Para rango alto, la salida correcta es un conteo positivo en una rebanada de Hamming
 `|x|=r`, idealmente `r` cercano a `m/2` o al menos `m/polylog(n)`. Las herramientas candidatas
 son Fourier sobre la rebanada, polinomios de Krawtchouk, comparacion Bernoulli-hipergeometrica o
 un segundo momento de soluciones de peso fijo.
+
+Antes de usar esa maquinaria, intentar una ruta mas simple: si el argumento produce al menos
+`2^{m-O(k)}` soluciones y todos los vectores de peso menor que `rho*m` suman a lo sumo
+`2^{H(rho)m}`, entonces la desigualdad `m-O(k)>H(rho)m` obliga a que exista una solucion de peso
+al menos `rho*m`. Fourier en una rebanada queda como segunda opcion si el conteo total no basta.
 
 Para rango bajo, no exigir inmediatamente gemelos exactos. Una salida inversa suficiente seria:
 despues de eliminar una fraccion controlada quedan pocos patrones de vecindarios, dimension baja
@@ -184,12 +216,14 @@ conclusion de rango-estructura bastaria para cerrar esa rama.
 
 La extraccion debe producir una tabla con: tamano de cluster, fraccion cubierta, aristas entre
 clusters, grado interno minimo, diferencia simetrica de vecindarios, si esas vecindades son
-internas o globales, dependencia en `beta` y posibilidad de tomar `beta=beta(n)`. El resultado de
-esa lectura decide la ruta:
+internas o globales, numero de patrones, conjuntos excepcionales, residuo producido, dependencia
+en `beta` y posibilidad de tomar `beta=beta(n)`. El resultado de esa lectura decide la ruta:
 
-1. Si FK entrega pocos tipos vecinales o estructura de cociente, continuar con rango-estructura.
-2. Si solo entrega un grafo de defectos arbitrario de grado pequeno, reconsiderar la rama y buscar
-   anticoncentracion global o una descomposicion distinta.
+1. **Pocos tipos vecinales:** usar cociente, Gallai, multiplicidad y absorcion.
+2. **Defectos dispersos de rango alto:** usar muchas soluciones y extraer una grande por entropia
+   o por Fourier de peso fijo.
+3. **Defectos arbitrarios de grado pequeno:** la ruta rango-estructura pierde fuerza; reconsiderar
+   la rama mediante anticoncentracion global, regularizacion aleatoria o una descomposicion distinta.
 
 ## 4. Objetivo computacional independiente
 

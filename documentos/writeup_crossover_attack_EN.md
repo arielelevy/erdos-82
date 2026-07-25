@@ -579,11 +579,29 @@ $k\equiv1\pmod4$ vertices gives all degrees $\equiv0\pmod4$.
 *Measured:* the structure is not merely present but abundant — in $G(30,\frac12)$, $G(40,\frac12)$,
 $G(30,0.8)$ and Paley$(29)$, Paley$(37)$, **every** vertex has three independent neighbours.
 
-What remains for gap (ii) is therefore quantitative rather than structural: rerun [FK]'s process
-adding a vertex plus three private neighbours per step (consuming $4$ vertices instead of $2$) and
-check the invariant $|X_i|\ge c|V\setminus V_i|$ survives with a worse constant. Constants are
-irrelevant to linearity, so this is bookkeeping of the kind [FK] already carries out — not a new
-idea.
+**But the bookkeeping reveals a genuine extra requirement, not just constants.** Running the
+process with $3$-stars, the far side $X=N(U)\setminus(W\cup N(W))$ must now escape *three*
+neighbourhoods instead of one. Measured on random hosts (one step, $u$ of maximum degree with
+three independent neighbours):
+
+| $n$ | $p$ | $d(u)$ | $|X|$, 1 mate | $|X|$, 3 mates |
+|---|---|---|---|---|
+| 40 | 0.35 | 20 | 9 | **1** |
+| 40 | 0.5 | 24 | 13 | **1** |
+| 100 | 0.35 | 45 | 27 | 14 |
+| 100 | 0.5 | 62 | 33 | 12 |
+
+For a binomial host the expectation is $d(u)(1-p)^3$ — a constant fraction, so no collapse, and
+constant losses are irrelevant to linearity. The instances with $|X|=1$ show the risk, however:
+nothing prevents three independent neighbours from *jointly* covering $N(u)$.
+
+So gap (ii) needs one thing beyond arithmetic: a **joint-witness selection rule**. [FK] secures the
+single-mate case by taking the edge $uv$ that witnesses $v\in L$, i.e.
+$|N(u)\setminus N(v)|\ge\beta|N(u)\cup N(v)|$; the $3$-star version needs three independent mates
+$w_1,w_2,w_3$ with
+$$\Bigl|N(u)\setminus\bigl(N(w_1)\cup N(w_2)\cup N(w_3)\bigr)\Bigr|\;\ge\;\beta'\,d(u).$$
+Whether large $|L|$ forces such a triple is the open point — a sharper and more tractable question
+than L1 itself, but a genuine one rather than bookkeeping.
 
 ### 7.5 Approaches ruled out by explicit test [negative results]
 

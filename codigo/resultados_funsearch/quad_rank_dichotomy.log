@@ -1,0 +1,19 @@
+familia                         n  delta  Delta   tw  rk(N_V)  rmin(Q1) rmin(Q2) rmin(Q3) rmin(Q4)
+--------------------------------------------------------------------------------------------------
+K_{4,4}                         8      4      4    0        0        0        0        0        0
+K_{5,5}                        10      5      5    0        8        0        0        0        0
+K_{6,6}                        12      6      6    0        0        0        0        0        0
+K_{7,7}                        14      7      7    0       12        0        0        0        0
+K_{8,8}                        16      8      8    0        0        0        0        0        0
+K_{4,4,4} multipartito         12      8      8    0        0        0        0        0        0
+K_{3,3,3,3} multipartito       12      9      9    0        8        0        0        0        4
+4-regular aleatorio n=12       12      4      4    2        8        4        4        8        8
+4-regular aleatorio n=14       14      4      4    2       12        4        4        8       10
+aleatorio n=12 delta>=4        12      4      9    1       10        2        4        6        8
+aleatorio n=14 delta>=5        14      6      8    2       12        2        4        8       10
+aleatorio n=16 delta>=6        16      6     11    4       16        2        4        8       12
+Paley 13                       13      6      6    6       12        6        6        8       10
+Paley 17                       17      8      8    8        8        8        4        8       10
+hipercubo Q_4                  16      4      4    4        0        2        0        2        0
+
+guardado en resultados_funsearch/quad_rank_dichotomy.json

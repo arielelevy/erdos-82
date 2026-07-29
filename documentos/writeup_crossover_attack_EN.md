@@ -411,10 +411,10 @@ expectation. E.g. [FK, Lem 2.2]: $f_o(G)\ge\alpha(G)/2$; [FK, Lem 2.3]: a semi-i
 with expansion $k$ gives $f_o(G)\ge k/4$.
 
 **The architecture** is a structural dichotomy on $L=L(G;\beta)$, the set of vertices having a
-neighbour whose neighbourhood differs substantially. If $|L|$ is small, the non-$L$ vertices have
-near-identical neighbourhoods and the graph is *locally almost a blow-up*, giving clusters
-$R(v)$ and $f_o\ge n/61$ [FK, Lem 2.5]; otherwise matchings with expansion apply.
-(Note the resonance with Proposition B: blow-up-like structure is what makes parity easy.)
+neighbour whose neighbourhood differs substantially. If $|L|$ is small, [FK, Lem 2.5] constructs
+pairwise anticomplete blocks $U_i$ covering a linear mass. Each block contains a dense core
+$R_i=({v_i}\cup N(v_i))\setminus L$ with a universal centre; the cores, rather than the full
+blocks, are the objects with a near-clique guarantee. Otherwise matchings with expansion apply.
 
 **Consequence — the sharp form of L1.** A mod-4 analogue needs both engines:
 - *Engine 2 generalises.* For a random $D'$, $|N(v)\cap D'|\sim\mathrm{Bin}(d,\tfrac12)$, whose
@@ -501,24 +501,30 @@ dichotomy:
 
 | [FK] branch | status for mod 4 |
 |---|---|
-| $|L|$ small: graph is locally almost a blow-up | **Proposition C handles the exact case**; the near-twin case needs the approximation analysis that [FK, Lem 2.5] performs for mod 2 |
+| $|L|$ small: anticomplete blocks with dense universal-centre cores | **Proposition C handles exact blow-ups**, but [FK, Lem 2.5] does not itself produce boundedly many twin classes; the dense cores require a separate mod-4 lemma |
 | $|L|$ large: matchings with expansion | open |
 
-Two bounded gaps rather than a wall: (i) upgrade Proposition C from exact twins to the
-near-twins produced by [FK, Lem 2.5]; (ii) find the mod-4 analogue of the expansion branch
-([FK, Lem 2.3]), where the random-parity trick generalises (§7.4) but the Gallai application
-inside it does not yet.
+Two bounded gaps rather than a wall: (i) prove a mod-4 lemma for the dense cores produced by
+[FK, Lem 2.5]; (ii) find the mod-4 analogue of the expansion branch ([FK, Lem 2.3]), where the
+random-parity trick generalises (§7.4) but the Gallai application inside it does not yet.
 
-**Gap (i) looks tractable — two reasons.**
+**Gap (i) is now sharply localised.** [FK, Lem 2.5] produces sets $U_i$ that are pairwise
+disjoint **with no edges between different blocks**, cover at least $n/14$ vertices, and satisfy
+$|U_i|\le39|R_i|/20$ for cores $R_i\subseteq U_i$. Hence the cores are pairwise anticomplete and
+have total mass at least $10n/273$. Each $G[R_i]$ has a universal centre, and the definition of
+$L$ gives the derived bound
+$$
+\Delta(\overline{G[R_i]})<\frac{10}{171}(|R_i|-1).
+$$
+The full $U_i$ need not be a near-clique: every vertex in $U_i\setminus R_i$ is nonadjacent to
+the centre, and the shell may have size as large as $19|R_i|/20$.
 
-*First, the cluster structure is stronger than "near-twins".* [FK, Lem 2.5] produces clusters
-$U_i$ that are pairwise disjoint **with no edges between different clusters**. On such a
-decomposition the mod-4 condition is solved cluster by cluster, independently; and inside a
-cluster all neighbourhoods nearly coincide, so the cluster is nearly complete or nearly empty.
-Both are easy: an independent cluster has all degrees $0\equiv0\ (4)$; a clique of order $s$
-gives all degrees $\equiv0\ (4)$ by keeping $k\equiv1\ (4)$ vertices, losing at most $3$.
+It is therefore enough to prove that every graph $H$ of order $s$ with a universal vertex and
+$\Delta(\overline H)<10(s-1)/171$ satisfies $M_4(H)\ge s/\operatorname{polylog}s$. Applying this
+inside each $R_i$ and retaining the most frequent of the four output residues gives a global set
+of size at least $5n/(546\operatorname{polylog}n)$. No prescribed local residue is needed.
 
-*Second, Proposition C is numerically robust to perturbation.* Adding random edge flips to a
+*The earlier blow-up experiment remains evidence for a stronger, different statement.* Adding random edge flips to a
 blow-up (i.e. breaking exact twinhood) degrades the ratio gracefully rather than destroying it:
 
 | blow-up | $N$ | flips $0$ | $2$ | $5$ | $10$ |
@@ -528,7 +534,8 @@ blow-up (i.e. breaking exact twinhood) degrades the ratio gracefully rather than
 | $H_8[3]$ | 24 | $0.79$ | $0.67$ | $0.58$ | $0.46$ |
 
 (entries are $|U|/N$ for the largest verified all-$\equiv0\bmod4$ set). The conclusion stays
-**linear** under near-twin noise, which is what a quantitative version of gap (i) would need.
+**linear** under this sampled near-twin noise. These instances do not model the exact FK cores,
+which need not have a twin quotient.
 
 ### 7.4ter Gap (ii): a mod-4 mechanism for the expansion branch
 
@@ -783,38 +790,38 @@ form as well ($\approx0.17$ on Paley), but only $d^{1-o(1)}$ is *derived*.
 discharged: JW$''$ (weakened) is a consequence of classical Ramsey bounds plus the averaging
 identity. The chain is nevertheless **not** a proof of #82. What remains is written-out
 verification, not new ideas:
-1. **Gap (i) — a genuine gap, not bookkeeping (corrected).** Carrying Proposition C from exact
-   twins to the near-twin clusters of [FK, Lem 2.5] does **not** reduce to estimates. Two attempts
-   and why each fails:
+1. **Gap (i) — a genuine gap, not bookkeeping (corrected).** The primary-source extraction of
+   [FK, Lem 2.5] gives anticomplete blocks $U_i$ and dense cores $R_i$, not near-twin clusters.
+   The cores have universal centres, total mass at least $10n/273$, and
+   $\Delta(\overline{G[R_i]})<10(|R_i|-1)/171$. Two earlier attempts on the broader
+   near-clique model and why they do not close this core lemma are:
    - *Discard the defective pairs.* With exact twins every chosen pair contributes $0$ or $2$ to each
      degree; a near-twin pair can contribute $1$, and writing
      $\deg_U(v)=2e_v+t_v$ the defect $t_v$ must be controlled. Each noise edge spoils $O(1)$ pairs
      (measured: $\approx1$–$2$ spoiled pairs per flip), so discarding costs $O(\text{noise})$ — fine
-     for $O(1)$ noise, but in [FK, Lem 2.5] the noise inside a cluster is *proportional*
-     ($|N(u)\triangle N(w)|\le3\beta|N(u)\cap N(w)|$, i.e. $\Theta(\beta nd)$ edges), so the discard
-     costs $\gg n$. **Fails.**
-   - *Use a clique inside the cluster.* [FK] shows each $U_i$ has a vertex of degree
-     $\ge0.9|R_i|$, so $U_i$ is a near-clique, and a clique of order $k\equiv1\ (4)$ would settle
-     mod 4. But a near-clique missing a *fixed fraction* of its edges has no proportional clique:
-     measured $\omega/s=0.60,0.50,0.35,0.21$ for $s=20,40,80,160$ at $10\%$ missing — decaying.
-     So this yields $o(s)$ per cluster. **Fails.**
+     for $O(1)$ noise, but fixed positive defect density can spoil linearly many pairs, so the
+     discard can cost linear mass. **Fails.**
+   - *Use a clique inside the core.* A graph whose complement has fixed positive maximum-degree
+     ratio need not contain a proportional clique, even though a clique of order
+     $k\equiv1\ (4)$ would settle mod 4. In the broader synthetic family, the measured ratios were
+     $\omega/s=0.60,0.50,0.35,0.21$ for $s=20,40,80,160$ at $10\%$ missing — decaying.
+     So this yields $o(s)$ in that family. **Fails.**
 
-   What is actually needed is a mod-4 analogue of [FK, Lem 2.1] ($f_o(G)\ge\Delta(G)/2$), whose proof
-   applies **Gallai to a neighbourhood** — which at mod 4 is circular, since Gallai mod 4 is the
-   statement being proved. **This circularity is unresolved and is the most serious gap in the
-   programme.**
+   A sufficient replacement is now exact: every graph $H$ with a universal vertex and
+   $\Delta(\overline H)<10(|H|-1)/171$ should satisfy
+   $M_4(H)\ge |H|/\operatorname{polylog}|H|$. The direct mod-4 analogue of [FK, Lem 2.1]
+   ($f_o(G)\ge\Delta(G)/2$) remains circular because its proof applies **Gallai to a
+   neighbourhood**. This is the most serious gap in the programme.
 
-   *Four routes were tried and each fails for a measured reason.* (a) Discarding defective pairs —
-   fails, the noise inside an [FK] cluster is proportional. (b) Extracting a clique from the cluster —
-   fails, a near-clique missing a fixed fraction has $\omega/s	o0$ (measured $0.21$ at $s=160$).
-   (c) Passing to the complement, which has max degree $\le3eta spprox0.15s$, and taking an
-   independent set there — fails, that yields only $O(1)$ vertices. (d) Hoping the branch is vacuous
-   in the Ramsey regime — **fails**: it does activate. Concretely $|L(G;	frac1{20})|/n=0$ for
-   $K_{30}$ while it is $1$ for $K_{12}$ and for Paley and binomial hosts of every size tested, so the
-   branch fires exactly for hosts built from cliques of order $>1/eta=20$; there the *explicit*
-   construction (keep $k\equiv1mod4$ per clique) does give a constant fraction — measured
-   $0.62$–$1.00$ — but only for **exact** cliques, which is precisely what (b) shows the clusters are
-   not.
+   *Historical tests on the broader synthetic family.* (a) Discarding defective pairs fails when
+   the synthetic noise is proportional. (b) Extracting a clique from the near-clique family fails:
+   a near-clique missing a fixed fraction can have $\omega/s\to0$ (measured $0.21$ at $s=160$).
+   (c) Passing to the synthetic complement, whose cap was $0.15s$, and taking an independent set
+   fails because that yields only $O(1)$ vertices. (d) Hoping the branch is vacuous in the Ramsey
+   regime fails: it does activate. Concretely $|L(G;1/20)|/n=0$ for $K_{30}$ while it is $1$ for
+   $K_{12}$ and for the Paley and binomial hosts tested. For exact cliques the construction keeping
+   $k\equiv1\pmod4$ vertices does give a constant fraction (measured $0.62$--$1.00$). These tests do
+   not settle the corrected FK core lemma above.
 2. **Gap (ii) bookkeeping.** [FK]'s process must be rerun with $3$-stars, checking the invariant
    $|X_i|\ge c|V\setminus V_i|$ survives when each step consumes four vertices and the escape is
    $d^{1-o(1)}$ rather than proportional.
@@ -868,7 +875,7 @@ limits, but of no numerical content.
 
 ### 7.4quater Route 5: the gap localises to the second bit of the defect count
 
-Inside a near-twin cluster, pair up `U` into `P_1,...,P_m` and choose a subset `S` of pairs. For a
+Inside the earlier paired near-clique model, pair up `U` into `P_1,...,P_m` and choose a subset `S` of pairs. For a
 surviving vertex `v` set `e_v = #{j in S : v sees both}` and `t_v = #{j in S : v sees exactly one}`
 (the defect). Then `deg_U(v) = 2e_v + t_v`, so
 $$\deg_U(v)\equiv0\ (4)\iff t_v\equiv0\ (2)\ \wedge\ e_v+t_v/2\equiv0\ (2).$$
@@ -877,36 +884,38 @@ $$\deg_U(v)\equiv0\ (4)\iff t_v\equiv0\ (2)\ \wedge\ e_v+t_v/2\equiv0\ (2).$$
 Crucially **both `e_v` and `t_v` are linear forms in `1_S` over F₂** — their coefficients depend
 only on the graph, not on `S` (verified). Hence:
 - the first condition, `t_v` even, is **linear** over F₂ — Gallai territory;
-- the second needs `t_v/2 mod 2`, the **second bit of the defect count**, which by Identity 5.1
-  is $inom{t_v}{2}mod2$ — **quadratic** in `1_S`.
+- the second needs `t_v/2 mod 2`, the **second bit of the defect count**, which by Identity 5.1
+  is $\binom{t_v}{2}\bmod2$ — **quadratic** in `1_S`.
 
 So route 5 does not close the gap but pins it down: *the entire mod-4 difficulty of the small-|L|
 branch sits in the second bit of the defect count*, now over `m = s/2` variables (pairs) rather
 than `s`. Were the pairs choosable with `t_v = 0` exactly (not merely even), condition two would be
 linear and the branch would close.
 
-### 7.4quinquies Is the small-|L| conclusion even true? The tests are inconclusive
+### 7.4quinquies Earlier broad-family tests are inconclusive for the FK core lemma
 
-It matters whether the small-|L| conclusion holds at all: if it failed, MD itself would be in
-doubt. Three successive experiments were run on near-cliques (the cluster type [FK, Lem 2.5]
-produces), and **each revealed a bias in the previous one** — the honest outcome is that the
-question is *not settled* at accessible sizes.
+It matters whether the small-$|L|$ conclusion holds at all. Three successive experiments were run
+on synthetic near-cliques with complement-degree cap $0.15s$. The source audit above shows that
+this is a broader family than the actual cores of [FK, Lem 2.5]: the FK cores have a universal
+centre and cap $10(s-1)/171$. Thus the experiments remain stress tests for a stronger statement,
+but the core question is *not settled* at accessible sizes.
 
 | version | construction | result | why it does not settle the question |
 |---|---|---|---|
 | v1 | complement filled to a uniform cap | ratios $0.34$–$1.00$ | complement came out near-**regular**, making the host near-regular and mod 4 trivial (one instance returned $1.000$) |
-| v2 | complement degrees uniform in $[0,	ext{cap}]$ | $0.34$–$0.65$ | a $1/	ext{cap}$ fraction of vertices had complement-degree $0$; those form a **clique**, and a clique of order $k\equiv1\ (4)$ settles mod 4 for free |
-| v3/v4 | complement degrees in $[1,	ext{cap}]$, cap scaled to $0.15s$ | $|U|pprox\omega$ at the larger sizes ($s{=}32$: $|U|=14$ vs clique $13$; $s{=}44$: $22$ vs $21$) | at these $s$ the complement max degree is only $3$–$5$ in absolute terms, so $lpha(\overline{U})$ is still large and **the clique explains the whole answer** |
+| v2 | complement degrees uniform in $[0,\text{cap}]$ | $0.34$–$0.65$ | a $1/\text{cap}$ fraction of vertices had complement-degree $0$; those form a **clique**, and a clique of order $k\equiv1\pmod4$ settles mod 4 for free |
+| v3/v4 | complement degrees in $[1,\text{cap}]$, cap scaled to $0.15s$ | $|U|\approx\omega$ at the larger sizes ($s{=}32$: $|U|=14$ vs clique $13$; $s{=}44$: $22$ vs $21$) | at these $s$ the complement max degree is only $3$–$5$ in absolute terms, so $\alpha(\overline{U})$ is still large and **the clique explains the whole answer** |
 
-The decisive regime is $s$ large enough that $\Delta_{\overline U}=0.15s$ is large *in absolute
-terms*; then $lpha(\overline U)pprox1/0.15pprox6.7$ is **constant**, so cliques give only
-$O(1)$. If $|U|pprox\omega$ persists there, then $|U|=O(1)$ and **the branch fails** — which
+For that broader family, the decisive regime is $s$ large enough that $\Delta_{\overline U}=0.15s$ is large *in absolute
+terms*; then $\alpha(\overline U)\approx1/0.15\approx6.7$ is **constant**, so cliques give only
+$O(1)$. If $|U|\approx\omega$ persists there, then $|U|=O(1)$ and **the branch fails** — which
 would put MD itself in question. Reaching that regime needs $s\gtrsim100$ with exact $M_4$, i.e.
 Gurobi-scale computation; CBC does not get there.
 
 **So the earlier claim in this note that "the branch is true, the gap is only one of proof" was
-premature and is withdrawn.** What is established is only that the tests at reachable sizes are
-dominated by the clique term and therefore say nothing about the hard regime.
+premature and is withdrawn.** What is established is only that the broad-family tests at reachable
+sizes are dominated by the clique term. A faithful test must impose the universal centre and the
+smaller cap $10(s-1)/171$.
 
 ### 7.5 Approaches ruled out by explicit test [negative results]
 

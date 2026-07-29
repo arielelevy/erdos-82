@@ -1,8 +1,9 @@
 """
 longrun_M4_exact.py — corrida LARGA (horas) del test decisivo, sin Gurobi.
 
-Pregunta que decide la rama |L| chico: en casi-cliques fieles a FK (C-grados variados en
-[1, 0.15s]), ¿M_4/s se mantiene acotado por abajo al crecer s, o decae a 0?
+Prueba de estres en una familia amplia de casi-cliques sinteticos (C-grados variados en
+[1, 0.15s]). No modela los nucleos exactos de FK, cuyo centro es universal y cuyo cap derivado
+es 10(s-1)/171; para esa familia usar fk_core_m4.py.
 
 Los tests previos no decidieron porque el ILP con 60-90 s no pasa de s ~ 56 y el heuristico de
 peeling es mas debil que la cota trivial del clique. Acá se le da MUCHO tiempo al ILP (30 min
@@ -64,7 +65,7 @@ if __name__ == "__main__":
     rng = np.random.default_rng(12345)
     t0 = time.time()
     rows = []
-    print("Corrida LARGA: M_4 exacto en casi-cliques fieles a FK, %.0f s por residuo"
+    print("Corrida LARGA: M_4 en casi-cliques sinteticos, %.0f s por residuo"
           % TIME_PER_RESIDUE, flush=True)
     print("MD con c=1 pide M_4 >= 0.250 s ; la cota del clique se usa como piso", flush=True)
     print()

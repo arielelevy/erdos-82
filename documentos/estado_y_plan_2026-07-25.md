@@ -24,28 +24,27 @@
 
 - Los modelos de autorreferencia coinciden con fuerza bruta en 288/288 instancias pequenas.
 - El modelo de `M_4` coincide con fuerza bruta en 112/112 instancias pequenas.
-- En hosts `G(n,1/2)`, `|P|=8` fue factible 8/8 a razones 9 y 12. El barrido `|P|=10`
-  seguia activo al cerrar este documento.
-- En un casi-clique de orden 80 con `Delta(complemento)=12`, HiGHS declaro infactible la
-  extension de un nucleo `P` fijado. Es un contraejemplo candidato hasta que CBC y Z3 cierren.
+- En hosts `G(n,1/2)`, `|P|=8` y `|P|=10` fueron factibles 8/8 a razones 9 y 12.
+- En un casi-clique sintetico de orden 80 con `Delta(complemento)=12`, HiGHS declaro infactible
+  la extension de un nucleo `P` fijado. Es un contraejemplo candidato hasta que CBC y Z3 cierren,
+  pero esta fuera del regimen de los nucleos FK extraido abajo.
 - Los valores de `F(G)` hallados por busqueda son propiedades de grafos concretos; no determinan
   por si solos `f(n)`.
 
 ## 2. Hueco exacto para Erdős #82
 
-La rama de expansion dispone de un mecanismo con perdida polilogaritmica. El hueco conceptual
-esta en la rama `|L|` chica de Ferber-Krivelevich: los clusters casi-gemelos deben contener un
-subconjunto mod-4 grande.
+La extraccion de FK localiza nucleos densos, pero una reduccion exacta de dilucion muestra que no
+son un subproblema mas facil. Para cualquier grafo `J`, el complemento de 21 copias de `J` mas un
+aislado es un unico nucleo FK valido: tiene centro universal, cap `10/171`, `L=0` y su `M_4` es
+`21M_4(J)+O(1)`. Por tanto el lema local FK equivale, salvo constantes y polilogaritmos, al
+objetivo general
 
-El lema con un nucleo `P` arbitrario fijado de antemano es demasiado fuerte. El objetivo correcto
-es una eleccion conjunta:
+`M_4(G) >= n/polylog(n)`.
 
-> **Lema objetivo (abierto).** Dentro de cada cluster casi-gemelo producido por FK, existen
-> conjuntos disjuntos `P,R`, elegidos simultaneamente, tales que `G[P union R]` tiene todos los
-> grados congruentes modulo 4 y `|P union R|>=|cluster|/polylog(n)`.
-
-Probar este lema en el nivel `2->4`, con constantes uniformizables, es el siguiente paso de mayor
-valor para la demostracion asintotica.
+Basta probarlo para grafos conexos sin perdida: si un grafo es desconectado, su complemento es
+conexo y tiene el mismo `M_4`. La construccion de 21 copias ya produce un grafo `H` conexo, asi que
+conectividad sola no elimina la dilucion. El hueco exacto ya no es geometrico; es convertir el
+certificado dual de fallo de absorcion (un corte de paridad de trazas) en un testigo modular grande.
 
 ## 3. Plan principal
 
@@ -75,44 +74,47 @@ No intentar aun `q=8` ni MD completa. El objetivo intermedio es
 
 `M_4(G) >= n/polylog(n)`.
 
-Aplicar la dicotomia exacta de Ferber-Krivelevich y escribir por separado las dos ramas:
+La dicotomia FK sigue explicando mecanismos, pero no reduce la dificultad asintotica:
 
 1. Rama `|L|` grande: completar la prueba con triples privados y verificar los invariantes que
    producen la perdida polilogaritmica.
-2. Rama `|L|` chica: encontrar un subconjunto mod-4 grande en los clusters casi-gemelos.
+2. Rama `|L|` chica: la dilucion de 21 copias contiene el problema general completo.
 
 Separar dos objetivos que no deben mezclarse:
 
-> **Objetivo local.** Para cada cluster pertinente `C` de FK,
-> `M_4(G[C]) >= |C|/polylog(n)`.
+> **Objetivo local.** Para cada nucleo `R_i` de FK,
+> `M_4(G[R_i]) >= |R_i|/polylog(n)`.
 
-> **Objetivo de ensamblaje.** Los clusters útiles cubren masa suficiente y sus soluciones locales
-> pueden combinarse perdiendo a lo sumo un factor polilogaritmico.
+> **Objetivo de ensamblaje.** Los nucleos utiles tienen masa total suficiente y sus soluciones
+> locales pueden combinarse perdiendo a lo sumo un factor constante.
 
-El ensamblaje debe verificar, no asumir, la masa total cubierta y las aristas entre clusters. Si
-no hay aristas cruzadas, las soluciones locales pueden unirse una vez igualado su residuo comun;
-seleccionar uno de los cuatro residuos cuesta como maximo un factor 4. Una salida local siempre
-de residuo cero evitaria incluso esa perdida.
+La extraccion de la fuente primaria verifica este ensamblaje. FK produce bloques `U_i` disjuntos
+y anticompletos que cubren `V_2`, con `|V_2|>=n/14` y `|U_i|<=39|R_i|/20`. Por tanto los nucleos
+`R_i` son anticompletos y suman al menos `10n/273`. Las soluciones locales pueden unirse una vez
+igualado su residuo; seleccionar uno de los cuatro residuos cuesta como maximo un factor 4. Una
+salida local siempre de residuo cero evitaria esa perdida.
 
-Para cada cluster casi-clique `C`, pasar al grafo de defectos `H=complemento(G[C])`. Para todo
-`S` incluido en `C` y todo `v` en `S`,
+Para cada nucleo `R_i`, pasar al grafo de defectos `H=complemento(G[R_i])`. Para todo `S` incluido
+en `R_i` y todo `v` en `S`,
 
 `deg_{G[S]}(v)=|S|-1-deg_{H[S]}(v)`.
 
 El termino `|S|-1` es comun, luego `G[S]` es 4-modular si y solo si `H[S]` es 4-modular. La
-pregunta local se convierte en entender la estructura adicional que FK impone sobre `H`, mas
-alla de una cota de grado maximo. Un matching, un ciclo o un grafo disperso pueden tener rango
-lineal; por tanto `casi-clique` no implica por si solo `rango bajo`.
+fuente primaria da que `H` tiene un vertice aislado y
+`Delta(H)<(10/171)(|R_i|-1)`. No da pocos patrones vecinales. Un matching, un ciclo o un grafo
+disperso pueden tener rango lineal; por tanto grado maximo pequeno no implica rango bajo.
 
-### Fase 3: seleccion conjunta en la rama casi-gemela
+### Fase 3: seleccion conjunta y trazas
 
-1. Completar la verificacion independiente HiGHS/CBC/Z3 del contraejemplo candidato con `P`
-   fijado. Si se confirma, registrar matriz, semilla y hash como resultado negativo.
-2. Abandonar como objetivo el lema "todo `P` se extiende". Reemplazarlo por seleccion conjunta
-   de `P` y `R`, incorporando todas las hipotesis del cluster FK y no solo el grado maximo del
-   complemento.
-3. Buscar la hipotesis estructural minima que elimina los contraejemplos. Cada formulacion debe
-   sobrevivir busqueda adversarial antes de intentar su demostracion.
+1. La auditoria CBC del contraejemplo con `P` fijado fue detenida despues de casi dos dias: el
+   ejemplo esta fuera del regimen FK y solo prueba un lema de extension mas fuerte que ya no es el
+   blanco.
+2. Abandonar como objetivo "todo `P` se extiende". Elegir soporte y conjunto borrado
+   simultaneamente; en formulacion de borrado, los vertices absorbentes no sobreviven y no generan
+   una self-layer.
+3. Usar el certificado exacto de RHdQ: para un nucleo fijo, o las trazas disponibles generan
+   `F_2^P/<1>` y corrigen el siguiente bit, o existe un conjunto par `Y` que intersecta toda traza
+   disponible con paridad par pero detecta el defecto objetivo.
 
 El CSP exacto usa variables `x_v` en `{0,1}` y un residuo comun `c`:
 
@@ -141,12 +143,12 @@ Separar dos casos:
    satisfacen las congruencias. El conteo debe controlar tambien el peso de `x`, para garantizar
    un conjunto de orden al menos `m/polylog(n)` y no solamente una solucion no vacia.
 2. **Rango cuadratico bajo.** Probar un teorema inverso: una combinacion de rango bajo de los
-   `Q_v` debe forzar dependencia entre vecindarios, clases grandes de casi-gemelos o un cociente
+   `Q_v` debe forzar dependencia entre vecindarios, clases grandes de perfiles repetidos o un cociente
    donde la reduccion por multiplicidad y Gallai sean aplicables.
 
 La meta es una alternativa demostrable:
 
-`anticoncentracion de alto rango` **o** `estructura casi-gemela explotable`.
+`anticoncentracion de alto rango` **o** `estructura de rango bajo explotable`.
 
 Esta dicotomia es por ahora una arquitectura, no un lema. Sus dos riesgos principales son:
 
@@ -183,7 +185,7 @@ blow-up aproximado. A partir de ahi, la cadena deseada es
 ### Fase 5: protocolo computacional para cada lema
 
 1. Comparar el modelo con fuerza bruta en tamanos pequenos.
-2. Buscar contraejemplos sin timeout en familias aleatorias, por bloques y casi-cliques.
+2. Buscar contraejemplos sin timeout en familias con centro universal y cap `10s/171`.
 3. Verificar toda infactibilidad decisiva con dos formulaciones independientes.
 4. Formular el lema solo despues de que sobreviva la busqueda minimizante.
 5. Intentar la prueba teorica recien entonces.
@@ -198,8 +200,8 @@ parte del mecanismo, pero no resuelve por si sola la autorreferencia inducida.
 
 Concentrar el esfuerzo teorico en una sola pregunta:
 
-> ¿Puede probarse `M_4(G)>=n/polylog(n)` mediante una dicotomia entre rango cuadratico alto y
-> estructura casi-gemela?
+> En un grafo conexo, ¿puede convertirse todo corte de paridad que obstruye la absorcion por
+> trazas en un testigo 4-modular de orden `n/polylog(n)`?
 
 Pausar como lineas principales el aumento de muestras aleatorias, la busqueda de la constante
 optima de MD, el ascenso a `q=8` y la extension de nucleos `P` arbitrarios.
@@ -207,23 +209,46 @@ optima de MD, el ascenso a `q=8` y la extension de nucleos `P` arbitrarios.
 La busqueda `N_{>=7}>=31` queda como proyecto computacional secundario: puede producir un
 resultado publicable, pero no debe desplazar el ataque a la cota inferior asintotica.
 
-### Proxima accion unica
+### Extraccion FK completada, barrera de dilucion y proxima accion unica
 
-Extraer linea por linea las hipotesis, construcciones intermedias y salida exacta del Lema 2.5 de
-Ferber-Krivelevich. A partir de esa estructura completa, formular el lema minimo `2->4` necesario
-para sus clusters. No iniciar otra busqueda teorica hasta saber exactamente que entrega FK y que
-conclusion de rango-estructura bastaria para cerrar esa rama.
+La extraccion linea por linea esta en `documentos/extraccion_lema_2_5_FK.md`. El resultado corrige
+la geometria operativa anterior:
 
-La extraccion debe producir una tabla con: tamano de cluster, fraccion cubierta, aristas entre
-clusters, grado interno minimo, diferencia simetrica de vecindarios, si esas vecindades son
-internas o globales, numero de patrones, conjuntos excepcionales, residuo producido, dependencia
-en `beta` y posibilidad de tomar `beta=beta(n)`. El resultado de esa lectura decide la ruta:
+1. Los bloques `U_i`, no los nucleos, cubren `V_2`; son disjuntos y anticompletos, pero no son
+   familias sinteticas de casi-cliques.
+2. Cada `U_i` contiene un nucleo `R_i` con centro universal y
+   `Delta(complemento(G[R_i]))<(10/171)(|R_i|-1)`.
+3. Los nucleos son anticompletos y su masa total es al menos `10n/273`.
+4. Las cercanias de vecindarios usadas por FK son globales; no acotan el numero de patrones.
+5. La prueba publicada fija `beta=1/20`; no permite `beta(n)->0` sin una reparametrizacion nueva.
+6. La rama de baja degeneracion del complemento se cierra por coloreo: o queda un core lineal de
+   grado minimo polilogaritmico, o hay un independiente de orden `n/polylog(n)`.
+7. La dilucion con 21 copias demuestra que incluso el core restante equivale al problema `M_4`
+   general; las desigualdades globales FK tampoco fuerzan expansion de trazas.
 
-1. **Pocos tipos vecinales:** usar cociente, Gallai, multiplicidad y absorcion.
-2. **Defectos dispersos de rango alto:** usar muchas soluciones y extraer una grande por entropia
-   o por Fourier de peso fijo.
-3. **Defectos arbitrarios de grado pequeno:** la ruta rango-estructura pierde fuerza; reconsiderar
-   la rama mediante anticoncentracion global, regularizacion aleatoria o una descomposicion distinta.
+El certificado dual de RHdQ no induce por si solo una descomposicion: con un nucleo de cuatro
+vertices y solo dos excepciones, la cola restante puede inducir un grafo arbitrario. La proxima
+accion unica es el **lema conjunto de borrado total**: partir del conjunto todo-par de Gallai y
+elegir simultaneamente el soporte final `P` y toda su cola `T`. Como se borra `T` completo, no hay
+self-layer; el objetivo exacto es anular `[2b_A|_P-rho_T]` en `(Z/4Z)^P/<1>` con
+`|P|>=n/polylog(n)`.
+
+La enumeracion exhaustiva de todos los hosts todo-par hasta orden 7 descarto dos restricciones
+auxiliares: exigir un corte Gallai adicional puede dejar cero soportes no vacios, y exigir cola
+completamente emparejada por trazas puede reducir el mejor soporte a uno. El numero total de
+soluciones tampoco aparece exponencial en el peor caso pequeno.
+
+La apertura actual es una identidad de Fourier ponderada para el soporte conjunto. Su termino
+principal es `(1+z/4)^n` y las variables fuera del soporte del caracter se factorizan. Si la suma
+normalizada de errores es menor que `1/2`, para `z=1` se fuerza una salida de tamano
+`rho n` para todo `rho<0.058616`. El siguiente ataque es una dicotomia entre error Fourier pequeno
+y un caracter grande que produzca estructura combinatoria util. La magnitud normalizada exacta es
+`5^{-|T|}(sqrt(17)/5)^{k_1+k_3}(3/5)^{k_2}`. El lema inverso suficiente pide convertir cualquier
+caracter con magnitud al menos `1/[2(4^n-1)]` en un soporte `n/polylog(n)`.
+
+El barrido `fk_core_m4.py` termino sin errores. Para `s=40,60,80`, las razones verificadas fueron
+respectivamente `(0.800,0.750,0.700)`, `(0.600,0.600,0.667)` y
+`(0.525,0.600,0.575)`. Todos son incumbentes bajo timeout (`optimal=False`), no optimos.
 
 ## 4. Objetivo computacional independiente
 

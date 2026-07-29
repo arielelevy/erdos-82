@@ -80,7 +80,7 @@ Atacar el caso $\omega(G) \to \infty$. Esto es el problema completo en su forma 
 
 1. Probar $F(G) \geq \log n \cdot \log\log n$ para todo $G$ (mejora cuantitativa pequeña sobre Ramsey, sin condiciones)
 2. Probar la conjetura para grafos con $\omega(G) \leq (\log n)^c$ para algún $c$ moderado
-3. Cerrar la rama casi-gemela del ascenso modular `2→4`
+3. Cerrar el lema local sobre los nucleos densos de la rama `|L|` chica del ascenso modular `2→4`
 
 **Herramientas candidatas** que NO se han aplicado al problema:
 - Método de containers (Balogh–Morris–Samotij; Saxton–Thomason)

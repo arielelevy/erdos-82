@@ -6,7 +6,7 @@ Delta(complemento) <= 0.15 n y |W| = 9|P|, existe R incluido en W tal que
 G[P union R] tiene todos los grados 0 mod 4. La salida tiene al menos n/10 vertices.
 
 Se prueban dos familias de complementos:
-  random-varied: grados variados en [1, 0.15n], como los tests fieles a FK;
+  random-varied: grados variados en [1, 0.15n], una familia sintetica amplia;
   clique-blocks: union de cliques de tamano <= 0.15n+1, una perturbacion estructurada extrema.
 
 Todas las instancias se resuelven sin limite de tiempo y se guardan incrementalmente.

@@ -165,104 +165,179 @@ log q* = log n / (1 + log₂ L)
 O sea: **si la cadena se completara, daría `f(n) ≥ n^{Θ(1/log log n)}`** — muy por encima de
 `log n`. *(Caveat: asintótico con umbral enorme; `q*/log n` recién pasa 1 cerca de `n ≈ 10³²⁰`.)*
 
-### 10. Estado del ataque: qué está probado y qué falta
+### 10. Estado actual: qué está probado y dónde está el hueco
 
 | pieza | estado |
 |---|---|
-| `f(16)=4`, `f(17)=…=f(20)=5` | ✅ Dyson–McKay + inversión de `N_{≥k}` |
-| `5≤f(n)≤6`, `21≤n≤29` | ✅ cotas; no valores exactos |
-| criterio terminal y cruce `F ≥ M_{q*}` | ✅ demostrado |
-| `M₂ ≥ n/2` (= MD en q=2 con c=1) | ✅ demostrado (Gallai) |
-| Props A, B, C (complemento, blow-ups) | ✅ demostrado |
-| Lemas de absorción 7.1 y 7.2 | ✅ demostrado |
-| identidad de promediado + derivación Ramsey | ✅ demostrado |
-| la cuenta de la torre y su umbral | ✅ demostrado |
-| rama expansión mod 4 | ✅ **cerrada** — degradación polylog, consistente con la torre |
-| **rama `\|L\|` chico mod 4** | ❌ **ABIERTO** — pero ahora el obstáculo es la autorreferencia (§11), no la circularidad |
+| valores pequeños y cotas `21≤n≤29` | **Probado externamente** (Dyson–McKay) |
+| criterio terminal, cruce e invariancia por complemento | **Probado** |
+| `M₂(G)≥n/2` | **Probado** (Gallai) |
+| reducción por multiplicidad para blow-ups | **Probado** |
+| lemas de absorción privada y de rango | **Probado**, sólo para núcleos fijados |
+| rama de expansión mod 4 | mecanismo y contabilidad **cerrados** con pérdida polylog |
+| extracción exacta del Lema 2.5 de FK | **Probado**; ver `documentos/extraccion_lema_2_5_FK.md` |
+| rama de baja degeneración del complemento | **Probado** por coloreo |
+| reducción de dilución con 21 copias | **Probado**; elimina la supuesta ventaja de los núcleos FK |
+| formulación conjunta de borrado total | **Exacta**, pero abierta |
+| identidad de Fourier conjunta | **Probada y validada** hasta orden 7 |
+| cota `M₄(G)≥n/polylog(n)` | **Abierta**; es el hueco activo |
+| uniformidad `q→2q` | **Abierta**, sólo después de cerrar `2→4` |
 
-**El hueco.** La rama `|L|` chico de FK produce clusters casi-clique y les aplica su Lema 2.1
-(`f_o ≥ Δ/2`), cuya prueba aplica **Gallai a un vecindario** — en mod 4 eso es el enunciado
-que se quiere probar. **Circular.**
+#### La extracción FK y la barrera de dilución
 
-**Siete rutas intentadas, cada una descartada por razón medida:**
+La fuente primaria da bloques `U_i` disjuntos y anticompletos que cubren al menos `n/14`. Cada
+uno contiene un núcleo `R_i=({v_i}∪N(v_i))∖L`, con centro universal,
+`|U_i|≤39|R_i|/20`; los núcleos suman al menos `10n/273` y satisfacen
 
-| ruta | falla porque |
-|---|---|
-| descartar pares defectuosos | el ruido en un cluster de FK es **proporcional** (`Θ(βnd)`), no `O(1)` ⟹ cuesta ≫ n |
-| extraer un clique del cluster | casi-clique con fracción fija faltante no tiene clique proporcional: `ω/s = 0.60, 0.50, 0.35, 0.21` para `s=20,40,80,160` |
-| complemento (grado máx ≈ 0.15s) + independiente | da solo `O(1)` vértices |
-| esperar que la rama sea vacía | **se activa**: `\|L\|/n = 0` en `K₃₀` (vs 1 en `K₁₂`, Paley, aleatorios) |
-| descomponer en condiciones mod 2 sobre pares | la 1ª (`t_v` par) es lineal ✓, pero la 2ª pide el **segundo bit del conteo de defectos** — el acarreo reaparece |
-| ciclos en el grafo de defectos | muere en la barrera **inducido / no-inducido**: un ciclo corrige grados pero el conjunto resultante no queda inducido |
-| medir si la rama es cierta (vía `M_4` en casi-cliques) | **no decide**: el ILP no pasa de `s ≈ 56` y el heurístico de peeling es más débil que la cota trivial del clique |
+```
+Δ(complemento(G[R_i])) < (10/171)(|R_i|-1).
+```
 
-La quinta **localiza** el hueco: toda la dificultad de la rama se concentra en el segundo bit
-del conteo de defectos. Si se pudieran elegir pares con `t_v ≡ 0` exacto (no solo par), la
-condición 2 sería lineal y la rama cerraría.
+Esto parecía reducir el problema a una familia densa especial. No lo hace. Para cualquier grafo
+`J` de orden `n`, sea
 
-**La rama de expansión, en cambio, sí cerró.** La contabilidad completa
-(`expansion_bookkeeping.py`) da degradación **polylog** por nivel diádico, que es exactamente el
-régimen que la torre tolera (§9). Requiere reescalar el umbral de salida de FK de `4n/T` a
-`n/log¹²n`, que es legítimo porque `n/log¹²n ≤ δn/44` para `n` grande. Queda una sola rama
-abierta, no dos.
+```
+D* = 21 copias disjuntas de J + un vértice aislado,
+H  = complemento(D*).
+```
 
-**Qué dice la medición sobre la rama abierta.** Si la rama fuera cierta, `M_4/s` debería
-mantenerse acotado por abajo en casi-cliques fieles a FK. Medido:
+Entonces `H` es un único núcleo FK válido: tiene centro universal, `L(H;1/20)=∅` y el cap
+`10/171`, pero
 
-| `s` | 20 | 32 | 44 | 56 |
-|---|---|---|---|---|
-| `ω/s` (clique) | 0.450 | 0.406 | 0.386 | 0.375 |
-| `M_4/s` **exacto** (ILP) | **0.700** | **0.438** | 0.386 | ≥0.375 |
+```
+21 M₄(J) ≤ M₄(H) ≤ 21 M₄(J)+1.
+```
 
-A `s = 20` y `32` el `M_4` exacto **supera** a la cota del clique — o sea `M_4` es genuinamente
-más que un clique. Pero el rango es corto y **no decide** el límite. Con cotas inferiores
-heurísticas se llega a `s = 400` (`M_4/s` de 0.43 a 0.20, decae lento), pero ahí el valor está
-dominado por el clique y tampoco distingue "tiende a constante" de "tiende a 0". **Decidirlo
-necesita un solver mejor, no más CPU** (ver Limitaciones).
+Por tanto, demostrar `M₄≥n/polylog(n)` para los núcleos FK equivale, salvo constantes, al
+teorema general. Tampoco ayuda exigir conectividad: si `G` es desconectado, `Ḡ` es conexo y
+`M₄(G)=M₄(Ḡ)`; además, el grafo diluido `H` ya es conexo.
 
-### 11. ★ Herramienta nueva: absorción por suma cero (Davenport) sobre `Z_4`
+#### Lo que sí elimina la baja degeneración
 
-Las siete rutas muertas son todas de dos familias: **álgebra lineal sobre un cuerpo**, o
-**absorción local**. Y las tres fallas mod 4 diagnosticadas en §7 son fallas *de cuerpo*
-(`2 ≠ 0`, la dualidad, `x∈{0,1}` no libre). Faltaba una herramienta que no fuera ninguna de las
-dos cosas.
+Sea `D=Ḡ[R_i]` y `K=polylog(n)`. Si el `(K+1)`-core de `D` tiene menos de `|R_i|/2` vértices,
+el resto es `K`-degenerado y contiene un conjunto independiente de tamaño
+`≥|R_i|/(2(K+1))`. En `G[R_i]` es un clique, luego es 4-modular. El único caso difícil tiene un
+core lineal de defectos con grado mínimo polilogarítmico, pero la dilución muestra que ese caso
+sigue siendo equivalente al problema general.
 
-Leyendo Scott, *On graph decompositions modulo k*, su Lema 2 usa el teorema de
-**van Emde Boas–Kruyswijk / Meshulam** sobre la **constante de Davenport** de un grupo abeliano
-finito: toda sucesión suficientemente larga tiene una subsucesión de **suma cero**. Scott lo usa
-asignando a cada arista `xy` el vector `1(x)+1(y) ∈ Z_k^S`; una subsucesión de suma cero *es* un
-subgrafo con grados divisibles por `k`.
+#### Barrido computacional de la familia FK correcta
 
-*(Nota: el teorema de Scott en sí no sirve directo — es partición de **aristas** en subgrafos,
-no subconjuntos **inducidos** de vértices, así que no da `M_k ≥ n/k` por palomar. Lo que sirve es
-la maquinaria.)*
+`fk_core_m4.py` impone centro universal y el cap estricto
+`Δ(complemento)<10(s-1)/171`. El barrido desacoplado terminó con:
 
-**Por qué esta herramienta es distinta:**
+| `s` | cotas verificadas para `M₄/s` |
+|---:|---|
+| 40 | 0.800, 0.750, 0.700 |
+| 60 | 0.600, 0.600, 0.667 |
+| 80 | 0.525, 0.600, 0.575 |
 
-1. **No necesita cuerpo.** Funciona sobre `Z_4` directamente ⟹ ataca de frente la falla (2).
-2. **Maneja `Ω(n)` vértices malos**, no `O(1)`. Ese era el asesino: tras aplicar Gallai mod 2
-   quedan `≈ s/4` vértices con el segundo bit mal — lineal en `s` — y el Lema 7.1 (vecinos
-   privados) solo aguanta pocos.
+Todos los estados son `optimal=False`: son incumbentes 4-modulares verificados bajo timeout, no
+óptimos certificados. El experimento es una calibración del generador y del solver; por la
+reducción de 21 copias, no demuestra que la familia FK sea asintóticamente más fácil.
 
-**Motor candidato, medido** (`zerosum_absorption.py`): dados `B` malos, absorbedor `W` y
-objetivos **arbitrarios** `t_v ∈ Z_4`, ¿existe `R ⊆ W` con `|N(v)∩R| ≡ t_v (mod 4)` para todo
-`v ∈ B`?
+### 11. El blanco exacto: soporte conjunto y borrado total
 
-| `\|B\|` | ratio 1.5 | 2.0 | **3.0** | 4.0 |
-|---|---|---|---|---|
-| 5 | 42% | 50% | 92% | 100% |
-| 8 | 8% | 67% | **100%** | 100% |
-| 12 | 17% | 50% | **100%** | 100% |
-| 16 | 0% | 67% | **100%** | 100% |
+Gallai reduce el problema general, perdiendo sólo un factor 2, a un host `A` de orden `m` con
+todos los grados pares. Escriba
 
-Para `b≤16`, razones 3–4 dieron 100% en la muestra. En `b=20` el solver limitado no cerró;
-esos fallos no prueban infactibilidad. La constante de Davenport garantiza una subsuma cero,
-no el alcance de objetivos arbitrarios, así que la tabla es evidencia finita y no un lema.
+```
+b_A(v) = d_A(v)/2 mod 2.
+```
 
-**Lo que NO está resuelto.** Falta la **autorreferencia**: `R` corrige los grados de `B`, pero
-los vértices de `R` también deben terminar con el grado correcto, y eso no es un problema de
-suma cero puro. La rama sigue **abierta**; lo que cambió es que hay una herramienta con el orden
-de magnitud correcto, y un obstáculo concreto y aislado en vez de una circularidad.
+Hay que elegir **simultáneamente** el soporte final `P` y borrar toda la cola `T=A∖P`. Para
+`p∈P`, defina `ρ_T(p)=|N(p)∩T|`. Como `d_P(p)=d_A(p)-ρ_T(p)`, la condición exacta es
+
+```
+[2 b_A|_P - ρ_T] = 0  en  (Z/4Z)^P / <1_P>.
+```
+
+Equivale a encontrar `ε∈{0,1}` tal que
+
+```
+ρ_T = ε·1_P mod 2,
+[b_A|_P] = [(ρ_T-ε·1_P)/2]  en  F₂^P/<1_P>.
+```
+
+Este **lema conjunto de borrado total** evita las dos fallas del absorbedor de núcleo fijo:
+
+- `P` no se fija de antemano;
+- ningún vértice de la cola sobrevive, por lo que no existe una self-layer que corregir.
+
+La absorción por pares de trazas de [RHdQ] da un certificado exacto para un núcleo fijo, pero no
+resuelve este enunciado conjunto. Si falla, su corte dual puede dejar, tras sólo dos excepciones,
+una cola que induce cualquier grafo arbitrario; no produce un separador ni una recursión.
+
+#### Restricciones auxiliares descartadas exhaustivamente
+
+Se enumeraron todos los grafos todo-par etiquetados hasta orden 7, es decir,
+`2^{C(n-1,2)}` grafos por orden.
+
+| `n` | mínimo `M₄` | mejor soporte con cola emparejada por trazas | mejor soporte que además es corte Gallai | mínimo número total de soportes 4-modulares |
+|---:|---:|---:|---:|---:|
+| 4 | 3 | 2 | 3 | 11 |
+| 5 | 3 | 3 | 0 | 16 |
+| 6 | 3 | 2 | 1 | 26 |
+| 7 | 4 | 1 | 0 | 38 |
+
+Consecuencias:
+
+- imponer otro corte Gallai puede eliminar todos los soportes no vacíos;
+- exigir multiplicidades pares para todas las trazas puede reducir la mejor salida a un vértice;
+- el número total mínimo de soluciones parece apenas polinómico, no exponencial, así que
+  “muchas soluciones + entropía” no es por sí solo el motor.
+
+#### Identidad de Fourier conjunta
+
+Para un residuo `r`, defina
+
+```
+Z_r(z) = Σ_{S: grados de G[S] todos ≡ r (mod 4)} z^|S|.
+```
+
+La expansión de caracteres sobre `Z₄` puede reagruparse por `T=supp(t)`:
+
+```
+Z_r(z) = Σ_t (z/4)^|T|
+         i^{-r Σ_{v∈T}t_v + Σ_{u,v∈T}t_v A_vu}
+         ∏_{w∉T}(1 + (z/4)i^{Σ_{v∈T}t_v A_vw}).
+```
+
+El término principal `t=0` es `(1+z/4)^n`; todas las variables fuera de `T` se factorizan. La
+identidad coincide exactamente con enumeración directa para todos los residuos en las pruebas
+hasta orden 7 (`joint_fourier.py`).
+
+**Criterio probado.** Si la suma de valores absolutos de los términos `t≠0`, normalizada por
+`(1+z/4)^n`, es menor que `1/2`, entonces
+
+```
+Z_r(z) ≥ ½(1+z/4)^n.
+```
+
+Para `z=1`, la entropía binaria convierte esto en una salida lineal: fuerza un soporte de orden
+`>ρn` para todo `ρ<0.058616`. Lo que falta es una dicotomía:
+
+> **error Fourier pequeño**, que ya da una salida lineal, **o carácter grande**, cuya estructura
+> debe convertirse en un testigo 4-modular grande.
+
+La auditoría independiente da la magnitud exacta. Para `T=supp(t)`, sea `k_j(t)` el número de
+vértices `w∉T` cuya traza ponderada `Σ_{v∈T}t_vA_vw` vale `j mod 4`. Entonces
+
+```
+|Φ_r(t;1)| / (5/4)^n
+  = 5^{-|T|} (√17/5)^{k₁+k₃} (3/5)^{k₂}.
+```
+
+La magnitud no depende del residuo `r`; éste sólo cambia la fase. Los grados pares producen
+algunas simetrías (`t↔-t` y ciertos shifts por `2·1`), pero no una cancelación general.
+
+> **Lema inverso de carácter grande (Abierto).** Si en un host todo-par existe `t≠0` cuya
+> magnitud normalizada es al menos `1/[2(4^n-1)]`, entonces existe un soporte 4-modular de orden
+> `n/polylog(n)`.
+
+Este lema es suficiente por palomar: si el error total no es menor que `1/2`, algún carácter
+alcanza ese umbral. El valor `4^{-n}` hace que el enunciado sea deliberadamente débil en su
+hipótesis; el trabajo real es demostrar que la concentración de trazas codificada por un término
+grande produce estructura utilizable.
 
 ### 12. Auditoria: el marco del cruce no pierde nada
 
@@ -311,33 +386,27 @@ f(n) >= n^{1/(1+log2 C)}
 
 | # | hito | estado |
 |---|---|---|
-| 1 | Gallai mod 4 es cierto | midiendo (`gallai_mod4_truth.py`) |
-| 2 | rama de expansion mod 4 | CERRADA (degradacion polylog) |
-| 3 | autorreferencia a razon constante | midiendo (`selfreference_scale.py`) |
-| 4 | rama L chico implica **ascenso 2 a 4** | falta |
-| 5 | **uniformidad en `q`** (todo `q` a `2q`) | falta |
-| 6 | ensamblar, `C = polylog`, #82 | mecanico si 4 y 5 |
+| 1 | `M₄(G)≥n/polylog(n)` | **abierto**, formulado como borrado total sobre host todo-par |
+| 2 | rama Fourier: error normalizado `<1/2` | **probado** que produce una salida lineal |
+| 3 | rama estructural: carácter Fourier grande | **hueco activo** |
+| 4 | uniformidad `q→2q` | pendiente, sólo después de cerrar `2→4` |
+| 5 | ensamblaje de la torre y #82 | mecánico si 1 y 4 se cierran |
 
-**Por que el hito 5 es la razon para apostar a la suma cero.** Toda la artilleria previa era
-algebra lineal sobre `F2`, y eso esta estructuralmente clavado en `q=2`: no se uniformiza. La
-teoria de suma cero funciona sobre `Z_m` para **cualquier** `m` (Davenport de `Z_m^b`). Es la
-unica herramienta del arsenal que puede dar el hito 5, no solo el 4.
+La teoría de suma cero y pair-trace sigue siendo válida para núcleos fijados, pero ya no es el
+frente principal: la dilución y la cola arbitraria muestran que no eliminan la autorreferencia
+global. El soporte debe elegirse conjuntamente.
 
-**Medición corregida de la autorreferencia.** El barrido original convertía timeout en
-infactibilidad. El modelo corregido es de factibilidad pura, corre sin límite y coincide 288/288
-con fuerza bruta. En hosts `G(n,1/2)`:
+**Resultados computacionales históricos de autorreferencia.** El modelo corregido coincide
+288/288 con fuerza bruta. En hosts `G(n,1/2)`:
 
 - `|P|=8`: 8/8 factibles en razón 9 y 8/8 en razón 12; corrida terminada.
-- `|P|=10`: 5/8 trials completos al último checkpoint, todos factibles en razones 9 y 12;
-  proceso exacto sin timeout todavía activo (`selfreference_scale_exact_p10.log`).
+- `|P|=10`: corrida terminada; 8/8 factibles en razón 9 y 8/8 en razón 12
+  (`selfreference_scale_exact_p10.log`).
 - `|P|=12`: detenido durante el primer trial para liberar CPU; sin conclusión.
 
-Esto descarta el diagnóstico anterior de colapso, pero no prueba un lema uniforme. En
-casi-cliques apareció una instancia con `P` fijado declarada infactible por HiGHS. La auditoría
-independiente está activa: HiGHS reprodujo `infeasible`, CBC sigue resolviendo y Z3 queda después
-(`audit_nearclique_counterexample.log`). Hasta que los tres cierren, es un **contraejemplo
-candidato**. Aunque se confirme, sólo refuta “todo `P` se extiende”: el conjunto final todavía
-puede requerir elegir `P` y `R` conjuntamente.
+Esto es evidencia finita, no un lema uniforme. La auditoría CBC de un candidato sintético con cap
+`0.15s` fue terminada manualmente después de casi dos días: queda fuera del régimen FK y el
+enunciado “todo `P` se extiende” ya no es objetivo.
 
 ### 14. Próximos pasos
 
@@ -350,17 +419,19 @@ M₄(G) ≥ n/polylog(n).
 
 Plan de trabajo, en orden:
 
-1. **Extraer el Lema 2.5 de FK línea por línea.** Registrar todas las hipótesis y toda la
-   estructura de sus clusters: tamaño, fracción cubierta, aristas entre clusters, grado interno,
-   diferencia simétrica de vecindarios, conjuntos excepcionales, residuo producido y dependencia
-   en `β`. Hay que determinar si la cercanía vecinal es interna, externa o global;
-   `Δ(complemento)≤0.15n` es un sustituto demasiado débil.
+1. **Atacar el teorema mod 4 conectado.** La extracción de FK reveló una barrera de dilución:
+   para cualquier grafo `J`, el complemento de 21 copias de `J` más un aislado es un único núcleo
+   FK válido (`L=0`, centro universal y cap `10/171`), mientras su `M₄` es `21M₄(J)+O(1)`. Por
+   tanto el lema local FK equivale, salvo constantes y polilogaritmos, a demostrar
+   `M₄(J)≥|J|/polylog(|J|)` para todo `J`. Basta probarlo para grafos conexos **sin pérdida**:
+   si `J` es desconectado, `Ḡ` es conexo y `M₄(J)=M₄(Ḡ)`. La demostración completa está en
+   [`documentos/extraccion_lema_2_5_FK.md`](documentos/extraccion_lema_2_5_FK.md).
 2. **Cerrar la auditoría del contraejemplo candidato.** Exigir coincidencia independiente de
    HiGHS, CBC y Z3; si se confirma, guardar matriz, semilla y hash.
-3. **Elegir núcleo y absorbedor conjuntamente.** Abandonar el lema falso o demasiado fuerte
-   “todo `P` fijado se extiende”. Buscar directamente `P,R` con `G[P∪R]` 4-modular y
-   `|P∪R|≥|cluster|/polylog(n)`. Una alternativa intermedia es contar pares `(P,R)` o probar
-   que una proporción positiva de núcleos estructurados sí admite absorción.
+3. **Elegir soporte y absorbedor conjuntamente.** Abandonar el lema demasiado
+   fuerte “todo `P` fijado se extiende”. Buscar directamente `P,A` con `G[P∪A]` 4-modular y
+   `|P∪A|≥|R_i|/polylog(n)`. Una alternativa intermedia es contar pares `(P,A)` o probar que una
+   proporción positiva de soportes estructurados admite absorción.
 4. **Atacar una dicotomía rango-estructura.** Escribir
    `x_v=1 ⇒ deg_U(v)≡c (mod 4)`. El factor `x_v` es la autorreferencia y no debe omitirse.
    Después escribir el segundo bit como `L_v(x)+2Q_v(x)` y separar:
@@ -370,19 +441,20 @@ Plan de trabajo, en orden:
    entropía que todas tengan peso pequeño; usar Fourier en una rebanada sólo si eso no alcanza.
    En rango bajo, buscar una partición en pocas clases donde la mayoría de restricciones sean
    equivalentes, no saltar directamente a gemelos exactos.
-5. **Separar lema local y ensamblaje.** Probar primero
-   `M₄(G[C])≥|C|/polylog(n)` para cada cluster pertinente. Después verificar masa cubierta,
-   ausencia/control de aristas entre clusters y compatibilidad de residuos; por palomar, cuatro
-   residuos cuestan como máximo un factor 4 si las soluciones locales pueden unirse.
+5. **Convertir obstrucciones de trazas en testigos.** Un absorbedor requiere que sus perfiles
+   vecinales detecten toda combinación par no trivial del soporte. FK no garantiza esa expansión:
+   la dilución por copias produce trazas nulas aun con `L=0`. El blanco es usar una obstrucción de
+   rango/trazas para descomponer el grafo y extraer directamente una salida modular grande.
 6. **Ensamblar las dos ramas de FK.** La rama `|L|` grande debe conservar la pérdida
    polilogarítmica; la rama `|L|` chica debe aportar el lema local nuevo.
 7. **Generalizar sólo después.** Una vez probado `2→4`, estudiar uniformidad `q→2q`; no antes.
 
-Normalización local clave: si `C` es un cluster casi-clique y `H=Ḡ[C]` es su grafo de defectos,
-entonces para `S⊆C` se tiene
+Normalización local clave: si `R_i` es un núcleo y `H=Ḡ[R_i]` es su grafo de defectos, entonces
+para `S⊆R_i` se tiene
 `deg_{G[S]}(v)=|S|-1-deg_{H[S]}(v)`. Por tanto `G[S]` es 4-modular si y sólo si `H[S]` es
-4-modular. La pregunta decisiva es qué estructura adicional entrega FK sobre `H`; un grafo
-disperso puede tener rango lineal, así que “casi-clique” por sí solo no implica rango bajo.
+4-modular. Aquí `H` tiene un vértice aislado y `Δ(H)<(10/171)(|R_i|-1)`, además de provenir de
+las desigualdades globales de vecindarios de FK. Un grafo disperso puede tener rango lineal, así
+que grado máximo pequeño por sí solo no implica rango bajo.
 
 La condición de alto rango debe revisarse para **toda combinación no vacía** de formas. Su
 negación sólo produce una combinación concreta `T` con rango bajo, posiblemente por cancelación;
@@ -390,10 +462,24 @@ no implica que toda la familia sea de rango bajo. El objeto inverso relevante ti
 `AᵀD_TA` sobre `F₂` (con corrección diagonal) y registra paridades de vecinos comunes respecto
 de `T`.
 
-La lectura de FK decidirá entre tres geometrías: pocos tipos vecinales, donde conviene cociente y
-multiplicidad; defectos dispersos de rango alto, donde conviene anticoncentración y conteo; o
-defectos esencialmente arbitrarios de grado pequeño, caso en el que habrá que reconsiderar esta
-descomposición.
+La extracción de FK descarta “pocos tipos vecinales” como conclusión automática: no hay cota al
+número de patrones. El objeto exacto es un grafo de defectos de grado máximo `0.0585s`, con un
+aislado. La bifurcación útil queda entre rango alto, tratado por anticoncentración y conteo, y
+estructura adicional de rango bajo que haya que demostrar.
+
+**Reducción nueva, probada.** Sea `D=Ḡ[R_i]` y tome `K=polylog(n)`. Si el `(K+1)`-core de `D`
+tiene menos de `|R_i|/2` vértices, el resto es `K`-degenerado y contiene un independiente de
+tamaño `≥|R_i|/(2(K+1))`; en `G[R_i]` ese conjunto es un clique, luego es 4-modular. Por tanto el
+único caso difícil tiene un core lineal de defectos con grado mínimo polilogarítmico. Sin embargo,
+21 copias permiten diluir cualquier grafo dentro de ese régimen, así que la rama difícil sigue
+siendo equivalente al teorema `M₄` general.
+
+**Frente actual.** El soporte final debe elegirse conjuntamente dentro del host todo-par de
+Gallai, borrando toda la cola para evitar la self-layer. Un censo exhaustivo hasta orden 7 descartó
+dos restricciones tentadoras: cortes Gallai adicionales y colas completamente emparejadas por
+trazas. La identidad de Fourier conjunta sí sobrevive: tiene término principal `(5/4)^n` para
+`z=1`, y una suma de error menor que la mitad forzaría una salida de tamaño `>0.058n`. Falta una
+dicotomía entre error Fourier pequeño y estructura inducida por un carácter grande.
 
 En paralelo, pero como objetivo independiente, `extend_rge7.py` intenta encontrar un grafo en
 `R_{≥7}(30)` y mejorar `N_{≥7}≥30` a `N_{≥7}≥31`. Sería un resultado computacional publicable,
@@ -406,6 +492,7 @@ Plan detallado y reglas de evidencia:
 
 ```
 documentos/
+  extraccion_lema_2_5_FK.md        ★ estructura exacta FK, dilución y frente Fourier (ES)
   writeup_crossover_attack_EN.md      ← ★ Nota formal (EN) para circular; afirmaciones
                                          etiquetadas Probado / Reducción / Abierto / Condicional
   demostraciones_paso_a_paso.md      ★ cada demostración desarrollada línea por línea (ES)
@@ -430,7 +517,6 @@ codigo/
   frontier_to30.py           Frontera de valores f(n) (resumible)
 
   modular_ladder.py          Escalera modular M_q (con verificación de la solución del ILP)
-  modular_fixed.py           compute_Mq_safe + test del núcleo de L1a (absorción)
   redo_ladder.py             Reproceso de toda la escalera con el solver verificado
   exact_Mq_structured.py     M_q EXACTO por fórmula en cliques disjuntas (salta el ILP)
   minimize_m4.py             Búsqueda adversarial que intenta destruir M₄
@@ -449,6 +535,9 @@ codigo/
   ramsey_closes.py           el conteo de K₄ vía R(4,t)=O(t³)
   tower_calculation.py       la cuenta de la torre 2-ádica y su umbral
   route5_pair_reduction.py   ruta 5: mod 4 = dos condiciones mod 2 sobre pares
+  fk_core_m4.py              barrido fiel a núcleos FK (centro universal + cap 10/171)
+  all_even_joint_attack.py   censo exhaustivo de hosts todo-par y borrado total
+  joint_fourier.py           identidad Fourier conjunta + umbral entrópico 0.058616
   resultados_funsearch/      Todos los datos (JSON + logs)
 ```
 
@@ -471,6 +560,8 @@ python expansion_mod4.py           # rama expansión mod 4
 python averaging_proof.py          # identidad de promediado (Σ = 4·K₄)
 python ramsey_closes.py            # el conteo de K₄ vía R(4,t)=O(t³)
 python tower_calculation.py        # la cuenta de la torre y su umbral
+python all_even_joint_attack.py --max-n 7  # censo exhaustivo todo-par
+python joint_fourier.py            # valida la identidad Fourier conjunta
 ```
 
 ---
@@ -507,7 +598,8 @@ python tower_calculation.py        # la cuenta de la torre y su umbral
 
 ## Limitaciones
 
-- **No se resuelve la conjetura.** Falta la rama `|L|` chico (§10), y el ascenso uniforme en `q`.
+- **No se resuelve la conjetura.** Falta controlar la rama de carácter Fourier grande en el
+  primer ascenso `2→4`, y después demostrar uniformidad en `q`.
 - **La suite computacional verifica identidades y modelos, no teoremas universales por sí sola.**
   Las afirmaciones matemáticas deben apoyarse en una demostración independiente del solver.
 - El programa daría `f(n) ≥ n^{Θ(1/log log n)}`, no el `√n` del MD fuerte, y con **umbral

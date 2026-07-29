@@ -144,8 +144,12 @@ IA en agradecimientos, estilo Alexeev–Mixon 2025.
 **Decisión tomada: lo intentamos nosotros primero.** No contactar a Ferber, Krivelevich ni a
 nadie externo por ahora — el writeup queda listo pero en el cajón hasta que yo lo diga.
 
-1. **Rama |L| chica**: elegir conjuntamente núcleo y absorbedor dentro de los clusters
-   casi-gemelos de FK. El lema más fuerte con `P` fijado tiene un contraejemplo candidato.
+1. **Teorema mod 4 conectado**: la extracción de FK da núcleos con centro universal y cap
+   `10/171`, pero una reducción exacta con 21 copias muestra que esa familia contiene el problema
+   `M₄` general salvo constantes. La baja degeneración ya está cerrada; en el core restante hay que
+   elegir conjuntamente el soporte final dentro del host todo-par de Gallai y borrar toda la cola.
+   El corte dual de trazas no da una recursión: puede dejar una cola arbitraria. No volver a tratar
+   la rama FK ni el certificado de núcleo fijo como subproblemas asintóticamente más fáciles.
 2. **Búsqueda `N_{≥7}≥31`**: extender la muestra pública de grafos de orden 29 mediante cortes
    incrementales. Es un objetivo computacional independiente de resolver #82.
 3. **Uniformidad `q→2q`**: sólo después de cerrar el nivel 2→4 en la rama |L| chica.

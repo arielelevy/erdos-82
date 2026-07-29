@@ -12,3 +12,15 @@ trial ratio  |W| | soloP       completo     |R|
     3    12  120 | feasible    feasible       5
     4     9   90 | feasible    feasible       7
     4    12  120 | feasible    feasible       8
+    5     9   90 | feasible    feasible       9
+    5    12  120 | feasible    feasible       8
+    6     9   90 | feasible    feasible       8
+    6    12  120 | feasible    feasible      10
+    7     9   90 | feasible    feasible       7
+    7    12  120 | feasible    feasible       7
+
+ratio  9, soloP   : feasible=8/8, infeasible=0/8
+ratio  9, completo: feasible=8/8, infeasible=0/8
+ratio 12, soloP   : feasible=8/8, infeasible=0/8
+ratio 12, completo: feasible=8/8, infeasible=0/8
+Resultado finito exacto; no implica por si solo una cota uniforme en |P|.

@@ -108,5 +108,71 @@
     "completo": "feasible",
     "R_soloP": 52,
     "R_completo": 8
+  },
+  {
+    "P": 10,
+    "trial": 5,
+    "ratio": 9,
+    "W": 90,
+    "n_host": 130,
+    "soloP": "feasible",
+    "completo": "feasible",
+    "R_soloP": 2,
+    "R_completo": 9
+  },
+  {
+    "P": 10,
+    "trial": 5,
+    "ratio": 12,
+    "W": 120,
+    "n_host": 130,
+    "soloP": "feasible",
+    "completo": "feasible",
+    "R_soloP": 3,
+    "R_completo": 8
+  },
+  {
+    "P": 10,
+    "trial": 6,
+    "ratio": 9,
+    "W": 90,
+    "n_host": 130,
+    "soloP": "feasible",
+    "completo": "feasible",
+    "R_soloP": 12,
+    "R_completo": 8
+  },
+  {
+    "P": 10,
+    "trial": 6,
+    "ratio": 12,
+    "W": 120,
+    "n_host": 130,
+    "soloP": "feasible",
+    "completo": "feasible",
+    "R_soloP": 15,
+    "R_completo": 10
+  },
+  {
+    "P": 10,
+    "trial": 7,
+    "ratio": 9,
+    "W": 90,
+    "n_host": 130,
+    "soloP": "feasible",
+    "completo": "feasible",
+    "R_soloP": 6,
+    "R_completo": 7
+  },
+  {
+    "P": 10,
+    "trial": 7,
+    "ratio": 12,
+    "W": 120,
+    "n_host": 130,
+    "soloP": "feasible",
+    "completo": "feasible",
+    "R_soloP": 6,
+    "R_completo": 7
   }
 ]

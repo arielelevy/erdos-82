@@ -1,12 +1,9 @@
 """
 near_twin.py — Hueco (i): extender Prop C de gemelos EXACTOS a CASI-gemelos.
 
-Motivacion: el Lema 2.5 de FK, en la rama |L| pequeño, produce clusters U_i que son disjuntos
-Y SIN ARISTAS entre si, con vecindarios casi identicos dentro de cada cluster. Entonces:
-  - cluster casi-independiente -> grados 0 ≡ 0 (mod 4), gratis
-  - cluster casi-clique de tamano s -> tomar k ≡ 1 (mod 4) da grados k-1 ≡ 0 (mod 4), pierde <=3
-Aca testeamos el caso realista: blow-ups CON RUIDO (= casi-blow-up), midiendo si Gallai mod 4
-sigue dando Omega(n) y cuanto cuesta el ruido.
+Este experimento mide la robustez de la reduccion por multiplicidad en blow-ups CON RUIDO. No
+modela directamente el Lema 2.5 de FK: la fuente primaria produce bloques anticompletos U_i con
+nucleos densos R_i, pero no una particion en clases de gemelos.
 """
 import numpy as np
 import pulp
@@ -47,7 +44,7 @@ def gallai_mod4(G, tlim=30.0):
 
 if __name__ == "__main__":
     rng = np.random.default_rng(0)
-    print("Gallai mod 4 en blow-ups CON RUIDO (casi-gemelos = rama |L| pequeno de FK)")
+    print("Gallai mod 4 en blow-ups CON RUIDO (familia sintetica)")
     print()
     print(f"{'|V(H)|':>7} {'t':>2} {'N':>4} {'ruido':>6} | {'|U| (≡0 mod4)':>14} {'|U|/N':>7}")
     print("-" * 54)
@@ -60,4 +57,4 @@ if __name__ == "__main__":
             print(f"{m:>7} {t:>2} {N:>4} {flips:>6} | {s:>14} {s/N:>7.2f}", flush=True)
     print()
     print("Si |U|/N se mantiene alto al crecer el ruido => Prop C es ROBUSTA a casi-gemelos")
-    print("y la rama |L| pequeno de FK queda cubierta (modulo el analisis cuantitativo).")
+    print("y la reduccion por multiplicidad es robusta en esta familia; no cierra por si sola FK.")

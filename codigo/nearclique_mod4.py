@@ -1,5 +1,5 @@
 """
-nearclique_mod4.py — Gallai mod 4 en CASI-CLIQUES (el tipo de cluster del Lema 2.5 de FK).
+nearclique_mod4.py — Gallai mod 4 en una familia amplia de CASI-CLIQUES sinteticos.
 
 Pregunta: ¿todo casi-clique tiene un subconjunto de tamano Omega(s) con todos los grados
 ≡ 0 (mod 4)?  Si si, el hueco de la rama |L| chico es de DEMOSTRACION; si no, la rama esta
@@ -12,8 +12,8 @@ CUATRO SESGOS QUE HUBO QUE ELIMINAR (cada version del test revelo el de la anter
  2. CLIQUE ESCONDIDO: con C-grados uniformes en [0,cap], una fraccion 1/cap de vertices tiene
     C-grado 0; esos forman un clique en G, y un clique de orden k ≡ 1 (mod 4) resuelve mod 4
     gratis. -> los C-grados deben ser >= 1.
- 3. CAP FIJO: con cap constante, al crecer s el complemento queda mas disperso que el regimen
-    de FK (donde Delta_C ≈ 0.15 s CRECE con s), y los cliques se vuelven grandes.
+ 3. CAP FIJO: con cap constante, al crecer s el complemento queda mas disperso que la familia
+     sintetica elegida para este test, donde Delta_C ≈ 0.15 s crece con s.
     -> cap debe ESCALAR: cap = 0.15 s.
  4. PISO INVALIDO: devolver 0 cuando el ILP no verifica nada confunde fallo del solver con
     decaimiento real. -> usar piso valido (conjunto independiente, y la cota del clique).
@@ -28,7 +28,7 @@ import pulp
 
 def near_clique(s, comp_frac, rng):
     """
-    Casi-clique fiel a FK: complemento con grados VARIADOS en [1, cap], cap = comp_frac*s.
+    Casi-clique sintetico: complemento con grados VARIADOS en [1, cap].
     Sin vertices de C-grado 0 (evita el clique escondido) y con cap escalando con s.
     """
     cap = max(2, int(round(comp_frac * s)))
@@ -103,7 +103,7 @@ def gallai_mod4(G, tlim, floor):
 
 if __name__ == "__main__":
     rng = np.random.default_rng(0)
-    print("Gallai mod 4 en casi-cliques fieles a FK (C-grados en [1, 0.15s], cap escala con s)")
+    print("Gallai mod 4 en casi-cliques sinteticos (C-grados en [1, 0.15s])")
     print("Columna clave: |U| vs el piso del clique. Si |U| ≈ piso, el ILP no halla nada")
     print("mejor que un clique y el test no decide la pregunta.")
     print()

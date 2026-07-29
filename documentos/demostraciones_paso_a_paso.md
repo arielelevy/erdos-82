@@ -292,8 +292,11 @@ Las proposiciones algebraicas anteriores tienen demostración. Lo que **falta** 
 
 Para llevar la Proposición 5.3 (blow-ups **exactos**) al caso general hay que tratar la
 **rama `|L|` chico** de la arquitectura de Ferber–Krivelevich, donde
-`L(G;β) = {v : ∃u∼v, |N(u)∖N(v)| ≥ β|N(u)∪N(v)|}`. Ahí FK obtiene clusters `U_i` disjuntos y
-sin aristas entre sí, cada uno un **casi-clique**, y aplica su Lema 2.1 (`f_o ≥ Δ/2`) a cada uno.
+`L(G;β) = {v : ∃u∼v, |N(u)∖N(v)| ≥ β|N(u)∪N(v)|}`. La lectura de la fuente primaria distingue
+dos objetos: bloques `U_i` disjuntos y sin aristas entre sí que cubren al menos `n/14`, y núcleos
+`R_i⊆U_i` con centro universal. Los `U_i` no son casi-cliques. Se tiene
+`|U_i|≤39|R_i|/20`, `Σ|R_i|≥10n/273` y la cota derivada
+`Δ(complemento(G[R_i]))<(10/171)(|R_i|-1)`. FK aplica su Lema 2.1 (`f_o ≥ Δ/2`) a cada `U_i`.
 
 **El problema:** la demostración del Lema 2.1 de FK aplica **Gallai al vecindario** de un
 vértice de grado máximo. Su análogo mod 4 requeriría **Gallai mod 4** — que es exactamente el
@@ -303,13 +306,13 @@ enunciado que se quiere probar. **Circularidad.**
 
 | ruta | falla porque |
 |---|---|
-| Descartar los pares defectuosos | el ruido dentro de un cluster de FK es **proporcional** (`Θ(βnd)` aristas), no `O(1)`; descartar cuesta `≫ n` |
-| Extraer un clique del cluster | un casi-clique al que le falta una **fracción fija** de aristas no tiene clique proporcional: `ω/s = 0.60, 0.50, 0.35, 0.21` para `s = 20,40,80,160` (10% faltante) |
-| Pasar al complemento (grado máx `≤ 3βs ≈ 0.15s`) y tomar independiente | da solo `O(1)` vértices |
+| Descartar los pares defectuosos | el ruido permitido en un núcleo sigue siendo proporcional, no `O(1)`; descartar puede costar masa lineal |
+| Extraer un clique del núcleo | densidad constante no fuerza un clique proporcional |
+| Pasar al complemento (`Δ<10s/171`) y tomar independiente | la cota trivial sigue dando sólo `O(1)` vértices |
 | Esperar que la rama sea vacía en el régimen Ramsey | **se activa**: `|L(G;1/20)|/n = 0` para `K₃₀` (vs `1` para `K₁₂`, Paley y aleatorios de todo tamaño), o sea se dispara para hosts de cliques de orden `> 1/β = 20` |
 
 La ironía útil: para cliques **exactos** la construcción explícita sí funciona (quedarse con
-`k ≡ 1 mod 4` da fracción `0.62`–`1.00` medida) — y es precisamente lo que los clusters no son.
+`k ≡ 1 mod 4` da fracción `0.62`–`1.00` medida), pero los nucleos FK no tienen por que ser cliques.
 
 ### 9.3 Estado de la rama de expansión (`|L|` grande)
 

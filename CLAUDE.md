@@ -38,6 +38,33 @@ Dyson–McKay prueban `N_{≥5}=17`, `N_{≥6}≥21`, `N_{≥7}≥30`. Como
 `21≤n≤29`. Los grafos locales con `F(G)=6` en `n=21,22,23` sólo son testigos de cota
 superior. Nunca inferir un valor exacto de `f(n)` únicamente desde un valor de `F(G)`.
 
+**Referencia exacta (verificada 2026-07-31 en el PDF, no en resúmenes automáticos)**:
+Dyson & McKay, *Ramsey numbers for regular induced subgraphs*, arXiv:2604.08215v2, 9 may 2026.
+`R_{≥k}(n)` = grafos de orden n sin inducido regular de orden ≥ k; `N_{≥k} = min{n : R_{≥k}(n)=∅}`;
+`f(n) = max{k : n ≥ N_{≥k}} = min_G F(G)`. Sus preguntas son Q1 `f(n)/log n → ∞?` y
+Q2 `f(n) − t(n) → ∞?`, ambas abiertas.
+- **Teorema 1.1: `N_{≥k} ≥ (9/163)k²`** para k grande. Le saca el log a Alon–Krivelevich–Sudakov
+  (`Ω(k²/log^{3/2}k)`), que mejoraba `k^{2−o(1)}` de Bollobás. **⟹ `f(n) ≤ √(163n/9) = 4.26√n`**,
+  cota superior limpia con constante explícita; supera el `f(n) < n^{1/2+ε}` no publicado de
+  Bollobás. Metida en el presupuesto de §4 **fuerza `C ≥ 2`**, y `C=2` da exactamente `Θ(√n)`:
+  la ruta del cruce, si funciona, no tiene holgura. Nadie puede probar `C ≤ 1.9` uniforme.
+- **Teorema 1.2**: `N₅ = 21`, `N_{≥5} = 17`, `N₆ ≥ 28`, `N_{≥6} ≥ 21`, `N₇ ≥ 71`, `N_{≥7} ≥ 30`.
+- Las construcciones extremales son **no constructivas, vía grafo aleatorio heterogéneo**; DM
+  dicen que no conocen cotas casi cuadráticas constructivas. Heterogéneo = **grados desparramados**,
+  el opuesto de pocas clases de grado (ver §4, C*).
+- En G(n,½) el tamaño típico del mayor inducido regular es `Θ(n^{2/3})`.
+
+⚠ La página de UCSD (`erdos/newproblems/RegularInducedSubgraphs.html`) es el registro **pre-2026**
+y contradice a DM en dos valores: da `f(16)=5` y `f(17)=6` (comunicación personal vieja de McKay),
+contra `f(16)=4` y `f(17)=5`. Coincide en n=5,7, así que la convención es la misma y la
+discrepancia es real. **Prevalece DM 2026**, que es el cómputo exhaustivo de McKay mismo.
+
+**Bukh–Sudakov NO obstruye la ruta** (chequeado 2026-07-31): Bukh–Sudakov dan que todo grafo
+C-Ramsey tiene un inducido con `Ω(N^{1/2})` grados **distintos**, mejorado a `Ω(N^{2/3})` y
+ajustado por Jenssen–Keevash–Long–Yepremyan (arXiv:1910.01361), más "`N > (k−1)(n−1)` ⟹ homogéneo
+de orden n **o** inducido con k grados distintos". Todos hablan de **muchos** grados distintos; que
+un inducido tenga muchos no dice nada sobre que otro tenga uno solo. Conviven.
+
 ### 2. El marco del cruce modular: la refutación estaba SOBREGIRADA (revisado 2026-07-31)
 `M_q(G)` = mayor subgrafo inducido con todos los grados ≡ mismo valor mod q.
 - **Criterio terminal** (demostrado, SOBREVIVE): U q-modular con |U| ≤ q ⟹ G[U] regular.

@@ -38,35 +38,79 @@ Dyson–McKay prueban `N_{≥5}=17`, `N_{≥6}≥21`, `N_{≥7}≥30`. Como
 `21≤n≤29`. Los grafos locales con `F(G)=6` en `n=21,22,23` sólo son testigos de cota
 superior. Nunca inferir un valor exacto de `f(n)` únicamente desde un valor de `F(G)`.
 
-### 2. ⚠ El marco del cruce modular está REFUTADO (2026-07-30)
+### 2. El marco del cruce modular: la refutación estaba SOBREGIRADA (revisado 2026-07-31)
 `M_q(G)` = mayor subgrafo inducido con todos los grados ≡ mismo valor mod q.
 - **Criterio terminal** (demostrado, SOBREVIVE): U q-modular con |U| ≤ q ⟹ G[U] regular.
   Extendido a mano hasta |U| ≤ q+3.
-- **El corolario `F ≥ M_{q*}` es una IDENTIDAD, no una cota.** Prueba de una línea: el mayor
-  regular tiene grados iguales, luego es q-modular para TODO q, luego `M_q ≥ F` siempre;
-  entonces `q* ≥ F` y `M_{q*} = F` exactamente. Acotar `M_q` por abajo no dice nada de F.
-- **El cruce afilado `F ≥ min(q,M_q)` es FALSO.** Tres contraejemplos verificados. El que hay
-  que citar: n=14, grados 4¹²12², con `M₂=M₄=M₈=14=n` (pérdida cero, tres niveles diádicos)
-  y **F=7**.
+- **`F = M_{q*}` es una IDENTIDAD**, sí: el mayor regular tiene grados iguales, luego es
+  q-modular para TODO q, luego `M_q ≥ F` siempre; entonces `q* ≥ F` y `M_{q*} = F` exacto.
+  Verificado en 34.584 grafos, 0 fallas (`verify_crossover_identity.py`).
+- ⚠ **Pero la identidad NO es vacía, y decir "acotar M_q no dice nada de F" es falso.** La
+  minimalidad de `k*` regala información: `M_{2^{k*−1}} > 2^{k*−1}`. Hay **dos** cotas:
+
+      (B1)  F = M_{2^{k*}} ≥ n/s(2^{k*})                    cumulativa, decrece con k*
+      (B2)  F = M_{2^{k*}} ≥ M_{2^{k*−1}}/C > 2^{k*−1}/C    un RATIO en el cruce, crece con k*
+
+  La cota garantizada es `min_k max(B1,B2)`, alcanzada en el cruce. Antes se evaluaba sólo (B1)
+  en q=n y de ahí salía "no se sigue nada". **(B2) es la mitad que faltaba.**
+- **La distinción que lo decide todo**: (B2) pide una hipótesis de **cociente**
+  `M_{2q}(G) ≥ M_q(G)/C`, no una densidad absoluta. MD absoluta, aplicada al inducido sobre el
+  testigo de `M_q`, da el cociente sólo con pérdida `q/c`, o sea (B2) = O(1). Con C=2:
+  `M_{2^k} ≥ n/2^k` fuerza `2^{k*} ≥ √n`, y (B2) da `F > √n/4`. **La misma desigualdad en forma
+  absoluta da O(1) y en forma de cociente da √n.**
+- **El cruce afilado `F ≥ min(q,M_q)` sigue siendo FALSO**, pero falla por *exactamente* un
+  nivel de pérdida: el contraejemplo n=14, grados 4¹²12², `M₂=M₄=M₈=14=n`, `F=7` falla la forma
+  sin pérdida por el factor C=2 en el nivel 8→16, y **satisface** la forma con pérdida (B2).
 - `M_q` es monótona **sólo** cuando q|q'. No en general: ese mismo grafo tiene M₇=7, M₈=14.
-- Registro completo: `documentos/refutacion_marco_cruce_2026-07-30.md`.
-  Verificación independiente: `codigo/verify_crossover_identity.py` (34.584 grafos, 0 fallas).
+  En la escalera diádica sí es monótona: `M_{2^k}` es no creciente en k (0 fallas, exhaustivo
+  n ≤ 6 = 33.792 grafos). Y `M_q = F` para todo `q ≥ n`: el tope de la escalera *es* el teorema.
+- Registro previo (ahora parcialmente corregido):
+  `documentos/refutacion_marco_cruce_2026-07-30.md`.
 
 ### 3. La base ES un teorema
 **Gallai** da una partición en dos partes que inducen grados pares, luego `M₂(G)≥n/2`.
 Ferber–Krivelevich 2021 prueba el enunciado impar y aporta la arquitectura de dicotomía.
 Siguen siendo teoremas; lo que cayó es su utilidad *vía el cruce*.
 
-### 4. ⚠ Conjetura de Densidad Modular (MD) — ya no implica nada
-`M_q(G) ≥ c·n/q` para todo G y todo q. Su caso q=2 es Gallai con c=1.
-- **REFUTADO**: "implica f(n)=Θ(√n)" y "cualquier decaimiento sub-exponencial alcanza".
-  Su consecuencia rigurosa, aplicada en q=n, es `F ≥ cn/n = c`, o sea `f(n) ≥ O(1)`.
-- En G(n,1/2) el perfil real es `M_q ~ max(e·n/q, n^{2/3})` y el q* verdadero es Θ(n^{2/3}),
-  no √n: metiendo el q* real en MD sale O(n^{1/3}) contra una verdad de n^{2/3}.
-- El presupuesto se invierte: pérdida polylog por nivel es inservible (da n^{1−A log₂log n}→0);
-  lo necesario es constante C < 2 − Θ(log log n/log n) hasta q~n. La cota O(√n) fuerza C ≥ √2,
-  **no** C ≥ 2.
-- Piso libre corregido: `max(ω,α) ≥ ½log₂ n`, no log₂ n.
+### 4. Conjetura de Densidad Modular (MD) y el presupuesto, CORREGIDO (2026-07-31)
+`M_q(G) ≥ c·n/q` para todo G y todo q. Su caso q=2 es Gallai con c=1. En forma **absoluta** no
+implica nada de F (§2); en forma de **cociente** implica `f ≥ √n/4`.
+
+**Presupuesto en forma cerrada** (pérdida uniforme por nivel `C = 2^x`, `N = log₂ n`):
+
+    log₂ f ≥ (N − x − x²)/(1+x)          no vacío ⟺ x < √N − ½
+
+Verificado contra F por fuerza bruta en 63 grafos (n=12,14,16) usando la peor pérdida por nivel
+de cada instancia: 0 violaciones, `max(pred/F) = 0.704`. Casos: x=0 → f≥n; x=½ (C=√2) → n^{2/3};
+x=1 (C=2) → √n/2. **Ésta es la fórmula del "diccionario" `f ≥ n^{1/(1+log₂C)}`, que NO estaba
+refutada** — es el caso atado de `f ≥ Θ(n^{1/(1+β)}·C*^{−β/(1+β)})`.
+
+⚠ Dos afirmaciones previas eran **falsas**, ambas por usar la fórmula sólo-cumulativa `n^{1−log₂C}`:
+- ~~"pérdida polylog por nivel es inservible"~~ → **polylog ALCANZA**, con margen enorme:
+  da `f ≥ n^{1/(1+A log₂log₂ n)} = 2^{Θ(log n/loglog n)}`, muy por encima de log n.
+- ~~"cualquier decaimiento sub-exponencial en q alcanza"~~ → **falso**. Clase correcta:
+  cuasi-polinomial, `M_q ≥ n/q^β` con `β = o(√log n)`. Umbral exacto por nivel: `C ≤ 2^{√(log₂n)}`.
+  Fallan `2^{(log n)^{0.9}}`, `n^{1/loglog n}`, `n^{0.1}`.
+- Constantes **invertidas**: `O(n^{2/3})` fuerza `C ≥ √2`; `O(√n)` forzaría `C ≥ 2`.
+- Piso libre: `max(ω,α) ≥ ½log₂ n`, no log₂ n. Y es frecuentemente **ajustado**:
+  `F = max(ω,α)` en 42.0% de los grafos de orden 6 (exhaustivo), 73.5% (n=7), 67.3% (n=8).
+
+**Mod 4 sola no vale nada — medido.** 98 grafos en n=14 y 98 en n=16 con todos los grados ≡ 0
+mod 4, luego `M₂ = M₄ = n` exacto (teorema mod 4 perfecto, pérdida 1 en dos niveles): `F` mínimo
+6, mediana 7–8, contra `max(ω,α) = 5,6`. En el minimizador de n=16 el perfil es `M₄=16, M₈=6=F`:
+**toda la pérdida se paga en el nivel del cruce, que mod 4 nunca toca.** Y la pérdida mod-4 que
+la escalera realmente necesita es `M₄(H) ≥ |H|/2^{(1−ε)√(log₂n)}`, cuasi-polinomialmente más
+débil que `|H|/polylog`. Bajar de `2^{√log n}` a polylog es esfuerzo desperdiciado.
+
+**★ El invariante nuevo: el gap del cruce.**
+
+    C*(n) = max_G max{ M_q(G)/F(G) : q diádico, q ≥ F(G)/2 }
+    f(n) ≥ Θ( n^{1/(1+β)} · C*^{−β/(1+β)} ),   y para β=1:  f(n) ≥ Θ( √(n/C*) )
+
+Es la extensión con pérdida del criterio terminal más allá de su ruptura en 1.75q — enunciado
+**local** sobre un conjunto modular, no un teorema de densidad. Con β=1, `C* = o(n/log²n)` ya
+resuelve #82; `C* = polylog` da `f ≥ √n/polylog`. Medido: C* plano en **2.3–2.7** para n=10..18,
+sin crecimiento detectado. Ahí se concentra toda la dificultad.
 
 ### 4bis. ★ El objetivo nuevo: W_q, testigo chico
 El criterio terminal consume sólo conjuntos de tamaño ≤ q+3 (rompe cerca de 1.75q), así que
@@ -238,11 +282,29 @@ nadie externo por ahora — el writeup queda listo pero en el cajón hasta que y
 Los pasos 1 y 3 apuntaban a maximizar `M₄` / `M_q`, que es el funcional equivocado (§2, §4bis).
 Un conjunto modular de tamaño lineal **no entra** en el criterio terminal. Orden nuevo:
 
-1. **★ Atacar `W_q`, no `M_q`.** Objetivo: para un solo `q = ω(log n)`, exhibir un conjunto
-   q-modular de tamaño en la ventana `[ω(log n), q+3]`. **Primera medición hecha (2026-07-31):
-   el terreno es bueno.** Ver §4ter.
-2. **NO seguir maximizando `M_q`.** Todo lo que era "mejorar la densidad modular" quedó sin
-   destino. Tampoco volver a la rama FK ni al certificado de núcleo fijo (dilución, ya medido).
+### ★★ Reescrito otra vez el 2026-07-31 — dos objetivos, ambos más débiles que lo que había
+
+**(P0) Medición decisiva, EN CURSO.** ¿`C*(n)` es acotado, polylog o polinomial? Los datos a
+n ≤ 18 no separan las tres: a n=16, `log₂n = 4`, `n^{2/3} = 6.3` y `F` medido `= 6`. Lo que lo
+resuelve: **minimizar `F` sobre grafos cuyos grados caen todos en una clase residual mod q con
+q ≥ F/2** (grados en progresión aritmética de diferencia q, así `M_q = n` por construcción), para
+n = 30..80, maximizando `n/F`. Si el mejor `n/F` crece como potencia de n, la ruta del cruce muere;
+si se queda polylog, (P1)+(P2) es una estrategia mucho más barata que el teorema mod 4.
+⚠ **Minimizar F invierte la dirección segura del ILP**: un ILP con timeout que halla un conjunto
+regular da cota **inferior** de F; para afirmar `F ≤ k` hace falta optimalidad certificada. Un
+timeout debe **descartar** el candidato, no aceptarlo. Es el fallo que produjo `min_M4 = 0` en n=28.
+
+**(P1)** Para un solo módulo `Q = polylog(n)`: todo grafo tiene un conjunto `Q`-modular de orden
+**estrictamente mayor que `Q`**. Es la pregunta `W_q` de §4bis **sin el cap `|U| ≤ q+3`** —
+relajación estricta: el cap existía sólo para mantener la pérdida en 1, y la pérdida puede ser
+polylog. Terreno ya validado en §4ter.
+
+**(P2)** Acotar `C*(n)`. Es lo mismo que extender el criterio terminal más allá de 1.75q con
+pérdida acotada. Local, elemental, computable.
+
+3. **NO seguir maximizando `M_q` como densidad**, ni bajar la pérdida mod-4 hacia polylog: el
+   umbral real es `2^{√log n}` y mod 4 sola no restringe F en absoluto (§4). Tampoco volver a la
+   rama FK ni al certificado de núcleo fijo (dilución auditada `CORRECT`).
 3. **Sub-pregunta abierta**: ¿puede `q*/F` ser super-constante? Déficits verificados 2, 0, 2.
    Necesita n ≥ 64 para verse; vía ILP sobre hosts de dos clases de grado.
 4. **`N_{≥7}≥31`** sigue vivo tal cual: es computacional e independiente de todo esto.

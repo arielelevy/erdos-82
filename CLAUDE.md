@@ -80,6 +80,37 @@ umbral apretado `e·n/q` de los de tamaño lineal), y **la barrera de dilución 
 no transfiere** (escala el funcional de tamaño lineal M₄ por 21; sobre W_q no dice nada).
 Problema de testigo chico, no de densidad.
 
+### 4ter. ✔ Primera medición de W_q hecha (2026-07-31): el terreno es bueno
+
+En la ventana terminal `|U| ≤ q` los grados inducidos viven en `[0, m−1] ⊆ [0, q−1]`, así que
+"todos ≡ igual mod q" fuerza grados **iguales**: ahí `W_q` cuenta subgrafos inducidos
+**regulares** de tamaño `≤ q`. Medido `P(G(m,½) regular)` partido por grado, exacto hasta m=7
+por enumeración de los `2^C(m,2)` y Monte Carlo arriba (`wq_first_moment.py`):
+
+- Los degenerados (d=0 independiente, d=m−1 clique) dominan **sólo hasta m ≤ 5**. Cociente
+  no-degenerado/degenerado: 0 (m=3), 6 (m=5), 85 (m=6), **465** (m=7), ~2.3e4 (m=8). Crece como
+  `2^{C(m,2)}·m^{-m/2}`; en el borde de Ramsey `m = 2log₂n` vale **10^199** a n=10⁶.
+- Luego `Z₀ = #independientes` (§ Fourier) y `min M₄ = max(ω,α)+O(1)` eran **artefactos de m ≤ 5**,
+  no evidencia de dominación degenerada. A m ≤ 5 un independiente es casi la única forma de ser
+  regular. La pregunta del paso 1 queda contestada: **no**.
+- El primer momento es **fiel**: `√m·(2/πm)^{m/2}` calibra contra los exactos dentro de 0.56–1.48
+  y su umbral `E=1` cae en `m* ~ n^{2/3}`, reproduciendo la verdad de KSSS para aleatorios.
+  `log₁₀E` = 27 (n=10³), 157 (10⁶), 400 (10⁹) en la ventana polylog.
+
+**Consecuencia**: no hay obstrucción de conteo al testigo chico. Todo clique y todo independiente
+ya es regular, así que **el enemigo tiene que ser un grafo de Ramsey** (`ω, α = O(log n)`), y #82
+se reduce a: ¿todo grafo C-Ramsey tiene un inducido regular de tamaño `ω(log n)`? Chequear antes
+de invertir: la literatura tipo **Bukh–Sudakov** fuerza inducidos con *muchos grados distintos* en
+grafos de Ramsey, que corta en contra; hay que ver si obstruye o sólo convive.
+
+**Techo computacional (transfiere a cualquier funcional)**: en todo el rango accesible
+`min M₄ = max(ω,α) + O(1)` — exactamente +0 en los exhaustivos (n=6: 32.768 grafos, min 3;
+n=7: 2.097.152, min 4) y +1 en recocido (n=14→6, 16→6, 18→7, 20→8, `M₄` exacto sin ILP).
+A `n ≤ 22` estas búsquedas miden Ramsey, no modularidad: **ninguna separa Θ(n) de Θ(log n)**.
+No repetir búsquedas de minimización a esa escala. Código: `min_m4_exact.py`.
+Ojo: `min_m4_n28.json` (viejo, vía ILP con límite) reporta `min_M4 = 0`, que es imposible —
+descartarlo; los de n=16 y n=20 sí coinciden con el cálculo exacto.
+
 ### 5. L1 afilado: "generalizar Gallai a mod 4"
 Leyendo la prueba real de FK, sus dos motores son **el Teorema de Gallai** (partición en dos
 partes ambas de grados pares; hecho de álgebra lineal F₂) y el **truco de paridad aleatoria**
@@ -186,7 +217,14 @@ nadie externo por ahora — el writeup queda listo pero en el cajón hasta que y
 
 1. **Teorema mod 4 conectado**: la extracción de FK da núcleos con centro universal y cap
    `10/171`, pero una reducción exacta con 21 copias muestra que esa familia contiene el problema
-   `M₄` general salvo constantes. La baja degeneración ya está cerrada; en el core restante hay que
+   `M₄` general salvo constantes. *(Auditada 2026-07-31: `CORRECT`, 116 instancias, 0 fallas. Tres
+   arreglos: el umbral real es **20, no 21** — lo que aprieta es `L`, el cap sólo pide 18; `20n+3`
+   es falso en n=1, usar `s − max(0,n−2)`; y §5.2 no instancia el Sublema concentrado porque
+   `δ(D*) = 0` — se repara con 9 copias sin `z` más la reducción por core primal. Bonus de dos
+   líneas: `M₄(J ∨ K₁) − M₄(J) ∈ {0,1}` en los 33.864 grafos de orden 3–6, luego "vértice
+   universal" es hipótesis **gratis**, y el análogo mod 4 del Lema 2.1 de FK anclado en `Δ`
+   también es equivalente al teorema general — otra salida cerrada.)*
+   La baja degeneración ya está cerrada; en el core restante hay que
    elegir conjuntamente el soporte final dentro del host todo-par de Gallai y borrar toda la cola.
    El corte dual de trazas no da una recursión: puede dejar una cola arbitraria. No volver a tratar
    la rama FK ni el certificado de núcleo fijo como subproblemas asintóticamente más fáciles.
@@ -201,10 +239,8 @@ Los pasos 1 y 3 apuntaban a maximizar `M₄` / `M_q`, que es el funcional equivo
 Un conjunto modular de tamaño lineal **no entra** en el criterio terminal. Orden nuevo:
 
 1. **★ Atacar `W_q`, no `M_q`.** Objetivo: para un solo `q = ω(log n)`, exhibir un conjunto
-   q-modular de tamaño en la ventana `[ω(log n), q+3]`. Primera medición: ¿el primer momento es
-   fiel a esa escala, o el conteo vuelve a estar dominado por cliques y conjuntos independientes
-   (como mod 4, donde Z₀ = #independientes)? Si está dominado por degenerados entonces
-   `W_q ≈ max(ω,α)` y no le ganamos a Ramsey; si no, el terreno es bueno.
+   q-modular de tamaño en la ventana `[ω(log n), q+3]`. **Primera medición hecha (2026-07-31):
+   el terreno es bueno.** Ver §4ter.
 2. **NO seguir maximizando `M_q`.** Todo lo que era "mejorar la densidad modular" quedó sin
    destino. Tampoco volver a la rama FK ni al certificado de núcleo fijo (dilución, ya medido).
 3. **Sub-pregunta abierta**: ¿puede `q*/F` ser super-constante? Déficits verificados 2, 0, 2.

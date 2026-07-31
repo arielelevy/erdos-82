@@ -1,0 +1,64 @@
+M_4 exacto por fuerza bruta vectorizada, sin ILP. modo=recocido n=14
+  reinicio 0: arranque M_4=7 (M_4/n=0.500) p=0.70
+    paso 4: min local M_4=6 (M_4/n=0.429)
+  reinicio 0 cerrado: M_4=6 ratio=0.429 piso=max(6,3)=6 igual_al_piso=True
+  reinicio 1: arranque M_4=7 (M_4/n=0.500) p=0.37
+    paso 21: min local M_4=6 (M_4/n=0.429)
+  reinicio 1 cerrado: M_4=6 ratio=0.429 piso=max(4,5)=5 igual_al_piso=False
+  reinicio 2: arranque M_4=7 (M_4/n=0.500) p=0.47
+    paso 4: min local M_4=6 (M_4/n=0.429)
+  reinicio 2 cerrado: M_4=6 ratio=0.429 piso=max(5,5)=5 igual_al_piso=False
+  reinicio 3: arranque M_4=7 (M_4/n=0.500) p=0.58
+    paso 21: min local M_4=6 (M_4/n=0.429)
+  reinicio 3 cerrado: M_4=6 ratio=0.429 piso=max(5,4)=5 igual_al_piso=False
+guardado en resultados_funsearch/min_m4_exact_recocido_n14.json
+M_4 exacto por fuerza bruta vectorizada, sin ILP. modo=recocido n=16
+  reinicio 0: arranque M_4=10 (M_4/n=0.625) p=0.70
+    paso 2: min local M_4=9 (M_4/n=0.562)
+    paso 7: min local M_4=8 (M_4/n=0.500)
+    paso 26: min local M_4=7 (M_4/n=0.438)
+    paso 134: min local M_4=6 (M_4/n=0.375)
+  reinicio 0 cerrado: M_4=6 ratio=0.375 piso=max(5,5)=5 igual_al_piso=False
+  reinicio 1: arranque M_4=8 (M_4/n=0.500) p=0.46
+    paso 10: min local M_4=7 (M_4/n=0.438)
+    paso 105: min local M_4=6 (M_4/n=0.375)
+  reinicio 1 cerrado: M_4=6 ratio=0.375 piso=max(5,5)=5 igual_al_piso=False
+  reinicio 2: arranque M_4=8 (M_4/n=0.500) p=0.46
+    paso 24: min local M_4=7 (M_4/n=0.438)
+    paso 127: min local M_4=6 (M_4/n=0.375)
+  reinicio 2 cerrado: M_4=6 ratio=0.375 piso=max(5,5)=5 igual_al_piso=False
+  reinicio 3: arranque M_4=8 (M_4/n=0.500) p=0.57
+    paso 3: min local M_4=7 (M_4/n=0.438)
+    paso 107: min local M_4=6 (M_4/n=0.375)
+  reinicio 3 cerrado: M_4=6 ratio=0.375 piso=max(5,5)=5 igual_al_piso=False
+guardado en resultados_funsearch/min_m4_exact_recocido_n16.json
+M_4 exacto por fuerza bruta vectorizada, sin ILP. modo=recocido n=18
+  reinicio 0: arranque M_4=10 (M_4/n=0.556) p=0.70
+    paso 6: min local M_4=9 (M_4/n=0.500)
+    paso 20: min local M_4=8 (M_4/n=0.444)
+    paso 227: min local M_4=7 (M_4/n=0.389)
+  reinicio 0 cerrado: M_4=7 ratio=0.389 piso=max(6,5)=6 igual_al_piso=False
+  reinicio 1: arranque M_4=10 (M_4/n=0.556) p=0.60
+    paso 0: min local M_4=9 (M_4/n=0.500)
+    paso 29: min local M_4=8 (M_4/n=0.444)
+    paso 62: min local M_4=7 (M_4/n=0.389)
+  reinicio 1 cerrado: M_4=7 ratio=0.389 piso=max(5,6)=6 igual_al_piso=False
+  reinicio 2: arranque M_4=9 (M_4/n=0.500) p=0.39
+    paso 23: min local M_4=8 (M_4/n=0.444)
+    paso 580: min local M_4=7 (M_4/n=0.389)
+  reinicio 2 cerrado: M_4=7 ratio=0.389 piso=max(6,6)=6 igual_al_piso=False
+  reinicio 3: arranque M_4=10 (M_4/n=0.556) p=0.60
+    paso 1: min local M_4=8 (M_4/n=0.444)
+    paso 310: min local M_4=7 (M_4/n=0.389)
+  reinicio 3 cerrado: M_4=7 ratio=0.389 piso=max(5,6)=6 igual_al_piso=False
+guardado en resultados_funsearch/min_m4_exact_recocido_n18.json
+M_4 exacto por fuerza bruta vectorizada, sin ILP. modo=recocido n=20
+  reinicio 0: arranque M_4=9 (M_4/n=0.450) p=0.70
+    paso 52: min local M_4=8 (M_4/n=0.400)
+  reinicio 0 cerrado: M_4=8 ratio=0.400 piso=max(7,5)=7 igual_al_piso=False
+  reinicio 1: arranque M_4=10 (M_4/n=0.500) p=0.45
+    paso 29: min local M_4=9 (M_4/n=0.450)
+    paso 143: min local M_4=8 (M_4/n=0.400)
+  reinicio 1 cerrado: M_4=8 ratio=0.400 piso=max(6,6)=6 igual_al_piso=False
+  reinicio 2: arranque M_4=10 (M_4/n=0.500) p=0.50
+    paso 66: min local M_4=8 (M_4/n=0.400)

@@ -1,0 +1,14 @@
+M_4 exacto por fuerza bruta vectorizada, sin ILP. modo=exhaustivo n=7
+exhaustivo: 2097152 grafos etiquetados de orden 7
+  200000/2097152  min=4  39s  eta=370s
+  400000/2097152  min=4  80s  eta=339s
+  600000/2097152  min=4  118s  eta=295s
+  800000/2097152  min=4  159s  eta=257s
+  1000000/2097152  min=4  204s  eta=224s
+  1200000/2097152  min=4  255s  eta=191s
+  1400000/2097152  min=4  292s  eta=146s
+  1600000/2097152  min=4  364s  eta=113s
+  1800000/2097152  min=4  451s  eta=75s
+  2000000/2097152  min=4  536s  eta=26s
+n=7: min M_4 = 4 (ratio 0.571); 40/40 minimizadores con M_4 = max(omega,alpha)
+guardado en resultados_funsearch/min_m4_exact_exhaustivo_n7.json

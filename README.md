@@ -1,5 +1,28 @@
 # Erdős Problem #82 — Búsqueda computacional y el ataque del cruce modular
 
+> ## ⚠ ERRATUM — 2026-07-30
+>
+> **El marco del cruce modular está refutado.** El mayor subgrafo inducido regular tiene los
+> grados *iguales*, luego es q-modular para **todo** q, luego `M_q(G) ≥ F(G)` siempre. De ahí
+> `q* ≥ F` y, con el criterio terminal, **`M_{q*} = F` exactamente**: el corolario es una
+> *identidad sin holgura*, no una cota inferior. Acotar `M_q` por abajo no dice nada sobre `F`.
+>
+> Quedan inválidas las secciones **2** (el corolario como herramienta), **4(b)** (`MD ⟹
+> f=Θ(√n)`), **5** (el umbral sub-exponencial), **12** y **13** (el diccionario
+> `f ≥ n^{1/(1+log₂C)}`). El cruce afilado `F ≥ min(q,M_q)` tiene tres contraejemplos
+> verificados; el más filoso es un grafo de 14 vértices con `M₂=M₄=M₈=14=n` —pérdida cero en
+> tres niveles diádicos— y `F=7`.
+>
+> **El objetivo que lo reemplaza:** `W_q = max{|U| : U q-modular, |U| ≤ q+3}`, con
+> `F ≥ min(W_q, q+1)`, y #82 ⟺ `W_q = ω(log n)` para un solo `q = ω(log n)`. Problema de
+> testigo chico, no de densidad.
+>
+> Registro completo: **`documentos/refutacion_marco_cruce_2026-07-30.md`**.
+> Verificación independiente: `codigo/verify_crossover_identity.py` (34.584 grafos, 0 fallas).
+>
+> Sigue en pie: criterio terminal, invariancia por complemento, Gallai y Ferber–Krivelevich
+> como teoremas, los valores chicos vía Dyson–McKay, y todo el aparato computacional.
+
 Trabajo sobre el **Problema #82 de Erdős** (Erdős–Fajtlowicz–Staton, ~1980), abierto desde
 hace ~70 años.
 

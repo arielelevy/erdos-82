@@ -1,0 +1,20 @@
+{
+ "parametros": {
+  "exh_n": 6,
+  "rand_n": [
+   8,
+   10,
+   12,
+   14
+  ],
+  "rand_reps": 60,
+  "seed": 82,
+  "out": "resultados_funsearch/verify_crossover_identity.json"
+ },
+ "segundos": 28.7,
+ "resumen": {
+  "fallas_totales": [],
+  "cruce_afilado_violaciones": [],
+  "grafos_testeados": 34584
+ }
+}

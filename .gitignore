@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .claude/
 codigo/datos/
+
+# logs y PIDs de corridas en background
+*.pid
+*.err.log

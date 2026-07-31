@@ -1,0 +1,24 @@
+=== exhaustivo n<=6 ===
+  n=3: 8 grafos etiquetados, fallas acumuladas=0, violaciones cruce afilado=0
+  n=4: 64 grafos etiquetados, fallas acumuladas=0, violaciones cruce afilado=0
+  n=5: 1024 grafos etiquetados, fallas acumuladas=0, violaciones cruce afilado=0
+  n=6: 32768 grafos etiquetados, fallas acumuladas=0, violaciones cruce afilado=0
+
+=== aleatorios ===
+  n=8: fallas=0, violaciones cruce afilado=0
+  n=10: fallas=0, violaciones cruce afilado=0
+  n=12: fallas=0, violaciones cruce afilado=0
+  n=14: fallas=0, violaciones cruce afilado=0
+
+=== hosts de dos clases de grado (la forma de los contraejemplos) ===
+  n=14 grados (1,8): fallas=0, violaciones=0
+  n=14 grados (4,12): fallas=0, violaciones=0
+  n=16 grados (4,13): fallas=0, violaciones=0
+  n=14 grados (2,9): fallas=0, violaciones=0
+  n=16 grados (3,11): fallas=0, violaciones=0
+
+grafos testeados: 34584
+FALLAS de (1)(2)(3) [M_q>=F, q*>=F, M_q*=F]: 0
+VIOLACIONES del cruce afilado F>=min(q,M_q): 0
+
+guardado en resultados_funsearch/verify_crossover_identity.json  (28.7 s)

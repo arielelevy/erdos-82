@@ -1,0 +1,122 @@
+=== (a) corank(A+D) sobre F_2 ===
+familia            n   muestras  corank: min  mediana  max   frac(corank=1)  frac(corank>=3)
+aleatorio p=1/2        8       141      1        1     4          0.603           0.057
+aleatorio p=1/2       12       188      1        2     4          0.452           0.186
+aleatorio p=1/2       16       200      1        2     4          0.495           0.150
+aleatorio p=1/2       24       200      1        2     4          0.385           0.150
+aleatorio p=1/2       32       200      1        2     5          0.360           0.195
+aleatorio p=1/2       48       200      1        2     4          0.430           0.155
+aleatorio p=1/2       64       200      1        2     5          0.400           0.160
+aleatorio p=1/2       96       200      1        2     5          0.455           0.150
+aleatorio p=1/2      128       200      1        2     4          0.485           0.130
+aleatorio p=1/2      200       200      1        2     4          0.410           0.140
+aleatorio p=1/5        8        33      1        2     3          0.242           0.152
+aleatorio p=1/5       12        89      1        2     4          0.315           0.315
+aleatorio p=1/5       16       139      1        2     5          0.288           0.309
+aleatorio p=1/5       24       189      1        2     4          0.376           0.196
+aleatorio p=1/5       32       200      1        2     4          0.345           0.170
+aleatorio p=1/5       48       200      1        2     5          0.400           0.145
+aleatorio p=1/5       64       200      1        2     4          0.360           0.175
+aleatorio p=1/5       96       200      1        2     4          0.425           0.170
+aleatorio p=1/5      128       200      1        2     5          0.410           0.125
+aleatorio p=1/5      200       200      1        2     4          0.415           0.170
+aleatorio p=log n/n    8       118      1        1     4          0.568           0.051
+aleatorio p=log n/n   12       177      1        2     4          0.469           0.181
+aleatorio p=log n/n   16       198      1        2     5          0.429           0.207
+aleatorio p=log n/n   24       197      1        2     4          0.452           0.218
+aleatorio p=log n/n   32       200      1        2     4          0.450           0.155
+aleatorio p=log n/n   48       199      1        2     4          0.467           0.186
+aleatorio p=log n/n   64       200      1        2     5          0.430           0.150
+aleatorio p=log n/n   96       200      1        2     4          0.425           0.170
+aleatorio p=log n/n  128       200      1        2     4          0.455           0.135
+aleatorio p=log n/n  200       200      1        2     4          0.390           0.185
+
+familias estructuradas:
+  ciclo C_n      n=  8  corank=2
+  ciclo C_n      n= 12  corank=2
+  ciclo C_n      n= 16  corank=2
+  ciclo C_n      n= 24  corank=2
+  ciclo C_n      n= 32  corank=2
+  ciclo C_n      n= 48  corank=2
+  ciclo C_n      n= 64  corank=2
+  completo K_n   n=  8  corank=7
+  completo K_n   n= 12  corank=11
+  completo K_n   n= 16  corank=15
+  completo K_n   n= 24  corank=23
+  completo K_n   n= 32  corank=31
+  completo K_n   n= 48  corank=47
+  completo K_n   n= 64  corank=63
+  hipercubo Q_3   n=  8  corank=4
+  hipercubo Q_4   n= 16  corank=8
+  hipercubo Q_5   n= 32  corank=16
+  hipercubo Q_6   n= 64  corank=32
+  Paley 13       n= 13  corank=1
+  Paley 17       n= 17  corank=9
+  Paley 29       n= 29  corank=1
+  Paley 37       n= 37  corank=1
+  Paley 53       n= 53  corank=1
+
+=== (b) lift exhaustivo sobre el coset ===
+familia          n  dimK    2^k  lado_max  lift_max  malo_min  ok_frac  M_4
+aleatorio p=1/2    8     2 4              5         3 3           0.400    4
+aleatorio p=1/2    8     3 8              6         3 3           0.400    4
+aleatorio p=1/2    8     1 2              5         3 4           0.200    4
+aleatorio p=1/2    8     2 4              5         0 3           0.250    4
+aleatorio p=1/2    8     1 2              7         1 1           0.857    5
+aleatorio p=1/2    8     2 4              5         3 3           0.400    4
+aleatorio p=1/5    8     3 8              6         6 0           1.000    6
+aleatorio p=1/5    8     2 4              5         4 0           1.000    5
+aleatorio p=1/5    8     3 8              5         5 0           1.000    5
+aleatorio p=1/5    8     2 4              6         3 3           0.500    5
+aleatorio p=1/5    8     3 8              6         4 0           1.000    4
+aleatorio p=1/5    8     4 16             5         5 0           1.000    6
+aleatorio p=1/2   10     3 8              8         5 0           1.000    5
+aleatorio p=1/2   10     1 2              7         0 2           0.714    6
+aleatorio p=1/2   10     2 4              7         0 2           0.714    6
+aleatorio p=1/2   10     1 2              7         0 2           0.714    6
+aleatorio p=1/2   10     2 4              5         0 3           0.400    6
+aleatorio p=1/2   10     1 2              6         0 5           0.167    4
+aleatorio p=1/5   10     2 4              7         4 5           0.167    7
+aleatorio p=1/5   10     1 2              6         4 6           0.000    6
+aleatorio p=1/5   10     2 4              5         5 0           1.000    6
+aleatorio p=1/5   10     2 4              6         6 0           1.000    6
+aleatorio p=1/5   10     3 8              6         6 0           1.000    8
+aleatorio p=1/5   10     1 2              6         0 5           0.167    6
+aleatorio p=1/2   12     1 2              9         3 3           0.667    7
+aleatorio p=1/2   12     2 4              9         0 3           0.556    6
+aleatorio p=1/2   12     2 4              8         0 5           0.375    6
+aleatorio p=1/2   12     1 2              9         0 4           0.556    7
+aleatorio p=1/2   12     1 2              7         0 2           0.714    6
+aleatorio p=1/2   12     1 2              8         4 4           0.500    6
+aleatorio p=1/5   12     4 16            10         4 7           0.300    7
+aleatorio p=1/5   12     1 2              8         4 5           0.375    7
+aleatorio p=1/5   12     3 8              7         6 0           1.000    6
+aleatorio p=1/5   12     3 8              7         7 0           1.000    7
+aleatorio p=1/5   12     2 4              6         0 3           0.500    7
+aleatorio p=1/5   12     3 8              8         5 4           0.429    7
+aleatorio p=1/2   14     2 4              8         0 3           0.625    8
+aleatorio p=1/2   14     1 2              7         0 1           0.857    8
+aleatorio p=1/2   14     1 2              7         0 2           0.714    7
+aleatorio p=1/2   14     1 2              9         0 3           0.667    8
+aleatorio p=1/2   14     1 2              7         0 2           0.714    6
+aleatorio p=1/2   14     3 8             10         0 4           0.600    8
+aleatorio p=1/5   14     3 8              8         0 4           0.500    8
+aleatorio p=1/5   14     2 4              8         7 0           1.000    9
+aleatorio p=1/5   14     3 8              8         0 3           0.571    8
+aleatorio p=1/5   14     3 8             10         7 0           1.000    8
+aleatorio p=1/5   14     4 16             9         9 0           1.000    9
+aleatorio p=1/5   14     2 4             10         4 3           0.571   10
+aleatorio p=1/2   16     4 16            12         4 2           0.778    8
+aleatorio p=1/2   16     2 4              9         0 3           0.667    9
+aleatorio p=1/2   16     1 2              8         0 2           0.750    8
+aleatorio p=1/2   16     3 8             11         0 2           0.818    8
+aleatorio p=1/2   16     3 8             12         0 2           0.750    8
+aleatorio p=1/2   16     1 2              9         0 4           0.556    8
+aleatorio p=1/5   16     2 4              8         0 4           0.500    8
+aleatorio p=1/5   16     1 2             12         4 6           0.500    8
+aleatorio p=1/5   16     5 32            13         6 4           0.538    9
+aleatorio p=1/5   16     3 8             11         0 6           0.455    8
+aleatorio p=1/5   16     3 8             10         7 3           0.625    8
+aleatorio p=1/5   16     2 4             10         6 6           0.400   10
+
+guardado en resultados_funsearch/gallai_lift_corank.json  (9.6 s)

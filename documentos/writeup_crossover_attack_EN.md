@@ -1,5 +1,38 @@
 # A modular-lifting attack on Erdős #82, with a proved base and a localized open lemma
 
+> ## ⚠ ERRATUM — 2026-07-30. DO NOT CIRCULATE THIS NOTE AS IT STANDS.
+>
+> The central framing of this note is **refuted**. Since the largest regular induced
+> subgraph has all degrees *equal*, it is $q$-modular for **every** $q$, hence
+> $$M_q(G)\;\ge\;F(G)\qquad\text{for all }q.$$
+> Consequently $q^\*\ge F$ always, and combined with the terminal criterion,
+> $M_{q^\*}=F(G)$ **exactly**: Corollary 3.2 is an *identity with zero slack*, not a
+> lower-bound tool. Lower bounds on $M_q$ are compatible with any value of $F$ and
+> therefore constrain $F$ not at all.
+>
+> Specifically refuted, and to be deleted before any circulation:
+> §8 and §8bis (the dictionary $f(n)\ge n^{1/(1+\log_2 C)}$), §9(b) (MD $\Rightarrow
+> f=\Theta(\sqrt n)$), the $C\ge2$ / $C=\sqrt2$ calibrations, and §9(f) (MD-weak, "any
+> sub-exponential decay suffices"). The enabling step $F\ge\min(q,M_q)$ has three
+> exhaustively verified counterexamples; the sharpest is a 14-vertex graph with
+> $M_2=M_4=M_8=14=n$ — a *perfect* zero-loss modular theorem at three consecutive dyadic
+> levels — and $F=7$. Also: $M_q$ is monotone only along divisibility ($q\mid q'$), not in
+> general, so $\{q:M_q\le q\}$ is not upward closed. The free floor is
+> $\tfrac12\log_2 n$, not $\log_2 n$.
+>
+> **What replaces it.** The terminal criterion consumes only $q$-modular sets of size
+> $\le q+3$, so maximizing $|U|$ is counterproductive. The correct functional is
+> $W_q=\max\{|U|:U\ q\text{-modular},\ |U|\le q+3\}$, with $F\ge\min(W_q,q+1)$, and #82 is
+> equivalent to $W_q=\omega(\log n)$ for a single $q=\omega(\log n)$ — a small-witness
+> problem, not a density problem, and one the 21-copy dilution barrier does not cover.
+>
+> Full record, proofs and verified numbers: `refutacion_marco_cruce_2026-07-30.md`.
+> Independent verification: `codigo/verify_crossover_identity.py` (34 584 graphs, 0
+> failures of the identity; all three counterexamples confirmed).
+>
+> Sections that survive intact: §1, §2, the terminal criterion (Prop. 3.1), complement
+> invariance, Gallai / Ferber–Krivelevich as theorems, and the small-value table.
+
 *Working note for circulation. Prepared with AI-assisted analysis and computation
 (Ariel Levy, 2026). Claims are labeled **[Proved]**, **[Reduction]**, **[Open]**, or
 **[Conditional]**. The contribution is a reformulation with a proved base case and a single
@@ -144,7 +177,13 @@ consistent with L1a holding.
 difficulty as [FHK]'s random-host result. The value here is that it is now a single,
 named lemma with an identified tool, downstream of a proved base.
 
-## 8. Conditional consequence [Conditional]
+## 8. Conditional consequence [REFUTED 2026-07-30 — see erratum at top]
+
+> **This section is invalid.** It computes $q^\*$ as the crossing of the *assumed
+> lower-bound curve* with $q$, but $q^\*\ge F$ always and $M_{q^\*}=F$ identically, so the
+> crossing of the assumed curve is not $q^\*$. Counterexample to the enabling inequality
+> $F\ge\min(q,M_q)$: $n=14$, degrees $4^{12}12^2$, with $M_8=14>8$ and $F=7$.
+> Kept for the record only. See `refutacion_marco_cruce_2026-07-30.md` §3–§4.
 
 **Claim 8.1.** Suppose the per-level lift holds with a constant factor: from any
 $2^k$-modular set of size $m$ one can extract a $2^{k+1}$-modular subset of size $\ge m/C$
@@ -170,7 +209,19 @@ reported value is a valid lower bound on $M_q$ (possibly suboptimal, never an ov
 all figures here are of that kind. Settling constant-vs-growing needs larger extremal graphs
 (Gurobi-scale), which remains the main computational bottleneck.
 
-## 8bis. The loss constant $C$ determines the exponent — a quantitative reformulation
+## 8bis. The loss constant $C$ determines the exponent [REFUTED 2026-07-30]
+
+> **This section is invalid**, including the boxed dictionary and the whole calibration
+> table. In the only surviving framework the correct budget is $F\ge n/s(n)$, under which
+> polylog loss per level is *worthless* ($n^{1-A\log_2\log n}\to0$) and what is needed is a
+> constant $C<2-\Theta(\log\log n/\log n)$ held to $q\sim n$. The $O(\sqrt n)$ upper bound
+> forces $C\ge\sqrt2$, not $C\ge2$. For $G(n,1/2)$ the true profile is
+> $M_q\sim\max(en/q,n^{2/3})$ — no uniform $C$ describes it — and the true $q^\*=\Theta(n^{2/3})
+> \gg\sqrt n$, so plugging the true $q^\*$ into MD yields $O(n^{1/3})$ while this section
+> claims $\sqrt n$ and the truth is $n^{2/3}$: three different exponents.
+> See `refutacion_marco_cruce_2026-07-30.md` §4.
+
+
 
 Suppose the universal per-level inequality $M_{2q}(G)\ge M_q(G)/C$ holds for all graphs and
 all $q$ (this is the per-level lift; $q=2\to4$ is L1). Writing $\alpha=\log_2 C$, induction
@@ -224,7 +275,11 @@ residue class, so the classical and elementary Gallai bound suffices and gives t
 constant.) So MD is a genuine *generalization of a proved theorem*, and its base case holds with
 exactly the constant MD asks for — not a shot in the dark.
 
-**(b) It implies $f(n)=\Theta(\sqrt n)$, hence resolves #82.** The crossover
+**(b) It implies $f(n)=\Theta(\sqrt n)$, hence resolves #82.** — **REFUTED 2026-07-30.**
+The step below solves $cn/q=q$ for the crossing of the *assumed* curve and calls it $q^\*$;
+but $q^\*\ge F$ always, and for $G(n,1/2)$ the true $q^\*=\Theta(n^{2/3})\gg\sqrt{n}$, giving
+$cn/q^\*=O(n^{1/3})$ against a truth of $n^{2/3}$. MD as stated implies only $f(n)\ge O(1)$
+(apply it at $q=n$). Kept for the record. The crossover
 (Cor. 3.2) occurs where $cn/q=q$, i.e. $q^\*=\sqrt{cn}$, giving
 $$f(n)\ \ge\ M_{q^\*}\ =\ \frac{cn}{q^\*}\ =\ \sqrt{cn}\ =\ \Omega(\sqrt n),$$
 which **matches the Dyson–McKay upper bound in order**. In the
@@ -268,6 +323,9 @@ $q=2$ case is [FK]; the first lift $q=2\to4$ is L1/L1a (§7); the hypergraph ref
 (§7.2) recasts each further bit as a parity condition in a derived $3$-uniform hypergraph.
 
 **(f) MD is far stronger than needed — the threshold is merely sub-exponential decay.**
+— **REFUTED 2026-07-30.** Every row of the table below solves $M_q=q$ on the assumed curve
+and reads off $f(n)$ from the crossing, which is not $q^\*$. None of these rates implies
+anything about $f$: they are all compatible with the identity $M_{q^\*}=F$ for any $F$.
 Solving the crossover $M_q=q$ for various rates:
 
 | assumed rate $M_q\ge$ | crossover $q^\*$ | resulting $f(n)\ge$ | resolves #82? |

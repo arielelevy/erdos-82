@@ -1,0 +1,12 @@
+n=32 spread<=1: minimizar F. motor: ILP HiGHS certificado (25.0s/grado)
+  reinicio 0: arranque sin certificar, descartado
+  reinicio 1: arranque sin certificar, descartado
+guardado en resultados_funsearch/spreadF_n32_t1.json
+n=32 spread<=2: minimizar F. motor: ILP HiGHS certificado (25.0s/grado)
+  reinicio 0: arranque sin certificar, descartado
+  reinicio 1: arranque sin certificar, descartado
+guardado en resultados_funsearch/spreadF_n32_t2.json
+n=32 spread<=4: minimizar F. motor: ILP HiGHS certificado (25.0s/grado)
+  reinicio 0: arranque sin certificar, descartado
+  reinicio 1: arranque F=16 F/n=0.500 spread=4
+    paso 1: F=15  F/n=0.469

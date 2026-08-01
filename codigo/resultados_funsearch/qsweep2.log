@@ -1,0 +1,116 @@
+n=26 q=10: minimizar F sobre grados en una clase residual mod q
+  motor de F: ILP HiGHS, optimalidad obligatoria, 25.0s por grado
+  reinicio 0: arranque F=14 n/F=1.86 grados=[8, 18]
+    paso 0: F=13  n/F=2.00
+    paso 9: F=12  n/F=2.17
+    paso 21: F=11  n/F=2.36
+    paso 27: F=10  n/F=2.60
+    paso 102: F=9  n/F=2.89
+  reinicio 0 cerrado: F=9 n/F=2.89 q_real=10 q>=F/2=True
+  reinicio 1: arranque F=12 n/F=2.17 grados=[6, 16]
+    paso 3: F=10  n/F=2.60
+    paso 44: F=9  n/F=2.89
+  reinicio 1 cerrado: F=9 n/F=2.89 q_real=10 q>=F/2=True
+  reinicio 2: arranque F=13 n/F=2.00 grados=[9, 19]
+    paso 4: F=12  n/F=2.17
+    paso 6: F=11  n/F=2.36
+    paso 46: F=10  n/F=2.60
+    paso 186: F=9  n/F=2.89
+    paso 202: F=8  n/F=3.25
+  reinicio 2 cerrado: F=8 n/F=3.25 q_real=10 q>=F/2=True
+
+n=26 q=10: mejor F=8, cota inferior de C* = n/F = 3.25
+guardado en resultados_funsearch/qsweep_n26_q10.json
+n=26 q=12: minimizar F sobre grados en una clase residual mod q
+  motor de F: ILP HiGHS, optimalidad obligatoria, 25.0s por grado
+  reinicio 0: arranque F=12 n/F=2.17 grados=[10, 22]
+  reinicio 0 cerrado: F=12 n/F=2.17 q_real=12 q>=F/2=True
+  reinicio 1: arranque F=14 n/F=1.86 grados=[2, 14]
+    paso 0: F=13  n/F=2.00
+    paso 1: F=12  n/F=2.17
+    paso 4: F=11  n/F=2.36
+  reinicio 1 cerrado: F=11 n/F=2.36 q_real=12 q>=F/2=True
+  reinicio 2: arranque F=14 n/F=1.86 grados=[5, 17]
+    paso 13: F=13  n/F=2.00
+    paso 21: F=12  n/F=2.17
+  reinicio 2 cerrado: F=12 n/F=2.17 q_real=12 q>=F/2=True
+
+n=26 q=12: mejor F=11, cota inferior de C* = n/F = 2.36
+guardado en resultados_funsearch/qsweep_n26_q12.json
+n=26 q=14: minimizar F sobre grados en una clase residual mod q
+  motor de F: ILP HiGHS, optimalidad obligatoria, 25.0s por grado
+  reinicio 0: arranque F=12 n/F=2.17 grados=[9, 23]
+    paso 16: F=11  n/F=2.36
+  reinicio 0 cerrado: F=11 n/F=2.36 q_real=14 q>=F/2=True
+  reinicio 1: arranque F=17 n/F=1.53 grados=[4, 18]
+    paso 2: F=16  n/F=1.62
+  reinicio 1 cerrado: F=16 n/F=1.62 q_real=14 q>=F/2=True
+  reinicio 2: arranque F=16 n/F=1.62 grados=[7, 21]
+  reinicio 2 cerrado: F=16 n/F=1.62 q_real=14 q>=F/2=True
+
+n=26 q=14: mejor F=11, cota inferior de C* = n/F = 2.36
+guardado en resultados_funsearch/qsweep_n26_q14.json
+n=32 q=8: minimizar F sobre grados en una clase residual mod q
+  motor de F: ILP HiGHS, optimalidad obligatoria, 25.0s por grado
+  reinicio 0: arranque F=14 n/F=2.29 grados=[4, 12, 20, 28]
+    paso 0: F=13  n/F=2.46
+  reinicio 0 cerrado: F=13 n/F=2.46 q_real=8 q>=F/2=True
+  reinicio 1: arranque F=15 n/F=2.13 grados=[2, 10, 18, 26]
+    paso 3: F=14  n/F=2.29
+  reinicio 1 cerrado: F=14 n/F=2.29 q_real=8 q>=F/2=True
+  reinicio 2: arranque F=17 n/F=1.88 grados=[2, 10, 18, 26]
+  reinicio 2 cerrado: F=17 n/F=1.88 q_real=8 q>=F/2=False
+
+n=32 q=8: mejor F=13, cota inferior de C* = n/F = 2.46
+guardado en resultados_funsearch/qsweep_n32_q8.json
+n=32 q=10: minimizar F sobre grados en una clase residual mod q
+  motor de F: ILP HiGHS, optimalidad obligatoria, 25.0s por grado
+  reinicio 0: arranque F=17 n/F=1.88 grados=[8, 18, 28]
+  reinicio 0 cerrado: F=17 n/F=1.88 q_real=10 q>=F/2=True
+  reinicio 1: arranque F=14 n/F=2.29 grados=[5, 15, 25]
+    paso 4: F=13  n/F=2.46
+  reinicio 1 cerrado: F=13 n/F=2.46 q_real=10 q>=F/2=True
+  reinicio 2: arranque F=15 n/F=2.13 grados=[10, 20, 30]
+  reinicio 2 cerrado: F=15 n/F=2.13 q_real=10 q>=F/2=True
+
+n=32 q=10: mejor F=13, cota inferior de C* = n/F = 2.46
+guardado en resultados_funsearch/qsweep_n32_q10.json
+n=32 q=12: minimizar F sobre grados en una clase residual mod q
+  motor de F: ILP HiGHS, optimalidad obligatoria, 25.0s por grado
+  reinicio 0: arranque F=16 n/F=2.00 grados=[10, 22]
+    paso 5: F=15  n/F=2.13
+    paso 8: F=14  n/F=2.29
+    paso 11: F=13  n/F=2.46
+    paso 15: F=12  n/F=2.67
+    paso 36: F=11  n/F=2.91
+    paso 74: F=10  n/F=3.20
+  reinicio 0 cerrado: F=10 n/F=3.20 q_real=12 q>=F/2=True
+  reinicio 1: arranque F=14 n/F=2.29 grados=[1, 13, 25]
+    paso 1: F=13  n/F=2.46
+  reinicio 1 cerrado: F=13 n/F=2.46 q_real=12 q>=F/2=True
+  reinicio 2: arranque F=16 n/F=2.00 grados=[2, 14, 26]
+    paso 0: F=15  n/F=2.13
+    paso 11: F=14  n/F=2.29
+  reinicio 2 cerrado: F=14 n/F=2.29 q_real=12 q>=F/2=True
+
+n=32 q=12: mejor F=10, cota inferior de C* = n/F = 3.20
+guardado en resultados_funsearch/qsweep_n32_q12.json
+n=40 q=10: minimizar F sobre grados en una clase residual mod q
+  motor de F: ILP HiGHS, optimalidad obligatoria, 25.0s por grado
+  reinicio 0: arranque F=21 n/F=1.90 grados=[8, 18, 28, 38]
+  reinicio 0 cerrado: F=21 n/F=1.90 q_real=10 q>=F/2=False
+  reinicio 1: arranque F=20 n/F=2.00 grados=[3, 13, 23, 33]
+    paso 1: F=19  n/F=2.11
+    paso 9: F=18  n/F=2.22
+  reinicio 1 cerrado: F=18 n/F=2.22 q_real=10 q>=F/2=True
+  reinicio 2: arranque F=19 n/F=2.11 grados=[10, 20, 30]
+    paso 0: F=18  n/F=2.22
+    paso 1: F=17  n/F=2.35
+    paso 2: F=16  n/F=2.50
+    paso 31: F=15  n/F=2.67
+    paso 86: F=14  n/F=2.86
+    paso 135: F=13  n/F=3.08
+  reinicio 2 cerrado: F=13 n/F=3.08 q_real=10 q>=F/2=True
+
+n=40 q=10: mejor F=13, cota inferior de C* = n/F = 3.08
+guardado en resultados_funsearch/qsweep_n40_q10.json

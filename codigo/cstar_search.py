@@ -123,6 +123,92 @@ class IlpF:
         return best, best_mask, best_d
 
 
+def exists_regular_at_least(adj, n, k, pulp, time_limit):
+    """Hay un conjunto inducido regular de tamano >= k? Devuelve True/False/None.
+
+    True  = se hallo uno (testigo verificado): F >= k, direccion FACIL para el ILP.
+    False = se probo infactibilidad certificada para TODO grado: F < k.
+    None  = algun grado corto por tiempo sin decidir: no se puede concluir.
+
+    Se usa para RECHAZAR propuestas en la minimizacion: si F(cand) >= cur la propuesta no
+    mejora y no hace falta calcular F exacto. Hallar un testigo termina rapido; probar que
+    no existe es la parte cara, y solo ocurre cuando la propuesta de verdad mejora.
+    """
+    nbrs = [[u for u in range(n) if adj[v] >> u & 1] for v in range(n)]
+    degs = [len(x) for x in nbrs]
+    indeciso = False
+    for d in range(max(degs) + 1):
+        if d + 1 > n:
+            continue
+        prob = pulp.LpProblem(f"feas_d{d}", pulp.LpMaximize)
+        x = [pulp.LpVariable(f"y{v}", cat="Binary") for v in range(n)]
+        prob += pulp.lpSum(x)
+        for v in range(n):
+            sm = pulp.lpSum(x[u] for u in nbrs[v])
+            prob += sm - d <= n * (1 - x[v])
+            prob += d - sm <= n * (1 - x[v])
+            if degs[v] < d:
+                prob += x[v] == 0
+        prob += pulp.lpSum(x) >= k
+        slv = pulp.HiGHS(msg=False, timeLimit=time_limit)
+        st = pulp.LpStatus[prob.solve(slv)]
+        if st == "Optimal":
+            mask = 0
+            for v in range(n):
+                if round(pulp.value(x[v])) == 1:
+                    mask |= 1 << v
+            got = mask.bit_count()
+            if got >= k and len({(adj[v] & mask).bit_count()
+                                for v in range(n) if mask >> v & 1}) == 1:
+                return True
+            indeciso = True
+        elif st != "Infeasible":
+            indeciso = True
+    return None if indeciso else False
+
+
+def greedy_regular_witness(adj, n, d, rng, tries=6):
+    """Testigo d-regular inducido por peeling greedy. Devuelve su tamano.
+
+    Es una COTA INFERIOR de F. Sirve para RECHAZAR una propuesta (si ya hay un regular
+    de tamano >= cur, la propuesta no mejora y no hace falta certificar F), nunca para
+    aceptarla como minimo: eso exige optimalidad, y es la direccion que rompio min_M4=0.
+    """
+    best = 0
+    for _ in range(tries):
+        alive = [v for v in range(n) if adj[v].bit_count() >= d]
+        rng.shuffle(alive)
+        S = set(alive)
+        for _ in range(n + 1):
+            mask = 0
+            for v in S:
+                mask |= 1 << v
+            bad = [v for v in S if (adj[v] & mask).bit_count() != d]
+            if not bad:
+                break
+            over = [v for v in bad if (adj[v] & mask).bit_count() > d]
+            S.discard(over[0] if over else bad[0])
+            if not S:
+                break
+        if S:
+            mask = 0
+            for v in S:
+                mask |= 1 << v
+            if all((adj[v] & mask).bit_count() == d for v in S):
+                best = max(best, len(S))
+    return best
+
+
+def cheap_lower_bound_F(adj, n, rng, dmax=None):
+    """max sobre d de un testigo greedy. Cota inferior de F, barata."""
+    degs = [adj[v].bit_count() for v in range(n)]
+    hi = dmax if dmax is not None else max(degs)
+    best = 1
+    for d in range(hi + 1):
+        best = max(best, greedy_regular_witness(adj, n, d, rng))
+    return best
+
+
 def validate_regular(adj, mask, claimed, n):
     verts = [v for v in range(n) if mask >> v & 1]
     if len(verts) != claimed or claimed < 1:
@@ -255,8 +341,10 @@ def random_bounded_spread(n, t, rng, tries=3000):
 
 def search_spread(n, t, steps, restarts, seed, out, ilp_time=25.0):
     """Minimiza F sobre grafos con spread <= t. F exacto y certificado."""
-    solver = ExactF(n) if n <= 22 else IlpF(n, time_limit=ilp_time)
-    motor = "fuerza bruta exacta" if n <= 22 else f"ILP HiGHS certificado ({ilp_time}s/grado)"
+    usa_ilp = n > 22
+    solver = IlpF(n, time_limit=ilp_time) if usa_ilp else ExactF(n)
+    motor = (f"ILP HiGHS certificado ({ilp_time}s/grado) con rechazo por factibilidad"
+             if usa_ilp else "fuerza bruta exacta")
     rng = np.random.default_rng(seed)
     pairs = [(i, j) for i in range(n) for j in range(i + 1, n)]
     best_global, history = None, []
@@ -277,6 +365,9 @@ def search_spread(n, t, steps, restarts, seed, out, ilp_time=25.0):
         ratio = (Tend / T0) ** (1.0 / max(1, steps))
         T = T0
         descartes = 0
+        filtrados = 0
+        import random as _r
+        prng = _r.Random(seed + 977 * rep)
         print(f"  reinicio {rep}: arranque F={Fv} F/n={Fv / n:.3f} spread={spread(adj, n)}",
               flush=True)
         for st in range(steps):
@@ -292,6 +383,19 @@ def search_spread(n, t, steps, restarts, seed, out, ilp_time=25.0):
                     break
             if cand is None:
                 break
+            # rechazo barato: si existe un regular de tamano >= cur, no mejora
+            if usa_ilp:
+                hay = exists_regular_at_least(cand, n, cur, solver.pulp, solver.time_limit)
+                if hay is True:
+                    filtrados += 1
+                    if rng.random() < math.exp(-1.0 / max(T, 1e-9)):
+                        adj = cand   # movida lateral; cur no baja
+                    T *= ratio
+                    continue
+                if hay is None:
+                    descartes += 1
+                    T *= ratio
+                    continue
             val, cmask, _ = solver.f(cand)
             if val is None:
                 descartes += 1
@@ -301,7 +405,8 @@ def search_spread(n, t, steps, restarts, seed, out, ilp_time=25.0):
                 if val < best_local:
                     validate_regular(adj, cmask, val, n)
                     best_local, best_adj = val, list(adj)
-                    print(f"    paso {st}: F={val}  F/n={val / n:.3f}", flush=True)
+                    print(f"    paso {st}: F={val}  F/n={val / n:.3f}"
+                          f"  [filtrados {filtrados}]", flush=True)
             T *= ratio
         Fv, mask, d = solver.f(best_adj)
         assert Fv == best_local, (Fv, best_local)
@@ -309,7 +414,8 @@ def search_spread(n, t, steps, restarts, seed, out, ilp_time=25.0):
         rec = {"reinicio": rep, "F": Fv, "F_sobre_n": Fv / n, "spread": spread(best_adj, n),
                "t": t, "clases_de_grado": len(set(adj_degrees(best_adj, n))),
                "secuencia_grados": sorted(adj_degrees(best_adj, n)),
-               "descartes_por_timeout": descartes, "upper": adj_upper(best_adj, n)}
+               "descartes_por_timeout": descartes, "filtrados_por_cota_barata": filtrados,
+               "upper": adj_upper(best_adj, n)}
         history.append(rec)
         if best_global is None or rec["F"] < best_global["F"]:
             best_global = rec

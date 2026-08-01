@@ -330,6 +330,61 @@ IA en agradecimientos, estilo Alexeev–Mixon 2025.
 
 ---
 
+## Estado al cierre — 2026-08-01
+
+**Objetivo vigente**: `(★)` un grafo de orden `m` con `k` grados distintos cumple `F ≥ m/g(k)`,
+que es exactamente acotar `C*`. Ver §4. Hacen falta DOS piezas para #82: `(★)`/`C*` **más** MD
+en forma de cociente. De la segunda no hay ataque diseñado.
+
+**Cotas inferiores de `C*` certificadas** (máximo sobre `q`, con `q ≥ F/2` verificado):
+
+```
+n=20 → 2.86 (q=8)    n=26 → 3.25 (q=8,10)    n=32 → 3.20 (q=12)
+n=40 → 3.33 (q=16)   n=48 → 3.00 (q=16)
+```
+
+Plano en 2.9–3.3. ⚠ **Barrer `q` es imprescindible**: en n=32 el máximo sobre `q` es 3.20 pero
+`q=8,10` dan 2.46. Cualquier `n` medido con un solo `q` está subestimado.
+
+**`(★)` para k=2, lo medido**: `min F/m` = 0.500 (m=6), 0.571 (7), 0.500 (8), 0.556 (9),
+0.500 (10), **0.455 (11)**. `F ≥ ⌈m/2⌉` es **falso** (m=11, grados 5⁶6⁵, F=5). Sobrevive
+`F ≥ ⌊m/2⌋`, ajustado en m=6,8,10,11. A `n` grande y spread ≤ 1: `F/n = 0.500` exacto en n=32.
+
+**Dos negativos que ahorran trabajo**:
+- El mecanismo `s = 0` (borrar sin tocar la vecindad de los supervivientes de A) da `F = 0` en los
+  minimizadores de m=8..11, y el `s` óptimo vive en `s/d₁ ∈ [0.5, 0.75]`. **El testigo borra la
+  mitad de la vecindad de cada superviviente**: ningún argumento local, greedy o de absorción
+  puede producirlo. Descarta la familia de pruebas que consumió el trabajo mod 4.
+- "El bipartito entre las dos clases de grado es regular de algún lado" vale en 100% de los grafos
+  a m ≤ 6 pero cae a 83.5% en m=7, y los minimizadores de m=9,10 lo violan de los dos lados. Los
+  dos casos degenerados probados (cruce cero, o un lado regular) **no alcanzan al régimen extremal**.
+
+**Herramientas nuevas y su régimen de validez**:
+- `cstar_search.py`: `--q` (hueco grande) y `--spread t` (hueco chico). `F` exacto: fuerza bruta
+  vectorizada a `n ≤ 22`, ILP HiGHS con **optimalidad obligatoria** arriba. Un timeout **descarta**
+  el candidato. Rechazo por factibilidad (`exists_regular_at_least`): hallar un regular de tamaño
+  `≥ cur` es la dirección barata y basta para rechazar; **65× de speedup** medido en n=32
+  (720 → 11.1 s/paso), rechaza en 24 de 25 pasos. El invariante verificado: el `F` reportado como
+  mínimo siempre coincide con el `F` exacto del grafo devuelto.
+- `two_degree_witness.py`: perfil de `F` por grado en grafos con 2 grados distintos.
+- `wq_first_moment.py`, `min_m4_exact.py`, `quad_rank_spectrum.py`, `quad_rank_dichotomy.py`.
+
+**Trampas de infraestructura ya pagadas** (no repetir):
+- `setsid` **no existe** en Git Bash. Para procesos que sobrevivan a la shell: PowerShell
+  `Start-Process ... -PassThru` y **verificar el PID vivo** antes de reportar.
+- `nohup` sobrevive a la shell pero **no** a que la máquina suspenda: se perdieron corridas de noche.
+- `rng.integers(0, 1 << C(m,2))` **crashea** en m ≥ 12 (`high is out of bounds for int64`). Usar
+  moneda por par. Este bug se diagnosticó dos veces como "va lento" antes de verse.
+- Grafos casi-regulares son el **peor caso** del ILP de `F`: probar que no existe un regular grande
+  es carísimo. De ahí el rechazo por factibilidad.
+
+**Lo próximo, en orden**: (1) cerrar el recocido de `(★)` k=2 hasta m=15 y ver si `⌊m/2⌋` aguanta;
+(2) barrer `q` en n=48,56,64 para no subestimar `C*`; (3) intentar **probar** `(★)` para k=2 —
+sabiendo que no puede ser local, apunta a conteo o paridad global; (4) los tres barridos de
+literatura del workflow que cayeron por límite de sesión.
+
+---
+
 ## Próximos pasos (en orden de valor)
 
 **Decisión tomada: lo intentamos nosotros primero.** No contactar a Ferber, Krivelevich ni a

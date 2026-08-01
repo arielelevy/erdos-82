@@ -1,0 +1,283 @@
+{
+ "exhaustivo": {
+  "4": {
+   "n_grafos": 32,
+   "min_F_sobre_m": 0.5,
+   "peor": {
+    "m": 4,
+    "d1": 1,
+    "d2": 2,
+    "a": 2,
+    "b": 2,
+    "F": 2,
+    "F_sobre_m": 0.5,
+    "d_testigo": 0,
+    "s": 1,
+    "s_sobre_d1": 1.0,
+    "F_con_s0": 2,
+    "s0_alcanza_mitad": true,
+    "aristas_cruzadas": 2,
+    "bipartito_regular_lado_A": true,
+    "bipartito_regular_lado_B": true,
+    "grados": [
+     1,
+     1,
+     2,
+     2
+    ]
+   },
+   "hist_s": {
+    "0": 12,
+    "1": 16,
+    "-2": 4
+   },
+   "s0_alcanza_mitad": 32,
+   "cruce_cero": 10,
+   "bip_regular_algun_lado": 32,
+   "segundos": 0.0
+  },
+  "5": {
+   "n_grafos": 310,
+   "min_F_sobre_m": 0.6,
+   "peor": {
+    "m": 5,
+    "d1": 0,
+    "d2": 2,
+    "a": 2,
+    "b": 3,
+    "F": 3,
+    "F_sobre_m": 0.6,
+    "d_testigo": 0,
+    "s": 0,
+    "s_sobre_d1": 0.0,
+    "F_con_s0": 3,
+    "s0_alcanza_mitad": true,
+    "aristas_cruzadas": 0,
+    "bipartito_regular_lado_A": true,
+    "bipartito_regular_lado_B": true,
+    "grados": [
+     0,
+     0,
+     2,
+     2,
+     2
+    ]
+   },
+   "hist_s": {
+    "0": 230,
+    "1": 35,
+    "-1": 15,
+    "-2": 15,
+    "2": 10,
+    "-3": 5
+   },
+   "s0_alcanza_mitad": 285,
+   "cruce_cero": 65,
+   "bip_regular_algun_lado": 310,
+   "segundos": 0.1
+  },
+  "6": {
+   "n_grafos": 4816,
+   "min_F_sobre_m": 0.5,
+   "peor": {
+    "m": 6,
+    "d1": 1,
+    "d2": 3,
+    "a": 3,
+    "b": 3,
+    "F": 3,
+    "F_sobre_m": 0.5,
+    "d_testigo": 0,
+    "s": 1,
+    "s_sobre_d1": 1.0,
+    "F_con_s0": 2,
+    "s0_alcanza_mitad": false,
+    "aristas_cruzadas": 3,
+    "bipartito_regular_lado_A": true,
+    "bipartito_regular_lado_B": true,
+    "grados": [
+     1,
+     1,
+     1,
+     3,
+     3,
+     3
+    ]
+   },
+   "hist_s": {
+    "0": 2590,
+    "1": 1758,
+    "2": 285,
+    "-3": 15,
+    "-2": 72,
+    "-4": 6,
+    "-1": 90
+   },
+   "s0_alcanza_mitad": 3832,
+   "cruce_cero": 278,
+   "bip_regular_algun_lado": 4816,
+   "segundos": 0.8
+  },
+  "7": {
+   "n_grafos": 106638,
+   "min_F_sobre_m": 0.5714285714285714,
+   "peor": {
+    "m": 7,
+    "d1": 0,
+    "d2": 3,
+    "a": 3,
+    "b": 4,
+    "F": 4,
+    "F_sobre_m": 0.5714285714285714,
+    "d_testigo": 0,
+    "s": 0,
+    "s_sobre_d1": 0.0,
+    "F_con_s0": 4,
+    "s0_alcanza_mitad": true,
+    "aristas_cruzadas": 0,
+    "bipartito_regular_lado_A": true,
+    "bipartito_regular_lado_B": true,
+    "grados": [
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ]
+   },
+   "hist_s": {
+    "0": 57022,
+    "1": 36582,
+    "2": 10836,
+    "-1": 357,
+    "-2": 847,
+    "-3": 511,
+    "3": 350,
+    "-4": 126,
+    "-5": 7
+   },
+   "s0_alcanza_mitad": 78113,
+   "cruce_cero": 2184,
+   "bip_regular_algun_lado": 88998,
+   "segundos": 24.3
+  }
+ },
+ "recocido": {
+  "8": {
+   "m": 8,
+   "d1": 4,
+   "d2": 5,
+   "a": 2,
+   "b": 6,
+   "F": 4,
+   "F_sobre_m": 0.5,
+   "d_testigo": 1,
+   "s": 3,
+   "s_sobre_d1": 0.75,
+   "F_con_s0": 0,
+   "s0_alcanza_mitad": false,
+   "aristas_cruzadas": 8,
+   "bipartito_regular_lado_A": true,
+   "bipartito_regular_lado_B": false,
+   "grados": [
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  "9": {
+   "m": 9,
+   "d1": 4,
+   "d2": 5,
+   "a": 5,
+   "b": 4,
+   "F": 5,
+   "F_sobre_m": 0.5555555555555556,
+   "d_testigo": 2,
+   "s": 2,
+   "s_sobre_d1": 0.5,
+   "F_con_s0": 0,
+   "s0_alcanza_mitad": false,
+   "aristas_cruzadas": 12,
+   "bipartito_regular_lado_A": false,
+   "bipartito_regular_lado_B": false,
+   "grados": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  "10": {
+   "m": 10,
+   "d1": 4,
+   "d2": 5,
+   "a": 4,
+   "b": 6,
+   "F": 5,
+   "F_sobre_m": 0.5,
+   "d_testigo": 2,
+   "s": 2,
+   "s_sobre_d1": 0.5,
+   "F_con_s0": 0,
+   "s0_alcanza_mitad": false,
+   "aristas_cruzadas": 14,
+   "bipartito_regular_lado_A": false,
+   "bipartito_regular_lado_B": false,
+   "grados": [
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  "11": {
+   "m": 11,
+   "d1": 5,
+   "d2": 6,
+   "a": 6,
+   "b": 5,
+   "F": 5,
+   "F_sobre_m": 0.45454545454545453,
+   "d_testigo": 2,
+   "s": 3,
+   "s_sobre_d1": 0.6,
+   "F_con_s0": 0,
+   "s0_alcanza_mitad": false,
+   "aristas_cruzadas": 16,
+   "bipartito_regular_lado_A": false,
+   "bipartito_regular_lado_B": false,
+   "grados": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6
+   ]
+  }
+ }
+}

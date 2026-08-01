@@ -148,6 +148,18 @@ def exhaustive(m, prof, report=200000):
     return stats
 
 
+def random_upper(m, rng):
+    """Grafo aleatorio por moneda por par. No usar rng.integers(0, 1<<C(m,2)):
+    en m=12 hay 66 pares y 1<<66 se pasa de int64 (ValueError, crash silencioso)."""
+    adj = [0] * m
+    for i in range(m):
+        for j in range(i + 1, m):
+            if rng.random() < 0.5:
+                adj[i] |= 1 << j
+                adj[j] |= 1 << i
+    return adj
+
+
 def anneal_min(m, steps, restarts, seed, prof):
     """Recocido adversarial: minimizar F manteniendo exactamente 2 grados distintos."""
     rng = np.random.default_rng(seed)
@@ -156,7 +168,7 @@ def anneal_min(m, steps, restarts, seed, prof):
     for rep in range(restarts):
         adj, r = None, None
         for _ in range(6000):
-            cand = upper_to_adj(int(rng.integers(0, 1 << len(pairs))), m)
+            cand = random_upper(m, rng)
             rr = analyse(cand, m, prof)
             if rr:
                 adj, r = cand, rr

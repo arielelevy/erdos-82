@@ -1,0 +1,17 @@
+=== exhaustivo m=4 ===
+  m=4: 32 grafos con 2 grados; min F/m=0.500; hist s={-2: 4, 0: 12, 1: 16}; s=0 alcanza m/2 en 100.0%; cruce cero 31.2%; bipartito regular de algun lado 100.0%
+=== exhaustivo m=5 ===
+  m=5: 310 grafos con 2 grados; min F/m=0.600; hist s={-3: 5, -2: 15, -1: 15, 0: 230, 1: 35, 2: 10}; s=0 alcanza m/2 en 91.9%; cruce cero 21.0%; bipartito regular de algun lado 100.0%
+=== exhaustivo m=6 ===
+  m=6: 4816 grafos con 2 grados; min F/m=0.500; hist s={-4: 6, -3: 15, -2: 72, -1: 90, 0: 2590, 1: 1758, 2: 285}; s=0 alcanza m/2 en 79.6%; cruce cero 5.8%; bipartito regular de algun lado 100.0%
+=== exhaustivo m=7 ===
+  m=7: 106638 grafos con 2 grados; min F/m=0.571; hist s={-5: 7, -4: 126, -3: 511, -2: 847, -1: 357, 0: 57022, 1: 36582, 2: 10836, 3: 350}; s=0 alcanza m/2 en 73.3%; cruce cero 2.0%; bipartito regular de algun lado 83.5%
+=== recocido m=8 ===
+  m=8: min F=4 F/m=0.500 s=3 (s/d1=0.75) F_con_s0=0 grados=[4, 4, 5, 5, 5, 5, 5, 5]
+=== recocido m=9 ===
+  m=9: min F=5 F/m=0.556 s=2 (s/d1=0.50) F_con_s0=0 grados=[4, 4, 4, 4, 4, 5, 5, 5, 5]
+=== recocido m=10 ===
+  m=10: min F=5 F/m=0.500 s=2 (s/d1=0.50) F_con_s0=0 grados=[4, 4, 4, 4, 5, 5, 5, 5, 5, 5]
+=== recocido m=11 ===
+  m=11: min F=5 F/m=0.455 s=3 (s/d1=0.60) F_con_s0=0 grados=[5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6]
+=== recocido m=12 ===

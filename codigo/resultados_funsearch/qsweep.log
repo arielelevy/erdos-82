@@ -14,3 +14,35 @@ n=26 q=6: minimizar F sobre grados en una clase residual mod q
     paso 1: F=15  n/F=1.73
     paso 2: F=14  n/F=1.86
     paso 4: F=13  n/F=2.00
+    paso 6: F=12  n/F=2.17
+    paso 45: F=11  n/F=2.36
+    paso 49: F=10  n/F=2.60
+  reinicio 0 cerrado: F=10 n/F=2.60 q_real=6 q>=F/2=True
+  reinicio 1: arranque F=13 n/F=2.00 grados=[4, 10, 16, 22]
+    paso 0: F=12  n/F=2.17
+  reinicio 1 cerrado: F=12 n/F=2.17 q_real=6 q>=F/2=True
+
+n=26 q=6: mejor F=10, cota inferior de C* = n/F = 2.60
+guardado en resultados_funsearch/qsweep_n26_q6.json
+n=26 q=8: minimizar F sobre grados en una clase residual mod q
+  motor de F: fuerza bruta exacta
+  reinicio 0: arranque F=14 n/F=1.86 grados=[4, 12, 20]
+    paso 2: F=12  n/F=2.17
+    paso 4: F=11  n/F=2.36
+  reinicio 0 cerrado: F=11 n/F=2.36 q_real=8 q>=F/2=True
+  reinicio 1: arranque F=11 n/F=2.36 grados=[5, 13, 21]
+    paso 0: F=10  n/F=2.60
+    paso 15: F=9  n/F=2.89
+    paso 93: F=8  n/F=3.25
+  reinicio 1 cerrado: F=8 n/F=3.25 q_real=8 q>=F/2=True
+
+n=26 q=8: mejor F=8, cota inferior de C* = n/F = 3.25
+guardado en resultados_funsearch/qsweep_n26_q8.json
+n=26 q=10: minimizar F sobre grados en una clase residual mod q
+  motor de F: fuerza bruta exacta
+  reinicio 0: arranque F=14 n/F=1.86 grados=[8, 18]
+    paso 0: F=13  n/F=2.00
+    paso 9: F=12  n/F=2.17
+    paso 21: F=11  n/F=2.36
+    paso 27: F=10  n/F=2.60
+    paso 102: F=9  n/F=2.89

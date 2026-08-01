@@ -50,8 +50,15 @@ Q2 `f(n) − t(n) → ∞?`, ambas abiertas.
   la ruta del cruce, si funciona, no tiene holgura. Nadie puede probar `C ≤ 1.9` uniforme.
 - **Teorema 1.2**: `N₅ = 21`, `N_{≥5} = 17`, `N₆ ≥ 28`, `N_{≥6} ≥ 21`, `N₇ ≥ 71`, `N_{≥7} ≥ 30`.
 - Las construcciones extremales son **no constructivas, vía grafo aleatorio heterogéneo**; DM
-  dicen que no conocen cotas casi cuadráticas constructivas. Heterogéneo = **grados desparramados**,
-  el opuesto de pocas clases de grado (ver §4, C*).
+  dicen que no conocen cotas casi cuadráticas constructivas.
+  ⚠ **NO usar el argumento "heterogéneo = grados desparramados, luego las extremales no viven en
+  el régimen de C*"**: es circular. La cota `k ≤ 1 + 2(n−1)/F` sobre el número de clases de grado
+  sale de `(k−1)q ≤ n−1` con `q ≥ F/2`, y sólo acota `k` si `F` ya es lineal — que es la
+  conclusión buscada. Si `F = O(√n)`, `q` puede ser chico y `k` llega a `~n/F`.
+  Lo que **sí** vale (Erdős–Gallai, con k = tamaño de la clase alta b, a = n−b):
+  `b(d+q) ≤ b(b−1) + a·min(d,b)`. O sea que clases de grado muy separadas fuerzan que **la clase
+  alta sea chica**; constriñe los tamaños de clase, no el número de clases. Por eso las secuencias
+  tipo `{1,11,21,31}` en n=32 no son gráficas: ocho universales fuerzan grado ≥ 8 en todos.
 - En G(n,½) el tamaño típico del mayor inducido regular es `Θ(n^{2/3})`.
 
 ⚠ La página de UCSD (`erdos/newproblems/RegularInducedSubgraphs.html`) es el registro **pre-2026**
@@ -325,6 +332,13 @@ timeout debe **descartar** el candidato, no aceptarlo. Es el fallo que produjo `
 **estrictamente mayor que `Q`**. Es la pregunta `W_q` de §4bis **sin el cap `|U| ≤ q+3`** —
 relajación estricta: el cap existía sólo para mantener la pérdida en 1, y la pérdida puede ser
 polylog. Terreno ya validado en §4ter.
+⚠ **(P1) NO es independiente de la escalera** (corregido 2026-07-31). Vía escalera,
+`M_{2^k} ≥ n/(2C^k) > 2^k` vale mientras `k < log(n/2)/log(2C)`, o sea que el `Q` alcanzable es
+exactamente `2^{Θ(log n/loglog n)}` — el mismo número que la cota final. Por escalera (P1) *es* la
+escalera, con sus lemas mod-`2^k`. Sólo sería objetivo nuevo si se probara **directo** para un `Q`
+grande sin escalar. Y la dicotomía es cerrada: si `M_Q ≤ Q`, el criterio terminal da que el máximo
+`Q`-modular ya es regular, luego `F = M_Q`, y sin `M_Q > Q` no sale nada mejor que Ramsey.
+**⟹ de los dos objetivos, (P2) es el único genuinamente nuevo.**
 
 **(P2)** Acotar `C*(n)`. Es lo mismo que extender el criterio terminal más allá de 1.75q con
 pérdida acotada. Local, elemental, computable.

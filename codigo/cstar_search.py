@@ -135,14 +135,21 @@ def validate_regular(adj, mask, claimed, n):
 
 # ------------------------------------------------------------------ familia
 
-def residue_class_graph(n, q, base, rng, tries=200):
+def residue_class_graph(n, q, base, rng, tries=200, min_classes=2):
     """Grafo con todos los grados congruentes con `base` mod q, por reparacion local.
+
+    `min_classes` exige que la secuencia use al menos ese numero de grados DISTINTOS.
+    Sin esa exigencia la mayoria de las bases produce un unico grado, o sea un grafo
+    regular con F = n y n/F = 1, que no informa nada sobre C*.
 
     Devuelve None si no logra realizar la secuencia. Al lograrlo, V es q-modular y M_q = n.
     """
+    opts_all = [d for d in range(n) if d % q == base % q and 1 <= d <= n - 1]
+    if len(opts_all) < min_classes:
+        return None
     for _ in range(tries):
         # secuencia objetivo dentro de la clase residual, suma par y grados validos
-        opts = [d for d in range(n) if d % q == base % q and 1 <= d <= n - 1]
+        opts = opts_all
         if not opts:
             return None
         target = [int(rng.choice(opts)) for _ in range(n)]
@@ -160,9 +167,13 @@ def residue_class_graph(n, q, base, rng, tries=200):
                 continue
             if sum(target) % 2:
                 continue
+        if len(set(target)) < min_classes:
+            continue
         adj = havel_hakimi(target, n, rng)
         if adj is not None:
             assert all((adj[v].bit_count() % q) == base % q for v in range(n))
+            if len({adj[v].bit_count() for v in range(n)}) < min_classes:
+                continue
             return adj, target
     return None
 
@@ -172,12 +183,16 @@ def havel_hakimi(target, n, rng):
     rem = list(target)
     adj = [0] * n
     order = list(range(n))
-    for _ in range(n):
+    guard = 0
+    while any(rem):
+        guard += 1
+        if guard > 4 * n:
+            return None
         rng.shuffle(order)
         v = max(order, key=lambda u: rem[u])
         d = rem[v]
         if d == 0:
-            continue
+            break
         rem[v] = 0
         cands = sorted((u for u in range(n) if u != v and rem[u] > 0),
                        key=lambda u: -rem[u])
@@ -205,7 +220,7 @@ def degree_spread_q(adj, n):
 
 # ------------------------------------------------------------------ busqueda
 
-def search(n, q, steps, restarts, seed, out, modo="auto", ilp_time=20.0):
+def search(n, q, steps, restarts, seed, out, modo="auto", ilp_time=20.0, min_classes=2):
     if modo == "bruta" or (modo == "auto" and n <= 22):
         solver = ExactF(n)
         motor = "fuerza bruta exacta"
@@ -222,7 +237,7 @@ def search(n, q, steps, restarts, seed, out, modo="auto", ilp_time=20.0):
     for rep in range(restarts):
         built = None
         for base in rng.permutation(q):
-            built = residue_class_graph(n, q, int(base), rng)
+            built = residue_class_graph(n, q, int(base), rng, min_classes=min_classes)
             if built:
                 break
         if not built:
@@ -284,6 +299,7 @@ def search(n, q, steps, restarts, seed, out, modo="auto", ilp_time=20.0):
         rec = {"reinicio": rep, "F": Fv, "n_sobre_F": n / Fv, "q_pedido": q,
                "q_real_gcd": qq, "q_ge_F_medios": (qq is not None and qq >= Fv / 2),
                "grado_testigo": d,
+               "clases_de_grado": len(set(adj_degrees(best_adj, n))),
                "secuencia_grados": sorted(adj_degrees(best_adj, n)),
                "upper": adj_upper(best_adj, n),
                "descartes_por_timeout": descartes}
@@ -323,6 +339,8 @@ def main():
     ap.add_argument("--reinicios", type=int, default=3)
     ap.add_argument("--seed", type=int, default=82)
     ap.add_argument("--modo", choices=("auto", "bruta", "ilp"), default="auto")
+    ap.add_argument("--clases", type=int, default=2,
+                    help="minimo de grados DISTINTOS exigido; evita el caso regular inutil")
     ap.add_argument("--ilp-time", type=float, default=20.0)
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
@@ -330,7 +348,7 @@ def main():
     out = args.out or f"resultados_funsearch/cstar_search_n{args.n}_q{q}.json"
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     best = search(args.n, q, args.pasos, args.reinicios, args.seed, out,
-                  modo=args.modo, ilp_time=args.ilp_time)
+                  modo=args.modo, ilp_time=args.ilp_time, min_classes=args.clases)
     if best:
         print(f"\nn={args.n} q={q}: mejor F={best['F']}, cota inferior de C* = n/F = "
               f"{best['n_sobre_F']:.2f}", flush=True)

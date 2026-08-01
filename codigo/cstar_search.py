@@ -218,6 +218,115 @@ def degree_spread_q(adj, n):
     return g
 
 
+def spread(adj, n):
+    ds = [adj[v].bit_count() for v in range(n)]
+    return max(ds) - min(ds)
+
+
+def random_bounded_spread(n, t, rng, tries=4000):
+    """Grafo aleatorio con Delta - delta <= t, por reparacion greedy."""
+    for _ in range(tries):
+        p = float(rng.uniform(0.25, 0.75))
+        adj = [0] * n
+        for i in range(n):
+            for j in range(i + 1, n):
+                if rng.random() < p:
+                    adj[i] |= 1 << j
+                    adj[j] |= 1 << i
+        for _ in range(60 * n):
+            if spread(adj, n) <= t:
+                return adj
+            ds = [adj[v].bit_count() for v in range(n)]
+            hi = max(range(n), key=lambda v: ds[v])
+            lo = min(range(n), key=lambda v: ds[v])
+            if adj[hi] >> lo & 1:
+                # bajar hi y subir lo a la vez es imposible por su arista comun:
+                # cortar hi con un vecino que no sea lo
+                cands = [u for u in range(n) if u != lo and adj[hi] >> u & 1]
+                if not cands:
+                    break
+                u = cands[int(rng.integers(len(cands)))]
+                adj[hi] ^= 1 << u
+                adj[u] ^= 1 << hi
+            else:
+                adj[hi] ^= 1 << lo
+                adj[lo] ^= 1 << hi
+                # eso baja hi y sube lo? no: quita la no-arista => la agrega
+                if not (adj[hi] >> lo & 1):
+                    pass
+        if spread(adj, n) <= t:
+            return adj
+    return None
+
+
+def search_spread(n, t, steps, restarts, seed, out, ilp_time=25.0):
+    """Minimiza F sobre grafos con spread <= t. F exacto y certificado."""
+    solver = ExactF(n) if n <= 22 else IlpF(n, time_limit=ilp_time)
+    motor = "fuerza bruta exacta" if n <= 22 else f"ILP HiGHS certificado ({ilp_time}s/grado)"
+    rng = np.random.default_rng(seed)
+    pairs = [(i, j) for i in range(n) for j in range(i + 1, n)]
+    best_global, history = None, []
+    t0 = time.time()
+    print(f"n={n} spread<={t}: minimizar F. motor: {motor}", flush=True)
+    for rep in range(restarts):
+        adj = random_bounded_spread(n, t, rng)
+        if adj is None:
+            print(f"  reinicio {rep}: no se pudo construir spread<={t}", flush=True)
+            continue
+        Fv, mask, d = solver.f(adj)
+        if Fv is None:
+            print(f"  reinicio {rep}: arranque sin certificar, descartado", flush=True)
+            continue
+        validate_regular(adj, mask, Fv, n)
+        cur, best_local, best_adj = Fv, Fv, list(adj)
+        T0, Tend = max(2.0, 0.12 * n), 0.3
+        ratio = (Tend / T0) ** (1.0 / max(1, steps))
+        T = T0
+        descartes = 0
+        print(f"  reinicio {rep}: arranque F={Fv} F/n={Fv / n:.3f} spread={spread(adj, n)}",
+              flush=True)
+        for st in range(steps):
+            cand = None
+            for _ in range(600):
+                trial = list(adj)
+                for _ in range(1 + int(rng.random() < 0.5)):
+                    i, j = pairs[int(rng.integers(len(pairs)))]
+                    trial[i] ^= 1 << j
+                    trial[j] ^= 1 << i
+                if spread(trial, n) <= t:
+                    cand = trial
+                    break
+            if cand is None:
+                break
+            val, cmask, _ = solver.f(cand)
+            if val is None:
+                descartes += 1
+                continue
+            if val <= cur or rng.random() < math.exp(-(val - cur) / max(T, 1e-9)):
+                adj, cur = cand, val
+                if val < best_local:
+                    validate_regular(adj, cmask, val, n)
+                    best_local, best_adj = val, list(adj)
+                    print(f"    paso {st}: F={val}  F/n={val / n:.3f}", flush=True)
+            T *= ratio
+        Fv, mask, d = solver.f(best_adj)
+        assert Fv == best_local, (Fv, best_local)
+        validate_regular(best_adj, mask, Fv, n)
+        rec = {"reinicio": rep, "F": Fv, "F_sobre_n": Fv / n, "spread": spread(best_adj, n),
+               "t": t, "clases_de_grado": len(set(adj_degrees(best_adj, n))),
+               "secuencia_grados": sorted(adj_degrees(best_adj, n)),
+               "descartes_por_timeout": descartes, "upper": adj_upper(best_adj, n)}
+        history.append(rec)
+        if best_global is None or rec["F"] < best_global["F"]:
+            best_global = rec
+        save(out, {"modo": "spread", "n": n, "t": t, "pasos": steps,
+                   "reinicios": restarts, "seed": seed, "mejor": best_global,
+                   "historial": history, "segundos": round(time.time() - t0, 1)})
+        print(f"  reinicio {rep} cerrado: F={Fv} F/n={Fv / n:.3f} clases={rec['clases_de_grado']}",
+              flush=True)
+    return best_global
+
+
 # ------------------------------------------------------------------ busqueda
 
 def search(n, q, steps, restarts, seed, out, modo="auto", ilp_time=20.0, min_classes=2):
@@ -342,8 +451,20 @@ def main():
     ap.add_argument("--clases", type=int, default=2,
                     help="minimo de grados DISTINTOS exigido; evita el caso regular inutil")
     ap.add_argument("--ilp-time", type=float, default=20.0)
+    ap.add_argument("--spread", type=int, default=None,
+                    help="si se pasa, minimiza F sobre grafos con Delta-delta <= spread")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
+    if args.spread is not None:
+        out = args.out or f"resultados_funsearch/spreadF_n{args.n}_t{args.spread}.json"
+        os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+        b = search_spread(args.n, args.spread, args.pasos, args.reinicios, args.seed,
+                          out, ilp_time=args.ilp_time)
+        if b:
+            print(f"\nn={args.n} spread<={args.spread}: mejor F={b['F']} "
+                  f"F/n={b['F_sobre_n']:.3f}", flush=True)
+        print(f"guardado en {out}", flush=True)
+        return
     q = args.q or max(2, args.n // 3)
     out = args.out or f"resultados_funsearch/cstar_search_n{args.n}_q{q}.json"
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)

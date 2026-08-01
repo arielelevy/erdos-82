@@ -143,8 +143,50 @@ débil que `|H|/polylog`. Bajar de `2^{√log n}` a polylog es esfuerzo desperdi
 
 Es la extensión con pérdida del criterio terminal más allá de su ruptura en 1.75q — enunciado
 **local** sobre un conjunto modular, no un teorema de densidad. Con β=1, `C* = o(n/log²n)` ya
-resuelve #82; `C* = polylog` da `f ≥ √n/polylog`. Medido: C* plano en **2.3–2.7** para n=10..18,
-sin crecimiento detectado. Ahí se concentra toda la dificultad.
+resuelve #82; `C* = polylog` da `f ≥ √n/polylog`. Ahí se concentra toda la dificultad.
+
+### ★ Reformulación elemental de C*, y los datos que la sostienen
+
+Si `U` es `q`-modular con `|U| = m > q`, los grados de `G[U]` viven en `[0, m−1]` y son todos
+`≡ r mod q`, luego hay a lo sumo `⌈m/q⌉` grados distintos. Acotar `C*` es exactamente:
+
+> **(★)** Un grafo `H` de orden `m` cuyo **conjunto de grados tiene tamaño `k`** cumple
+> `F(H) ≥ m/g(k)`.
+
+El criterio terminal es el caso `k=1`, con `g(1)=1`. Es autocontenido y no necesita nada del
+andamiaje modular. **⚠ No re-derivar la cota `k ≤ 1+2/c` sobre el número de clases: es circular
+(ver §1).** Dos regímenes, medidos por separado, ambos con `F` exacto y certificado:
+
+**Hueco chico** (`spread = Δ−δ ≤ t`, o sea `≤ t+1` clases pegadas) — `bounded_spread_F.py`:
+
+```
+min F/n     t=1     t=2     t=3     t=4        piso libre en el rango: 3–5
+n=10       0.500   0.400   0.400   0.400
+n=12       0.500   0.417   0.417   0.333
+n=14       0.429   0.429   0.429   0.429
+n=16       0.500   0.500   0.438   0.375
+n=18       0.500   0.444   0.444   0.444
+```
+
+`F/n ∈ [0.333, 0.500]`, **plano en n**, y muy por encima del piso de Ramsey (F de 4–9 contra
+piso 3–5, o sea la señal NO está saturada — a diferencia de la minimización de `M₄`, §4ter).
+Para `t=1` da casi exactamente `0.5`.
+
+**Hueco grande** (`q ≥ F/2`, el régimen que `C*` necesita) — `cstar_search.py`, cotas inferiores
+de `C* = n/F` certificadas, con `q ≥ F/2` verificado en cada una:
+
+```
+n=20 → 2.86    n=26 → 2.36    n=32 → 2.46    n=40 → 3.33    n=48 → 3.00
+```
+
+Sin crecimiento polinomial: de n=20 a n=48 la cota va de 2.86 a 3.00 mientras `log₂n` va de 4.3
+a 5.6 y `n^{0.2}` habría crecido un factor 1.19. **Los dos regímenes dan el mismo orden
+(`F/n ≈ 0.3–0.5`)**, lo cual sostiene `g(k)` acotada.
+
+⚠ Límites de esta evidencia: son **cotas inferiores** de recocidos flojos, y a `n ≤ 48` con
+`F/n ≈ 0.4` no se distingue `c_k` constante de `c_k → 0` lento. Subir `n` es lo que falta, y es
+posible con el ILP certificado (`--spread t` y `--q q` en `cstar_search.py`, `IlpF` exige
+optimalidad en todos los grados y **descarta** el candidato si algún grado corta por tiempo).
 
 ### 4bis. ★ El objetivo nuevo: W_q, testigo chico
 El criterio terminal consume sólo conjuntos de tamaño ≤ q+3 (rompe cerca de 1.75q), así que

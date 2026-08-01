@@ -1,5 +1,60 @@
 # Extraccion estructural del Lema 2.5 de Ferber-Krivelevich
 
+> ## Auditoria adversarial — 2026-07-31. Leer antes que el resto.
+>
+> Cuatro secciones auditadas con codigo independiente. Veredictos:
+>
+> | seccion | veredicto | evidencia |
+> |---|---|---|
+> | 5.1 reduccion por core | `CORRECT` | 177.068 instancias, 0 fallas |
+> | 5.2 dilucion 21 copias | `CORRECT` | 116 instancias, 0 fallas |
+> | 5.7 criterio Fourier | **`CORRECT_BUT_VACUOUS`** | techo de 0.097 vertices |
+> | objetivo polylog | **`WRONG`** | ver CLAUDE.md §4 |
+>
+> **§5.7 es vacia.** El criterio es una desigualdad triangular correcta cuya hipotesis es
+> **falsa para todo host todo-par de orden ≥ 7 y todo `z > 0`**. Tasas asintoticas exactas de
+> `E` por matriz de transferencia: 1.4551 (ciclos), 1.5945 (`K_n`), 1.6000 (vacio) en `z=1`; y
+> `E ≥ 11.10` ya en `n=7`. Aun optimizando `z = z(n)`, la capa `|T|=1` sola da `E ≥ 2xe^{-x}`
+> con `x = zn/4`, que supera `1/2` para todo `x ∈ [0.357, 2.153]`, y en la rama sobreviviente
+> el criterio **nunca certifica mas de 0.097 vertices**. Un vertice solo ya es 4-modular.
+> Para `C_n` es demostrablemente falsa: `Z_3(C_n;z) = 1` exacto, luego `E ≥ 1 − (1+z/4)^{-n}`.
+> **`ρ = 0.058616 queda tachado como objetivo.** Y `Z₀` = numero de conjuntos independientes
+> en todo host no completo testeado, asi que el excedente exponencial que hacia ver prometedor
+> al criterio *era* el conteo de independientes. El **Lema inverso de caracter grande** tiene
+> hipotesis que se cumple **siempre**, luego es equivalente al teorema completo: la dicotomia
+> de §5.7 tiene una sola rama. Ningun metodo de momentos sobre `Z_r(z)` sirve.
+>
+> **§5.1 es correcta pero sin contenido mod 4.** La rama que dispara produce `I` = clique en `H`,
+> asi que `floor ≤ ω(H)` en 33.333/33.333 casos, y es un factor 2 mas debil que la cota
+> incondicional `α(D) ≥ (s−|C|)/(K+1)`, que no necesita corte en casos. Lo unico que compra es
+> poder asumir `δ` del core de defectos polilog. Tres arreglos gratis: umbral `θ → 1` reemplaza
+> `20m/171` por `(10+ε)m/171`; "baja degeneracion" debe decir **"core `(K+1)` chico"**, que es lo
+> que se probo y es mas fuerte; y en la linea de "Tomando K=(log s)^B" es la **segunda**
+> alternativa, no la primera.
+>
+> **§5.2 es correcta, con tres correcciones.** El umbral real es **k ≥ 20, no 21** — lo que
+> aprieta es la vacuidad de `L` (configuracion extremal: `u,v` en copias distintas con
+> `d_J(v) = n−1`, razon exactamente `n/(kn+1)`), mientras el cap solo pide `k ≥ 18`; 21 es
+> holgura deliberada. La union `≥ 20n+3` es **falsa en n=1**: usar `s − max(0, n−2)`.
+> Y **las lineas 276-277 estan sobreafirmadas**: `δ(D*) = 0` porque `z` es aislado, asi que la
+> Proposicion **no instancia** el Sublema concentrado. Se repara con **9 copias sin `z`** mas la
+> reduccion por core en el grafo primal (`M_4(k copias) = k·M_4(J)` exacto, 144 instancias).
+> Bonus de dos lineas: `M_4(J ∨ K_1) − M_4(J) ∈ {0,1}` en los 33.864 grafos de orden 3–6, luego
+> **"tener vertice universal" es hipotesis gratis**, y por el mismo argumento el analogo mod 4
+> del Lema 2.1 de FK anclado en `Δ` tambien es equivalente al teorema general.
+>
+> **Lo que la dilucion NO mata**: la arquitectura global de FK sigue siendo una reduccion valida
+> con perdida constante (masa de nucleos `10n/273`, palomar de residuos `1/4`) — plomeria
+> correcta, no fuente de estructura. Y la **rama `|L|` grande esta intacta**: el `H` diluido
+> tiene `L = 0` exacto, asi que toda la barrera vive dentro de la rama `|L|` chica.
+>
+> **El objetivo de este documento quedo obsoleto.** El lema local con perdida polylog no es lo
+> que la escalera necesita: la perdida admisible es `2^{(1−ε)√(log₂ n)}`, cuasi-polinomialmente
+> mas debil. Y un teorema mod 4, por perfecto que sea, **no restringe `F`**: 98 grafos en n=14 y
+> 98 en n=16 con todos los grados `≡ 0 mod 4` tienen `M₂ = M₄ = n` exacto y `F` de 6 a 8,
+> indistinguible de `max(ω,α)`; toda la perdida se paga en el nivel del cruce, que mod 4 nunca
+> toca. Objetivo vigente en CLAUDE.md §4: el gap del cruce `C*`.
+
 **Fuente primaria:** A. Ferber y M. Krivelevich, *Every graph contains a linearly sized induced
 subgraph with all degrees odd*, arXiv:2009.05495v3, Lema 2.5 y su demostracion.
 

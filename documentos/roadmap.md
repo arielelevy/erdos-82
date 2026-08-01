@@ -2,6 +2,27 @@
 
 Documento de cierre de sesión. Para retomar con la cabeza fresca.
 
+> ## ⚠ Este roadmap es de una sesión anterior — 2026-07-31
+>
+> **El objetivo cambió dos veces desde entonces.** No usar la sección "Próximos pasos" de este
+> documento. El estado vigente está en `CLAUDE.md` §2, §4, §4bis y §4ter.
+>
+> En una línea: el marco del cruce está **restaurado** (la refutación del 2026-07-30 estaba
+> sobregirada — falta la cota de **cociente** `(B2)`), el presupuesto corregido dice que **pérdida
+> polylog por nivel alcanza** con umbral `C ≤ 2^{√(log₂n)}`, y el único objetivo genuinamente
+> nuevo es el **gap del cruce** `C*(n) = max_G max{M_q/F : q diádico, q ≥ F/2}`, con
+> reformulación elemental: **un grafo de orden `m` con `k` grados distintos cumple `F ≥ m/g(k)`**
+> (el criterio terminal es `k=1`).
+>
+> Cerrado por medición desde este roadmap: Fourier L1 sobre `Z₄^V` (vacío, techo 0.097 vértices),
+> equidistribución en bloque del bit alto, momentos sobre `Z_r(z)`, la familia local FK como
+> subproblema más fácil (dilución `CORRECT`), el vértice universal como hipótesis (gratis), y
+> **mod 4 como densidad** — un teorema mod 4 perfecto no restringe `F`.
+>
+> ⚠ Y dos afirmaciones nuestras del 2026-07-31 quedaron retractadas el mismo día: que la familia
+> de `C*` tiene `k ≤ 7` clases de grado (circular), y que `(P1)` era un objetivo independiente
+> de la escalera (no lo es).
+
 ---
 
 ## Qué hicimos hoy

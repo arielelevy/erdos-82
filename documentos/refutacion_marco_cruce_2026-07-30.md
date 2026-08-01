@@ -1,10 +1,46 @@
 # Refutación del marco del cruce modular — 2026-07-30
 
-> **Estado: cerrado y verificado dos veces.** Este documento registra la refutación del
+> # ⚠ PARCIALMENTE RETRACTADO — 2026-07-31
+>
+> **Lo que sobrevive**: la identidad `M_q ≥ F` y `M_{q*} = F` (§2), y la falsedad del cruce
+> afilado `F ≥ min(q, M_q)` (§3). Ambos verificados de nuevo.
+>
+> **Lo que se retracta**: la conclusión de que el marco es inútil. La refutación estaba
+> **sobregirada** porque evaluó sólo la cota cumulativa. La minimalidad de `k*` regala
+> información: `M_{2^{k*−1}} > 2^{k*−1}`, y de ahí sale una **segunda** cota
+>
+>     (B2)  F = M_{2^{k*}} ≥ M_{2^{k*−1}}/C > 2^{k*−1}/C
+>
+> que necesita una hipótesis de **cociente** `M_{2q} ≥ M_q/C`, no una densidad absoluta.
+> La misma desigualdad en forma absoluta da `O(1)`; en forma de cociente da `f ≥ √n/4`.
+> El contraejemplo de §3.1 falla el cruce afilado por **exactamente un nivel de pérdida** y
+> **satisface** (B2).
+>
+> **§4.2 es incorrecta**: pérdida polylog por nivel **sí alcanza** (`f ≥ 2^{Θ(log n/loglog n)}`);
+> el umbral exacto es `C ≤ 2^{√(log₂ n)}`; y las constantes están al revés — `O(n^{2/3})`
+> fuerza `C ≥ √2` y `O(√n)` fuerza `C ≥ 2`. El presupuesto correcto, en forma cerrada y
+> verificado contra `F` por fuerza bruta en 63 grafos (n=12,14,16) con 0 violaciones:
+>
+>     log₂ f ≥ (N − x − x²)/(1+x),   C = 2^x,  N = log₂ n
+>
+> **§5 (el objetivo `W_q` con cap `|U| ≤ q+3`) es más fuerte de lo necesario**: el cap existe
+> sólo para mantener la pérdida en 1, y la pérdida puede ser polylog. Ver CLAUDE.md §4 para el
+> objetivo vigente: el **gap del cruce** `C*(n) = max_G max{M_q/F : q diádico, q ≥ F/2}`,
+> con `f(n) ≥ Θ(√(n/C*))` bajo MD. Reformulación equivalente y elemental: un grafo de orden `m`
+> cuyo conjunto de grados tiene tamaño `k` cumple `F ≥ m/g(k)` — el criterio terminal es `k=1`.
+>
+> Origen de la retractación: mismo run `wf_5a72f711-463`, agente `audit:loss-budget`, veredicto
+> `WRONG` con confianza alta. Cotas inferiores de `C*` medidas y certificadas:
+> 2.86 (n=20), 2.36 (26), 2.46 (32), 3.33 (40), 3.00 (48) — sin crecimiento polinomial.
+> Código: `codigo/cstar_search.py`.
+
+> **Estado del documento original: cerrado y verificado dos veces.** Registra la refutación del
 > encuadre central del ataque del cruce modular, el objetivo que lo reemplaza, y los
 > números que sostienen cada afirmación. Todo lo anterior que dependa del "diccionario"
 > `f(n) ≥ n^{1/(1+log₂C)}` queda inválido y está marcado como tal en
 > `writeup_crossover_attack_EN.md` y en `README.md`.
+> ⚠ Esa última frase también se retracta: **el diccionario NO estaba refutado** — es el caso
+> atado de `f(n) ≥ Θ(n^{1/(1+β)}·C*^{−β/(1+β)})`.
 >
 > Origen: auditoría adversarial `erdos82-blindspot-audit` (run `wf_5a72f711-463`,
 > agente `audit:loss-budget`), verificada de forma independiente por
@@ -17,6 +53,11 @@
 `M_q(G) ≥ F(G)` para todo `q`. Por lo tanto el corolario del cruce no es una cota
 inferior sino una **identidad sin holgura**, y acotar `M_q` por abajo no aporta
 información sobre `F`.
+
+⚠ **Retractado en parte (2026-07-31)**: la identidad es correcta, pero "acotar `M_q` por abajo
+no aporta información sobre `F`" vale sólo para la forma **absoluta**. Una cota de **cociente**
+`M_{2q} ≥ M_q/C` en el único nivel del cruce convierte la identidad en un teorema. Ver el bloque
+de retractación al inicio.
 
 ## 2. La prueba [Probado]
 
@@ -123,7 +164,12 @@ Perfil real medido por el auditor: `M_q(G(n,1/2)) ~ max(e·n/q, n^{2/3})`, es de
 `C = 2` hasta `q = n^{1/3}` y después plano (`C = 1`). Ningún `C` uniforme lo describe.
 Y `C = √2` afirmaría `M₄ ≥ n/2.83`, que es falso (`M₄ ~ n/4`).
 
-### 4.2 El presupuesto de pérdida se invierte
+### 4.2 El presupuesto de pérdida se invierte — ⚠ SECCIÓN INCORRECTA, RETRACTADA 2026-07-31
+
+> Todo lo que sigue en esta subsección es erróneo: usa la fórmula **sólo-cumulativa**
+> `n^{1−log₂C}` en lugar de `min_k max(B1, B2)`. Correcto: `log₂ f ≥ (N − x − x²)/(1+x)`;
+> polylog por nivel **alcanza**; el umbral es `C ≤ 2^{√(log₂n)}`; `O(n^{2/3})` fuerza `C ≥ √2`
+> y `O(√n)` fuerza `C ≥ 2`. Se conserva el texto para trazabilidad.
 
 En el único marco que queda probado (`M_q ≥ n/s(q)` aplicado a un subgrafo inducido de
 orden `min(n,q)`, donde `M_q ≤ orden ≤ q` vale automáticamente, dando `F ≥ n/s(n)`):

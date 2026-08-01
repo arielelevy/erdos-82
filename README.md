@@ -1,24 +1,57 @@
 # Erdős Problem #82 — Búsqueda computacional y el ataque del cruce modular
 
-> ## ⚠ ERRATUM — 2026-07-30
+> ## ⚠ ERRATUM — 2026-07-30, **revisado el 2026-07-31**
 >
-> **El marco del cruce modular está refutado.** El mayor subgrafo inducido regular tiene los
-> grados *iguales*, luego es q-modular para **todo** q, luego `M_q(G) ≥ F(G)` siempre. De ahí
-> `q* ≥ F` y, con el criterio terminal, **`M_{q*} = F` exactamente**: el corolario es una
-> *identidad sin holgura*, no una cota inferior. Acotar `M_q` por abajo no dice nada sobre `F`.
+> **La identidad es real; la refutación estaba sobregirada.** El mayor subgrafo inducido regular
+> tiene los grados *iguales*, luego es q-modular para **todo** q, luego `M_q(G) ≥ F(G)` siempre;
+> de ahí `q* ≥ F` y `M_{q*} = F` exactamente. Eso queda **verificado** (34.584 grafos, 0 fallas).
+> Lo que se retracta es la conclusión de que el marco no sirve.
 >
-> Quedan inválidas las secciones **2** (el corolario como herramienta), **4(b)** (`MD ⟹
-> f=Θ(√n)`), **5** (el umbral sub-exponencial), **12** y **13** (el diccionario
-> `f ≥ n^{1/(1+log₂C)}`). El cruce afilado `F ≥ min(q,M_q)` tiene tres contraejemplos
-> verificados; el más filoso es un grafo de 14 vértices con `M₂=M₄=M₈=14=n` —pérdida cero en
-> tres niveles diádicos— y `F=7`.
+> La minimalidad de `k*` regala información: `M_{2^{k*−1}} > 2^{k*−1}`. Hay **dos** cotas:
 >
-> **El objetivo que lo reemplaza:** `W_q = max{|U| : U q-modular, |U| ≤ q+3}`, con
-> `F ≥ min(W_q, q+1)`, y #82 ⟺ `W_q = ω(log n)` para un solo `q = ω(log n)`. Problema de
-> testigo chico, no de densidad.
+> ```
+> (B1)  F = M_{2^{k*}} ≥ n/s(2^{k*})                  cumulativa, decrece con k*
+> (B2)  F = M_{2^{k*}} ≥ M_{2^{k*−1}}/C > 2^{k*−1}/C   un RATIO en el cruce, crece con k*
+> ```
 >
-> Registro completo: **`documentos/refutacion_marco_cruce_2026-07-30.md`**.
-> Verificación independiente: `codigo/verify_crossover_identity.py` (34.584 grafos, 0 fallas).
+> La cota garantizada es `min_k max(B1,B2)`. Antes se evaluaba sólo (B1) en `q=n`, de ahí el
+> "no se sigue nada". **(B2) pide una hipótesis de cociente `M_{2q} ≥ M_q/C`, no una densidad
+> absoluta** — y ésa es toda la diferencia: la misma desigualdad en forma absoluta da `O(1)`, en
+> forma de cociente da `f ≥ √n/4`. El cruce afilado `F ≥ min(q,M_q)` sigue siendo falso, pero el
+> contraejemplo más filoso (14 vértices, `M₂=M₄=M₈=14=n`, `F=7`) falla por **exactamente un nivel
+> de pérdida** y **satisface** (B2).
+>
+> **El presupuesto, corregido** (verificado contra `F` por fuerza bruta en 63 grafos, 0 violaciones):
+>
+> ```
+> log₂ f ≥ (N − x − x²)/(1+x),    C = 2^x,   N = log₂ n
+> ```
+>
+> El diccionario `f ≥ n^{1/(1+log₂C)}` **no estaba refutado**: es el caso atado de
+> `f ≥ Θ(n^{1/(1+β)}·C*^{−β/(1+β)})`. Dos afirmaciones del erratum anterior eran falsas, ambas por
+> usar la fórmula sólo-cumulativa: pérdida **polylog por nivel sí alcanza** (da
+> `f ≥ 2^{Θ(log n/loglog n)}`), y el umbral exacto es `C ≤ 2^{√(log₂n)}` — no "cualquier
+> sub-exponencial", cuya clase correcta es cuasi-polinomial en `q`. Las constantes iban al revés:
+> `O(n^{2/3})` fuerza `C ≥ √2`, `O(√n)` fuerza `C ≥ 2`. Con `f ≤ 4.26√n` de Dyson–McKay, **`C = 2`
+> queda forzado y la ruta no tiene holgura**.
+>
+> **El objetivo vigente** ya no es `W_q` con cap (más fuerte de lo necesario: el cap sólo mantenía
+> la pérdida en 1). Es el **gap del cruce**
+>
+> ```
+> C*(n) = max_G max{ M_q(G)/F(G) : q diádico, q ≥ F(G)/2 },    f(n) ≥ Θ(√(n/C*))  bajo MD
+> ```
+>
+> con reformulación elemental equivalente: **un grafo de orden `m` cuyo conjunto de grados tiene
+> tamaño `k` cumple `F ≥ m/g(k)`** (el criterio terminal es el caso `k=1`). Cotas inferiores de
+> `C*` medidas y certificadas: 2.86 (n=20), 2.36 (26), 2.46 (32), 3.33 (40), 3.00 (48), sin
+> crecimiento polinomial. Un teorema mod 4, en cambio, **no restringe `F`**: 98 grafos en n=14 y
+> 98 en n=16 con todos los grados `≡ 0 mod 4` tienen `M₂ = M₄ = n` exacto y `F` entre 6 y 8,
+> indistinguible de `max(ω,α)`.
+>
+> Registro: **`documentos/refutacion_marco_cruce_2026-07-30.md`** (con su bloque de retractación),
+> `documentos/extraccion_lema_2_5_FK.md` (auditoría de §5.1, §5.2, §5.7), y `CLAUDE.md` §2/§4.
+> Código: `verify_crossover_identity.py`, `cstar_search.py`, `wq_first_moment.py`, `min_m4_exact.py`.
 >
 > Sigue en pie: criterio terminal, invariancia por complemento, Gallai y Ferber–Krivelevich
 > como teoremas, los valores chicos vía Dyson–McKay, y todo el aparato computacional.

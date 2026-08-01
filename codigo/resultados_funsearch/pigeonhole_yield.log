@@ -1,0 +1,160 @@
+=== contraejemplos (spread(V) = q exactamente, el caso apretado) ===
+
+### contraej A n=14 (1^4,8^10)  n=14  F=6  omega=5 alpha=6 piso=6
+   q   M_q  spread  clases  |D|   cota_ph  cumple  F(G[D])  iterado  vs_piso
+   4    10       4       2    7      5.00  True          4        4       -2
+   5    12       5       2    8      6.00  True          4        4       -2
+   6    12       6       2    9      6.00  True          6        4       -2
+   7    14       7       2   10      7.00  True          6        4       -2
+   8     6       0       1    6      6.00  True          6        6        0
+   9     6       0       1    6      6.00  True          6        6        0
+
+### contraej B n=14 (4^12,12^2)  n=14  F=7  omega=4 alpha=5 piso=5
+   q   M_q  spread  clases  |D|   cota_ph  cumple  F(G[D])  iterado  vs_piso
+   4    14       8       2   12      4.67  True          7        2       -3
+   5     7       0       1    7      7.00  True          7        7        2
+   6     7       0       1    7      7.00  True          7        7        2
+   7     7       0       1    7      7.00  True          7        7        2
+   8    14       8       2   12      7.00  True          7        2       -3
+   9     7       0       1    7      7.00  True          7        7        2
+
+### contraej C n=16 (4^12,13^4)  n=16  F=8  omega=5 alpha=8 piso=8
+   q   M_q  spread  clases  |D|   cota_ph  cumple  F(G[D])  iterado  vs_piso
+   4    15       8       2   11      5.00  True          8        8        0
+   5    12       5       2    8      6.00  True          8        8        0
+   6    13       6       2    9      6.50  True          8        8        0
+   7    14       7       2   10      7.00  True          8        8        0
+   8    15       8       2   11      7.50  True          8        8        0
+   9    16       9       2   12      8.00  True          8        8        0
+
+=== Paley ===
+
+### Paley 13  n=13  F=13  omega=3 alpha=3 piso=3
+   q   M_q  spread  clases  |D|   cota_ph  cumple  F(G[D])  iterado  vs_piso
+   4    13       0       1   13     13.00  True         13       13       10
+   5    13       0       1   13     13.00  True         13       13       10
+   6    13       0       1   13     13.00  True         13       13       10
+   7    13       0       1   13     13.00  True         13       13       10
+   8    13       0       1   13     13.00  True         13       13       10
+   9    13       0       1   13     13.00  True         13       13       10
+
+### Paley 17  n=17  F=17  omega=3 alpha=3 piso=3
+   q   M_q  spread  clases  |D|   cota_ph  cumple  F(G[D])  iterado  vs_piso
+   4    17       0       1   17     17.00  True         17       17       14
+   5    17       0       1   17     17.00  True         17       17       14
+   6    17       0       1   17     17.00  True         17       17       14
+   7    17       0       1   17     17.00  True         17       17       14
+   8    17       0       1   17     17.00  True         17       17       14
+   9    17       0       1   17     17.00  True         17       17       14
+
+=== aleatorios ===
+
+### aleatorio p=1/2 n=14 #0  n=14  F=6  omega=5 alpha=5 piso=5
+   q   M_q  spread  clases  |D|   cota_ph  cumple  F(G[D])  iterado  vs_piso
+   4     7       4       2    6      3.50  True          6        6        1
+   5     6       0       1    6      6.00  True          6        6        1
+   6     6       0       1    6      6.00  True          6        6        1
+   7     6       0       1    6      6.00  True          6        6        1
+   8     6       0       1    6      6.00  True          6        6        1
+   9     6       0       1    6      6.00  True          6        6        1
+
+### aleatorio p=1/2 n=14 #1  n=14  F=8  omega=5 alpha=4 piso=5
+   q   M_q  spread  clases  |D|   cota_ph  cumple  F(G[D])  iterado  vs_piso
+   4     8       0       1    8      8.00  True          8        8        3
+   5     8       0       1    8      8.00  True          8        8        3
+   6     8       0       1    8      8.00  True          8        8        3
+   7     8       0       1    8      8.00  True          8        8        3
+   8     8       0       1    8      8.00  True          8        8        3
+   9     8       0       1    8      8.00  True          8        8        3
+
+### aleatorio p=1/2 n=14 #2  n=14  F=8  omega=4 alpha=5 piso=5
+   q   M_q  spread  clases  |D|   cota_ph  cumple  F(G[D])  iterado  vs_piso
+   4     8       0       1    8      8.00  True          8        8        3
+   5     8       0       1    8      8.00  True          8        8        3
+   6     8       0       1    8      8.00  True          8        8        3
+   7     8       0       1    8      8.00  True          8        8        3
+   8     8       0       1    8      8.00  True          8        8        3
+   9     8       0       1    8      8.00  True          8        8        3
+
+### aleatorio p=1/5 n=14 #0  n=14  F=9  omega=3 alpha=9 piso=9
+   q   M_q  spread  clases  |D|   cota_ph  cumple  F(G[D])  iterado  vs_piso
+   4     9       0       1    9      9.00  True          9        9        0
+   5     9       0       1    9      9.00  True          9        9        0
+   6     9       0       1    9      9.00  True          9        9        0
+   7     9       0       1    9      9.00  True          9        9        0
+   8     9       0       1    9      9.00  True          9        9        0
+   9     9       0       1    9      9.00  True          9        9        0
+
+### aleatorio p=1/5 n=14 #1  n=14  F=8  omega=3 alpha=8 piso=8
+   q   M_q  spread  clases  |D|   cota_ph  cumple  F(G[D])  iterado  vs_piso
+   4     8       0       1    8      8.00  True          8        8        0
+   5     8       0       1    8      8.00  True          8        8        0
+   6     8       0       1    8      8.00  True          8        8        0
+   7     8       0       1    8      8.00  True          8        8        0
+   8     8       0       1    8      8.00  True          8        8        0
+   9     8       0       1    8      8.00  True          8        8        0
+
+### aleatorio p=1/5 n=14 #2  n=14  F=8  omega=3 alpha=8 piso=8
+   q   M_q  spread  clases  |D|   cota_ph  cumple  F(G[D])  iterado  vs_piso
+   4     8       0       1    8      8.00  True          8        8        0
+   5     8       0       1    8      8.00  True          8        8        0
+   6     8       0       1    8      8.00  True          8        8        0
+   7     8       0       1    8      8.00  True          8        8        0
+   8     8       0       1    8      8.00  True          8        8        0
+   9     8       0       1    8      8.00  True          8        8        0
+
+### aleatorio p=1/2 n=16 #0  n=16  F=8  omega=5 alpha=4 piso=5
+   q   M_q  spread  clases  |D|   cota_ph  cumple  F(G[D])  iterado  vs_piso
+   4     8       0       1    8      8.00  True          8        8        3
+   5     8       0       1    8      8.00  True          8        8        3
+   6     8       0       1    8      8.00  True          8        8        3
+   7     8       0       1    8      8.00  True          8        8        3
+   8     8       0       1    8      8.00  True          8        8        3
+   9     8       0       1    8      8.00  True          8        8        3
+
+### aleatorio p=1/2 n=16 #1  n=16  F=9  omega=6 alpha=4 piso=6
+   q   M_q  spread  clases  |D|   cota_ph  cumple  F(G[D])  iterado  vs_piso
+   4     9       0       1    9      9.00  True          9        9        3
+   5     9       0       1    9      9.00  True          9        9        3
+   6     9       0       1    9      9.00  True          9        9        3
+   7     9       0       1    9      9.00  True          9        9        3
+   8     9       0       1    9      9.00  True          9        9        3
+   9     9       0       1    9      9.00  True          9        9        3
+
+### aleatorio p=1/2 n=16 #2  n=16  F=8  omega=4 alpha=6 piso=6
+   q   M_q  spread  clases  |D|   cota_ph  cumple  F(G[D])  iterado  vs_piso
+   4     8       0       1    8      8.00  True          8        8        2
+   5     8       0       1    8      8.00  True          8        8        2
+   6     8       0       1    8      8.00  True          8        8        2
+   7     8       0       1    8      8.00  True          8        8        2
+   8     8       0       1    8      8.00  True          8        8        2
+   9     8       0       1    8      8.00  True          8        8        2
+
+### aleatorio p=1/5 n=16 #0  n=16  F=9  omega=3 alpha=9 piso=9
+   q   M_q  spread  clases  |D|   cota_ph  cumple  F(G[D])  iterado  vs_piso
+   4     9       0       1    9      9.00  True          9        9        0
+   5     9       0       1    9      9.00  True          9        9        0
+   6     9       0       1    9      9.00  True          9        9        0
+   7     9       0       1    9      9.00  True          9        9        0
+   8     9       0       1    9      9.00  True          9        9        0
+   9     9       0       1    9      9.00  True          9        9        0
+
+### aleatorio p=1/5 n=16 #1  n=16  F=10  omega=3 alpha=7 piso=7
+   q   M_q  spread  clases  |D|   cota_ph  cumple  F(G[D])  iterado  vs_piso
+   4    10       0       1   10     10.00  True         10       10        3
+   5    10       0       1   10     10.00  True         10       10        3
+   6    10       0       1   10     10.00  True         10       10        3
+   7    10       0       1   10     10.00  True         10       10        3
+   8    10       0       1   10     10.00  True         10       10        3
+   9    10       0       1   10     10.00  True         10       10        3
+
+### aleatorio p=1/5 n=16 #2  n=16  F=9  omega=3 alpha=9 piso=9
+   q   M_q  spread  clases  |D|   cota_ph  cumple  F(G[D])  iterado  vs_piso
+   4     9       0       1    9      9.00  True          9        9        0
+   5     9       0       1    9      9.00  True          9        9        0
+   6     9       0       1    9      9.00  True          9        9        0
+   7     9       0       1    9      9.00  True          9        9        0
+   8     9       0       1    9      9.00  True          9        9        0
+   9     9       0       1    9      9.00  True          9        9        0
+
+guardado en resultados_funsearch/pigeonhole_yield.json  (42.9 s)

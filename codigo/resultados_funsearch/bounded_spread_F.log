@@ -1,0 +1,102 @@
+min F por annealing adversarial, respetando spread(G) <= t
+(t=0 es regular y da F=n, no se corre)
+
+=== n=10 ===
+  n= 10 t=1  F_min=  5  piso=  3  (w=3,a=3)  spread=1  | .5log2n= 1.66  2log2n= 6.64  n^2/3= 4.64  F/n=0.500
+  n= 10 t=1  F_min=  5  piso=  4  (w=3,a=4)  spread=1  | .5log2n= 1.66  2log2n= 6.64  n^2/3= 4.64  F/n=0.500
+  n= 10 t=1  F_min=  5  piso=  4  (w=3,a=4)  spread=1  | .5log2n= 1.66  2log2n= 6.64  n^2/3= 4.64  F/n=0.500
+  -> n=10 t=1: MINIMO sobre 3 restarts = 5
+  n= 10 t=2  F_min=  4  piso=  4  (w=4,a=3)  spread=2  | .5log2n= 1.66  2log2n= 6.64  n^2/3= 4.64  F/n=0.400
+  n= 10 t=2  F_min=  5  piso=  4  (w=3,a=4)  spread=2  | .5log2n= 1.66  2log2n= 6.64  n^2/3= 4.64  F/n=0.500
+  n= 10 t=2  F_min=  5  piso=  4  (w=3,a=4)  spread=2  | .5log2n= 1.66  2log2n= 6.64  n^2/3= 4.64  F/n=0.500
+  -> n=10 t=2: MINIMO sobre 3 restarts = 4
+  n= 10 t=3  F_min=  4  piso=  4  (w=3,a=4)  spread=3  | .5log2n= 1.66  2log2n= 6.64  n^2/3= 4.64  F/n=0.400
+  n= 10 t=3  F_min=  4  piso=  4  (w=3,a=4)  spread=3  | .5log2n= 1.66  2log2n= 6.64  n^2/3= 4.64  F/n=0.400
+  n= 10 t=3  F_min=  4  piso=  4  (w=4,a=4)  spread=3  | .5log2n= 1.66  2log2n= 6.64  n^2/3= 4.64  F/n=0.400
+  -> n=10 t=3: MINIMO sobre 3 restarts = 4
+  n= 10 t=4  F_min=  4  piso=  4  (w=4,a=3)  spread=4  | .5log2n= 1.66  2log2n= 6.64  n^2/3= 4.64  F/n=0.400
+  n= 10 t=4  F_min=  4  piso=  4  (w=4,a=4)  spread=4  | .5log2n= 1.66  2log2n= 6.64  n^2/3= 4.64  F/n=0.400
+  n= 10 t=4  F_min=  4  piso=  4  (w=3,a=4)  spread=4  | .5log2n= 1.66  2log2n= 6.64  n^2/3= 4.64  F/n=0.400
+  -> n=10 t=4: MINIMO sobre 3 restarts = 4
+
+=== n=12 ===
+  n= 12 t=1  F_min=  6  piso=  4  (w=4,a=4)  spread=1  | .5log2n= 1.79  2log2n= 7.17  n^2/3= 5.24  F/n=0.500
+  n= 12 t=1  F_min=  6  piso=  4  (w=4,a=4)  spread=1  | .5log2n= 1.79  2log2n= 7.17  n^2/3= 5.24  F/n=0.500
+  n= 12 t=1  F_min=  6  piso=  4  (w=3,a=4)  spread=1  | .5log2n= 1.79  2log2n= 7.17  n^2/3= 5.24  F/n=0.500
+  -> n=12 t=1: MINIMO sobre 3 restarts = 6
+  n= 12 t=2  F_min=  5  piso=  4  (w=4,a=3)  spread=2  | .5log2n= 1.79  2log2n= 7.17  n^2/3= 5.24  F/n=0.417
+  n= 12 t=2  F_min=  5  piso=  4  (w=4,a=4)  spread=2  | .5log2n= 1.79  2log2n= 7.17  n^2/3= 5.24  F/n=0.417
+  n= 12 t=2  F_min=  6  piso=  5  (w=5,a=3)  spread=2  | .5log2n= 1.79  2log2n= 7.17  n^2/3= 5.24  F/n=0.500
+  -> n=12 t=2: MINIMO sobre 3 restarts = 5
+  n= 12 t=3  F_min=  5  piso=  5  (w=5,a=4)  spread=3  | .5log2n= 1.79  2log2n= 7.17  n^2/3= 5.24  F/n=0.417
+  n= 12 t=3  F_min=  5  piso=  4  (w=4,a=4)  spread=3  | .5log2n= 1.79  2log2n= 7.17  n^2/3= 5.24  F/n=0.417
+  n= 12 t=3  F_min=  5  piso=  4  (w=4,a=4)  spread=2  | .5log2n= 1.79  2log2n= 7.17  n^2/3= 5.24  F/n=0.417
+  -> n=12 t=3: MINIMO sobre 3 restarts = 5
+  n= 12 t=4  F_min=  4  piso=  4  (w=4,a=4)  spread=4  | .5log2n= 1.79  2log2n= 7.17  n^2/3= 5.24  F/n=0.333
+  n= 12 t=4  F_min=  5  piso=  4  (w=4,a=4)  spread=4  | .5log2n= 1.79  2log2n= 7.17  n^2/3= 5.24  F/n=0.417
+  n= 12 t=4  F_min=  5  piso=  4  (w=4,a=4)  spread=4  | .5log2n= 1.79  2log2n= 7.17  n^2/3= 5.24  F/n=0.417
+  -> n=12 t=4: MINIMO sobre 3 restarts = 4
+
+=== n=14 ===
+  n= 14 t=1  F_min=  6  piso=  4  (w=4,a=4)  spread=1  | .5log2n= 1.90  2log2n= 7.61  n^2/3= 5.81  F/n=0.429
+  n= 14 t=1  F_min=  6  piso=  5  (w=5,a=3)  spread=1  | .5log2n= 1.90  2log2n= 7.61  n^2/3= 5.81  F/n=0.429
+  n= 14 t=1  F_min=  7  piso=  4  (w=4,a=3)  spread=1  | .5log2n= 1.90  2log2n= 7.61  n^2/3= 5.81  F/n=0.500
+  -> n=14 t=1: MINIMO sobre 3 restarts = 6
+  n= 14 t=2  F_min=  6  piso=  4  (w=3,a=4)  spread=2  | .5log2n= 1.90  2log2n= 7.61  n^2/3= 5.81  F/n=0.429
+  n= 14 t=2  F_min=  6  piso=  5  (w=5,a=4)  spread=2  | .5log2n= 1.90  2log2n= 7.61  n^2/3= 5.81  F/n=0.429
+  n= 14 t=2  F_min=  6  piso=  5  (w=4,a=5)  spread=2  | .5log2n= 1.90  2log2n= 7.61  n^2/3= 5.81  F/n=0.429
+  -> n=14 t=2: MINIMO sobre 3 restarts = 6
+  n= 14 t=3  F_min=  6  piso=  4  (w=4,a=4)  spread=3  | .5log2n= 1.90  2log2n= 7.61  n^2/3= 5.81  F/n=0.429
+  n= 14 t=3  F_min=  6  piso=  4  (w=4,a=4)  spread=2  | .5log2n= 1.90  2log2n= 7.61  n^2/3= 5.81  F/n=0.429
+  n= 14 t=3  F_min=  6  piso=  4  (w=4,a=4)  spread=2  | .5log2n= 1.90  2log2n= 7.61  n^2/3= 5.81  F/n=0.429
+  -> n=14 t=3: MINIMO sobre 3 restarts = 6
+  n= 14 t=4  F_min=  6  piso=  4  (w=4,a=4)  spread=3  | .5log2n= 1.90  2log2n= 7.61  n^2/3= 5.81  F/n=0.429
+  n= 14 t=4  F_min=  6  piso=  4  (w=4,a=4)  spread=4  | .5log2n= 1.90  2log2n= 7.61  n^2/3= 5.81  F/n=0.429
+  n= 14 t=4  F_min=  6  piso=  5  (w=5,a=4)  spread=4  | .5log2n= 1.90  2log2n= 7.61  n^2/3= 5.81  F/n=0.429
+  -> n=14 t=4: MINIMO sobre 3 restarts = 6
+
+=== n=16 ===
+  n= 16 t=1  F_min=  8  piso=  4  (w=4,a=4)  spread=1  | .5log2n= 2.00  2log2n= 8.00  n^2/3= 6.35  F/n=0.500
+  n= 16 t=1  F_min=  8  piso=  5  (w=4,a=5)  spread=1  | .5log2n= 2.00  2log2n= 8.00  n^2/3= 6.35  F/n=0.500
+  n= 16 t=1  F_min=  8  piso=  4  (w=4,a=4)  spread=1  | .5log2n= 2.00  2log2n= 8.00  n^2/3= 6.35  F/n=0.500
+  -> n=16 t=1: MINIMO sobre 3 restarts = 8
+  n= 16 t=2  F_min=  8  piso=  5  (w=5,a=4)  spread=2  | .5log2n= 2.00  2log2n= 8.00  n^2/3= 6.35  F/n=0.500
+  n= 16 t=2  F_min=  8  piso=  5  (w=5,a=4)  spread=2  | .5log2n= 2.00  2log2n= 8.00  n^2/3= 6.35  F/n=0.500
+  n= 16 t=2  F_min=  8  piso=  5  (w=4,a=5)  spread=2  | .5log2n= 2.00  2log2n= 8.00  n^2/3= 6.35  F/n=0.500
+  -> n=16 t=2: MINIMO sobre 3 restarts = 8
+  n= 16 t=3  F_min=  7  piso=  4  (w=4,a=4)  spread=3  | .5log2n= 2.00  2log2n= 8.00  n^2/3= 6.35  F/n=0.438
+  n= 16 t=3  F_min=  7  piso=  5  (w=5,a=4)  spread=3  | .5log2n= 2.00  2log2n= 8.00  n^2/3= 6.35  F/n=0.438
+  n= 16 t=3  F_min=  7  piso=  5  (w=5,a=4)  spread=3  | .5log2n= 2.00  2log2n= 8.00  n^2/3= 6.35  F/n=0.438
+  -> n=16 t=3: MINIMO sobre 3 restarts = 7
+  n= 16 t=4  F_min=  6  piso=  5  (w=4,a=5)  spread=4  | .5log2n= 2.00  2log2n= 8.00  n^2/3= 6.35  F/n=0.375
+  n= 16 t=4  F_min=  7  piso=  5  (w=5,a=4)  spread=4  | .5log2n= 2.00  2log2n= 8.00  n^2/3= 6.35  F/n=0.438
+  n= 16 t=4  F_min=  6  piso=  5  (w=5,a=5)  spread=4  | .5log2n= 2.00  2log2n= 8.00  n^2/3= 6.35  F/n=0.375
+  -> n=16 t=4: MINIMO sobre 3 restarts = 6
+
+=== n=18 ===
+  n= 18 t=1  F_min=  9  piso=  5  (w=5,a=5)  spread=1  | .5log2n= 2.08  2log2n= 8.34  n^2/3= 6.87  F/n=0.500
+  n= 18 t=1  F_min=  9  piso=  4  (w=4,a=4)  spread=1  | .5log2n= 2.08  2log2n= 8.34  n^2/3= 6.87  F/n=0.500
+  n= 18 t=1  F_min=  9  piso=  5  (w=4,a=5)  spread=1  | .5log2n= 2.08  2log2n= 8.34  n^2/3= 6.87  F/n=0.500
+  -> n=18 t=1: MINIMO sobre 3 restarts = 9
+  n= 18 t=2  F_min=  8  piso=  5  (w=5,a=4)  spread=2  | .5log2n= 2.08  2log2n= 8.34  n^2/3= 6.87  F/n=0.444
+  n= 18 t=2  F_min=  8  piso=  5  (w=5,a=4)  spread=2  | .5log2n= 2.08  2log2n= 8.34  n^2/3= 6.87  F/n=0.444
+  n= 18 t=2  F_min=  8  piso=  5  (w=5,a=4)  spread=2  | .5log2n= 2.08  2log2n= 8.34  n^2/3= 6.87  F/n=0.444
+  -> n=18 t=2: MINIMO sobre 3 restarts = 8
+  n= 18 t=3  F_min=  8  piso=  5  (w=5,a=5)  spread=3  | .5log2n= 2.08  2log2n= 8.34  n^2/3= 6.87  F/n=0.444
+  n= 18 t=3  F_min=  8  piso=  5  (w=4,a=5)  spread=3  | .5log2n= 2.08  2log2n= 8.34  n^2/3= 6.87  F/n=0.444
+  n= 18 t=3  F_min=  8  piso=  5  (w=5,a=4)  spread=3  | .5log2n= 2.08  2log2n= 8.34  n^2/3= 6.87  F/n=0.444
+  -> n=18 t=3: MINIMO sobre 3 restarts = 8
+  n= 18 t=4  F_min=  8  piso=  5  (w=5,a=5)  spread=4  | .5log2n= 2.08  2log2n= 8.34  n^2/3= 6.87  F/n=0.444
+  n= 18 t=4  F_min=  8  piso=  5  (w=5,a=5)  spread=4  | .5log2n= 2.08  2log2n= 8.34  n^2/3= 6.87  F/n=0.444
+  n= 18 t=4  F_min=  8  piso=  5  (w=5,a=4)  spread=4  | .5log2n= 2.08  2log2n= 8.34  n^2/3= 6.87  F/n=0.444
+  -> n=18 t=4: MINIMO sobre 3 restarts = 8
+
+=== TABLA FINAL: min F hallado ===
+  n    t=1  t=2  t=3  t=4   .5log2n  2log2n
+   10    5    4    4    4       1.66    6.64
+   12    6    5    5    4       1.79    7.17
+   14    6    6    6    6       1.90    7.61
+   16    8    8    7    6       2.00    8.00
+   18    9    8    8    8       2.08    8.34
+
+guardado en resultados_funsearch/bounded_spread_F.json  (1119.7 s)

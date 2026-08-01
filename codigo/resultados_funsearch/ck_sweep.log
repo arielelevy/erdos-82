@@ -1,0 +1,4 @@
+### n=32 q=30 k~2
+n=32 q=30: minimizar F sobre grados en una clase residual mod q
+  motor de F: ILP HiGHS, optimalidad obligatoria, 25.0s por grado
+  reinicio 0: arranque F=32 n/F=1.00 grados=[16]

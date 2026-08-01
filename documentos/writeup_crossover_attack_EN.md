@@ -1,6 +1,46 @@
 # A modular-lifting attack on Erdős #82, with a proved base and a localized open lemma
 
-> ## ⚠ ERRATUM — 2026-07-30. DO NOT CIRCULATE THIS NOTE AS IT STANDS.
+> ## ⚠ ERRATUM — 2026-07-30, **REVISED 2026-07-31**. DO NOT CIRCULATE AS IT STANDS.
+>
+> **Read this revision first: the erratum below is itself over-drawn.**
+>
+> The identity is real and re-verified: $M_q\ge F$ for all $q$, hence $M_{q^\*}=F$ exactly.
+> What is retracted is the conclusion that lower bounds on $M_q$ "constrain $F$ not at all".
+> That holds only for the **absolute** form. Minimality of $k^\*$ supplies free information,
+> $M_{2^{k^\*-1}}>2^{k^\*-1}$, giving a **second** bound
+> $$\text{(B2)}\qquad F=M_{2^{k^\*}}\;\ge\;M_{2^{k^\*-1}}/C\;>\;2^{k^\*-1}/C,$$
+> which needs a **ratio** hypothesis $M_{2q}\ge M_q/C$ rather than a density bound. The same
+> inequality in absolute form yields $O(1)$; in ratio form it yields $f\ge\sqrt n/4$. The
+> guaranteed bound is $\min_k\max(\text{B1},\text{B2})$, attained at the crossing. The sharp
+> crossover $F\ge\min(q,M_q)$ is still false, but the 14-vertex counterexample fails it by
+> **exactly one level's loss** and satisfies (B2).
+>
+> Consequently §8/§8bis are **not** refuted: the dictionary $f\ge n^{1/(1+\log_2C)}$ is the tied
+> special case of $f\ge\Theta\!\big(n^{1/(1+\beta)}C^{*-\beta/(1+\beta)}\big)$. The correct
+> budget, verified against brute-forced $F$ on 63 graphs with 0 violations, is
+> $$\log_2 f\;\ge\;\frac{N-x-x^2}{1+x},\qquad C=2^x,\;N=\log_2 n .$$
+> Per-level **polylog loss suffices** (giving $f\ge2^{\Theta(\log n/\log\log n)}$); the exact
+> threshold is $C\le2^{\sqrt{\log_2 n}}$, so §9(f) is wrong in a different way than stated —
+> the admissible class is quasi-polynomial in $q$, not "any sub-exponential". The calibrations
+> are **inverted**: $O(n^{2/3})$ forces $C\ge\sqrt2$ and $O(\sqrt n)$ forces $C\ge2$. With
+> Dyson–McKay's $f\le4.26\sqrt n$, $C\ge2$ is forced and the route has no slack.
+>
+> The replacement objective is **not** $W_q$ with the $|U|\le q+3$ cap (stronger than needed —
+> the cap exists only to keep the loss at 1). It is the **crossing gap**
+> $C^*(n)=\max_G\max\{M_q/F: q \text{ dyadic},\,q\ge F/2\}$, with $f\ge\Theta(\sqrt{n/C^*})$
+> under modular density, and the elementary equivalent: *a graph of order $m$ whose degree set
+> has size $k$ satisfies $F\ge m/g(k)$* (the terminal criterion is $k=1$). Certified lower
+> bounds on $C^*$: 2.86 ($n{=}20$), 2.36 (26), 2.46 (32), 3.33 (40), 3.00 (48).
+>
+> Also settled 2026-07-31: a mod-4 theorem alone constrains $F$ not at all (98 graphs at
+> $n{=}14$ and 98 at $n{=}16$ with all degrees $\equiv0\bmod4$ have $M_2=M_4=n$ exactly and
+> $F$ between 6 and 8); the weighted Fourier criterion is **vacuous** (ceiling 0.097 vertices);
+> and the FK local family is not an easier subproblem (dilution audited `CORRECT`, with $k\ge20$
+> the real threshold and "universal centre" a free hypothesis).
+>
+> ---
+>
+> ### Erratum of 2026-07-30, as originally written (superseded above, kept for traceability)
 >
 > The central framing of this note is **refuted**. Since the largest regular induced
 > subgraph has all degrees *equal*, it is $q$-modular for **every** $q$, hence

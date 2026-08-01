@@ -223,38 +223,32 @@ def spread(adj, n):
     return max(ds) - min(ds)
 
 
-def random_bounded_spread(n, t, rng, tries=4000):
-    """Grafo aleatorio con Delta - delta <= t, por reparacion greedy."""
+def random_bounded_spread(n, t, rng, tries=3000):
+    """Grafo aleatorio con Delta - delta <= t, por Havel-Hakimi sobre una secuencia
+    casi-regular. La reparacion greedy anterior fallaba para t chico y n grande: no
+    lograba construir ni el grafo inicial, y las configuraciones t=1,2 quedaban vacias.
+    """
+    lo_min = max(1, t + 1)
+    hi_max = n - 2 - t
+    if hi_max < lo_min:
+        lo_min, hi_max = 1, max(1, n - 2)
     for _ in range(tries):
-        p = float(rng.uniform(0.25, 0.75))
-        adj = [0] * n
-        for i in range(n):
-            for j in range(i + 1, n):
-                if rng.random() < p:
-                    adj[i] |= 1 << j
-                    adj[j] |= 1 << i
-        for _ in range(60 * n):
-            if spread(adj, n) <= t:
-                return adj
-            ds = [adj[v].bit_count() for v in range(n)]
-            hi = max(range(n), key=lambda v: ds[v])
-            lo = min(range(n), key=lambda v: ds[v])
-            if adj[hi] >> lo & 1:
-                # bajar hi y subir lo a la vez es imposible por su arista comun:
-                # cortar hi con un vecino que no sea lo
-                cands = [u for u in range(n) if u != lo and adj[hi] >> u & 1]
-                if not cands:
-                    break
-                u = cands[int(rng.integers(len(cands)))]
-                adj[hi] ^= 1 << u
-                adj[u] ^= 1 << hi
+        d = int(rng.integers(lo_min, hi_max + 1)) if hi_max > lo_min else lo_min
+        target = [d + int(rng.integers(0, t + 1)) for _ in range(n)]
+        if sum(target) % 2:
+            i = int(rng.integers(n))
+            if target[i] < d + t:
+                target[i] += 1
+            elif target[i] > d:
+                target[i] -= 1
             else:
-                adj[hi] ^= 1 << lo
-                adj[lo] ^= 1 << hi
-                # eso baja hi y sube lo? no: quita la no-arista => la agrega
-                if not (adj[hi] >> lo & 1):
-                    pass
-        if spread(adj, n) <= t:
+                continue
+            if sum(target) % 2:
+                continue
+        if max(target) - min(target) > t:
+            continue
+        adj = havel_hakimi(target, n, rng)
+        if adj is not None and spread(adj, n) <= t:
             return adj
     return None
 

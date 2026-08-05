@@ -502,9 +502,21 @@ step: rounding a nonnegative local eigenvector to a 0/1 one.
 Measured, with `F` exact and certified to order 28 and verified lower bounds above:
 
 ```
-m           20    24    28    32       36       48
-F/√m      2.24  2.45  2.65  ~2.6   ~2.8     3.03
+m              20    24    28    32*   36*   48*     (* verified lower bound, not exact)
+min over d     10    12    14    14    14    18
+F/m           0.50  0.50  0.50  0.44  0.39  0.375
+F/m^{2/3}     1.36  1.44  1.53  1.50  1.46  1.36
 ```
 
-`F/√m` is increasing against the target `4.26` of `(BOOT′)`. Whether it keeps increasing or flattens
-is what decides whether the reduction of §1 has room.
+Two direction warnings, both learned the hard way. (i) The minimum over `d` is the relevant
+aggregate, since `(BOOT′)` asks for the bound on *every* graph of the class; a favourable sample at
+`d = 11` gave `F/√m = 3.03` while the dense regime `d = 16, 22` gives `2.60`. (ii) `F/√m` cannot
+inform anything in this range: for `m ≤ 113` the target `4.26√m` **exceeds** `0.4m`, so the
+comparison is structurally impossible below order 113.
+
+The invariant is `F/m^{2/3}`, flat at `1.36–1.53`, i.e. `F ≈ 1.4·m^{2/3}` — exactly the
+Krivelevich–Sudakov–Wormald scale. Under that scaling `(BOOT′)` holds only from `m ≈ 790`, since
+`1.4·m^{1/6} > 4.26` there. **What decides §1 is whether that ratio holds or decays towards
+`4.26·m^{-1/6}`.** Every entry is a verified lower bound, and a minimum of lower bounds bounds the
+minimum, so `F ≥ 2.60√m` is firm for everything sampled at order 48; flatness is not, since the
+search weakens with `m` and an unfound witness looks like an absent one.

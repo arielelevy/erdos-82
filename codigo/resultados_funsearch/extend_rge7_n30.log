@@ -1,0 +1,6 @@
+leyendo ../datos/regsub_ge7.29some.g6.gz
+25 grafos leidos, orden 29
+  control del archivo: existe regular de orden >=7 en el grafo 0? False   (tiene que ser False)
+grafo 0: 4736 clausulas de |T|=6 (1.4s)
+  ronda 0: testigo de orden 8 grado 6 -> clausula nueva (|T|=7); total 4737
+  ronda 1: testigo de orden 7 grado 6 -> clausula nueva (|T|=6); total 4738

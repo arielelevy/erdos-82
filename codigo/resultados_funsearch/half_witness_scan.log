@@ -10,3 +10,6 @@ m=40: objetivo floor(m/2)=20   (m^(2/3)=11.7, 2log2m=10.6); d hasta 18
   d= 16 b= 14 greedy=  6 -> no hallado (indeciso)  [198.1s]   <-- CANDIDATO, certificar
   d= 16 b=  6 greedy=  7 -> no hallado (indeciso)  [191.5s]   <-- CANDIDATO, certificar
   d= 17 b=  8 greedy=  6 -> no hallado (indeciso)  [210.2s]   <-- CANDIDATO, certificar
+  d= 17 b= 10 greedy=  6 -> no hallado (indeciso)  [205.0s]   <-- CANDIDATO, certificar
+  d= 17 b= 28 greedy=  6 -> no hallado (indeciso)  [207.0s]   <-- CANDIDATO, certificar
+  d= 18 b=  8 greedy=  6 -> no hallado (indeciso)  [216.8s]   <-- CANDIDATO, certificar

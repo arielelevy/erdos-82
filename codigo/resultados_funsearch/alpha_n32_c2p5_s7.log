@@ -1,0 +1,7 @@
+n=32 modo=casi_regular q=0: minimizar F con F exacto certificado por factibilidad
+  reinicio 0: arranque F=22 F/n=0.688
+    paso 1: F=21 F/n=0.656 [filtrados 1 descartes 0]
+    paso 3: F=20 F/n=0.625 [filtrados 2 descartes 0]
+    paso 7: F=19 F/n=0.594 [filtrados 5 descartes 0]
+    paso 10: F=18 F/n=0.562 [filtrados 7 descartes 0]
+    paso 41: F=16 F/n=0.500 [filtrados 37 descartes 0]

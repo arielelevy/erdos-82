@@ -1,2 +1,3 @@
 n=24 modo=libre q=0: minimizar F con F exacto certificado por factibilidad
   reinicio 0: arranque F=10 F/n=0.417
+    paso 706: F=9 F/n=0.375 [filtrados 706 descartes 0]

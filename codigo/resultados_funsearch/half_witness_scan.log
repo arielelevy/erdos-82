@@ -1,0 +1,5 @@
+
+m=40: objetivo floor(m/2)=20   (m^(2/3)=11.7, 2log2m=10.6); d hasta 18
+  d=  4 b= 24 greedy= 12 -> testigo OK  [3.7s]
+  d=  4 b=  4 greedy= 15 -> testigo OK  [4.2s]
+  d=  4 b= 30 greedy= 15 -> testigo OK  [9.0s]

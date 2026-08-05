@@ -6,3 +6,6 @@ codigo/datos/
 # logs y PIDs de corridas en background
 *.pid
 *.err.log
+
+# datos externos descargados (McKay, muestras de R_{>=k}(n))
+datos/*.gz

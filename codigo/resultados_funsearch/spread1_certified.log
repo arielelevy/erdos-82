@@ -1,0 +1,121 @@
+
+m=20: WLOG d+1 <= (m-1)/2, o sea d <= 8. referencias: m/2=10.0  m^(2/3)=7.4  2log2m=8.6
+  d=  2 b=  6 F= 13 cert  F/m=0.650
+  d=  2 b= 14 F= 15 cert  F/m=0.750
+  d=  2 b=  4 F= 14 cert  F/m=0.700
+  d=  2 b=  6 F= 13 cert  F/m=0.650
+  d=  2 b=  4 F= 16 cert  F/m=0.800
+  d=  2: mejor F certificado = 13  (floor(m/2)=10)
+  d=  4 b=  6 F= 11 cert  F/m=0.550
+  d=  4 b= 14 F= 12 cert  F/m=0.600
+  d=  4 b=  4 F= 12 cert  F/m=0.600
+  d=  4 b= 18 F= 12 cert  F/m=0.600
+  d=  4 b= 12 F= 12 cert  F/m=0.600
+  d=  4: mejor F certificado = 11  (floor(m/2)=10)
+  d=  6 b= 10 F= 13 cert  F/m=0.650
+  d=  6 b= 16 F= 10 cert  F/m=0.500
+  d=  6 b= 16 F= 13 cert  F/m=0.650
+  d=  6 b=  4 F= 13 cert  F/m=0.650
+  d=  6 b= 18 F= 12 cert  F/m=0.600
+  d=  6: mejor F certificado = 10  (floor(m/2)=10)
+  d=  7 b=  6 F= 12 cert  F/m=0.600
+  d=  7 b=  6 F= 11 cert  F/m=0.550
+  d=  7 b=  2 F= 11 cert  F/m=0.550
+  d=  7 b=  2 F= 12 cert  F/m=0.600
+  d=  7 b=  6 F= 11 cert  F/m=0.550
+  d=  7: mejor F certificado = 11  (floor(m/2)=10)
+  d=  8 b= 12 F= 12 cert  F/m=0.600
+  d=  8 b= 10 F= 12 cert  F/m=0.600
+  d=  8 b=  8 F= 12 cert  F/m=0.600
+  d=  8 b= 10 F= 12 cert  F/m=0.600
+  d=  8 b=  6 F= 12 cert  F/m=0.600
+  d=  8: mejor F certificado = 12  (floor(m/2)=10)
+
+m=24: WLOG d+1 <= (m-1)/2, o sea d <= 10. referencias: m/2=12.0  m^(2/3)=8.3  2log2m=9.2
+  d=  2 b=  6 F= 18 cert  F/m=0.750
+  d=  2 b= 18 F= 16 cert  F/m=0.667
+  d=  2 b=  4 F= 14 cert  F/m=0.583
+  d=  2 b=  8 F= 19 cert  F/m=0.792
+  d=  2 b= 10 F= 15 cert  F/m=0.625
+  d=  2: mejor F certificado = 14  (floor(m/2)=12)
+  d=  5 b=  4 F= 14 cert  F/m=0.583
+  d=  5 b= 12 F= 16 cert  F/m=0.667
+  d=  5 b= 12 F= 14 cert  F/m=0.583
+  d=  5 b=  2 F= 14 cert  F/m=0.583
+  d=  5 b=  6 F= 14 cert  F/m=0.583
+  d=  5: mejor F certificado = 14  (floor(m/2)=12)
+  d=  8 b= 20 F= 14 cert  F/m=0.583
+  d=  8 b= 20 F= 13 cert  F/m=0.542
+  d=  8 b= 16 F= 12 cert  F/m=0.500
+  d=  8 b=  8 F= 13 cert  F/m=0.542
+  d=  8 b= 22 F= 12 cert  F/m=0.500
+  d=  8: mejor F certificado = 12  (floor(m/2)=12)
+  d=  9 b= 20 F= 14 cert  F/m=0.583
+  d=  9 b= 14 F= 12 cert  F/m=0.500
+  d=  9 b= 10 F= 13 cert  F/m=0.542
+  d=  9 b=  2 F= 14 cert  F/m=0.583
+  d=  9 b= 20 F= 12 cert  F/m=0.500
+  d=  9: mejor F certificado = 12  (floor(m/2)=12)
+  d= 10 b=  8 F= 13 cert  F/m=0.542
+  d= 10 b= 14 F= 12 cert  F/m=0.500
+  d= 10 b= 20 F= 13 cert  F/m=0.542
+  d= 10 b= 22 F= 14 cert  F/m=0.583
+  d= 10 b=  4 F= 14 cert  F/m=0.583
+  d= 10: mejor F certificado = 12  (floor(m/2)=12)
+
+m=28: WLOG d+1 <= (m-1)/2, o sea d <= 12. referencias: m/2=14.0  m^(2/3)=9.2  2log2m=9.6
+  d=  2 b= 10 F= 19 cert  F/m=0.679
+  d=  2 b= 18 F= 19 cert  F/m=0.679
+  d=  2 b= 26 F= 21 cert  F/m=0.750
+  d=  2 b= 24 F= 20 cert  F/m=0.714
+  d=  2 b= 16 F= 21 cert  F/m=0.750
+  d=  2: mejor F certificado = 19  (floor(m/2)=14)
+  d=  6 b= 26 F= 16 cert  F/m=0.571
+  d=  6 b= 16 F= 16 cert  F/m=0.571
+  d=  6 b= 16 F= 18 cert  F/m=0.643
+  d=  6 b= 20 F= 17 cert  F/m=0.607
+  d=  6 b= 18 F= 16 cert  F/m=0.571
+  d=  6: mejor F certificado = 16  (floor(m/2)=14)
+  d= 10 b=  2 F= 14 cert  F/m=0.500
+  d= 10 b= 20 F= 16 cert  F/m=0.571
+  d= 10 b=  2 F= 14 cert  F/m=0.500
+  d= 10 b=  2 F= 14 cert  F/m=0.500
+  d= 10 b= 12 F= 14 cert  F/m=0.500
+  d= 10: mejor F certificado = 14  (floor(m/2)=14)
+  d= 11 b=  4 F= 15 cert  F/m=0.536
+  d= 11 b=  8 F= 16 cert  F/m=0.571
+  d= 11 b= 22 F= 14 cert  F/m=0.500
+  d= 11 b= 14 F= 14 cert  F/m=0.500
+  d= 11 b= 16 F= 15 cert  F/m=0.536
+  d= 11: mejor F certificado = 14  (floor(m/2)=14)
+  d= 12 b= 12 F= 15 cert  F/m=0.536
+  d= 12 b= 16 F= 14 cert  F/m=0.500
+  d= 12 b=  8 F= 16 cert  F/m=0.571
+  d= 12 b= 10 F= 14 cert  F/m=0.500
+  d= 12 b= 22 F= 14 cert  F/m=0.500
+  d= 12: mejor F certificado = 14  (floor(m/2)=14)
+
+m=32: WLOG d+1 <= (m-1)/2, o sea d <= 14. referencias: m/2=16.0  m^(2/3)=10.1  2log2m=10.0
+  d=  2 b=  8 F= 24 cert  F/m=0.750
+  d=  2 b=  8 F= 26 cert  F/m=0.812
+  d=  2 b=  2 F= 23 cert  F/m=0.719
+  d=  2 b= 24 F= 23 cert  F/m=0.719
+  d=  2 b= 24 F= 23 cert  F/m=0.719
+  d=  2: mejor F certificado = 23  (floor(m/2)=16)
+  d=  7 b= 26 F= 17 cert  F/m=0.531
+  d=  7 b=  2 F= 19 cert  F/m=0.594
+  d=  7 b= 26 F= 17 cert  F/m=0.531
+  d=  7 b= 22 F= 17 cert  F/m=0.531
+  d=  7 b= 30 F= 17 cert  F/m=0.531
+  d=  7: mejor F certificado = 17  (floor(m/2)=16)
+  d= 12 b= 16 F= 16 SIN CERT  F/m=0.500
+  d= 12 b=  2 F= 14 SIN CERT  F/m=0.438
+  d= 12 b= 30 F= 15 SIN CERT  F/m=0.469
+  d= 12 b= 30 F= 16 SIN CERT  F/m=0.500
+  d= 12 b=  4 F= 15 SIN CERT  F/m=0.469
+  d= 13 b= 26 F= 16 SIN CERT  F/m=0.500
+  d= 13 b= 22 F= 15 SIN CERT  F/m=0.469
+  d= 13 b= 24 F= 15 SIN CERT  F/m=0.469
+  d= 13 b= 24 F= 16 SIN CERT  F/m=0.500
+  d= 13 b= 14 F= 15 SIN CERT  F/m=0.469
+  d= 14 b=  6 F= 16 SIN CERT  F/m=0.500

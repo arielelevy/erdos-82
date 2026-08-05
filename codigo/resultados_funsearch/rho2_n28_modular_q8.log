@@ -2,3 +2,23 @@ n=28 modo=modular q=8: minimizar F con F exacto certificado por factibilidad
   reinicio 0: arranque F=14 F/n=0.500
     paso 3: F=13 F/n=0.464 [filtrados 3 descartes 0]
     paso 284: F=12 F/n=0.429 [filtrados 242 descartes 0]
+  reinicio 0 cerrado: F=12 gcd=8 gcd>=F/2=True
+  reinicio 1: arranque F=13 F/n=0.464
+    paso 4: F=12 F/n=0.429 [filtrados 4 descartes 0]
+  reinicio 1 cerrado: F=12 gcd=8 gcd>=F/2=True
+  reinicio 2: arranque F=14 F/n=0.500
+    paso 14: F=13 F/n=0.464 [filtrados 14 descartes 0]
+    paso 19: F=12 F/n=0.429 [filtrados 18 descartes 0]
+    paso 154: F=11 F/n=0.393 [filtrados 151 descartes 0]
+  reinicio 2 cerrado: F=11 gcd=8 gcd>=F/2=True
+  reinicio 3: arranque F=10 F/n=0.357
+    paso 2: F=9 F/n=0.321 [filtrados 2 descartes 0]
+  reinicio 3 cerrado: F=9 gcd=8 gcd>=F/2=True
+  reinicio 4: arranque F=12 F/n=0.429
+    paso 1: F=11 F/n=0.393 [filtrados 1 descartes 0]
+    paso 103: F=10 F/n=0.357 [filtrados 102 descartes 0]
+    paso 1566: F=9 F/n=0.321 [filtrados 1554 descartes 0]
+  reinicio 4 cerrado: F=9 gcd=8 gcd>=F/2=True
+
+n=28 modo=modular q=8: mejor F=9 F/n=0.321 gcd=8
+guardado en resultados_funsearch/rho2_n28_modular_q8.json

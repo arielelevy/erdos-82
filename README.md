@@ -649,28 +649,50 @@ elemental y autocontenido:
 
 #### 15.4 ★★★ La ruta con más valor esperado: normalización de AKS + bootstrap
 
-Detalle completo en [`MAPA.md`](MAPA.md) §4. En dos líneas:
-
-- **(N1)** Alon–Krivelevich–Sudakov 2008: todo grafo de orden `n` tiene un inducido de orden
-  `n^{1−O(1/c)}` con `Δ ≤ c·δ`. Luego `f(n) ≥ f_c(n^{1−ε})`, `ε = O(1/c)`.
-- **(N2)** *(elemental, probado acá)*: usando `F(G) = F(Ḡ)`, o `G` o `Ḡ` es casi regular **con
-  `δ ≥ (m−1)/(2c)`**. ⟹ **WLOG el grafo es casi regular y denso.**
-- **El bootstrap**: si `f_c(m) ≥ α·f(m)` con `α` constante, entonces `f(n) ≥ α·f(n^{1−ε})`, que
-  **itera sobre `f` misma** y da `f(n) ≥ (log n)^{log α/ε}`.
-
-> **#82 se sigue de una ganancia multiplicativa fija y arbitrariamente chica**: basta
-> `α > 1 + O(1/c)` para algún `c` constante. La ruta modular necesitaba `ρ ≫ log n` porque consume
-> la cota de un saque; ésta necesita `1 + δ` porque **compone**.
-
-**La forma exacta del objetivo es una carrera entre dos constantes.** `α(c)` decrece en `c` y
-`α(∞)=1`, y `ε(c) = K/c` con `K` la constante del exponente de AKS. La condición es literalmente
+Detalle completo en [`MAPA.md`](MAPA.md) §4. La pieza publicada es el **Teorema 1.2** de
+Alon–Krivelevich–Sudakov 2008 (arXiv:0710.2106v2), no su Proposición 1.1:
 
 ```
-α(c) ≥ 1 + k/c    con    k > K
+Teor 1.2   densidad >= p  ==>  inducido (1+eps)-casi-regular en  (0.5 eps/6)^{144/(eps² ln(1/p))} · n
 ```
 
-Los dos lados son explícitos: `K` sale de leer la demostración de AKS (no el abstract), y `k` es
-lo que mide `rho_measure.py --modo casi_regular`.
+El tamaño es **LINEAL** en `n`, con `γ = γ(ε,p)` constante. Y la hipótesis de densidad es gratis:
+`F(G) = F(Ḡ)` y uno de los dos tiene densidad `≥ ½`, así que se aplica con `p = ½` siempre.
+Con `f` monótona (`F(G) ≥ F(G−v)`), si `f_{1+ε}(m) ≥ α·f(m)` entonces
+
+```
+f(n) ≥ α·f(γn)   ⟹   f(n) ≥ C · n^{log α / log(1/γ)}
+```
+
+> **Basta `α > 1`.** `γ` sólo afecta el exponente final, no su positividad. La ruta modular
+> necesitaba `ρ ≫ log n` porque consume la cota de un saque; ésta necesita cualquier ganancia
+> constante porque **compone**. Con Prop 1.1 (tamaño `n^{1−b/K}`) había una carrera entre
+> constantes; **el Teorema 1.2 la elimina.**
+
+Y como Dyson–McKay dan `f(m) ≤ 4.257√m`, alcanza una forma con constante explícita:
+
+> **(BOOT′)** Todo grafo `(1+ε)`-casi-regular de orden `m` cumple `F(H) ≥ 4.26·√m`.
+
+⚠ **Y no hay margen polilogarítmico** *(corregido 2026-08-05)*: la versión anterior de esta
+sección decía que de la clase se espera `m^{2/3}`. **Falso.** Las dos construcciones extremales
+conocidas ya son casi regulares — AKS `Δ/δ = 3.0`, Dyson–McKay `Δ/δ = 1.894` — porque su
+heterogeneidad está en el perfil de **probabilidades**, no en los **grados**. Luego `(BOOT′)` es
+falsa para `ε ≥ 0.9`, y lo que queda vivo es la **ventana estrecha** `c = 1+ε` con `ε` chico.
+
+El funcional de Dyson–McKay reingenierizado (`dm_window_tradeoff.py`, verificado: reproduce
+`9/163` y `4.2557` a cuatro cifras) da el costo de angostar la ventana en forma cerrada:
+
+```
+ r = Δ/δ    A(r)   costo A(r)/A(1.894)        δ del bootstrap
+  1.894    4.255        1.00                        —
+  1.200    5.995        1.41                     1.6e-05
+  1.100    7.925        1.86                     6.2e-06
+  1.010   23.491        5.52                        —
+```
+
+`A(r) → ∞` cuando `r → 1`. El costo es la forma exacta de `α`, y el exponente resultante
+`δ = log α/log(1/γ)` es minúsculo pero **positivo**. `A(r)` es cota **superior** de `f_r`, así que
+esto es evidencia sobre la única familia conocida, no demostración.
 
 **Medición con su control** (`alpha_audit.py`, `c = 2.5`): `α̂` = 1.00 (n=16), 1.00 (20), 1.00 (24),
 1.30 (28), 1.23 (32) — pero en `n=20` y `n=32` el minimizador **libre** tiene `Δ/δ` = 2.00 y 1.82,
@@ -686,7 +708,29 @@ Rama descartada en el camino *(2026-08-04)*: la dicotomía "jumbled ⟹ segundo 
 Krivelevich–Sudakov–Wormald ⟹ `F ≈ m^{2/3}`". El argumento de KSW usa **independencia de aristas**
 y concentración binomial, no pseudoaleatoriedad; no existe "jumbled ⟹ `F` grande".
 
-#### 15.5 Orden de trabajo
+#### 15.5 ★ El hecho nuevo: spread 1 ⟹ `F = m/2`, y su mecanismo
+
+`F` exacto **certificado**, barriendo `d` hasta el tope de la reducción por complemento
+(`d+1 ≤ (m−1)/2`, o sea incluyendo el régimen denso):
+
+```
+m=20 → min F = 10 = ⌊m/2⌋     m=24 → 12 = ⌊m/2⌋     m=28 → 14 = ⌊m/2⌋
+       en m=28:  m^{2/3} = 9.2   y   2log₂m = 9.6   — muy por debajo de 14
+```
+
+Y los testigos tienen todos la misma forma: `|S| = m/2` con grado `d' = d/2` **exacto**, o sea que
+cada superviviente conserva la mitad de su vecindad. La condición equivalente no habla de
+regularidad:
+
+> **(H)** Todo grafo tiene `S` con `|S| ≥ m/2` y `deg_S(v) = ⌊deg(v)/2⌋` para todo `v ∈ S`.
+
+Es un problema de **grados prescriptos** — la familia de Gallai y Ferber–Krivelevich, apuntada a un
+objetivo nuevo. Probarlo daría la **primera cota inferior superlogarítmica de `F` para una clase
+natural** (hoy lo mejor para cualquier clase es `Ω(log n)` de Ramsey). ⚠ No puede ser local: el
+testigo borra la mitad de la vecindad de cada superviviente (`t/d = 0.50` en los tres casos).
+Código: `spread1_certified.py`, `spread1_mechanism.py`, `half_witness_scan.py`.
+
+#### 15.5bis Orden de trabajo
 
 1. **Cerrar la medición de `ρ`** *(en curso)*: `rho_measure.py`, `n = 16…40`, modos `libre` y
    `modular` con el **mismo** recocido, presupuesto y `F` exacto certificado, de modo que el piso

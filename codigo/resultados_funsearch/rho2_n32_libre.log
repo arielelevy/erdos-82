@@ -1,1 +1,2 @@
 n=32 modo=libre q=0: minimizar F con F exacto certificado por factibilidad
+  reinicio 0: arranque F=13 F/n=0.406

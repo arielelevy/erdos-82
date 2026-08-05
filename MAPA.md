@@ -168,23 +168,52 @@ subiendo `c`:
   restringido y el mínimo libre de `F`, con el **mismo** recocido en los dos lados.
   Instrumento: `rho_measure.py --modo casi_regular --c 2.5`.
 
-### La forma exacta de lo que hay que probar: **una carrera entre dos constantes**
+### ★ El Teorema 1.2 de AKS elimina la carrera de constantes: la reducción es LINEAL
 
-`α(c)` es **decreciente** en `c` (más `c` = restricción más débil = menos ganancia) y `α(∞) = 1`.
-Y `ε(c) = K/c` para alguna constante `K` de la prueba de AKS. La condición del bootstrap
-`log α(c) > ε(c)` es entonces literalmente
+Leídos los enunciados reales del paper (arXiv:0710.2106v2), hay **dos** teoremas distintos y el
+segundo es el bueno:
 
 ```
-α(c)  ≥  1 + k/c   con   k > K
+Prop 1.1   f(n,K) >= n^{1 - b/K}                             (K >= 2.1, b constante absoluta)
+Teor 1.2   densidad >= p  ==>  inducido (1+eps)-casi-regular en
+           (0.5 eps/6)^{144/(eps^2 ln(1/p))} * n   vertices          <-- LINEAL en n
+Teor 1.3   f(n, 1+eps) >= n^{eps^2/(250 ln(1/eps))}
+Teor 1.4   f(n,1) <= O(n^{1/2} log^{3/4} n)
+Prop 1.5   f(n,K) <= 7K n/log n
 ```
 
-**Es una carrera entre la constante `k` de la ganancia y la constante `K` del exponente de AKS.**
-Los dos lados son explícitos, y esto convierte el objetivo en una pregunta cuantitativa cerrada:
+Con Prop 1.1 el tamaño es `n^{1−b/K}` y el bootstrap exigía `α > 1 + b/K`: una carrera entre
+constantes. **Con el Teorema 1.2 el tamaño es `γ·n` con `γ` constante, y la carrera desaparece**:
 
-1. **`K`**: extraer la constante del exponente `1 − K/c` de la prueba de AKS 2008. Requiere leer
-   la demostración, no el abstract.
-2. **`k`**: cuánto cuesta prohibir la heterogeneidad. Es lo que mide
-   `rho_measure.py --modo casi_regular`.
+```
+f(n) ≥ α·f(γn)   ⟹   f(n) ≥ α^{log(n/n₀)/log(1/γ)}·f(n₀)   =   C · n^{log α / log(1/γ)}
+```
+
+**Basta `α > 1`.** La constante `γ` (astronómicamente chica: `γ = (ε/12)^{208/ε²}`) sólo afecta el
+**exponente final**, no si es positivo. Y `f(n) ≥ n^{δ}` con cualquier `δ > 0` aplasta `log n`.
+
+Y la hipótesis de densidad es **gratis**: `F(G) = F(Ḡ)`, y uno de los dos tiene densidad `≥ ½`,
+así que se aplica el Teorema 1.2 con `p = ½` siempre. La monotonía de `f` (`f(n+1) ≥ f(n)`, porque
+`F(G) ≥ F(G−v)`) cierra el paso de `|W| ≥ γn` a `f(γn)`.
+
+> **(BOOT)** Si existen `ε > 0` y `α > 1` fijos tales que todo grafo `(1+ε)`-casi-regular `H`
+> cumple `F(H) ≥ α·f(|H|)`, entonces `f(n) ≥ C·n^{δ}` con `δ = log α/log(1/γ) > 0`, **y #82 queda
+> resuelto**.
+
+### Y hay una forma suficiente, con una constante EXPLÍCITA a batir
+
+Como Dyson–McKay dan `f(m) ≤ √(163m/9) = 4.257√m`, para tener `F(H) ≥ α f(m)` **alcanza**
+
+> **(BOOT′)** Todo grafo `(1+ε)`-casi-regular de orden `m` cumple `F(H) ≥ 4.26·√m`.
+
+Cualquier constante estrictamente mayor que la de Dyson–McKay sirve. Y lo que se espera de la
+clase es mucho más que eso: un grafo casi regular pseudoaleatorio tiene `F ≈ m^{2/3}`, y
+`m^{2/3} ≫ √m`. **La ruta pide `√m` sobre una clase donde se cree `m^{2/3}`.**
+
+⚠ Dimensión real de la dificultad: la mejor cota inferior conocida de `F` para **cualquier** clase
+sigue siendo `Ω(log n)` de Ramsey, así que `(BOOT′)` es un salto grande. Pero es un enunciado
+sobre una clase estructurada, con una constante explícita, y **no** necesita hipótesis
+condicionales tipo densidad modular. Es el mejor objetivo que tiene el proyecto.
 
 ### Mediciones, con su control (2026-08-04, `alpha_audit.py`)
 
@@ -217,9 +246,71 @@ Matices, en las dos direcciones:
   heterogénea `G*` de orden `n`, el testigo `W` de orden `m = n^{1−ε}` cumple
   `F(G*[W]) ≤ √n = m^{1/2 + O(ε)}`, o sea que la clase contiene grafos con `F ≤ m^{1/2+O(ε)}`, y
   `α ≤ m^{O(ε)}`. Queda todo el rango `[1, m^{O(ε)}]` abierto: la medición no lo cierra.
-- La pregunta equivalente, limpia: **¿existe una construcción CASI REGULAR con `F = O(√m)`?** Si
-  sí, `α = O(1)` y la ruta necesita la carrera de constantes justa. Si no, `α` crece y la ruta
-  cierra con holgura. Las construcciones conocidas (Bollobás–AKS, Dyson–McKay) son heterogéneas.
+### ⚠ Corrección importante (2026-08-05): las construcciones extremales **SÍ son casi regulares**
+
+La evidencia que se venía citando a favor de (H_α) era "§8 de la nota: las extremales conocidas
+son estructuralmente heterogéneas". **Eso está mal leído.** La heterogeneidad está en el perfil de
+**probabilidades**, no en los **grados** — y la casi-regularidad sólo restringe grados. Cuentas
+hechas sobre los papers:
+
+| construcción | modelo | grado esperado | `Δ/δ` |
+|---|---|---|---|
+| AKS 2008, Teor 1.4 (`f ≤ O(√n log^{3/4}n)`) | `p_i = ¼ + i/(2n)`, arista con prob. `p_i p_j` | `∝ p_i` | **3.0** |
+| Dyson–McKay 2026, Teor 1.1 (`f ≤ 4.257√n`) | `a_i` iid uniforme en `[α, 1−α]`, `α = 0.191`, arista `ij` con prob. `(a_i+a_j)/2` | `∝ a_i + ½` | **1.894** |
+
+**La mejor construcción conocida ya es 1.9-casi-regular.** Luego la casi-regularidad con `c ≈ 2`
+**no cuesta nada**, y `(BOOT′)` con `ε ≥ 0.9` es falsa. Lo que queda vivo es la **ventana estrecha**
+`c = 1+ε` con `ε` chico, que es exactamente la clase que entrega el Teorema 1.2.
+
+### El funcional de Dyson–McKay, reingenierizado y verificado
+
+De su prueba, con `ε → 0` y `X(α) = 2(1−α)/((1−2α)√(α(1−α)))`, la condición `base < 1` es
+`C < 1/(e·X(α))` y la cota resultante es
+
+```
+f(n) ≤ A(α)·√n,      A(α) = √(e·X(α)),      razón de grados  r(α) = (1.5−α)/(0.5+α)
+```
+
+Verificación con `α = 0.191`: `C = 0.055234` contra `9/163 = 0.055215`, y `A = 4.2550` contra
+`√(163/9) = 4.2557`. Exacto. Código: `dm_window_tradeoff.py`.
+
+### ★ El costo de angostar la ventana, en forma cerrada
+
+```
+ r = Δ/δ    α       C_max      A(r)   A(r)/A(1.894)
+  1.894   0.1911   0.055234   4.255       1.00      <- el óptimo de DM
+  1.600   0.2692   0.051529   4.405       1.04
+  1.400   0.3333   0.043355   4.803       1.13
+  1.200   0.4091   0.027827   5.995       1.41
+  1.100   0.4524   0.015922   7.925       1.86
+  1.010   0.4950   0.001812  23.491       5.52
+```
+
+`A(r) → ∞` cuando `r → 1`, porque el factor `(1−2α)` del denominador de `X` se anula: **la familia
+de DM no puede construir grafos casi-regulares con constante chica.** El cociente
+`A(r)/A(1.894)` es exactamente la forma de `α` que pide el bootstrap. Con
+`γ = (ε/12)^{208/ε²}` del Teorema 1.2, el exponente sale
+
+```
+ ε      r      α (costo)   log(1/γ)     δ = log α / log(1/γ)
+0.50   1.50      1.07        2644         2.6e-05      <- máximo
+0.20   1.20      1.41       21291         1.6e-05
+0.10   1.10      1.86       99580         6.2e-06
+```
+
+Ridículo de chico, y **positivo**: `f(n) ≥ n^{2.6·10⁻⁵}` aplasta `log n`.
+
+⚠ **Dirección**: `A(r)` es cota **superior** de `f_r`, no inferior. Que la familia de DM empeore al
+angostar la ventana no prueba (H_α) — lo probaría sólo si esa familia fuera óptima en las dos
+clases. Es evidencia cuantitativa sobre la única familia conocida.
+
+### La estrategia de demostración que esto sugiere
+
+En vez de probar una cota inferior absoluta `√m` sobre la clase, probar un **transfer**: dado
+cualquier `H` casi-regular de orden `m`, construir `H'` del mismo orden con `F(H') ≤ F(H)/α`
+**ensanchando la ventana de grados**. La familia de DM muestra que ensanchar mejora la constante
+de `A(1+ε)` a `A(1.894)`; hay que implementar ese ensanchamiento sobre un `H` arbitrario, no sólo
+dentro del modelo aleatorio. **Ésa es la pieza faltante, y es constructiva.**
 
 ---
 
@@ -262,15 +353,118 @@ no está saturada, y no hay ninguna hipótesis condicional tipo densidad modular
 
 ---
 
-## 5. Futuro
+## 4ter. ★ El hecho nuevo: spread 1 ⟹ `F = m/2`, y su mecanismo
 
-1. Cerrar `ρ` y decidir la ruta A (en curso, horas).
-2. Extraer la forma cuantitativa de AKS 2008 y armar la cuenta de la ruta B. **Es el paso de
-   mayor valor esperado del proyecto ahora mismo.**
-3. Medir la curva `c_t` contra `t` con `F` exacto certificado, a `n` tan grande como el solver
-   permita, y en el régimen **multiplicativo** además del aditivo.
-4. `N_{≥7} ≥ 31`.
-5. Escribir la nota de ramas cerradas: tiene valor propio para la comunidad (el catálogo de 13
-   herramientas + cinco ramas cerradas con medición, no con opinión).
-6. Sólo si la ruta A sobrevive: densidad modular en forma de cociente, que no tiene ataque
-   diseñado.
+`spread1_certified.py`, `F` exacto **certificado**, barriendo `d` hasta el tope que permite la
+reducción por complemento (`d+1 ≤ (m−1)/2`, o sea incluyendo el régimen denso, que es el duro):
+
+```
+m=20 → min F = 10 = ⌊m/2⌋      m=24 → 12 = ⌊m/2⌋      m=28 → 14 = ⌊m/2⌋
+       (en m=28: m^{2/3} = 9.2 y 2log₂m = 9.6, muy por debajo de 14)
+```
+
+El mínimo se sienta **exactamente** en `⌊m/2⌋` en tres valores de `m`. La predicción de que caería
+a `m^{2/3}` (por analogía con grafos pseudoaleatorios) era **equivocada**: el spread aditivo 1 no
+se comporta como `G(n,½)`, porque condicionar a spread 1 es un condicionamiento enorme.
+
+**Mecanismo, extraído de los testigos** (`spread1_mechanism.py`):
+
+```
+m=20  d=6   grado del testigo d'=3    t/d = 0.50
+m=24  d=8   d'=4                      t/d = 0.50
+m=28  d=10  d'=5                      t/d = 0.50
+```
+
+En los tres, `|S| = m/2` y `d' = d/2` **exacto**. Y la condición equivalente es que cada
+superviviente conserve la mitad de su vecindad: para `v ∈ A` (grado `d`) hace falta
+`|N(v) ∩ S| = d/2`, y para `v ∈ B` (grado `d+1`) hace falta `⌊(d+1)/2⌋ = d/2`. Los dos coinciden
+cuando `d` es par, y de ahí sale la regularidad. Luego el enunciado a probar **no es sobre
+subgrafos regulares**:
+
+> **(H)** Todo grafo tiene un conjunto `S` con `|S| ≥ m/2` y `deg_S(v) = ⌊deg(v)/2⌋` para todo
+> `v ∈ S`.
+
+Es un problema de **grados prescriptos** — la misma familia que Gallai (paridad prescripta) y
+Ferber–Krivelevich (todos impares), que este proyecto ya estudió a fondo, apuntada ahora a un
+objetivo nuevo. Un conjunto aleatorio de tamaño `m/2` acierta cada grado **en esperanza**; el
+teorema sería que las fluctuaciones `O(√d)` se corrigen todas a la vez.
+
+⚠ **Por dónde NO va**: `t/d = 0.50` significa que el testigo borra la mitad de la vecindad de cada
+superviviente. Ningún argumento local, greedy o de absorción produce eso (ya estaba anotado como
+límite para la rama mod 4, y acá reaparece idéntico). Necesita álgebra o conteo global.
+
+**Por qué importa**: hoy la mejor cota inferior de `F` para **cualquier** clase natural sigue
+siendo `Ω(log n)` de Ramsey. Probar (H) daría la primera cota **superlogarítmica** para una clase
+natural, y sería un resultado propio, independiente de #82.
+
+## 4quater. Mejorar la constante de Dyson–McKay: dónde hay y dónde no hay margen
+
+Con el funcional reingenierizado se puede ver qué parte de su prueba es ajustada.
+
+**Cambiar la distribución de los `a_i` NO sirve** *(verificado)*. En su Lema 2.3 la uniformidad
+entra sólo como densidad `(1−2α)^{-k}` sobre el cubo; para una densidad general `ρ` el mismo
+argumento da `M^{k−1}·k^{1/2}·(π/β)^{(k−1)/2}` con `M = sup ρ`. Como la uniforme **minimiza**
+`sup ρ` para un soporte dado, **la uniforme es óptima dentro de su método**, y la optimización de
+`α` que ellos hacen numéricamente ya agota el grado de libertad.
+
+Y la mejora "obvia" es peor: concentrar `a_i` en dos puntos `{α, 1−α}` triplica la varianza
+`Σ(z_i−z̄)²`, pero el `s²` que importa es el del `k`-subconjunto **elegido**, y con dos puntos un
+`k`-conjunto puede caer entero dentro de un bloque, donde `s² = 0` y el bound no decae. Peor: cada
+bloque es `G(m/2, α)` homogéneo, que por Krivelevich–Sudakov–Wormald tiene regulares inducidos de
+tamaño `(m/2)^{2/3} ≫ √m`. **La uniformidad hace trabajo real**: garantiza que *todo* `k`-conjunto
+tenga valores desparramados.
+
+**Dónde sí hay margen**: el paso lossy es el **cubrimiento** del Lema 2.3, donde acotan `T(Q)` por
+`ℝ^{k−1} × [−½(1−2α)k^{1/2}, ½(1−2α)k^{1/2}]`. Cuantificar esa pérdida es una cuenta concreta y
+cualquier ganancia mejora la mejor cota superior conocida de `f(n)`.
+
+## 4quinquies. `N_{≥7} ≥ 31`: la formulación que lo vuelve tratable
+
+Los testigos existen y son públicos: **`regsub_ge7.29some.g6.gz`** en
+`users.cecs.anu.edu.au/~bdm/data/ramsey.html` — 10⁶ grafos de orden 29 sin inducido regular de
+orden `≥ 7` (muestra, no conjunto completo). También `regsub_ge6.20some.g6.gz` y
+`regsub_ge5.16.g6` (completo, 954 grafos).
+
+Extender a orden 30 se reduce a un **SAT sobre 29 variables**, y ésta es la clave que lo vuelve
+tratable. Si `G` ya no tiene inducido regular de orden `≥ 7`, todo inducido regular de orden `≥ 7`
+de `G+v` **contiene a `v`**. Sea `N ⊆ V(G)` la vecindad del vértice nuevo, `S ∋ v` regular de
+grado `d`, y `T = S∖{v}` con `|T| ≥ 6`. Las condiciones son
+
+```
+deg_T(u) + [u ∈ N] = d   para todo u ∈ T,        |N ∩ T| = d
+```
+
+Luego `T` es **peligroso** sólo si sus grados inducidos toman a lo sumo dos valores consecutivos
+`{d−1, d}` — o sea si `G[T]` tiene **spread ≤ 1**, lo mismo que aparece en §4ter — y en ese caso
+la única `N` que rompe es la que cumple `N ∩ T = {u ∈ T : deg_T(u) = d−1}`, con la restricción
+adicional de que ese conjunto tenga exactamente `d` elementos. Cada `T` peligroso aporda entonces
+**una sola cláusula** "`N ∩ T ≠ D_T`", trivial de satisfacer aislada. El problema es si todas se
+satisfacen a la vez.
+
+Consecuencia práctica: hay que enumerar los `T` con spread inducido `≤ 1`, que el filtro reduce
+drásticamente, y resolver el SAT. No hace falta ILP por candidato.
+
+## 5. Plan vigente — decisión del 2026-08-05
+
+El diagnóstico del estancamiento: meses persiguiendo **reducciones** a #82 y cero cotas nuevas
+sobre `F`. Toda reducción termina en un enunciado del mismo peso lógico — eso es estructural, no
+mala suerte. La salida es producir **resultados** donde el progreso es alcanzable, y dejar el
+eslabón duro como juego largo. Los tres, en paralelo:
+
+**1. `N_{≥7} ≥ 31` — entregable garantizado.** Datos públicos ya identificados
+(`regsub_ge7.29some.g6.gz`, 10⁶ testigos de orden 29) y la extensión reducida a SAT sobre 29
+variables (§4quinquies). Cómputo puro, independiente de todo lo demás, citable por sí solo.
+
+**2. Mejorar la constante de Dyson–McKay** atacando el cubrimiento del Lema 2.3, que es el único
+paso con margen (§4quater: cambiar la distribución está descartado, la uniforme es óptima dentro
+de su método). Mejora la mejor cota superior conocida de `f(n)`.
+
+**3. Probar (H)** — spread 1 ⟹ `F ≥ m/2` (§4ter). Primera cota inferior superlogarítmica de `F`
+para una clase natural. Juego largo, y ya se sabe que no puede ser local.
+
+Y el eslabón que sigue sin ataque, para no perderlo de vista: extender (H) de spread **1** a
+ventana **ancha** (`Δ−δ ≤ ε·δ`), que es la clase que entrega el Teorema 1.2 de AKS con tamaño
+lineal y la que consume el bootstrap. Al ensanchar la ventana `⌊deg/2⌋` deja de coincidir entre
+clases y la construcción del testigo se rompe. **Ahí está el muro actual.**
+
+Mantener alineado: `README`/`MAPA` con Dyson–McKay, y separar siempre `F(G)` de `f(n)`.

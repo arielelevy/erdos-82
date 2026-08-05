@@ -144,6 +144,76 @@ def random_near_regular(n, c, rng, densa=False, tries=600):
     return None
 
 
+def repair_into_class(adj, n, c, rng, densa=False, max_pasos=4000):
+    """Lleva un grafo cualquiera a la clase Delta <= c*delta agregando/quitando aristas.
+
+    Sirve para SEMBRAR la busqueda restringida con el minimizador LIBRE reparado. Es el control
+    del confundido central: si arrancando del optimo libre la clase igual no alcanza ese F, la
+    ganancia no se puede atribuir a que el recocido restringido explore menos.
+
+    Estrategia: subir el grado minimo conectando vertices de grado bajo entre si (o a los de
+    grado bajo mas cercanos), y bajar el maximo borrando aristas entre vertices de grado alto.
+    """
+    adj = list(adj)
+    for _ in range(max_pasos):
+        if near_regular_ok(adj, n, c, densa):
+            return adj
+        ds = [adj[v].bit_count() for v in range(n)]
+        lo, hi = min(ds), max(ds)
+        objetivo_lo = max(1, int(math.ceil(hi / c)))
+        if densa:
+            objetivo_lo = max(objetivo_lo, int(math.ceil((n - 1) / (2 * c))))
+        bajos = [v for v in range(n) if ds[v] < objetivo_lo]
+        if bajos:
+            # conectar dos vertices de grado bajo no adyacentes
+            rng.shuffle(bajos) if hasattr(rng, "shuffle") else None
+            hecho = False
+            for u in bajos:
+                for w in sorted(range(n), key=lambda x: ds[x]):
+                    if w != u and not (adj[u] >> w & 1):
+                        adj[u] |= 1 << w
+                        adj[w] |= 1 << u
+                        hecho = True
+                        break
+                if hecho:
+                    break
+            if hecho:
+                continue
+        # si no se puede subir el minimo, bajar el maximo
+        altos = sorted(range(n), key=lambda x: -ds[x])
+        hecho = False
+        for u in altos:
+            for w in altos:
+                if w != u and (adj[u] >> w & 1) and ds[w] > objetivo_lo:
+                    adj[u] ^= 1 << w
+                    adj[w] ^= 1 << u
+                    hecho = True
+                    break
+            if hecho:
+                break
+        if not hecho:
+            return None
+    return adj if near_regular_ok(adj, n, c, densa) else None
+
+
+def cargar_semilla(path, n):
+    """Lee el 'upper' del mejor testigo de un JSON de rho_measure y reconstruye el grafo."""
+    d = json.load(open(path, encoding="utf-8"))
+    m = d.get("mejor")
+    if not m or d.get("n") != n:
+        return None
+    up = m["upper"]
+    adj = [0] * n
+    k = 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            if up[k]:
+                adj[i] |= 1 << j
+                adj[j] |= 1 << i
+            k += 1
+    return adj
+
+
 def move_libre(adj, n, pairs, rng):
     """Toggle de 1 o 2 pares: recorre TODOS los grafos, sin restriccion de grados."""
     trial = list(adj)
@@ -213,7 +283,7 @@ def save(path, obj):
 # ------------------------------------------------------------------ minimizacion
 
 def minimize_F(n, modo, q, steps, restarts, seed, out, ilp_time, presupuesto,
-               c=2.5, densa=False):
+               c=2.5, densa=False, semilla=None):
     rng = np.random.default_rng(seed)
     prng = random.Random(seed)
     pairs = [(i, j) for i in range(n) for j in range(i + 1, n)]
@@ -225,7 +295,17 @@ def minimize_F(n, modo, q, steps, restarts, seed, out, ilp_time, presupuesto,
         if modo == "libre":
             adj = random_graph(n, rng, 0.5)
         elif modo == "casi_regular":
-            adj = random_near_regular(n, c, rng, densa)
+            adj = None
+            if semilla and rep == 0:
+                base = cargar_semilla(semilla, n)
+                if base is not None:
+                    adj = repair_into_class(base, n, c, prng, densa)
+                    ds = [adj[v].bit_count() for v in range(n)] if adj else None
+                    print(f"  reinicio 0: SEMBRADO desde {os.path.basename(semilla)}"
+                          f" -> {'reparado, grados %d..%d' % (min(ds), max(ds)) if adj else 'no se pudo reparar'}",
+                          flush=True)
+            if adj is None:
+                adj = random_near_regular(n, c, rng, densa)
             if adj is None:
                 print(f"  reinicio {rep}: no se realizo secuencia casi regular c={c}", flush=True)
                 continue
@@ -304,6 +384,9 @@ def main():
     ap.add_argument("--modo", choices=("libre", "modular", "casi_regular"), required=True)
     ap.add_argument("--c", type=float, default=2.5,
                     help="modo casi_regular: cota Delta <= c*delta (AKS pide c > 2.1)")
+    ap.add_argument("--semilla", default=None,
+                    help="JSON de rho_measure del que tomar el mejor grafo y repararlo dentro de "
+                         "la clase; control del confundido de busqueda")
     ap.add_argument("--densa", action="store_true",
                     help="modo casi_regular: exigir ademas delta >= (n-1)/(2c)")
     ap.add_argument("--q", type=int, default=None, help="modulo diadico; modo modular")
@@ -324,7 +407,8 @@ def main():
     out = args.out or f"resultados_funsearch/rho_n{args.n}_{args.modo}{suf}.json"
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     m = minimize_F(args.n, args.modo, q, args.pasos, args.reinicios, args.seed, out,
-                   args.ilp_time, args.presupuesto, c=args.c, densa=args.densa)
+                   args.ilp_time, args.presupuesto, c=args.c, densa=args.densa,
+                   semilla=args.semilla)
     if m:
         print(f"\nn={args.n} modo={args.modo} q={q}: mejor F={m['F']} "
               f"F/n={m['F_sobre_n']:.3f} gcd={m['gcd_huecos']}", flush=True)

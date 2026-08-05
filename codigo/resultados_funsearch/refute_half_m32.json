@@ -1,0 +1,32 @@
+[
+ {
+  "m": 32,
+  "d_huesped": 12,
+  "F_previo": 14,
+  "k": 16,
+  "existe_regular_k": true,
+  "veredicto": "existe: la conjetura sobrevive aca",
+  "refuta": false,
+  "segundos": 51.9
+ },
+ {
+  "m": 32,
+  "d_huesped": 14,
+  "F_previo": 14,
+  "k": 16,
+  "existe_regular_k": true,
+  "veredicto": "existe: la conjetura sobrevive aca",
+  "refuta": false,
+  "segundos": 66.9
+ },
+ {
+  "m": 32,
+  "d_huesped": 14,
+  "F_previo": 14,
+  "k": 16,
+  "existe_regular_k": true,
+  "veredicto": "existe: la conjetura sobrevive aca",
+  "refuta": false,
+  "segundos": 42.6
+ }
+]

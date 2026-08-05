@@ -6,7 +6,7 @@
  "reinicios": 6,
  "seed": 82,
  "en_curso": true,
- "paso": 26,
+ "paso": 436,
  "mejor": {
   "reinicio": 0,
   "modo": "casi_regular",
@@ -465,5 +465,5 @@
    ]
   }
  ],
- "segundos": 4484.7
+ "segundos": 5219.8
 }

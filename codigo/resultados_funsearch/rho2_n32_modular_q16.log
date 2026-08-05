@@ -28,3 +28,13 @@ n=32 modo=modular q=16: minimizar F con F exacto certificado por factibilidad
     paso 53: F=15 F/n=0.469 [filtrados 48 descartes 0]
     paso 80: F=14 F/n=0.438 [filtrados 74 descartes 0]
     paso 195: F=13 F/n=0.406 [filtrados 186 descartes 0]
+  reinicio 3 cerrado: F=13 gcd=16 gcd>=F/2=True
+  reinicio 4: arranque F=19 F/n=0.594
+    paso 1: F=18 F/n=0.562 [filtrados 1 descartes 0]
+    paso 4: F=17 F/n=0.531 [filtrados 3 descartes 0]
+    paso 10: F=16 F/n=0.500 [filtrados 8 descartes 0]
+    paso 163: F=15 F/n=0.469 [filtrados 150 descartes 0]
+  reinicio 4 cerrado: F=15 gcd=16 gcd>=F/2=True
+
+n=32 modo=modular q=16: mejor F=11 F/n=0.344 gcd=16
+guardado en resultados_funsearch/rho2_n32_modular_q16.json

@@ -393,6 +393,49 @@ teorema sería que las fluctuaciones `O(√d)` se corrigen todas a la vez.
 superviviente. Ningún argumento local, greedy o de absorción produce eso (ya estaba anotado como
 límite para la rama mod 4, y acá reaparece idéntico). Necesita álgebra o conteo global.
 
+### Barrido completo de spread 1 (cerrado)
+
+`spread1_certified.py`, 125 instancias, 5 valores de `d` por `m` hasta el tope del complemento:
+
+```
+m=20:  25/25 certificadas    min F cert = 10 = ⌊m/2⌋
+m=24:  25/25                 min F cert = 12 = ⌊m/2⌋
+m=28:  25/25                 min F cert = 14 = ⌊m/2⌋
+m=32:  10/25                 min F cert = 17 > 16     pero cota inferior mínima = 14
+m=36:   6/25                 min F cert = 20 > 18     pero cota inferior mínima = 14
+                          violaciones certificadas de F ≥ ⌊m/2⌋:  0
+```
+
+Donde se certifica, el mínimo se sienta **exactamente** en `⌊m/2⌋`. Lo no certificado es
+exactamente el régimen denso de `m = 32, 36`, y ahí las cotas inferiores bajan a 14, por debajo de
+`⌊m/2⌋`. **La pregunta abierta es si el `O(1)` es constante o se abre con `m`**, y se decide con
+una sola pregunta al solver, no con `F` exacto:
+
+> ¿existe un inducido regular de tamaño `≥ ⌊m/2⌋`? Infactibilidad certificada ahí **refuta**.
+
+Es un nivel de la escalera en vez de toda la escalera. `refute_half.py`.
+
+### (H) refutada por exactamente 1, y el enunciado corregido
+
+`half_degree_set.py`, ILP exacto con verificación a mano, seis familias:
+
+```
+G(m,1/2)  0.500   G(m,1/4)  0.500   G(m,3/4)  0.500   spread1 denso  0.500
+spread1 medio 0.500   Dyson-McKay  0.500/0.542   cliques distintas  0.625
+                    una sola caída: G(28,1/2) con |S| = 13 < 14, certificado
+```
+
+`|S|/m = 0.500` **exacto** en casi toda instancia de seis familias distintas. Luego (H) con el
+`m/2` estricto es **falsa**, y el enunciado correcto es
+
+> **(H′)** Todo grafo tiene `S` con `|S| ≥ m/2 − O(1)` y `deg_S(v) = ⌊deg(v)/2⌋` para todo `v ∈ S`.
+
+**Y hay una razón estructural de por qué aparece `m/2` y no `m^{2/3}`**: para `S` aleatorio de
+tamaño `m/2`, `⌊d_v/2⌋` es exactamente **la media** de `deg_S(v)`. El objetivo está en el centro de
+la distribución, no en la cola — a diferencia de la regularidad exacta en un grafo cualquiera, que
+es un evento de cola y de ahí sale `m^{2/3}`. El complemento cumple la versión con techo:
+`deg_{V∖S}(v) = d_v − ⌊d_v/2⌋ = ⌈d_v/2⌉`.
+
 **Por qué importa**: hoy la mejor cota inferior de `F` para **cualquier** clase natural sigue
 siendo `Ω(log n)` de Ramsey. Probar (H) daría la primera cota **superlogarítmica** para una clase
 natural, y sería un resultado propio, independiente de #82.
@@ -443,6 +486,35 @@ satisfacen a la vez.
 
 Consecuencia práctica: hay que enumerar los `T` con spread inducido `≤ 1`, que el filtro reduce
 drásticamente, y resolver el SAT. No hace falta ILP por candidato.
+
+### Resultado: la extensión por un vértice está muerta, y por conteo
+
+`extend_rge7_n30.py`. Las cláusulas de `|T| = 6` son ~4900 por grafo (rango observado
+**4736–4937**, muy concentrado) y sólo matan los regulares de orden **exactamente 7**; las de orden
+`≥ 8` se agregan **perezosamente** (CEGAR): se resuelve el SAT, se certifica con el ILP forzando el
+vértice nuevo dentro, y el testigo se convierte en cláusula. Con `pysat` la decisión es **exacta**,
+así que un `UNSAT` es demostración y no búsqueda fallida.
+
+```
+66 testigos de orden 29 procesados  ->  66 UNSAT
+    típicamente tras 5-10 cláusulas perezosas (testigos de orden 8, 9, 10, 11)
+```
+
+Y no es mala suerte, es conteo. Cada cláusula prohíbe una fracción `2^{-|T|} = 1/64` de las `2^29`
+vecindades, así que el número esperado de `N` sobrevivientes es
+
+```
+2^29 · (1 − 1/64)^4900  ≈  e^{20.1 − 76.6}  ≈  10^{-25}
+```
+
+Para tener chance harían falta **≤ 1277** cláusulas contra las 4736–4937 medidas. **⟹ probar más
+testigos de la muestra no sirve: la extensión por un vértice es imposible por densidad de
+restricciones, y la evidencia apunta a `N_{≥7} = 30` exacto.**
+
+Bug propio que vale registrar, porque el CEGAR lo delató: la enumeración de `|T|=6` omitía el caso
+`K₆ → K₇`. Cuando los grados de `T` son todos iguales a `g` hay **dos** candidatos de `d`, no uno:
+`d = g` (que exige `g = 0`) y `d = g+1` (que exige `|T| = g+1`). Con el arreglo, `d ∈ {0,2,4,6}`
+para `|T|=6`, que es exactamente el hecho de que un regular de orden 7 tiene grado par.
 
 ## 5. Plan vigente — decisión del 2026-08-05
 

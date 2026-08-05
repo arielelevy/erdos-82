@@ -1,0 +1,4 @@
+m=36: la pregunta es si existe regular de tamano >= 18. 6 instancias, F previo [14, 15, 15, 15, 15, 15]
+  instancia 0 (d=14, F previo 14): NO EXISTE (certificado): REFUTA F >= floor(m/2)   [771.2s]
+
+*** F >= floor(m/2) REFUTADA en m=36 ***

@@ -122,3 +122,36 @@ m=32: WLOG d+1 <= (m-1)/2, o sea d <= 14. referencias: m/2=16.0  m^(2/3)=10.1  2
   d= 14 b= 20 F= 16 SIN CERT  F/m=0.500
   d= 14 b= 26 F= 14 SIN CERT  F/m=0.438
   d= 14 b= 20 F= 14 SIN CERT  F/m=0.438
+  d= 14 b=  4 F= 15 SIN CERT  F/m=0.469
+
+m=36: WLOG d+1 <= (m-1)/2, o sea d <= 16. referencias: m/2=18.0  m^(2/3)=10.9  2log2m=10.3
+  d=  2 b= 24 F= 26 cert  F/m=0.722
+  d=  2 b= 28 F= 25 cert  F/m=0.694
+  d=  2 b= 10 F= 28 cert  F/m=0.778
+  d=  2 b= 30 F= 27 cert  F/m=0.750
+  d=  2 b= 18 F= 27 cert  F/m=0.750
+  d=  2: mejor F certificado = 25  (floor(m/2)=18)
+  d=  8 b=  2 F= 19 SIN CERT  F/m=0.528
+  d=  8 b=  4 F= 19 SIN CERT  F/m=0.528
+  d=  8 b= 14 F= 18 SIN CERT  F/m=0.500
+  d=  8 b= 22 F= 19 SIN CERT  F/m=0.528
+  d=  8 b= 30 F= 20 cert  F/m=0.556
+  d=  8: mejor F certificado = 20  (floor(m/2)=18)
+  d= 14 b= 34 F= 15 SIN CERT  F/m=0.417
+  d= 14 b= 30 F= 14 SIN CERT  F/m=0.389
+  d= 14 b=  4 F= 16 SIN CERT  F/m=0.444
+  d= 14 b= 14 F= 16 SIN CERT  F/m=0.444
+  d= 14 b= 16 F= 17 SIN CERT  F/m=0.472
+  d= 15 b= 22 F= 16 SIN CERT  F/m=0.444
+  d= 15 b= 16 F= 16 SIN CERT  F/m=0.444
+  d= 15 b= 18 F= 16 SIN CERT  F/m=0.444
+  d= 15 b= 18 F= 16 SIN CERT  F/m=0.444
+  d= 15 b= 30 F= 15 SIN CERT  F/m=0.417
+  d= 16 b=  2 F= 15 SIN CERT  F/m=0.417
+  d= 16 b= 28 F= 15 SIN CERT  F/m=0.417
+  d= 16 b= 18 F= 15 SIN CERT  F/m=0.417
+  d= 16 b= 34 F= 15 SIN CERT  F/m=0.417
+  d= 16 b= 24 F= 16 SIN CERT  F/m=0.444
+
+certificados: 91/125
+violaciones de F >= floor(m/2): 0

@@ -1,0 +1,12 @@
+[
+ {
+  "m": 36,
+  "d_huesped": 14,
+  "F_previo": 14,
+  "k": 18,
+  "existe_regular_k": false,
+  "veredicto": "NO EXISTE (certificado): REFUTA F >= floor(m/2)",
+  "refuta": true,
+  "segundos": 771.2
+ }
+]

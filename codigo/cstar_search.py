@@ -536,6 +536,15 @@ def save(path, obj):
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(obj, fh, indent=1)
+    # os.replace falla con PermissionError en Windows si otro proceso tiene el archivo
+    # abierto un instante (indexador, antivirus, una lectura de estado). Sin reintento eso
+    # mata una corrida de horas por un lock de milisegundos.
+    for intento in range(40):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            time.sleep(0.25 * (intento + 1))
     os.replace(tmp, path)
 
 

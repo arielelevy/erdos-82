@@ -95,13 +95,13 @@ def leer_g6(path, limite):
 
 # ------------------------------------------------------------------ clausulas
 
-def peligrosos_tamano6(adj, n):
+def peligrosos(adj, n, tam):
     """[(mascara de T, mascara de D_T)] para todo T de tamano 6 peligroso.
 
     Peligroso: los grados inducidos estan en {d-1, d} y hay exactamente d de grado d-1.
     """
     out = []
-    for comb in itertools.combinations(range(n), 6):
+    for comb in itertools.combinations(range(n), tam):
         mask = 0
         for v in comb:
             mask |= 1 << v
@@ -274,6 +274,8 @@ def save(path, obj):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--datos", default="../datos/regsub_ge7.29some.g6.gz")
+    ap.add_argument("--k", type=int, default=7,
+                    help="se busca un grafo de orden n+1 sin inducido regular de orden >= k")
     ap.add_argument("--grafos", type=int, default=40, help="cuantos testigos de orden 29 probar")
     ap.add_argument("--pasos", type=int, default=4000)
     ap.add_argument("--rondas", type=int, default=60,
@@ -299,16 +301,17 @@ def main():
     for gi, (n, adj) in enumerate(grafos):
         # control de integridad: el testigo tiene que cumplir lo que dice el archivo
         if gi == 0:
-            chk = exists_regular_at_least(adj, n, 7, args.ilp_time, rng)
-            log(f"  control del archivo: existe regular de orden >=7 en el grafo 0? {chk}"
+            chk = exists_regular_at_least(adj, n, args.k, args.ilp_time, rng)
+            log(f"  control del archivo: existe regular de orden >={args.k} en el grafo 0? {chk}"
                 f"   (tiene que ser False)")
             if chk is not False:
                 log("  ADVERTENCIA: el archivo no verifica; abortando")
                 return 1
         tA = time.time()
-        cl = peligrosos_tamano6(adj, n)
+        cl = peligrosos(adj, n, args.k - 1)
         tB = time.time()
-        log(f"grafo {gi}: {len(cl)} clausulas de |T|=6 ({tB - tA:.1f}s)")
+        log(f"grafo {gi}: {len(cl)} clausulas de |T|={args.k - 1} ({tB - tA:.1f}s)"
+            f"   umbral de conteo = {n * 0.6931 * (1 << (args.k - 1)):.0f}")
         # ------------------------------------------------------------------ CEGAR
         # Las clausulas de |T|=6 solo matan los regulares de ORDEN 7. Los de orden >= 8 se
         # agregan de forma PEREZOSA: se anilla N, se certifica con el ILP, y si aparece un
@@ -327,12 +330,12 @@ def main():
                 save(args.out, res)
                 break
             n30, adj30 = extender(adj, n, N)
-            maskS, d, indeciso = testigo_regular_desde(adj30, n30, 7, args.ilp_time,
+            maskS, d, indeciso = testigo_regular_desde(adj30, n30, args.k, args.ilp_time,
                                                        forzar_v=n)
             if maskS is None and not indeciso:
-                log(f"  ronda {ronda}: CERTIFICADO sin inducido regular de orden >=7"
+                log(f"  ronda {ronda}: CERTIFICADO sin inducido regular de orden >={args.k}"
                     f"  (grado del vertice nuevo {N.bit_count()}, {agregadas} clausulas perezosas)")
-                rec = {"grafo": gi, "clausulas_T6": len(cl) - agregadas,
+                rec = {"grafo": gi, "clausulas_base": len(cl) - agregadas,
                        "clausulas_perezosas": agregadas, "N": N,
                        "grado_nuevo": N.bit_count(), "rondas": ronda,
                        "certificado": True,
@@ -340,7 +343,7 @@ def main():
                                    for i in range(n30) for j in range(i + 1, n30)]}
                 res.append(rec)
                 save(args.out, res)
-                log("  *** N_{>=7} >= 31 : grafo de orden 30 sin inducido regular de orden >=7 ***")
+                log(f"  *** N_{{>={args.k}}} >= {n + 2} : grafo de orden {n + 1} sin regular de orden >={args.k} ***")
                 exito = True
                 break
             if maskS is None:

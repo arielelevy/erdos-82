@@ -160,19 +160,48 @@ candidate `d`: `d = g`, forcing `g = 0`, and `d = g+1`, forcing `|T| = g+1` — 
 Clauses for `|T| ≥ 7` are added lazily: solve, certify with an ILP that forces `v` into the set,
 and turn any witness into a new clause.
 
-**Measured.** For each of the first 126 sample witnesses the resulting instance is **UNSAT**,
-typically after 5–10 lazy clauses (witnesses of order 8–11). Each `UNSAT` is a proof that that
-witness admits no one-vertex extension.
+**Prior work, and a correction to an earlier version of this section.** The one-vertex extension
+test is *not new*: it is Dyson–McKay's own method for establishing their lower bounds. They report
+testing **49,251,634** witnesses of order 20 for `k = 6` and **174,775,920** witnesses of order 29
+for `k = 7`, none of which extend. Our results below re-derive a fraction of that, and the value of
+this section is only the clause characterization and the per-witness quantitative estimate.
 
-**Measured, and it explains the frontier.** The count of `|T| = 6` clauses is ~4900 per witness
-(observed range 4736–4937, tightly concentrated). Each clause forbids a `2^{-6} = 1/64` fraction
-of the `2^{29}` neighbourhoods, so the expected number of surviving `N` is
+**Measured (validation).** For `k = 5` the file `regsub_ge5.16.g6` is the **complete** set
+`R_{≥5}(16)`, of 954 graphs. Our procedure returns **UNSAT for all 954**, in 210 s total, with
+clause counts in `[308, 358]`. Since membership in `R_{≥k}` is inherited by induced subgraphs, every
+witness of order `n+1` yields one of order `n` on deleting a vertex, so
 
-    2^{29}·(1 − 1/64)^{4900}  ≈  e^{20.1 − 76.6}  ≈  10^{-25},
+> `R_{≥k}(n+1) = ∅`  **iff**  no witness of order `n` admits a one-vertex extension.
 
-and a witness would need `≤ 1277` clauses to have a chance. **Sampling more witnesses cannot
-help**: the obstruction is the density of constraints, not the choice of witness. This is evidence
-that `N_{≥7} = 30` exactly.
+Hence the run *proves* `R_{≥5}(17) = ∅`, i.e. `N_{≥5} = 17`, by a route independent of exhaustive
+generation. This is a validation of the pipeline against a known value, not a new result.
+
+**Measured (`k = 7`).** For each of 126 sample witnesses of order 29 the instance is **UNSAT**,
+typically after 5–10 lazy clauses (witnesses of order 8–11).
+
+**Per-witness estimate.** The count of `|T| = k−1` clauses is tightly concentrated, and it exceeds
+the satisfiability threshold `n·ln2·2^{k−1}` by a factor 1.9–3.8 in every case measured:
+
+| `k` | `n` | clauses | threshold | expected surviving `N` per witness |
+|---|---|---|---|---|
+| 5 | 16 | 308–358 | 177 | — (UNSAT proved for all 954) |
+| 6 | 20 | 1605–1672 | 444 | `≈ 10^{-17}` |
+| 7 | 29 | 4736–4937 | 1277 | `≈ 10^{-25}` |
+
+**⚠ What this does *not* say.** An earlier draft concluded from these numbers that "sampling more
+witnesses cannot help" and that `N_{≥7} = 30`. **That inference is wrong**: the relevant quantity
+is `(number of witnesses) × (per-witness probability)`, and the number of witnesses is unknown and
+possibly enormous. Dyson–McKay estimate `|R_{≥6}(20)| ≈ 6 × 10^{15}`, and for `k = 7` they report
+that of 6,000 further witnesses of order 29 produced by a random process, **none** lay in their
+174-million collection — from which they conclude their collection "is far from complete and that
+the existence of a graph in `R_{≥7}(29)` that extends to `R_{≥7}(30)` remains a good possibility".
+The correct reading of the table above is therefore: **the per-witness success probability is tiny,
+so this route needs witness generation at a scale far beyond 10⁸, not a better extension test.**
+
+**Consequence for the decision procedure.** Determining `N_{≥6} = 21` by this route would require
+the *complete* set `R_{≥6}(20)`, i.e. `≈ 6 × 10^{15}` SAT instances. Out of reach. The procedure is
+therefore exact and cheap per witness, but bounded by the availability of a complete frontier set —
+which exists only for `k ≤ 5`.
 
 ---
 

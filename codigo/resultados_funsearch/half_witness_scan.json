@@ -466,5 +466,50 @@
   "greedy": 7,
   "resultado": "no hallado (indeciso)",
   "segundos": 489.4
+ },
+ {
+  "m": 64,
+  "d": 28,
+  "b": 10,
+  "objetivo": 32,
+  "greedy": 7,
+  "resultado": "no hallado (indeciso)",
+  "segundos": 461.7
+ },
+ {
+  "m": 64,
+  "d": 28,
+  "b": 42,
+  "objetivo": 32,
+  "greedy": 7,
+  "resultado": "no hallado (indeciso)",
+  "segundos": 471.4
+ },
+ {
+  "m": 64,
+  "d": 29,
+  "b": 10,
+  "objetivo": 32,
+  "greedy": 6,
+  "resultado": "no hallado (indeciso)",
+  "segundos": 1118.3
+ },
+ {
+  "m": 64,
+  "d": 29,
+  "b": 48,
+  "objetivo": 32,
+  "greedy": 6,
+  "resultado": "no hallado (indeciso)",
+  "segundos": 467.9
+ },
+ {
+  "m": 64,
+  "d": 29,
+  "b": 30,
+  "objetivo": 32,
+  "greedy": 6,
+  "resultado": "no hallado (indeciso)",
+  "segundos": 459.5
  }
 ]

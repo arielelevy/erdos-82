@@ -727,5 +727,14 @@
   "greedy": 13,
   "resultado": "no hallado (indeciso)",
   "segundos": 485.1
+ },
+ {
+  "m": 96,
+  "d": 44,
+  "b": 48,
+  "objetivo": 48,
+  "greedy": 8,
+  "resultado": "no hallado (indeciso)",
+  "segundos": 882.8
  }
 ]

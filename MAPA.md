@@ -518,7 +518,7 @@ Bug propio que vale registrar, porque el CEGAR lo delató: la enumeración de `|
 `d = g` (que exige `g = 0`) y `d = g+1` (que exige `|T| = g+1`). Con el arreglo, `d ∈ {0,2,4,6}`
 para `|T|=6`, que es exactamente el hecho de que un regular de orden 7 tiene grado par.
 
-## 4sexies. ★ Las ocho ramas evaluadas el 2026-08-05, con veredicto
+## 4sexies. ★ Las nueve ramas evaluadas el 2026-08-05, con veredicto
 
 ### Rama 1 ★★ — La regularidad es UNA ecuación (**verificada**)
 
@@ -684,6 +684,24 @@ estaba medido y registrado en el catálogo de 13.
 el cubrimiento del Lema 2.3; y **(H) quedó refutada con certificado** (§4ter). Conservado arriba para
 trazabilidad.
 
+### Inventario: 6 abiertas, 9 cerradas
+
+| # | abierta | calidad |
+|---|---|---|
+| 1 | **(BOOT′)**: `F ≥ 4.26√m` en la ventana estrecha | ★★★ la única con **margen medido** |
+| 2 | **Rama 9**: redondear el autovector local no negativo a 0/1 | ★★★ único mecanismo que evade el Teorema 5.1 |
+| 3 | **Rama 1 como optimización**: `min_{|S|=s} Var(deg_S) = 0`, relajaciones SDP/espectrales | ★★ concreto y **sin explorar** |
+| 4 | **Constante de DM** vía el cubrimiento del Lema 2.3 | ★★ el más **seguro** y publicable |
+| 5 | **Rama 7**: minar los certificados duales | ★★ barato, sin hacer |
+| 6 | **Rama 8** + star complements | ★ vago |
+
+Cerradas: ruta del cruce (`ρ ≈ 1`) · Weisfeiler–Leman · método del círculo · Chevalley–Warning ·
+entrelazado · transplante de KSSS · el `log` de Caro–Yuster · extensión por un vértice para `N_{≥k}` ·
+`(H)` y `F ≥ ⌊m/2⌋`. **Nueve, casi todas con demostración o medición, no con opinión.**
+
+⚠ "Abierta" no es "prometedora": de las seis, sólo la 1 y la 2 valen inversión real, y la 4 es la que
+más chance tiene de producir algo citable en poco tiempo.
+
 ### El único blanco con margen medido
 
 `(BOOT)` (§4) reduce #82 a una ganancia multiplicativa **constante** de la clase `(1+ε)`-casi-regular
@@ -712,8 +730,9 @@ Instrumento: `spread1_scaling.py` (dirección barata, cotas inferiores verificad
 
 ### Orden de trabajo
 
-1. **Cerrar la serie `F/√m`** hasta `m = 128` *(en curso)*. Si sigue creciendo, `(BOOT′)` pasa de
-   especulativo a plausible con margen medido. Si se aplana en `~4.26`, la ruta muere.
+1. **Cerrar la serie `F/m^{2/3}`** hasta `m = 128` *(en curso)*, tomando siempre el **mínimo sobre
+   `d`**. Si se mantiene en `~1.4`, `(BOOT′)` es plausible con umbral `m ≈ 790`. Si decae hacia
+   `4.26·m^{-1/6}`, la ruta muere. ⚠ No usar `F/√m`: a `m ≤ 113` el objetivo `4.26√m` excede `0.4m`.
 2. **Rama 9 — el paso de redondeo** (§4sexies). Es el único mecanismo que evade el Teorema 5.1, y
    toda la dificultad quedó localizada en un punto: **redondear un autovector local no negativo del
    programa cuadrático estándar a uno 0/1**. Enunciado único, no una maquinaria faltante.

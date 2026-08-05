@@ -34,7 +34,9 @@ Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de est
   constante se compone** hasta `f(n) ≥ n^δ`. §15.4
 - **`N_{≥7} ≥ 31` se reduce a SAT sobre 29 variables** — sin ILP por candidato. `MAPA.md` §4quinquies
 
-**Ocho ramas evaluadas (2026-08-05), con veredicto** — detalle en [`MAPA.md`](MAPA.md) §4sexies
+**Nueve ramas evaluadas (2026-08-05): 6 abiertas, 9 cerradas** — inventario con calidad en
+[`MAPA.md`](MAPA.md) §5, detalle de cada una en §4sexies. ⚠ "Abierta" no es "prometedora": de las
+seis sólo dos valen inversión real.
 
 | rama | veredicto |
 |---|---|

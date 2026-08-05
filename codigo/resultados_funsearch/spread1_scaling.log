@@ -1,0 +1,4 @@
+
+m=48: sqrt(m)=6.9  m^(2/3)=13.2  0.4m=19.2  2log2m=11.2   d en [11, 16, 22]
+      greedy: mejor 9 en d=0; ventana d<=12; d estimado=3
+      ILP d=3: regular de tamano 18  (piso 0)

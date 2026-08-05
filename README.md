@@ -16,7 +16,8 @@ Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de est
 
 | resultado | detalle |
 |---|---|
-| **spread 1 ⟹ `F = m/2`** | `min F = ⌊m/2⌋` **exacto** en `m = 20, 24, 28`, barriendo `d` hasta el régimen denso. En `m=28`, `m^{2/3}=9.2` y `2log₂m=9.6` quedan muy por debajo de 14. §15.5 |
+| **★ la regularidad es UNA ecuación** | `G[S]` regular ⟺ `Q(S) := \|S\|·Σdeg_S² − (Σdeg_S)² = \|S\|²·Var(deg_S) = 0`, o sea **Cauchy–Schwarz apretado**. Luego `F(G)` = mayor submatriz principal de `A` con el vector de unos como autovector. **Verificado: 53.580 subconjuntos, 0 fallas, y `max{\|S\|:Q=0} = F` en 180/180 grafos.** `MAPA.md` §4sexies |
+| **spread 1: `F = ⌊m/2⌋` exacto hasta `m=28`, y REFUTADO en 32 y 36** | mínimo certificado `= ⌊m/2⌋` en `m = 20, 24, 28` (75 instancias); refutado con infactibilidad certificada en `m=32` (`F ≤ 15 < 16`) y `m=36` (`F ≤ 17 < 18`). §15.5 |
 | **el mecanismo del testigo** | todos tienen `\|S\| = m/2` y grado `d' = d/2` exacto: cada superviviente conserva **la mitad** de su vecindad. Reformula el objetivo como un problema de **grados prescriptos**, no de regularidad |
 | **`F ≥ ⌊m/2⌋` es falso con 2 clases de grado** | `9¹³19¹³` en `m=26` da `F = 8 < 13`. El parámetro es el **tamaño del hueco**, no el número de clases |
 | **las extremales conocidas SON casi regulares** | AKS `Δ/δ = 3.0`, Dyson–McKay `Δ/δ = 1.894`. Su heterogeneidad está en el perfil de probabilidades, no en los grados |
@@ -32,6 +33,19 @@ Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de est
   grafo es casi regular y denso**, y la reducción es de tamaño **lineal**, así que **una ganancia
   constante se compone** hasta `f(n) ≥ n^δ`. §15.4
 - **`N_{≥7} ≥ 31` se reduce a SAT sobre 29 variables** — sin ILP por candidato. `MAPA.md` §4quinquies
+
+**Ocho ramas evaluadas (2026-08-05), con veredicto** — detalle en [`MAPA.md`](MAPA.md) §4sexies
+
+| rama | veredicto |
+|---|---|
+| 1. Cauchy–Schwarz: regularidad = una ecuación | **verificada**; convierte existencia combinatoria en optimización `min Var(deg_S) = 0` |
+| 5. Método del círculo / punto de silla | **la más prometedora**: es la maquinaria de McKay–Wormald; falta cancelación en arcos menores para la acción de `A` sobre el toro |
+| 2. Método polinomial (Alon–Friedland–Kalai) | falla por **factor 2 exacto** en Chevalley–Warning: la autorreferencia vuelve las ecuaciones de grado 2 |
+| 3. Weisfeiler–Leman / particiones equitativas | **MUERTA por medición**: refinamiento totalmente discreto (`k = m`) en los 6 minimizadores certificados |
+| 6. Entrelazado espectral | débil: `λ₁ ∈ [10.1, 15.7]` contra `F ∈ [9,14]`, no restringe. Star complements sin probar |
+| 7. Minar certificados duales de infactibilidad | sin hacer; ruta empírica a la cota **superior** |
+| 8. Dualidad de los `n^{2/3}` (Bukh–Sudakov vs KSW) | sin cerrar; mismo exponente por el mismo conteo de fluctuaciones |
+| — cuerdas, física, TDA, graphons, ergódica | descartadas: pasan al continuo, donde se pierde la integralidad de los grados |
 
 **Negativos medidos, que cierran ramas**
 

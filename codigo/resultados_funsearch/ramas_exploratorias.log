@@ -1,0 +1,16 @@
+==============================================================================
+RAMA 3 (Weisfeiler-Leman) y RAMA 6 (espectro)
+==============================================================================
+caso                                F  clases WL  mejor union  lambda1 lambda_min
+spread1 m=28 F<=14                 14         28         None    10.08      -4.66
+spread1 m=32 F<=14                 14         32         None    12.07      -5.16
+spread1 m=36 F<=14                 14         36         None    14.84      -5.69
+minimizador libre n=24 F=9          9         24         None    11.58      -4.77
+minimizador libre n=28 F=10        10         28         None    14.03      -5.03
+minimizador libre n=32 F=11        11         32         None    15.65      -5.43
+
+==============================================================================
+RAMA 1: la curva mu(s) = min Var(deg_S).  F es el mayor s con mu(s)=0
+==============================================================================
+
+spread1 m=28 F<=14  (m=28)

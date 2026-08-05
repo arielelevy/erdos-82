@@ -516,6 +516,112 @@ Bug propio que vale registrar, porque el CEGAR lo delató: la enumeración de `|
 `d = g` (que exige `g = 0`) y `d = g+1` (que exige `|T| = g+1`). Con el arreglo, `d ∈ {0,2,4,6}`
 para `|T|=6`, que es exactamente el hecho de que un regular de orden 7 tiene grado par.
 
+## 4sexies. ★ Las ocho ramas evaluadas el 2026-08-05, con veredicto
+
+### Rama 1 ★★ — La regularidad es UNA ecuación (**verificada**)
+
+`G[S]` regular parece `|S|−1` ecuaciones. No lo es. Con
+
+```
+Q(S) = |S|·Σ_{v∈S} deg_S(v)²  −  (Σ_{v∈S} deg_S(v))²  =  |S|²·Var(deg_S)  ≥ 0
+```
+
+por Cauchy–Schwarz, con igualdad **si y sólo si** todos los grados inducidos coinciden. Luego
+
+```
+F(G) = max{ |S| : Q(S) = 0 },        Q un cuártico explícito y NO NEGATIVO en variables 0/1
+```
+
+y en forma matricial, con `A_S` la submatriz principal y `P` la proyección ortogonal a `1`:
+`Q(S)/|S| = ‖P·A_S·1‖²`, o sea
+
+> **`F(G)` = el mayor orden de una submatriz principal de `A` que tiene al vector de unos como
+> autovector.** Equivalentemente: `(A − rI)·1_S` está soportado **fuera** de `supp(1_S)`.
+
+**Verificado exhaustivamente**: 180 grafos de orden 7–9 en tres densidades, **53.580 subconjuntos**,
+0 fallas en `Q(S) = 0 ⟺ G[S] regular`, y `max{|S| : Q(S)=0} = F(G)` en **180/180**.
+
+**Por qué cambia la arquitectura**: mi objeción #2 a KSSS era "la codimensión es `s−1`, ellos
+manejan 1". Con `Q` la **representación** es de codimensión 1 y las herramientas para
+anticoncentración de un polinomio de grado fijo (Carbery–Wright, Kwan–Sauermann) aplican — `Q`
+tiene grado 4. ⚠ Lo que **sobrevive** de la objeción, y es más fino: `Q ≥ 0`, así que `Q = 0` es el
+**mínimo**, un punto de frontera, y la anticoncentración no dice nada en la frontera. El problema
+pasa de existencia combinatoria a **optimización**: `min_{|S|=s} Var(deg_S) = 0`.
+
+### Rama 5 ★★ — El método del círculo / punto de silla
+
+Con `1[deg_S(v) = r] = ∫₀¹ e^{2πiθ(deg−r)}dθ`, el conteo es una integral oscilatoria en `n` fases:
+
+```
+#{S : G[S] es r-regular} = ∫_{[0,1)^n} ∏_v ( 1 + z·e^{2πi Σ_u A_vu θ_u} ) · e^{−2πi r Σθ} dθ
+```
+
+No es analogía: **es la maquinaria con la que McKay–Wormald enumeran grafos regulares**, y es el
+hogar clásico del TLC local multivariado que falta. La pieza faltante tiene nombre técnico:
+**cancelación en los arcos menores** para la acción de `A` sobre el toro. Dos anclas concretas:
+
+- la dicotomía RLCD de KSSS **es** el análisis de arcos menores del caso escalar; falta la misma
+  dicotomía sobre los **vectores de vecindad** (filas de `A`), no sobre la secuencia de grados;
+- nuestra identidad de Fourier conjunta sobre `Z₄^V` es **la discretización gruesa de esta
+  integral**, y lo que la mató fue que el error dominaba — o sea que **ya está medido que los arcos
+  menores no cancelan a resolución 4**. El círculo completo tiene mucho más margen.
+
+### Rama 3 — Weisfeiler–Leman / particiones equitativas: **MUERTA por medición**
+
+Si las clases del refinamiento de grados son `C_1..C_k` con `b_{ij}` vecinos, entonces
+`U = ∪_{j∈J}C_j` es regular ⟺ `Σ_{j∈J}b_{ij}` es constante en `i ∈ J`: un sistema de tamaño `k`,
+no `n`. Medido sobre nuestros minimizadores **certificados**:
+
+```
+caso                        F    clases WL
+spread1 m=28 (F ≤ 14)      14       28
+spread1 m=32 (F ≤ 14)      14       32
+spread1 m=36 (F ≤ 14)      14       36
+libre n=24 (F = 9)          9       24
+libre n=28 (F = 10)        10       28
+libre n=32 (F = 11)        11       32
+```
+
+**El refinamiento es totalmente discreto (`k = m`) en los seis casos.** La reducción a nivel de
+clases es vacía exactamente sobre las instancias duras. Rama cerrada.
+
+### Rama 6 — Entrelazado espectral: débil
+
+Si hay un inducido `r`-regular, Cauchy da `λ₁(A) ≥ r`. Medido: `λ₁ ∈ [10.08, 15.65]` y
+`λ_min ∈ [−5.69, −4.66]` en los mismos seis casos, contra `F ∈ [9, 14]` con grados de testigo
+chicos. La condición no restringe nada. Queda sin probar la teoría de **star sets / star
+complements**, que es la maquinaria real para inducidos con espectro prescripto.
+
+### Rama 2 — Método polinomial: por qué se detiene, con precisión
+
+Hay un teorema exactamente de este sabor: **Alon–Friedland–Kalai**, todo grafo con grado promedio
+`> 4p−2` (`p` primo) tiene un subgrafo `p`-regular, vía Chevalley–Warning y el teorema de Olson.
+Es el análogo **no inducido**, y funciona porque la condición es *lineal* en las variables de
+arista. El caso inducido pide `Σ_u A_{vu}x_u x_v = d·x_v` — grado 2 por la autorreferencia — o sea
+`n` ecuaciones de grado 2, y Chevalley–Warning necesita `Σ deg_i < n`. **Falla por un factor 2
+exacto.** Y mod 2 la Rama 1 se vuelve vacía: `Q ≡ |S|·W₂` y `W₂ ≡ Σdeg = 2e ≡ 0`. Pregunta abierta:
+¿hay un anillo, o una combinación lineal de las `n` ecuaciones, donde el conteo de grados cierre?
+
+### Rama 7 — Minar los certificados duales: **sin hacer**
+
+Nuestras refutaciones certificadas producen certificados de infactibilidad que nadie leyó. Leer el
+del refutador de `m=32` diría *por qué* `F` es chico ahí, y así se encuentran construcciones. Es la
+ruta empírica al lado alcanzable (la cota **superior**).
+
+### Rama 8 — La dualidad de los `n^{2/3}`: **sin cerrar**
+
+Bukh–Sudakov/JKLY dan que todo `C`-Ramsey tiene un inducido con `Ω(n^{2/3})` grados **distintos**;
+KSW dan que `G(n,½)` tiene un regular inducido de tamaño `Θ(n^{2/3})`. **Mismo exponente**, y no es
+coincidencia: los dos salen del mismo conteo de fluctuaciones `√`. Sugiere una dicotomía por orden
+`t`: los inducidos de orden `t` tienen pocos grados distintos (⟹ clases grandes) o muchos (⟹
+régimen Bukh–Sudakov), y los regímenes se cruzan en `t^{2/3}`.
+
+### Descartadas de entrada, con razón
+
+Cuerdas, física, TDA, graphons, teoría ergódica: el objeto es **entero y existencial**, y todas
+esas herramientas pasan al continuo, que es donde la integralidad de los grados se pierde. Ya
+estaba medido y registrado en el catálogo de 13.
+
 ## 5. Plan vigente — decisión del 2026-08-05
 
 El diagnóstico del estancamiento: meses persiguiendo **reducciones** a #82 y cero cotas nuevas

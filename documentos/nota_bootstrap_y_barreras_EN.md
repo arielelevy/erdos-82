@@ -247,6 +247,77 @@ margin `m^{1/6}`.
 
 ---
 
+## 4bis. A codimension-one reformulation: regularity is Cauchy–Schwarz being tight
+
+**Proved (elementary), and verified exhaustively.** For `S ⊆ V` put
+
+    Q(S) = |S|·Σ_{v∈S} deg_S(v)²  −  (Σ_{v∈S} deg_S(v))²  =  |S|²·Var(deg_S)  ≥  0,
+
+the inequality being Cauchy–Schwarz, with equality **iff** all induced degrees coincide. Hence
+
+> `F(G) = max{ |S| : Q(S) = 0 }`, where `Q` is an explicit **nonnegative quartic** in 0/1 variables.
+
+In matrix form, with `A_S` the principal submatrix and `P` the orthogonal projection off `1`,
+`Q(S)/|S| = ‖P·A_S·1‖²`, so equivalently:
+
+> **`F(G)` is the largest order of a principal submatrix of `A` having the all-ones vector as an
+> eigenvector**; equivalently, `(A − rI)·1_S` is supported off `supp(1_S)`.
+
+Verification: 180 graphs of orders 7–9 at three densities, all `2^m` subsets each — **53,580
+subsets, zero failures** of `Q(S) = 0 ⟺ G[S]` regular, and `max{|S| : Q(S)=0} = F(G)` in **180 of
+180** graphs.
+
+**Why this matters for §5 and for the KSSS discussion.** Regularity looks like `|S|−1` equations;
+this shows one *representation* of it is a single equation. Tools for anticoncentration of a
+polynomial of fixed degree (Carbery–Wright; Kwan–Sauermann) apply to a single polynomial, and `Q`
+has degree 4. **What survives, and is the sharper objection:** `Q ≥ 0`, so `{Q = 0}` is the
+*minimum* of `Q`, a boundary point of its range — and anticoncentration bounds say nothing at the
+boundary. The reformulation therefore converts a combinatorial existence question into an
+**optimization** one, `min_{|S|=s} Var(deg_S) = 0`, which is where spectral and SDP relaxations
+become available.
+
+**Two branches this opens, both measured or made precise.**
+
+*Equitable partitions (closed by measurement).* If the coarsest equitable partition
+(degree refinement / Weisfeiler–Leman) has classes `C_1,…,C_k` with `b_{ij}` the number of
+neighbours in `C_j` of any vertex of `C_i`, then `U = ⋃_{j∈J} C_j` is regular **iff**
+`Σ_{j∈J} b_{ij}` is constant over `i ∈ J` — a system of size `k`, not `n`. Measured on our six
+certified minimizers (spread-1 at orders 28, 32, 36 and free minimizers at orders 24, 28, 32): the
+refinement is **fully discrete, `k = m`, in all six**. The class-level reduction is vacuous exactly
+on the hard instances.
+
+*Interlacing (weak).* An `r`-regular induced subgraph forces `λ₁(A) ≥ r` by Cauchy interlacing.
+Measured on the same six: `λ₁ ∈ [10.08, 15.65]`, `λ_min ∈ [−5.69, −4.66]`, against `F ∈ [9,14]`
+with small witness degrees — no restriction. Star-set / star-complement theory remains untested.
+
+## 4ter. The circle method as the natural home for the missing local limit theorem
+
+Writing `1[deg_S(v) = r] = ∫₀¹ e^{2πiθ(deg_S(v) − r)} dθ` for each vertex gives
+
+    #{S : G[S] is r-regular}  =  ∫_{[0,1)^n} ∏_v ( 1 + z·e^{2πi Σ_u A_{vu} θ_u} ) · e^{−2πi r Σθ} dθ
+
+— a multidimensional oscillatory integral in `n` phase variables. This is not an analogy: it is the
+machinery by which McKay and Wormald enumerate regular graphs, and it is the classical home of the
+multivariate local limit theorem that §5 identifies as missing. The missing ingredient has a name:
+**minor-arc cancellation for the action of `A` on the torus**. Two concrete anchors:
+
+- KSSS's regularized-LCD dichotomy **is** the minor-arc analysis of the scalar case
+  (`e(G[U])`); what is needed is the same dichotomy for the **neighbourhood vectors** — the rows of
+  `A` — rather than for the degree sequence.
+- The joint Fourier identity over `Z₄^V` studied elsewhere in this project is the **coarse
+  discretization** of the integral above, and what closed that branch was that the error term
+  dominated. In the present language: it is already *measured* that the minor arcs fail to cancel at
+  resolution 4. The full circle has considerably more room, and the quantity to bound is now
+  explicit.
+
+**Precedent, and the exact reason the polynomial method stops.** Alon–Friedland–Kalai prove that
+every graph of average degree `> 4p − 2` (`p` prime) has a `p`-regular **subgraph**, via
+Chevalley–Warning and Olson's theorem. That works because the non-induced condition is *linear* in
+the edge variables. The induced condition is `Σ_u A_{vu} x_u x_v = d·x_v` — degree 2, because of the
+self-reference — so one has `n` equations of degree 2 while Chevalley–Warning requires
+`Σ deg_i < n`. It fails by a factor of exactly 2. And mod 2 the reformulation above is vacuous:
+`Q ≡ |S|·Σ deg_S²` and `Σ deg_S² ≡ Σ deg_S = 2e(S) ≡ 0`.
+
 ## 5. Barrier IV: the shape barrier — why every elementary bound stops at `Ω(log n)`
 
 Every elementary lower bound on `F` proceeds by exhibiting a regular induced subgraph of a

@@ -1,0 +1,5 @@
+n=20 modo=modular q=8: minimizar F con F exacto certificado por factibilidad
+  reinicio 0: arranque F=10 F/n=0.500
+    paso 0: F=9 F/n=0.450 [filtrados 0 descartes 0]
+    paso 14: F=8 F/n=0.400 [filtrados 13 descartes 0]
+    paso 22: F=7 F/n=0.350 [filtrados 20 descartes 0]

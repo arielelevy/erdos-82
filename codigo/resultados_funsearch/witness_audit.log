@@ -1,0 +1,26 @@
+archivo                        n   F   w   a piso F/piso   n/F clases   q
+cstar_search_n20_q8.json      20   7   7   7    7   1.00  2.86      2   8
+cstar_search_n26_q8.json      26  11  10  11   11   1.00  2.36      3   8
+cstar_search_n32_q8.json      32  13  12  13   13   1.00  2.46      4   8
+cstar_search_n40_q16.json     40  12  12  12   12   1.00  3.33      2  16
+cstar_search_n48_q16.json     48  16  16  14   16   1.00  3.00      3  16
+cstar_search_n56_q16.json     56  25  25  22   25   1.00  2.24      4  16
+cstar_search_n56_q24.json     56  17  17  15   17   1.00  3.29      2  24
+cstar_search_n64_q16.json     64  28  28  21   28   1.00  2.29      4  16
+cstar_search_n64_q24.json     64  23  23  15   23   1.00  2.78      3  24
+qsweep_n26_q10.json           26   8   8   8    8   1.00  3.25      2  10
+qsweep_n26_q12.json           26  11  11  11   11   1.00  2.36      2  12
+qsweep_n26_q14.json           26  11   8   8    8   1.38  2.36      2  14
+qsweep_n26_q4.json            26  12  12   9   12   1.00  2.17      6   4
+qsweep_n26_q6.json            26  10  10   8   10   1.00  2.60      4   6
+qsweep_n26_q8.json            26   8   8   8    8   1.00  3.25      3   8
+qsweep_n32_q10.json           32  13  13  12   13   1.00  2.46      3  10
+qsweep_n32_q12.json           32  10  10  10   10   1.00  3.20      2  12
+qsweep_n32_q8.json            32  13  12  13   13   1.00  2.46      4   8
+qsweep_n40_q10.json           40  13  13  13   13   1.00  3.08      3  10
+qsweep_n40_q12.json           40  13  13  13   13   1.00  3.08      3  12
+qsweep_n40_q14.json           40  11  11  10   11   1.00  3.64      2  14
+qsweep_n40_q16.json           40  12  12  11   12   1.00  3.33      2  16
+
+saturados (F == max(omega,alpha)): 21/22
+F/piso: min 1.00  mediana 1.00  max 1.38

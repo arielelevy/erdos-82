@@ -157,6 +157,5 @@ Los scripts no se conservan automáticamente. Si querés guardarlos, copiá su c
 
 ## Cierre
 
-El resultado parcial es real y útil. La conjetura completa no se va a resolver en una sesión, ni en un mes, probablemente ni en años. Si decidís invertir tiempo en esto, que sea con plan claro y sin sacrificar lo que importa más: tu salud, tu pareja, tu trabajo cotidiano.
-
-El problema lleva 70 años abierto. Va a seguir ahí cuando vuelvas de Italia.
+El resultado parcial es real y útil. La conjetura completa no se resuelve en una sesión: el
+trabajo se organiza por resultados cerrados y verificados, no por sesiones.

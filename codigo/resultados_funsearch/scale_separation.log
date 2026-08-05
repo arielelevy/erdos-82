@@ -1,0 +1,17 @@
+
+n=40 q=16 grados 13^20 29^20   piso teorico 2log2n=10.6  n^(2/3)=11.7
+  omega=13  alpha=12  piso=13
+      greedy: mejor 12 en d=0; ventana d<=29; d estimado=6
+      ILP d=12: regular de tamano 13  (piso 13)
+  n=40: F_lb=13 (d=12)  piso=13  F_lb/piso=1.00  n/F_lb=3.08  [30.0s]
+
+n=56 q=16 grados 18^28 34^28   piso teorico 2log2n=11.6  n^(2/3)=14.6
+  omega=10  alpha=11  piso=11
+      greedy: mejor 11 en d=0; ventana d<=34; d estimado=7
+      ILP d=5: regular de tamano 12  (piso 11)
+      ILP d=4: regular de tamano 15  (piso 11)
+  n=56: F_lb=15 (d=4)  piso=11  F_lb/piso=1.36  n/F_lb=3.73  [1258.6s]
+
+n=80 q=32 grados 26^40 58^40   piso teorico 2log2n=12.6  n^(2/3)=18.6
+  omega=21  alpha=17  piso=21
+      greedy: mejor 17 en d=0; ventana d<=55; d estimado=10

@@ -1,0 +1,15 @@
+n=48 modo=modular q=16: minimizar F con F exacto certificado por factibilidad
+  reinicio 0: arranque F=22 F/n=0.458
+  reinicio 0 cerrado: F=22 gcd=16 gcd>=F/2=True
+  reinicio 1: arranque F=20 F/n=0.417
+    paso 0: F=18 F/n=0.375 [filtrados 0 descartes 0]
+  reinicio 1 cerrado: F=18 gcd=16 gcd>=F/2=True
+  reinicio 2: arranque F=26 F/n=0.542
+    paso 1: F=24 F/n=0.500 [filtrados 1 descartes 0]
+    paso 3: F=22 F/n=0.458 [filtrados 2 descartes 0]
+    paso 5: F=20 F/n=0.417 [filtrados 3 descartes 0]
+    paso 13: F=19 F/n=0.396 [filtrados 9 descartes 0]
+  reinicio 2 cerrado: F=19 gcd=16 gcd>=F/2=True
+
+n=48 modo=modular q=16: mejor F=18 F/n=0.375 gcd=16
+guardado en resultados_funsearch/rho_n48_modular_q16.json

@@ -1,0 +1,17 @@
+
+n=24 q=8 grados 8^12 16^12   piso teorico 2log2n=9.2  n^(2/3)=8.3
+  omega=7  alpha=6  piso=7
+      greedy: mejor 6 en d=1; ventana d<=16; top [(6, 0), (6, 1), (0, 2), (0, 3), (0, 4), (0, 5)]
+      ILP d=1: regular de tamano 8  (piso 7)
+  n=24: F_lb=8 (d=1)  piso=7  F_lb/piso=1.14  n/F_lb=3.00  [3.2s]
+
+n=32 q=8 grados 10^16 18^16   piso teorico 2log2n=10.0  n^(2/3)=10.1
+  omega=7  alpha=9  piso=9
+      greedy: mejor 9 en d=0; ventana d<=18; top [(9, 0), (4, 2), (0, 1), (0, 3), (0, 4), (0, 5)]
+      ILP d=2: regular de tamano 10  (piso 9)
+      ILP d=3: regular de tamano 12  (piso 9)
+  n=32: F_lb=12 (d=3)  piso=9  F_lb/piso=1.33  n/F_lb=2.67  [14.6s]
+
+   n  piso  F_lb  F/piso  2log2n   n^2/3  n/F_lb
+  24     7     8    1.14     9.2     8.3    3.00
+  32     9    12    1.33    10.0    10.1    2.67

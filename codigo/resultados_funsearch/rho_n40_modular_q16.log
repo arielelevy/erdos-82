@@ -1,0 +1,5 @@
+n=40 modo=modular q=16: minimizar F con F exacto certificado por factibilidad
+  reinicio 0: arranque F=20 F/n=0.500
+  reinicio 0 cerrado: F=20 gcd=16 gcd>=F/2=True
+  reinicio 1: arranque F=18 F/n=0.450
+    paso 0: F=17 F/n=0.425 [filtrados 0 descartes 0]

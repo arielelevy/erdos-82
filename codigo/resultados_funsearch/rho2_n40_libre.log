@@ -1,0 +1,6 @@
+n=40 modo=libre q=0: minimizar F con F exacto certificado por factibilidad
+  reinicio 0: arranque sin certificar (F>=15), se descarta
+  reinicio 1: arranque sin certificar (F>=15), se descarta
+  reinicio 2: arranque sin certificar (F>=16), se descarta
+  reinicio 3: arranque sin certificar (F>=15), se descarta
+guardado en resultados_funsearch/rho2_n40_libre.json

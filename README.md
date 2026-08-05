@@ -1,8 +1,8 @@
 # Erdős Problem #82 — Búsqueda computacional y el ataque del cruce modular
 
-> ## ⚠ ERRATUM — 2026-07-30, **revisado el 2026-07-31**
+> ## Estado del ataque — actualizado 2026-08-04
 >
-> **La identidad es real; la refutación estaba sobregirada.** El mayor subgrafo inducido regular
+> **La identidad es real; la refutación de julio estaba sobregirada.** El mayor subgrafo inducido regular
 > tiene los grados *iguales*, luego es q-modular para **todo** q, luego `M_q(G) ≥ F(G)` siempre;
 > de ahí `q* ≥ F` y `M_{q*} = F` exactamente. Eso queda **verificado** (34.584 grafos, 0 fallas).
 > Lo que se retracta es la conclusión de que el marco no sirve.
@@ -43,11 +43,16 @@
 > ```
 >
 > con reformulación elemental equivalente: **un grafo de orden `m` cuyo conjunto de grados tiene
-> tamaño `k` cumple `F ≥ m/g(k)`** (el criterio terminal es el caso `k=1`). Cotas inferiores de
-> `C*` medidas y certificadas: 2.86 (n=20), 2.36 (26), 2.46 (32), 3.33 (40), 3.00 (48), sin
-> crecimiento polinomial. Un teorema mod 4, en cambio, **no restringe `F`**: 98 grafos en n=14 y
-> 98 en n=16 con todos los grados `≡ 0 mod 4` tienen `M₂ = M₄ = n` exacto y `F` entre 6 y 8,
-> indistinguible de `max(ω,α)`.
+> tamaño `k` cumple `F ≥ m/g(k)`** (el criterio terminal es el caso `k=1`). Un teorema mod 4, en
+> cambio, **no restringe `F`**: 98 grafos en n=14 y 98 en n=16 con todos los grados `≡ 0 mod 4`
+> tienen `M₂ = M₄ = n` exacto y `F` entre 6 y 8, indistinguible de `max(ω,α)`.
+>
+> ⚠ **Actualización 2026-08-04**: las cotas inferiores de `C*` que se reportaban (2.24–3.64)
+> están **saturadas en el piso de Ramsey** — `F = max(ω,α)` exactamente en 21 de 22 testigos — y
+> por lo tanto **no informan** sobre el crecimiento de `C*`. Y el techo de toda la ruta del cruce
+> es un solo número, `ρ(n) = F_mod(n)/f(n)`, medido `≈ 1` donde hace falta `≫ log n`. Ver §15.
+> **La ruta con más valor esperado ahora es otra**: la normalización libre de Alon–Krivelevich–
+> Sudakov más un bootstrap, donde alcanza una ganancia constante. Ver `MAPA.md` §4.
 >
 > Registro: **`documentos/refutacion_marco_cruce_2026-07-30.md`** (con su bloque de retractación),
 > `documentos/extraccion_lema_2_5_FK.md` (auditoría de §5.1, §5.2, §5.7), y `CLAUDE.md` §2/§4.
@@ -78,7 +83,9 @@ Autor: **Ariel Levy**. Experimento computacional y análisis realizados con asis
 
 ## Resultados de este repositorio
 
-Estado operativo y plan actual: [`documentos/estado_y_plan_2026-07-25.md`](documentos/estado_y_plan_2026-07-25.md).
+**Mapa de decisión vigente: [`MAPA.md`](MAPA.md)** — logrado, vigente, cerrado, retomable, futuro.
+Plan detallado en §15 de este archivo. El plan de julio quedó en
+[`documentos/estado_y_plan_2026-07-25.md`](documentos/estado_y_plan_2026-07-25.md), superado por §15.
 
 ### 1. Valores pequeños y frontera computacional
 
@@ -105,7 +112,10 @@ mod q**. Entonces:
 - **Corolario** *(demostrado)*: si `q* = min{q : M_q(G) ≤ q}` (el **cruce** de la curva
   decreciente `M_q` con la diagonal `q`), entonces `F(G) ≥ M_{q*}(G)`.
 
-Es decir: **#82 se reduce a acotar por abajo `M_q` hasta `q` grande**.
+Es decir: **#82 se reduce a acotar por abajo `M_q` hasta `q` grande** — pero ⚠ sólo en **forma de
+cociente** (`M_{2q} ≥ M_q/C`); acotar `M_q` como densidad absoluta no alcanza (§4). Y además
+`F = M_{q*}` es una **identidad**, no una cota: el mayor regular tiene los grados iguales, luego
+es q-modular para todo `q`, luego `M_q ≥ F` siempre.
 
 ### 3. La base ya es un teorema (y sale de Gallai, no de FK)
 
@@ -138,8 +148,13 @@ Conjetura MD:   M_q(G) ≥ c · n/q     para todo grafo G y todo q
   Teorema de Gallai da una partición en dos partes de grados pares, así que la parte mayor es un
   conjunto 2-modular de orden ≥ n/2, o sea `M₂(G) ≥ n/2`. (FK es el enunciado *impar*, más duro;
   MD admite cualquier clase de residuo.) ⟹ MD *generaliza un teorema clásico y elemental*.
-- **Implica `f(n) = Θ(√n)`**: el cruce cae en `q* = √(cn)`, dando
-  `f(n) ≥ √(cn)`, y Dyson–McKay dan la cota superior del mismo orden.
+- ⚠ **En forma ABSOLUTA no implica nada sobre `f`** *(corregido 2026-07-31)*. La versión anterior
+  de esta sección decía "implica `f(n) = Θ(√n)`" identificando `q*` con el cruce de la curva de
+  cotas inferiores supuesta; son objetos distintos. `M_q ≥ c·n/q` aplicada al inducido sobre el
+  testigo de `M_q` entrega el cociente sólo con pérdida `q/c`, o sea `O(1)`. Lo que sí implica
+  `f ≥ √n/4` es la **forma de cociente** `M_{2q}(G) ≥ M_q(G)/C`, que es un enunciado **distinto**
+  y sin ataque diseñado. La misma desigualdad en forma absoluta da `O(1)` y en forma de cociente
+  da `√n`: toda la ruta depende de esa diferencia.
 - **La tasa `n/q` es la natural** (primer momento): el número esperado de conjuntos
   q-modulares de tamaño `m` es `≈ C(n,m)·q^{-m} ≈ (en/mq)^m ≥ 1 ⟺ m ≲ n/q`.
 - **Medida en una muestra finita:** peor `c = 1.45` en 24 puntos de candidatos de bajo `F`
@@ -157,10 +172,19 @@ Conjetura MD:   M_q(G) ≥ c · n/q     para todo grafo G y todo q
 | `n/2^{√q}` | `(log n)²` | **sí** (≫ log n) |
 | `n/2^{q}` | `log n` | no (cota trivial) |
 
-**El umbral es decaimiento sub-exponencial en q.** El decaimiento medido es polinómico con
-margen enorme (en la familia estructurada `q` crece ×64 y `M_q` cae solo ×2). Esa robustez
-—se puede debilitar el objetivo exponencialmente y aún alcanza— es el mejor argumento a favor
-del programa.
+**El umbral NO es "sub-exponencial en q"** *(corregido 2026-07-31; la versión anterior de esta
+sección usaba la fórmula sólo-cumulativa y clasificaba mal)*. La clase correcta es
+**cuasi-polinomial**: `M_q ≥ n/q^β` con `β = o(√log n)`. En términos de pérdida por nivel
+diádico el umbral exacto es
+
+```
+C ≤ 2^{√(log₂ n)}
+```
+
+Fallan `2^{(log n)^{0.9}}`, `n^{1/loglog n}` y `n^{0.1}`. Del lado bueno, **pérdida polylog por
+nivel alcanza con margen enorme**: da `f ≥ n^{Θ(1/loglog n)} = 2^{Θ(log n/loglog n)}`. Y las
+constantes van al revés de como se decía: `f = O(n^{2/3})` fuerza `C ≥ √2`, y `f = O(√n)` —que es
+lo que da Dyson–McKay— **fuerza `C ≥ 2`**, así que la ruta no tiene holgura.
 
 ### 6. Estructura del ascenso: Hensel 2-ádico y el acarreo cuadrático
 
@@ -236,8 +260,12 @@ O sea: **si la cadena se completara, daría `f(n) ≥ n^{Θ(1/log log n)}`** —
 | reducción de dilución con 21 copias | **Probado**; elimina la supuesta ventaja de los núcleos FK |
 | formulación conjunta de borrado total | **Exacta**, pero abierta |
 | identidad de Fourier conjunta | **Probada y validada** hasta orden 7 |
-| cota `M₄(G)≥n/polylog(n)` | **Abierta**; es el hueco activo |
-| uniformidad `q→2q` | **Abierta**, sólo después de cerrar `2→4` |
+| cota `M₄(G)≥n/polylog(n)` | **Abierta**, y **ya no es el hueco activo**: mod 4 sola no restringe `F` (§15) |
+| uniformidad `q→2q` en forma **absoluta** | **Abierta** e **insuficiente**: da `O(1)`, no `√n` |
+| uniformidad `q→2q` en forma de **cociente** (`M_{2q} ≥ M_q/C`) | **Abierta**; es una de las dos piezas que faltan |
+| gap del cruce `C*` acotado, vía `ρ(n)` | **Abierta**; es la otra pieza, y la medición está en curso (§15) |
+| L1 de Fourier sobre `Z₄^V` | **Cerrada 2026-07-30**: el criterio es cierto y **vacío** |
+| lift de Gallai `Z/2 → Z/4` dentro del coset | **Cerrada 2026-07-30**: libertad `O(1)` contra déficit `Θ(n)` |
 
 #### La extracción FK y la barrera de dilución
 
@@ -291,7 +319,16 @@ Todos los estados son `optimal=False`: son incumbentes 4-modulares verificados b
 óptimos certificados. El experimento es una calibración del generador y del solver; por la
 reducción de 21 copias, no demuestra que la familia FK sea asintóticamente más fácil.
 
-### 11. El blanco exacto: soporte conjunto y borrado total
+### 11. El blanco exacto: soporte conjunto y borrado total — **RAMA CERRADA 2026-07-30**
+
+> ⚠ Esta sección se conserva por trazabilidad. La rama de Fourier L1 sobre `Z₄^V` está
+> **cerrada**: el criterio ponderado es cierto y **vacío** — su hipótesis es falsa para todo host
+> todo-par de orden ≥ 7 y todo `z > 0` (`E ≥ 11.10` en n=7, `E ~ 1.41^n` en `z=1`), y el techo del
+> criterio es `ρ·n ≤ 0.097` vértices sin importar cómo se elija `z`. El "Lema inverso de carácter
+> grande" tiene hipótesis que cumple **todo** host, luego es equivalente al objetivo completo: la
+> dicotomía tiene una sola rama. Y `Z₀` resulta ser exactamente el número de conjuntos
+> independientes en todo host no completo testeado, así que ningún momento sobre `Z_r(z)` ve
+> soportes grandes.
 
 Gallai reduce el problema general, perdiendo sólo un factor 2, a un host `A` de orden `m` con
 todos los grados pares. Escriba
@@ -427,9 +464,9 @@ lineal sobre `F2`. FK prueba todo-**impar**, que es mas difícil y da `n/10000`.
 El valor de FK para este ataque es **metodologico** (la arquitectura de dicotomia que estamos
 levantando), no el enunciado.
 
-### 13. El camino a la resolucion
+### 13. El camino por la ruta modular, y su techo
 
-Todo el problema se reduce a **un solo enunciado**. Con `C` = perdida por nivel diadico:
+Con `C` = pérdida por nivel diádico, en **forma de cociente**:
 
 ```
 f(n) >= n^{1/(1+log2 C)}
@@ -437,16 +474,21 @@ f(n) >= n^{1/(1+log2 C)}
 
 - `C = polylog(n)` implica `f(n) >= n^{Theta(1/log log n)}` implica **#82 resuelto** (aplasta `log n`)
 - `C = n^eps` implica `f(n) >= O(1)` implica nada
+- umbral exacto: `C <= 2^{sqrt(log2 n)}` (§5)
 
-> **TEOREMA DEL ASCENSO (el objetivo):** para todo `q`, `M_{2q}(G) >= M_q(G) / polylog(n)`.
+> **TEOREMA DEL ASCENSO (el objetivo de esta ruta):** para todo `q`,
+> `M_{2q}(G) >= M_q(G) / polylog(n)`. Es un **cociente**, no una densidad.
 
 | # | hito | estado |
 |---|---|---|
-| 1 | `M₄(G)≥n/polylog(n)` | **abierto**, formulado como borrado total sobre host todo-par |
-| 2 | rama Fourier: error normalizado `<1/2` | **probado** que produce una salida lineal |
-| 3 | rama estructural: carácter Fourier grande | **hueco activo** |
-| 4 | uniformidad `q→2q` | pendiente, sólo después de cerrar `2→4` |
-| 5 | ensamblaje de la torre y #82 | mecánico si 1 y 4 se cierran |
+| 1 | `M₄(G)≥n/polylog(n)` | **abierto**, y **no suficiente**: mod 4 sola no restringe `F` |
+| 2 | rama Fourier: error normalizado `<1/2` | **probado** que produce salida lineal, pero la hipótesis **nunca se cumple** (§11) |
+| 3 | rama estructural: carácter Fourier grande | **cerrada**: equivalente al objetivo completo |
+| 4 | uniformidad `q→2q` en forma de cociente | **abierto**, sin ataque diseñado |
+| 5 | gap del cruce `C*` acotado | **abierto**; su techo es `ρ(n)`, medido `≈ 1` (§15) |
+
+⚠ **El techo de esta ruta entera es `ρ(n)`** (§15.2): con `β=1` la salida es `≤ A√(ρ·f)`, así que
+`ρ = O(1)` la vuelve un retroceso neto. Por eso la prioridad pasó a la ruta de `MAPA.md` §4.
 
 La teoría de suma cero y pair-trace sigue siendo válida para núcleos fijados, pero ya no es el
 frente principal: la dilución y la cola arbitraria muestran que no eliminan la autorreferencia
@@ -464,16 +506,18 @@ Esto es evidencia finita, no un lema uniforme. La auditoría CBC de un candidato
 `0.15s` fue terminada manualmente después de casi dos días: queda fuera del régimen FK y el
 enunciado “todo `P` se extiende” ya no es objetivo.
 
-### 14. Próximos pasos
+### 14. Próximos pasos — **reescrito 2026-08-04**
 
-La prioridad no es aumentar muestras ni avanzar a `q=8`: es cerrar rigurosamente el primer
-ascenso `2→4`. El objetivo suficiente es
+El plan de julio (cerrar `2→4` con `M₄ ≥ n/polylog(n)`) **ya no es la prioridad**: mod 4 sola no
+restringe `F` en absoluto (medido: 196 grafos con todos los grados `≡ 0 mod 4`, luego
+`M₂ = M₄ = n` exacto, y `F` queda indistinguible de `max(ω,α)`), y la pérdida mod-4 que la
+escalera realmente necesita es cuasi-polinomialmente más débil que `|H|/polylog`. Bajar de
+`2^{√log n}` a polylog es esfuerzo desperdiciado. El plan vigente está en §15.
 
-```
-M₄(G) ≥ n/polylog(n).
-```
+<details>
+<summary>Plan de julio 2026, conservado para trazabilidad (ya no vigente)</summary>
 
-Plan de trabajo, en orden:
+
 
 1. **Atacar el teorema mod 4 conectado.** La extracción de FK reveló una barrera de dilución:
    para cualquier grafo `J`, el complemento de 21 copias de `J` más un aislado es un único núcleo
@@ -544,10 +588,150 @@ pero no sustituye el ataque a la cota inferior asintótica de #82.
 Plan detallado y reglas de evidencia:
 [`documentos/estado_y_plan_2026-07-25.md`](documentos/estado_y_plan_2026-07-25.md).
 
+</details>
+
+### 15. Plan vigente — 2026-08-04
+
+#### 15.1 Lo que se corrigió hoy
+
+**La medición de `C*` estaba saturada en el piso de Ramsey** (`witness_audit.py`, `ω` y `α`
+exactos por ILP sobre los 22 mejores testigos guardados):
+
+```
+F == max(ω,α):  21 de 22 testigos      F/piso: min 1.00  mediana 1.00  max 1.38
+```
+
+En 21 de 22 el mayor inducido regular **es** una clique o un independiente. Las cotas
+`C* ≥ n/F` registradas (2.24 … 3.64) son entonces `n/max(ω,α)` de los grafos hallados: la
+"planitud de `C*` en 2.9–3.3" es la planitud del piso de Ramsey y **no dice nada** sobre el
+crecimiento de `C*`.
+
+Corolario que ya estaba en los datos sin cruzar: **`F ≥ ⌊m/2⌋` para dos clases de grado es
+falso.** `qsweep_n26_q10` tiene grados `9¹³ 19¹³` y `F = 8 < 13`; también `n=32` (`10¹⁶ 22¹⁶`,
+F=10) y `n=40` (`14²² 28¹⁸`, F=11). Lo que gobierna `g(2)` es el **tamaño del hueco**, no el
+número de clases: con `spread ≤ 1` sí vale `F/n ≈ 0.5`.
+
+#### 15.2 El techo de la ruta: `ρ(n)`
+
+Sea `F_mod(n)` el mínimo de `F` sobre grafos con todos los grados en una clase residual mod `q`
+diádico con `q ≥ F/2`. Para ellos `M_q = n` por construcción, luego `C* ≥ n/F_mod`. Como la cota
+del cruce es decreciente en `C*`, con `β=1` y `F_mod = ρ·f`:
+
+```
+salida del cruce  ≤  A √(n · F_mod / n)  =  A √(ρ · f)
+```
+
+- `ρ = O(1)` ⟹ la ruta nunca prueba más que `O(√f)`, y exigiría `f = ω(log² n)`:
+  **más fuerte que #82 y sobre una subclase**. Sería un retroceso neto.
+- **La ruta es atajo genuino ⟺ `ρ ≫ log n`.**
+
+Rigurosamente, usando `f` exacto de Dyson–McKay: **`ρ(20) ≤ 1.40`** y **`ρ(26) ≤ 1.60`**, contra
+`log₂ n` de 4.3 y 4.7. Detalle y estado de rigor por rango de `n`:
+[`documentos/reformulacion_rho_2026-08-04.md`](documentos/reformulacion_rho_2026-08-04.md).
+
+#### 15.3 El contenido real de la restricción modular
+
+No es "pocas clases de grado" (acotar el número de clases es circular). Es que el conjunto de
+grados viva en una progresión aritmética de diferencia `q ≥ F/2`, o sea:
+
+> **a lo sumo UN grado por debajo de `q ≈ F/2`, y todos los demás espaciados `≥ q`.**
+
+Eso separa: escalas **geométricas** (que es lo que usan las construcciones extremales
+heterogéneas) son compatibles mientras la escala más chica sea `≥ q`, pero la restricción
+**prohíbe varias clases de grado bajo**. Ahí está todo el contenido, y es un enunciado
+elemental y autocontenido:
+
+> **(R)** Todo grafo cuyo conjunto de grados tenga a lo sumo un valor `< q` y el resto espaciado
+> por múltiplos de `q ≥ F/2` cumple `F = ω(log² n)`.
+
+**(R) + densidad modular en forma de cociente ⟹ #82.** Nótese que **no hace falta `F = Ω(m)`**
+(lo que buscaba `(★)` con `g(k)` acotada): alcanza `ω(log² m)`. Es una relajación enorme.
+
+#### 15.4 ★★★ La ruta con más valor esperado: normalización de AKS + bootstrap
+
+Detalle completo en [`MAPA.md`](MAPA.md) §4. En dos líneas:
+
+- **(N1)** Alon–Krivelevich–Sudakov 2008: todo grafo de orden `n` tiene un inducido de orden
+  `n^{1−O(1/c)}` con `Δ ≤ c·δ`. Luego `f(n) ≥ f_c(n^{1−ε})`, `ε = O(1/c)`.
+- **(N2)** *(elemental, probado acá)*: usando `F(G) = F(Ḡ)`, o `G` o `Ḡ` es casi regular **con
+  `δ ≥ (m−1)/(2c)`**. ⟹ **WLOG el grafo es casi regular y denso.**
+- **El bootstrap**: si `f_c(m) ≥ α·f(m)` con `α` constante, entonces `f(n) ≥ α·f(n^{1−ε})`, que
+  **itera sobre `f` misma** y da `f(n) ≥ (log n)^{log α/ε}`.
+
+> **#82 se sigue de una ganancia multiplicativa fija y arbitrariamente chica**: basta
+> `α > 1 + O(1/c)` para algún `c` constante. La ruta modular necesitaba `ρ ≫ log n` porque consume
+> la cota de un saque; ésta necesita `1 + δ` porque **compone**.
+
+**La forma exacta del objetivo es una carrera entre dos constantes.** `α(c)` decrece en `c` y
+`α(∞)=1`, y `ε(c) = K/c` con `K` la constante del exponente de AKS. La condición es literalmente
+
+```
+α(c) ≥ 1 + k/c    con    k > K
+```
+
+Los dos lados son explícitos: `K` sale de leer la demostración de AKS (no el abstract), y `k` es
+lo que mide `rho_measure.py --modo casi_regular`.
+
+**Medición con su control** (`alpha_audit.py`, `c = 2.5`): `α̂` = 1.00 (n=16), 1.00 (20), 1.00 (24),
+1.30 (28), 1.23 (32) — pero en `n=20` y `n=32` el minimizador **libre** tiene `Δ/δ` = 2.00 y 1.82,
+o sea **vive en la clase**, lo que **prueba `α(n) = 1`** ahí y marca las lecturas > 1 como fallo de
+búsqueda del lado restringido. **A `n ≤ 32`, `α ≈ 1`.** Es evidencia débil (es el rango donde las
+tres escalas coinciden) y `α̂` no es cota de `α` en ninguna dirección, pero no ayuda a la ruta.
+
+La pregunta equivalente y limpia: **¿existe una construcción casi regular con `F = O(√m)`?** Las
+conocidas (Bollobás–AKS, Dyson–McKay) son heterogéneas. Si no existe, `α` crece y la ruta cierra
+con holgura; si existe, hay que ganar la carrera de constantes.
+
+Rama descartada en el camino *(2026-08-04)*: la dicotomía "jumbled ⟹ segundo momento tipo
+Krivelevich–Sudakov–Wormald ⟹ `F ≈ m^{2/3}`". El argumento de KSW usa **independencia de aristas**
+y concentración binomial, no pseudoaleatoriedad; no existe "jumbled ⟹ `F` grande".
+
+#### 15.5 Orden de trabajo
+
+1. **Cerrar la medición de `ρ`** *(en curso)*: `rho_measure.py`, `n = 16…40`, modos `libre` y
+   `modular` con el **mismo** recocido, presupuesto y `F` exacto certificado, de modo que el piso
+   de Ramsey se cancele en el cociente. Decide si la ruta es atajo o retroceso.
+2. **Chequeo teórico decisivo**: leer la construcción de Dyson–McKay que da `f ≤ 4.26√n` y ver si
+   su **perfil de grados** admite la forma de 15.3 (un solo grado bajo, el resto espaciado `≥ q`).
+   Si admite ⟹ `ρ = O(1)` y la ruta del cruce muere, con demostración y no por medición. Si no
+   admite ⟹ el mecanismo que la bloquea **es** el motor que la ruta necesita.
+3. **Escala pseudoaleatoria** *(en curso)*: `scale_separation.py` mide, en la familia modular
+   pseudoaleatoria y hasta `n = 224`, si `F` se despega del piso y sigue a `n^{2/3}`. Usa la
+   dirección **barata** del solver (testigos verificados), así que escala mucho más allá de donde
+   minimizar `F` es posible. Primeros datos: `F_lb/piso = 1.14` (n=24), `1.33` (n=32), con
+   `F_lb ≈ n^{2/3}`.
+4. **La otra pieza, sin ataque diseñado**: densidad modular en **forma de cociente**
+   `M_{2q}(G) ≥ M_q(G)/C`. La forma **absoluta** aplicada al inducido sobre el testigo de `M_q`
+   sólo da el cociente con pérdida `q/c`, o sea `O(1)`. Son enunciados distintos y sólo el
+   segundo sirve.
+5. **`N_{≥7} ≥ 31`**: objetivo computacional independiente de todo lo anterior, y publicable por
+   sí mismo. `extend_rge7.py`, extendiendo la muestra pública de orden 29 por cortes incrementales.
+
+#### 15.6 Ramas cerradas — no volver a abrirlas
+
+| rama | por qué está cerrada |
+|---|---|
+| L1 de Fourier sobre `Z₄^V` | criterio cierto y **vacío**: hipótesis falsa para todo host todo-par de orden ≥7, techo `ρn ≤ 0.097` vértices |
+| lift de Gallai `Z/2 → Z/4` dentro del coset | `corank(A+D)` mediana 2, plano hasta n=1024; libertad `O(1)` contra déficit `≈ n/4` |
+| rama FK / certificado de núcleo fijo | la dilución con 20 copias (auditada `CORRECT`, 116 instancias) la vuelve equivalente al problema general |
+| maximizar `M_q` como densidad; bajar la pérdida mod 4 a polylog | mod 4 sola no restringe `F`; el umbral real es `2^{√log n}`, no polylog |
+| minimizar `F` a `n ≤ 22` para separar escalas | mide Ramsey, no modularidad: `log₂n`, `n^{2/3}` y `0.3n` coinciden ahí |
+| grafos simétricos / circulantes | vértice-transitivo ⟹ regular ⟹ `F = n` |
+| `(★)` con `g(k)` acotada como objetivo | más fuerte de lo necesario; el objetivo correcto es `ω(log² m)`, y `F ≥ ⌊m/2⌋` para `k=2` es falso |
+| "jumbled ⟹ `F` grande" vía KSW | KSW usa independencia de aristas y concentración binomial, no jumbledness |
+| refinamiento entero de AKS (`c = 1+1/δ` para forzar regularidad exacta) | colapsa a `√log n / log m`, peor que Ramsey (§5.2 de la nota). **La normalización de §15.4 no hace esto**: usa `c` constante grande y no toca la regularidad exacta |
+
 ## Estructura del repositorio
 
 ```
+MAPA.md                    ★ mapa de decisión VIGENTE: logrado / vigente / cerrado /
+                             retomable / futuro. Leerlo al empezar.
+CLAUDE.md                  contexto operativo corto (se lee en cada sesión)
+historia/                  estados anteriores completos; no se cargan en contexto
+
 documentos/
+  reformulacion_rho_2026-08-04.md  ★ el techo de la ruta del cruce: ρ(n) = F_mod/f
+  refutacion_marco_cruce_2026-07-30.md  refutación de julio y su retractación
   extraccion_lema_2_5_FK.md        ★ estructura exacta FK, dilución y frente Fourier (ES)
   writeup_crossover_attack_EN.md      ← ★ Nota formal (EN) para circular; afirmaciones
                                          etiquetadas Probado / Reducción / Abierto / Condicional
@@ -594,6 +778,25 @@ codigo/
   fk_core_m4.py              barrido fiel a núcleos FK (centro universal + cap 10/171)
   all_even_joint_attack.py   censo exhaustivo de hosts todo-par y borrado total
   joint_fourier.py           identidad Fourier conjunta + umbral entrópico 0.058616
+
+  ── 2026-07-30 en adelante: el invariante del cruce y su medición ──
+  verify_crossover_identity.py  F = M_{q*} verificado en 34.584 grafos, 0 fallas
+  exact_F_fast.py            ★ F exacto CERTIFICADO por factibilidad con umbral (Σx ≥ k):
+                               testigo ⟹ cota inferior, Infeasible ⟹ F_d < k probado
+  cstar_search.py            minimiza F en la familia modular (--q) y de spread acotado
+                               (--spread t); rechazo por factibilidad, 65× medido
+  rho_measure.py             ★ ρ y α: minimiza F con el MISMO recocido en modos
+                               libre / modular / casi_regular, para que el piso de Ramsey
+                               se cancele en el cociente
+  witness_audit.py           ★ ω y α exactos sobre los testigos guardados: detecta
+                               saturación en el piso de Ramsey (21/22)
+  scale_separation.py        cotas inferiores de F en la familia modular pseudoaleatoria
+                               hasta n=224, por la dirección barata del solver
+  two_degree_witness.py      perfil de F en grafos con dos clases de grado
+  wq_first_moment.py         primer momento de W_q; calibrado contra exactos hasta m=7
+  min_m4_exact.py            mínimo de M₄ exacto (n=6,7 exhaustivo)
+  gallai_lift_corank.py, gallai_lift_scaling.py   corank(A+D) y déficit de acarreo
+  quad_rank_spectrum.py, quad_rank_dichotomy.py   rango de la forma cuadrática de acarreo
   resultados_funsearch/      Todos los datos (JSON + logs)
 ```
 
@@ -618,7 +821,20 @@ python ramsey_closes.py            # el conteo de K₄ vía R(4,t)=O(t³)
 python tower_calculation.py        # la cuenta de la torre y su umbral
 python all_even_joint_attack.py --max-n 7  # censo exhaustivo todo-par
 python joint_fourier.py            # valida la identidad Fourier conjunta
+
+# el invariante del cruce y su medición (2026-07-30 en adelante)
+python verify_crossover_identity.py         # F = M_{q*} en 34.584 grafos
+python witness_audit.py                     # ★ ω, α exactos: detecta saturación de Ramsey
+python cstar_search.py --n 32 --q 16        # minimiza F en la familia modular
+python cstar_search.py --n 32 --spread 2    # minimiza F con Delta-delta <= 2
+python rho_measure.py --n 20 --modo libre --pasos 2000
+python rho_measure.py --n 20 --modo modular --q 8 --pasos 2000
+python rho_measure.py --n 20 --modo casi_regular --c 2.5 --pasos 2000   # ★ mide alpha
+python scale_separation.py --ns 40,56,80    # cotas inferiores de F hasta n grande
 ```
+
+⚠ Las corridas de minimización son largas: lanzarlas **desacopladas** con logs y guardado
+incremental, nunca en una llamada interactiva.
 
 ---
 
@@ -654,8 +870,15 @@ python joint_fourier.py            # valida la identidad Fourier conjunta
 
 ## Limitaciones
 
-- **No se resuelve la conjetura.** Falta controlar la rama de carácter Fourier grande en el
-  primer ascenso `2→4`, y después demostrar uniformidad en `q`.
+- **No se resuelve la conjetura.** Por la ruta modular faltan **dos** piezas: acotar el gap del
+  cruce `C*` y la densidad modular en **forma de cociente** (de la segunda no hay ataque
+  diseñado), y el **techo** de esa ruta es `ρ(n)`, medido `≈ 1` donde hace falta `≫ log n`. Por la
+  ruta de `MAPA.md` §4 falta la ganancia constante `α > 1 + O(1/c)`.
+- **Las cotas inferiores de `C*` de julio no informan**: están saturadas en el piso de Ramsey
+  (`F = max(ω,α)` en 21 de 22 testigos).
+- A `n ≤ 64` las escalas `2log₂n`, `n^{2/3}` y `0.3n` coinciden numéricamente: **ninguna búsqueda
+  en ese rango separa `Θ(n)` de `Θ(log n)`**. Toda conclusión de crecimiento sacada de ahí es
+  inválida.
 - **La suite computacional verifica identidades y modelos, no teoremas universales por sí sola.**
   Las afirmaciones matemáticas deben apoyarse en una demostración independiente del solver.
 - El programa daría `f(n) ≥ n^{Θ(1/log log n)}`, no el `√n` del MD fuerte, y con **umbral

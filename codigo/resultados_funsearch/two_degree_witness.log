@@ -7,11 +7,17 @@
 === exhaustivo m=7 ===
   m=7: 106638 grafos con 2 grados; min F/m=0.571; hist s={-5: 7, -4: 126, -3: 511, -2: 847, -1: 357, 0: 57022, 1: 36582, 2: 10836, 3: 350}; s=0 alcanza m/2 en 73.3%; cruce cero 2.0%; bipartito regular de algun lado 83.5%
 === recocido m=8 ===
-  m=8: min F=4 F/m=0.500 s=3 (s/d1=0.75) F_con_s0=0 grados=[4, 4, 5, 5, 5, 5, 5, 5]
+  m=8: min F=4 F/m=0.500 s=2 (s/d1=0.67) F_con_s0=0 grados=[3, 3, 3, 3, 4, 4, 4, 4]
 === recocido m=9 ===
-  m=9: min F=5 F/m=0.556 s=2 (s/d1=0.50) F_con_s0=0 grados=[4, 4, 4, 4, 4, 5, 5, 5, 5]
+  m=9: min F=4 F/m=0.444 s=3 (s/d1=0.75) F_con_s0=0 grados=[4, 4, 4, 4, 4, 6, 6, 6, 6]
 === recocido m=10 ===
-  m=10: min F=5 F/m=0.500 s=2 (s/d1=0.50) F_con_s0=0 grados=[4, 4, 4, 4, 5, 5, 5, 5, 5, 5]
+  m=10: min F=5 F/m=0.500 s=1 (s/d1=0.33) F_con_s0=0 grados=[3, 3, 3, 3, 4, 4, 4, 4, 4, 4]
 === recocido m=11 ===
-  m=11: min F=5 F/m=0.455 s=3 (s/d1=0.60) F_con_s0=0 grados=[5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6]
+  m=11: min F=6 F/m=0.545 s=3 (s/d1=0.60) F_con_s0=0 grados=[5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6]
 === recocido m=12 ===
+  m=12: min F=6 F/m=0.500 s=3 (s/d1=0.60) F_con_s0=0 grados=[5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6]
+=== recocido m=13 ===
+  m=13: min F=6 F/m=0.462 s=4 (s/d1=0.67) F_con_s0=0 grados=[6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7]
+=== recocido m=14 ===
+=== recocido m=15 ===
+guardado en resultados_funsearch/two_degree_witness.json

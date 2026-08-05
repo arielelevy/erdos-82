@@ -1,0 +1,124 @@
+n=32 spread<=1: minimizar F. motor: ILP HiGHS certificado (25.0s/grado) con rechazo por factibilidad
+  reinicio 0: arranque F=26 F/n=0.812 spread=1
+    paso 0: F=18  F/n=0.562  [filtrados 0]
+    paso 18: F=17  F/n=0.531  [filtrados 17]
+    paso 28: F=16  F/n=0.500  [filtrados 24]
+  reinicio 0 cerrado: F=16 F/n=0.500 clases=2
+  reinicio 1: arranque F=30 F/n=0.938 spread=1
+    paso 0: F=19  F/n=0.594  [filtrados 0]
+    paso 1: F=18  F/n=0.562  [filtrados 0]
+    paso 25: F=17  F/n=0.531  [filtrados 23]
+    paso 107: F=16  F/n=0.500  [filtrados 104]
+  reinicio 1 cerrado: F=16 F/n=0.500 clases=2
+
+n=32 spread<=1: mejor F=16 F/n=0.500
+guardado en resultados_funsearch/spreadF_n32_t1.json
+n=32 spread<=2: minimizar F. motor: ILP HiGHS certificado (25.0s/grado) con rechazo por factibilidad
+  reinicio 0: arranque F=18 F/n=0.562 spread=2
+    paso 4: F=16  F/n=0.500  [filtrados 4]
+    paso 139: F=15  F/n=0.469  [filtrados 134]
+n=32 spread<=4: minimizar F. motor: ILP HiGHS certificado (25.0s/grado) con rechazo por factibilidad
+  reinicio 0: arranque F=24 F/n=0.750 spread=4
+    paso 0: F=16  F/n=0.500  [filtrados 0]
+    paso 8: F=15  F/n=0.469  [filtrados 6]
+    paso 116: F=14  F/n=0.438  [filtrados 104]
+  reinicio 0 cerrado: F=14 F/n=0.438 clases=5
+  reinicio 1: arranque F=21 F/n=0.656 spread=4
+    paso 4: F=17  F/n=0.531  [filtrados 4]
+    paso 22: F=14  F/n=0.438  [filtrados 21]
+n=40 spread<=1: minimizar F. motor: ILP HiGHS certificado (25.0s/grado) con rechazo por factibilidad
+  reinicio 0: arranque sin certificar, descartado
+  reinicio 1: arranque F=25 F/n=0.625 spread=1
+    paso 10: F=24  F/n=0.600  [filtrados 10]
+  reinicio 1 cerrado: F=24 F/n=0.600 clases=2
+
+n=40 spread<=1: mejor F=24 F/n=0.600
+guardado en resultados_funsearch/spreadF_n40_t1.json
+n=40 spread<=2: minimizar F. motor: ILP HiGHS certificado (25.0s/grado) con rechazo por factibilidad
+  reinicio 0: arranque sin certificar, descartado
+  reinicio 1: arranque F=26 F/n=0.650 spread=2
+    paso 1: F=24  F/n=0.600  [filtrados 0]
+    paso 3: F=23  F/n=0.575  [filtrados 1]
+    paso 12: F=22  F/n=0.550  [filtrados 9]
+  reinicio 1 cerrado: F=22 F/n=0.550 clases=3
+
+n=40 spread<=2: mejor F=22 F/n=0.550
+guardado en resultados_funsearch/spreadF_n40_t2.json
+n=40 spread<=4: minimizar F. motor: ILP HiGHS certificado (25.0s/grado) con rechazo por factibilidad
+  reinicio 0: arranque sin certificar, descartado
+  reinicio 1: arranque F=22 F/n=0.550 spread=4
+    paso 0: F=20  F/n=0.500  [filtrados 0]
+n=48 spread<=2: minimizar F. motor: ILP HiGHS certificado (25.0s/grado) con rechazo por factibilidad
+  reinicio 0: arranque sin certificar, descartado
+  reinicio 1: arranque sin certificar, descartado
+guardado en resultados_funsearch/spreadF_n48_t2.json
+n=56 spread<=2: minimizar F. motor: ILP HiGHS certificado (25.0s/grado) con rechazo por factibilidad
+  reinicio 0: arranque sin certificar, descartado
+  reinicio 1: arranque sin certificar, descartado
+guardado en resultados_funsearch/spreadF_n56_t2.json
+n=64 spread<=2: minimizar F. motor: ILP HiGHS certificado (25.0s/grado) con rechazo por factibilidad
+  reinicio 0: arranque sin certificar, descartado
+  reinicio 1: arranque sin certificar, descartado
+guardado en resultados_funsearch/spreadF_n64_t2.json
+n=56 q=16: minimizar F sobre grados en una clase residual mod q
+  motor de F: ILP HiGHS, optimalidad obligatoria, 30.0s por grado
+  reinicio 0: arranque F=25 n/F=2.24 grados=[7, 23, 39, 55]
+  reinicio 0 cerrado: F=25 n/F=2.24 q_real=16 q>=F/2=True
+  reinicio 1: arranque F=28 n/F=2.00 grados=[16, 32, 48]
+  reinicio 1 cerrado: F=28 n/F=2.00 q_real=16 q>=F/2=True
+
+n=56 q=16: mejor F=25, cota inferior de C* = n/F = 2.24
+guardado en resultados_funsearch/cstar_search_n56_q16.json
+n=56 q=24: minimizar F sobre grados en una clase residual mod q
+  motor de F: ILP HiGHS, optimalidad obligatoria, 30.0s por grado
+  reinicio 0: arranque F=30 n/F=1.87 grados=[11, 35]
+    paso 0: F=29  n/F=1.93
+    paso 1: F=28  n/F=2.00
+    paso 4: F=27  n/F=2.07
+    paso 9: F=26  n/F=2.15
+    paso 10: F=25  n/F=2.24
+    paso 13: F=24  n/F=2.33
+    paso 14: F=23  n/F=2.43
+    paso 20: F=22  n/F=2.55
+    paso 31: F=21  n/F=2.67
+    paso 44: F=20  n/F=2.80
+    paso 79: F=19  n/F=2.95
+    paso 87: F=18  n/F=3.11
+    paso 99: F=17  n/F=3.29
+  reinicio 0 cerrado: F=17 n/F=3.29 q_real=24 q>=F/2=True
+  reinicio 1: arranque F=29 n/F=1.93 grados=[9, 33]
+    paso 0: F=28  n/F=2.00
+    paso 1: F=27  n/F=2.07
+    paso 3: F=26  n/F=2.15
+    paso 7: F=25  n/F=2.24
+    paso 13: F=24  n/F=2.33
+    paso 15: F=23  n/F=2.43
+    paso 25: F=22  n/F=2.55
+    paso 32: F=21  n/F=2.67
+    paso 38: F=20  n/F=2.80
+    paso 42: F=19  n/F=2.95
+    paso 49: F=18  n/F=3.11
+    paso 57: F=17  n/F=3.29
+  reinicio 1 cerrado: F=17 n/F=3.29 q_real=24 q>=F/2=True
+
+n=56 q=24: mejor F=17, cota inferior de C* = n/F = 3.29
+guardado en resultados_funsearch/cstar_search_n56_q24.json
+n=64 q=16: minimizar F sobre grados en una clase residual mod q
+  motor de F: ILP HiGHS, optimalidad obligatoria, 30.0s por grado
+  reinicio 0: arranque F=30 n/F=2.13 grados=[3, 19, 35, 51]
+    paso 0: F=28  n/F=2.29
+  reinicio 0 cerrado: F=28 n/F=2.29 q_real=16 q>=F/2=True
+  reinicio 1: arranque F=30 n/F=2.13 grados=[5, 21, 37, 53]
+  reinicio 1 cerrado: F=30 n/F=2.13 q_real=16 q>=F/2=True
+
+n=64 q=16: mejor F=28, cota inferior de C* = n/F = 2.29
+guardado en resultados_funsearch/cstar_search_n64_q16.json
+n=64 q=24: minimizar F sobre grados en una clase residual mod q
+  motor de F: ILP HiGHS, optimalidad obligatoria, 30.0s por grado
+  reinicio 0: arranque F=23 n/F=2.78 grados=[11, 35, 59]
+  reinicio 0 cerrado: F=23 n/F=2.78 q_real=24 q>=F/2=True
+  reinicio 1: arranque F=28 n/F=2.29 grados=[5, 29, 53]
+  reinicio 1 cerrado: F=28 n/F=2.29 q_real=24 q>=F/2=True
+
+n=64 q=24: mejor F=23, cota inferior de C* = n/F = 2.78
+guardado en resultados_funsearch/cstar_search_n64_q24.json

@@ -1,0 +1,4 @@
+n=32 modo=libre q=0: minimizar F con F exacto certificado por factibilidad
+  reinicio 0: arranque sin certificar (F>=13), se descarta
+  reinicio 1: arranque F=14 F/n=0.438
+    paso 15: F=13 F/n=0.406 [filtrados 12 descartes 3]

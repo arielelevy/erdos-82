@@ -1,0 +1,22 @@
+n=16 modo=modular q=8: minimizar F con F exacto certificado por factibilidad
+  reinicio 0: arranque F=9 F/n=0.562
+  reinicio 0 cerrado: F=9 gcd=8 gcd>=F/2=True
+  reinicio 1: arranque F=10 F/n=0.625
+  reinicio 1 cerrado: F=10 gcd=8 gcd>=F/2=True
+  reinicio 2: arranque F=8 F/n=0.500
+    paso 16: F=7 F/n=0.438 [filtrados 15 descartes 0]
+    paso 17: F=6 F/n=0.375 [filtrados 15 descartes 0]
+  reinicio 2 cerrado: F=6 gcd=8 gcd>=F/2=True
+  reinicio 3: arranque F=9 F/n=0.562
+  reinicio 3 cerrado: F=9 gcd=8 gcd>=F/2=True
+  reinicio 4: arranque F=9 F/n=0.562
+    paso 0: F=8 F/n=0.500 [filtrados 0 descartes 0]
+    paso 10: F=7 F/n=0.438 [filtrados 9 descartes 0]
+  reinicio 4 cerrado: F=7 gcd=8 gcd>=F/2=True
+  reinicio 5: arranque F=9 F/n=0.562
+    paso 1: F=8 F/n=0.500 [filtrados 1 descartes 0]
+    paso 3: F=7 F/n=0.438 [filtrados 1 descartes 0]
+  reinicio 5 cerrado: F=7 gcd=8 gcd>=F/2=True
+
+n=16 modo=modular q=8: mejor F=6 F/n=0.375 gcd=8
+guardado en resultados_funsearch/rho2_n16_modular_q8.json

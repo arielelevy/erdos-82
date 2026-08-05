@@ -1,91 +1,89 @@
-# Erdős Problem #82 — Búsqueda computacional y el ataque del cruce modular
+# Erdős Problem #82 — cotas, reducciones y medición certificada
 
-> ## Estado del ataque — actualizado 2026-08-04
->
-> **La identidad es real; la refutación de julio estaba sobregirada.** El mayor subgrafo inducido regular
-> tiene los grados *iguales*, luego es q-modular para **todo** q, luego `M_q(G) ≥ F(G)` siempre;
-> de ahí `q* ≥ F` y `M_{q*} = F` exactamente. Eso queda **verificado** (34.584 grafos, 0 fallas).
-> Lo que se retracta es la conclusión de que el marco no sirve.
->
-> La minimalidad de `k*` regala información: `M_{2^{k*−1}} > 2^{k*−1}`. Hay **dos** cotas:
->
-> ```
-> (B1)  F = M_{2^{k*}} ≥ n/s(2^{k*})                  cumulativa, decrece con k*
-> (B2)  F = M_{2^{k*}} ≥ M_{2^{k*−1}}/C > 2^{k*−1}/C   un RATIO en el cruce, crece con k*
-> ```
->
-> La cota garantizada es `min_k max(B1,B2)`. Antes se evaluaba sólo (B1) en `q=n`, de ahí el
-> "no se sigue nada". **(B2) pide una hipótesis de cociente `M_{2q} ≥ M_q/C`, no una densidad
-> absoluta** — y ésa es toda la diferencia: la misma desigualdad en forma absoluta da `O(1)`, en
-> forma de cociente da `f ≥ √n/4`. El cruce afilado `F ≥ min(q,M_q)` sigue siendo falso, pero el
-> contraejemplo más filoso (14 vértices, `M₂=M₄=M₈=14=n`, `F=7`) falla por **exactamente un nivel
-> de pérdida** y **satisface** (B2).
->
-> **El presupuesto, corregido** (verificado contra `F` por fuerza bruta en 63 grafos, 0 violaciones):
->
-> ```
-> log₂ f ≥ (N − x − x²)/(1+x),    C = 2^x,   N = log₂ n
-> ```
->
-> El diccionario `f ≥ n^{1/(1+log₂C)}` **no estaba refutado**: es el caso atado de
-> `f ≥ Θ(n^{1/(1+β)}·C*^{−β/(1+β)})`. Dos afirmaciones del erratum anterior eran falsas, ambas por
-> usar la fórmula sólo-cumulativa: pérdida **polylog por nivel sí alcanza** (da
-> `f ≥ 2^{Θ(log n/loglog n)}`), y el umbral exacto es `C ≤ 2^{√(log₂n)}` — no "cualquier
-> sub-exponencial", cuya clase correcta es cuasi-polinomial en `q`. Las constantes iban al revés:
-> `O(n^{2/3})` fuerza `C ≥ √2`, `O(√n)` fuerza `C ≥ 2`. Con `f ≤ 4.26√n` de Dyson–McKay, **`C = 2`
-> queda forzado y la ruta no tiene holgura**.
->
-> **El objetivo vigente** ya no es `W_q` con cap (más fuerte de lo necesario: el cap sólo mantenía
-> la pérdida en 1). Es el **gap del cruce**
->
-> ```
-> C*(n) = max_G max{ M_q(G)/F(G) : q diádico, q ≥ F(G)/2 },    f(n) ≥ Θ(√(n/C*))  bajo MD
-> ```
->
-> con reformulación elemental equivalente: **un grafo de orden `m` cuyo conjunto de grados tiene
-> tamaño `k` cumple `F ≥ m/g(k)`** (el criterio terminal es el caso `k=1`). Un teorema mod 4, en
-> cambio, **no restringe `F`**: 98 grafos en n=14 y 98 en n=16 con todos los grados `≡ 0 mod 4`
-> tienen `M₂ = M₄ = n` exacto y `F` entre 6 y 8, indistinguible de `max(ω,α)`.
->
-> ⚠ **Actualización 2026-08-04**: las cotas inferiores de `C*` que se reportaban (2.24–3.64)
-> están **saturadas en el piso de Ramsey** — `F = max(ω,α)` exactamente en 21 de 22 testigos — y
-> por lo tanto **no informan** sobre el crecimiento de `C*`. Y el techo de toda la ruta del cruce
-> es un solo número, `ρ(n) = F_mod(n)/f(n)`, medido `≈ 1` donde hace falta `≫ log n`. Ver §15.
-> **La ruta con más valor esperado ahora es otra**: la normalización libre de Alon–Krivelevich–
-> Sudakov más un bootstrap, donde alcanza una ganancia constante. Ver `MAPA.md` §4.
->
-> Registro: **`documentos/refutacion_marco_cruce_2026-07-30.md`** (con su bloque de retractación),
-> `documentos/extraccion_lema_2_5_FK.md` (auditoría de §5.1, §5.2, §5.7), y `CLAUDE.md` §2/§4.
-> Código: `verify_crossover_identity.py`, `cstar_search.py`, `wq_first_moment.py`, `min_m4_exact.py`.
->
-> Sigue en pie: criterio terminal, invariancia por complemento, Gallai y Ferber–Krivelevich
-> como teoremas, los valores chicos vía Dyson–McKay, y todo el aparato computacional.
+**El problema.** Sea `F(G) = max{|U| : G[U] es regular}` (mayor subgrafo *inducido* regular) y
+`f(n) = min{F(G) : |V(G)| = n}`. Erdős, Fajtlowicz y Staton (~1980) conjeturaron
+`f(n)/log n → ∞`. Abierto ~70 años. La cota inferior sigue siendo la trivial de Ramsey,
+`f(n) ≥ ½log₂n`; la superior es `f(n) ≤ 4.257√n` (Dyson–McKay 2026). **Toda la dificultad está
+en la cota inferior.**
 
-Trabajo sobre el **Problema #82 de Erdős** (Erdős–Fajtlowicz–Staton, ~1980), abierto desde
-hace ~70 años.
-
-**El problema.** Sea `F(G) = max{|U| : G[U] es regular}` (mayor subgrafo *inducido* regular)
-y `f(n) = min{F(G) : |V(G)| = n}`. La conjetura pide probar que
-
-```
-f(n) / log n  →  ∞
-```
-
-**Estado del arte.** La cota inferior sigue siendo la trivial de Ramsey, `f(n) ≥ ½·log₂ n`,
-sin mejora asintótica general. Dyson–McKay (2026) probaron
-`f(n) ≤ √(163n/9)` para `n` suficientemente grande, eliminando el factor logarítmico de la
-cota anterior de Alon–Krivelevich–Sudakov. Toda la dificultad está en la **cota inferior**.
-
-Autor: **Ariel Levy**. Experimento computacional y análisis realizados con asistencia de IA
-(estilo Alexeev–Mixon 2025).
+Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de este archivo.
 
 ---
 
-## Resultados de este repositorio
+## Resultados concretos de este repositorio
 
-**Mapa de decisión vigente: [`MAPA.md`](MAPA.md)** — logrado, vigente, cerrado, retomable, futuro.
-Plan detallado en §15 de este archivo. El plan de julio quedó en
+**Hechos nuevos, medidos con `F` exacto y certificado**
+
+| resultado | detalle |
+|---|---|
+| **spread 1 ⟹ `F = m/2`** | `min F = ⌊m/2⌋` **exacto** en `m = 20, 24, 28`, barriendo `d` hasta el régimen denso. En `m=28`, `m^{2/3}=9.2` y `2log₂m=9.6` quedan muy por debajo de 14. §15.5 |
+| **el mecanismo del testigo** | todos tienen `\|S\| = m/2` y grado `d' = d/2` exacto: cada superviviente conserva **la mitad** de su vecindad. Reformula el objetivo como un problema de **grados prescriptos**, no de regularidad |
+| **`F ≥ ⌊m/2⌋` es falso con 2 clases de grado** | `9¹³19¹³` en `m=26` da `F = 8 < 13`. El parámetro es el **tamaño del hueco**, no el número de clases |
+| **las extremales conocidas SON casi regulares** | AKS `Δ/δ = 3.0`, Dyson–McKay `Δ/δ = 1.894`. Su heterogeneidad está en el perfil de probabilidades, no en los grados |
+| **el funcional de Dyson–McKay, en forma cerrada** | `f(n) ≤ √(e·X(α))·√n` con `X(α) = 2(1−α)/((1−2α)√(α(1−α)))`; reproduce `9/163` y `4.2557` a cuatro cifras. Da el costo de angostar la ventana de grados |
+
+**Reducciones probadas**
+
+- **`F = M_{q*}` es una identidad**, no una cota (34.584 grafos, 0 fallas): el mayor regular tiene
+  los grados iguales, luego es `q`-modular para todo `q`.
+- **El techo de la ruta del cruce es `ρ(n) = F_mod(n)/f(n)`** y nada más. Medido `ρ(20) ≤ 1.40`,
+  `ρ(26) ≤ 1.60`, contra `log₂n` de 4.3 y 4.7 — con `ρ = O(1)` la ruta es un retroceso neto. §15.2
+- **Normalización libre**: por Alon–Krivelevich–Sudakov Teor 1.2 más `F(G) = F(Ḡ)`, **WLOG el
+  grafo es casi regular y denso**, y la reducción es de tamaño **lineal**, así que **una ganancia
+  constante se compone** hasta `f(n) ≥ n^δ`. §15.4
+- **`N_{≥7} ≥ 31` se reduce a SAT sobre 29 variables** — sin ILP por candidato. `MAPA.md` §4quinquies
+
+**Negativos medidos, que cierran ramas**
+
+- Las cotas de `C*` de julio (2.24–3.64) están **saturadas en el piso de Ramsey**: `F = max(ω,α)`
+  exactamente en **21 de 22** testigos. No informan sobre crecimiento.
+- **Mod 4 sola no restringe `F`**: 196 grafos con `M₂ = M₄ = n` exacto y `F` indistinguible de
+  `max(ω,α)`.
+- **Fourier L1 sobre `Z₄^V`**: criterio cierto y **vacío** (techo `0.097n` vértices).
+- **Lift de Gallai `Z/2→Z/4`**: libertad `O(1)` contra déficit `≈ n/4`, plano hasta `n=1024`.
+- **Dilución con 20 copias**: la familia de núcleos FK equivale al problema general.
+- **Cambiar la distribución de Dyson–McKay no mejora su constante**: la uniforme minimiza `sup ρ`,
+  que es lo único que entra. `MAPA.md` §4quater
+- **13 herramientas clásicas** catalogadas con su razón de falla.
+
+Ramas cerradas con su motivo: §15.6. Estado anterior completo: `historia/`.
+
+<details>
+<summary>Registro de la corrección de julio 2026 (trazabilidad)</summary>
+
+La refutación del marco del cruce del 2026-07-30 estaba **sobregirada**. La identidad `F = M_{q*}`
+es real, y la minimalidad de `k*` regala información: hay **dos** cotas,
+
+```
+(B1)  F = M_{2^{k*}} ≥ n/s(2^{k*})                  cumulativa, decrece con k*
+(B2)  F = M_{2^{k*}} ≥ M_{2^{k*−1}}/C > 2^{k*−1}/C   un RATIO en el cruce, crece con k*
+```
+
+y la garantizada es `min_k max(B1,B2)`. Antes se evaluaba sólo (B1) en `q=n`. **(B2) pide una
+hipótesis de cociente `M_{2q} ≥ M_q/C`, no una densidad absoluta**: la misma desigualdad en forma
+absoluta da `O(1)` y en forma de cociente da `f ≥ √n/4`. El cruce afilado `F ≥ min(q,M_q)` sigue
+siendo falso, pero el contraejemplo más filoso (14 vértices, `M₂=M₄=M₈=14=n`, `F=7`) falla por
+exactamente un nivel de pérdida y **satisface** (B2).
+
+Presupuesto corregido (verificado contra `F` por fuerza bruta, 63 grafos, 0 violaciones):
+`log₂f ≥ (N − x − x²)/(1+x)` con `C = 2^x`, `N = log₂n`. El diccionario
+`f ≥ n^{1/(1+log₂C)}` **no estaba refutado**. Dos afirmaciones del erratum eran falsas por usar la
+fórmula sólo-cumulativa: pérdida polylog por nivel **sí** alcanza, y el umbral exacto es
+`C ≤ 2^{√log₂n}`, cuya clase es cuasi-polinomial y no "cualquier sub-exponencial".
+
+Registro: `documentos/refutacion_marco_cruce_2026-07-30.md`,
+`documentos/extraccion_lema_2_5_FK.md`.
+
+</details>
+
+Autor: **Ariel Levy**. Experimento computacional y análisis realizados con asistencia de IA
+(estilo Alexeev–Mixon 2025). La cota superior `f(n) ≤ √(163n/9)` de Dyson–McKay elimina el factor
+logarítmico de la de Alon–Krivelevich–Sudakov. El plan de julio quedó en
 [`documentos/estado_y_plan_2026-07-25.md`](documentos/estado_y_plan_2026-07-25.md), superado por §15.
+
+---
+
+## Desarrollo
 
 ### 1. Valores pequeños y frontera computacional
 

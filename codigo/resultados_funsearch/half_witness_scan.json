@@ -88,5 +88,32 @@
   "greedy": 6,
   "resultado": "no hallado (indeciso)",
   "segundos": 210.2
+ },
+ {
+  "m": 40,
+  "d": 17,
+  "b": 10,
+  "objetivo": 20,
+  "greedy": 6,
+  "resultado": "no hallado (indeciso)",
+  "segundos": 205.0
+ },
+ {
+  "m": 40,
+  "d": 17,
+  "b": 28,
+  "objetivo": 20,
+  "greedy": 6,
+  "resultado": "no hallado (indeciso)",
+  "segundos": 207.0
+ },
+ {
+  "m": 40,
+  "d": 18,
+  "b": 8,
+  "objetivo": 20,
+  "greedy": 6,
+  "resultado": "no hallado (indeciso)",
+  "segundos": 216.8
  }
 ]

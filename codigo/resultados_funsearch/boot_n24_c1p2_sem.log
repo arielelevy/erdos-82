@@ -1,0 +1,4 @@
+n=24 modo=casi_regular q=0: minimizar F con F exacto certificado por factibilidad
+  reinicio 0: SEMBRADO desde rho2_n24_libre.json -> reparado, grados 14..16
+  reinicio 0: arranque F=12 F/n=0.500
+    paso 441: F=11 F/n=0.458 [filtrados 441 descartes 0]

@@ -18,3 +18,13 @@ n=32 modo=modular q=16: minimizar F con F exacto certificado por factibilidad
     paso 4: F=13 F/n=0.406 [filtrados 3 descartes 0]
     paso 7: F=12 F/n=0.375 [filtrados 5 descartes 0]
     paso 33: F=11 F/n=0.344 [filtrados 29 descartes 0]
+  reinicio 2 cerrado: F=11 gcd=16 gcd>=F/2=True
+  reinicio 3: arranque F=21 F/n=0.656
+    paso 1: F=20 F/n=0.625 [filtrados 1 descartes 0]
+    paso 4: F=19 F/n=0.594 [filtrados 3 descartes 0]
+    paso 8: F=18 F/n=0.562 [filtrados 6 descartes 0]
+    paso 11: F=17 F/n=0.531 [filtrados 8 descartes 0]
+    paso 26: F=16 F/n=0.500 [filtrados 22 descartes 0]
+    paso 53: F=15 F/n=0.469 [filtrados 48 descartes 0]
+    paso 80: F=14 F/n=0.438 [filtrados 74 descartes 0]
+    paso 195: F=13 F/n=0.406 [filtrados 186 descartes 0]

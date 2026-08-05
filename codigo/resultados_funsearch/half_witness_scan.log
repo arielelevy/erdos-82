@@ -3,3 +3,10 @@ m=40: objetivo floor(m/2)=20   (m^(2/3)=11.7, 2log2m=10.6); d hasta 18
   d=  4 b= 24 greedy= 12 -> testigo OK  [3.7s]
   d=  4 b=  4 greedy= 15 -> testigo OK  [4.2s]
   d=  4 b= 30 greedy= 15 -> testigo OK  [9.0s]
+  d=  9 b= 20 greedy=  9 -> testigo OK  [35.5s]
+  d=  9 b= 10 greedy=  9 -> testigo OK  [30.8s]
+  d=  9 b= 16 greedy= 11 -> no hallado (indeciso)  [114.2s]   <-- CANDIDATO, certificar
+  d= 16 b=  4 greedy=  7 -> no hallado (indeciso)  [204.5s]   <-- CANDIDATO, certificar
+  d= 16 b= 14 greedy=  6 -> no hallado (indeciso)  [198.1s]   <-- CANDIDATO, certificar
+  d= 16 b=  6 greedy=  7 -> no hallado (indeciso)  [191.5s]   <-- CANDIDATO, certificar
+  d= 17 b=  8 greedy=  6 -> no hallado (indeciso)  [210.2s]   <-- CANDIDATO, certificar

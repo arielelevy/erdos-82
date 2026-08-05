@@ -1,0 +1,10 @@
+n=16 modo=casi_regular q=0: minimizar F con F exacto certificado por factibilidad
+  reinicio 0: SEMBRADO desde rho2_n16_libre.json -> reparado, grados 8..12
+  reinicio 0: arranque F=10 F/n=0.625
+    paso 2: F=9 F/n=0.562 [filtrados 2 descartes 0]
+    paso 5: F=8 F/n=0.500 [filtrados 4 descartes 0]
+    paso 845: F=7 F/n=0.438 [filtrados 843 descartes 0]
+  reinicio 0 cerrado: F=7 gcd=1 gcd>=F/2=False
+  reinicio 1: arranque F=11 F/n=0.688
+    paso 4: F=8 F/n=0.500 [filtrados 4 descartes 0]
+    paso 188: F=7 F/n=0.438 [filtrados 187 descartes 0]

@@ -218,7 +218,74 @@ margin `m^{1/6}`.
 
 ---
 
-## 5. Method: certified `F` by threshold feasibility
+## 5. Barrier IV: the shape barrier — why every elementary bound stops at `Ω(log n)`
+
+Every elementary lower bound on `F` proceeds by exhibiting a regular induced subgraph of a
+*prescribed shape*: a clique, an independent set, an induced matching, an induced disjoint union of
+`j` copies of `K_k` (which is `(k−1)`-regular of order `jk`), an induced complete multipartite
+graph, or the "half-and-half" witness of §4. Each of these is a bound of the form
+`F(G) ≥ φ_𝔉(G) := max{|U| : G[U] ∈ 𝔉}` for a family `𝔉` of regular graphs. The following says
+that **no such bound can beat the Ramsey floor by more than a constant factor**, and quantifies
+exactly how large `𝔉` must be to escape.
+
+> **Theorem 5.1 (shape barrier).** Let `𝔉` be an isomorphism-closed family of regular graphs and
+> let `N_t` be the number of labelled members of `𝔉` on `t` vertices. Suppose
+> `N_t ≤ 2^{θ·binom(t,2)}` for some `θ < 1` and all large `t`. Then for `G ∼ G(n,½)`, almost
+> surely
+>
+>     φ_𝔉(G)  ≤  1 + 2 log₂ n / (1 − θ).
+>
+> In particular `φ_𝔉` certifies nothing beyond `O(log n)` for any `θ` bounded away from 1.
+
+**Proof.** By the first moment,
+
+    E[#{U : |U| = t, G[U] ∈ 𝔉}]  =  binom(n,t) · N_t · 2^{-binom(t,2)}
+                                  ≤  n^t · 2^{-(1−θ)·t(t−1)/2}
+                                  =  2^{t log₂ n − (1−θ)t(t−1)/2},
+
+which is `< 1` as soon as `(1−θ)(t−1)/2 > log₂ n`, i.e. `t > 1 + 2log₂n/(1−θ)`. Markov and a union
+bound over the `O(n)` values of `t` finish it. ∎
+
+**Sanity check.** For a single shape (`θ = 0`, e.g. cliques) the bound is `1 + 2log₂n`, which is
+the correct order of `ω(G(n,½))`. For unions of cliques, the number of cluster graphs on `t`
+vertices is `2^{O(t log t)} = 2^{o(t²)}`, so `θ = 0` and the bound is again `O(log n)` — the
+"induced `jK_k`" idea cannot beat Ramsey, even though `jK_k` is regular of order `jk`.
+
+**What escapes, stated sharply.** The first moment is `binom(n,t) · P(G(t,½) ∈ 𝔉)`, so everything
+turns on the *order* of that probability, and there are exactly two regimes:
+
+| `P(G(t,½) ∈ 𝔉)` | what `φ_𝔉` can certify |
+|---|---|
+| `2^{-Θ(t²)}` — any family of size `2^{o(t²)}`, i.e. any prescribed shape | `Θ(log n)` |
+| `t^{-Θ(t)}` — the family of **all** regular graphs | `Θ(n^{2/3})` |
+
+For the second row: `P(G(t,½)` is regular`) ≈ t^{-t/2}` (this is exactly AKS Lemma 3.2), and
+`binom(n,t)·t^{-t/2} ≈ e^t n^t t^{-3t/2} ≥ 1` iff `t ≤ (en)^{2/3}` — the
+Krivelevich–Sudakov–Wormald threshold, recovered on the nose.
+
+So the escape is not gradual: **the probability must be `t^{-Θ(t)}`, not `2^{-Θ(t²)}`**, and only
+the full regular family achieves that. There is no intermediate family. Theorem 5.1 is stated with
+`θ` bounded away from 1 precisely because that is where the first regime lives.
+
+> **Consequence (proof-strategy constraint).** Any argument that improves the Ramsey lower bound
+> for `f(n)` must count over a family of regular graphs of size `2^{(1−o(1))binom(t,2)}`. It
+> therefore cannot exhibit a shape, and must instead control the **distribution of the degree
+> vector** of a random induced subgraph — i.e. it needs anticoncentration or a local limit theorem,
+> not a construction.
+
+This is a rigorous form of the folklore reason the floor has stood: the only elementary
+certificates are shapes, and all shapes share the `2^{-binom(t,2)}` cost. It also explains, after
+the fact, why §4's half-and-half mechanism was doomed as a general theorem, why the thirteen
+classical tools catalogued elsewhere all fail on axis "output mismatch", and why the machinery of
+Kwan–Sah–Sauermann–Sawhney — which controls the *scalar* `e(G[U])` in Ramsey graphs — is the only
+existing technique operating in the right regime. What is missing is its **vector-valued**
+counterpart for the degree sequence. And §1's normalization is exactly what makes that plausible:
+near-regularity puts the mean of the degree vector on the diagonal up to a factor `(1+ε)`, so only
+the `O(√(ps))` fluctuations remain to be beaten, not a systematic drift.
+
+---
+
+## 6. Method: certified `F` by threshold feasibility
 
 Every value of `F` above is exact **and certified**, and the direction of the solver is what makes
 it affordable. Instead of maximizing `|S|` subject to `G[S]` being `d`-regular (which requires the

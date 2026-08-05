@@ -53,7 +53,7 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
    en 21 de 22 testigos. No informan sobre crecimiento.
 6. El enemigo tiene que ser un **grafo de Ramsey**: todo clique y todo independiente ya es
    regular. #82 ⟸ "todo grafo C-Ramsey tiene un inducido regular de tamaño `ω(log n)`".
-7. Ramas cerradas y por qué: README §15.5. **No reabrirlas.**
+7. Ramas cerradas y por qué: README §15.6 y `MAPA.md` §5. **No reabrirlas.**
 
 ## Reglas de trabajo
 

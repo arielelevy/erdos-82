@@ -548,7 +548,18 @@ tiene grado 4. ⚠ Lo que **sobrevive** de la objeción, y es más fino: `Q ≥ 
 **mínimo**, un punto de frontera, y la anticoncentración no dice nada en la frontera. El problema
 pasa de existencia combinatoria a **optimización**: `min_{|S|=s} Var(deg_S) = 0`.
 
-### Rama 5 ★★ — El método del círculo / punto de silla
+### Rama 5 — El método del círculo: **CERRADA, y con razón** (corregido 2026-08-05)
+
+> ⚠ **Primero la escribí como "la más prometedora". Hice la derivación en detalle y no cierra.**
+> La identidad de producto de abajo, integrada contra el carácter, cuenta los `S` tales que **TODO**
+> `v ∈ V` tiene `r` vecinos en `S`, no sólo los de `S`. La regularidad inducida restringe la
+> condición a `v ∈ S`, el exponente queda `Σ_{v∈S}θ_v(deg_S(v) − r)`, y el factor `x_v` acopla la
+> suma y **rompe el producto**. No hay escapatoria: sustituyendo `y = θ⊙1_S` la identidad se vuelve
+> `∏_{v∈S}1[(A1_S)_v = r]`, circular. El salvataje es válido y **vacío**: como
+> `{S : todo v∈V tiene r vecinos en S} ⊆ {S : G[S] regular}`, el producto acota `F` por abajo, pero
+> por el mayor "código perfecto", cuya probabilidad en `G(n,½)` es `≈ s^{-n/2}`.
+> **⟹ La pieza faltante NO es la cancelación en arcos menores**: esa cantidad gobierna un problema
+> de conteo distinto y vacuo. Lo que bloquea es la autorreferencia. Ver el patrón, abajo.
 
 Con `1[deg_S(v) = r] = ∫₀¹ e^{2πiθ(deg−r)}dθ`, el conteo es una integral oscilatoria en `n` fases:
 
@@ -565,6 +576,47 @@ hogar clásico del TLC local multivariado que falta. La pieza faltante tiene nom
 - nuestra identidad de Fourier conjunta sobre `Z₄^V` es **la discretización gruesa de esta
   integral**, y lo que la mató fue que el error dominaba — o sea que **ya está medido que los arcos
   menores no cancelan a resolución 4**. El círculo completo tiene mucho más margen.
+
+### ★ El patrón, que es lo que quedó de valor de la Rama 5
+
+Tres maquinarias independientes se detienen **en el mismo lugar**:
+
+| maquinaria | qué la detiene |
+|---|---|
+| método del círculo (McKay–Wormald) | el factor `x_v` rompe el producto sobre vértices |
+| Chevalley–Warning (Alon–Friedland–Kalai) | el factor `x_v` sube el grado a 2: `n` ecuaciones de grado 2 contra `Σ deg < n`, falla por **factor 2 exacto** |
+| Fourier conjunta sobre `Z₄^V` | el factor `x_v` genera el término de acarreo cuadrático |
+
+En los tres la condición se aplica **sólo a los vértices elegidos**, y esa autorreferencia es lo que
+sube el grado, rompe el producto y crea el acarreo. Es un enunciado más filoso que "el output no
+coincide", y explica por qué el análogo **no inducido** sí es teorema (Alon–Friedland–Kalai: grado
+promedio `> 4p−2` ⟹ subgrafo `p`-regular): ahí la condición es **lineal** en las variables de arista,
+que es exactamente la razón por la que el producto factoriza.
+
+### Rama 9 ★ (nueva) — Motzkin–Straus: existencia por **alcanzarse un óptimo**, no por conteo
+
+Para el programa cuadrático estándar `max{ xᵗAx : x ∈ Δ }` sobre el simplex, la condición de KKT en
+un punto crítico es exactamente
+
+```
+(Ax)_v = λ   para todo v ∈ supp(x),        (Ax)_v ≤ λ   para v ∉ supp(x)
+```
+
+y si `x = 1_S/|S|` entonces `(Ax)_v = deg_S(v)/|S|`, luego **la condición KKT sobre el soporte ES la
+regularidad inducida de `G[S]`**, más una desigualdad hacia afuera. Motzkin–Straus es el caso del
+máximo global, cuyo soporte es una clique y da `ω(G)`; los máximos **locales** y los puntos KKT
+"espurios" son los que corresponden a los demás conjuntos regulares (literatura de programa
+cuadrático estándar: Bomze, Pelillo–Torsello).
+
+**Por qué no es una rama más**: deriva existencia de que **un máximo se alcanza**, no de un conteo.
+Por lo tanto **evade la barrera de formas del Teorema 5.1**, que sólo capa a los argumentos que
+exhiben una forma o cuentan sobre una familia. Es el único mecanismo que se me ocurrió que la evade.
+
+⚠ Su límite, dicho de entrada: KKT da `Σ_u A_{vu}x_u = λ` con `x` **no necesariamente uniforme** en
+su soporte, o sea un conjunto regular **fraccionario**. La versión fraccionaria **siempre existe**
+(el máximo se alcanza), así que toda la dificultad queda concentrada en la **integralidad**:
+redondear un autovector local no negativo a uno 0/1. Eso es consistente con todo lo demás y localiza
+el problema en un punto único.
 
 ### Rama 3 — Weisfeiler–Leman / particiones equitativas: **MUERTA por medición**
 

@@ -39,8 +39,10 @@ Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de est
 | rama | veredicto |
 |---|---|
 | 1. Cauchy–Schwarz: regularidad = una ecuación | **verificada**; convierte existencia combinatoria en optimización `min Var(deg_S) = 0` |
-| 5. Método del círculo / punto de silla | **la más prometedora**: es la maquinaria de McKay–Wormald; falta cancelación en arcos menores para la acción de `A` sobre el toro |
+| 9. Motzkin–Straus / programa cuadrático estándar | ★ **la única que evade el Teorema 5.1**: la condición KKT sobre el soporte **es** la regularidad inducida, y la existencia sale de que el máximo se alcanza, no de un conteo. Límite: da conjuntos regulares **fraccionarios**, así que toda la dificultad queda en la integralidad |
+| 5. Método del círculo / punto de silla | **CERRADA con razón**: el producto limpio cuenta los `S` donde **todo** `v ∈ V` tiene `r` vecinos en `S`; la autorreferencia rompe el producto, y el salvataje acota por el mayor código perfecto, que es vacío |
 | 2. Método polinomial (Alon–Friedland–Kalai) | falla por **factor 2 exacto** en Chevalley–Warning: la autorreferencia vuelve las ecuaciones de grado 2 |
+| ★ **el patrón** | las tres maquinarias — círculo, Chevalley–Warning, Fourier mod 4 — se detienen **en el mismo lugar**: el factor `x_v`. Por eso el análogo **no inducido** sí es teorema (la condición es lineal en las aristas) |
 | 3. Weisfeiler–Leman / particiones equitativas | **MUERTA por medición**: refinamiento totalmente discreto (`k = m`) en los 6 minimizadores certificados |
 | 6. Entrelazado espectral | débil: `λ₁ ∈ [10.1, 15.7]` contra `F ∈ [9,14]`, no restringe. Star complements sin probar |
 | 7. Minar certificados duales de infactibilidad | sin hacer; ruta empírica a la cota **superior** |

@@ -2,3 +2,9 @@
 m=48: sqrt(m)=6.9  m^(2/3)=13.2  0.4m=19.2  2log2m=11.2   d en [11, 16, 22]
       greedy: mejor 9 en d=0; ventana d<=12; d estimado=3
       ILP d=3: regular de tamano 18  (piso 0)
+      ILP d=4: regular de tamano 20  (piso 0)
+  m=48 d=11 b=10: F >= 20 (grado 4)   F/m=0.417  F/sqrt(m)=2.89  F/m^(2/3)=1.51  [837.1s]
+      greedy: mejor 9 en d=0; ventana d<=12; d estimado=3
+      ILP d=3: regular de tamano 16  (piso 0)
+      ILP d=3: regular de tamano 18  (piso 0)
+      ILP d=4: regular de tamano 20  (piso 0)

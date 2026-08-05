@@ -290,25 +290,75 @@ on the hard instances.
 Measured on the same six: `λ₁ ∈ [10.08, 15.65]`, `λ_min ∈ [−5.69, −4.66]`, against `F ∈ [9,14]`
 with small witness degrees — no restriction. Star-set / star-complement theory remains untested.
 
-## 4ter. The circle method as the natural home for the missing local limit theorem
+## 4ter. Why the circle method does *not* transfer: the product form counts the wrong object
 
-Writing `1[deg_S(v) = r] = ∫₀¹ e^{2πiθ(deg_S(v) − r)} dθ` for each vertex gives
+It is tempting to set up the count as a Hardy–Littlewood integral, since that is how McKay and
+Wormald enumerate regular graphs, and it would be the classical home of the multivariate local limit
+theorem §5 identifies as missing. **The derivation does not close, and the reason is precise.**
 
-    #{S : G[S] is r-regular}  =  ∫_{[0,1)^n} ∏_v ( 1 + z·e^{2πi Σ_u A_{vu} θ_u} ) · e^{−2πi r Σθ} dθ
+Writing `e(t) = e^{2πit}` and `x = 1_S`, the clean product identity is
 
-— a multidimensional oscillatory integral in `n` phase variables. This is not an analogy: it is the
-machinery by which McKay and Wormald enumerate regular graphs, and it is the classical home of the
-multivariate local limit theorem that §5 identifies as missing. The missing ingredient has a name:
-**minor-arc cancellation for the action of `A` on the torus**. Two concrete anchors:
+    Σ_{x ∈ {0,1}^n} z^{|x|} · e( Σ_v θ_v (Ax)_v )  =  ∏_u ( 1 + z·e( (Aθ)_u ) ),      (4.1)
 
-- KSSS's regularized-LCD dichotomy **is** the minor-arc analysis of the scalar case
-  (`e(G[U])`); what is needed is the same dichotomy for the **neighbourhood vectors** — the rows of
-  `A` — rather than for the degree sequence.
-- The joint Fourier identity over `Z₄^V` studied elsewhere in this project is the **coarse
-  discretization** of the integral above, and what closed that branch was that the error term
-  dominated. In the present language: it is already *measured* that the minor arcs fail to cancel at
-  resolution 4. The full circle has considerably more room, and the quantity to bound is now
-  explicit.
+obtained by `Σ_v θ_v(Ax)_v = Σ_u x_u (Aθ)_u` and factoring over `u`. Integrating (4.1) against
+`e(−r Σθ)` therefore counts the sets `S` for which **every vertex of `V`** — not only those of `S` —
+has exactly `r` neighbours in `S`. Induced regularity restricts the constraint to `v ∈ S`, and then
+the exponent is `Σ_{v∈S} θ_v (deg_S(v) − r)`: the factor `x_v` couples the sum and **destroys the
+product**. There is no way around it: substituting `y = θ ⊙ 1_S` returns
+`∏_{v∈S} 1[(A1_S)_v = r]`, i.e. the identity becomes circular.
+
+So the self-referential factor `x_v` is exactly what blocks the McKay–Wormald machinery — **the same
+obstruction already recorded for the mod-4 branch of this project**, where the same `x_v` had to be
+kept and produced the quadratic carry term. What (4.1) does give is a valid but vacuous lower bound:
+since
+
+    {S : every v ∈ V has |N(v) ∩ S| = r}  ⊆  {S : G[S] is r-regular},
+
+the product form bounds `F` from below by the largest "perfect `r`-code"-like set. That condition
+is far too rigid — for `G(n,½)` the probability that all `n` vertices have exactly `r` neighbours in
+a fixed `s`-set is about `s^{-n/2}`, so the set is empty.
+
+**Consequence.** The missing ingredient is *not* minor-arc cancellation for `A` acting on the torus:
+that quantity governs a different (and vacuous) counting problem. Any Fourier-analytic attack must
+carry the self-reference, which is what turns a product over vertices into a Gauss-type sum over the
+hypercube. This closes, with a reason rather than a failed attempt, the hope that the enumeration
+machinery for regular graphs transfers to counting regular induced subgraphs of a fixed graph.
+
+**Precedent, and the exact reason the polynomial method stops too.** Alon–Friedland–Kalai prove that
+every graph of average degree `> 4p − 2` (`p` prime) has a `p`-regular **subgraph**, via
+Chevalley–Warning and Olson's theorem. That works because the non-induced condition is *linear* in
+the edge variables — the same reason (4.1) factors. The induced condition is
+`Σ_u A_{vu} x_u x_v = d·x_v`, degree 2 through the self-reference, so one has `n` equations of degree
+2 while Chevalley–Warning requires `Σ deg_i < n`: it fails by a factor of exactly 2. And mod 2 the
+reformulation of §4bis is vacuous, since `Σ deg_S² ≡ Σ deg_S = 2e(S) ≡ 0`.
+
+**The pattern.** Three independent machineries — the circle method, Chevalley–Warning, and the
+mod-4 Fourier expansion — all stop at the same place: the constraint applies only to the chosen
+vertices, and that self-reference is what raises the degree, breaks the product, and creates the
+carry term. That is a sharper statement of the obstruction than "output mismatch".
+
+## 4quater. One mechanism that evades the shape barrier: attainment of an optimum
+
+Theorem 5.1 below caps every argument that *exhibits a shape* or *counts over a family*. Exactly one
+mechanism in this note escapes that form, because it derives existence from the attainment of an
+optimum rather than from a count.
+
+For the standard quadratic program `max{ xᵗAx : x ∈ Δ }` on the simplex, the first-order (KKT)
+conditions at a critical point read
+
+    (Ax)_v = λ   for all v ∈ supp(x),        (Ax)_v ≤ λ   for v ∉ supp(x).
+
+If `x = 1_S/|S|` then `(Ax)_v = deg_S(v)/|S|`, so **the KKT condition on the support is exactly
+induced regularity of `G[S]`**, together with an outside inequality. Motzkin–Straus is the global-
+maximum case, whose support is a clique and which yields `ω(G)`; the local maxima and the "spurious"
+KKT points are the ones corresponding to other regular sets (standard-quadratic-program literature:
+Bomze; Pelillo–Torsello).
+
+**Limitation, stated up front.** KKT gives `Σ_u A_{vu}x_u = λ` for an `x` that need *not* be uniform
+on its support — that is, a **fractional** regular set. The fractional statement always holds, since
+the maximum is attained. Hence the whole difficulty is concentrated in one place: **rounding a
+nonnegative local eigenvector to a 0/1 one**. This is consistent with every other finding in this
+note, and it localizes the problem to a single step rather than a missing machinery.
 
 **Precedent, and the exact reason the polynomial method stops.** Alon–Friedland–Kalai prove that
 every graph of average degree `> 4p − 2` (`p` prime) has a `p`-regular **subgraph**, via

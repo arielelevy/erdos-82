@@ -21,6 +21,22 @@ siendo la trivial de Ramsey `f ≥ ½log₂n`. Es **#82**, no #81.
 
 Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 
+## Lo más nuevo (2026-08-05)
+
+- **La regularidad es UNA ecuación**: `G[S]` regular ⟺ `|S|·Σdeg_S² = (Σdeg_S)²`, o sea Cauchy–Schwarz
+  apretado. Luego `F(G)` = mayor submatriz principal de `A` con el vector de unos como autovector.
+  Verificado: 53.580 subconjuntos, 0 fallas, 180/180 grafos.
+- **Barrera de formas** (teorema, primer momento): todo certificado de forma prescripta está capado en
+  `O(log n)`. Dicotomía exacta: `2^{-Θ(t²)}` → `log n`; `t^{-Θ(t)}` → `n^{2/3}`. Sin intermedios.
+- **El patrón de la obstrucción**: círculo, Chevalley–Warning y Fourier mod 4 se detienen todas en el
+  factor autorreferencial `x_v`. Por eso el análogo **no inducido** sí es teorema (Alon–Friedland–Kalai).
+- **Rama 9 (Motzkin–Straus)**: la condición KKT sobre el soporte **es** la regularidad inducida, y es el
+  único mecanismo que evade la barrera de formas. Toda la dificultad queda en **redondear** un
+  autovector local no negativo a uno 0/1.
+- **`F/√m` crece** en spread 1: 2.24, 2.45, 2.65, ~2.6, ~2.8, 3.03 para `m = 20…48`, contra el objetivo
+  4.26 de `(BOOT′)`. Es la única serie que apunta a favor.
+- Refutados con certificado: `F ≥ ⌊m/2⌋` para spread 1 (m=32 y 36) y `(H)`.
+
 ## Estado en diez líneas
 
 1. **Valores chicos**: Dyson–McKay (arXiv:2604.08215v2) dan `f(16)=4`, `f(17..20)=5`,

@@ -2,7 +2,8 @@
 
 **Documento VIGENTE — leerlo al empezar cada sesión.** No es archivo histórico: es el mapa de
 decisión. Qué logramos, qué está vigente, qué está cerrado, qué se **retoma** a la luz de lo
-nuevo, y qué sigue. Actualizado 2026-08-04.
+nuevo, y qué sigue. Actualizado 2026-08-05. **El plan operativo es §5**; §1–§4 son el registro de
+cómo se llegó ahí, con las correcciones marcadas donde corresponde.
 
 ---
 
@@ -52,25 +53,25 @@ nuevo, y qué sigue. Actualizado 2026-08-04.
 
 ---
 
-## 2. Vigente
+## 2. Vigente — resumen; el plan completo está en §5
 
-**Ruta A — el cruce modular.** Necesita dos piezas: (i) `C*` acotado, vía `(R)`; (ii) densidad
-modular en **forma de cociente**. Su **techo** es `ρ(n)` = costo de la restricción aritmética.
+**Ruta A, el cruce modular: CERRADA.** Su techo es `ρ(n)` = costo de la restricción aritmética, y
+`ρ ≈ 1` medido de los dos lados con el mismo recocido (riguroso: `ρ(20) ≤ 1.40`, `ρ(26) ≤ 1.60`,
+contra `log₂n` de 4.3 y 4.7). Con `ρ = O(1)` la ruta es un **retroceso neto**: exigiría
+`f = ω(log²n)`, más fuerte que #82 y sobre una subclase.
 
-- Medición en curso (`rho_measure.py`, n=16…40, modos libre y modular con el mismo recocido).
-- Primeros valores rigurosos: `ρ(20) ≤ 1.40`, `ρ(26) ≤ 1.60`, contra `log₂n` = 4.3 y 4.7.
-- **Si `ρ` queda acotado, la ruta A es un retroceso neto** y hay que abandonarla como atajo.
+**Lo único con margen medido: `(BOOT′)`** — `F ≥ 4.26√m` en la ventana estrecha (§4, §4sexies). La
+serie que lo decide va a favor: `F/√m` = 2.24, 2.45, 2.65, ~2.6, ~2.8, **3.03** para `m = 20…48`.
 
-**Escala pseudoaleatoria** (`scale_separation.py`, en curso hasta n=224): mide si `F` en la
-familia modular se despega del piso y sigue a `n^{2/3}`. Usa la dirección barata del solver.
-
-**`N_{≥7} ≥ 31`**: computacional, independiente de todo lo demás, publicable por sí mismo.
+**`N_{≥7} ≥ 31`: cerrado como vía.** Es el método propio de Dyson–McKay (49 M testigos en `k=6`,
+174 M en `k=7`) y la probabilidad de éxito por testigo es `10^{-17}`–`10^{-25}`, así que necesita
+generación de testigos muy por encima de 10⁸ (§4quinquies).
 
 ---
 
 ## 3. Histórico (cerrado — no reabrir)
 
-Ver README §15.5 para la tabla con el motivo de cada cierre. Resumen: Fourier L1 sobre `Z₄`,
+Ver README §15.6 para la tabla con el motivo de cada cierre. Resumen: Fourier L1 sobre `Z₄`,
 lift de Gallai dentro del coset, rama FK y certificados de núcleo fijo, maximizar `M_q` como
 densidad, bajar la pérdida mod 4 a polylog, minimizar `F` a `n ≤ 22` para separar escalas,
 grafos simétricos, y `(★)` con `g(k)` acotada como objetivo.
@@ -353,7 +354,7 @@ no está saturada, y no hay ninguna hipótesis condicional tipo densidad modular
 
 ---
 
-## 4ter. ★ El hecho nuevo: spread 1 ⟹ `F = m/2`, y su mecanismo
+## 4ter. Spread 1: exactitud de `⌊m/2⌋` hasta `m=28`, mecanismo, y refutación en 32 y 36
 
 `spread1_certified.py`, `F` exacto **certificado**, barriendo `d` hasta el tope que permite la
 reducción por complemento (`d+1 ≤ (m−1)/2`, o sea incluyendo el régimen denso, que es el duro):
@@ -676,25 +677,49 @@ estaba medido y registrado en el catálogo de 13.
 
 ## 5. Plan vigente — decisión del 2026-08-05
 
-El diagnóstico del estancamiento: meses persiguiendo **reducciones** a #82 y cero cotas nuevas
-sobre `F`. Toda reducción termina en un enunciado del mismo peso lógico — eso es estructural, no
-mala suerte. La salida es producir **resultados** donde el progreso es alcanzable, y dejar el
-eslabón duro como juego largo. Los tres, en paralelo:
+⚠ **Este plan reemplaza el de la mañana del 2026-08-05, cuyas tres prioridades murieron en el día**:
+`N_{≥7} ≥ 31` es el método propio de Dyson–McKay y necesita generación de testigos muy por encima de
+10⁸ (§4quinquies); mejorar la constante de DM cambiando la distribución está descartado y sólo queda
+el cubrimiento del Lema 2.3; y **(H) quedó refutada con certificado** (§4ter). Conservado arriba para
+trazabilidad.
 
-**1. `N_{≥7} ≥ 31` — entregable garantizado.** Datos públicos ya identificados
-(`regsub_ge7.29some.g6.gz`, 10⁶ testigos de orden 29) y la extensión reducida a SAT sobre 29
-variables (§4quinquies). Cómputo puro, independiente de todo lo demás, citable por sí solo.
+### El único blanco con margen medido
 
-**2. Mejorar la constante de Dyson–McKay** atacando el cubrimiento del Lema 2.3, que es el único
-paso con margen (§4quater: cambiar la distribución está descartado, la uniforme es óptima dentro
-de su método). Mejora la mejor cota superior conocida de `f(n)`.
+`(BOOT)` (§4) reduce #82 a una ganancia multiplicativa **constante** de la clase `(1+ε)`-casi-regular
+sobre el mínimo global, y `(BOOT′)` la vuelve explícita: **`F ≥ 4.26√m` en la ventana estrecha**,
+cualquier constante por encima de la de Dyson–McKay. Y la medición está a favor:
 
-**3. Probar (H)** — spread 1 ⟹ `F ≥ m/2` (§4ter). Primera cota inferior superlogarítmica de `F`
-para una clase natural. Juego largo, y ya se sabe que no puede ser local.
+```
+m           20    24    28    32       36       48
+F         =10   =12   =14   ≤15    ≤17      ≥21
+F/√m      2.24  2.45  2.65  ~2.6   ~2.8     3.03      ← CRECE
+F/m^{2/3} 1.36  1.44  1.53  ~1.5   ~1.5     1.59      ← crece despacio
+F/m       0.50  0.50  0.50  ~0.45  ~0.44    0.44      ← baja despacio
+```
 
-Y el eslabón que sigue sin ataque, para no perderlo de vista: extender (H) de spread **1** a
-ventana **ancha** (`Δ−δ ≤ ε·δ`), que es la clase que entrega el Teorema 1.2 de AKS con tamaño
-lineal y la que consume el bootstrap. Al ensanchar la ventana `⌊deg/2⌋` deja de coincidir entre
-clases y la construcción del testigo se rompe. **Ahí está el muro actual.**
+**`F/√m` crece monótonamente y va por 3.03 contra el objetivo 4.26.** Ésa es la única serie del
+proyecto que apunta en la dirección que hace falta, y decide si la ventana estrecha tiene margen.
+Instrumento: `spread1_scaling.py` (dirección barata, cotas inferiores verificadas, llega a `m=128`).
+
+### Orden de trabajo
+
+1. **Cerrar la serie `F/√m`** hasta `m = 128` *(en curso)*. Si sigue creciendo, `(BOOT′)` pasa de
+   especulativo a plausible con margen medido. Si se aplana en `~4.26`, la ruta muere.
+2. **Rama 9 — el paso de redondeo** (§4sexies). Es el único mecanismo que evade el Teorema 5.1, y
+   toda la dificultad quedó localizada en un punto: **redondear un autovector local no negativo del
+   programa cuadrático estándar a uno 0/1**. Enunciado único, no una maquinaria faltante.
+3. **Rama 7 — minar los certificados duales** de nuestras refutaciones certificadas. Ruta empírica
+   al lado **alcanzable**: entender por qué `F` es chico en el refutador de `m=32` es cómo se
+   encuentran construcciones, y la cota superior es el lado donde el progreso es posible.
+4. **Constante de Dyson–McKay** vía el cubrimiento del Lema 2.3 (`T(Q)` acotado por
+   `ℝ^{k−1} × [−½(1−2α)k^{1/2}, ½(1−2α)k^{1/2}]`), el único paso de su prueba con holgura.
+
+### Cerrado hoy, no reabrir
+
+Ruta del cruce modular (techo `ρ ≈ 1`); `(H)` y `F ≥ ⌊m/2⌋` (refutadas con certificado); extensión
+por un vértice para `N_{≥k}` (es el método de DM y necesita ≫10⁸ testigos); método del círculo (la
+autorreferencia rompe el producto); Weisfeiler–Leman (refinamiento discreto en los 6 minimizadores);
+entrelazado espectral (no restringe); transplante de KSSS (dirección invertida y frontera); el `log`
+de Caro–Yuster (forzado por la unión sobre `T`); y las 13 herramientas clásicas del catálogo.
 
 Mantener alineado: `README`/`MAPA` con Dyson–McKay, y separar siempre `F(G)` de `f(n)`.

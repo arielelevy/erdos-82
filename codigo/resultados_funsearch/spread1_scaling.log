@@ -8,3 +8,13 @@ m=48: sqrt(m)=6.9  m^(2/3)=13.2  0.4m=19.2  2log2m=11.2   d en [11, 16, 22]
       ILP d=3: regular de tamano 16  (piso 0)
       ILP d=3: regular de tamano 18  (piso 0)
       ILP d=4: regular de tamano 20  (piso 0)
+      presupuesto de 1800.0s agotado; quedaron d sin barrer (la cota inferior sigue siendo valida, solo mas floja)
+  m=48 d=11 b=10: F >= 20 (grado 4)   F/m=0.417  F/sqrt(m)=2.89  F/m^(2/3)=1.51  [1837.7s]
+      greedy: mejor 9 en d=0; ventana d<=12; d estimado=3
+      ILP d=3: regular de tamano 18  (piso 0)
+      ILP d=4: regular de tamano 20  (piso 0)
+      ILP d=4: regular de tamano 21  (piso 0)
+  m=48 d=11 b=32: F >= 21 (grado 4)   F/m=0.438  F/sqrt(m)=3.03  F/m^(2/3)=1.59  [933.3s]
+      greedy: mejor 9 en d=0; ventana d<=17; d estimado=5
+      ILP d=5: regular de tamano 16  (piso 0)
+      ILP d=5: regular de tamano 18  (piso 0)

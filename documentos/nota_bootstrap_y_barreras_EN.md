@@ -457,18 +457,54 @@ reported an impossible `min M₄ = 0` at order 28 for exactly that reason.
 
 ---
 
-## 6. Summary
+## 7. Summary
 
-**Reduction.** #82 follows from a fixed constant-factor gain of the `(1+ε)`-nearly regular class
-over the global minimum of `F` (§1), because the Alon–Krivelevich–Sudakov extraction is of linear
-size and therefore compounds. A sufficient explicit form is `F ≥ 4.26√m` on that class.
+**Reduction (§1).** #82 follows from a fixed constant-factor gain of the `(1+ε)`-nearly regular
+class over the global minimum of `F`, because the Alon–Krivelevich–Sudakov Theorem 1.2 extraction is
+of **linear** size and therefore **compounds**: `f(n) ≥ α·f(γn)` iterates to `f(n) ≥ C·n^δ` with
+`δ = log α / log(1/γ) > 0`. A sufficient explicit form is `(BOOT′)`: `F ≥ 4.26√m` on that class —
+any constant strictly above the Dyson–McKay one. Stated plainly: this is a repackaging, not a
+shortcut in logical strength, since `f = Θ(log n)` would force `α → 1`.
 
-**Barriers.** The known extremal constructions are already nearly regular with `Δ/δ = 3.0` and
-`1.894`, so only a narrow window can carry a gain (§2); their constant cannot be improved by
-changing the weight distribution (§2.1); the one-vertex extension of the order-29 witnesses for
-`N_{≥7}` is impossible for density-of-constraints reasons, with `10^{-25}` expected survivors
-(§3); and bounded degree spread does not force `F ≥ ⌊m/2⌋`, the exactness at order `≤ 28`
-notwithstanding (§4).
+**Reformulation (§4bis).** `G[S]` is regular iff Cauchy–Schwarz is tight for its degree vector, so
+`F(G)` is the largest order of a principal submatrix of `A` having the all-ones vector as an
+eigenvector. Verified on 53,580 subsets, 180 of 180 graphs. It converts combinatorial existence into
+optimization, `min_{|S|=s} Var(deg_S) = 0`.
 
-**Open.** The growth of `g(m,1)` — whether bounded degree spread forces `F` linear or only
-`Θ(m^{2/3})` — is the quantity that decides whether the reduction of §1 has room.
+**Barriers.**
+- The known extremal constructions are **already nearly regular**, `Δ/δ = 3.0` (AKS) and `1.894`
+  (Dyson–McKay), because their heterogeneity is in the probability profile and not in the degrees.
+  Only a narrow window can carry a gain (§2), and their constant cannot be improved by changing the
+  weight distribution, since uniformity enters only through `sup ρ` (§2.1).
+- Bounded degree spread does **not** force `F ≥ ⌊m/2⌋`: certified refutations at orders 32 and 36,
+  despite exactness at 20, 24, 28 (§4). The prescribed-degree version fails in the strong sense —
+  an empty witness set at order 32.
+- Every **prescribed-shape** certificate is capped at `O(log n)`, with the sharp dichotomy
+  `2^{-Θ(t²)} → Θ(log n)` versus `t^{-Θ(t)} → Θ(n^{2/3})` and no intermediate regime (§5).
+- The **circle method does not transfer**: the clean product identity counts the sets in which every
+  vertex of `V` has `r` neighbours in `S`, and the self-reference breaks the product; the salvage
+  bounds `F` by the largest perfect-code-like set, which is empty (§4ter). The same self-reference
+  raises Chevalley–Warning's degree to 2 and produces the mod-4 carry term — three machineries, one
+  cause, and it is why the **non-induced** analogue is a theorem.
+- One-vertex extension for `N_{≥k}`: this is **Dyson–McKay's own method**, applied by them to
+  49 million witnesses at `k=6` and 174 million at `k=7`. Our contribution is the clause
+  characterization and the per-witness estimate; the per-witness success probability is `10^{-17}`
+  to `10^{-25}`, so the route needs witness generation far beyond `10⁸` (§3). For `k=5`, where the
+  complete frontier set is available, all 954 instances are UNSAT in 210 s, which by inheritance
+  proves `N_{≥5} = 17` independently of exhaustive generation.
+
+**The one mechanism that evades §5 (§4quater).** Motzkin–Straus: the KKT condition on the support of
+`max{xᵗAx : x ∈ Δ}` *is* induced regularity, so existence comes from a maximum being attained rather
+than from a count. Its fractional form always holds, which localizes the entire difficulty in one
+step: rounding a nonnegative local eigenvector to a 0/1 one.
+
+**Open, and the quantity that decides §1.** The growth of `g(m,1) = min{F(H) : Δ(H)−δ(H) ≤ 1}`.
+Measured, with `F` exact and certified to order 28 and verified lower bounds above:
+
+```
+m           20    24    28    32       36       48
+F/√m      2.24  2.45  2.65  ~2.6   ~2.8     3.03
+```
+
+`F/√m` is increasing against the target `4.26` of `(BOOT′)`. Whether it keeps increasing or flattens
+is what decides whether the reduction of §1 has room.

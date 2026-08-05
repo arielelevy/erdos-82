@@ -722,7 +722,7 @@ Rama descartada en el camino *(2026-08-04)*: la dicotomía "jumbled ⟹ segundo 
 Krivelevich–Sudakov–Wormald ⟹ `F ≈ m^{2/3}`". El argumento de KSW usa **independencia de aristas**
 y concentración binomial, no pseudoaleatoriedad; no existe "jumbled ⟹ `F` grande".
 
-#### 15.5 ★ El hecho nuevo: spread 1 ⟹ `F = m/2`, y su mecanismo
+#### 15.5 Spread 1: la exactitud de `⌊m/2⌋` hasta `m=28`, y su refutación en 32 y 36
 
 `F` exacto **certificado**, barriendo `d` hasta el tope de la reducción por complemento
 (`d+1 ≤ (m−1)/2`, o sea incluyendo el régimen denso):
@@ -739,31 +739,50 @@ regularidad:
 > **(H)** Todo grafo tiene `S` con `|S| ≥ m/2` y `deg_S(v) = ⌊deg(v)/2⌋` para todo `v ∈ S`.
 
 Es un problema de **grados prescriptos** — la familia de Gallai y Ferber–Krivelevich, apuntada a un
-objetivo nuevo. Probarlo daría la **primera cota inferior superlogarítmica de `F` para una clase
-natural** (hoy lo mejor para cualquier clase es `Ω(log n)` de Ramsey). ⚠ No puede ser local: el
-testigo borra la mitad de la vecindad de cada superviviente (`t/d = 0.50` en los tres casos).
-Código: `spread1_certified.py`, `spread1_mechanism.py`, `half_witness_scan.py`.
+objetivo nuevo. ⚠ No puede ser local: el testigo borra la mitad de la vecindad de cada superviviente
+(`t/d = 0.50` en los tres casos).
 
-#### 15.5bis Orden de trabajo
+> ### ⚠ Y las dos afirmaciones de arriba están **REFUTADAS** (mismo día, con certificado)
+>
+> La exactitud de `⌊m/2⌋` en `m = 20, 24, 28` era un fenómeno de orden chico. Se rompe en 32:
+>
+> - **`F ≥ ⌊m/2⌋` es falso.** En un spread-1 de orden 32 con grados `{14,15}` **no existe** inducido
+>   regular de orden `≥ 16` (infactibilidad certificada en todo grado), luego `F ≤ 15`. Igual en
+>   orden 36 con grados `{14,15}`: nada de orden `≥ 18`, luego `F ≤ 17`.
+> - **(H) es falsa en el sentido fuerte.** En un spread-1 de orden 32 el mayor `S` con
+>   `deg_S(v) = 7` es **vacío** (ILP óptimo certificado), mientras tres instancias hermanas del mismo
+>   orden admiten `|S| = 16, 16, 18`.
+>
+> Lo que **sobrevive** es la serie que decide `(BOOT′)`, y va a favor: `F/√m` = 2.24, 2.45, 2.65,
+> ~2.6, ~2.8, **3.03** para `m = 20…48`, contra el objetivo 4.26. Ver 15.5bis.
 
-1. **Cerrar la medición de `ρ`** *(en curso)*: `rho_measure.py`, `n = 16…40`, modos `libre` y
-   `modular` con el **mismo** recocido, presupuesto y `F` exacto certificado, de modo que el piso
-   de Ramsey se cancele en el cociente. Decide si la ruta es atajo o retroceso.
-2. **Chequeo teórico decisivo**: leer la construcción de Dyson–McKay que da `f ≤ 4.26√n` y ver si
-   su **perfil de grados** admite la forma de 15.3 (un solo grado bajo, el resto espaciado `≥ q`).
-   Si admite ⟹ `ρ = O(1)` y la ruta del cruce muere, con demostración y no por medición. Si no
-   admite ⟹ el mecanismo que la bloquea **es** el motor que la ruta necesita.
-3. **Escala pseudoaleatoria** *(en curso)*: `scale_separation.py` mide, en la familia modular
-   pseudoaleatoria y hasta `n = 224`, si `F` se despega del piso y sigue a `n^{2/3}`. Usa la
-   dirección **barata** del solver (testigos verificados), así que escala mucho más allá de donde
-   minimizar `F` es posible. Primeros datos: `F_lb/piso = 1.14` (n=24), `1.33` (n=32), con
-   `F_lb ≈ n^{2/3}`.
-4. **La otra pieza, sin ataque diseñado**: densidad modular en **forma de cociente**
-   `M_{2q}(G) ≥ M_q(G)/C`. La forma **absoluta** aplicada al inducido sobre el testigo de `M_q`
-   sólo da el cociente con pérdida `q/c`, o sea `O(1)`. Son enunciados distintos y sólo el
-   segundo sirve.
-5. **`N_{≥7} ≥ 31`**: objetivo computacional independiente de todo lo anterior, y publicable por
-   sí mismo. `extend_rge7.py`, extendiendo la muestra pública de orden 29 por cortes incrementales.
+Código: `spread1_certified.py`, `spread1_mechanism.py`, `half_witness_scan.py`, `refute_half.py`,
+`half_degree_set.py`, `spread1_scaling.py`.
+
+#### 15.5bis Orden de trabajo — **reescrito al cierre del 2026-08-05**
+
+Los tres puntos 1–3 de la versión anterior **ya se ejecutaron** y dieron: `ρ ≈ 1` (ruta del cruce
+enterrada), el perfil de grados de Dyson–McKay **es casi regular** (`Δ/δ = 1.894`, así que la
+heterogeneidad no está en los grados), y la escala pseudoaleatoria confirmó `F_lb ≈ n^{2/3}`. El
+punto 5 (`N_{≥7} ≥ 31`) resultó ser el método propio de DM y necesita ≫10⁸ testigos.
+
+**El único blanco con margen medido** es `(BOOT′)`: `F ≥ 4.26√m` en la ventana estrecha. La serie
+que lo decide, con `F` exacto certificado hasta `m=28` y cotas inferiores verificadas arriba:
+
+```
+m           20    24    28    32       36       48
+F/√m      2.24  2.45  2.65  ~2.6   ~2.8     3.03      ← CRECE, objetivo 4.26
+F/m       0.50  0.50  0.50  ~0.45  ~0.44    0.44
+```
+
+1. **Cerrar la serie `F/√m`** hasta `m = 128` *(en curso, `spread1_scaling.py`)*. Si sigue
+   creciendo, `(BOOT′)` pasa a plausible con margen medido; si se aplana en `~4.26`, la ruta muere.
+2. **El paso de redondeo de la Rama 9**: toda la dificultad quedó localizada en redondear un
+   autovector local no negativo del programa cuadrático estándar a uno 0/1. `MAPA.md` §4sexies.
+3. **Minar los certificados duales** de las refutaciones certificadas — ruta empírica a la cota
+   **superior**, que es el lado donde el progreso es posible.
+4. **La constante de Dyson–McKay** vía el cubrimiento de su Lema 2.3, el único paso de su prueba
+   con holgura (cambiar la distribución está descartado: la uniforme minimiza `sup ρ`).
 
 #### 15.6 Ramas cerradas — no volver a abrirlas
 

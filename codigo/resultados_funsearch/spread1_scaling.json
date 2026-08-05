@@ -34,5 +34,17 @@
   "F_lb_sobre_dostercios": 1.5899805187281224,
   "presupuesto_agotado": false,
   "segundos": 933.3
+ },
+ {
+  "m": 48,
+  "d": 16,
+  "b": 8,
+  "F_lb": 18,
+  "grado": 5,
+  "F_lb_sobre_m": 0.375,
+  "F_lb_sobre_raiz": 2.598076211353316,
+  "F_lb_sobre_dostercios": 1.362840444624105,
+  "presupuesto_agotado": false,
+  "segundos": 1191.2
  }
 ]

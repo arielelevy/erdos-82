@@ -13,3 +13,44 @@ m=40: objetivo floor(m/2)=20   (m^(2/3)=11.7, 2log2m=10.6); d hasta 18
   d= 17 b= 10 greedy=  6 -> no hallado (indeciso)  [205.0s]   <-- CANDIDATO, certificar
   d= 17 b= 28 greedy=  6 -> no hallado (indeciso)  [207.0s]   <-- CANDIDATO, certificar
   d= 18 b=  8 greedy=  6 -> no hallado (indeciso)  [216.8s]   <-- CANDIDATO, certificar
+  d= 18 b= 24 greedy=  6 -> no hallado (indeciso)  [223.6s]   <-- CANDIDATO, certificar
+  d= 18 b= 10 greedy=  6 -> no hallado (indeciso)  [219.1s]   <-- CANDIDATO, certificar
+
+m=48: objetivo floor(m/2)=24   (m^(2/3)=13.2, 2log2m=11.2); d hasta 22
+  d=  5 b= 14 greedy= 16 -> testigo OK  [30.1s]
+  d=  5 b=  4 greedy= 16 -> testigo OK  [18.3s]
+  d=  5 b= 42 greedy= 14 -> testigo OK  [23.3s]
+  d= 11 b= 34 greedy= 10 -> no hallado (indeciso)  [172.8s]   <-- CANDIDATO, certificar
+  d= 11 b= 22 greedy=  9 -> no hallado (indeciso)  [161.3s]   <-- CANDIDATO, certificar
+  d= 11 b= 26 greedy= 11 -> no hallado (indeciso)  [164.0s]   <-- CANDIDATO, certificar
+  d= 20 b= 20 greedy=  6 -> no hallado (indeciso)  [289.5s]   <-- CANDIDATO, certificar
+  d= 20 b=  8 greedy=  6 -> no hallado (indeciso)  [285.8s]   <-- CANDIDATO, certificar
+  d= 20 b= 28 greedy=  8 -> no hallado (indeciso)  [29464.1s]   <-- CANDIDATO, certificar
+  d= 21 b= 18 greedy=  7 -> no hallado (indeciso)  [290.0s]   <-- CANDIDATO, certificar
+  d= 21 b= 38 greedy=  6 -> no hallado (indeciso)  [297.6s]   <-- CANDIDATO, certificar
+  d= 21 b= 34 greedy=  6 -> no hallado (indeciso)  [295.1s]   <-- CANDIDATO, certificar
+  d= 22 b= 18 greedy=  6 -> no hallado (indeciso)  [298.1s]   <-- CANDIDATO, certificar
+  d= 22 b= 38 greedy=  6 -> no hallado (indeciso)  [320.5s]   <-- CANDIDATO, certificar
+  d= 22 b= 38 greedy=  6 -> no hallado (indeciso)  [323.5s]   <-- CANDIDATO, certificar
+
+m=56: objetivo floor(m/2)=28   (m^(2/3)=14.6, 2log2m=11.6); d hasta 26
+  d=  6 b= 22 greedy= 16 -> no hallado (indeciso)  [95.6s]   <-- CANDIDATO, certificar
+  d=  6 b= 42 greedy= 15 -> no hallado (indeciso)  [107.1s]   <-- CANDIDATO, certificar
+  d=  6 b= 18 greedy= 18 -> testigo OK  [60.1s]
+  d= 13 b=  8 greedy=  8 -> no hallado (indeciso)  [204.3s]   <-- CANDIDATO, certificar
+  d= 13 b= 18 greedy= 10 -> no hallado (indeciso)  [202.2s]   <-- CANDIDATO, certificar
+  d= 13 b= 46 greedy= 11 -> no hallado (indeciso)  [218.6s]   <-- CANDIDATO, certificar
+  d= 24 b= 16 greedy= 10 -> no hallado (indeciso)  [381.0s]   <-- CANDIDATO, certificar
+  d= 24 b= 14 greedy=  6 -> no hallado (indeciso)  [374.6s]   <-- CANDIDATO, certificar
+  d= 24 b= 40 greedy=  6 -> no hallado (indeciso)  [363.7s]   <-- CANDIDATO, certificar
+  d= 25 b= 32 greedy=  8 -> no hallado (indeciso)  [388.3s]   <-- CANDIDATO, certificar
+  d= 25 b= 42 greedy=  6 -> no hallado (indeciso)  [391.1s]   <-- CANDIDATO, certificar
+  d= 25 b= 20 greedy=  7 -> no hallado (indeciso)  [393.8s]   <-- CANDIDATO, certificar
+  d= 26 b= 18 greedy=  6 -> no hallado (indeciso)  [405.5s]   <-- CANDIDATO, certificar
+  d= 26 b= 14 greedy=  6 -> no hallado (indeciso)  [399.7s]   <-- CANDIDATO, certificar
+  d= 26 b= 20 greedy=  6 -> no hallado (indeciso)  [560.7s]   <-- CANDIDATO, certificar
+
+m=64: objetivo floor(m/2)=32   (m^(2/3)=16.0, 2log2m=12.0); d hasta 30
+  d=  7 b= 36 greedy= 20 -> no hallado (indeciso)  [121.3s]   <-- CANDIDATO, certificar
+  d=  7 b= 10 greedy= 18 -> no hallado (indeciso)  [122.3s]   <-- CANDIDATO, certificar
+  d=  7 b= 42 greedy= 16 -> no hallado (indeciso)  [111.9s]   <-- CANDIDATO, certificar

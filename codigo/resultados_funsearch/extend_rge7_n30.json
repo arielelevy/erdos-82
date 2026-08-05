@@ -556,5 +556,239 @@
   "clausulas": 4943,
   "clausulas_perezosas": 21,
   "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 93,
+  "clausulas": 4958,
+  "clausulas_perezosas": 39,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 94,
+  "clausulas": 5059,
+  "clausulas_perezosas": 41,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 95,
+  "clausulas": 5011,
+  "clausulas_perezosas": 41,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 96,
+  "clausulas": 5005,
+  "clausulas_perezosas": 51,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 97,
+  "clausulas": 4932,
+  "clausulas_perezosas": 44,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 98,
+  "clausulas": 5046,
+  "clausulas_perezosas": 47,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 99,
+  "clausulas": 4838,
+  "clausulas_perezosas": 50,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 100,
+  "clausulas": 4755,
+  "clausulas_perezosas": 39,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 101,
+  "clausulas": 4823,
+  "clausulas_perezosas": 43,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 102,
+  "clausulas": 4826,
+  "clausulas_perezosas": 55,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 103,
+  "clausulas": 4883,
+  "clausulas_perezosas": 37,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 104,
+  "clausulas": 4857,
+  "clausulas_perezosas": 40,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 105,
+  "clausulas": 4834,
+  "clausulas_perezosas": 59,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 106,
+  "clausulas": 4875,
+  "clausulas_perezosas": 53,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 107,
+  "clausulas": 4880,
+  "clausulas_perezosas": 49,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 108,
+  "clausulas": 4859,
+  "clausulas_perezosas": 41,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 109,
+  "clausulas": 4826,
+  "clausulas_perezosas": 44,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 110,
+  "clausulas": 4736,
+  "clausulas_perezosas": 33,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 111,
+  "clausulas": 4709,
+  "clausulas_perezosas": 24,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 112,
+  "clausulas": 4740,
+  "clausulas_perezosas": 47,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 113,
+  "clausulas": 4745,
+  "clausulas_perezosas": 42,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 114,
+  "clausulas": 4844,
+  "clausulas_perezosas": 47,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 115,
+  "clausulas": 4811,
+  "clausulas_perezosas": 52,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 116,
+  "clausulas": 4806,
+  "clausulas_perezosas": 52,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 117,
+  "clausulas": 4866,
+  "clausulas_perezosas": 46,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 118,
+  "clausulas": 4806,
+  "clausulas_perezosas": 43,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 119,
+  "clausulas": 4870,
+  "clausulas_perezosas": 48,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 120,
+  "clausulas": 5146,
+  "clausulas_perezosas": 44,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 121,
+  "clausulas": 4946,
+  "clausulas_perezosas": 63,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 122,
+  "clausulas": 4916,
+  "clausulas_perezosas": 43,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 123,
+  "clausulas": 5100,
+  "clausulas_perezosas": 36,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 124,
+  "clausulas": 5159,
+  "clausulas_perezosas": 49,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 125,
+  "clausulas": 4899,
+  "clausulas_perezosas": 46,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 126,
+  "clausulas": 4799,
+  "clausulas_perezosas": 44,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 127,
+  "clausulas": 4994,
+  "clausulas_perezosas": 35,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 128,
+  "clausulas": 5150,
+  "clausulas_perezosas": 34,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 129,
+  "clausulas": 5148,
+  "clausulas_perezosas": 51,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 130,
+  "clausulas": 5078,
+  "clausulas_perezosas": 38,
+  "veredicto": "UNSAT: sin extension por un vertice"
+ },
+ {
+  "grafo": 131,
+  "clausulas": 5059,
+  "clausulas_perezosas": 62,
+  "veredicto": "UNSAT: sin extension por un vertice"
  }
 ]

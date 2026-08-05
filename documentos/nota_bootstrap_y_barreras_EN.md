@@ -1,0 +1,257 @@
+# A bootstrapping reformulation of Erdős #82, and three computational barriers
+
+**Draft — 2026-08-05.** Every claim is labelled **Proved**, **Reduction**, **Measured**, or
+**Open**. Nothing here resolves the conjecture.
+
+Notation. For a graph `G`, `F(G) = max{|U| : G[U] is regular}` (regular *induced* subgraph), and
+`f(n) = min{F(G) : |V(G)| = n}`. Erdős, Fajtlowicz and Staton asked whether `f(n)/log n → ∞`. The
+lower bound `f(n) = Ω(log n)` from Ramsey's theorem is still the best known; the upper bound is
+`f(n) ≤ √(163n/9) = 4.257√n` (Dyson–McKay 2026), improving `O(n^{1/2}log^{3/4}n)` of
+Alon–Krivelevich–Sudakov 2008.
+
+Following AKS we write, for `c ≥ 1`,
+
+    f(n, c) = min_G max{|U| : Δ(G[U]) ≤ c·δ(G[U])},
+
+so `f(n,1) = f(n)`, and we write `f_c(m) = min{F(H) : |H| = m, Δ(H) ≤ c·δ(H)}` for the minimum of
+`F` over the `c`-nearly regular graphs of order `m`. Note `f_c(m) ≥ f(m)` trivially.
+
+---
+
+## 1. The reformulation: a fixed constant gain suffices
+
+### 1.1 Two free normalizations
+
+**Proved (elementary).** `F(G) = F(Ḡ)`, since `G[S]` being `d`-regular makes `Ḡ[S]`
+`(|S|−1−d)`-regular. Hence one may always pass to whichever of `G`, `Ḡ` has density `≥ ½`:
+
+> **(N1)** In any lower-bound argument for `f(n)` one may assume the host has density `≥ ½`.
+
+**Proved (AKS 2008, Theorem 1.2).** For small `ε > 0` and `0 < p < 1`, every sufficiently large
+graph of order `n` and density `≥ p` contains an induced `(1+ε)`-nearly regular subgraph on at
+least `γ(ε,p)·n` vertices, where
+
+    γ(ε,p) = (0.5ε/6)^{144/(ε² ln(1/p))}.
+
+The size is **linear** in `n`; only the constant depends on `ε` and `p`. Combining with (N1) at
+`p = ½`:
+
+> **(N2)** Every graph of order `n` has an induced `(1+ε)`-nearly regular subgraph of order
+> `≥ γ(ε,½)·n`, with `γ` an absolute constant once `ε` is fixed.
+
+**Proved.** `f` is nondecreasing: `F(G) ≥ F(G−v)` for any vertex `v`, so `f(n+1) ≥ f(n)`.
+
+### 1.2 The bootstrap
+
+**Reduction.** Suppose there are fixed `ε > 0` and `α > 1` with
+
+> **(H_α)** `f_{1+ε}(m) ≥ α · f(m)` for all sufficiently large `m`.
+
+Let `G` have order `n`. By (N2) it has an induced `(1+ε)`-nearly regular `W` with `|W| ≥ γn`, so
+`F(G) ≥ F(G[W]) ≥ f_{1+ε}(|W|) ≥ α·f(|W|) ≥ α·f(γn)` using (H_α) and monotonicity. Hence
+`f(n) ≥ α·f(γn)`, and iterating `k = log(n/n₀)/log(1/γ)` times down to the threshold order `n₀`,
+
+    f(n)  ≥  α^k · f(n₀)  =  C · n^{δ},        δ = log α / log(1/γ)  >  0.
+
+**Any constant gain `α > 1` therefore yields a polynomial lower bound, hence #82.**
+
+The point is that the reduction (N2) is *linear-size*, so the gain **compounds**. AKS's other
+lower bound (Proposition 1.1, `f(n,K) ≥ n^{1−b/K}`) is only polynomial-size, and with it the same
+iteration requires `α > 1 + b/K` — a race between two constants. Theorem 1.2 removes the race.
+
+### 1.3 A sufficient form with an explicit constant
+
+Since `f(m) ≤ 4.257√m`, (H_α) follows from
+
+> **(H′)** every `(1+ε)`-nearly regular graph of order `m` satisfies `F(H) ≥ 4.26√m`.
+
+Any constant strictly above the Dyson–McKay constant suffices.
+
+### 1.4 What this does and does not buy
+
+**Open, and not a shortcut in logical strength.** If `f(n) = Θ(log n)` then
+`f(n)/f(γn) → 1`, so no fixed `α > 1` can hold; (H_α) is therefore of the same logical weight as
+#82 itself. What changes is the *shape*: from an asymptotic statement about all graphs to a
+**fixed multiplicative gain on a structured class**, which is the standard shape of a
+self-improvement argument. We are not aware of this observation in the literature: AKS's own
+concluding section asks only for better bounds on `f(n,c)`, and the same is true of the entry in
+D. West's problem list.
+
+---
+
+## 2. Barrier I: the extremal constructions are already nearly regular
+
+It is often said that the extremal graphs for `f(n)` are "degree-heterogeneous", and that this is
+why the standard toolkit fails on them. **This is a misreading of the constructions**: their
+heterogeneity is in the *edge-probability profile*, not in the degrees.
+
+**Measured (arithmetic on the published constructions).**
+
+| construction | model | expected degree of `i` | `Δ/δ` |
+|---|---|---|---|
+| AKS 2008, Thm 1.4 | `p_i = ¼ + i/(2n)`, edge `ij` with prob. `p_i p_j` | `∝ p_i` | **3.0** |
+| Dyson–McKay 2026, Thm 1.1 | `a_i` iid uniform on `[α, 1−α]`, `α = 0.191`, edge `ij` with prob. `(a_i+a_j)/2` | `∝ a_i + ½` | **1.894** |
+
+For Dyson–McKay: `Σ_j (a_i+a_j)/2 ≈ n(a_i + ½)/2`, so degrees range over
+`[n(α+½)/2, n(1−α+½)/2]` and `Δ/δ = (1.5−α)/(0.5+α) = 1.894`.
+
+**Consequence.** `c`-near-regularity with `c ≈ 2` costs nothing: `f_c(m) ≤ 4.26√m` already for
+`c = 1.894`. So (H′) is false for `ε ≥ 0.9`, and only the **narrow window** `c = 1+ε` with small
+`ε` — exactly the class delivered by Theorem 1.2 — can carry a gain.
+
+### 2.1 The Dyson–McKay functional in closed form, and the cost of a narrow window
+
+**Proved (reverse-engineered from their proof, and verified numerically).** With
+`X(α) = 2(1−α)/((1−2α)√(α(1−α)))`, their argument requires `C < 1/(e·X(α))` for `n ≤ Ck²`, giving
+
+    f(n) ≤ A(α)·√n,     A(α) = √(e·X(α)),     window ratio r(α) = (1.5−α)/(0.5+α).
+
+At `α = 0.191` this yields `C = 0.055234` against their `9/163 = 0.055215`, and `A = 4.2550`
+against `√(163/9) = 4.2557`. Evaluating along the window:
+
+| `r = Δ/δ` | `α` | `A(r)` | `A(r)/A(1.894)` |
+|---|---|---|---|
+| 1.894 | 0.1911 | 4.255 | 1.00 |
+| 1.400 | 0.3333 | 4.803 | 1.13 |
+| 1.200 | 0.4091 | 5.995 | 1.41 |
+| 1.100 | 0.4524 | 7.925 | 1.86 |
+| 1.010 | 0.4950 | 23.491 | 5.52 |
+
+`A(r) → ∞` as `r → 1`, because the factor `(1−2α)` in the denominator of `X` vanishes: **the
+Dyson–McKay family cannot produce nearly regular graphs with a small constant.** The ratio
+`A(r)/A(1.894)` is exactly the shape of the gain `α` that the bootstrap needs. This is evidence
+about the only known construction family, not a proof: `A(r)` is an *upper* bound on `f_r`.
+
+**Measured, negative.** Changing the distribution of the `a_i` cannot improve their constant.
+Uniformity enters their Lemma 2.3 only through `sup ρ` (the density bound on the cube), and the
+uniform distribution minimizes `sup ρ` on a given support; their numerical optimization over `α`
+therefore exhausts that freedom. Concentrating the `a_i` at two points is strictly worse, not
+better: each block becomes a homogeneous `G(m/2, α)`, which has regular induced subgraphs of order
+`Θ(m^{2/3})` by Krivelevich–Sudakov–Wormald. The remaining slack in their proof is the covering
+step of Lemma 2.3, where `T(Q)` is bounded by `ℝ^{k−1} × [−½(1−2α)k^{1/2}, ½(1−2α)k^{1/2}]`.
+
+---
+
+## 3. Barrier II: no one-vertex extension of the order-29 witnesses
+
+Dyson–McKay prove `N_{≥7} ≥ 30`, i.e. there is a graph of order 29 with no regular induced
+subgraph of order `≥ 7`, and publish a sample of `10⁶` such graphs. The natural attempt at
+`N_{≥7} ≥ 31` is to add a thirty-first vertex.
+
+**Reduction (elementary, and it removes the solver from the inner loop).** Let `G` be a witness of
+order 29 and let `N ⊆ V(G)` be the neighbourhood of a new vertex `v`. Since `G` has no regular
+induced subgraph of order `≥ 7`, every such subgraph of `G+v` contains `v`. Writing `S = T ∪ {v}`
+with `|T| ≥ 6`, the subgraph `G+v[S]` is `d`-regular iff
+
+    deg_T(u) + [u ∈ N] = d  for all u ∈ T,        |N ∩ T| = d.
+
+Hence `T` is *dangerous* only if its induced degrees lie in `{d−1, d}` — i.e. `G[T]` has induced
+degree spread `≤ 1` — with exactly `d` vertices of degree `d−1`; and then the unique bad
+neighbourhood pattern is `N ∩ T = D_T := {u ∈ T : deg_T(u) = d−1}`. Each dangerous `T` contributes
+exactly one clause `N ∩ T ≠ D_T`, i.e. one CNF clause of width `|T|`:
+
+    ⋁_{u ∈ D_T} ¬x_u  ∨  ⋁_{u ∈ T∖D_T} x_u.
+
+So the extension problem is **SAT over 29 variables**, decided exactly.
+
+For `|T| = 6` the possible degrees are `d ∈ {0, 2, 4, 6}`, matching the fact that a regular graph
+of order 7 has even degree. (Note that when the degrees of `T` are all equal to `g` there are two
+candidate `d`: `d = g`, forcing `g = 0`, and `d = g+1`, forcing `|T| = g+1` — the case `K₆ → K₇`.)
+Clauses for `|T| ≥ 7` are added lazily: solve, certify with an ILP that forces `v` into the set,
+and turn any witness into a new clause.
+
+**Measured.** For each of the first 126 sample witnesses the resulting instance is **UNSAT**,
+typically after 5–10 lazy clauses (witnesses of order 8–11). Each `UNSAT` is a proof that that
+witness admits no one-vertex extension.
+
+**Measured, and it explains the frontier.** The count of `|T| = 6` clauses is ~4900 per witness
+(observed range 4736–4937, tightly concentrated). Each clause forbids a `2^{-6} = 1/64` fraction
+of the `2^{29}` neighbourhoods, so the expected number of surviving `N` is
+
+    2^{29}·(1 − 1/64)^{4900}  ≈  e^{20.1 − 76.6}  ≈  10^{-25},
+
+and a witness would need `≤ 1277` clauses to have a chance. **Sampling more witnesses cannot
+help**: the obstruction is the density of constraints, not the choice of witness. This is evidence
+that `N_{≥7} = 30` exactly.
+
+---
+
+## 4. Barrier III: bounded degree spread does not force a linear regular subgraph
+
+Let `g(m,t) = min{F(H) : |H| = m, Δ(H) − δ(H) ≤ t}`. The case `t = 1` is the narrowest nontrivial
+window, and is where a lower bound would be most likely.
+
+**Measured (F exact and certified, 125 instances, five values of `d` per `m` up to the cap
+`d+1 ≤ (m−1)/2` given by the complement reduction).**
+
+```
+m = 20:  25/25 certified,  min F = 10 = ⌊m/2⌋
+m = 24:  25/25 certified,  min F = 12 = ⌊m/2⌋
+m = 28:  25/25 certified,  min F = 14 = ⌊m/2⌋
+```
+
+The minimum sits **exactly** at `⌊m/2⌋` for three values of `m`, far above both `2log₂m` (9.6 at
+`m=28`) and `m^{2/3}` (9.2). Moreover every witness attaining it has the same shape: `|S| = m/2`
+with induced degree `d' = d/2`, i.e. **each survivor keeps exactly half of its neighbourhood**.
+
+That shape suggested a prescribed-degree statement, `deg_S(v) = ⌊deg(v)/2⌋` for all `v ∈ S` with
+`|S| ≥ m/2` — note that `⌊d_v/2⌋` is exactly the *mean* of `deg_S(v)` for a uniformly random `S` of
+size `m/2`, which is why `m/2` appears rather than the tail scale `m^{2/3}`.
+
+**Measured, refuting both.** Both statements fail, certified:
+
+- **`F ≥ ⌊m/2⌋` is false.** For a spread-1 graph of order 32 with degrees `{14,15}`, no regular
+  induced subgraph of order `≥ 16` exists (certified infeasibility for every degree), so `F ≤ 15`.
+  Likewise at order 36 with degrees `{14,15}`: no regular induced subgraph of order `≥ 18`, so
+  `F ≤ 17 < 18`.
+- **The prescribed-degree statement is false in the strong sense.** For a spread-1 graph of order
+  32 with degrees `{14,15}`, the maximum `S` with `deg_S(v) = 7` for all `v ∈ S` is **empty**
+  (certified optimal), while three sibling instances of the same order admit `|S| = 16, 16, 18`.
+
+So the exactness at `m ≤ 28` is a small-order phenomenon. The measured ratio `F/m` drifts:
+`0.500, 0.500, 0.500` at `m = 20, 24, 28`, then `0.44–0.47` at `m = 32` and `0.39–0.47` at
+`m = 36`, against `m^{2/3}/m = 0.30` at `m = 36`.
+
+**Open.** Whether `g(m,1) = Θ(m)` or `Θ(m^{2/3})` is undecided by these data. The distinction
+matters for §1: (H′) only needs the narrow window to beat `4.26√m`, which `m^{2/3}` does with
+margin `m^{1/6}`.
+
+---
+
+## 5. Method: certified `F` by threshold feasibility
+
+Every value of `F` above is exact **and certified**, and the direction of the solver is what makes
+it affordable. Instead of maximizing `|S|` subject to `G[S]` being `d`-regular (which requires the
+solver to close an optimality gap), one asks the decision question "is there an induced
+`d`-regular set of order `≥ k`?" by adding `Σ x ≥ k`:
+
+- a returned witness is **verified by hand** (size and regularity) and gives `F ≥ |S|`;
+- status `Infeasible` **proves** `F_d < k`, which is the direction a minimization needs;
+- a timeout is *undecided* and the candidate is discarded — never read as "does not exist".
+
+Escalating `k` until every degree reports infeasibility gives exact `F` without asking any single
+ILP for optimality. This is what makes minimization affordable to order 48 and lower bounds to
+order 224. It also gives the cheap asymmetry used in §4: to **refute** `F ≥ ⌊m/2⌋` one needs a
+single rung (`k = ⌊m/2⌋`), not the whole ladder.
+
+A related discipline that this project learned the hard way: a time-limited ILP can return a
+relaxation, and a search that minimizes will exploit any such failure. An earlier run of ours
+reported an impossible `min M₄ = 0` at order 28 for exactly that reason.
+
+---
+
+## 6. Summary
+
+**Reduction.** #82 follows from a fixed constant-factor gain of the `(1+ε)`-nearly regular class
+over the global minimum of `F` (§1), because the Alon–Krivelevich–Sudakov extraction is of linear
+size and therefore compounds. A sufficient explicit form is `F ≥ 4.26√m` on that class.
+
+**Barriers.** The known extremal constructions are already nearly regular with `Δ/δ = 3.0` and
+`1.894`, so only a narrow window can carry a gain (§2); their constant cannot be improved by
+changing the weight distribution (§2.1); the one-vertex extension of the order-29 witnesses for
+`N_{≥7}` is impossible for density-of-constraints reasons, with `10^{-25}` expected survivors
+(§3); and bounded degree spread does not force `F ≥ ⌊m/2⌋`, the exactness at order `≤ 28`
+notwithstanding (§4).
+
+**Open.** The growth of `g(m,1)` — whether bounded degree spread forces `F` linear or only
+`Θ(m^{2/3})` — is the quantity that decides whether the reduction of §1 has room.

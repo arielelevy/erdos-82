@@ -1,0 +1,183 @@
+familia            m  |S|   |S|/m  >=m/2?  cert
+G(m,1/2)          12    7   0.583      SI    si
+G(m,1/2)          12    7   0.583      SI    si
+G(m,1/2)          12    7   0.583      SI    si
+G(m,1/2)          12    7   0.583      SI    si
+G(m,1/4)          12    8   0.667      SI    si
+G(m,1/4)          12    8   0.667      SI    si
+G(m,1/4)          12    7   0.583      SI    si
+G(m,1/4)          12    7   0.583      SI    si
+G(m,3/4)          12    6   0.500      SI    si
+G(m,3/4)          12    6   0.500      SI    si
+G(m,3/4)          12    7   0.583      SI    si
+G(m,3/4)          12    6   0.500      SI    si
+spread1 denso     12    7   0.583      SI    si
+spread1 denso     12    7   0.583      SI    si
+spread1 denso     12    8   0.667      SI    si
+spread1 denso     12    7   0.583      SI    si
+spread1 medio     12    7   0.583      SI    si
+spread1 medio     12    7   0.583      SI    si
+spread1 medio     12    7   0.583      SI    si
+spread1 medio     12    6   0.500      SI    si
+Dyson-McKay       12    6   0.500      SI    si
+Dyson-McKay       12    6   0.500      SI    si
+Dyson-McKay       12    7   0.583      SI    si
+Dyson-McKay       12    7   0.583      SI    si
+cliques distintas  12    8   0.667      SI    si
+cliques distintas  12    8   0.667      SI    si
+cliques distintas  12    8   0.667      SI    si
+cliques distintas  12    8   0.667      SI    si
+G(m,1/2)          16    9   0.562      SI    si
+G(m,1/2)          16    8   0.500      SI    si
+G(m,1/2)          16   10   0.625      SI    si
+G(m,1/2)          16    9   0.562      SI    si
+G(m,1/4)          16    9   0.562      SI    si
+G(m,1/4)          16    9   0.562      SI    si
+G(m,1/4)          16   10   0.625      SI    si
+G(m,1/4)          16    9   0.562      SI    si
+G(m,3/4)          16    9   0.562      SI    si
+G(m,3/4)          16    9   0.562      SI    si
+G(m,3/4)          16    9   0.562      SI    si
+G(m,3/4)          16    8   0.500      SI    si
+spread1 denso     16    8   0.500      SI    si
+spread1 denso     16    8   0.500      SI    si
+spread1 denso     16    8   0.500      SI    si
+spread1 denso     16    8   0.500      SI    si
+spread1 medio     16   10   0.625      SI    si
+spread1 medio     16    9   0.562      SI    si
+spread1 medio     16    9   0.562      SI    si
+spread1 medio     16   10   0.625      SI    si
+Dyson-McKay       16    9   0.562      SI    si
+Dyson-McKay       16    8   0.500      SI    si
+Dyson-McKay       16    9   0.562      SI    si
+Dyson-McKay       16    9   0.562      SI    si
+cliques distintas  16   10   0.625      SI    si
+cliques distintas  16   10   0.625      SI    si
+cliques distintas  16   10   0.625      SI    si
+cliques distintas  16   10   0.625      SI    si
+G(m,1/2)          20   10   0.500      SI    si
+G(m,1/2)          20   11   0.550      SI    si
+G(m,1/2)          20   11   0.550      SI    si
+G(m,1/2)          20   10   0.500      SI    si
+G(m,1/4)          20   11   0.550      SI    si
+G(m,1/4)          20   11   0.550      SI    si
+G(m,1/4)          20   11   0.550      SI    si
+G(m,1/4)          20   11   0.550      SI    si
+G(m,3/4)          20   11   0.550      SI    si
+G(m,3/4)          20   11   0.550      SI    si
+G(m,3/4)          20   11   0.550      SI    si
+G(m,3/4)          20   11   0.550      SI    si
+spread1 denso     20   11   0.550      SI    si
+spread1 denso     20   11   0.550      SI    si
+spread1 denso     20   11   0.550      SI    si
+spread1 denso     20   11   0.550      SI    si
+spread1 medio     20   10   0.500      SI    si
+spread1 medio     20   11   0.550      SI    si
+spread1 medio     20   11   0.550      SI    si
+spread1 medio     20   11   0.550      SI    si
+Dyson-McKay       20   11   0.550      SI    si
+Dyson-McKay       20   10   0.500      SI    si
+Dyson-McKay       20   10   0.500      SI    si
+Dyson-McKay       20   11   0.550      SI    si
+cliques distintas  20   11   0.550      SI    si
+cliques distintas  20   11   0.550      SI    si
+cliques distintas  20   11   0.550      SI    si
+cliques distintas  20   11   0.550      SI    si
+G(m,1/2)          24   12   0.500      SI    si
+G(m,1/2)          24   12   0.500      SI    si
+G(m,1/2)          24   12   0.500      SI    si
+G(m,1/2)          24   13   0.542      SI    si
+G(m,1/4)          24   13   0.542      SI    si
+G(m,1/4)          24   12   0.500      SI    si
+G(m,1/4)          24   13   0.542      SI    si
+G(m,1/4)          24   14   0.583      SI    si
+G(m,3/4)          24   13   0.542      SI    si
+G(m,3/4)          24   12   0.500      SI    si
+G(m,3/4)          24   12   0.500      SI    si
+G(m,3/4)          24   12   0.500      SI    si
+spread1 denso     24   12   0.500      SI    si
+spread1 denso     24   12   0.500      SI    si
+spread1 denso     24   12   0.500      SI    si
+spread1 denso     24   12   0.500      SI    si
+spread1 medio     24   12   0.500      SI    si
+spread1 medio     24   12   0.500      SI    si
+spread1 medio     24   12   0.500      SI    si
+spread1 medio     24   12   0.500      SI    si
+Dyson-McKay       24   12   0.500      SI    si
+Dyson-McKay       24   12   0.500      SI    si
+Dyson-McKay       24   13   0.542      SI    si
+Dyson-McKay       24   12   0.500      SI    si
+cliques distintas  24   15   0.625      SI    si
+cliques distintas  24   15   0.625      SI    si
+cliques distintas  24   15   0.625      SI    si
+cliques distintas  24   15   0.625      SI    si
+G(m,1/2)          28   14   0.500      SI    si
+G(m,1/2)          28   13   0.464      NO    si   <-- (H) FALLA
+G(m,1/2)          28   14   0.500      SI    si
+G(m,1/2)          28   14   0.500      SI    si
+G(m,1/4)          28   15   0.536      SI    si
+G(m,1/4)          28   14   0.500      SI    si
+G(m,1/4)          28   16   0.571      SI    si
+G(m,1/4)          28   14   0.500      SI    si
+G(m,3/4)          28   15   0.536      SI    si
+G(m,3/4)          28   15   0.536      SI    si
+G(m,3/4)          28   14   0.500      SI    si
+G(m,3/4)          28   15   0.536      SI    si
+spread1 denso     28   15   0.536      SI    si
+spread1 denso     28   15   0.536      SI    si
+spread1 denso     28   15   0.536      SI    si
+spread1 denso     28   15   0.536      SI    si
+spread1 medio     28   14   0.500      SI    si
+spread1 medio     28   14   0.500      SI    si
+spread1 medio     28   15   0.536      SI    si
+spread1 medio     28   16   0.571      SI    si
+Dyson-McKay       28   15   0.536      SI    si
+Dyson-McKay       28   14   0.500      SI    si
+Dyson-McKay       28   15   0.536      SI    si
+Dyson-McKay       28   15   0.536      SI    si
+cliques distintas  28   16   0.571      SI    si
+cliques distintas  28   16   0.571      SI    si
+cliques distintas  28   16   0.571      SI    si
+cliques distintas  28   16   0.571      SI    si
+G(m,1/2)          32   16   0.500      SI    si
+G(m,1/2)          32   16   0.500      SI    si
+G(m,1/2)          32   16   0.500      SI    si
+G(m,1/2)          32   17   0.531      SI    si
+G(m,1/4)          32   16   0.500      SI    si
+G(m,1/4)          32   19   0.594      SI    si
+G(m,1/4)          32   16   0.500      SI    si
+G(m,1/4)          32   17   0.531      SI    si
+G(m,3/4)          32   16   0.500      SI    si
+G(m,3/4)          32   17   0.531      SI    si
+G(m,3/4)          32   16   0.500      SI    si
+G(m,3/4)          32   16   0.500      SI    si
+spread1 denso     32    0   0.000      NO    si   <-- (H) FALLA
+spread1 denso     32   18   0.562      SI    si
+spread1 denso     32   16   0.500      SI    si
+spread1 denso     32   16   0.500      SI    si
+spread1 medio     32   17   0.531      SI    si
+spread1 medio     32   18   0.562      SI    si
+spread1 medio     32   17   0.531      SI    si
+spread1 medio     32   17   0.531      SI    si
+Dyson-McKay       32   16   0.500      SI    si
+Dyson-McKay       32   16   0.500      SI    si
+Dyson-McKay       32   16   0.500      SI    si
+Dyson-McKay       32   16   0.500      SI    si
+cliques distintas  32   20   0.625      SI    si
+cliques distintas  32   20   0.625      SI    si
+cliques distintas  32   20   0.625      SI    si
+cliques distintas  32   20   0.625      SI    si
+
+instancias: 168   certificadas: 168
+violaciones certificadas de |S| >= m/2: 2
+  G(m,1/2) m=28: |S|=13 < 14.0
+  spread1 denso m=32: |S|=0 < 16.0
+
+min |S|/m por familia:
+  Dyson-McKay        0.500
+  G(m,1/2)           0.464
+  G(m,1/4)           0.500
+  G(m,3/4)           0.500
+  cliques distintas  0.550
+  spread1 denso      0.000
+  spread1 medio      0.500

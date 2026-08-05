@@ -1,0 +1,8 @@
+m=32: la pregunta es si existe regular de tamano >= 16. 8 instancias, F previo [14, 14, 14, 15, 15, 15, 15, 15]
+  instancia 0 (d=12, F previo 14): existe: la conjetura sobrevive aca   [51.9s]
+  instancia 1 (d=14, F previo 14): existe: la conjetura sobrevive aca   [66.9s]
+  instancia 2 (d=14, F previo 14): existe: la conjetura sobrevive aca   [42.6s]
+  instancia 3 (d=12, F previo 15): existe: la conjetura sobrevive aca   [148.6s]
+  instancia 4 (d=12, F previo 15): NO EXISTE (certificado): REFUTA F >= floor(m/2)   [176.1s]
+
+*** F >= floor(m/2) REFUTADA en m=32 ***

@@ -28,5 +28,25 @@
   "veredicto": "existe: la conjetura sobrevive aca",
   "refuta": false,
   "segundos": 42.6
+ },
+ {
+  "m": 32,
+  "d_huesped": 12,
+  "F_previo": 15,
+  "k": 16,
+  "existe_regular_k": true,
+  "veredicto": "existe: la conjetura sobrevive aca",
+  "refuta": false,
+  "segundos": 148.6
+ },
+ {
+  "m": 32,
+  "d_huesped": 12,
+  "F_previo": 15,
+  "k": 16,
+  "existe_regular_k": false,
+  "veredicto": "NO EXISTE (certificado): REFUTA F >= floor(m/2)",
+  "refuta": true,
+  "segundos": 176.1
  }
 ]

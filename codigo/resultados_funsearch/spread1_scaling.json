@@ -46,5 +46,53 @@
   "F_lb_sobre_dostercios": 1.362840444624105,
   "presupuesto_agotado": false,
   "segundos": 1191.2
+ },
+ {
+  "m": 48,
+  "d": 16,
+  "b": 34,
+  "F_lb": 18,
+  "grado": 5,
+  "F_lb_sobre_m": 0.375,
+  "F_lb_sobre_raiz": 2.598076211353316,
+  "F_lb_sobre_dostercios": 1.362840444624105,
+  "presupuesto_agotado": false,
+  "segundos": 1146.4
+ },
+ {
+  "m": 48,
+  "d": 16,
+  "b": 24,
+  "F_lb": 20,
+  "grado": 6,
+  "F_lb_sobre_m": 0.4166666666666667,
+  "F_lb_sobre_raiz": 2.886751345948129,
+  "F_lb_sobre_dostercios": 1.51426716069345,
+  "presupuesto_agotado": false,
+  "segundos": 1238.9
+ },
+ {
+  "m": 48,
+  "d": 22,
+  "b": 30,
+  "F_lb": 18,
+  "grado": 8,
+  "F_lb_sobre_m": 0.375,
+  "F_lb_sobre_raiz": 2.598076211353316,
+  "F_lb_sobre_dostercios": 1.362840444624105,
+  "presupuesto_agotado": false,
+  "segundos": 1687.5
+ },
+ {
+  "m": 48,
+  "d": 22,
+  "b": 2,
+  "F_lb": 16,
+  "grado": 6,
+  "F_lb_sobre_m": 0.3333333333333333,
+  "F_lb_sobre_raiz": 2.3094010767585034,
+  "F_lb_sobre_dostercios": 1.21141372855476,
+  "presupuesto_agotado": false,
+  "segundos": 1700.5
  }
 ]

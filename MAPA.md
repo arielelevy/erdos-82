@@ -61,7 +61,8 @@ contra `log₂n` de 4.3 y 4.7). Con `ρ = O(1)` la ruta es un **retroceso neto**
 `f = ω(log²n)`, más fuerte que #82 y sobre una subclase.
 
 **Lo único con margen medido: `(BOOT′)`** — `F ≥ 4.26√m` en la ventana estrecha (§4, §4sexies). La
-serie que lo decide va a favor: `F/√m` = 2.24, 2.45, 2.65, ~2.6, ~2.8, **3.03** para `m = 20…48`.
+serie que lo decide es **`F/m^{2/3}`** (no `F/√m`, ver §5): plana en **1.36–1.53** para `m = 20…48`,
+o sea `F ≈ 1.4·m^{2/3}`, la escala de Krivelevich–Sudakov–Wormald. Signo correcto, umbral `m ≈ 790`.
 
 **`N_{≥7} ≥ 31`: cerrado como vía.** Es el método propio de Dyson–McKay (49 M testigos en `k=6`,
 174 M en `k=7`) y la probabilidad de éxito por testigo es `10^{-17}`–`10^{-25}`, así que necesita
@@ -690,15 +691,23 @@ sobre el mínimo global, y `(BOOT′)` la vuelve explícita: **`F ≥ 4.26√m` 
 cualquier constante por encima de la de Dyson–McKay. Y la medición está a favor:
 
 ```
-m           20    24    28    32       36       48
-F         =10   =12   =14   ≤15    ≤17      ≥21
-F/√m      2.24  2.45  2.65  ~2.6   ~2.8     3.03      ← CRECE
-F/m^{2/3} 1.36  1.44  1.53  ~1.5   ~1.5     1.59      ← crece despacio
-F/m       0.50  0.50  0.50  ~0.45  ~0.44    0.44      ← baja despacio
+m              20    24    28    32*   36*   48*     (* = cota inferior verificada, no exacto)
+min sobre d    10    12    14    14    14    18
+F/m           0.50  0.50  0.50  0.44  0.39  0.375    ← baja despacio
+F/√m          2.24  2.45  2.65  2.47  2.33  2.60     ← NO informa en este rango
+F/m^{2/3}     1.36  1.44  1.53  1.50  1.46  1.36     ← PLANO: el invariante
 ```
 
-**`F/√m` crece monótonamente y va por 3.03 contra el objetivo 4.26.** Ésa es la única serie del
-proyecto que apunta en la dirección que hace falta, y decide si la ventana estrecha tiene margen.
+⚠ **Dos errores de dirección que cometí y hay que no repetir.** (i) Tomar el **mínimo sobre `d`**, no
+una muestra favorable: `(BOOT′)` pide la cota en **todo** grafo de la clase, y una muestra con `d=11`
+daba 3.03 mientras el régimen denso (`d=16,22`) da 2.60. (ii) `F/√m` **no informa** acá: a `m ≤ 113`
+el objetivo `4.26√m` **excede** `0.4m`, así que la comparación con `√m` es estructuralmente imposible
+en el rango computable.
+
+**El invariante es `F/m^{2/3}`, plano en 1.36–1.53**, o sea `F ≈ 1.4·m^{2/3}` — la escala de
+Krivelevich–Sudakov–Wormald. Con eso `(BOOT′)` se cumple recién desde `m ≈ 790` (`1.4·m^{1/6} > 4.26`):
+lejos de lo computable, pero con el signo correcto. Lo que decide es si ese cociente **se mantiene**
+o decae hacia `4.26·m^{-1/6}`.
 Instrumento: `spread1_scaling.py` (dirección barata, cotas inferiores verificadas, llega a `m=128`).
 
 ### Orden de trabajo

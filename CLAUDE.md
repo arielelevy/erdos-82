@@ -33,8 +33,9 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 - **Rama 9 (Motzkin–Straus)**: la condición KKT sobre el soporte **es** la regularidad inducida, y es el
   único mecanismo que evade la barrera de formas. Toda la dificultad queda en **redondear** un
   autovector local no negativo a uno 0/1.
-- **`F/√m` crece** en spread 1: 2.24, 2.45, 2.65, ~2.6, ~2.8, 3.03 para `m = 20…48`, contra el objetivo
-  4.26 de `(BOOT′)`. Es la única serie que apunta a favor.
+- **`F/m^{2/3}` plano en 1.36–1.53** en spread 1 (`m = 20…48`, mínimo sobre `d`), o sea
+  `F ≈ 1.4·m^{2/3}`. ⚠ `F/√m` **no informa**: a `m ≤ 113` el objetivo `4.26√m` excede `0.4m`.
+  Y siempre tomar el **mínimo sobre `d`**: una muestra favorable daba 3.03 y el régimen denso 2.60.
 - Refutados con certificado: `F ≥ ⌊m/2⌋` para spread 1 (m=32 y 36) y `(H)`.
 
 ## Estado en diez líneas

@@ -22,3 +22,19 @@ m=48: sqrt(m)=6.9  m^(2/3)=13.2  0.4m=19.2  2log2m=11.2   d en [11, 16, 22]
       greedy: mejor 8 en d=0; ventana d<=17; d estimado=5
       ILP d=5: regular de tamano 14  (piso 0)
       ILP d=5: regular de tamano 18  (piso 0)
+  m=48 d=16 b=34: F >= 18 (grado 5)   F/m=0.375  F/sqrt(m)=2.60  F/m^(2/3)=1.36  [1146.4s]
+      greedy: mejor 10 en d=0; ventana d<=17; d estimado=5
+      ILP d=5: regular de tamano 16  (piso 0)
+      ILP d=6: regular de tamano 20  (piso 0)
+  m=48 d=16 b=24: F >= 20 (grado 6)   F/m=0.417  F/sqrt(m)=2.89  F/m^(2/3)=1.51  [1238.9s]
+      greedy: mejor 6 en d=0; ventana d<=23; d estimado=6
+      ILP d=6: regular de tamano 16  (piso 0)
+      ILP d=8: regular de tamano 18  (piso 0)
+  m=48 d=22 b=30: F >= 18 (grado 8)   F/m=0.375  F/sqrt(m)=2.60  F/m^(2/3)=1.36  [1687.5s]
+      greedy: mejor 6 en d=1; ventana d<=23; d estimado=6
+      ILP d=6: regular de tamano 15  (piso 0)
+      ILP d=6: regular de tamano 16  (piso 0)
+  m=48 d=22 b=2: F >= 16 (grado 6)   F/m=0.333  F/sqrt(m)=2.31  F/m^(2/3)=1.21  [1700.5s]
+      greedy: mejor 6 en d=0; ventana d<=23; d estimado=6
+      ILP d=6: regular de tamano 15  (piso 0)
+      ILP d=6: regular de tamano 16  (piso 0)

@@ -1,0 +1,6 @@
+
+m=48: WLOG d+1 <= (m-1)/2, o sea d <= 22. referencias: m/2=24.0  m^(2/3)=13.2  2log2m=11.2
+  d=  2 b= 10 F= 37 cert  F/m=0.771
+  d=  2 b= 30 F= 35 cert  F/m=0.729
+  d=  2 b= 42 F= 33 cert  F/m=0.688
+  d=  2: mejor F certificado = 33  (floor(m/2)=24)

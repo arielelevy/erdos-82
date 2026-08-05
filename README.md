@@ -753,8 +753,9 @@ objetivo nuevo. ⚠ No puede ser local: el testigo borra la mitad de la vecindad
 >   `deg_S(v) = 7` es **vacío** (ILP óptimo certificado), mientras tres instancias hermanas del mismo
 >   orden admiten `|S| = 16, 16, 18`.
 >
-> Lo que **sobrevive** es la serie que decide `(BOOT′)`, y va a favor: `F/√m` = 2.24, 2.45, 2.65,
-> ~2.6, ~2.8, **3.03** para `m = 20…48`, contra el objetivo 4.26. Ver 15.5bis.
+> Lo que **sobrevive** es la serie que decide `(BOOT′)`: ver 15.5bis. Ojo que el cociente correcto
+> es `F/m^{2/3}` y no `F/√m` — a `m ≤ 113` el objetivo `4.26√m` está **por encima** de `0.4m`, así
+> que en el rango computable la comparación con `√m` es estructuralmente imposible.
 
 Código: `spread1_certified.py`, `spread1_mechanism.py`, `half_witness_scan.py`, `refute_half.py`,
 `half_degree_set.py`, `spread1_scaling.py`.
@@ -770,10 +771,21 @@ punto 5 (`N_{≥7} ≥ 31`) resultó ser el método propio de DM y necesita ≫1
 que lo decide, con `F` exacto certificado hasta `m=28` y cotas inferiores verificadas arriba:
 
 ```
-m           20    24    28    32       36       48
-F/√m      2.24  2.45  2.65  ~2.6   ~2.8     3.03      ← CRECE, objetivo 4.26
-F/m       0.50  0.50  0.50  ~0.45  ~0.44    0.44
+m              20    24    28    32*   36*   48*      (* = cota inferior verificada, no exacto)
+min sobre d    10    12    14    14    14    18
+F/m           0.50  0.50  0.50  0.44  0.39  0.375     ← baja despacio
+F/√m          2.24  2.45  2.65  2.47  2.33  2.60      ← NO informa (ver abajo)
+F/m^{2/3}     1.36  1.44  1.53  1.50  1.46  1.36      ← PLANO: la serie que importa
 ```
+
+⚠ **Dos advertencias de dirección, las dos aprendidas por error propio.** (i) Hay que tomar el
+**mínimo sobre `d`**, no un caso favorable: `(BOOT′)` pide la cota en **todo** grafo de la clase, y
+una muestra con `d=11` daba 3.03 mientras el régimen denso (`d=16,22`) da 2.60. (ii) `F/√m` no es el
+cociente correcto en este rango: a `m ≤ 113` el objetivo `4.26√m` **excede** `0.4m`, así que la
+comparación es imposible estructuralmente. **El invariante es `F/m^{2/3}`**, plano en 1.36–1.53, o
+sea `F ≈ 1.4·m^{2/3}` — exactamente la escala de Krivelevich–Sudakov–Wormald. Con eso `(BOOT′)` se
+cumple recién a partir de `m ≈ 790` (`1.4·m^{1/6} > 4.26`): lejos de lo computable, pero con el signo
+correcto.
 
 1. **Cerrar la serie `F/√m`** hasta `m = 128` *(en curso, `spread1_scaling.py`)*. Si sigue
    creciendo, `(BOOT′)` pasa a plausible con margen medido; si se aplana en `~4.26`, la ruta muere.

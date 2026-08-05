@@ -3,3 +3,26 @@ n=16 modo=casi_regular q=0: minimizar F con F exacto certificado por factibilida
   reinicio 0: arranque F=10 F/n=0.625
     paso 4: F=9 F/n=0.562 [filtrados 4 descartes 0]
     paso 41: F=8 F/n=0.500 [filtrados 40 descartes 0]
+  reinicio 0 cerrado: F=8 gcd=1 gcd>=F/2=False
+  reinicio 1: arranque F=8 F/n=0.500
+  reinicio 1 cerrado: F=8 gcd=1 gcd>=F/2=False
+  reinicio 2: arranque F=12 F/n=0.750
+    paso 0: F=11 F/n=0.688 [filtrados 0 descartes 0]
+    paso 4: F=10 F/n=0.625 [filtrados 3 descartes 0]
+    paso 13: F=9 F/n=0.562 [filtrados 11 descartes 0]
+    paso 27: F=8 F/n=0.500 [filtrados 24 descartes 0]
+  reinicio 2 cerrado: F=8 gcd=1 gcd>=F/2=False
+  reinicio 3: arranque F=10 F/n=0.625
+    paso 4: F=9 F/n=0.562 [filtrados 4 descartes 0]
+    paso 13: F=8 F/n=0.500 [filtrados 12 descartes 0]
+  reinicio 3 cerrado: F=8 gcd=1 gcd>=F/2=False
+  reinicio 4: arranque F=11 F/n=0.688
+    paso 1: F=9 F/n=0.562 [filtrados 1 descartes 0]
+    paso 32: F=8 F/n=0.500 [filtrados 31 descartes 0]
+  reinicio 4 cerrado: F=8 gcd=1 gcd>=F/2=False
+  reinicio 5: arranque F=10 F/n=0.625
+    paso 0: F=8 F/n=0.500 [filtrados 0 descartes 0]
+  reinicio 5 cerrado: F=8 gcd=1 gcd>=F/2=False
+
+n=16 modo=casi_regular q=0: mejor F=8 F/n=0.500 gcd=1
+guardado en resultados_funsearch/boot_n16_c1p2_sem.json

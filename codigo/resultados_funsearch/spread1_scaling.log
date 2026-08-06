@@ -44,3 +44,51 @@ m=64: sqrt(m)=8.0  m^(2/3)=16.0  0.4m=25.6  2log2m=12.0   d en [15, 22, 30]
       greedy: mejor 11 en d=0; ventana d<=16; d estimado=4
       ILP d=4: regular de tamano 20  (piso 0)
       ILP d=4: regular de tamano 21  (piso 0)
+  m=64 d=15 b=10: F >= 21 (grado 4)   F/m=0.328  F/sqrt(m)=2.62  F/m^(2/3)=1.31  [1442.2s]
+      greedy: mejor 11 en d=0; ventana d<=16; d estimado=4
+      ILP d=4: regular de tamano 22  (piso 0)
+  m=64 d=15 b=2: F >= 22 (grado 4)   F/m=0.344  F/sqrt(m)=2.75  F/m^(2/3)=1.38  [1321.8s]
+      greedy: mejor 12 en d=0; ventana d<=16; d estimado=4
+      ILP d=4: regular de tamano 20  (piso 0)
+      ILP d=4: regular de tamano 21  (piso 0)
+      ILP d=5: regular de tamano 22  (piso 0)
+  m=64 d=15 b=46: F >= 22 (grado 5)   F/m=0.344  F/sqrt(m)=2.75  F/m^(2/3)=1.38  [1433.9s]
+      greedy: mejor 8 en d=1; ventana d<=23; d estimado=6
+      ILP d=6: regular de tamano 17  (piso 0)
+      ILP d=6: regular de tamano 18  (piso 0)
+      presupuesto de 1800.0s agotado; quedaron d sin barrer (la cota inferior sigue siendo valida, solo mas floja)
+  m=64 d=22 b=28: F >= 18 (grado 6)   F/m=0.281  F/sqrt(m)=2.25  F/m^(2/3)=1.13  [1853.6s]
+      greedy: mejor 8 en d=0; ventana d<=23; d estimado=6
+      ILP d=6: regular de tamano 18  (piso 0)
+      presupuesto de 1800.0s agotado; quedaron d sin barrer (la cota inferior sigue siendo valida, solo mas floja)
+  m=64 d=22 b=4: F >= 18 (grado 6)   F/m=0.281  F/sqrt(m)=2.25  F/m^(2/3)=1.13  [1802.2s]
+      greedy: mejor 10 en d=0; ventana d<=23; d estimado=6
+      ILP d=5: regular de tamano 16  (piso 0)
+      presupuesto de 1800.0s agotado; quedaron d sin barrer (la cota inferior sigue siendo valida, solo mas floja)
+  m=64 d=22 b=42: F >= 16 (grado 5)   F/m=0.250  F/sqrt(m)=2.00  F/m^(2/3)=1.00  [1853.3s]
+      greedy: mejor 7 en d=0; ventana d<=31; d estimado=8
+      ILP d=7: regular de tamano 16  (piso 0)
+      ILP d=7: regular de tamano 18  (piso 0)
+      presupuesto de 1800.0s agotado; quedaron d sin barrer (la cota inferior sigue siendo valida, solo mas floja)
+  m=64 d=30 b=58: F >= 18 (grado 7)   F/m=0.281  F/sqrt(m)=2.25  F/m^(2/3)=1.13  [1851.5s]
+      greedy: mejor 7 en d=0; ventana d<=31; d estimado=8
+      ILP d=6: regular de tamano 16  (piso 0)
+      ILP d=6: regular de tamano 17  (piso 0)
+      presupuesto de 1800.0s agotado; quedaron d sin barrer (la cota inferior sigue siendo valida, solo mas floja)
+  m=64 d=30 b=42: F >= 17 (grado 6)   F/m=0.266  F/sqrt(m)=2.12  F/m^(2/3)=1.06  [1848.1s]
+      greedy: mejor 7 en d=0; ventana d<=31; d estimado=8
+      ILP d=7: regular de tamano 16  (piso 0)
+      presupuesto de 1800.0s agotado; quedaron d sin barrer (la cota inferior sigue siendo valida, solo mas floja)
+  m=64 d=30 b=40: F >= 16 (grado 7)   F/m=0.250  F/sqrt(m)=2.00  F/m^(2/3)=1.00  [1853.1s]
+
+m=96: sqrt(m)=9.8  m^(2/3)=21.0  0.4m=38.4  2log2m=13.2   d en [23, 34, 46]
+      greedy: mejor 12 en d=0; ventana d<=24; d estimado=5
+      ILP d=4: regular de tamano 23  (piso 0)
+      presupuesto de 1800.0s agotado; quedaron d sin barrer (la cota inferior sigue siendo valida, solo mas floja)
+  m=96 d=23 b=72: F >= 23 (grado 4)   F/m=0.240  F/sqrt(m)=2.35  F/m^(2/3)=1.10  [1812.9s]
+      greedy: mejor 13 en d=0; ventana d<=24; d estimado=5
+      ILP d=5: regular de tamano 16  (piso 0)
+      ILP d=5: regular de tamano 22  (piso 0)
+      presupuesto de 1800.0s agotado; quedaron d sin barrer (la cota inferior sigue siendo valida, solo mas floja)
+  m=96 d=23 b=48: F >= 22 (grado 5)   F/m=0.229  F/sqrt(m)=2.25  F/m^(2/3)=1.05  [1837.0s]
+      greedy: mejor 13 en d=0; ventana d<=24; d estimado=5

@@ -1,3 +1,16 @@
 n=28 modo=libre q=0: minimizar F con F exacto certificado por factibilidad
   reinicio 0: arranque F=11 F/n=0.393
     paso 20: F=10 F/n=0.357 [filtrados 20 descartes 0]
+  reinicio 0 cerrado: F=10 gcd=1 gcd>=F/2=False
+  reinicio 1: arranque F=11 F/n=0.393
+    paso 252: F=10 F/n=0.357 [filtrados 252 descartes 0]
+  reinicio 1 cerrado: F=10 gcd=1 gcd>=F/2=False
+  reinicio 2: arranque F=11 F/n=0.393
+    paso 523: F=10 F/n=0.357 [filtrados 523 descartes 0]
+  reinicio 2 cerrado: F=10 gcd=1 gcd>=F/2=False
+  reinicio 3: arranque F=11 F/n=0.393
+    paso 203: F=10 F/n=0.357 [filtrados 203 descartes 0]
+  reinicio 3 cerrado: F=10 gcd=1 gcd>=F/2=False
+  reinicio 4: arranque F=12 F/n=0.429
+    paso 19: F=11 F/n=0.393 [filtrados 19 descartes 0]
+    paso 535: F=10 F/n=0.357 [filtrados 534 descartes 0]

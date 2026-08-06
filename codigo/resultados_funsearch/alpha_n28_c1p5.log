@@ -5,3 +5,30 @@ n=28 modo=casi_regular q=0: minimizar F con F exacto certificado por factibilida
     paso 7: F=15 F/n=0.536 [filtrados 5 descartes 0]
     paso 9: F=14 F/n=0.500 [filtrados 6 descartes 0]
     paso 44: F=12 F/n=0.429 [filtrados 40 descartes 0]
+  reinicio 0 cerrado: F=12 gcd=1 gcd>=F/2=False
+  reinicio 1: arranque F=15 F/n=0.536
+    paso 2: F=12 F/n=0.429 [filtrados 2 descartes 0]
+    paso 1947: F=11 F/n=0.393 [filtrados 1946 descartes 0]
+  reinicio 1 cerrado: F=11 gcd=1 gcd>=F/2=False
+  reinicio 2: arranque F=18 F/n=0.643
+    paso 0: F=17 F/n=0.607 [filtrados 0 descartes 0]
+    paso 3: F=16 F/n=0.571 [filtrados 2 descartes 0]
+    paso 36: F=14 F/n=0.500 [filtrados 34 descartes 0]
+    paso 69: F=13 F/n=0.464 [filtrados 66 descartes 0]
+    paso 85: F=12 F/n=0.429 [filtrados 81 descartes 0]
+    paso 161: F=11 F/n=0.393 [filtrados 156 descartes 0]
+  reinicio 2 cerrado: F=11 gcd=1 gcd>=F/2=False
+  reinicio 3: arranque F=16 F/n=0.571
+    paso 1: F=15 F/n=0.536 [filtrados 1 descartes 0]
+    paso 4: F=14 F/n=0.500 [filtrados 3 descartes 0]
+    paso 10: F=13 F/n=0.464 [filtrados 8 descartes 0]
+    paso 34: F=12 F/n=0.429 [filtrados 31 descartes 0]
+    paso 1140: F=11 F/n=0.393 [filtrados 1136 descartes 0]
+  reinicio 3 cerrado: F=11 gcd=1 gcd>=F/2=False
+  reinicio 4: arranque F=17 F/n=0.607
+    paso 0: F=16 F/n=0.571 [filtrados 0 descartes 0]
+    paso 5: F=15 F/n=0.536 [filtrados 4 descartes 0]
+    paso 14: F=14 F/n=0.500 [filtrados 12 descartes 0]
+    paso 69: F=13 F/n=0.464 [filtrados 66 descartes 0]
+    paso 82: F=12 F/n=0.429 [filtrados 78 descartes 0]
+    paso 193: F=11 F/n=0.393 [filtrados 188 descartes 0]

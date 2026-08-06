@@ -214,5 +214,29 @@
   "F_lb_sobre_dostercios": 1.0000000000000002,
   "presupuesto_agotado": true,
   "segundos": 1853.1
+ },
+ {
+  "m": 96,
+  "d": 23,
+  "b": 72,
+  "F_lb": 23,
+  "grado": 4,
+  "F_lb_sobre_m": 0.23958333333333334,
+  "F_lb_sobre_raiz": 2.3474276701672125,
+  "F_lb_sobre_dostercios": 1.0970178157802766,
+  "presupuesto_agotado": true,
+  "segundos": 1812.9
+ },
+ {
+  "m": 96,
+  "d": 23,
+  "b": 48,
+  "F_lb": 22,
+  "grado": 5,
+  "F_lb_sobre_m": 0.22916666666666666,
+  "F_lb_sobre_raiz": 2.2453655975512468,
+  "F_lb_sobre_dostercios": 1.049321389007221,
+  "presupuesto_agotado": true,
+  "segundos": 1837.0
  }
 ]

@@ -684,6 +684,45 @@ estaba medido y registrado en el catálogo de 13.
 el cubrimiento del Lema 2.3; y **(H) quedó refutada con certificado** (§4ter). Conservado arriba para
 trazabilidad.
 
+### ▶ ARRANCAR ACÁ LA PRÓXIMA
+
+**Un solo comando, y decide la rama principal.** Gurobi ya está instalado y **validado 10/10** contra
+HiGHS (`validar_gurobi.py`: valor exacto de `F` y las dos refutaciones, índice por índice). Lo que
+falta es el valor **exacto** de `F` en el régimen denso de `m = 48` y `m = 64`:
+
+```bash
+cd codigo
+python spread1_certified.py --ns 48 --muestras 3 --ilp-time 300 --presupuesto 14400 \
+       --out resultados_funsearch/spread1_exact48_gurobi.json
+# antes: cambiar el import de certified_F a exact_F_gurobi (indicadoras, no big-M)
+```
+
+**Por qué decide.** La serie del invariante, con `m = 48` y `m = 64` ya completos (9 muestras cada
+uno, mínimo sobre `d`):
+
+```
+m       min F   F/m     F/m^{2/3}    por d en m=64
+28      14      0.500   1.52
+32      14      0.438   1.39
+36      14      0.389   1.28
+48      16      0.333   1.21         (11→20, 16→18, 22→16)
+64      16      0.250   1.00         (15→21, 22→16, 30→16)
+```
+
+`F/m^{2/3}` **cae**: 1.52 → 1.00. Si fuera real, `F` crecería más lento que `√m` y **`(BOOT′)` sería
+falsa** — la rama #1 muere. **Pero hay una señal fuerte de artefacto**: en el régimen denso `m=48` y
+`m=64` dan **exactamente 16** los dos. Que el valor quede clavado mientras el grafo crece 33 % es la
+firma de una búsqueda saturada, no de una `F` estancada. Son cotas **inferiores** y a `m` grande el
+ILP con 60 s por grado encuentra menos.
+
+⟹ **Si el exacto a `m=64` da 16, el decaimiento es real y la rama principal cae. Si da 20 o más, era
+debilidad de búsqueda y la serie se sostiene.** Es la única medición pendiente que mueve algo.
+
+⚠ Y no repetir esto: `spread1_scaling` con `--ns 96,128` fue cortado a propósito. Tres días y medio
+más de cotas inferiores **débiles** no resuelven la ambigüedad; a `m` mayor la búsqueda es más floja
+y el "decaimiento" se vería más pronunciado por puro artefacto. La dirección cara sobre `m` chico
+informa más que la barata sobre `m` grande.
+
 ### Inventario: 6 abiertas, 9 cerradas
 
 | # | abierta | calidad |

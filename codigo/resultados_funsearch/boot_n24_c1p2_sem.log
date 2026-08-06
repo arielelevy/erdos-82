@@ -2,3 +2,16 @@ n=24 modo=casi_regular q=0: minimizar F con F exacto certificado por factibilida
   reinicio 0: SEMBRADO desde rho2_n24_libre.json -> reparado, grados 14..16
   reinicio 0: arranque F=12 F/n=0.500
     paso 441: F=11 F/n=0.458 [filtrados 441 descartes 0]
+  reinicio 0 cerrado: F=11 gcd=1 gcd>=F/2=False
+  reinicio 1: arranque F=19 F/n=0.792
+    paso 0: F=18 F/n=0.750 [filtrados 0 descartes 0]
+    paso 3: F=17 F/n=0.708 [filtrados 2 descartes 0]
+    paso 4: F=16 F/n=0.667 [filtrados 2 descartes 0]
+    paso 7: F=15 F/n=0.625 [filtrados 4 descartes 0]
+    paso 8: F=14 F/n=0.583 [filtrados 4 descartes 0]
+    paso 13: F=13 F/n=0.542 [filtrados 8 descartes 0]
+    paso 16: F=12 F/n=0.500 [filtrados 10 descartes 0]
+    paso 321: F=11 F/n=0.458 [filtrados 314 descartes 0]
+  reinicio 1 cerrado: F=11 gcd=1 gcd>=F/2=False
+  reinicio 2: arranque F=12 F/n=0.500
+    paso 178: F=11 F/n=0.458 [filtrados 178 descartes 0]

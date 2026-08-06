@@ -21,6 +21,18 @@ siendo la trivial de Ramsey `f ≥ ½log₂n`. Es **#82**, no #81.
 
 Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 
+## ▶ Retomar acá
+
+**Una sola medición pendiente, y decide la rama principal**: el valor **exacto** de `F` en el
+régimen denso de `m = 48` y `m = 64`, con Gurobi (ya instalado y **validado 10/10** contra HiGHS).
+Comando y razonamiento completo en `MAPA.md` §5, primer bloque. En una línea: la serie
+`F/m^{2/3}` cae de 1.52 a 1.00 entre `m=28` y `m=64`, lo que mataría `(BOOT′)` — pero el régimen
+denso da **exactamente 16** en `m=48` y en `m=64`, que es firma de búsqueda saturada y no de `F`
+estancada. El exacto lo desempata.
+
+No relanzar `spread1_scaling --ns 96,128`: se cortó a propósito. Más cotas inferiores **débiles** a
+`m` grande no resuelven la ambigüedad y exagerarían el decaimiento por artefacto.
+
 ## Lo más nuevo (2026-08-05)
 
 - **La regularidad es UNA ecuación**: `G[S]` regular ⟺ `|S|·Σdeg_S² = (Σdeg_S)²`, o sea Cauchy–Schwarz

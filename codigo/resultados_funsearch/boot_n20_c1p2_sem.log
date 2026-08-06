@@ -9,3 +9,22 @@ n=20 modo=casi_regular q=0: minimizar F con F exacto certificado por factibilida
     paso 1: F=12 F/n=0.600 [filtrados 1 descartes 0]
     paso 2: F=11 F/n=0.550 [filtrados 1 descartes 0]
     paso 26: F=10 F/n=0.500 [filtrados 24 descartes 0]
+    paso 436: F=9 F/n=0.450 [filtrados 433 descartes 0]
+  reinicio 1 cerrado: F=9 gcd=1 gcd>=F/2=False
+  reinicio 2: arranque F=10 F/n=0.500
+    paso 3474: F=9 F/n=0.450 [filtrados 3474 descartes 0]
+  reinicio 2 cerrado: F=9 gcd=1 gcd>=F/2=False
+  reinicio 3: arranque F=12 F/n=0.600
+    paso 0: F=10 F/n=0.500 [filtrados 0 descartes 0]
+    paso 1012: F=9 F/n=0.450 [filtrados 1011 descartes 0]
+  reinicio 3 cerrado: F=9 gcd=1 gcd>=F/2=False
+  reinicio 4: arranque F=11 F/n=0.550
+    paso 64: F=10 F/n=0.500 [filtrados 64 descartes 0]
+  reinicio 4 cerrado: F=10 gcd=1 gcd>=F/2=False
+  reinicio 5: arranque F=11 F/n=0.550
+    paso 0: F=10 F/n=0.500 [filtrados 0 descartes 0]
+    paso 1126: F=9 F/n=0.450 [filtrados 1125 descartes 0]
+  reinicio 5 cerrado: F=9 gcd=1 gcd>=F/2=False
+
+n=20 modo=casi_regular q=0: mejor F=9 F/n=0.450 gcd=1
+guardado en resultados_funsearch/boot_n20_c1p2_sem.json

@@ -1,0 +1,4 @@
+A) VALOR EXACTO DE F: Gurobi+indicadoras contra HiGHS+bigM (instancias ya certificadas)
+   m   d  F HiGHS  F Gurobi  cert   t HiGHS  t Gurobi  speedup  veredicto
+  20   8       12        12  True       3.0       0.7      4.0x  OK
+  20   8       12        12  True       2.7       0.9      3.1x  OK

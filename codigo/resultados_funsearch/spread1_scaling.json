@@ -106,5 +106,113 @@
   "F_lb_sobre_dostercios": 1.21141372855476,
   "presupuesto_agotado": false,
   "segundos": 1727.6
+ },
+ {
+  "m": 64,
+  "d": 15,
+  "b": 10,
+  "F_lb": 21,
+  "grado": 4,
+  "F_lb_sobre_m": 0.328125,
+  "F_lb_sobre_raiz": 2.625,
+  "F_lb_sobre_dostercios": 1.3125000000000002,
+  "presupuesto_agotado": false,
+  "segundos": 1442.2
+ },
+ {
+  "m": 64,
+  "d": 15,
+  "b": 2,
+  "F_lb": 22,
+  "grado": 4,
+  "F_lb_sobre_m": 0.34375,
+  "F_lb_sobre_raiz": 2.75,
+  "F_lb_sobre_dostercios": 1.3750000000000002,
+  "presupuesto_agotado": false,
+  "segundos": 1321.8
+ },
+ {
+  "m": 64,
+  "d": 15,
+  "b": 46,
+  "F_lb": 22,
+  "grado": 5,
+  "F_lb_sobre_m": 0.34375,
+  "F_lb_sobre_raiz": 2.75,
+  "F_lb_sobre_dostercios": 1.3750000000000002,
+  "presupuesto_agotado": false,
+  "segundos": 1433.9
+ },
+ {
+  "m": 64,
+  "d": 22,
+  "b": 28,
+  "F_lb": 18,
+  "grado": 6,
+  "F_lb_sobre_m": 0.28125,
+  "F_lb_sobre_raiz": 2.25,
+  "F_lb_sobre_dostercios": 1.1250000000000002,
+  "presupuesto_agotado": true,
+  "segundos": 1853.6
+ },
+ {
+  "m": 64,
+  "d": 22,
+  "b": 4,
+  "F_lb": 18,
+  "grado": 6,
+  "F_lb_sobre_m": 0.28125,
+  "F_lb_sobre_raiz": 2.25,
+  "F_lb_sobre_dostercios": 1.1250000000000002,
+  "presupuesto_agotado": true,
+  "segundos": 1802.2
+ },
+ {
+  "m": 64,
+  "d": 22,
+  "b": 42,
+  "F_lb": 16,
+  "grado": 5,
+  "F_lb_sobre_m": 0.25,
+  "F_lb_sobre_raiz": 2.0,
+  "F_lb_sobre_dostercios": 1.0000000000000002,
+  "presupuesto_agotado": true,
+  "segundos": 1853.3
+ },
+ {
+  "m": 64,
+  "d": 30,
+  "b": 58,
+  "F_lb": 18,
+  "grado": 7,
+  "F_lb_sobre_m": 0.28125,
+  "F_lb_sobre_raiz": 2.25,
+  "F_lb_sobre_dostercios": 1.1250000000000002,
+  "presupuesto_agotado": true,
+  "segundos": 1851.5
+ },
+ {
+  "m": 64,
+  "d": 30,
+  "b": 42,
+  "F_lb": 17,
+  "grado": 6,
+  "F_lb_sobre_m": 0.265625,
+  "F_lb_sobre_raiz": 2.125,
+  "F_lb_sobre_dostercios": 1.0625000000000002,
+  "presupuesto_agotado": true,
+  "segundos": 1848.1
+ },
+ {
+  "m": 64,
+  "d": 30,
+  "b": 40,
+  "F_lb": 16,
+  "grado": 7,
+  "F_lb_sobre_m": 0.25,
+  "F_lb_sobre_raiz": 2.0,
+  "F_lb_sobre_dostercios": 1.0000000000000002,
+  "presupuesto_agotado": true,
+  "segundos": 1853.1
  }
 ]

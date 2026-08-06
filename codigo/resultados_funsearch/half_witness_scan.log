@@ -78,3 +78,108 @@ m=80: objetivo floor(m/2)=40   (m^(2/3)=18.6, 2log2m=12.6); d hasta 38
   d= 36 b= 58 greedy=  8 -> no hallado (indeciso)  [640.3s]   <-- CANDIDATO, certificar
   d= 36 b= 66 greedy=  6 -> no hallado (indeciso)  [642.5s]   <-- CANDIDATO, certificar
   d= 37 b= 60 greedy=  6 -> no hallado (indeciso)  [648.0s]   <-- CANDIDATO, certificar
+  d= 37 b= 60 greedy=  7 -> no hallado (indeciso)  [653.8s]   <-- CANDIDATO, certificar
+  d= 37 b= 38 greedy=  7 -> no hallado (indeciso)  [639.6s]   <-- CANDIDATO, certificar
+  d= 38 b= 70 greedy=  7 -> no hallado (indeciso)  [649.5s]   <-- CANDIDATO, certificar
+  d= 38 b= 48 greedy=  8 -> no hallado (indeciso)  [648.7s]   <-- CANDIDATO, certificar
+  d= 38 b= 42 greedy=  7 -> no hallado (indeciso)  [655.0s]   <-- CANDIDATO, certificar
+
+m=96: objetivo floor(m/2)=48   (m^(2/3)=21.0, 2log2m=13.2); d hasta 46
+  d= 11 b= 82 greedy= 21 -> no hallado (indeciso)  [230.6s]   <-- CANDIDATO, certificar
+  d= 11 b= 92 greedy= 19 -> no hallado (indeciso)  [243.0s]   <-- CANDIDATO, certificar
+  d= 11 b= 50 greedy= 21 -> no hallado (indeciso)  [216.0s]   <-- CANDIDATO, certificar
+  d= 23 b= 30 greedy= 13 -> no hallado (indeciso)  [490.0s]   <-- CANDIDATO, certificar
+  d= 23 b= 92 greedy= 14 -> no hallado (indeciso)  [467.9s]   <-- CANDIDATO, certificar
+  d= 23 b= 22 greedy= 13 -> no hallado (indeciso)  [485.1s]   <-- CANDIDATO, certificar
+  d= 44 b= 48 greedy=  8 -> no hallado (indeciso)  [882.8s]   <-- CANDIDATO, certificar
+  d= 44 b= 28 greedy=  7 -> no hallado (indeciso)  [849.3s]   <-- CANDIDATO, certificar
+  d= 44 b= 22 greedy=  6 -> no hallado (indeciso)  [847.7s]   <-- CANDIDATO, certificar
+  d= 45 b= 34 greedy=  6 -> no hallado (indeciso)  [851.4s]   <-- CANDIDATO, certificar
+  d= 45 b= 80 greedy=  7 -> no hallado (indeciso)  [856.1s]   <-- CANDIDATO, certificar
+  d= 45 b= 54 greedy=  7 -> no hallado (indeciso)  [842.3s]   <-- CANDIDATO, certificar
+  d= 46 b= 26 greedy=  7 -> no hallado (indeciso)  [842.1s]   <-- CANDIDATO, certificar
+  d= 46 b= 56 greedy=  8 -> no hallado (indeciso)  [834.7s]   <-- CANDIDATO, certificar
+  d= 46 b= 20 greedy=  7 -> no hallado (indeciso)  [837.1s]   <-- CANDIDATO, certificar
+
+testigos de tamano floor(m/2) hallados: 9/90
+  candidato: m=40 d=9 -> no hallado (indeciso)
+  candidato: m=40 d=16 -> no hallado (indeciso)
+  candidato: m=40 d=16 -> no hallado (indeciso)
+  candidato: m=40 d=16 -> no hallado (indeciso)
+  candidato: m=40 d=17 -> no hallado (indeciso)
+  candidato: m=40 d=17 -> no hallado (indeciso)
+  candidato: m=40 d=17 -> no hallado (indeciso)
+  candidato: m=40 d=18 -> no hallado (indeciso)
+  candidato: m=40 d=18 -> no hallado (indeciso)
+  candidato: m=40 d=18 -> no hallado (indeciso)
+  candidato: m=48 d=11 -> no hallado (indeciso)
+  candidato: m=48 d=11 -> no hallado (indeciso)
+  candidato: m=48 d=11 -> no hallado (indeciso)
+  candidato: m=48 d=20 -> no hallado (indeciso)
+  candidato: m=48 d=20 -> no hallado (indeciso)
+  candidato: m=48 d=20 -> no hallado (indeciso)
+  candidato: m=48 d=21 -> no hallado (indeciso)
+  candidato: m=48 d=21 -> no hallado (indeciso)
+  candidato: m=48 d=21 -> no hallado (indeciso)
+  candidato: m=48 d=22 -> no hallado (indeciso)
+  candidato: m=48 d=22 -> no hallado (indeciso)
+  candidato: m=48 d=22 -> no hallado (indeciso)
+  candidato: m=56 d=6 -> no hallado (indeciso)
+  candidato: m=56 d=6 -> no hallado (indeciso)
+  candidato: m=56 d=13 -> no hallado (indeciso)
+  candidato: m=56 d=13 -> no hallado (indeciso)
+  candidato: m=56 d=13 -> no hallado (indeciso)
+  candidato: m=56 d=24 -> no hallado (indeciso)
+  candidato: m=56 d=24 -> no hallado (indeciso)
+  candidato: m=56 d=24 -> no hallado (indeciso)
+  candidato: m=56 d=25 -> no hallado (indeciso)
+  candidato: m=56 d=25 -> no hallado (indeciso)
+  candidato: m=56 d=25 -> no hallado (indeciso)
+  candidato: m=56 d=26 -> no hallado (indeciso)
+  candidato: m=56 d=26 -> no hallado (indeciso)
+  candidato: m=56 d=26 -> no hallado (indeciso)
+  candidato: m=64 d=7 -> no hallado (indeciso)
+  candidato: m=64 d=7 -> no hallado (indeciso)
+  candidato: m=64 d=7 -> no hallado (indeciso)
+  candidato: m=64 d=15 -> no hallado (indeciso)
+  candidato: m=64 d=15 -> no hallado (indeciso)
+  candidato: m=64 d=15 -> no hallado (indeciso)
+  candidato: m=64 d=28 -> no hallado (indeciso)
+  candidato: m=64 d=28 -> no hallado (indeciso)
+  candidato: m=64 d=28 -> no hallado (indeciso)
+  candidato: m=64 d=29 -> no hallado (indeciso)
+  candidato: m=64 d=29 -> no hallado (indeciso)
+  candidato: m=64 d=29 -> no hallado (indeciso)
+  candidato: m=64 d=30 -> no hallado (indeciso)
+  candidato: m=64 d=30 -> no hallado (indeciso)
+  candidato: m=64 d=30 -> no hallado (indeciso)
+  candidato: m=80 d=9 -> no hallado (indeciso)
+  candidato: m=80 d=9 -> no hallado (indeciso)
+  candidato: m=80 d=9 -> no hallado (indeciso)
+  candidato: m=80 d=19 -> no hallado (indeciso)
+  candidato: m=80 d=19 -> no hallado (indeciso)
+  candidato: m=80 d=19 -> no hallado (indeciso)
+  candidato: m=80 d=36 -> no hallado (indeciso)
+  candidato: m=80 d=36 -> no hallado (indeciso)
+  candidato: m=80 d=36 -> no hallado (indeciso)
+  candidato: m=80 d=37 -> no hallado (indeciso)
+  candidato: m=80 d=37 -> no hallado (indeciso)
+  candidato: m=80 d=37 -> no hallado (indeciso)
+  candidato: m=80 d=38 -> no hallado (indeciso)
+  candidato: m=80 d=38 -> no hallado (indeciso)
+  candidato: m=80 d=38 -> no hallado (indeciso)
+  candidato: m=96 d=11 -> no hallado (indeciso)
+  candidato: m=96 d=11 -> no hallado (indeciso)
+  candidato: m=96 d=11 -> no hallado (indeciso)
+  candidato: m=96 d=23 -> no hallado (indeciso)
+  candidato: m=96 d=23 -> no hallado (indeciso)
+  candidato: m=96 d=23 -> no hallado (indeciso)
+  candidato: m=96 d=44 -> no hallado (indeciso)
+  candidato: m=96 d=44 -> no hallado (indeciso)
+  candidato: m=96 d=44 -> no hallado (indeciso)
+  candidato: m=96 d=45 -> no hallado (indeciso)
+  candidato: m=96 d=45 -> no hallado (indeciso)
+  candidato: m=96 d=45 -> no hallado (indeciso)
+  candidato: m=96 d=46 -> no hallado (indeciso)
+  candidato: m=96 d=46 -> no hallado (indeciso)
+  candidato: m=96 d=46 -> no hallado (indeciso)

@@ -93,6 +93,18 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 - Grafos casi-regulares son el **peor caso** del ILP de `F`. De ahí el rechazo por factibilidad.
 - `F` exacto barato: preguntar **"¿existe inducido `d`-regular de tamaño ≥ k?"** (`Σx ≥ k`) en vez
   de maximizar. Testigo ⟹ cota inferior; `Infeasible` ⟹ `F_d < k` probado. `exact_F_fast.py`.
+- **HiGHS se queda sin RAM antes que sin tiempo**: `MemoryError: bad allocation` a `m=48` en el
+  régimen denso con presupuesto de 4 h. El cuello de la dirección cara es **memoria**, no CPU, y
+  paralelizar no lo arregla.
+- **Gurobi con restricciones INDICADORAS** (`exact_F_gurobi.py`): `x_v = 1 ⟹ s == d` en vez de
+  big-M. No es "otro solver": es otra **formulación**, con relajación mucho más fuerte y árbol más
+  chico, que es justo lo que causaba el `MemoryError`. `pip install gurobipy` trae licencia para
+  2000 vars / 2000 restr. y nuestro modelo a `m=300` usa 300 y 601: **no hace falta licencia
+  académica**. Validado 10/10 contra HiGHS en valor exacto de `F`, **2.3×** más rápido.
+- ⚠ **Trampa al validar contra resultados guardados**: `refute_half` recorre las instancias
+  ordenadas por `F` y **se detiene en la primera que refuta**, así que su índice no es el 0. Comparar
+  siempre **índice por índice contra su JSON**, nunca asumir el veredicto. Asumirlo me produjo una
+  "discrepancia" entre Gurobi y HiGHS que no existía.
 
 ## Estructura
 

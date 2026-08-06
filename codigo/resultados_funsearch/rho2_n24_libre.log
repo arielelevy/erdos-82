@@ -1,3 +1,24 @@
 n=24 modo=libre q=0: minimizar F con F exacto certificado por factibilidad
   reinicio 0: arranque F=10 F/n=0.417
     paso 706: F=9 F/n=0.375 [filtrados 706 descartes 0]
+  reinicio 0 cerrado: F=9 gcd=1 gcd>=F/2=False
+  reinicio 1: arranque F=10 F/n=0.417
+    paso 205: F=9 F/n=0.375 [filtrados 205 descartes 0]
+  reinicio 1 cerrado: F=9 gcd=1 gcd>=F/2=False
+  reinicio 2: arranque F=10 F/n=0.417
+    paso 179: F=9 F/n=0.375 [filtrados 179 descartes 0]
+  reinicio 2 cerrado: F=9 gcd=1 gcd>=F/2=False
+  reinicio 3: arranque F=10 F/n=0.417
+    paso 293: F=9 F/n=0.375 [filtrados 293 descartes 0]
+  reinicio 3 cerrado: F=9 gcd=1 gcd>=F/2=False
+  reinicio 4: arranque F=13 F/n=0.542
+    paso 8: F=12 F/n=0.500 [filtrados 8 descartes 0]
+    paso 15: F=10 F/n=0.417 [filtrados 14 descartes 0]
+    paso 393: F=9 F/n=0.375 [filtrados 391 descartes 0]
+  reinicio 4 cerrado: F=9 gcd=1 gcd>=F/2=False
+  reinicio 5: arranque F=10 F/n=0.417
+    paso 398: F=9 F/n=0.375 [filtrados 398 descartes 0]
+  reinicio 5 cerrado: F=9 gcd=1 gcd>=F/2=False
+
+n=24 modo=libre q=0: mejor F=9 F/n=0.375 gcd=1
+guardado en resultados_funsearch/rho2_n24_libre.json

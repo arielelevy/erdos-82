@@ -3,3 +3,18 @@ n=24 modo=casi_regular q=0: minimizar F con F exacto certificado por factibilida
   reinicio 0: arranque F=13 F/n=0.542
     paso 2: F=12 F/n=0.500 [filtrados 2 descartes 0]
     paso 17: F=10 F/n=0.417 [filtrados 16 descartes 0]
+  reinicio 0 cerrado: F=10 gcd=1 gcd>=F/2=False
+  reinicio 1: arranque F=17 F/n=0.708
+    paso 3: F=16 F/n=0.667 [filtrados 3 descartes 0]
+    paso 9: F=15 F/n=0.625 [filtrados 8 descartes 0]
+    paso 18: F=14 F/n=0.583 [filtrados 15 descartes 1]
+    paso 19: F=13 F/n=0.542 [filtrados 15 descartes 1]
+    paso 25: F=12 F/n=0.500 [filtrados 20 descartes 1]
+    paso 32: F=11 F/n=0.458 [filtrados 26 descartes 1]
+    paso 117: F=10 F/n=0.417 [filtrados 110 descartes 1]
+  reinicio 1 cerrado: F=10 gcd=1 gcd>=F/2=False
+  reinicio 2: arranque F=18 F/n=0.750
+    paso 0: F=13 F/n=0.542 [filtrados 0 descartes 0]
+    paso 1: F=12 F/n=0.500 [filtrados 0 descartes 0]
+    paso 4: F=11 F/n=0.458 [filtrados 2 descartes 0]
+    paso 10: F=10 F/n=0.417 [filtrados 7 descartes 0]

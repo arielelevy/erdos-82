@@ -33,13 +33,66 @@ diferencia es chica **uniformemente en `S`**, lo que permite intercambiarlos lib
 > `w ∈ N(v)`, y como `u ∈ N(v)` se sigue por transitividad de la relación de gemelidad que
 > todo par de `T` es adyacente. El caso no adyacente es simétrico. ∎
 
-> **Lema A2 (gemelos aproximados — Reducción).** Sea `T` con `dist(u,v) ≤ s` para todo
-> `u,v ∈ T`, `|T| = τ`. Entonces existe `T' ⊆ T` con `|T'| ≥ τ/2` tal que `G[T']` tiene
-> spread `≤ s` (es o casi-clique o casi-independiente). Combinado con la iteración de la
-> §3, da un regular de orden `≥ (τ/2)^{2/3−o(1)}` si `s` es acotado.
+> **★ Lema A2 (gemelos aproximados — PROBADO, y lineal).** Sea `T ⊆ V` con
+> `dist(u,v) ≤ s` para todo `u,v ∈ T`, `|T| = τ`. Entonces
+> ```
+> F(G) ≥ (τ − 1) / (2(s+1)).
+> ```
+>
+> *Prueba.* Fijar `u₀ ∈ T` y partir `T∖{u₀} = T₁ ⊔ T₂` con `T₁ = T ∩ N(u₀)`,
+> `T₂ = T ∖ N(u₀)`; una de las dos tiene `≥ (τ−1)/2` elementos.
+>
+> Si `u ∈ T₂` entonces todo vecino suyo dentro de `T₂` pertenece a `N(u) ∖ N(u₀)` (porque
+> `T₂ ∩ N(u₀) = ∅`), y `|N(u) ∖ N(u₀)| ≤ dist(u,u₀) ≤ s`. Luego `Δ(G[T₂]) ≤ s`, y un grafo
+> de grado máximo `≤ s` tiene un conjunto independiente de tamaño `≥ |T₂|/(s+1)`
+> (voraz/Caro–Wei), que es un inducido **0-regular**.
+>
+> Si `u ∈ T₁`, sus **no**-vecinos dentro de `T₁` están en `N(u₀) ∖ N(u)`, de tamaño `≤ s`;
+> luego el complemento de `G[T₁]` tiene grado máximo `≤ s` y `G[T₁]` contiene una **clique**
+> de tamaño `≥ |T₁|/(s+1)`, inducido regular. ∎
 
-**Estado**: A1 probado; A2 requiere la misma tecnología que T1 pero sobre `τ` en vez de
-`m` — es una **reducción de tamaño**, útil sólo si `τ ≥ m^{1−o(1)}`.
+**Estado**: A1 y A2 **probados**, ambos elementales. El Caso A está cerrado y da una cota
+**lineal en `τ`**, no `τ^{2/3}` como había supuesto.
+
+## 2bis. La dicotomía, en forma limpia (Reducción)
+
+La distancia de Hamming es una **métrica**, así que se puede usar empaquetamiento. Fijado
+`τ`, exactamente una de las dos cosas ocurre:
+
+- **(A)** alguna bola `B(w, s)` contiene `≥ τ` vértices. Por desigualdad triangular sus
+  pares están a distancia `≤ 2s`, y el Lema A2 da `F ≥ (τ−1)/(2(2s+1))`.
+- **(B)** toda bola de radio `s` tiene `< τ` vértices. Entonces un empaquetamiento voraz
+  produce `P ⊆ V` con `|P| ≥ m/τ` y todos sus pares a distancia `> s`: las filas de `A`
+  restringidas a `P` están **separadas**, que es la hipótesis del Caso B.
+
+**Balance ingenuo.** Si el Caso B entregara `(m/τ)^{2/3}`, igualar con `τ/(4s)` daría
+`τ = (4s)^{3/5}m^{2/5}` y `F ≳ m^{2/5}/(4s)^{2/5}` — que sería `≫ log m` y bastaría.
+
+## 2ter. ⚠ Por qué la dicotomía MÉTRICA no funciona (resultado negativo, 2026-08-07)
+
+El parámetro `s` es libre, y **los dos lados lo quieren en direcciones opuestas**:
+
+- **Caso A** da `F ≥ τ/(2(s+1))`: sólo sirve con `s` **constante**.
+- **Caso B** necesita filas separadas lo bastante como para que el vector de grados se
+  comporte como coordenadas casi independientes. La identidad
+  `|N(u) Δ N(v)| = d_u + d_v − 2·codeg(u,v)` dice que separación grande ⟺ **codegrees
+  chicos**, y para imitar el caso aleatorio (`codeg ≈ d²/m ≈ d/2` en régimen denso) hace
+  falta `s ≈ d = Θ(m)`.
+
+Con `s = Θ(m)` el Caso A da `F ≥ τ/(2Θ(m)) ≤ O(1)`: **inútil**. Con `s` constante el Caso B
+es **vacuo** (casi todo grafo tiene sus filas a distancia `> s`). No existe `s` que haga
+funcionar ambos lados.
+
+> **Conclusión.** La dicotomía correcta **no es métrica**. Tiene que ser **aritmética** —
+> que es exactamente por qué Kwan–Sah–Sauermann–Sawhney usan RLCD y no distancia de
+> Hamming: su parámetro no mide cuán distintas son las filas, sino cuánta **estructura
+> aditiva** tiene la secuencia de grados, y ése sí admite un umbral donde las dos ramas
+> cierran.
+
+⚠ Y una observación que refuerza el punto: **los gemelos NO son el enemigo**. Por el
+Lema A1, vértices de vecindad idéntica tienen grados idénticos en todo `S`, o sea que
+**ayudan** a la regularidad. Lo que obstruye no es la similitud de filas sino la estructura
+aritmética conjunta — el mismo patrón autorreferencial que el proyecto viene encontrando.
 
 ## 3. Caso B — twin-free ⟹ el conteo funciona
 
@@ -93,10 +146,85 @@ buckets de grado casi igual (≈ nuestro Caso A); RLCD grande ⟹ CLT local (≈
 Diferencia: ellos controlan `e(G[U])`, un escalar cuadrático; T1 pide el **vector de grados
 completo** constante, o sea `y` condiciones simultáneas — de ahí la inducción de §3.
 
-## 6. Plan
+## 6. Plan, actualizado tras el resultado negativo de §2ter
 
-1. **Lema A2** con constantes (autocontenido, sin tecnología nueva).
-2. **Lema B1** para `G(m,1/2)` primero (donde las filas son dispersas por construcción):
-   verificar que la inducción cierra en el caso donde ya sabemos la respuesta (KSW).
-3. Cuantificar el umbral de la dicotomía (§4).
-4. Ensamblar.
+1. ~~**Lema A2**~~ **PROBADO** (§2): `F ≥ (τ−1)/(2(s+1))`, elemental y lineal en `τ`. Es
+   un enunciado que vale por sí solo (ver §6bis).
+2. ~~**Dicotomía métrica**~~ **DESCARTADA** (§2ter): no hay valor del parámetro `s` que
+   sirva a los dos lados. La lección: el eje correcto es aritmético (RLCD), no métrico.
+3. **Lo que queda**: reformular el Caso B con el parámetro de KSSS. Concretamente, definir
+   el RLCD de la secuencia de grados de `G` restringida al conjunto candidato, y
+   verificar que (i) RLCD chico ⟹ buckets ⟹ una versión del Lema A2 aplica sobre los
+   buckets; (ii) RLCD grande ⟹ CLT local del vector de grados. La pieza (ii) sigue siendo
+   la dura: KSSS la tienen para un escalar cuadrático, T1 pide `y` condiciones
+   simultáneas.
+
+## 5bis. ★ Anatomía de los testigos óptimos (MEDIDO, `anatomia_testigos.py`)
+
+Testigos regulares **máximos y certificados** en grafos de spread 1, `m = 24, 28, 32`:
+
+```
+d_reg/d_host:        media 0.517  (rango 0.44–0.57)
+dist(S)/dist(host):  media 1.015
+fracción en la clase de grado bajo: entre 0.12 y 0.93, sin patrón
+```
+
+**(i) El grado del testigo es el grado MEDIO.** Se verifica `d_reg ≈ d·|S|/m` en todos los
+casos (`m=28, d=10, |S|=14` predice `5.0`, mide `5`; `m=24, d=8, |S|=12` predice `4.0`,
+mide `4`). El conjunto regular tiene el grado **típico** de un conjunto aleatorio de su
+tamaño, no un valor extremo: firma del mecanismo **entrópico** (objetivo en el centro de la
+distribución, fluctuaciones que se alinean).
+
+**(ii) Los testigos NO son estructurados.** La distancia de Hamming media entre vecindades
+*dentro* del testigo es `1.015×` la del host — **idéntica**. Si fueran conglomerados de
+gemelos o de vértices parecidos, ese cociente sería `< 1`.
+
+**Consecuencias:**
+
+- **Muere la ruta algorítmica**: si los testigos son genéricos, ningún greedy los encuentra
+  por estructura, porque no hay estructura que seguir.
+- **Se confirma desde los datos** el resultado negativo de §2ter: los gemelos no son ni el
+  obstáculo ni el mecanismo.
+- **Se refuerza la ruta RLCD/anticoncentración**: la existencia es por **abundancia**, no
+  por construcción, así que la demostración debe ser de conteo.
+- ⚠ **Y desactiva la interpretación del `0.5`** que el proyecto arrastraba desde la familia
+  (H): `d_reg/d_host = |S|/m ≈ 1.4·m^{−1/3}`, que en el rango medible da casualmente ≈ 0.5
+  pero **tiende a 0** al crecer `m`. No era una constante estructural.
+
+## 5ter. ★ La abundancia en spread 1 EXCEDE la predicción genérica (MEDIDO)
+
+`abundancia_spread1.py`, conteo **exhaustivo** de `N_y = #\{S : |S| = y, G[S]` regular`\}`
+en grafos de spread 1 (`m = 20`, dos densidades, dos muestras cada una), contra la
+predicción genérica `log\binom my − \frac{y-1}2\log(2\pi\sigma^2)` con `σ² = y·p(1−p)`:
+
+```
+desvío medio: +0.63    rango [−0.19, +1.53]    (creciente en y)
+```
+
+**Hay MÁS conjuntos regulares que los predichos**, por un factor `e^{0.63} ≈ 1.9` en
+promedio y hasta `≈ 4.5` en los tamaños grandes. La causa es identificable: para `S`
+aleatorio de tamaño `y`, `deg_S(v)` tiene varianza **hipergeométrica**
+`≈ y·p(1−p)(1 − y/m)`, menor que la binomial usada en la predicción; menos varianza ⟹
+probabilidades puntuales mayores ⟹ más conjuntos. El desvío crece con `y` porque el factor
+`(1 − y/m)` pesa más.
+
+> **Consecuencia para T1.** Lo que hay que probar es que en spread acotado el conteo es al
+> menos el genérico; la medición dice que la desigualdad va **en la dirección correcta y
+> con margen**. T1 pasa de "conjetura con evidencia de tamaños chicos" a "conjetura con
+> mecanismo identificado, dirección correcta y margen medido".
+
+## 6bis. Lo que queda en firme de esta sesión
+
+> **Proposición (elemental, PROBADA).** Si un grafo `G` tiene `τ` vértices mutuamente a
+> distancia de Hamming `≤ s` entre sus vecindades, entonces `F(G) ≥ (τ−1)/(2(s+1))`. En
+> particular, una clase de gemelos exactos de tamaño `τ` da `F(G) ≥ τ`.
+
+Diez líneas de demostración, no la encontré en la literatura, y es citable como lema
+independiente: dice que **la similitud de vecindades favorece la regularidad**, lo cual
+además corrige la intuición inicial de este programa (los gemelos no eran el obstáculo).
+
+**Observación sobre el valor parcial.** El Caso A solo ya dice algo no trivial: *todo grafo
+con `τ` vértices mutuamente `s`-cercanos tiene `F ≥ (τ−1)/(2(s+1))`*. Es un enunciado
+elemental, con demostración de diez líneas, que no encontré en la literatura y que puede
+valer como observación independiente — por ejemplo, todo grafo con una clase de gemelos de
+tamaño `τ` tiene `F ≥ τ` (Lema A1), y la versión robusta pierde sólo el factor `2(s+1)`.

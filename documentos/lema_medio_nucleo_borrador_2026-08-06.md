@@ -102,11 +102,19 @@ pasar de aleatorio a arbitrario**, cambiando el target constante por el proporci
    aleatoriedad de `S`** (no del grafo), lo que exige anticoncentración de
    `deg_S(v)` uniforme sobre grafos: **Littlewood–Offord para vectores 0/1**, que es
    tecnología existente (Erdős, Halász, y las versiones inversas de Nguyen–Vu).
-2. **Vía la escalera de ventanas** (lo medido ayer): la ventana 1 con target constante
-   ya da tamaño **lineal** certificado (`0.55m`–`0.57m`). (H‴) pide ventana 1 con target
-   proporcional a tamaño `m^{2/3}` ≪ lineal: **hay muchísimo aire**. Formalizar el paso
-   "ventana con target constante ⟹ ventana con target proporcional a menor escala" sería
-   una reducción barata a un hecho ya medido.
+2. ~~**Vía la escalera de ventanas**~~ — **CERRADA 2026-08-07, y la razón es
+   estructural.** La idea era: ventana 1 con target constante ya da tamaño **lineal**
+   certificado (`0.55m`–`0.57m`), y (H‴) pide sólo `m^{2/3}`, así que "sobra aire".
+   **Falso: los dos enunciados no están ordenados por dificultad.** Si `S` tiene ventana 1
+   y `|S| = γm`, al restringir a `S' ⊂ S` con `|S'| = m^{2/3}` los grados inducidos caen
+   a `≈ β·r` con fluctuación `√(βr) ≫ 1`: **la ventana 1 NO es hereditaria hacia abajo**,
+   se destruye al bajar de escala. Y usar el conjunto lineal como grafo huésped y
+   aplicarle (H‴) es circular.
+   **Lección para el mapa de targets**: el espacio tiene DOS ejes — rigidez del target
+   (θ) y tamaño — y **no es monótono en diagonal**. La escalera de ventanas mide
+   *tamaño lineal con targets rígidos*; (H‴) vive en *tamaño sublineal con targets
+   flexibles*. Son regímenes distintos; ningún resultado de uno se hereda al otro
+   gratis. (Este error, no registrado, costaría semanas.)
 3. **Constructiva/absorción** (arquitectura de §1 abajo): fase A hasta defecto `O(1)` a
    escala `m^{2/3}`, fase B de absorción. Ahora con el primer momento a favor, la fase A
    es un problema de discrepancia **con holgura**, no crítico — mucho más fácil que la

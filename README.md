@@ -640,16 +640,24 @@ evaluadas y **cerradas**: mejora puntual-en-y (tope 4.2494, no rinde) y factor d
 desvío de `ā` (ganancia sólo polinomial). Detalle:
 `documentos/nota_DM_constante_lema22_2026-08-06.md`.
 
-**(b) El lema de balance proporcional (H‴)** *(reemplaza a (H′) — refutada con
-certificado — y a (H″) a tamaño `m/2` — falsa a escala por primer momento del juguete:
-colapso en `m* ≈ 150–200`; la criticalidad en 1/2 medida a `m ≤ 44` es fenómeno de
-tamaño finito)*. Enunciado vigente: **todo grafo tiene `S` con `|S| ≥ c·m^{2/3}` y
-`deg_S(v) ∈ {⌊βd_v⌋, ⌈βd_v⌉}`, `β = |S|/m`, para todo `v ∈ S`** — balance proporcional
-de ventana 1, unilateral, a la escala de KSW (el primer momento vive exactamente hasta
-`m^{2/3}`: entropía `(s/3)log m` vs costo `(s/6)log m`). Probarlo para todo grafo daría
-cotas `ω(log)` vía la escalera de ventanas. Mediciones de régimen finito (criticalidad
-en 1/2, estante de defecto, distancia de edición ≈ 1 por defecto, unilateralidad) como
-guía del mecanismo: `documentos/lema_medio_nucleo_borrador_2026-08-06.md`.
+**(b) La reducción por retención** *(reemplaza a toda la familia H — (H) y (H′)
+refutadas con certificado, (H″) falsa a escala, (H‴) vacua; razón estructural: targets
+exactos contraen el spread pero chocan con paridad, targets con ventana evitan la
+paridad pero no contraen — punto fijo en spread ≈ 2)*.
+
+> **Paso de contracción con retención `r`**: todo grafo tiene un inducido de tamaño
+> `≥ r·m` con `spread ≤ spread/2`. Iterado `log₂n` veces da un regular de tamaño
+> `n^{1+log₂ r}`. Luego **`r > 1/2` ⟹ `f(n) ≥ n^δ` ⟹ #82 resuelto**, y por
+> `f ≤ 4.26√n` (DM) **necesariamente `r ≤ 2^{−1/2} ≈ 0.707`**.
+
+**#82 queda reducido a una constante en `(0.5, 0.707]`.** Datos propios certificados
+(ventana 1 con target constante: retención **0.546** en `G(36,½)`, **0.568** en
+`G(44,¼)`) caen dentro de la ventana viable — pero son grafos aleatorios de la clase, y
+componerlos con la serie `F ≈ 1.4·m^{2/3}` daría `n^{2/3}`, **contradiciendo a DM**: al
+menos uno de los dos eslabones falla en el caso adversarial, y cuál falla es la pregunta
+abierta. Experimento decisivo (barato, sin teoría nueva): minimizar `F` y la retención
+**adversarialmente** sobre spread 1. Detalle:
+`documentos/nota_reduccion_retencion_2026-08-07.md`.
 
 #### 15.3 La medición decisiva y `(BOOT′)`
 

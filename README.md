@@ -606,211 +606,88 @@ Plan detallado y reglas de evidencia:
 
 </details>
 
-### 15. Plan vigente — 2026-08-04
+### 15. Estado y plan vigente — 2026-08-07
 
-#### 15.1 Lo que se corrigió hoy
+Detalle operativo día a día: `MAPA.md` (§4septies para la sesión 2026-08-06/07) y el
+"Retomar acá" de `CLAUDE.md`. Acá va sólo el estado actual.
 
-**La medición de `C*` estaba saturada en el piso de Ramsey** (`witness_audit.py`, `ω` y `α`
-exactos por ILP sobre los 22 mejores testigos guardados):
+#### 15.1 Contribución pública
 
-```
-F == max(ω,α):  21 de 22 testigos      F/piso: min 1.00  mediana 1.00  max 1.38
-```
+**Comentario publicado en [erdosproblems.com/82](https://www.erdosproblems.com/82)**
+(07-ago-2026), respondiendo el pedido de Brendan McKay de un test rápido de extensión por
+un vértice:
 
-En 21 de 22 el mayor inducido regular **es** una clique o un independiente. Las cotas
-`C* ≥ n/F` registradas (2.24 … 3.64) son entonces `n/max(ω,α)` de los grafos hallados: la
-"planitud de `C*` en 2.9–3.3" es la planitud del piso de Ramsey y **no dice nada** sobre el
-crecimiento de `C*`.
+- **Método**: los únicos `T` peligrosos son los de spread inducido ≤ 1, cada uno aporta una
+  sola cláusula prohibida sobre la vecindad nueva; los órdenes ≥ 8 van perezosos (CEGAR)
+  con SAT exacto. Segundos por grafo.
+- **Resultados**: 66/66 grafos de la muestra de orden 29 certificados no-extensibles a 30;
+  censo de **10.000 grafos**: cláusulas en `[4.467, 5.343]` contra el umbral `≈ 1.276`
+  bajo el cual una extensión tendría chance — ninguno debajo. Evidencia de `G(7) = 30`
+  exacto (con la cautela de que la muestra no es la colección completa).
+- **Código público**: [gist con README + extensor + verificador](https://gist.github.com/arielelevy/0968dfbd5395921ea73a725259c3d36c),
+  ejecutable end-to-end. Declaración de uso de IA incluida.
 
-Corolario que ya estaba en los datos sin cruzar: **`F ≥ ⌊m/2⌋` para dos clases de grado es
-falso.** `qsweep_n26_q10` tiene grados `9¹³ 19¹³` y `F = 8 < 13`; también `n=32` (`10¹⁶ 22¹⁶`,
-F=10) y `n=40` (`14²² 28¹⁸`, F=11). Lo que gobierna `g(2)` es el **tamaño del hueco**, no el
-número de clases: con `spread ≤ 1` sí vale `F/n ≈ 0.5`.
+#### 15.2 Los dos teoremas en construcción
 
-#### 15.2 El techo de la ruta: `ρ(n)`
+**(a) Mejorar la constante de Dyson–McKay** (`f(n) ≤ 4.257√n`, abril 2026). La curvatura
+del su Lema 2.2 con el signo correcto + un LP de transporte sobre acoplamientos
+λ-regulares fraccionarios da una cota **uniforme sobre H** (sin estratificación; el
+politopo fraccionario contiene a todo `H` entero), y la cadena de ellos pasa textual con
+`c₂ → c*`. Numérico: planicie `A ≈ 3.9` (exploración α ∈ 0.08–0.19; grilla fina de
+confirmación corriendo). Anatomía del peor perfil ya extraída (dos puntos en `±(λ−α)`,
+aristas escondidas en el canal de desviación cero) — la cota analítica `c* ≥ c₂(1+δ)` es
+ahora una optimización de dos variables en forma cerrada. Falta: cerrar la grilla,
+escribir el `δ`, rigorizar discretización. Detalle:
+`documentos/nota_DM_constante_lema22_2026-08-06.md`.
 
-Sea `F_mod(n)` el mínimo de `F` sobre grafos con todos los grados en una clase residual mod `q`
-diádico con `q ≥ F/2`. Para ellos `M_q = n` por construcción, luego `C* ≥ n/F_mod`. Como la cota
-del cruce es decreciente en `C*`, con `β=1` y `F_mod = ρ·f`:
+**(b) El lema de medio-núcleo (H″)**. Enunciado vigente (el piso clavado `⌊d_v/2⌋` quedó
+REFUTADO con certificado en `G(36,1/2)`): existe `S` con `|S| ≥ m/2 − O(1)` y
+`|(Az)_v| ≤ 1` para todo `v` del lado `+` — discrepancia unilateral ≤ 1. Mediciones que
+fijan la forma: β = 1/2 es punto crítico en todas las familias; estante de defecto 0 en
+`m/2 ± 2`; distancia de edición ≈ 1 por defecto (absorción viable); mecanismo unilateral
+puro. Plan de demostración en dos fases (partial coloring unilateral con descarte +
+absorción entera): `documentos/lema_medio_nucleo_borrador_2026-08-06.md`. Probarlo daría
+la primera cota superlogarítmica de `F` para una clase natural.
 
-```
-salida del cruce  ≤  A √(n · F_mod / n)  =  A √(ρ · f)
-```
+#### 15.3 La medición decisiva y `(BOOT′)`
 
-- `ρ = O(1)` ⟹ la ruta nunca prueba más que `O(√f)`, y exigiría `f = ω(log² n)`:
-  **más fuerte que #82 y sobre una subclase**. Sería un retroceso neto.
-- **La ruta es atajo genuino ⟺ `ρ ≫ log n`.**
+- **`m = 48`: el decaimiento de la serie quedó REFUTADO** — mínimo denso ≥ 22 (CP-SAT),
+  `d=11 → 23` exacto, contra el 16 de la búsqueda vieja. `F/m^{2/3} ∈ [1.67, 1.74]`,
+  arriba de la banda 1.36–1.53.
+- **Falta `m = 64`** (espejo Gurobi local trabajando el régimen denso; `d=28 → ≥18` ya
+  superó el 16 viejo). Si el exacto denso da ≥ 20, `(BOOT′)` queda viva con margen; la
+  serie `80/96` exacta está lista para correr en la VM.
+- La escalera de ventanas (medida, certificada a escala): targets con ≥ 2 valores dan
+  tamaño lineal (ventana 1: `0.55m` en `G(36,1/2)`, `0.57m` en `G(44,1/4)`); la ventana 0
+  colapsa. **Toda la dureza de #82 es el último escalón de ventana.**
 
-Rigurosamente, usando `f` exacto de Dyson–McKay: **`ρ(20) ≤ 1.40`** y **`ρ(26) ≤ 1.60`**, contra
-`log₂ n` de 4.3 y 4.7. Detalle y estado de rigor por rango de `n`:
-[`documentos/reformulacion_rho_2026-08-04.md`](documentos/reformulacion_rho_2026-08-04.md).
+#### 15.4 Infraestructura vigente
 
-#### 15.3 El contenido real de la restricción modular
+- **Backend `exact_F_cpsat.py` (OR-Tools CP-SAT), validado 10/10**: 2.5× en probar
+  infactibilidad, 10–300× en testigos vs Gurobi-indicadoras. Gurobi queda para
+  `computeIIS`. SAT puro con totalizers: descartado por benchmark.
+- **VM Azure `erdos`** (16 cores, ~24× la máquina local): cola autónoma con sync a blob
+  (`erdosres5121/resultados`) y auto-deallocate. Clave y credenciales en `secretos/`
+  (fuera de git).
 
-No es "pocas clases de grado" (acotar el número de clases es circular). Es que el conjunto de
-grados viva en una progresión aritmética de diferencia `q ≥ F/2`, o sea:
+#### 15.5 Blancos públicos abiertos donde este repo ya tiene máquina
 
-> **a lo sumo UN grado por debajo de `q ≈ F/2`, y todos los demás espaciados `≥ q`.**
-
-Eso separa: escalas **geométricas** (que es lo que usan las construcciones extremales
-heterogéneas) son compatibles mientras la escala más chica sea `≥ q`, pero la restricción
-**prohíbe varias clases de grado bajo**. Ahí está todo el contenido, y es un enunciado
-elemental y autocontenido:
-
-> **(R)** Todo grafo cuyo conjunto de grados tenga a lo sumo un valor `< q` y el resto espaciado
-> por múltiplos de `q ≥ F/2` cumple `F = ω(log² n)`.
-
-**(R) + densidad modular en forma de cociente ⟹ #82.** Nótese que **no hace falta `F = Ω(m)`**
-(lo que buscaba `(★)` con `g(k)` acotada): alcanza `ω(log² m)`. Es una relajación enorme.
-
-#### 15.4 ★★★ La ruta con más valor esperado: normalización de AKS + bootstrap
-
-Detalle completo en [`MAPA.md`](MAPA.md) §4. La pieza publicada es el **Teorema 1.2** de
-Alon–Krivelevich–Sudakov 2008 (arXiv:0710.2106v2), no su Proposición 1.1:
-
-```
-Teor 1.2   densidad >= p  ==>  inducido (1+eps)-casi-regular en  (0.5 eps/6)^{144/(eps² ln(1/p))} · n
-```
-
-El tamaño es **LINEAL** en `n`, con `γ = γ(ε,p)` constante. Y la hipótesis de densidad es gratis:
-`F(G) = F(Ḡ)` y uno de los dos tiene densidad `≥ ½`, así que se aplica con `p = ½` siempre.
-Con `f` monótona (`F(G) ≥ F(G−v)`), si `f_{1+ε}(m) ≥ α·f(m)` entonces
-
-```
-f(n) ≥ α·f(γn)   ⟹   f(n) ≥ C · n^{log α / log(1/γ)}
-```
-
-> **Basta `α > 1`.** `γ` sólo afecta el exponente final, no su positividad. La ruta modular
-> necesitaba `ρ ≫ log n` porque consume la cota de un saque; ésta necesita cualquier ganancia
-> constante porque **compone**. Con Prop 1.1 (tamaño `n^{1−b/K}`) había una carrera entre
-> constantes; **el Teorema 1.2 la elimina.**
-
-Y como Dyson–McKay dan `f(m) ≤ 4.257√m`, alcanza una forma con constante explícita:
-
-> **(BOOT′)** Todo grafo `(1+ε)`-casi-regular de orden `m` cumple `F(H) ≥ 4.26·√m`.
-
-⚠ **Y no hay margen polilogarítmico** *(corregido 2026-08-05)*: la versión anterior de esta
-sección decía que de la clase se espera `m^{2/3}`. **Falso.** Las dos construcciones extremales
-conocidas ya son casi regulares — AKS `Δ/δ = 3.0`, Dyson–McKay `Δ/δ = 1.894` — porque su
-heterogeneidad está en el perfil de **probabilidades**, no en los **grados**. Luego `(BOOT′)` es
-falsa para `ε ≥ 0.9`, y lo que queda vivo es la **ventana estrecha** `c = 1+ε` con `ε` chico.
-
-El funcional de Dyson–McKay reingenierizado (`dm_window_tradeoff.py`, verificado: reproduce
-`9/163` y `4.2557` a cuatro cifras) da el costo de angostar la ventana en forma cerrada:
-
-```
- r = Δ/δ    A(r)   costo A(r)/A(1.894)        δ del bootstrap
-  1.894    4.255        1.00                        —
-  1.200    5.995        1.41                     1.6e-05
-  1.100    7.925        1.86                     6.2e-06
-  1.010   23.491        5.52                        —
-```
-
-`A(r) → ∞` cuando `r → 1`. El costo es la forma exacta de `α`, y el exponente resultante
-`δ = log α/log(1/γ)` es minúsculo pero **positivo**. `A(r)` es cota **superior** de `f_r`, así que
-esto es evidencia sobre la única familia conocida, no demostración.
-
-**Medición con su control** (`alpha_audit.py`, `c = 2.5`): `α̂` = 1.00 (n=16), 1.00 (20), 1.00 (24),
-1.30 (28), 1.23 (32) — pero en `n=20` y `n=32` el minimizador **libre** tiene `Δ/δ` = 2.00 y 1.82,
-o sea **vive en la clase**, lo que **prueba `α(n) = 1`** ahí y marca las lecturas > 1 como fallo de
-búsqueda del lado restringido. **A `n ≤ 32`, `α ≈ 1`.** Es evidencia débil (es el rango donde las
-tres escalas coinciden) y `α̂` no es cota de `α` en ninguna dirección, pero no ayuda a la ruta.
-
-La pregunta equivalente y limpia: **¿existe una construcción casi regular con `F = O(√m)`?** Las
-conocidas (Bollobás–AKS, Dyson–McKay) son heterogéneas. Si no existe, `α` crece y la ruta cierra
-con holgura; si existe, hay que ganar la carrera de constantes.
-
-Rama descartada en el camino *(2026-08-04)*: la dicotomía "jumbled ⟹ segundo momento tipo
-Krivelevich–Sudakov–Wormald ⟹ `F ≈ m^{2/3}`". El argumento de KSW usa **independencia de aristas**
-y concentración binomial, no pseudoaleatoriedad; no existe "jumbled ⟹ `F` grande".
-
-#### 15.5 Spread 1: la exactitud de `⌊m/2⌋` hasta `m=28`, y su refutación en 32 y 36
-
-`F` exacto **certificado**, barriendo `d` hasta el tope de la reducción por complemento
-(`d+1 ≤ (m−1)/2`, o sea incluyendo el régimen denso):
-
-```
-m=20 → min F = 10 = ⌊m/2⌋     m=24 → 12 = ⌊m/2⌋     m=28 → 14 = ⌊m/2⌋
-       en m=28:  m^{2/3} = 9.2   y   2log₂m = 9.6   — muy por debajo de 14
-```
-
-Y los testigos tienen todos la misma forma: `|S| = m/2` con grado `d' = d/2` **exacto**, o sea que
-cada superviviente conserva la mitad de su vecindad. La condición equivalente no habla de
-regularidad:
-
-> **(H)** Todo grafo tiene `S` con `|S| ≥ m/2` y `deg_S(v) = ⌊deg(v)/2⌋` para todo `v ∈ S`.
-
-Es un problema de **grados prescriptos** — la familia de Gallai y Ferber–Krivelevich, apuntada a un
-objetivo nuevo. ⚠ No puede ser local: el testigo borra la mitad de la vecindad de cada superviviente
-(`t/d = 0.50` en los tres casos).
-
-> ### ⚠ Y las dos afirmaciones de arriba están **REFUTADAS** (mismo día, con certificado)
->
-> La exactitud de `⌊m/2⌋` en `m = 20, 24, 28` era un fenómeno de orden chico. Se rompe en 32:
->
-> - **`F ≥ ⌊m/2⌋` es falso.** En un spread-1 de orden 32 con grados `{14,15}` **no existe** inducido
->   regular de orden `≥ 16` (infactibilidad certificada en todo grado), luego `F ≤ 15`. Igual en
->   orden 36 con grados `{14,15}`: nada de orden `≥ 18`, luego `F ≤ 17`.
-> - **(H) es falsa en el sentido fuerte.** En un spread-1 de orden 32 el mayor `S` con
->   `deg_S(v) = 7` es **vacío** (ILP óptimo certificado), mientras tres instancias hermanas del mismo
->   orden admiten `|S| = 16, 16, 18`.
->
-> Lo que **sobrevive** es la serie que decide `(BOOT′)`: ver 15.5bis. Ojo que el cociente correcto
-> es `F/m^{2/3}` y no `F/√m` — a `m ≤ 113` el objetivo `4.26√m` está **por encima** de `0.4m`, así
-> que en el rango computable la comparación con `√m` es estructuralmente imposible.
-
-Código: `spread1_certified.py`, `spread1_mechanism.py`, `half_witness_scan.py`, `refute_half.py`,
-`half_degree_set.py`, `spread1_scaling.py`.
-
-#### 15.5bis Orden de trabajo — **reescrito al cierre del 2026-08-05**
-
-Los tres puntos 1–3 de la versión anterior **ya se ejecutaron** y dieron: `ρ ≈ 1` (ruta del cruce
-enterrada), el perfil de grados de Dyson–McKay **es casi regular** (`Δ/δ = 1.894`, así que la
-heterogeneidad no está en los grados), y la escala pseudoaleatoria confirmó `F_lb ≈ n^{2/3}`. El
-punto 5 (`N_{≥7} ≥ 31`) resultó ser el método propio de DM y necesita ≫10⁸ testigos.
-
-**El único blanco con margen medido** es `(BOOT′)`: `F ≥ 4.26√m` en la ventana estrecha. La serie
-que lo decide, con `F` exacto certificado hasta `m=28` y cotas inferiores verificadas arriba:
-
-```
-m              20    24    28    32*   36*   48*      (* = cota inferior verificada, no exacto)
-min sobre d    10    12    14    14    14    18
-F/m           0.50  0.50  0.50  0.44  0.39  0.375     ← baja despacio
-F/√m          2.24  2.45  2.65  2.47  2.33  2.60      ← NO informa (ver abajo)
-F/m^{2/3}     1.36  1.44  1.53  1.50  1.46  1.36      ← PLANO: la serie que importa
-```
-
-⚠ **Dos advertencias de dirección, las dos aprendidas por error propio.** (i) Hay que tomar el
-**mínimo sobre `d`**, no un caso favorable: `(BOOT′)` pide la cota en **todo** grafo de la clase, y
-una muestra con `d=11` daba 3.03 mientras el régimen denso (`d=16,22`) da 2.60. (ii) `F/√m` no es el
-cociente correcto en este rango: a `m ≤ 113` el objetivo `4.26√m` **excede** `0.4m`, así que la
-comparación es imposible estructuralmente. **El invariante es `F/m^{2/3}`**, plano en 1.36–1.53, o
-sea `F ≈ 1.4·m^{2/3}` — exactamente la escala de Krivelevich–Sudakov–Wormald. Con eso `(BOOT′)` se
-cumple recién a partir de `m ≈ 790` (`1.4·m^{1/6} > 4.26`): lejos de lo computable, pero con el signo
-correcto.
-
-1. **Cerrar la serie `F/√m`** hasta `m = 128` *(en curso, `spread1_scaling.py`)*. Si sigue
-   creciendo, `(BOOT′)` pasa a plausible con margen medido; si se aplana en `~4.26`, la ruta muere.
-2. **El paso de redondeo de la Rama 9**: toda la dificultad quedó localizada en redondear un
-   autovector local no negativo del programa cuadrático estándar a uno 0/1. `MAPA.md` §4sexies.
-3. **Minar los certificados duales** de las refutaciones certificadas — ruta empírica a la cota
-   **superior**, que es el lado donde el progreso es posible.
-4. **La constante de Dyson–McKay** vía el cubrimiento de su Lema 2.3, el único paso de su prueba
-   con holgura (cambiar la distribución está descartado: la uniforme minimiza `sup ρ`).
+- **α(n) mod 3 de Zach Hunter** (planteado en el thread 82 el 19-sep-2025, "debería ser
+  lineal"): es exactamente la pregunta `M₃` worst-case de la escalera modular de este
+  repositorio.
+- El marco modular publicado por Ramos–Hulak–de Queiroz (arXiv:2604.23882) se cita donde
+  corresponde; su Conjecture 7.1 (lift en cociente) está capada por nuestra medición
+  `ρ ≈ 1` (§13).
 
 #### 15.6 Ramas cerradas — no volver a abrirlas
 
-| rama | por qué está cerrada |
-|---|---|
-| L1 de Fourier sobre `Z₄^V` | criterio cierto y **vacío**: hipótesis falsa para todo host todo-par de orden ≥7, techo `ρn ≤ 0.097` vértices |
-| lift de Gallai `Z/2 → Z/4` dentro del coset | `corank(A+D)` mediana 2, plano hasta n=1024; libertad `O(1)` contra déficit `≈ n/4` |
-| rama FK / certificado de núcleo fijo | la dilución con 20 copias (auditada `CORRECT`, 116 instancias) la vuelve equivalente al problema general |
-| maximizar `M_q` como densidad; bajar la pérdida mod 4 a polylog | mod 4 sola no restringe `F`; el umbral real es `2^{√log n}`, no polylog |
-| minimizar `F` a `n ≤ 22` para separar escalas | mide Ramsey, no modularidad: `log₂n`, `n^{2/3}` y `0.3n` coinciden ahí |
-| grafos simétricos / circulantes | vértice-transitivo ⟹ regular ⟹ `F = n` |
-| `(★)` con `g(k)` acotada como objetivo | más fuerte de lo necesario; el objetivo correcto es `ω(log² m)`, y `F ≥ ⌊m/2⌋` para `k=2` es falso |
-| "jumbled ⟹ `F` grande" vía KSW | KSW usa independencia de aristas y concentración binomial, no jumbledness |
-| refinamiento entero de AKS (`c = 1+1/δ` para forzar regularidad exacta) | colapsa a `√log n / log m`, peor que Ramsey (§5.2 de la nota). **La normalización de §15.4 no hace esto**: usa `c` constante grande y no toca la regularidad exacta |
+Ruta del cruce modular (techo `ρ ≈ 1`) · Fourier L1 sobre `Z₄` · lift de Gallai en coset ·
+rama FK / núcleo fijo · maximizar `M_q` como densidad · minimizar `F` a `n ≤ 22` ·
+Weisfeiler–Leman · método del círculo · Chevalley–Warning directo · entrelazado espectral ·
+transplante KSSS · `log` de Caro–Yuster · extensión por un vértice para `N_{≥k}` (ahora
+además publicada como imposible por densidad de cláusulas) · `(H)` y `F ≥ ⌊m/2⌋` y
+(H′)-piso (refutadas con certificado) · simplex recortado y flujo espectral (Rama 9b/9c,
+6/6 negativo) · SAT puro con totalizers · las 13 herramientas clásicas del catálogo.
 
 ## Estructura del repositorio
 

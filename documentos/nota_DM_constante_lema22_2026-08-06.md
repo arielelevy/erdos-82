@@ -198,11 +198,23 @@ Queda UNA sola pieza matemática para el teorema:
    perfil peor no encontrado, A sube hacia 4.257 (nunca lo supera). Grilla fina + chequeo
    de convergencia en cola en la VM.
 2bis. **Objetivo analítico para "mejora estricta" garantizada**: probar `c* ≥ c₂(1+δ)` con
-   `δ > 0` explícito. Mecanismo: las curvaturas tocan el piso `c₂` sólo en las desviaciones
-   extremas (`w = 1−α−λ` para aristas, `w = α−λ` para no-aristas), y la restricción de
-   transporte (marginal `λ` por fila) impide concentrar el peso `w²` ahí con la asignación
-   extrema — cuantificar esa imposibilidad da `δ`. Independiente del número fino: rigoriza
-   "A < 4.257" aunque el 3.96 se erosione.
+   `δ > 0` explícito. **ANATOMÍA DEL PEOR PERFIL EXTRAÍDA (2026-08-07, α=0.09, λ=0.172)**:
+   dos puntos casi simétricos en `y = ±(λ−α)` (masas 0.52/0.48, `c* = 0.88` contra
+   `c₂ = 0.60`), con tres rasgos estructurales que fijan la demostración:
+   (i) el punto negativo se sienta EXACTO en `y = α−λ`, donde la curvatura de no-arista
+   toca su piso `c₂ = 1/(2(1−α)²)`;
+   (ii) el adversario **esconde todas sus aristas obligatorias en el canal de desviación
+   cero** — los pares cruzados `(+t, −t)` tienen `w = 0` y no pesan en la penalización —
+   así el transporte se satisface gratis;
+   (iii) los pares con peso son todos no-aristas: los `(−,−)` al piso `c₂` y los `(+,+)` a
+   `1/(2(1−λ)²) > c₂`. De ahí el `δ`: la simetría del centrado obliga a repartir masa en
+   los dos lados, y el lado `+` paga estrictamente más que el piso:
+   `δ(α, λ) ≳ (masa₊²/(masa₊²+masa₋²))·[((1−α)/(1−λ))² − 1]`, positivo para todo `λ > α`.
+   El caso `λ → α` degenera al límite analítico ideal `1/(2λ(1−λ))` (§ límite degenerado),
+   así que el mínimo global está en el interior y la cota cierra en ambos extremos.
+   **Queda**: probar que dos-puntos es el peor caso (extremalidad del LP fraccionario — el
+   objetivo es cociente de cuadráticas y el óptimo del transporte se alcanza en vértices) y
+   escribir la optimización 2D en forma cerrada. Es escritura dirigida, no exploración.
 2. La cuenta de estratificación: cota superior del número de `H ∈ H(k,d)` con
    `min_y (yᵀA_H y)/s² ≤ −t` (regulares con autovalor chico), contra la penalización
    `exp(−[c_n(k−2) + (c_e−c_n)(d−t)]s²/4)`-tipo. Referencias: conteo de regulares bipartitos

@@ -1,5 +1,28 @@
 # Borrador del lema de medio-núcleo: enunciados, reducción y estado de cada pieza
 
+> ⚠⚠ **CORRECCIÓN MAYOR 2026-08-07 (leer antes que todo): (H″) a tamaño `m/2 − O(1)` es
+> FALSA a escala — primer momento del caso juguete.** En `G(m,1/2)`,
+> `E[#conjuntos (H″) de tamaño m/2] = 2^m·Θ(1/√m)^{m/2}`: colapso superexponencial con
+> cruce `E ≈ 1` en `m* ≈ 150–200` (con ventana; verificado numéricamente: `m=36` da
+> probabilidad por vértice `≈ 0.27` y `E ≈ 0.5` — el umbral exacto). **Todas las
+> mediciones del proyecto (`m ≤ 44`) están DEBAJO del colapso**: la criticalidad en 1/2
+> es un fenómeno de tamaño finito. Cohere con las refutaciones de `⌊m/2⌋` en `m=32,36`
+> y con la serie `F ≈ 1.4·m^{2/3}` de spread-1: es el mismo colapso.
+>
+> **El objeto corregido (vigente):** la prescripción PROPORCIONAL
+> `deg_S(v) ∈ {⌊βd_v⌋, ⌈βd_v⌉}` con `β = |S|/m` — su primer momento vive exactamente
+> hasta `|S| = Θ(m^{2/3})` (entropía `(s/3)log m` vs costo `(s/6)log m`), la escala de
+> KSW y de la serie del proyecto. Enunciado a probar:
+>
+> **(H‴)** Todo grafo de orden `m` tiene `S` con `|S| ≥ c·m^{2/3}` y
+> `deg_S(v) ∈ {⌊βd_v⌋, ⌈βd_v⌉}`, `β = |S|/m`, para todo `v ∈ S`.
+>
+> Sigue superlogarítmico (⟹ primera cota `ω(log)` para clases naturales vía la
+> escalera), y con el primer momento A FAVOR. El resto de esta nota (arquitectura de dos
+> fases, mediciones) se relee con (H‴): la fase A ahora apunta a `m^{2/3}`, no a `m/2`;
+> las mediciones de criticalidad/estante/distancia siguen siendo válidas COMO datos de
+> régimen finito y como guía del mecanismo.
+
 **Fecha: 2026-08-06.** Objetivo: demostrar (H′). Estrategia de dos fases (discrepancia +
 absorción), elegida por dos mediciones de hoy: el mecanismo es **unilateral puro** (chequeo de
 dualidad: la fracción balanceada del complemento es indistinguible del azar, 0.11–0.50 contra

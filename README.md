@@ -640,14 +640,16 @@ evaluadas y **cerradas**: mejora puntual-en-y (tope 4.2494, no rinde) y factor d
 desvío de `ā` (ganancia sólo polinomial). Detalle:
 `documentos/nota_DM_constante_lema22_2026-08-06.md`.
 
-**(b) El lema de medio-núcleo (H″)**. Enunciado vigente (el piso clavado `⌊d_v/2⌋` quedó
-REFUTADO con certificado en `G(36,1/2)`): existe `S` con `|S| ≥ m/2 − O(1)` y
-`|(Az)_v| ≤ 1` para todo `v` del lado `+` — discrepancia unilateral ≤ 1. Mediciones que
-fijan la forma: β = 1/2 es punto crítico en todas las familias; estante de defecto 0 en
-`m/2 ± 2`; distancia de edición ≈ 1 por defecto (absorción viable); mecanismo unilateral
-puro. Plan de demostración en dos fases (partial coloring unilateral con descarte +
-absorción entera): `documentos/lema_medio_nucleo_borrador_2026-08-06.md`. Probarlo daría
-la primera cota superlogarítmica de `F` para una clase natural.
+**(b) El lema de balance proporcional (H‴)** *(reemplaza a (H′) — refutada con
+certificado — y a (H″) a tamaño `m/2` — falsa a escala por primer momento del juguete:
+colapso en `m* ≈ 150–200`; la criticalidad en 1/2 medida a `m ≤ 44` es fenómeno de
+tamaño finito)*. Enunciado vigente: **todo grafo tiene `S` con `|S| ≥ c·m^{2/3}` y
+`deg_S(v) ∈ {⌊βd_v⌋, ⌈βd_v⌉}`, `β = |S|/m`, para todo `v ∈ S`** — balance proporcional
+de ventana 1, unilateral, a la escala de KSW (el primer momento vive exactamente hasta
+`m^{2/3}`: entropía `(s/3)log m` vs costo `(s/6)log m`). Probarlo para todo grafo daría
+cotas `ω(log)` vía la escalera de ventanas. Mediciones de régimen finito (criticalidad
+en 1/2, estante de defecto, distancia de edición ≈ 1 por defecto, unilateralidad) como
+guía del mecanismo: `documentos/lema_medio_nucleo_borrador_2026-08-06.md`.
 
 #### 15.3 La medición decisiva y `(BOOT′)`
 

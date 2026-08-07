@@ -125,20 +125,37 @@ edge-probability factor cancels the H-count exactly at the `(d/2)k log k` scale*
 the non-edge mass `e^{−āK(1−λ)}` then gives a strictly negative exponent
 `−δ·k·log n` once `α ≥ 2(1+δ)·log n / k*`.)*
 
-Formally the sparse regime is the **boundary Laplace** of the slice integral
-`∫ e^{φ(u)} h(u)^k du` at `u = α` (the interior saddle `u = λ` exits the support when
-`λ < α`): no separate combinatorial argument. The independent-set constraint is its
-`d = 0` case and **forces the rate**
+**RESOLVED (explicit inequalities).** Clean pointwise bounds, no Taylor:
+`∏_{ij∈E} p_ij ≤ ā^m` and `∏_{ij∉E}(1−p_ij) ≤ (1−ā)^{K−m}` (AM–GM against
+`Σ_E p = mā`, `Σ_Ē(1−p) = (K−m)(1−ā)` — exact identities for regular `H`). Then:
 
-```
-α(n) = 2(1+δ)·log n / k*,   k* = (√(2e)+o(1))·√n,
-```
+- **Boundary Laplace** (valid for `λ̂ ≤ α/2`, where `g'(α) ≤ −1/2+o(1)`): the density of
+  `ā` near the left edge gives
+  `E[ā^m(1−ā)^{K−m}] ≤ e^{K g(α)}·(k/(W·K·|g'(α)|))^k`, whose `−k·log(Wk/4)` **cancels
+  the set-entropy** `k·log(ne/k)`, leaving `k·log(4eC/W)`, `C = n/k²`.
+- With `log|H(k,d)| = m·log(ek/d) + O(d² + log k)` (Bender–Canfield/McKay) and
+  `(K−m)·log(1−α) ≤ −(K−m)α + O(Kα²)`, the per-`k` exponent at the in-range worst
+  degree `d = αk/2` is
+  ```
+  (αk/4)·[log(2e) − 2] + log(4eC/W) + O(log-terms)  =  −0.1534·(αk/4)·(1+o(1)) < 0,
+  ```
+  a **negative margin with an explicit constant, uniform in the free parameter `M`
+  below**; smaller `d` (including `d = 0`, the independent-set case) have larger margin.
+- **Join with the main regime — no gap, at zero cost in the constant.** The spectral
+  factor `F_spec = ((1−λ)/λ)^{1/(4λ)}` forces the determinant machinery to stop at
+  `d ≥ c₄·log k` (`c₄ ≈ 1/(4ε₅)` where `C ≤ (1−ε₅)/(2e)`). Choosing
+  ```
+  α = M·log n/k₀,   M = O(1/ε₅) a constant,
+  ```
+  the boundary regime covers `d ≤ αk/2 = M(k/k₀)·log k·(1+o(1))`, overlapping the main
+  regime for `M ≥ 2c₄`; the boundary margin `−0.1534` is `M`-independent, the
+  independent-set cap only improves (`(2/α)log n = 2k₀/M < k₀`), and the main-regime
+  price is `(1−2α)^{−1} = 1 + O(M log n/√n) = 1+o(1)`. **No bite on `√(2e)`.**
+- Dense `d` mirrors under `a ↦ 1−a`.
 
-with the main-regime penalty `(1−2α)^{−1} = 1+o(1)`. Dense `d` mirrors under
-`a ↦ 1−a`. **[Status: signs checked twice with one flip-flop en route — this section
-and its JOIN with the main regime (λ from `Θ(α)` up to `Θ(1)`, where the determinant
-machinery must already be active) is Risk zone #2, the most delicate part of the paper.
-To be written with explicit inequalities before anything else.]**
+**[Status: derived with explicit constants; the two earlier flip-flops are resolved by
+the AM–GM identities (which remove all Taylor issues from this regime). Remaining risk
+concentrates solely in §6 (outliers) and the `(1±O(ε))` bookkeeping of §§3–5.]**
 
 ## 8. What remains, in order
 

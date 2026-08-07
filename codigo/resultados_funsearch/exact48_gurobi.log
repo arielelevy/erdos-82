@@ -14,3 +14,4 @@ m=48: WLOG d+1 <= (m-1)/2, o sea d <= 22. referencias: m/2=24.0  m^(2/3)=13.2  2
   d= 21 b= 46 F= 18 SIN CERT  F/m=0.375
   d= 21 b= 26 F= 18 SIN CERT  F/m=0.375
   d= 22 b= 44 F= 16 SIN CERT  F/m=0.333
+  d= 22 b= 24 F= 16 SIN CERT  F/m=0.333

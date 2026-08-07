@@ -10,9 +10,23 @@
 > y con la serie `F ≈ 1.4·m^{2/3}` de spread-1: es el mismo colapso.
 >
 > **El objeto corregido (vigente):** la prescripción PROPORCIONAL
-> `deg_S(v) ∈ {⌊βd_v⌋, ⌈βd_v⌉}` con `β = |S|/m` — su primer momento vive exactamente
-> hasta `|S| = Θ(m^{2/3})` (entropía `(s/3)log m` vs costo `(s/6)log m`), la escala de
-> KSW y de la serie del proyecto. Enunciado a probar:
+> `deg_S(v) ∈ {⌊βd_v⌋, ⌈βd_v⌉}` con `β = |S|/m`. **Primer momento, cuenta correcta**
+> (la de (H″) contaba mal: con `β` acompañando al tamaño, el objetivo cae en el centro
+> de `deg_S(v) ~ Bin(d_v, β)`, cuyo ancho es `√(βd_v)` — no `√m`):
+>
+> ```
+> E[#S de tamaño s] ≈ C(m,s)·Θ(1/√(βd))^s = exp[ s·log(m/s) + s − (s/2)·log s + O(s) ],
+> β = s/m,  βd ≈ s/2 en el régimen denso
+> ```
+>
+> positivo mientras `log(m/s) + 1 > (log s)/2`, o sea **hasta `s ≈ m^{2/3}`** — y ése es
+> **exactamente el balance que produce el `n^{2/3}` de Krivelevich–Sudakov–Wormald** para
+> regulares inducidos en `G(n,½)`: entropía de elegir el conjunto contra costo de acertar
+> los grados. (H‴) es la generalización de KSW a **grados prescriptos proporcionales**,
+> con el mismo exponente por la misma razón, y coincide con la serie medida del proyecto
+> (`F ≈ 1.4·m^{2/3}` en spread 1) y con la dualidad de la Rama 8.
+>
+> Enunciado a probar:
 >
 > **(H‴)** Todo grafo de orden `m` tiene `S` con `|S| ≥ c·m^{2/3}` y
 > `deg_S(v) ∈ {⌊βd_v⌋, ⌈βd_v⌉}`, `β = |S|/m`, para todo `v ∈ S`.
@@ -64,6 +78,43 @@ del redondeo), y la fragilidad del piso explica la caída "por exactamente 1" de
 `G` de orden `m`, grados `d_v`. Para `S ⊆ V` y `v ∈ S`, el **defecto** es
 `δ_S(v) = deg_S(v) − ⌊d_v/2⌋`. (H′) pide `S` con `|S| ≥ m/2 − O(1)` y `δ_S ≡ 0` en `S`
 (⚠ refutada como universal; ver arriba — el objetivo vigente es (H″)).
+
+## 0bis. (H‴): mapa de ataque, y por qué NO es "otra conjetura" (2026-08-07)
+
+**Es la interpolación entre dos teoremas conocidos**, con el mismo exponente:
+
+| régimen | estado |
+|---|---|
+| `s` chico, `β → 0` | trivial |
+| `s = Θ(m^{2/3})`, `G` **aleatorio**, target constante (`d`-regular) | **Teorema (KSW 2011)** |
+| `s = Θ(m^{2/3})`, `G` **arbitrario**, target proporcional | **(H‴) — el aporte posible** |
+| `s = Θ(m)`, `β = ½` | **falso** (colapso del primer momento; medido hoy) |
+
+Es decir: (H‴) no inventa una escala nueva — pide que el resultado de KSW **sobreviva al
+pasar de aleatorio a arbitrario**, cambiando el target constante por el proporcional
+(que es justo lo que un grafo con grados heterogéneos puede sostener).
+
+**Tres vías de ataque, en orden de plausibilidad:**
+
+1. **Segundo momento con condicionamiento** (la de KSW): funciona en `G(n,½)` porque las
+   coincidencias de grados son casi independientes. Para `G` arbitrario hace falta un
+   sustituto de esa independencia — candidato: aplicar el segundo momento **sobre la
+   aleatoriedad de `S`** (no del grafo), lo que exige anticoncentración de
+   `deg_S(v)` uniforme sobre grafos: **Littlewood–Offord para vectores 0/1**, que es
+   tecnología existente (Erdős, Halász, y las versiones inversas de Nguyen–Vu).
+2. **Vía la escalera de ventanas** (lo medido ayer): la ventana 1 con target constante
+   ya da tamaño **lineal** certificado (`0.55m`–`0.57m`). (H‴) pide ventana 1 con target
+   proporcional a tamaño `m^{2/3}` ≪ lineal: **hay muchísimo aire**. Formalizar el paso
+   "ventana con target constante ⟹ ventana con target proporcional a menor escala" sería
+   una reducción barata a un hecho ya medido.
+3. **Constructiva/absorción** (arquitectura de §1 abajo): fase A hasta defecto `O(1)` a
+   escala `m^{2/3}`, fase B de absorción. Ahora con el primer momento a favor, la fase A
+   es un problema de discrepancia **con holgura**, no crítico — mucho más fácil que la
+   versión (H″).
+
+⚠ El dato duro que la sostiene: `F ≈ 1.4·m^{2/3}` medido en spread 1 hasta `m = 48` con
+exactos certificados — o sea que en la clase más rígida el objeto de (H‴) **existe con
+la constante correcta**.
 
 ## 1. La reducción en dos fases
 

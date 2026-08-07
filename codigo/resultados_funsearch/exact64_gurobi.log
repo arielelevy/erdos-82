@@ -12,3 +12,4 @@ m=64: WLOG d+1 <= (m-1)/2, o sea d <= 30. referencias: m/2=32.0  m^(2/3)=16.0  2
   d= 28 b= 34 F= 16 SIN CERT  F/m=0.250
   d= 29 b= 46 F= 17 SIN CERT  F/m=0.266
   d= 29 b= 32 F= 16 SIN CERT  F/m=0.250
+  d= 29 b= 14 F= 16 SIN CERT  F/m=0.250

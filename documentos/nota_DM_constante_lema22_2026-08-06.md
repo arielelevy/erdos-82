@@ -1,5 +1,26 @@
 # Mejorar la constante 4.257 de Dyson–McKay: el margen NO está en el Lema 2.3
 
+> ⚠ **VEREDICTO 2026-08-07 (leer primero).** La forma cerrada del perfil dos-puntos
+> (validada contra la grilla fina a 3 decimales: `c*(0.09, 0.131) = 0.633` vs `0.634`)
+> cierra la pregunta del enfoque puntual-en-y:
+>
+> `c*₂ₚₜ(α, λ) = ¼·[1/(1−α)² + 1/(1−λ)²]`, con las aristas escondidas en el canal
+> cruzado `w = 0` (factible para `λ ≤ ½`), y **óptimo global de la familia:
+> A = 4.2494** (α = 0.190, binding λ → α) contra 4.2557 de DM — mejora del 0.15%,
+> es decir, **nada**. En el borde `λ → α` el perfil degenera con `c* → c₂` exacto: el
+> adversario recupera el peor caso de DM. Toda la erosión numérica del día
+> (3.76 → 3.96 → 4.18 → 4.25) era la convergencia a esta verdad.
+>
+> **Conclusión en dos partes**: (1) resultado negativo nítido — la constante de DM es
+> casi óptima para cualquier esquema que use el ínfimo puntual sobre los perfiles `y`;
+> la holgura del Lema 2.2 no es explotable uniformemente. (2) La mejora real, si existe,
+> vive en la **estratificación por medida**: los perfiles malos (dos-puntos) requieren
+> que los `a_i` se concentren en dos ventanas — conjuntos de medida `e^{−Θ(k)}` bajo el
+> cubo uniforme — y la cadena que pondere por medida (Lipschitz de `c*` en `μ` +
+> covering + cota de medida del conjunto malo) puede recuperar curvatura refinada en el
+> conjunto típico. Ese es el único camino abierto de este frente, y es un teorema más
+> interesante que el original. Los §§ siguientes quedan como registro del camino.
+
 **Fecha: 2026-08-06.** Corrige el diagnóstico de MAPA §4quater a la luz de la lectura completa
 de la prueba del Teorema 1.1 (arXiv:2604.08215, Sección 2). Etiquetas: **Probado / Verificado
 numéricamente / Heurístico / Abierto**.

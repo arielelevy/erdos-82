@@ -629,16 +629,15 @@ un vértice:
 
 #### 15.2 Los dos teoremas en construcción
 
-**(a) Mejorar la constante de Dyson–McKay** (`f(n) ≤ 4.257√n`, abril 2026). La curvatura
-del su Lema 2.2 con el signo correcto + un LP de transporte sobre acoplamientos
-λ-regulares fraccionarios da una cota **uniforme sobre H** (sin estratificación; el
-politopo fraccionario contiene a todo `H` entero), y la cadena de ellos pasa textual con
-`c₂ → c*`. Numérico: planicie `A ≈ 3.9` (exploración α ∈ 0.08–0.19; grilla fina de
-confirmación corriendo). Anatomía del peor perfil ya extraída (dos puntos en `±(λ−α)`,
-aristas escondidas en el canal de desviación cero) — la cota analítica `c* ≥ c₂(1+δ)` es
-ahora una optimización de dos variables en forma cerrada. Falta: cerrar la grilla,
-escribir el `δ`, rigorizar discretización. Detalle:
-`documentos/nota_DM_constante_lema22_2026-08-06.md`.
+**(a) La constante de Dyson–McKay — pregunta RESPONDIDA, en dos partes** (07-ago). La
+forma cerrada del peor perfil (dos puntos en `±(λ−α)`, aristas escondidas en el canal
+`w = 0`; validada contra la búsqueda numérica a 3 decimales) da
+`c*₂ₚₜ = ¼[1/(1−α)² + 1/(1−λ)²]` y óptimo global `A = 4.2494` contra 4.2557:
+**la constante de DM es casi óptima para todo esquema puntual-en-y** — la holgura de su
+Lema 2.2 no es explotable uniformemente (resultado negativo nítido). La mejora real, si
+existe, requiere **estratificación por medida** (los perfiles malos pesan `e^{−Θ(k)}` en
+el cubo): único camino abierto de este frente, teorema más interesante que el original.
+Detalle y veredicto: `documentos/nota_DM_constante_lema22_2026-08-06.md`.
 
 **(b) El lema de medio-núcleo (H″)**. Enunciado vigente (el piso clavado `⌊d_v/2⌋` quedó
 REFUTADO con certificado en `G(36,1/2)`): existe `S` con `|S| ≥ m/2 − O(1)` y

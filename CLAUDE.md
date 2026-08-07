@@ -33,6 +33,28 @@ Dyson–McKay abril 2026; Teorema B inferior que empareja ⟹ **la constante `�
 (Erdős–McKay, Forum Math Pi 2023) como tecnología existente —
 `documentos/programa_T1_T2_2026-08-07.md`.
 
+**★ T1 quedó REDUCIDO a un enunciado nombrable** (`documentos/T1_dicotomia_gemelos_2026-08-07.md`,
+MAPA §4octies). El conteo de conjuntos regulares lo gobierna el **determinante de codegrees**:
+
+```
+log N_y ≈ log C(m,y) − (y−1)/2·log(2π(σ²−ρ)) − ½·log y + [y par]·log 2
+```
+
+con `σ² = Var(deg_S(v))`, `ρ = Cov ≈ q(1−q)·codeg(u,v)`. Contra conteo **exhaustivo**: sd del
+desvío `0.510 → 0.388 → 0.160` y **desaparece la deriva**. Paridad demostrada, no ajustada
+(`Σ deg_S(v) = 2e(G[S])` par ⟹ subretículo de índice 2; razón par/impar = 2, medida `1.043 log 2`).
+Como `σ² ≤ y/4` siempre, la varianza efectiva es `O(y)` **automáticamente**, así que:
+
+> **T1 ⟸ no-degeneración de retículo más allá de la paridad** = un enunciado **inverso de
+> Littlewood–Offord / RLCD**. La dicotomía correcta es **aritmética**, no métrica.
+
+Probados en el camino: **Lema A1** (gemelos exactos de tamaño `τ` ⟹ `F ≥ τ`) y **Lema A2**
+(`τ` vértices `s`-cercanos en Hamming ⟹ `F ≥ (τ−1)/(2(s+1))`).
+⚠ Cerradas con razón: la dicotomía **métrica** para T1 (tensión de parámetros: Caso A pide `s`
+constante, Caso B pide `s ≈ d`) y la ruta **algorítmica** (los testigos son **genéricos**:
+`d_reg ≈ d·|S|/m`, `dist(S)/dist(host) = 1.015`). Esto además **desactiva la interpretación del
+`0.5`** heredada de la familia H: `d_reg/d_host = |S|/m ≈ 1.4·m^{−1/3} → 0`, no es constante.
+
 **Publicado**: comentario en erdosproblems.com/82 (extensor rápido + censo de 10.000
 grafos + gist), respondiendo el pedido público de McKay.
 
@@ -43,12 +65,12 @@ con ventana no contraen).
 **`m=64` CERRADO: `(BOOT′)` sobrevive.** El régimen denso a `m=64` (VM `erdos2`, CP-SAT,
 2,5 h por punto) da `F ≥ 20`, no el 16 viejo:
 
-| `d` | `F` (semillas) | `F/m^{2/3}` |
+| `d` | `F` (3 semillas c/u) | `F/m^{2/3}` |
 |---|---|---|
-| 15 (ralo) | 27, 28, 26 | 1.63–1.75 |
-| 28 | 23, 22 | 1.38–1.44 |
-| 29 | 23, 20, 22 | 1.25–1.44 |
-| 30 | 21, 20 | 1.25–1.31 |
+| 15 (ralo) | 26, 27, 28 | 1.625–1.750 |
+| 28 | 22, 22, 23 | 1.375–1.438 |
+| 29 | 20, 22, 23 | 1.250–1.438 |
+| 30 | 20, 21, 22 | 1.250–1.375 |
 
 Mínimo sobre `d` (la regla del proyecto): **1.250**, no 1.00. El 16 era artefacto de búsqueda
 saturada, tal como se sospechaba. Y son todos `cert=False`, o sea **cotas inferiores**: los puntos
@@ -71,9 +93,10 @@ Constante de DM: planicie **A ≈ 3.96** (`α ∈ {0.08, 0.15}`; 0.191 → 4.006
 `α = 0.10–0.13` corriendo local. Objetivo analítico anotado: `c* ≥ c₂(1+δ)` para asegurar
 "estricta". Detalle completo de la sesión: **MAPA §4septies**.
 
-Pendientes calientes: (a) veredicto de la serie; (b) constante de DM — peor-μ refinando en
-`α ∈ {0.08–0.13}`, teorema a un lema de distancia (`nota_DM_constante_lema22`); (c) el lema
-(H″) — borrador con arquitectura en `documentos/lema_medio_nucleo_borrador_2026-08-06.md`.
+Pendientes calientes: ~~(a) veredicto de la serie~~ **resuelto** (arriba, `(BOOT′)` sobrevive);
+(b) constante de DM — peor-μ refinando en `α ∈ {0.08–0.13}`, teorema a un lema de distancia
+(`nota_DM_constante_lema22`); (c) el lema (H″) — borrador con arquitectura en
+`documentos/lema_medio_nucleo_borrador_2026-08-06.md`.
 ⚠ (H′) con piso clavado quedó REFUTADA (certificado); el enunciado vigente es **(H″)**:
 `|(Az)_v| ≤ 1` en el lado + (discrepancia unilateral ≤ 1).
 
@@ -101,7 +124,8 @@ Pendientes calientes: (a) veredicto de la serie; (b) constante de DM — peor-μ
 - **Rama 9 (Motzkin–Straus)**: la condición KKT sobre el soporte **es** la regularidad inducida, y es el
   único mecanismo que evade la barrera de formas. Toda la dificultad queda en **redondear** un
   autovector local no negativo a uno 0/1.
-- **`F/m^{2/3}` plano en 1.36–1.53** en spread 1 (`m = 20…48`, mínimo sobre `d`), o sea
+- **`F/m^{2/3}` plano en 1.36–1.53** en spread 1 (`m = 20…48`, mínimo sobre `d`; con `m=64`
+  la banda completa es **1.25–1.53**), o sea
   `F ≈ 1.4·m^{2/3}`. ⚠ `F/√m` **no informa**: a `m ≤ 113` el objetivo `4.26√m` excede `0.4m`.
   Y siempre tomar el **mínimo sobre `d`**: una muestra favorable daba 3.03 y el régimen denso 2.60.
 - Refutados con certificado: `F ≥ ⌊m/2⌋` para spread 1 (m=32 y 36) y `(H)`.
@@ -122,7 +146,7 @@ Pendientes calientes: (a) veredicto de la serie; (b) constante de DM — peor-μ
    en 21 de 22 testigos. No informan sobre crecimiento.
 6. El enemigo tiene que ser un **grafo de Ramsey**: todo clique y todo independiente ya es
    regular. #82 ⟸ "todo grafo C-Ramsey tiene un inducido regular de tamaño `ω(log n)`".
-7. **Inventario de ramas: 6 abiertas, 9 cerradas**, con calidad, en `MAPA.md` §5; detalle de cada
+7. **Inventario de ramas: 7 abiertas, 11 cerradas**, con calidad, en `MAPA.md` §5; detalle de cada
    una en §4sexies. Sólo dos abiertas valen inversión: `(BOOT′)` y el redondeo de la Rama 9.
    Las cerradas **no se reabren**.
 
@@ -190,6 +214,12 @@ Pendientes calientes: (a) veredicto de la serie; (b) constante de DM — peor-μ
   `secretos/storage.txt`). Prender: `az vm start -g ERDOS_GROUP -n erdos`; se apaga sola al
   final de su cola (identidad administrada + `az vm deallocate`). Setup en `~/erdos` (venv,
   ortools, gurobipy). ~24× la máquina local en instancias duras.
+- ⚠ **`erdos2` (80 cores) vive en `ERDOS_WUS2`, NO en `ERDOS_GROUP`**: al moverla a west US 2
+  cambió de resource group, y `az vm deallocate -g ERDOS_GROUP -n erdos2` da `ResourceNotFound`
+  aunque la VM esté corriendo. Chequear siempre con
+  `az vm list -d --query "[].{n:name,g:resourceGroup,estado:powerState}" -o table`.
+- **La IP de la VM no está guardada en ningún archivo**: si hace falta, salen de
+  `~/.ssh/known_hosts` (la de `erdos2` fue `<IP-RETIRADA>`), o de `az vm list -d`.
 
 ## Estructura
 

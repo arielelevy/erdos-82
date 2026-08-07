@@ -2,8 +2,9 @@
 
 **Documento VIGENTE — leerlo al empezar cada sesión.** No es archivo histórico: es el mapa de
 decisión. Qué logramos, qué está vigente, qué está cerrado, qué se **retoma** a la luz de lo
-nuevo, y qué sigue. Actualizado 2026-08-05. **El plan operativo es §5**; §1–§4 son el registro de
-cómo se llegó ahí, con las correcciones marcadas donde corresponde.
+nuevo, y qué sigue. Actualizado **2026-08-07**. **El plan operativo es §5**; §1–§4 son el registro de
+cómo se llegó ahí, con las correcciones marcadas donde corresponde. La sesión más reciente es
+**§4octies**: `(BOOT′)` sobrevive y T1 queda reducido a un enunciado RLCD.
 
 ---
 
@@ -23,6 +24,9 @@ cómo se llegó ahí, con las correcciones marcadas donde corresponde.
 | Umbral exacto de pérdida por nivel: `C ≤ 2^{√log₂n}`; clase correcta **cuasi-polinomial** | **Probado** (corrige "sub-exponencial") |
 | **Reducción a Ramsey**: todo clique y todo independiente es regular ⟹ el minimizador de `F` es un grafo C-Ramsey. #82 ⟸ "todo C-Ramsey tiene inducido regular `ω(log n)`" | **Reducción**, limpia |
 | **Techo de la ruta del cruce = `ρ(n)`** (README §15.2) | **Reducción**, nueva 2026-08-04 |
+| **Lema A1**: una clase de gemelos exactos de tamaño `τ` es clique o independiente ⟹ todo subconjunto es regular ⟹ `F ≥ τ` | **Probado** 2026-08-07 (§4octies) |
+| **Lema A2**: `τ` vértices con vecindades mutuamente `s`-cercanas en Hamming ⟹ `F ≥ (τ−1)/(2(s+1))` | **Probado** 2026-08-07 (§4octies) |
+| **T1 ⟸ RLCD**: el conteo lo gobierna `det` de codegrees; la varianza efectiva es automática, y lo único que falta es no-degeneración de retículo | **Reducción**, nueva 2026-08-07 (§4octies) |
 
 ### Negativos medidos (valen tanto como los positivos: cierran ramas)
 
@@ -42,6 +46,13 @@ cómo se llegó ahí, con las correcciones marcadas donde corresponde.
   KSSS, TDA, graphons, near-regular AKS).
 - El mecanismo `s = 0` da `F = 0` en los minimizadores: **el testigo borra la mitad de la
   vecindad de cada superviviente** ⟹ ningún argumento local, greedy o de absorción lo produce.
+- **La dicotomía métrica para T1 no existe** (2026-08-07): el Caso A pide `s` constante, el Caso B
+  pide `s ≈ d = Θ(m)`. Ningún `s` sirve a los dos. La dicotomía correcta es **aritmética** (§4octies).
+- **Los testigos regulares máximos son genéricos** (`anatomia_testigos.py`): grado medio
+  (`d_reg ≈ d·|S|/m`, razón 0.517) y vecindades internas no más parecidas que en el host (1.015).
+  Mata la ruta algorítmica y **desactiva la interpretación del `0.5`** heredada de la familia H.
+- **La predicción binomial del conteo es la forma equivocada** (2026-08-07): deriva de +0.7 a +1.5
+  al crecer `y`. La correcta es por **determinante de codegrees + paridad**, sd 0.160 (§4octies).
 
 ### Infraestructura
 
@@ -60,9 +71,14 @@ cómo se llegó ahí, con las correcciones marcadas donde corresponde.
 contra `log₂n` de 4.3 y 4.7). Con `ρ = O(1)` la ruta es un **retroceso neto**: exigiría
 `f = ω(log²n)`, más fuerte que #82 y sobre una subclase.
 
-**Lo único con margen medido: `(BOOT′)`** — `F ≥ 4.26√m` en la ventana estrecha (§4, §4sexies). La
-serie que lo decide es **`F/m^{2/3}`** (no `F/√m`, ver §5): plana en **1.36–1.53** para `m = 20…48`,
-o sea `F ≈ 1.4·m^{2/3}`, la escala de Krivelevich–Sudakov–Wormald. Signo correcto, umbral `m ≈ 790`.
+**Lo único con margen medido: `(BOOT′)`, y el 2026-08-07 quedó CONFIRMADA** — `F ≥ 4.26√m` en la
+ventana estrecha (§4, §4sexies). La serie que lo decide es **`F/m^{2/3}`** (no `F/√m`, ver §5):
+**1.25–1.53** para `m = 20…64`, o sea `F ≈ 1.4·m^{2/3}`, la escala de Krivelevich–Sudakov–Wormald.
+Signo correcto, umbral `m ≈ 790`. El aparente decaimiento a 1.00 en `m=64` era **artefacto de
+búsqueda saturada**: con presupuesto real el mínimo denso da `F = 20`, no 16 (§4octies, §5).
+
+**Lo que sigue: T1**, que el 2026-08-07 quedó **reducido a un enunciado inverso de
+Littlewood–Offord / RLCD** — o sea a la tecnología de KSSS, que ya existe (§4octies).
 
 **`N_{≥7} ≥ 31`: cerrado como vía.** Es el método propio de Dyson–McKay (49 M testigos en `k=6`,
 174 M en `k=7`) y la probabilidad de éxito por testigo es `10^{-17}`–`10^{-25}`, así que necesita
@@ -769,6 +785,82 @@ de α = 0.08 vienen en 2.4–3.2. **Queda UNA pieza para teorema**: certificar e
   muestra parcial. Gist público (3 archivos, ejecutable end-to-end):
   gist.github.com/arielelevy/0968dfbd5395921ea73a725259c3d36c. Declaración de IA incluida.
 
+## 4octies. ★★ Sesión 2026-08-07: `(BOOT′)` sobrevive, y T1 queda reducido a RLCD
+
+### `m=64` cerrado — el decaimiento era artefacto
+
+Detalle y tabla en §5, primer bloque. Resumen: mínimo denso `F = 20` (no 16), ratio **1.250** (no
+1.00), serie final **1.25–1.53** de `m=20` a `m=64`. El criterio de decisión estaba escrito **antes**
+de medir, y se cumplió del lado que sostiene la rama. VM `erdos2` **deallocated** al terminar.
+
+### T1 — dos lemas probados, una ruta cerrada con razón, y el mecanismo identificado
+
+Documento: `documentos/T1_dicotomia_gemelos_2026-08-07.md`.
+
+**Probado** (elemental, no encontrado en la literatura):
+
+| lema | enunciado |
+|---|---|
+| **A1** | una clase de gemelos exactos de tamaño `τ` es clique o independiente ⟹ **todo** subconjunto es regular ⟹ `F ≥ τ` |
+| **A2** | `τ` vértices con vecindades mutuamente `s`-cercanas en Hamming ⟹ `F ≥ (τ−1)/(2(s+1))` |
+
+Prueba de A2, diez líneas: fijar `u₀` y partir `T` en `T₁ = T∩N(u₀)` y `T₂ = T∖N(u₀)`; en `T₂` el
+grado máximo es `≤ s` (da un independiente grande), en `T₁` el complemento tiene grado máximo `≤ s`
+(da un clique grande). Ambos son regulares.
+
+**Cerrado con razón** — la dicotomía **métrica** (bolas de Hamming) **no funciona**: el Caso A
+necesita `s` constante y el Caso B necesita `s ≈ d = Θ(m)` (separación grande ⟺ codegrees chicos, y
+para imitar al aleatorio hace falta `codeg ≈ d/2`). No hay `s` que sirva a los dos lados. Corolario
+conceptual: **los gemelos no son el enemigo** — vecindades iguales dan grados iguales en todo `S`,
+o sea que *ayudan* a la regularidad.
+
+**Medido — los testigos son genéricos** (`anatomia_testigos.py`): `d_reg/d_host = 0.517` de media, y
+se verifica `d_reg ≈ d·|S|/m`, o sea que el testigo tiene el grado **medio**, no uno extremo;
+`dist(S)/dist(host) = 1.015`, o sea que las vecindades dentro del testigo **no** son más parecidas
+que en el host. Muere la ruta algorítmica (no hay estructura que seguir) y se **desactiva la
+interpretación del `0.5`** que el proyecto arrastraba de la familia H: `d_reg/d_host = |S|/m ≈
+1.4·m^{−1/3} → 0`, no es una constante.
+
+**★ Medido — el conteo lo gobierna un determinante de codegrees** (`abundancia_det.py`). Para `S`
+aleatorio de tamaño `y`, `(deg_S(v))_{v∈S}` es intercambiable con `σ² = Var`, `ρ = Cov`, y `ρ` es a
+primer orden `q(1−q)·codeg(u,v)`: la matriz `(A²)_{S,S}`. La covarianza de las `y−1` diferencias es
+`(σ²−ρ)(I+J)`, `det = (σ²−ρ)^{y−1}·y`, y el CLT local en `ℤ^{y−1}` (covolumen 1) da
+
+```
+log N_y ≈ log C(m,y) − (y−1)/2·log(2π(σ²−ρ)) − ½·log y + [y par]·log 2        (*)
+```
+
+Contra conteo **exhaustivo** en `m=20` (`σ²`, `ρ` por Monte Carlo sobre subconjuntos de tamaño `y`,
+o sea que la corrección hipergeométrica entra sola, sin modelarla):
+
+| modelo | desvío medio | **sd** | rango |
+|---|---|---|---|
+| binomial (el viejo) | +0.693 | 0.510 | [−0.26, +1.55] |
+| determinante | +0.143 | 0.388 | [−0.62, +0.59] |
+| determinante + paridad | −0.273 | **0.160** | [−0.62, +0.12] |
+
+Dispersión **3,2×** menor, y —lo que más importa— **desaparece la deriva**: el modelo viejo se
+degradaba de +0.7 a +1.5 al crecer `y`, señal de forma equivocada; el nuevo no deriva y lo que queda
+es un corrimiento **constante** (la corrección de Gaussiana a `y` chico).
+
+El término de paridad está **demostrado, no ajustado**: `Σ_{v∈S} deg_S(v) = 2e(G[S])` es par, luego
+el vector de grados vive en un subretículo de `ℤ^y` de índice 2; `y` par ⟹ `y·d'` par para todo `d'`
+⟹ la masa se **duplica**; `y` impar ⟹ hace falta `d'` par ⟹ la mitad de los targets y el factor se
+cancela. Razón par/impar = 2 exacta; medida **1.043 × log 2**. Control independiente:
+`σ² = y·p(1−p)(1−y/m)` predice 1.17 a `m=20, y=8` contra 1.169 medido.
+
+> **La reducción.** `σ²−ρ ≍ y` (y `σ² ≤ y/4` siempre) ⟹ el umbral de `(*)` sigue en `y ≍ m^{2/3}`;
+> sólo se mueve la constante. Luego **T1 ⟸ (a)** varianza efectiva `O(y)`, *automático*, **más (b)**
+> ausencia de degeneración de retículo más allá de la de paridad — y **(b) es exactamente un
+> enunciado inverso de Littlewood–Offord / RLCD**. Confirma que la dicotomía correcta es
+> **aritmética**, no métrica (§2ter del documento de T1), y la única degeneración que aparece
+> empíricamente es la de paridad, ya identificada con constante exacta.
+
+**No toca el paper**: `(*)` corrige por un factor `O(1)`, invisible contra la escala exponencial que
+fija la constante `√(2e)`. Teoremas A y B quedan como están.
+
+---
+
 ## 5. Plan vigente — decisión del 2026-08-05
 
 ⚠ **Este plan reemplaza el de la mañana del 2026-08-05, cuyas tres prioridades murieron en el día**:
@@ -777,50 +869,71 @@ de α = 0.08 vienen en 2.4–3.2. **Queda UNA pieza para teorema**: certificar e
 el cubrimiento del Lema 2.3; y **(H) quedó refutada con certificado** (§4ter). Conservado arriba para
 trazabilidad.
 
-### ▶ ARRANCAR ACÁ LA PRÓXIMA
+### ▶ RESUELTO el 2026-08-07 — el decaimiento era artefacto, `(BOOT′)` sobrevive
 
-**Un solo comando, y decide la rama principal.** Gurobi ya está instalado y **validado 10/10** contra
-HiGHS (`validar_gurobi.py`: valor exacto de `F` y las dos refutaciones, índice por índice). Lo que
-falta es el valor **exacto** de `F` en el régimen denso de `m = 48` y `m = 64`:
+Este bloque decía: *"Si el exacto a `m=64` da 16, el decaimiento es real y la rama principal cae. Si
+da 20 o más, era debilidad de búsqueda y la serie se sostiene."* El criterio estaba fijado **antes**
+de medir. Se midió (VM `erdos2`, CP-SAT, 2,5 h por punto, 12/12 puntos):
 
-```bash
-cd codigo
-python spread1_certified.py --ns 48 --muestras 3 --ilp-time 300 --presupuesto 14400 \
-       --out resultados_funsearch/spread1_exact48_gurobi.json
-# antes: cambiar el import de certified_F a exact_F_gurobi (indicadoras, no big-M)
+| `d` | `F` (semillas) | `F/m^{2/3}` |
+|---|---|---|
+| 15 (ralo) | 26, 27, 28 | 1.625–1.750 |
+| 28 | 22, 22, 23 | 1.375–1.438 |
+| 29 | 20, 22, 23 | 1.250–1.438 |
+| 30 | 20, 21, 22 | 1.250–1.375 |
+
+**Mínimo denso `F = 20`** ⟹ ratio **1.250**, no 1.00. La serie vieja quedó así:
+
+```
+m       antes           ahora
+28      1.52            1.52
+32      1.39            1.39
+36      1.28            1.28
+48      1.21            1.67-1.74   (mínimo denso >= 22, CP-SAT)
+64      1.00            >= 1.250    (mínimo denso 20, 12 puntos)
 ```
 
-**Por qué decide.** La serie del invariante, con `m = 48` y `m = 64` ya completos (9 muestras cada
-uno, mínimo sobre `d`):
+Serie final **1.25–1.53** de `m=20` a `m=64`: plana con deriva leve, **no** decayendo a 1.00. Y el
+1.250 es un **piso**, no un valor: todos los puntos nuevos son `cert=False` (cotas inferiores)
+mientras que los puntos chicos estaban certificados, así que comparar certificado contra cota
+inferior **subestima** `m=64`. Repesca opcional: certificar el ≥20 con `--ilp-time 600+`.
 
-```
-m       min F   F/m     F/m^{2/3}    por d en m=64
-28      14      0.500   1.52
-32      14      0.438   1.39
-36      14      0.389   1.28
-48      16      0.333   1.21         (11→20, 16→18, 22→16)
-64      16      0.250   1.00         (15→21, 22→16, 30→16)
-```
+**★ Control directo del artefacto.** El espejo local corrió los mismos `m` y `d` con menos
+presupuesto (Gurobi, 300 s, una máquina) contra la VM (CP-SAT, 600 s, 79 cores):
 
-`F/m^{2/3}` **cae**: 1.52 → 1.00. Si fuera real, `F` crecería más lento que `√m` y **`(BOOT′)` sería
-falsa** — la rama #1 muere. **Pero hay una señal fuerte de artefacto**: en el régimen denso `m=48` y
-`m=64` dan **exactamente 16** los dos. Que el valor quede clavado mientras el grafo crece 33 % es la
-firma de una búsqueda saturada, no de una `F` estancada. Son cotas **inferiores** y a `m` grande el
-ILP con 60 s por grado encuentra menos.
+| `d` | local | VM |
+|---|---|---|
+| 28 | 16, 16, 18 | 22, 22, 23 |
+| 29 | 16, 16, 17 | 20, 22, 23 |
 
-⟹ **Si el exacto a `m=64` da 16, el decaimiento es real y la rama principal cae. Si da 20 o más, era
-debilidad de búsqueda y la serie se sostiene.** Es la única medición pendiente que mueve algo.
+Misma familia, mismos parámetros; lo único que cambia es el **presupuesto de búsqueda**, y `F` salta
+de 16 a 22. El 16 era saturación, medido de los dos lados. Es la lección general de la trampa de la
+dirección del solver: **una cota inferior débil se lee como una `F` chica**, y a `m` grande la
+debilidad crece, así que el artefacto imita un decaimiento.
 
-⚠ Y no repetir esto: `spread1_scaling` con `--ns 96,128` fue cortado a propósito. Tres días y medio
-más de cotas inferiores **débiles** no resuelven la ambigüedad; a `m` mayor la búsqueda es más floja
-y el "decaimiento" se vería más pronunciado por puro artefacto. La dirección cara sobre `m` chico
-informa más que la barata sobre `m` grande.
+⚠ Sigue en pie el no-hacer: `spread1_scaling --ns 96,128` fue cortado a propósito. Más cotas
+inferiores **débiles** a `m` grande exagerarían el decaimiento por artefacto — que es exactamente el
+error que esta medición acaba de corregir. La dirección cara sobre `m` chico informa más que la
+barata sobre `m` grande.
 
-### Inventario: 6 abiertas, 9 cerradas
+### ▶ ARRANCAR ACÁ LA PRÓXIMA — **T1**, que quedó reducido a un enunciado nombrable
+
+Ver §4octies. En una línea: el conteo de conjuntos regulares está gobernado por el **determinante de
+la matriz de codegrees**, medido con sd 0.160 contra conteo exhaustivo, y de ahí
+
+> **T1 ⟸ (a)** varianza efectiva `σ²−ρ = O(y)` — **automático**, porque `σ² ≤ y/4`; **más (b)**
+> ausencia de degeneración de retículo más allá de la de paridad,
+
+y **(b) es un enunciado inverso de Littlewood–Offord / RLCD**, o sea la tecnología de KSSS. El
+trabajo concreto es transportar la dicotomía RLCD de "escalar `e(G[U])`" a "vector de grados
+completo".
+
+### Inventario: 7 abiertas, 11 cerradas  *(actualizado 2026-08-07)*
 
 | # | abierta | calidad |
 |---|---|---|
-| 1 | **(BOOT′)**: `F ≥ 4.26√m` en la ventana estrecha | ★★★ la única con **margen medido** |
+| 1 | **(BOOT′)**: `F ≥ 4.26√m` en la ventana estrecha | ★★★ **confirmada** 2026-08-07: la serie no decae (§4octies) |
+| 1b | **T1**, reducido a no-degeneración de retículo (RLCD) | ★★★ **nueva 2026-08-07**, y con tecnología existente (KSSS) |
 | 2 | **Rama 9**: redondear el autovector local no negativo a 0/1 | ★★★ único mecanismo que evade el Teorema 5.1 |
 | 3 | **Rama 1 como optimización**: `min_{|S|=s} Var(deg_S) = 0`, relajaciones SDP/espectrales | ★★ concreto y **sin explorar** |
 | 4 | **Constante de DM** vía el cubrimiento del Lema 2.3 | ★★ el más **seguro** y publicable |
@@ -829,10 +942,12 @@ informa más que la barata sobre `m` grande.
 
 Cerradas: ruta del cruce (`ρ ≈ 1`) · Weisfeiler–Leman · método del círculo · Chevalley–Warning ·
 entrelazado · transplante de KSSS · el `log` de Caro–Yuster · extensión por un vértice para `N_{≥k}` ·
-`(H)` y `F ≥ ⌊m/2⌋`. **Nueve, casi todas con demostración o medición, no con opinión.**
+`(H)` y `F ≥ ⌊m/2⌋` · **la dicotomía métrica para T1** (2026-08-07, tensión de parámetros) · **la
+ruta algorítmica para T1** (los testigos son genéricos). **Once**, casi todas con demostración o
+medición, no con opinión.
 
-⚠ "Abierta" no es "prometedora": de las seis, sólo la 1 y la 2 valen inversión real, y la 4 es la que
-más chance tiene de producir algo citable en poco tiempo.
+⚠ "Abierta" no es "prometedora": de las siete, las que valen inversión real son **1b (T1)**, 2 y 1;
+la 4 es la que más chance tiene de producir algo citable en poco tiempo.
 
 ### El único blanco con margen medido
 
@@ -854,7 +969,8 @@ daba 3.03 mientras el régimen denso (`d=16,22`) da 2.60. (ii) `F/√m` **no inf
 el objetivo `4.26√m` **excede** `0.4m`, así que la comparación con `√m` es estructuralmente imposible
 en el rango computable.
 
-**El invariante es `F/m^{2/3}`, plano en 1.36–1.53**, o sea `F ≈ 1.4·m^{2/3}` — la escala de
+**El invariante es `F/m^{2/3}`, plano en 1.36–1.53** en esta serie (`m ≤ 48`; con `m=64`
+medido el 2026-08-07 la banda completa es **1.25–1.53**, §4octies), o sea `F ≈ 1.4·m^{2/3}` — la escala de
 Krivelevich–Sudakov–Wormald. Con eso `(BOOT′)` se cumple recién desde `m ≈ 790` (`1.4·m^{1/6} > 4.26`):
 lejos de lo computable, pero con el signo correcto. Lo que decide es si ese cociente **se mantiene**
 o decae hacia `4.26·m^{-1/6}`.

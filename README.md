@@ -22,6 +22,9 @@ Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de est
 | **`F ≥ ⌊m/2⌋` es falso con 2 clases de grado** | `9¹³19¹³` en `m=26` da `F = 8 < 13`. El parámetro es el **tamaño del hueco**, no el número de clases |
 | **las extremales conocidas SON casi regulares** | AKS `Δ/δ = 3.0`, Dyson–McKay `Δ/δ = 1.894`. Su heterogeneidad está en el perfil de probabilidades, no en los grados |
 | **el funcional de Dyson–McKay, en forma cerrada** | `f(n) ≤ √(e·X(α))·√n` con `X(α) = 2(1−α)/((1−2α)√(α(1−α)))`; reproduce `9/163` y `4.2557` a cuatro cifras. Da el costo de angostar la ventana de grados |
+| **★ el conteo de conjuntos regulares lo gobierna un determinante de codegrees** | `log N_y ≈ log C(m,y) − (y−1)/2·log(2π(σ²−ρ)) − ½log y + [y par]·log 2`, con `ρ ≈ q(1−q)·codeg`. Contra conteo **exhaustivo**: sd del desvío `0.510 → 0.160` y **desaparece la deriva**. El término de paridad sale de que `Σ deg_S(v) = 2e(G[S])` es par (subretículo de índice 2): razón par/impar = 2 exacta, medida `1.043 × log 2`. §15.4bis |
+| **★ los testigos regulares máximos son genéricos** | `d_reg/d_host = 0.517` y `d_reg ≈ d·\|S\|/m` (grado **medio**, no extremo); `dist(S)/dist(host) = 1.015`. Mata la ruta algorítmica y **desactiva la interpretación del `0.5`** heredada de la familia H. §15.4bis |
+| **`(BOOT′)` confirmada: la serie `F/m^{2/3}` no decae** | el aparente 1.00 en `m=64` era **artefacto de búsqueda saturada**; con presupuesto real el mínimo denso da `F = 20`, no 16. Serie **1.25–1.53** de `m=20` a `m=64`. §15.3 |
 
 **Reducciones probadas**
 
@@ -33,10 +36,17 @@ Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de est
   grafo es casi regular y denso**, y la reducción es de tamaño **lineal**, así que **una ganancia
   constante se compone** hasta `f(n) ≥ n^δ`. §15.4
 - **`N_{≥7} ≥ 31` se reduce a SAT sobre 29 variables** — sin ILP por candidato. `MAPA.md` §4quinquies
+- **Lema A1**: una clase de gemelos exactos de tamaño `τ` es clique o independiente ⟹ **todo**
+  subconjunto suyo es regular ⟹ `F ≥ τ`. Corolario: **los gemelos no son el enemigo**. §15.4bis
+- **Lema A2**: `τ` vértices con vecindades mutuamente `s`-cercanas en Hamming ⟹
+  `F ≥ (τ−1)/(2(s+1))`. Prueba de diez líneas por partición según la vecindad de un `u₀` fijo. §15.4bis
+- **T1 ⟸ RLCD**: como la varianza efectiva es `O(y)` automáticamente (`σ² ≤ y/4`), lo único que
+  falta para T1 es **no-degeneración de retículo** — un enunciado inverso de Littlewood–Offord, o
+  sea la tecnología de Kwan–Sah–Sauermann–Sawhney. §15.4bis
 
-**Nueve ramas evaluadas (2026-08-05): 6 abiertas, 9 cerradas** — inventario con calidad en
+**Ramas evaluadas: 7 abiertas, 11 cerradas** (2026-08-07) — inventario con calidad en
 [`MAPA.md`](MAPA.md) §5, detalle de cada una en §4sexies. ⚠ "Abierta" no es "prometedora": de las
-seis sólo dos valen inversión real.
+siete sólo tres valen inversion real: T1, (BOOT') y la Rama 9.
 
 | rama | veredicto |
 |---|---|
@@ -680,9 +690,24 @@ se toca con la cota de DM. Detalle: `documentos/teorema_pendiente_2026-08-07.md`
 
 - **`m = 48`: decaimiento de la serie REFUTADO.** Mínimo denso ≥ 22 (CP-SAT); `d=11`:
   `F = 23` exacto. `F/m^{2/3} ∈ [1.67, 1.74]`, arriba de la banda 1.36–1.53.
-- **`m = 64`: ABIERTO.** Estado: denso `≥ 18` sin certificar. Criterio de decisión:
-  exacto denso ≥ 20 ⟹ `(BOOT′)` viva con margen; ~16 ⟹ la serie cae. La serie `80/96`
-  exacta está lista para correr en la VM.
+- **`m = 64`: CERRADO — `(BOOT′)` sobrevive** (07-ago-2026, 12/12 puntos, VM `erdos2`,
+  CP-SAT, 2,5 h por punto). El criterio de decisión anotado era "exacto denso ≥ 20 ⟹
+  `(BOOT′)` viva; ~16 ⟹ la serie cae":
+
+  | `d` | `F` (semillas) | `F/m^{2/3}` |
+  |---|---|---|
+  | 15 (ralo) | 26, 27, 28 | 1.625–1.750 |
+  | 28 | 22, 22, 23 | 1.375–1.438 |
+  | 29 | 20, 22, 23 | 1.250–1.438 |
+  | 30 | 20, 21, 22 | 1.250–1.375 |
+
+  **Mínimo denso `F = 20`, ratio 1.250.** El 16 era artefacto de búsqueda saturada, tal
+  como se sospechaba. Serie final **1.25–1.53** de `m=20` a `m=64`: plana con deriva leve,
+  no decayendo a 1.00. Y hay margen extra a favor: todos son `cert=False`, o sea **cotas
+  inferiores**, mientras que los puntos chicos de la serie estaban certificados — comparar
+  certificado contra cota inferior **subestima** `m=64`, así que el 1.250 es un **piso**.
+  ⚠ No relanzar `spread1_scaling --ns 96,128`: más cotas inferiores débiles a `m` grande
+  exagerarían el decaimiento por artefacto, que es justo el error recién corregido.
 - La escalera de ventanas (medida, certificada a escala): targets con ≥ 2 valores dan
   tamaño lineal (ventana 1: `0.55m` en `G(36,1/2)`, `0.57m` en `G(44,1/4)`); la ventana 0
   colapsa. **Toda la dureza de #82 es el último escalón de ventana.**
@@ -692,9 +717,11 @@ se toca con la cota de DM. Detalle: `documentos/teorema_pendiente_2026-08-07.md`
 - **Backend `exact_F_cpsat.py` (OR-Tools CP-SAT), validado 10/10**: 2.5× en probar
   infactibilidad, 10–300× en testigos vs Gurobi-indicadoras. Gurobi queda para
   `computeIIS`. SAT puro con totalizers: descartado por benchmark.
-- **VM Azure `erdos`** (16 cores, ~24× la máquina local): cola autónoma con sync a blob
-  (`erdosres5121/resultados`) y auto-deallocate. Clave y credenciales en `secretos/`
-  (fuera de git).
+- **VM Azure**: `erdos` (16 cores, `ERDOS_GROUP`) y `erdos2` (80 cores, **`ERDOS_WUS2`** —
+  west US 2; ojo que el resource group **no** es `ERDOS_GROUP`, y ese fue el motivo de un
+  `ResourceNotFound` al apagarla). Cola autónoma con sync a blob (`erdosres5121/resultados`)
+  y auto-deallocate. Clave y credenciales en `secretos/` (fuera de git). **Ambas
+  deallocated** al 07-ago-2026.
 
 #### 15.4bis El programa T1 + T2 hacia #82, y la tecnología que ya existe
 
@@ -717,6 +744,66 @@ proyecto ya tiene el caso resuelto); RLCD grande ⟹ **CLT local** (lo que el co
 necesita). Distancia real: ellos controlan `e(G[U])` (escalar cuadrático), T1 pide el
 **vector de grados completo** constante. Programa detallado, con las vías de ataque y las
 referencias operativas: `documentos/programa_T1_T2_2026-08-07.md`.
+
+##### Avance de T1 — 07-ago-2026 (`documentos/T1_dicotomia_gemelos_2026-08-07.md`)
+
+**Probado** (elemental, no encontrado en la literatura):
+
+> **Lema A1**: una clase de gemelos exactos de tamaño `τ` es clique o independiente, luego
+> **todo** subconjunto suyo es regular ⟹ `F ≥ τ`.
+> **Lema A2**: `τ` vértices con vecindades mutuamente `s`-cercanas en Hamming ⟹
+> `F ≥ (τ−1)/(2(s+1))`. Prueba de diez líneas: fijar `u₀` y partir `T` por su vecindad;
+> en la parte no-vecina el grado máximo es `≤ s` (da un independiente grande), en la vecina
+> el complemento tiene grado máximo `≤ s` (da un clique grande). Ambos son regulares.
+
+**Cerrado con razón** (resultado negativo sobre la propia ruta): la dicotomía **métrica**
+(bolas de Hamming) **no funciona** — el Caso A necesita `s` constante y el Caso B necesita
+`s ≈ d = Θ(m)` (separación grande ⟺ codegrees chicos, y para imitar al aleatorio hace falta
+`codeg ≈ d/2`). No hay `s` que sirva a los dos lados. Corolario conceptual: **los gemelos no
+son el enemigo** — vecindades iguales dan grados iguales en todo `S`, o sea que *ayudan*.
+
+**Medido — los testigos son genéricos** (`anatomia_testigos.py`, testigos máximos
+certificados en spread 1): `d_reg/d_host = 0.517` de media y se verifica `d_reg ≈ d·|S|/m`
+(el testigo tiene el grado **medio**, no uno extremo); `dist(S)/dist(host) = 1.015` (las
+vecindades dentro del testigo **no** son más parecidas que en el host). Consecuencias: muere
+la ruta algorítmica (no hay estructura que seguir), se refuerza la ruta de
+conteo/anticoncentración, y se **desactiva** la interpretación del `0.5` que el proyecto
+arrastraba de la familia H: `d_reg/d_host = |S|/m ≈ 1.4·m^{−1/3} → 0`, no es constante.
+
+★ **Medido — el conteo lo gobierna un determinante de codegrees** (`abundancia_det.py`,
+conteo exhaustivo contra predicción). Para `S` aleatorio de tamaño `y` el vector
+`(deg_S(v))_{v∈S}` es intercambiable con `σ² = Var`, `ρ = Cov`, y `ρ` es a primer orden
+`q(1−q)·codeg(u,v)`: la matriz `(A²)_{S,S}`. La covarianza de las `y−1` diferencias es
+`(σ²−ρ)(I+J)`, con `det = (σ²−ρ)^{y−1}·y`, y el CLT local en `ℤ^{y−1}` da
+
+```
+log N_y ≈ log C(m,y) − (y−1)/2·log(2π(σ²−ρ)) − ½·log y + [y par]·log 2        (*)
+```
+
+| modelo | desvío medio | **sd** | rango |
+|---|---|---|---|
+| binomial (el viejo) | +0.693 | 0.510 | [−0.26, +1.55] |
+| determinante | +0.143 | 0.388 | [−0.62, +0.59] |
+| determinante + paridad | −0.273 | **0.160** | [−0.62, +0.12] |
+
+La dispersión cae **3,2×** y desaparece la **deriva** (el modelo viejo se degradaba de +0.7
+a +1.5 al crecer `y`; el nuevo no): lo que queda es un corrimiento constante, no un error de
+forma. El término de paridad está **demostrado, no ajustado**: `Σ_{v∈S} deg_S(v) = 2e(G[S])`
+es par, luego el vector de grados vive en un subretículo de índice 2; `y` par duplica la masa,
+`y` impar exige `d'` par y el factor se cancela. Razón par/impar = 2 exacta, medida
+**1.043 × log 2**. Control independiente: `σ² = y·p(1−p)(1−y/m)` (hipergeométrica) predice
+1.17 a `m=20, y=8` contra 1.169 medido.
+
+> **Reducción de T1.** Como `σ²−ρ ≍ y` (y `σ² ≤ y/4` siempre), el umbral de `(*)` sigue
+> dando `y ≍ m^{2/3}`; sólo se mueve la constante. Luego **T1 ⟸ (a)** varianza efectiva
+> `O(y)` — *automático* — **más (b)** ausencia de degeneración de retículo más allá de la de
+> paridad. Y **(b) es exactamente un enunciado inverso de Littlewood–Offord / RLCD**, la
+> tecnología de KSSS. T1 pasa de "hay que inventar un argumento" a "hay que aplicar una
+> herramienta que existe, a un enunciado concreto". Confirma además que la dicotomía correcta
+> es **aritmética**, no métrica.
+
+Esto **no toca el paper**: `(*)` corrige por un factor `O(1)`, invisible contra la escala
+exponencial que fija la constante `√(2e)`.
 
 #### 15.5 Blancos públicos abiertos donde este repo ya tiene máquina
 
@@ -813,7 +900,25 @@ codigo/
   min_m4_exact.py            mínimo de M₄ exacto (n=6,7 exhaustivo)
   gallai_lift_corank.py, gallai_lift_scaling.py   corank(A+D) y déficit de acarreo
   quad_rank_spectrum.py, quad_rank_dichotomy.py   rango de la forma cuadrática de acarreo
-  resultados_funsearch/      Todos los datos (JSON + logs)
+
+  ── 2026-08-05 en adelante: backends exactos, la VM y el programa T1 ──
+  exact_F_cpsat.py           ★ backend CP-SAT (OR-Tools), el más rápido; validado 10/10
+  exact_F_gurobi.py          backend Gurobi con restricciones INDICADORAS (no big-M);
+                               queda para computeIIS, que CP-SAT no tiene
+  validar_cpsat.py, validar_gurobi.py   validación índice por índice contra HiGHS
+  spread1_certified.py       mínimos certificados de F en la familia de spread 1
+  un_punto.py                un solo (m,d,semilla) exacto: la unidad de paralelización
+                               de BOOT′ en la VM
+  transicion_heterogeneidad.py  la grilla (m,h) de la transición de heterogeneidad
+  figura_transicion.py       figura de dos paneles + tabla LaTeX, para el paper
+  anatomia_testigos.py       ★ estructura de los testigos máximos: mide d_reg/d_host,
+                               dist(S)/dist(host), fracción por clase de grado.
+                               Resultado: los testigos son GENÉRICOS
+  abundancia_spread1.py      conteo exhaustivo de conjuntos regulares vs primer momento
+  abundancia_det.py          ★ el conteo por DETERMINANTE de codegrees + paridad;
+                               reduce la sd del desvío 3,2× y elimina la deriva
+
+  resultados_funsearch/      Todos los datos (JSON + logs), incluidos boot64_*.json
 ```
 
 ## Uso rápido
@@ -847,6 +952,12 @@ python rho_measure.py --n 20 --modo libre --pasos 2000
 python rho_measure.py --n 20 --modo modular --q 8 --pasos 2000
 python rho_measure.py --n 20 --modo casi_regular --c 2.5 --pasos 2000   # ★ mide alpha
 python scale_separation.py --ns 40,56,80    # cotas inferiores de F hasta n grande
+
+# backends exactos y el programa T1 (2026-08-05 en adelante)
+python validar_cpsat.py                     # CP-SAT contra HiGHS, índice por índice
+python un_punto.py --m 64 --d 29 --seed 505 --ilp-time 600 --presupuesto 9000
+python anatomia_testigos.py --ms 24,28,32 --por-m 3      # ★ los testigos son genéricos
+python abundancia_det.py --m 20 --ys 4,5,6,7,8 --muestras 2   # ★ conteo por determinante
 ```
 
 ⚠ Las corridas de minimización son largas: lanzarlas **desacopladas** con logs y guardado

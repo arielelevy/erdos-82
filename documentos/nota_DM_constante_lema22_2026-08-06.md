@@ -17,34 +17,46 @@
 > paga `e^{−Θ(k²)}`: está exponencialmente suprimido en el régimen que decide.** El
 > resultado "puntual-en-y" del §arriba era el peor caso de una región irrelevante.
 >
-> **(3) En la escala vinculante manda la curvatura LOCAL = la ideal (programa de 3
-> lemas).** Con `w = O(k^{−1/2})`: el error cúbico del Taylor suma `Σ|w|³ = O(k^{−1/2})`
-> (despreciable); la curvatura local en `v = ā` da a cada fila la mezcla forzada
-> `λ/(2λ²) + (1−λ)/(2(1−λ)²)·`pesos`= 1/(2λ(1−λ))` **sin LP ni adversario** (a `w → 0`
-> la asignación arista/no-arista no puede sesgar); la cancelación `λ(1−λ)` contra el CLT
-> local es exacta, el factor por `k` queda `2/(1−2α)`, TODA λ es equi-vinculante, y
-> `α → 0` optimiza:
+> **(3) El mecanismo correcto: integrar por DETERMINANTE, no acotar puntualmente**
+> *(corregido el mismo día: la primera versión — "a `w→0` la fila paga el promedio" —
+> era FALSA: el perfil bimodal `±k^{−1/2}` tiene `s² = Θ(1)` y el `H` bipartito alineado
+> esconde aristas en el canal cruzado también a escala local; el bound puntual-en-(y,H)
+> reproduce el 4.257 de DM, apretado).* Con curvaturas locales (L1), la penalización es
+> la forma cuadrática exacta
+>
+> `pen_H(y) = yᵀQ_H y`, `Q_H = ¼[(c_e d + c_n(k−2−d))·I + (c_e−c_n)·A_H]` sobre `y ⊥ 1`,
+> `c_e = 1/(2ā²)`, `c_n = 1/(2(1−ā)²)`,
+>
+> y la integral gaussiana se evalúa **exacta**: `π^{(k−1)/2} det(Q_H)^{−1/2}`. Autovalores
+> de `Q_H`: `¼[c_e d + c_n(k−2−d) + (c_e−c_n)μ_i]` con `μ_i` los de `A_H`:
+>
+> - `μ_i` típicos `= o(d)` ⟹ factor por dirección `≈ ¼k·[c_eλ + c_n(1−λ)] =
+>   k/(8λ(1−λ))` — **la mezcla IDEAL, para todo `H`, sin transporte ni estratificación**;
+> - extremos: `traza(A_H²) = kd` ⟹ `#{|μ_i| ≥ εd} ≤ 1/(ε²λ) = O(1)` — el adversario
+>   bipartito queda reducido a **O(1) factores acotados por grafo** (subexponencial);
+> - piso: `Q_H ⪰ ¼c_n(k−2)·(1−o(1))I ≻ 0` (el propio piso de DM) — integral siempre
+>   convergente.
+>
+> La cancelación `λ(1−λ)` contra el CLT local queda **uniforme en λ** y `α → 0` optimiza:
 >
 > **`f(n) ≤ (√(2e) + o(1))·√n ≈ 2.34·√n`** — mejora del 45% sobre 4.257.
 >
-> Contaminación (pocos outliers `Θ(1)`): no pueden esconder aristas a escala `s² = O(1)`
-> (el canal cruzado necesita `Θ(k)` outliers, suprimidos por `e^{−βs²}`), y su
-> medida×penalización pierde contra `e^{−c₂ k y*²/4}` con conteo `e^{O(n_b log k)}`.
+> **Programa de demostración (cada pieza de libro):**
+> - **L1** (Taylor local, PROBADO en un párrafo): `log(u/v) = (u−v)/v − (u−v)²/(2v²) + R`,
+>   `|R| ≤ |u−v|³/(3·min(u,v)³)` (resto de Lagrange). El cúbico suma `O(Σ_{ij}|w_{ij}|³)`.
+> - **L2** (integral gaussiana con `Q_H`): exacta por determinante; reemplaza al
+>   Lema 2.3 de DM. La restricción al cubo sólo achica.
+> - **L3** (conteo espectral, un renglón): `#{|μ_i| ≥ εd} ≤ traza(A²)/(εd)² = 1/(ε²λ)`.
+> - **L3b** (outliers): en `|y|_∞ > k^{−1/2+δ}` el cúbico no es despreciable — usar ahí
+>   la cota cruda `c₂` de DM y mostrar contribución subexponencial (partición small/big
+>   + conteo `C(k,n_b)`·ancho^{n_b} contra `e^{−c₂·k·|y|²}`).
+> - Bordes: rangos de `d` en Lema 2.1 de DM, `λ` extremos con la base ya λ-uniforme,
+>   elección `α = α(k) → 0` con las correcciones `o(1)` cuantificadas.
 >
-> **Programa de demostración (todo estándar):**
-> - **L1** (Taylor local): `log(u/v) ≤ (u−v)/v − (u−v)²/(2v²) + C·|u−v|³/v³` en
->   `[α,1−α]`; el cúbico agrega `O(Σ|w|³)` al exponente.
-> - **L2** (régimen `s²` grande): para `s² ≥ k^{ε}`, el `c₂` crudo de DM ya da
->   `e^{−Ω(k^{1+ε})}` — despreciable.
-> - **L3** (régimen intermedio / outliers): partición small/big por `|y| ≥ k^{−1/2+ε'}`;
->   bigs pagan `c₂` sobre su peso propio + conteo `C(k,n_b)·(ancho)^{n_b}`; smalls pagan
->   curvatura local por L1. Pegar los regímenes.
-> Más el borde `α → 0` (colas del caso (a) y `λ` extremos): fijar `α` chico y absorber
-> en `o(1)`, o cuantificar `A(α) = √(2e/(1−2α))`-tipo.
->
-> ⚠ Etiqueta global: **Reducción con programa** — los pasos (1) y (2) son cuentas
-> completas; (3) tiene los enunciados exactos y mecanismo verificado, falta escribir
-> las pruebas de L1–L3 con las constantes. Nada de esto necesita cómputo.
+> ⚠ Etiqueta global: **Reducción con programa** — (1) y (2) son cuentas completas; el
+> mecanismo de (3) está verificado en su forma determinantal (incluye la refutación de
+> su propia versión ingenua); faltan las pruebas de L2/L3b con constantes explícitas.
+> Nada de esto necesita cómputo.
 >
 > *(Los §§ que siguen documentan el camino histórico: curvatura por transporte, peor
 > perfil dos-puntos, grilla — todo superseded por lo de arriba, conservado por

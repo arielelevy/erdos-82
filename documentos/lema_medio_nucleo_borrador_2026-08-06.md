@@ -96,12 +96,14 @@ pasar de aleatorio a arbitrario**, cambiando el target constante por el proporci
 
 **Tres vías de ataque, en orden de plausibilidad:**
 
-1. **Segundo momento con condicionamiento** (la de KSW): funciona en `G(n,½)` porque las
-   coincidencias de grados son casi independientes. Para `G` arbitrario hace falta un
-   sustituto de esa independencia — candidato: aplicar el segundo momento **sobre la
-   aleatoriedad de `S`** (no del grafo), lo que exige anticoncentración de
-   `deg_S(v)` uniforme sobre grafos: **Littlewood–Offord para vectores 0/1**, que es
-   tecnología existente (Erdős, Halász, y las versiones inversas de Nguyen–Vu).
+1. ~~**Segundo momento sobre la aleatoriedad de `S`**~~ — **es una reformulación del
+   problema, no un atajo (evaluada 2026-08-07)**. `E[X²]/E[X]²` se domina por los pares
+   `(S,S')` de solapamiento grande; en `G(n,½)` (KSW) eso se controla porque la
+   adyacencia es aleatoria e independiente del solapamiento, pero en un grafo
+   **arbitrario** el adversario puede agolpar todos los conjuntos balanceados en una
+   región (inflando `E[X²]` sin subir `E[X]`). Cerrar ese hueco exige
+   **anticoncentración uniforme sobre grafos arbitrarios** — exactamente el muro que
+   aparece en la barrera de formas y en KSSS. Misma dificultad, otra ropa.
 2. ~~**Vía la escalera de ventanas**~~ — **CERRADA 2026-08-07, y la razón es
    estructural.** La idea era: ventana 1 con target constante ya da tamaño **lineal**
    certificado (`0.55m`–`0.57m`), y (H‴) pide sólo `m^{2/3}`, así que "sobra aire".
@@ -115,10 +117,33 @@ pasar de aleatorio a arbitrario**, cambiando el target constante por el proporci
    *tamaño lineal con targets rígidos*; (H‴) vive en *tamaño sublineal con targets
    flexibles*. Son regímenes distintos; ningún resultado de uno se hereda al otro
    gratis. (Este error, no registrado, costaría semanas.)
-3. **Constructiva/absorción** (arquitectura de §1 abajo): fase A hasta defecto `O(1)` a
-   escala `m^{2/3}`, fase B de absorción. Ahora con el primer momento a favor, la fase A
-   es un problema de discrepancia **con holgura**, no crítico — mucho más fácil que la
-   versión (H″).
+3. **Constructiva/absorción — ÚNICA VÍA VIVA, y con perfil distinto** (arquitectura de §1
+   abajo, recalibrada a `m^{2/3}`). Con el primer momento a favor, la fase A es
+   discrepancia **con holgura** (no crítica), y eso cambia el juego respecto de (H″):
+
+   **Diseño concreto (2026-08-07).** Construir `S` por **rondas de duplicación**:
+   `S_0` = un vértice; en cada ronda se duplica el tamaño eligiendo el siguiente bloque
+   **por método probabilístico con alteración**, corrigiendo el defecto con vértices de
+   reserva antes de la ronda siguiente. Claves del diseño:
+   - a tamaño `s`, el objetivo `βd_v` tiene ancho `√(βd_v) ≈ √(s/2)`, y la holgura del
+     primer momento a esa escala es `e^{Θ(s log(m/s))}` — enorme comparada con el número
+     de correcciones necesarias (`O(s)` vértices, `O(√s)` de defecto típico);
+   - **la ventana ±1 hace la corrección local**: mover UN vértice cambia `deg_S(v)` de a
+     1 en sus vecinos, así que el defecto se corrige por caminos de intercambio, no por
+     absorción algebraica (que era lo que trababa (H″) — allí el defecto vivía en un
+     retículo rígido);
+   - la escala final `m^{2/3}` se alcanza en `log(m^{2/3})` rondas, y el error acumulado
+     por ronda debe ser `o(tamaño de la ronda)`: es exactamente una recursión geométrica,
+     el patrón estándar de las pruebas de absorción (Rödl–Ruciński–Szemerédi).
+
+   **Obstáculo identificado**: la corrección por intercambio necesita que la reserva
+   tenga trazas variadas contra `S` — el mismo requisito "rank-rich" de la absorción
+   modular, pero ahora sobre `ℤ` y con ventana ±1, donde es **mucho más débil**
+   (basta variación `≥ 1` en el grado hacia `S`, no generar un retículo).
+   **Primer sub-objetivo comprobable**: probarlo para `G(n,½)` con `S` construido así —
+   si el diseño de rondas funciona en el aleatorio, la pregunta pasa a ser qué grafos
+   arbitrarios carecen de reserva variada, y ésa es una pregunta estructural acotada
+   (candidatos: uniones de cliques — donde (H‴) es fácil por otra vía).
 
 ⚠ El dato duro que la sostiene: `F ≈ 1.4·m^{2/3}` medido en spread 1 hasta `m = 48` con
 exactos certificados — o sea que en la clase más rígida el objeto de (H‴) **existe con

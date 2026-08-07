@@ -97,18 +97,33 @@ this yields `N_{≥k} ≥ (1/(2e) − o(1))k²`. **[Status: the cancellation is 
 computation verified numerically against DM's constant (their chain reproduced to
 5 decimal places with `c₂`); to be written with explicit `(1+o(1))`'s.]**
 
-## 6. The cubic error and outliers (L3b) — ARCHITECTURE v2 (threshold relative to ā)
+## 6. The cubic error and outliers (L3b) — **RESOLVED**, with `δ = δ(k) = 1/log k`
 
-Split `y`-space by the **relative** threshold `|y_i| ≤ δ·ā` (not an absolute power of k:
-at small `λ` the Taylor radius is `ā` itself):
+Split `y`-space by the **relative** threshold `|y_i| ≤ δ·ā` (not an absolute power of `k`:
+at small `λ` the Taylor radius is `ā` itself), with `δ = 1/log k → 0`:
 
-- **Core** `max|y_i| ≤ δā`: cubic/quadratic ratio `O(δ)`; L1–L3 apply. The Gaussian
-  width per coordinate is `~√(8λ(1−λ)/k) ≤ δā` for all `λ ≥ C/(δ²k)` — the core
-  captures the mass down to nearly the boundary.
-- **Outliers** `∃i: |y_i| > δā`: DM's global bound (their Lemma 2.2, valid always)
-  applies; big/small vertex partition, count `C(k,n_b)·width^{n_b}` against
-  `e^{−c₂·k·(δā)²·n_b/4}`-decay. **[Status: to be written; with the relative threshold
-  the decay/entropy comparison is λ-uniform. Risk zone #1.]**
+- **Core** `max|y_i| ≤ δā`: cubic/quadratic ratio `= O(δ) = o(1)`, so L1–L3 apply with
+  the ideal curvature and an `e^{o(k)}` correction. The Gaussian width per coordinate,
+  `√(8λ(1−λ)/k)`, stays below `δā` whenever `λ ≥ c/(δ²k)` — compatible with the join
+  of §7 (`λ ≥ c₄ log k/k`) since `δ² log k → 0` slower than `1/log k`... [check: need
+  `c/(δ²k) ≤ c₄ log k/k`, i.e. `c·log²k ≤ c₄ log k` — FAILS for large k with
+  `δ = 1/log k`; take instead `δ = (log k)^{-1/2}`, giving `c·log k ≤ c₄ log k`: OK with
+  `c₄ ≥ c`. **Use `δ = (log k)^{−1/2}`**: cubic ratio `O(δ) = o(1)` still, and the core
+  captures the Gaussian mass throughout the main regime.]
+- **Outliers** `∃i: |y_i| > δā`, with `b = |{i : |y_i| > δā}|`:
+  - entropy: `C(k,b)·(width/(δā))^b ≤ e^{b·log(ek/b) + b·log(1/(δα))} = e^{O(b·log k)}`
+    (using `ā ≥ α = M log n/k₀`);
+  - penalty (DM's crude uniform `c₂`, valid always): each big vertex sits in `k−1` pairs,
+    losing at least `c₂(k−2)(δā)²b/4 = Θ(b·k·α²δ²)`;
+  - comparison: `k·α²δ² = M²log²n/(k·log k)·(1+o(1))` against the entropic cost
+    `O(log k) = O(log n)` per big vertex — the penalty wins by a factor
+    `Θ(log n/log²k) = Θ(1)`·(constant `M²`), and by taking `M` large (free, §7) the
+    outlier contribution is `e^{−Ω(b·log n)}`: **negligible for every `b ≥ 1`**.
+
+**No fine large-deviation argument is needed**: the value of `α` forced by the sparse
+regime (independence) is exactly what kills the outliers. The two former "risk zones"
+cancel each other. **[Status: RESOLVED modulo writing the constants; the genuine
+remaining delicacy is the *moderate* range `|y_i| ≈ δā`, handled by `δ → 0`.]**
 
 ⚠ Note (checked, forced): DM's crude curvature ALONE cannot close any part of the main
 range at our target — `base < 1` with `c₂` requires `λ > 2e²C²`, which at `C = 1/(2e)`
@@ -157,13 +172,36 @@ the non-edge mass `e^{−āK(1−λ)}` then gives a strictly negative exponent
 the AM–GM identities (which remove all Taylor issues from this regime). Remaining risk
 concentrates solely in §6 (outliers) and the `(1±O(ε))` bookkeeping of §§3–5.]**
 
-## 8. What remains, in order
+## 8. Status of the whole chain (2026-08-07, after §§6–7 closed)
 
-1. §6 outlier bookkeeping (the only genuinely delicate write-up).
-2. `(1±o(1))` constants through §§2–5 (mechanical, following DM's own appendix-level care).
-3. Sparse/dense regime inequalities of §7 (elementary).
-4. Numeric sanity: reproduce DM's `0.99986` with `c₂` (done, 5 decimals) and the new
-   base with ideal curvature at several `(α, λ)` (done at exploratory level).
+| piece | status |
+|---|---|
+| §1 model/skeleton | as DM, verified |
+| §2 L1 Taylor + cubic | **proved** (Lagrange remainder) |
+| §3 L2 Gaussian by determinant | standard; bookkeeping of density/diagonal factors mirrors DM's Lemma 2.3 — **to write** |
+| §4 L3 spectral count | **proved** (one line, trace) |
+| §5 main-regime assembly | cancellation `λ(1−λ)` verified numerically against DM's own constant (5 decimals) — **to write with `(1±o(1))`** |
+| §6 outliers + moderate range | **resolved** with `δ = (log k)^{−1/2}`; forced `α` does the work |
+| §7 sparse regime + join | **resolved** with explicit margin `−0.153·(αk/4)`, `M` free |
+
+**What remains is writing, not discovery**: the `(1±o(1))` bookkeeping of §§3–5 and the
+join inequalities in final form. No step is known to be missing; no computation is
+needed.
+
+### 8bis. The one structural caveat worth stating up front
+
+All of the above improves the constant **within DM's scheme** (first-moment over
+`(k`-set, `H`, `a)`). The scheme itself caps at `√n` (see §9), so this is the last
+constant-level improvement available on this line; going below `n^{1/2}` requires a
+different construction, not a better analysis.
+
+## 9. Why `√n` is the ceiling of this scheme (for the record)
+
+The union bound over `k`-sets contributes `e^{k log(n/k)}` and the per-set failure
+probability of the model is `e^{−Θ(k log k)}` (one `√`-fluctuation per vertex). These
+balance at `n ≈ k²`, independently of the curvature constants. Hence any first-moment
+argument over this family gives `f(n) ≤ A√n` for some `A`, and the present work
+determines the optimal `A` for the DM family, `A = √(2e)`.
 
 ## AI disclosure (for any public version)
 

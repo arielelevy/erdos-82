@@ -629,16 +629,15 @@ un vértice:
 
 #### 15.2 Los dos teoremas en construcción
 
-**(a) La constante de Dyson–McKay — derivación final (07-ago): la constante verdadera
-del método es `√(2e) ≈ 2.332`** — objetivo `f(n) ≤ 2.34·√n`, mejora del 45%. Cadena de
-tres pasos: (1) la "vena de la medida" es sólo polinomial (fórmula de la rebanada,
-`Σw_i = 0` mata el término lineal); (2) la escala vinculante del propio Lema 2.3 es
-`s² = Θ(1)` — perfiles casi-degenerados, el adversario dos-puntos (que capa el enfoque
-puntual en 4.2494) está suprimido por `e^{−Θ(k²)}`; (3) en esa escala manda la curvatura
-LOCAL `1/(2λ(1−λ))` sin LP ni adversario, la dependencia en λ se cancela exacta y
-`α → 0` optimiza. **Programa de 3 lemas estándar (L1 Taylor local con error cúbico,
-L2 régimen s² grande con el c₂ crudo, L3 outliers por partición y conteo)** — falta
-escribir las pruebas con constantes; cero cómputo. Detalle completo y trazabilidad:
+**(a) Constante de Dyson–McKay.** Enunciado objetivo: **`f(n) ≤ (√(2e)+o(1))·√n ≈
+2.34·√n`** (la constante verdadera del método de DM; hoy publican 4.257). Mecanismo: en
+la escala que domina su integral (`s² = Θ(1)`, perfiles casi-degenerados) rige la
+curvatura local `1/(2λ(1−λ))`, la dependencia en `λ` se cancela contra el CLT local y
+`α → 0` optimiza. **Etiqueta: Reducción con programa** — quedan por escribir tres lemas
+estándar (L1: Taylor con curvatura local y error cúbico `O(Σ|w|³)`; L2: régimen `s²`
+grande con la cota cruda de DM; L3: outliers por partición small/big y conteo). Vías
+evaluadas y **cerradas**: mejora puntual-en-y (tope 4.2494, no rinde) y factor de gran
+desvío de `ā` (ganancia sólo polinomial). Detalle:
 `documentos/nota_DM_constante_lema22_2026-08-06.md`.
 
 **(b) El lema de medio-núcleo (H″)**. Enunciado vigente (el piso clavado `⌊d_v/2⌋` quedó
@@ -652,12 +651,11 @@ la primera cota superlogarítmica de `F` para una clase natural.
 
 #### 15.3 La medición decisiva y `(BOOT′)`
 
-- **`m = 48`: el decaimiento de la serie quedó REFUTADO** — mínimo denso ≥ 22 (CP-SAT),
-  `d=11 → 23` exacto, contra el 16 de la búsqueda vieja. `F/m^{2/3} ∈ [1.67, 1.74]`,
-  arriba de la banda 1.36–1.53.
-- **Falta `m = 64`** (espejo Gurobi local trabajando el régimen denso; `d=28 → ≥18` ya
-  superó el 16 viejo). Si el exacto denso da ≥ 20, `(BOOT′)` queda viva con margen; la
-  serie `80/96` exacta está lista para correr en la VM.
+- **`m = 48`: decaimiento de la serie REFUTADO.** Mínimo denso ≥ 22 (CP-SAT); `d=11`:
+  `F = 23` exacto. `F/m^{2/3} ∈ [1.67, 1.74]`, arriba de la banda 1.36–1.53.
+- **`m = 64`: ABIERTO.** Estado: denso `≥ 18` sin certificar. Criterio de decisión:
+  exacto denso ≥ 20 ⟹ `(BOOT′)` viva con margen; ~16 ⟹ la serie cae. La serie `80/96`
+  exacta está lista para correr en la VM.
 - La escalera de ventanas (medida, certificada a escala): targets con ≥ 2 valores dan
   tamaño lineal (ventana 1: `0.55m` en `G(36,1/2)`, `0.57m` en `G(44,1/4)`); la ventana 0
   colapsa. **Toda la dureza de #82 es el último escalón de ventana.**
@@ -685,8 +683,8 @@ la primera cota superlogarítmica de `F` para una clase natural.
 Ruta del cruce modular (techo `ρ ≈ 1`) · Fourier L1 sobre `Z₄` · lift de Gallai en coset ·
 rama FK / núcleo fijo · maximizar `M_q` como densidad · minimizar `F` a `n ≤ 22` ·
 Weisfeiler–Leman · método del círculo · Chevalley–Warning directo · entrelazado espectral ·
-transplante KSSS · `log` de Caro–Yuster · extensión por un vértice para `N_{≥k}` (ahora
-además publicada como imposible por densidad de cláusulas) · `(H)` y `F ≥ ⌊m/2⌋` y
+transplante KSSS · `log` de Caro–Yuster · extensión por un vértice para `N_{≥k}`
+(imposible por densidad de cláusulas; publicado) · `(H)` y `F ≥ ⌊m/2⌋` y
 (H′)-piso (refutadas con certificado) · simplex recortado y flujo espectral (Rama 9b/9c,
 6/6 negativo) · SAT puro con totalizers · las 13 herramientas clásicas del catálogo.
 

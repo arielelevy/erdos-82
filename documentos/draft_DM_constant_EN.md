@@ -97,36 +97,48 @@ this yields `N_{≥k} ≥ (1/(2e) − o(1))k²`. **[Status: the cancellation is 
 computation verified numerically against DM's constant (their chain reproduced to
 5 decimal places with `c₂`); to be written with explicit `(1+o(1))`'s.]**
 
-## 6. The cubic error and outliers (L3b) — ARCHITECTURE FIXED, proofs to write
+## 6. The cubic error and outliers (L3b) — ARCHITECTURE v2 (threshold relative to ā)
 
-Split `y`-space by `T = max_i |y_i|`:
+Split `y`-space by the **relative** threshold `|y_i| ≤ δ·ā` (not an absolute power of k:
+at small `λ` the Taylor radius is `ā` itself):
 
-- **Core** `T ≤ k^{−1/2+δ}`: cubic error `≤ (k/3min³)·k·T³ = o(1)`·(quadratic scale) —
-  negligible; L1–L3 apply as stated.
-- **Outliers** `T > k^{−1/2+δ}`: use DM's crude uniform-curvature bound (valid always).
-  The contribution is controlled by `e^{−c₂·(k−2)·T²/4}`-type decay against the
-  polynomial volume of the outlier region: partition vertices into big/small, count
-  `C(k, n_b)·(width)^{n_b}`, and dominate by the core term. **[Status: standard
-  large-deviation bookkeeping; to be written carefully — this is where remaining risk
-  lives.]**
+- **Core** `max|y_i| ≤ δā`: cubic/quadratic ratio `O(δ)`; L1–L3 apply. The Gaussian
+  width per coordinate is `~√(8λ(1−λ)/k) ≤ δā` for all `λ ≥ C/(δ²k)` — the core
+  captures the mass down to nearly the boundary.
+- **Outliers** `∃i: |y_i| > δā`: DM's global bound (their Lemma 2.2, valid always)
+  applies; big/small vertex partition, count `C(k,n_b)·width^{n_b}` against
+  `e^{−c₂·k·(δā)²·n_b/4}`-decay. **[Status: to be written; with the relative threshold
+  the decay/entropy comparison is λ-uniform. Risk zone #1.]**
 
-## 7. Sparse and dense degree regimes, and the choice of α — KEY NEW CONSTRAINT
+⚠ Note (checked, forced): DM's crude curvature ALONE cannot close any part of the main
+range at our target — `base < 1` with `c₂` requires `λ > 2e²C²`, which at `C = 1/(2e)`
+is `λ > 1/2`. The determinant mechanism must run on the whole main range. No shortcut.
 
-For `d ≤ log²k` the chain is not used. A `d`-regular induced subgraph of order `k` has
-at least `(1−λ)K` non-edges, each of probability `≥ α`(-ish), so
-`P ≤ e^{−α(1−λ)K(1+o(1))}` and the union over `(k-set, H)` costs
-`e^{k log n + kd log k}`. The binding case is `d` small — the **independent-set
-constraint**: the model contains independent sets of order `~(2/α)log n`, so the theorem
-REQUIRES `(2/α)log n < (√(2e))√n`, i.e.
+## 7. Sparse boundary regime — UNIFIED with the slice integral (v2; replaces the
+counting version, which was insufficient)
+
+*(First version killed only `d = O(1)`: the naive union bound over `H` loses because
+`|H(k,d)| ~ e^{(d/2)k·log k}`. The correct accounting keeps the edge-probability factor:
+on the dominant profiles `ā ≈ α`, each edge costs `ā ~ α`, and `ā^m` with
+`m = dk/2` contributes `e^{−(d/2)k·log(1/α)} = e^{−(d/2)k·log k·(1+o(1))}` — **the
+edge-probability factor cancels the H-count exactly at the `(d/2)k log k` scale**, and
+the non-edge mass `e^{−āK(1−λ)}` then gives a strictly negative exponent
+`−δ·k·log n` once `α ≥ 2(1+δ)·log n / k*`.)*
+
+Formally the sparse regime is the **boundary Laplace** of the slice integral
+`∫ e^{φ(u)} h(u)^k du` at `u = α` (the interior saddle `u = λ` exits the support when
+`λ < α`): no separate combinatorial argument. The independent-set constraint is its
+`d = 0` case and **forces the rate**
 
 ```
-α(n) = (2/√(2e))·(1+δ)·log n/√n  → 0,
+α(n) = 2(1+δ)·log n / k*,   k* = (√(2e)+o(1))·√n,
 ```
 
-and with this α the sparse regimes cap strictly below `√(2e)√n`, while the main-regime
-base pays only `(1−2α)^{−1} = 1+o(1)`. Dense `d` mirrors by complementation (the model
-is symmetric under `a ↦ 1−a`). **[Status: the balance is exact and forced — this is why
-`α → 0` at rate `log n/√n` and no faster/slower; inequalities to be written.]**
+with the main-regime penalty `(1−2α)^{−1} = 1+o(1)`. Dense `d` mirrors under
+`a ↦ 1−a`. **[Status: signs checked twice with one flip-flop en route — this section
+and its JOIN with the main regime (λ from `Θ(α)` up to `Θ(1)`, where the determinant
+machinery must already be active) is Risk zone #2, the most delicate part of the paper.
+To be written with explicit inequalities before anything else.]**
 
 ## 8. What remains, in order
 

@@ -40,16 +40,32 @@ grafos + gist), respondiendo el pedido público de McKay.
 vacua). No reabrir: la razón es estructural (exactos contraen pero chocan con paridad;
 con ventana no contraen).
 
+**`m=64` CERRADO: `(BOOT′)` sobrevive.** El régimen denso a `m=64` (VM `erdos2`, CP-SAT,
+2,5 h por punto) da `F ≥ 20`, no el 16 viejo:
+
+| `d` | `F` (semillas) | `F/m^{2/3}` |
+|---|---|---|
+| 15 (ralo) | 27, 28, 26 | 1.63–1.75 |
+| 28 | 23, 22 | 1.38–1.44 |
+| 29 | 23, 20, 22 | 1.25–1.44 |
+| 30 | 21, 20 | 1.25–1.31 |
+
+Mínimo sobre `d` (la regla del proyecto): **1.250**, no 1.00. El 16 era artefacto de búsqueda
+saturada, tal como se sospechaba. Y son todos `cert=False`, o sea **cotas inferiores**: los puntos
+chicos de la serie sí estaban certificados, así que comparar certificado contra cota inferior
+**subestima** `m=64` — el 1.250 es un piso. Serie final **1.25–1.53** de `m=20` a `m=64`: plana con
+deriva leve, no decayendo a 1.00. Repesca opcional: certificar el ≥20 con `--ilp-time 600+`.
+
+⚠ No relanzar `spread1_scaling --ns 96,128`. Más cotas inferiores **débiles** a `m` grande no
+resuelven nada y exagerarían el decaimiento por artefacto — que es justo el error que este
+experimento acaba de corregir.
+
 ## ▶ Estado anterior
 
 **`m=48`: el decaimiento quedó REFUTADO con datos duros.** Mínimo denso ≥ 22 (CP-SAT en la
 VM: `d=20 → F ≥ 22`, `d=11 → 23 exacto`; era vieja: 16). Serie en `[1.67, 1.74]·m^{2/3}`,
-**arriba** de la banda 1.36–1.53: `(BOOT′)` vive con margen. **Falta `m=64`** (espejo local
-Gurobi lo está trabajando; `d=28 → ≥18` ya superó el 16 viejo). La VM se paró a pedido tras
-el primer denso (deallocated, datos en blob `erdosres5121/resultados`). Para retomar la
-serie allá: `az vm start -g ERDOS_GROUP -n erdos`, relanzar `~/erdos/cola.sh` (cola:
-80/96 → grilla fina DM → auto-deallocate; workers ya en 15). Repesca pendiente: certificar
-el ≥22 con `--ilp-time 600+`.
+**arriba** de la banda 1.36–1.53: `(BOOT′)` vive con margen. La VM se paró a pedido tras
+el primer denso (deallocated, datos en blob `erdosres5121/resultados`).
 
 Constante de DM: planicie **A ≈ 3.96** (`α ∈ {0.08, 0.15}`; 0.191 → 4.006); refinamiento
 `α = 0.10–0.13` corriendo local. Objetivo analítico anotado: `c* ≥ c₂(1+δ)` para asegurar

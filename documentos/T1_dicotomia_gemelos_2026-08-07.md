@@ -213,6 +213,65 @@ probabilidades puntuales mayores ⟹ más conjuntos. El desvío crece con `y` po
 > con margen**. T1 pasa de "conjetura con evidencia de tamaños chicos" a "conjetura con
 > mecanismo identificado, dirección correcta y margen medido".
 
+## 5quater. ★★ El conteo lo gobierna un DETERMINANTE de codegrees (MEDIDO, y reduce T1)
+
+El desvío +0.63 de §5ter **no era ruido: era el modelo equivocado**. Para `S` aleatorio de
+tamaño `y`, el vector `(deg_S(v))_{v∈S}` es intercambiable con
+
+    σ² = Var(deg_S(v)),    ρ = Cov(deg_S(u), deg_S(v))  (u ≠ v)
+
+y `ρ` es, a primer orden, `q(1−q)·codeg(u,v)`: la **matriz de codegrees** `(A²)_{S,S}`.
+Regularidad ⟺ el vector de `y−1` diferencias cae en `0`. Para un vector intercambiable la
+covarianza de las diferencias es `(σ²−ρ)(I+J)`, con `det = (σ²−ρ)^{y−1}·y`, y el CLT local
+en el retículo `ℤ^{y−1}` (covolumen 1) da la masa puntual `det(2πΣ)^{−1/2}`:
+
+    log N_y ≈ log C(m,y) − (y−1)/2·log(2π(σ²−ρ)) − ½ log y  + [y par]·log 2      (*)
+
+**Medido** (`abundancia_det.py`, `m=20`, conteo exhaustivo, `σ²`/`ρ` por Monte Carlo sobre
+subconjuntos de tamaño `y`, o sea que la corrección hipergeométrica entra sola):
+
+| modelo | desvío medio | **sd** | rango |
+|---|---|---|---|
+| viejo (binomial) | +0.693 | 0.510 | [−0.26, +1.55] |
+| determinante | +0.143 | 0.388 | [−0.62, +0.59] |
+| determinante + paridad | −0.273 | **0.160** | [−0.62, +0.12] |
+
+La dispersión cae **3,2×** y, sobre todo, **desaparece la deriva**: el modelo viejo se degradaba
+de +0.7 a +1.5 al crecer `y`; el nuevo no. Lo que queda es un corrimiento **constante** de −0.27
+(la corrección de Gaussiana a `y` chico), no un error de forma.
+
+**El término de paridad tiene demostración, no es ajuste.** `Σ_{v∈S} deg_S(v) = 2e(G[S])` es
+siempre par, luego el vector de grados vive en un subretículo de `ℤ^y` de índice 2. Si `y` es
+par, `y·d'` es par para todo `d'` y la masa se **duplica**; si `y` es impar hace falta `d'` par,
+o sea la mitad de los valores objetivo, y el factor 2 se cancela. Razón par/impar = 2 exacta.
+Medido: **1.043 × log 2**.
+
+Verificación independiente de que `(*)` es la fórmula correcta: `σ² = y·p(1−p)(1−y/m)`
+(hipergeométrica). A `m=20, y=8, p=8/19`: `8·0.42·0.58·0.6 = 1.17` contra `σ²` medido `1.169`.
+
+### La reducción de T1 que sale de acá
+
+`σ²−ρ ≍ y` (medido `≈0.14y`; y `σ² ≤ y/4` siempre), así que el umbral de `(*)` es
+`(y−1)/2·log(2πcy)` contra `y·log(m/y)+y`, o sea **`y ≍ m^{2/3}`, sin cambio**. Sólo se mueve la
+constante. Luego:
+
+> **T1 ⟸ (a)** varianza efectiva `σ²−ρ = O(y)` — **automático**, porque `σ² ≤ y/4`; **más
+> (b)** validez del CLT local multidimensional, o sea **ausencia de degeneración de retículo**
+> más allá de la de paridad.
+
+Y **(b) es exactamente un enunciado inverso de Littlewood–Offord / RLCD**, que es la tecnología
+de KSSS. O sea: la dicotomía correcta es **aritmética (retículo)**, confirmando §2ter, y la
+única degeneración que aparece empíricamente es la de paridad — que ahora está identificada y
+contabilizada con constante exacta.
+
+### Por qué esto no toca el paper
+
+`(*)` corrige el conteo por un factor `O(1)` (el `log 2` de paridad, el `½log y`). Contra la
+escala exponencial que fija la constante `√(2e)`, un factor `O(1)` es invisible. Los Teoremas A
+y B quedan **como están**. Lo que aporta es evidencia de que el mecanismo del determinante que el
+paper usa en la familia por tipos **también gobierna hosts determinísticos**, que es el terreno
+de T1.
+
 ## 6bis. Lo que queda en firme de esta sesión
 
 > **Proposición (elemental, PROBADA).** Si un grafo `G` tiene `τ` vértices mutuamente a

@@ -676,6 +676,75 @@ Cuerdas, física, TDA, graphons, teoría ergódica: el objeto es **entero y exis
 esas herramientas pasan al continuo, que es donde la integralidad de los grados se pierde. Ya
 estaba medido y registrado en el catálogo de 13.
 
+## 4septies. ★★ Sesión 2026-08-06: (H″), la escalera de ventanas, la constante de DM, y CP-SAT
+
+### (H) → (H′) → (H″): refutación con certificado y el enunciado que quedó vivo
+
+- **(H′) con piso clavado `⌊d_v/2⌋` es FALSA**: instancia de `G(36,1/2)` (semilla 82,
+  muestra 1) con `max|S| = 0` **certificado** — ni un conjunto no vacío. Culpable: el
+  redondeo fijo en grados impares + la paridad de `2e(S) = Σt_v`. Explica la caída "por
+  exactamente 1" de `G(28,1/2)`.
+- **El enunciado vigente es (H″)**: `deg_S(v) ∈ {⌊d_v/2⌋, ⌈d_v/2⌉}` (redondeo libre), o en
+  forma ±1: `|(Az)_v| ≤ 1` en el lado + (**discrepancia unilateral ≤ 1**). En la instancia
+  refutadora da `|S| = 20 > 18 = m/2` certificado. Mejor blanco para partial coloring que
+  la igualdad exacta.
+- **Mediciones que fijan la forma del lema** (`beta_prescribed_scan`, `defect_size_tradeoff`,
+  `edit_distance_absorption`, `dualidad_check`): β = 1/2 es **punto crítico** en todas las
+  familias (holgura +0.10 → 0.00 → colapso); estante de defecto 0 en `m/2 ± 2` y `D*(t)`
+  crece a la mitad de la tasa forzada; distancia de edición ≈ 1 por defecto (absorción
+  viable); el mecanismo es **unilateral puro** (el complemento queda al azar). Borrador del
+  lema con arquitectura A+B: `documentos/lema_medio_nucleo_borrador_2026-08-06.md`.
+
+### La escalera de ventanas (rotación de targets, medida)
+
+`target_rotation_scan` + `ventana_rotation_scan`: interpolando el target del centro a la
+constante, la curva queda **plana mientras el target toma ≥ 2 valores** y colapsa sólo en
+ventana 0 (regularidad exacta). A escala: `G(44,1/4)` tiene inducido de **ventana 1**
+(grados en `{r, r+1}`) de tamaño `0.57m` **certificado**, mientras el target exacto muere.
+⟹ toda la dureza de #82 está en el último escalón ventana 1 → ventana 0; los targets
+enteros clavados miden fragilidad de paridad, no la escalera.
+
+### La constante de Dyson–McKay: mejora numérica, teorema a un lema de distancia
+
+`nota_DM_constante_lema22_2026-08-06.md`. (1) El cubrimiento del Lema 2.3 NO es el paso
+flojo (pierde `1−O(1/√k)`) — corrige §4quater. (2) El margen está en el Lema 2.2: curvatura
+por signo + **LP de transporte** sobre acoplamientos λ-regulares fraccionarios ⟹ cota
+**uniforme sobre H** (sin estratificación ni switchings — el politopo fraccionario contiene
+a todo `H` entero). (3) Cadena de DM pasa textual con `c₂ → c*_min(λ)`. (4) Peor-μ
+(Dinkelbach + QP no convexo): **A ≈ 3.96 en α = 0.15** (el 3.76 del primer pase tenía un
+perfil contaminado en los extremos; el límite degenerado es analítico y da la curvatura
+ideal `1/(2λ(1−λ))`). Refinamiento en `α ∈ {0.08–0.13}` en curso — los factores interiores
+de α = 0.08 vienen en 2.4–3.2. **Queda UNA pieza para teorema**: certificar el peor perfil
+(discretización + Lipschitz, computer-assisted).
+
+### Cerradas hoy, por medición
+
+- **Rama 9b (simplex recortado `x ≤ 1/k`)**: el tope fuerza soporte pero el KKT en el techo
+  es desigualdad — los maximizadores 0/1 no son regulares. No detecta `F`.
+- **Rama 9c (flujo espectral `xᵀ(A−τI)x`)**: 6/6 instancias sin soportes regulares no
+  triviales en el camino de bifurcaciones (sólo la clique del extremo MS). El redondeo de
+  la Rama 9 no sale de esta homotopía.
+- **IIS de los refutadores (Rama 7, hecha y leída)**: la obstrucción está **localizada**
+  (en `m=32`, 16 vértices cargan los núcleos de casi todos los grados; en `m=36`, 15) pero
+  es **estadísticamente invisible a primer orden**: sin enriquecimiento por clase de grado,
+  densidad interna ≈ global, grados internos desparramados. Lo que la define es un patrón
+  conjunto de vecindades — ningún atajo local para construcciones. Profundizar (vecindades
+  comunes, posición espectral) queda con retornos decrecientes.
+
+### Infraestructura y contexto
+
+- **CP-SAT (OR-Tools) validado 10/10** — 2.5× en infactibilidad, 10–300× en testigos vs
+  Gurobi (`exact_F_cpsat.py`). Gurobi queda para `computeIIS`. Benchmark SAT puro
+  (Kissat/CaDiCaL + DRAT como meta) en curso.
+- **VM Azure `erdos`** (16 cores): decisivo `m=48/64` corriendo con CP-SAT×12 (~24× la
+  máquina local); cola encadenada → serie `m=80,96` exacta → **auto-deallocate**; resultados
+  fluyen a blob storage (`erdosres5121/resultados`) cada 10 min. Ya certificó `F=23` exacto
+  en `m=48, d=11` (extiende la refutación de `F ≥ ⌊m/2⌋` a m=48).
+- **arXiv:2604.23882** (Ramos–Hulak–de Queiroz, 26/04/2026): desarrolla el marco modular
+  del proyecto (testigos q-modulares, criterio terminal, lifts diádicos) **sin citar el
+  foro**. No reabre nada (su Conjecture 7.1 = el lift en cociente, capado por `ρ ≈ 1`).
+  Pendiente de Ariel: verificar fecha del comentario propio en el thread 82 vs 26/04.
+
 ## 5. Plan vigente — decisión del 2026-08-05
 
 ⚠ **Este plan reemplaza el de la mañana del 2026-08-05, cuyas tres prioridades murieron en el día**:

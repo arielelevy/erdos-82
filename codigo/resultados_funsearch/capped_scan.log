@@ -1,0 +1,200 @@
+
+m=28 idx=0: F==14, barrido k=2..28
+  k=  2 val=0.80000 soporte=  5 techo=  0 libre=5 std=0.0000
+  k=  3 val=0.80000 soporte=  5 techo=  0 libre=5 std=0.0000
+  k=  4 val=0.80000 soporte=  5 techo=  0 libre=5 std=0.0000
+  k=  5 val=0.80000 soporte=  5 techo=  5 G[S] REGULAR d=4
+  k=  6 val=0.72222 soporte=  7 techo=  5 libre=2 std=0.0000
+  k=  7 val=0.66327 soporte=  8 techo=  6 libre=2 std=0.0000
+  k=  8 val=0.62500 soporte=  8 techo=  8 G[S] no reg
+  k=  9 val=0.59259 soporte=  9 techo=  9 G[S] no reg
+  k= 10 val=0.56000 soporte= 10 techo= 10 G[S] no reg
+  k= 11 val=0.52893 soporte= 12 techo= 10 libre=2 std=0.0000
+  k= 12 val=0.50347 soporte= 13 techo= 11 libre=2 std=0.0000
+  k= 13 val=0.48521 soporte= 15 techo= 12 libre=3 std=0.0000
+  k= 14 val=0.47194 soporte= 15 techo= 12 libre=3 std=0.0000 <== k=F
+  k= 15 val=0.46222 soporte= 15 techo= 15 G[S] no reg
+  k= 16 val=0.44727 soporte= 17 techo= 15 libre=2 std=0.0000
+  k= 17 val=0.43599 soporte= 17 techo= 17 G[S] no reg
+  k= 18 val=0.42130 soporte= 19 techo= 16 libre=3 std=0.0000
+  k= 19 val=0.41551 soporte= 19 techo= 19 G[S] no reg
+  k= 20 val=0.40500 soporte= 20 techo= 20 G[S] no reg
+  k= 21 val=0.39569 soporte= 22 techo= 20 libre=2 std=0.0000
+  k= 22 val=0.38843 soporte= 22 techo= 22 G[S] no reg
+  k= 23 val=0.38185 soporte= 23 techo= 23 G[S] no reg
+  k= 24 val=0.37292 soporte= 28 techo= 23 libre=5 std=0.0000
+  k= 25 val=0.36672 soporte= 28 techo= 23 libre=5 std=0.0000
+  k= 26 val=0.36272 soporte= 28 techo= 23 libre=5 std=0.0000
+  k= 27 val=0.36049 soporte= 28 techo= 23 libre=5 std=0.0000
+  k= 28 val=0.35969 soporte= 28 techo= 28 G[S] no reg
+
+m=28 idx=1: F==14, barrido k=2..28
+  k=  2 val=0.75000 soporte=  7 techo=  0 libre=7 std=0.0000
+  k=  3 val=0.75000 soporte=  7 techo=  0 libre=7 std=0.0000
+  k=  4 val=0.75000 soporte=  6 techo=  2 libre=4 std=0.0000
+  k=  5 val=0.74000 soporte=  6 techo=  4 libre=2 std=0.0000
+  k=  6 val=0.72222 soporte=  7 techo=  4 libre=3 std=0.0000
+  k=  7 val=0.70408 soporte=  8 techo=  6 libre=2 std=0.0000
+  k=  8 val=0.68750 soporte=  8 techo=  8 G[S] no reg
+  k=  9 val=0.64198 soporte= 10 techo=  8 libre=2 std=0.0000
+  k= 10 val=0.60500 soporte= 11 techo=  8 libre=3 std=0.0000
+  k= 11 val=0.57851 soporte= 11 techo= 11 G[S] no reg
+  k= 12 val=0.54514 soporte= 13 techo= 11 libre=2 std=0.0000
+  k= 13 val=0.52071 soporte= 13 techo= 13 G[S] no reg
+  k= 14 val=0.49235 soporte= 15 techo= 13 libre=2 std=0.0000 <== k=F
+  k= 15 val=0.47333 soporte= 17 techo= 14 libre=3 std=0.0000
+  k= 16 val=0.46094 soporte= 17 techo= 15 libre=2 std=0.0000
+  k= 17 val=0.44983 soporte= 18 techo= 16 libre=2 std=0.0000
+  k= 18 val=0.43827 soporte= 18 techo= 18 G[S] no reg
+  k= 19 val=0.42659 soporte= 20 techo= 18 libre=2 std=0.0000
+  k= 20 val=0.41500 soporte= 20 techo= 20 G[S] no reg
+  k= 21 val=0.40023 soporte= 24 techo= 20 libre=4 std=0.0000
+  k= 22 val=0.38843 soporte= 24 techo= 21 libre=3 std=0.0000
+  k= 23 val=0.37902 soporte= 26 techo= 21 libre=5 std=0.0000
+  k= 24 val=0.37153 soporte= 25 techo= 23 libre=2 std=0.0000
+  k= 25 val=0.36600 soporte= 28 techo= 23 libre=5 std=0.0000
+  k= 26 val=0.36243 soporte= 28 techo= 23 libre=5 std=0.0000
+  k= 27 val=0.36043 soporte= 28 techo= 23 libre=5 std=0.0000
+  k= 28 val=0.35969 soporte= 28 techo= 28 G[S] no reg
+
+m=32 idx=0: F=>=14, barrido k=2..32
+  k=  2 val=0.80000 soporte=  6 techo=  0 libre=6 std=0.0000
+  k=  3 val=0.80000 soporte=  5 techo=  0 libre=5 std=0.0000
+  k=  4 val=0.80000 soporte=  6 techo=  0 libre=6 std=0.0000
+  k=  5 val=0.80000 soporte=  6 techo=  4 libre=2 std=0.0000
+  k=  6 val=0.77778 soporte=  6 techo=  6 G[S] no reg
+  k=  7 val=0.73469 soporte=  8 techo=  6 libre=2 std=0.0000
+  k=  8 val=0.68750 soporte=  8 techo=  8 G[S] no reg
+  k=  9 val=0.64815 soporte= 10 techo=  8 libre=2 std=0.0000
+  k= 10 val=0.62000 soporte= 10 techo= 10 G[S] no reg
+  k= 11 val=0.59504 soporte= 11 techo= 11 G[S] no reg
+  k= 12 val=0.57292 soporte= 13 techo= 11 libre=2 std=0.0000
+  k= 13 val=0.55621 soporte= 13 techo= 13 G[S] no reg
+  k= 14 val=0.54082 soporte= 14 techo= 14 G[S] no reg <== k=F
+  k= 15 val=0.51852 soporte= 17 techo= 14 libre=3 std=0.0000
+  k= 16 val=0.50260 soporte= 17 techo= 14 libre=3 std=0.0000
+  k= 17 val=0.49135 soporte= 17 techo= 17 G[S] no reg
+  k= 18 val=0.47685 soporte= 19 techo= 17 libre=2 std=0.0000
+  k= 19 val=0.46537 soporte= 19 techo= 19 G[S] no reg
+  k= 20 val=0.45125 soporte= 21 techo= 19 libre=2 std=0.0000
+  k= 21 val=0.43991 soporte= 21 techo= 21 G[S] no reg
+  k= 22 val=0.42700 soporte= 25 techo= 21 libre=4 std=0.0000
+  k= 23 val=0.41966 soporte= 24 techo= 22 libre=2 std=0.0000
+  k= 24 val=0.41319 soporte= 24 techo= 24 G[S] no reg
+  k= 25 val=0.40640 soporte= 26 techo= 24 libre=2 std=0.0000
+  k= 26 val=0.39941 soporte= 26 techo= 26 G[S] no reg
+  k= 27 val=0.39232 soporte= 28 techo= 26 libre=2 std=0.0000
+  k= 28 val=0.38622 soporte= 32 techo= 26 libre=6 std=0.0000
+  k= 29 val=0.38193 soporte= 32 techo= 27 libre=5 std=0.0000
+  k= 30 val=0.37911 soporte= 32 techo= 26 libre=6 std=0.0000
+  k= 31 val=0.37752 soporte= 32 techo= 26 libre=6 std=0.0000
+  k= 32 val=0.37695 soporte= 32 techo= 32 G[S] no reg
+
+m=32 idx=1: F=>=14, barrido k=2..32
+  k=  2 val=0.83333 soporte=  6 techo=  0 libre=6 std=0.0000
+  k=  3 val=0.83333 soporte=  7 techo=  0 libre=7 std=0.0000
+  k=  4 val=0.83333 soporte=  7 techo=  0 libre=7 std=0.0000
+  k=  5 val=0.83333 soporte=  6 techo=  0 libre=6 std=0.0000
+  k=  6 val=0.83333 soporte=  7 techo=  5 libre=2 std=0.0000
+  k=  7 val=0.81633 soporte=  7 techo=  7 G[S] no reg
+  k=  8 val=0.78125 soporte=  8 techo=  8 G[S] no reg
+  k=  9 val=0.74074 soporte=  9 techo=  9 G[S] no reg
+  k= 10 val=0.70500 soporte= 11 techo=  9 libre=2 std=0.0000
+  k= 11 val=0.67769 soporte= 11 techo= 11 G[S] no reg
+  k= 12 val=0.65278 soporte= 12 techo= 12 G[S] no reg
+  k= 13 val=0.62722 soporte= 13 techo= 13 G[S] no reg
+  k= 14 val=0.60544 soporte= 15 techo= 11 libre=4 std=0.0000 <== k=F
+  k= 15 val=0.59556 soporte= 15 techo= 15 G[S] no reg
+  k= 16 val=0.58008 soporte= 17 techo= 15 libre=2 std=0.0000
+  k= 17 val=0.56747 soporte= 17 techo= 17 G[S] no reg
+  k= 18 val=0.55144 soporte= 20 techo= 17 libre=3 std=0.0000
+  k= 19 val=0.54294 soporte= 19 techo= 19 G[S] no reg
+  k= 20 val=0.53500 soporte= 20 techo= 20 G[S] no reg
+  k= 21 val=0.52608 soporte= 22 techo= 20 libre=2 std=0.0000
+  k= 22 val=0.51756 soporte= 23 techo= 20 libre=3 std=0.0000
+  k= 23 val=0.51040 soporte= 23 techo= 23 G[S] no reg
+  k= 24 val=0.50347 soporte= 24 techo= 24 G[S] no reg
+  k= 25 val=0.49387 soporte= 27 techo= 24 libre=3 std=0.0000
+  k= 26 val=0.48619 soporte= 27 techo= 24 libre=3 std=0.0000
+  k= 27 val=0.48011 soporte= 28 techo= 26 libre=2 std=0.0000
+  k= 28 val=0.47513 soporte= 29 techo= 26 libre=3 std=0.0000
+  k= 29 val=0.47087 soporte= 30 techo= 28 libre=2 std=0.0000
+  k= 30 val=0.46741 soporte= 32 techo= 28 libre=4 std=0.0000
+  k= 31 val=0.46479 soporte= 32 techo= 28 libre=4 std=0.0000
+  k= 32 val=0.46289 soporte= 32 techo= 32 G[S] no reg
+
+m=36 idx=0: F=>=14, barrido k=2..36
+  k=  2 val=0.83333 soporte=  6 techo=  0 libre=6 std=0.0000
+  k=  3 val=0.83333 soporte=  6 techo=  0 libre=6 std=0.0000
+  k=  4 val=0.83333 soporte=  6 techo=  0 libre=6 std=0.0000
+  k=  5 val=0.83333 soporte=  6 techo=  0 libre=6 std=0.0000
+  k=  6 val=0.83333 soporte=  6 techo=  6 G[S] REGULAR d=5
+  k=  7 val=0.77551 soporte=  7 techo=  7 G[S] no reg
+  k=  8 val=0.72656 soporte=  9 techo=  7 libre=2 std=0.0000
+  k=  9 val=0.69136 soporte=  9 techo=  9 G[S] no reg
+  k= 10 val=0.66000 soporte= 10 techo= 10 G[S] no reg
+  k= 11 val=0.63223 soporte= 12 techo=  9 libre=3 std=0.0000
+  k= 12 val=0.61111 soporte= 12 techo= 12 G[S] no reg
+  k= 13 val=0.59172 soporte= 13 techo= 13 G[S] no reg
+  k= 14 val=0.57398 soporte= 15 techo= 13 libre=2 std=0.0000 <== k=F
+  k= 15 val=0.56000 soporte= 15 techo= 15 G[S] no reg
+  k= 16 val=0.54102 soporte= 17 techo= 15 libre=2 std=0.0000
+  k= 17 val=0.52595 soporte= 18 techo= 16 libre=2 std=0.0000
+  k= 18 val=0.51389 soporte= 19 techo= 17 libre=2 std=0.0000
+  k= 19 val=0.50416 soporte= 20 techo= 18 libre=2 std=0.0000
+  k= 20 val=0.49625 soporte= 21 techo= 18 libre=3 std=0.0000
+  k= 21 val=0.48980 soporte= 21 techo= 21 G[S] no reg
+  k= 22 val=0.47934 soporte= 23 techo= 21 libre=2 std=0.0000
+  k= 23 val=0.46975 soporte= 26 techo= 22 libre=4 std=0.0000
+  k= 24 val=0.46181 soporte= 26 techo= 23 libre=3 std=0.0000
+  k= 25 val=0.45520 soporte= 26 techo= 24 libre=2 std=0.0000
+  k= 26 val=0.44970 soporte= 27 techo= 25 libre=2 std=0.0000
+  k= 27 val=0.44444 soporte= 27 techo= 27 G[S] no reg
+  k= 28 val=0.43941 soporte= 29 techo= 26 libre=3 std=0.0000
+  k= 29 val=0.43520 soporte= 29 techo= 29 G[S] no reg
+  k= 30 val=0.43111 soporte= 30 techo= 30 G[S] no reg
+  k= 31 val=0.42534 soporte= 34 techo= 30 libre=4 std=0.0000
+  k= 32 val=0.42090 soporte= 34 techo= 30 libre=4 std=0.0000
+  k= 33 val=0.41758 soporte= 34 techo= 30 libre=4 std=0.0000
+  k= 34 val=0.41522 soporte= 35 techo= 33 libre=2 std=0.0000
+  k= 35 val=0.41347 soporte= 36 techo= 33 libre=3 std=0.0000
+  k= 36 val=0.41204 soporte= 36 techo= 36 G[S] no reg
+
+m=36 idx=1: F=>=15, barrido k=2..36
+  k=  2 val=0.80000 soporte=  6 techo=  0 libre=6 std=0.0000
+  k=  3 val=0.80000 soporte=  6 techo=  0 libre=6 std=0.0000
+  k=  4 val=0.80000 soporte=  6 techo=  0 libre=6 std=0.0000
+  k=  5 val=0.80000 soporte=  5 techo=  5 G[S] REGULAR d=4
+  k=  6 val=0.77778 soporte=  6 techo=  6 G[S] no reg
+  k=  7 val=0.73469 soporte=  8 techo=  6 libre=2 std=0.0000
+  k=  8 val=0.69531 soporte= 10 techo=  7 libre=3 std=0.0000
+  k=  9 val=0.66667 soporte=  9 techo=  9 G[S] no reg
+  k= 10 val=0.64500 soporte= 11 techo=  8 libre=3 std=0.0000
+  k= 11 val=0.62810 soporte= 11 techo= 11 G[S] no reg
+  k= 12 val=0.61111 soporte= 12 techo= 12 G[S] no reg
+  k= 13 val=0.59172 soporte= 13 techo= 13 G[S] no reg
+  k= 14 val=0.57398 soporte= 15 techo= 13 libre=2 std=0.0000
+  k= 15 val=0.56000 soporte= 15 techo= 15 G[S] no reg <== k=F
+  k= 16 val=0.54102 soporte= 17 techo= 15 libre=2 std=0.0000
+  k= 17 val=0.52595 soporte= 18 techo= 16 libre=2 std=0.0000
+  k= 18 val=0.51389 soporte= 19 techo= 17 libre=2 std=0.0000
+  k= 19 val=0.50416 soporte= 19 techo= 19 G[S] no reg
+  k= 20 val=0.49625 soporte= 21 techo= 19 libre=2 std=0.0000
+  k= 21 val=0.48980 soporte= 21 techo= 21 G[S] no reg
+  k= 22 val=0.48037 soporte= 23 techo= 21 libre=2 std=0.0000
+  k= 23 val=0.47259 soporte= 23 techo= 23 G[S] no reg
+  k= 24 val=0.46296 soporte= 27 techo= 23 libre=4 std=0.0000
+  k= 25 val=0.45547 soporte= 27 techo= 23 libre=4 std=0.0000
+  k= 26 val=0.44970 soporte= 26 techo= 26 G[S] no reg
+  k= 27 val=0.44444 soporte= 27 techo= 27 G[S] no reg
+  k= 28 val=0.43941 soporte= 29 techo= 27 libre=2 std=0.0000
+  k= 29 val=0.43520 soporte= 29 techo= 29 G[S] no reg
+  k= 30 val=0.42963 soporte= 31 techo= 28 libre=3 std=0.0000
+  k= 31 val=0.42664 soporte= 31 techo= 31 G[S] no reg
+  k= 32 val=0.42261 soporte= 35 techo= 31 libre=4 std=0.0000
+  k= 33 val=0.41965 soporte= 35 techo= 31 libre=4 std=0.0000
+  k= 34 val=0.41760 soporte= 35 techo= 31 libre=4 std=0.0000
+  k= 35 val=0.41633 soporte= 36 techo= 34 libre=2 std=0.0000
+  k= 36 val=0.41512 soporte= 36 techo= 36 G[S] no reg
+
+listo

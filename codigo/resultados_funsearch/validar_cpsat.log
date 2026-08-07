@@ -1,0 +1,12 @@
+ 0: m= 20 F_guardado= 10 F_cpsat= 10 cert=si  [   1.0s]  OK
+ 1: m= 20 F_guardado= 12 F_cpsat= 12 cert=si  [   1.4s]  OK
+ 2: m= 20 F_guardado= 13 F_cpsat= 13 cert=si  [   0.4s]  OK
+ 3: m= 24 F_guardado= 12 F_cpsat= 12 cert=si  [   1.9s]  OK
+ 4: m= 24 F_guardado= 14 F_cpsat= 14 cert=si  [   1.2s]  OK
+ 5: m= 24 F_guardado= 15 F_cpsat= 15 cert=si  [   0.5s]  OK
+ 6: m= 28 F_guardado= 14 F_cpsat= 14 cert=si  [  23.9s]  OK
+ 7: m= 28 F_guardado= 16 F_cpsat= 16 cert=si  [   1.9s]  OK
+ 8: m= 28 F_guardado= 20 F_cpsat= 20 cert=si  [   0.8s]  OK
+ 9: m= 32 F_guardado= 23 F_cpsat= 23 cert=si  [   0.9s]  OK
+
+10/10 coinciden. VALIDADO

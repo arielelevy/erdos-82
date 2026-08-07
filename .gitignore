@@ -9,3 +9,4 @@ codigo/datos/
 
 # datos externos descargados (McKay, muestras de R_{>=k}(n))
 datos/*.gz
+secretos/

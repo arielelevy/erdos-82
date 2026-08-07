@@ -23,17 +23,38 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 
 ## ▶ Retomar acá
 
-**Una sola medición pendiente, y decide la rama principal**: el valor **exacto** de `F` en el
-régimen denso de `m = 48` y `m = 64`, con Gurobi (ya instalado y **validado 10/10** contra HiGHS).
-Comando y razonamiento completo en `MAPA.md` §5, primer bloque. En una línea: la serie
-`F/m^{2/3}` cae de 1.52 a 1.00 entre `m=28` y `m=64`, lo que mataría `(BOOT′)` — pero el régimen
-denso da **exactamente 16** en `m=48` y en `m=64`, que es firma de búsqueda saturada y no de `F`
-estancada. El exacto lo desempata.
+**`m=48`: el decaimiento quedó REFUTADO con datos duros.** Mínimo denso ≥ 22 (CP-SAT en la
+VM: `d=20 → F ≥ 22`, `d=11 → 23 exacto`; era vieja: 16). Serie en `[1.67, 1.74]·m^{2/3}`,
+**arriba** de la banda 1.36–1.53: `(BOOT′)` vive con margen. **Falta `m=64`** (espejo local
+Gurobi lo está trabajando; `d=28 → ≥18` ya superó el 16 viejo). La VM se paró a pedido tras
+el primer denso (deallocated, datos en blob `erdosres5121/resultados`). Para retomar la
+serie allá: `az vm start -g ERDOS_GROUP -n erdos`, relanzar `~/erdos/cola.sh` (cola:
+80/96 → grilla fina DM → auto-deallocate; workers ya en 15). Repesca pendiente: certificar
+el ≥22 con `--ilp-time 600+`.
 
-No relanzar `spread1_scaling --ns 96,128`: se cortó a propósito. Más cotas inferiores **débiles** a
-`m` grande no resuelven la ambigüedad y exagerarían el decaimiento por artefacto.
+Constante de DM: planicie **A ≈ 3.96** (`α ∈ {0.08, 0.15}`; 0.191 → 4.006); refinamiento
+`α = 0.10–0.13` corriendo local. Objetivo analítico anotado: `c* ≥ c₂(1+δ)` para asegurar
+"estricta". Detalle completo de la sesión: **MAPA §4septies**.
 
-## Lo más nuevo (2026-08-05)
+Pendientes calientes: (a) veredicto de la serie; (b) constante de DM — peor-μ refinando en
+`α ∈ {0.08–0.13}`, teorema a un lema de distancia (`nota_DM_constante_lema22`); (c) el lema
+(H″) — borrador con arquitectura en `documentos/lema_medio_nucleo_borrador_2026-08-06.md`.
+⚠ (H′) con piso clavado quedó REFUTADA (certificado); el enunciado vigente es **(H″)**:
+`|(Az)_v| ≤ 1` en el lado + (discrepancia unilateral ≤ 1).
+
+## Lo más nuevo (2026-08-06, resumen; detalle en MAPA §4septies)
+
+- **(H″)**: β = 1/2 es punto crítico medido en todas las familias; estante de defecto 0 en
+  `m/2 ± 2`; distancia de edición ≈ 1 por defecto; mecanismo unilateral puro.
+- **Escalera de ventanas**: target con ≥ 2 valores ⟹ tamaño lineal (0.57m certificado en
+  `G(44,1/4)` con ventana 1); ventana 0 colapsa. Toda la dureza de #82 = el último escalón.
+- **Constante de DM ≈ 3.96** (vs 4.257), numérico, uniforme sobre H vía LP de transporte —
+  sin estratificación. Falta certificar el peor perfil para teorema.
+- **CP-SAT validado 10/10**: 2.5×–300× vs Gurobi. VM Azure 16 cores ~24× la local.
+- Cerradas por medición: Rama 9b (simplex recortado) y 9c (flujo espectral).
+- **arXiv:2604.23882** replica el marco modular sin citar el foro: verificar fechas.
+
+## Lo anterior (2026-08-05)
 
 - **La regularidad es UNA ecuación**: `G[S]` regular ⟺ `|S|·Σdeg_S² = (Σdeg_S)²`, o sea Cauchy–Schwarz
   apretado. Luego `F(G)` = mayor submatriz principal de `A` con el vector de unos como autovector.
@@ -117,6 +138,23 @@ No relanzar `spread1_scaling --ns 96,128`: se cortó a propósito. Más cotas in
   ordenadas por `F` y **se detiene en la primera que refuta**, así que su índice no es el 0. Comparar
   siempre **índice por índice contra su JSON**, nunca asumir el veredicto. Asumirlo me produjo una
   "discrepancia" entre Gurobi y HiGHS que no existía.
+- **CP-SAT (OR-Tools) es el backend más rápido y está validado 10/10** (`exact_F_cpsat.py`,
+  `validar_cpsat.py`): mismo contrato que los otros dos. Benchmark contra Gurobi con 0
+  discrepancias: **2.5×** en probar infactibilidad (la dirección cara) y **10–300×** en
+  encontrar testigos. Sin límite de licencia y paraleliza solo (`num_workers`). Preferirlo
+  para corridas nuevas; Gurobi queda para `computeIIS` (leer núcleos de obstrucción), que
+  CP-SAT no tiene.
+- El `python3.13` que resuelve `cmd /c` en procesos detached (Invoke-CimMethod) **no es** el
+  del PATH de la shell: hay que lanzar con la ruta completa
+  `C:\Users\ArielLevy\AppData\Local\Microsoft\WindowsApps\python3.13.exe` o falla con
+  `No module named numpy`.
+- **Nunca editar un script bash mientras bash lo ejecuta** (lee por offset de archivo: al
+  despertar ejecuta líneas corridas). Matar y relanzar. Nos pasó con `cola.sh` en la VM.
+- **VM Azure `erdos`** (ERDOS_GROUP, F16als_v7, 16 cores): clave en `secretos/erdos_key.pem`
+  (gitignored), resultados fluyen a blob `erdosres5121/resultados` (credenciales en
+  `secretos/storage.txt`). Prender: `az vm start -g ERDOS_GROUP -n erdos`; se apaga sola al
+  final de su cola (identidad administrada + `az vm deallocate`). Setup en `~/erdos` (venv,
+  ortools, gurobipy). ~24× la máquina local en instancias duras.
 
 ## Estructura
 

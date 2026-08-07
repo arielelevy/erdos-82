@@ -1,0 +1,20 @@
+m=36 indice=0: F_previo=14, grados 14/15, pregunta: regular >= 18
+  d=  0: IIS minimo con 19 indicadoras, vertices [0, 2, 3, 4, 8, 9, 10, 11, 12, 13, 16, 17, 18, 21, 22, 25, 26, 28, 29], lineales ['R0']   [0.1s]
+  d=  1: IIS minimo con 19 indicadoras, vertices [0, 2, 3, 4, 8, 9, 10, 11, 12, 13, 16, 17, 18, 21, 22, 25, 26, 28, 29], lineales ['R0']   [0.5s]
+  d=  2: IIS minimo con 19 indicadoras, vertices [0, 2, 3, 4, 8, 9, 10, 11, 12, 13, 16, 17, 18, 21, 22, 25, 26, 28, 29], lineales ['R0']   [0.9s]
+  d=  3: IIS minimo con 19 indicadoras, vertices [0, 2, 3, 4, 8, 9, 10, 11, 12, 13, 16, 17, 18, 21, 22, 25, 26, 28, 29], lineales ['R0']   [1.4s]
+  d=  4: IIS minimo con 19 indicadoras, vertices [0, 2, 3, 4, 8, 9, 10, 11, 12, 13, 16, 18, 21, 22, 25, 26, 28, 29, 33], lineales ['R0']   [2.1s]
+  d=  5: IIS minimo con 20 indicadoras, vertices [0, 3, 4, 6, 8, 9, 10, 11, 12, 13, 16, 17, 18, 21, 22, 26, 28, 31, 33, 34], lineales ['R0']   [11.1s]
+  d=  6: IIS minimo con 27 indicadoras, vertices [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 13, 15, 16, 17, 18, 20, 21, 22, 23, 26, 28, 29, 31, 33, 34, 35], lineales ['R0']   [151.0s]
+  d=  7: IIS minimo con 33 indicadoras, vertices [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35], lineales ['R0']   [582.2s]
+  d=  8: IIS minimo con 31 indicadoras, vertices [0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 25, 26, 28, 29, 30, 31, 32, 33, 34, 35], lineales ['R0']   [1150.5s]
+  d=  9: IIS minimo con 29 indicadoras, vertices [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 25, 26, 28, 29, 31, 33, 34], lineales ['R0']   [438.2s]
+  d= 10: IIS minimo con 25 indicadoras, vertices [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 18, 21, 22, 23, 25, 26, 28, 29, 33, 34], lineales ['R0']   [215.8s]
+  d= 11: IIS minimo con 21 indicadoras, vertices [0, 2, 3, 4, 6, 8, 9, 10, 11, 13, 15, 16, 17, 18, 22, 25, 26, 28, 29, 33, 34], lineales ['R0']   [63.5s]
+  d= 12: IIS minimo con 19 indicadoras, vertices [0, 2, 3, 4, 8, 9, 10, 11, 13, 16, 17, 18, 21, 25, 26, 28, 29, 31, 33], lineales ['R0']   [10.1s]
+  d= 13: IIS minimo con 19 indicadoras, vertices [0, 2, 3, 4, 8, 9, 10, 11, 12, 13, 16, 17, 18, 21, 22, 25, 26, 28, 29], lineales ['R0']   [3.2s]
+  d= 14: IIS minimo con 19 indicadoras, vertices [0, 2, 3, 4, 8, 9, 10, 11, 12, 13, 16, 17, 18, 21, 22, 25, 26, 28, 29], lineales ['R0']   [0.2s]
+  d= 15: IIS minimo con 17 indicadoras, vertices [2, 4, 5, 6, 12, 13, 14, 15, 16, 17, 19, 21, 24, 25, 26, 28, 29], lineales ['R2', 'R3', 'R6']   [0.0s]
+
+frecuencia de cada vertice en los nucleos IIS (vertice: cuantos grados):
+   {4: 16, 13: 16, 16: 16, 26: 16, 28: 16, 0: 15, 2: 15, 3: 15, 8: 15, 9: 15, 10: 15, 11: 15, 18: 15, 21: 15, 29: 15, 17: 14, 22: 14, 25: 14, 12: 13, 33: 9, 6: 7, 34: 7, 15: 7, 31: 6, 1: 5, 7: 5, 23: 4, 14: 4, 35: 3, 19: 3, 20: 2, 24: 2, 30: 2, 32: 2, 27: 1, 5: 1}

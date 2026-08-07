@@ -1,0 +1,27 @@
+
+m=28 idx=0: F=14 certificado, testigo en d=5
+  SAT   d= 5 k=14:  gurobi testigo      16.26s   cpsat testigo       0.92s  OK
+  UNSAT k=15 (todos los d):  gurobi total    11.9s peor    4.0s   cpsat total     3.2s peor    0.8s   
+
+m=28 idx=1: F=14 certificado, testigo en d=5
+  SAT   d= 5 k=14:  gurobi testigo      23.28s   cpsat testigo       0.08s  OK
+  UNSAT k=15 (todos los d):  gurobi total     9.1s peor    3.6s   cpsat total     2.2s peor    0.7s   
+
+m=32 idx=0: F=17 certificado, testigo en d=4
+  SAT   d= 4 k=17:  gurobi testigo       2.97s   cpsat testigo       0.13s  OK
+  UNSAT k=18 (todos los d):  gurobi total     8.8s peor    4.2s   cpsat total     2.6s peor    1.3s   
+
+m=32 idx=1: F=17 certificado, testigo en d=4
+  SAT   d= 4 k=17:  gurobi testigo       4.99s   cpsat testigo       0.37s  OK
+  UNSAT k=18 (todos los d):  gurobi total     9.3s peor    4.9s   cpsat total     4.6s peor    3.2s   
+
+m=36 idx=0: F=20 certificado, testigo en d=5
+  SAT   d= 5 k=20:  gurobi testigo      12.87s   cpsat testigo       0.32s  OK
+  UNSAT k=21 (todos los d):  gurobi total    12.7s peor    8.9s   cpsat total     7.9s peor    3.7s   
+
+m=36 idx=1: F=25 certificado, testigo en d=2
+  SAT   d= 2 k=25:  gurobi testigo       0.04s   cpsat testigo       0.02s  OK
+  UNSAT k=26 (todos los d):  gurobi total     0.1s peor    0.0s   cpsat total     0.2s peor    0.1s   
+
+errores de veredicto: 0
+UNSAT total (la direccion cara): gurobi 51.9s  cpsat 20.7s  ratio 2.51x

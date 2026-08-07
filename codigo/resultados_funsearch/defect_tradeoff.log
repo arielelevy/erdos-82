@@ -1,0 +1,115 @@
+familia          m    s  m/2-s   D*  cert p*t (ref)
+G(m,1/2)        24    4      8    2    si      3.83
+G(m,1/2)        24    8      4    1    si      1.91
+G(m,1/2)        24   10      2    0    si      0.96
+G(m,1/2)        24   11      1    0    si      0.48
+G(m,1/2)        24   12      0    0    si      0.00
+G(m,1/2)        24   13     -1    0    si      0.48
+G(m,1/2)        24   14     -2    1    si      0.96
+G(m,1/2)        24   16     -4    2    si      1.91
+G(m,1/2)        24    4      8    3    si      4.12
+G(m,1/2)        24    8      4    1    si      2.06
+G(m,1/2)        24   10      2    0    si      1.03
+G(m,1/2)        24   11      1    0    si      0.51
+G(m,1/2)        24   12      0    0    si      0.00
+G(m,1/2)        24   13     -1    1    si      0.51
+G(m,1/2)        24   14     -2    1    si      1.03
+G(m,1/2)        24   16     -4    2    si      2.06
+spread1 denso   24    4      8    2    si      3.77
+spread1 denso   24    8      4    0    si      1.88
+spread1 denso   24   10      2    0    si      0.94
+spread1 denso   24   11      1    1    si      0.47
+spread1 denso   24   12      0    0    si      0.00
+spread1 denso   24   13     -1    1    si      0.47
+spread1 denso   24   14     -2    1    si      0.94
+spread1 denso   24   16     -4    2    si      1.88
+spread1 denso   24    4      8    2    si      3.54
+spread1 denso   24    8      4    1    si      1.77
+spread1 denso   24   10      2    0    si      0.88
+spread1 denso   24   11      1    1    si      0.44
+spread1 denso   24   12      0    0    si      0.00
+spread1 denso   24   13     -1    1    si      0.44
+spread1 denso   24   14     -2    1    si      0.88
+spread1 denso   24   16     -4    1    si      1.77
+G(m,1/2)        28    6      8    3    si      4.30
+G(m,1/2)        28   10      4    1    si      2.15
+G(m,1/2)        28   12      2    1    si      1.07
+G(m,1/2)        28   13      1    0    si      0.54
+G(m,1/2)        28   14      0    0    si      0.00
+G(m,1/2)        28   15     -1    1    si      0.54
+G(m,1/2)        28   16     -2    1    si      1.07
+G(m,1/2)        28   18     -4    1    si      2.15
+G(m,1/2)        28    6      8    2    si      4.08
+G(m,1/2)        28   10      4    1    si      2.04
+G(m,1/2)        28   12      2    0    si      1.02
+G(m,1/2)        28   13      1    0    si      0.51
+G(m,1/2)        28   14      0    0    si      0.00
+G(m,1/2)        28   15     -1    1    si      0.51
+G(m,1/2)        28   16     -2    1    si      1.02
+G(m,1/2)        28   18     -4    2    si      2.04
+spread1 denso   28    6      8    2    si      3.68
+spread1 denso   28   10      4    1    si      1.84
+spread1 denso   28   12      2    0    si      0.92
+spread1 denso   28   13      1    0    si      0.46
+spread1 denso   28   14      0    0    si      0.00
+spread1 denso   28   15     -1    0    si      0.46
+spread1 denso   28   16     -2    1    si      0.92
+spread1 denso   28   18     -4    2    si      1.84
+spread1 denso   28    6      8    1    si      3.66
+spread1 denso   28   10      4    1    si      1.83
+spread1 denso   28   12      2    0    si      0.92
+spread1 denso   28   13      1    0    si      0.46
+spread1 denso   28   14      0    0    si      0.00
+spread1 denso   28   15     -1    0    si      0.46
+spread1 denso   28   16     -2    1    si      0.92
+spread1 denso   28   18     -4    2    si      1.83
+G(m,1/2)        32    8      8    2    si      3.84
+G(m,1/2)        32   12      4    1    si      1.92
+G(m,1/2)        32   14      2    0    si      0.96
+G(m,1/2)        32   15      1    1    si      0.48
+G(m,1/2)        32   16      0    0    si      0.00
+G(m,1/2)        32   17     -1    1    si      0.48
+G(m,1/2)        32   18     -2    1    si      0.96
+G(m,1/2)        32   20     -4    1    si      1.92
+G(m,1/2)        32    8      8    2    si      3.95
+G(m,1/2)        32   12      4    1    si      1.98
+G(m,1/2)        32   14      2    1    si      0.99
+G(m,1/2)        32   15      1    0    si      0.49
+G(m,1/2)        32   16      0    0    si      0.00
+G(m,1/2)        32   17     -1    0    si      0.49
+G(m,1/2)        32   18     -2    1    si      0.99
+G(m,1/2)        32   20     -4    1    si      1.98
+spread1 denso   32    8      8    2    si      3.81
+spread1 denso   32   12      4    1    si      1.90
+spread1 denso   32   14      2    1    si      0.95
+spread1 denso   32   15      1    1    si      0.48
+spread1 denso   32   16      0    1    si      0.00
+spread1 denso   32   17     -1    1    si      0.48
+spread1 denso   32   18     -2    1    si      0.95
+spread1 denso   32   20     -4    2    si      1.90
+spread1 denso   32    8      8    2    si      3.69
+spread1 denso   32   12      4    1    si      1.85
+spread1 denso   32   14      2    1    si      0.92
+spread1 denso   32   15      1    1    si      0.46
+spread1 denso   32   16      0    0    si      0.00
+spread1 denso   32   17     -1    1    si      0.46
+spread1 denso   32   18     -2    1    si      0.92
+spread1 denso   32   20     -4    1    si      1.85
+
+resumen (certificados): D* medio por (familia, offset)
+  G(m,1/2)       m/2-s=  8  D* medio = 2.33  n=6
+  G(m,1/2)       m/2-s=  4  D* medio = 1.00  n=6
+  G(m,1/2)       m/2-s=  2  D* medio = 0.33  n=6
+  G(m,1/2)       m/2-s=  1  D* medio = 0.17  n=6
+  G(m,1/2)       m/2-s=  0  D* medio = 0.00  n=6
+  G(m,1/2)       m/2-s= -1  D* medio = 0.67  n=6
+  G(m,1/2)       m/2-s= -2  D* medio = 1.00  n=6
+  G(m,1/2)       m/2-s= -4  D* medio = 1.50  n=6
+  spread1 denso  m/2-s=  8  D* medio = 1.83  n=6
+  spread1 denso  m/2-s=  4  D* medio = 0.83  n=6
+  spread1 denso  m/2-s=  2  D* medio = 0.33  n=6
+  spread1 denso  m/2-s=  1  D* medio = 0.67  n=6
+  spread1 denso  m/2-s=  0  D* medio = 0.17  n=6
+  spread1 denso  m/2-s= -1  D* medio = 0.67  n=6
+  spread1 denso  m/2-s= -2  D* medio = 1.00  n=6
+  spread1 denso  m/2-s= -4  D* medio = 1.67  n=6

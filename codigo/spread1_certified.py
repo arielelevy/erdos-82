@@ -28,7 +28,7 @@ import time
 
 import numpy as np
 
-from exact_F_fast import certified_F
+from exact_F_gurobi import certified_F
 from scale_separation import havel_hakimi, shuffle_double_swaps
 
 

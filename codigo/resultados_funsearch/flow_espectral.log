@@ -1,0 +1,74 @@
+
+m=28 idx=0: F_ref=14 lambda_max=10.08
+  tau= 10.079 soporte= 28 capas=5
+  tau=  8.819 soporte= 28 capas=6
+  tau=  7.559 soporte= 28 capas=9
+  tau=  6.299 soporte= 28 capas=17
+  tau=  5.039 soporte= 28 capas=25
+  tau=  3.780 soporte= 22 capas=21
+  tau=  2.520 soporte= 10 capas=10
+  tau=  1.260 soporte=  7 capas=4
+  tau=  0.882 soporte=  5 REGULAR d=4 capas=1
+  regulares vistos en el camino: [(5, 4)]
+
+m=28 idx=1: F_ref=14 lambda_max=10.08
+  tau= 10.078 soporte= 28 capas=4
+  tau=  8.818 soporte= 28 capas=4
+  tau=  7.558 soporte= 28 capas=7
+  tau=  6.299 soporte= 28 capas=16
+  tau=  5.039 soporte= 26 capas=25
+  tau=  3.779 soporte= 16 capas=16
+  tau=  2.519 soporte= 12 capas=12
+  tau=  1.260 soporte=  8 capas=4
+  tau=  0.000 soporte=  7 capas=3
+  regulares vistos en el camino: []
+
+m=32 idx=0: F_ref=14 lambda_max=12.07
+  tau= 12.068 soporte= 32 capas=3
+  tau= 10.559 soporte= 32 capas=3
+  tau=  9.051 soporte= 32 capas=5
+  tau=  7.542 soporte= 32 capas=9
+  tau=  6.034 soporte= 32 capas=22
+  tau=  4.525 soporte= 23 capas=23
+  tau=  3.017 soporte= 13 capas=12
+  tau=  1.508 soporte=  8 capas=5
+  tau=  0.000 soporte=  6 capas=2
+  regulares vistos en el camino: []
+
+m=32 idx=1: F_ref=14 lambda_max=14.82
+  tau= 14.823 soporte= 32 capas=7
+  tau= 12.970 soporte= 32 capas=7
+  tau= 11.118 soporte= 32 capas=9
+  tau=  9.265 soporte= 32 capas=15
+  tau=  7.412 soporte= 32 capas=19
+  tau=  5.559 soporte= 32 capas=25
+  tau=  3.706 soporte= 16 capas=16
+  tau=  1.853 soporte=  9 capas=8
+  tau=  0.000 soporte=  7 capas=2
+  regulares vistos en el camino: []
+
+m=36 idx=0: F_ref=14 lambda_max=14.84
+  tau= 14.842 soporte= 36 capas=3
+  tau= 12.987 soporte= 36 capas=6
+  tau= 11.132 soporte= 36 capas=6
+  tau=  9.276 soporte= 36 capas=8
+  tau=  7.421 soporte= 36 capas=14
+  tau=  5.566 soporte= 36 capas=27
+  tau=  3.711 soporte= 20 capas=20
+  tau=  1.855 soporte=  7 capas=3
+  tau=  0.928 soporte=  6 REGULAR d=5 capas=1
+  regulares vistos en el camino: [(6, 5)]
+
+m=36 idx=1: F_ref=15 lambda_max=14.95
+  tau= 14.948 soporte= 36 capas=2
+  tau= 13.079 soporte= 36 capas=3
+  tau= 11.211 soporte= 36 capas=3
+  tau=  9.342 soporte= 36 capas=3
+  tau=  7.474 soporte= 36 capas=7
+  tau=  5.605 soporte= 36 capas=18
+  tau=  3.737 soporte= 22 capas=22
+  tau=  1.868 soporte= 10 capas=7
+  tau=  0.000 soporte=  6 capas=2
+  regulares vistos en el camino: []
+
+listo

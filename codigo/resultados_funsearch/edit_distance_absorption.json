@@ -1,0 +1,110 @@
+[
+ {
+  "familia": "G(m,1/2)",
+  "m": 24,
+  "S1": 15,
+  "defectuosos": 12,
+  "S_star": 13,
+  "dist_edicion": 10,
+  "cert": true
+ },
+ {
+  "familia": "G(m,1/2)",
+  "m": 24,
+  "S1": 15,
+  "defectuosos": 11,
+  "S_star": null,
+  "dist_edicion": null,
+  "cert": false
+ },
+ {
+  "familia": "spread1 denso",
+  "m": 24,
+  "S1": 15,
+  "defectuosos": 13,
+  "S_star": null,
+  "dist_edicion": null,
+  "cert": false
+ },
+ {
+  "familia": "spread1 denso",
+  "m": 24,
+  "S1": 16,
+  "defectuosos": 14,
+  "S_star": null,
+  "dist_edicion": null,
+  "cert": false
+ },
+ {
+  "familia": "G(m,1/2)",
+  "m": 28,
+  "S1": 18,
+  "defectuosos": 13,
+  "S_star": null,
+  "dist_edicion": null,
+  "cert": false
+ },
+ {
+  "familia": "G(m,1/2)",
+  "m": 28,
+  "S1": 17,
+  "defectuosos": 12,
+  "S_star": null,
+  "dist_edicion": null,
+  "cert": false
+ },
+ {
+  "familia": "spread1 denso",
+  "m": 28,
+  "S1": 17,
+  "defectuosos": 12,
+  "S_star": 15,
+  "dist_edicion": 10,
+  "cert": true
+ },
+ {
+  "familia": "spread1 denso",
+  "m": 28,
+  "S1": 17,
+  "defectuosos": 10,
+  "S_star": 15,
+  "dist_edicion": 12,
+  "cert": true
+ },
+ {
+  "familia": "G(m,1/2)",
+  "m": 32,
+  "S1": 20,
+  "defectuosos": 9,
+  "S_star": null,
+  "dist_edicion": null,
+  "cert": false
+ },
+ {
+  "familia": "G(m,1/2)",
+  "m": 32,
+  "S1": 20,
+  "defectuosos": 12,
+  "S_star": null,
+  "dist_edicion": null,
+  "cert": false
+ },
+ {
+  "familia": "spread1 denso",
+  "m": 32,
+  "S1": 19,
+  "defectuosos": 13,
+  "S_star": null,
+  "dist_edicion": null,
+  "cert": false
+ },
+ {
+  "familia": "spread1 denso",
+  "m": 32,
+  "S1": 20,
+  "defectuosos": 14,
+  "S_star": null,
+  "dist_edicion": null,
+  "cert": false
+ }
+]

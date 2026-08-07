@@ -1,0 +1,103 @@
+familia            m  beta  |S|   |S|/m  beta*m  cert
+G(m,1/2)          20  0.30    9   0.450     6.0    si
+G(m,1/2)          20  0.40    9   0.450     8.0    si
+G(m,1/2)          20  0.50   11   0.550    10.0    si
+G(m,1/2)          20  0.60   12   0.600    12.0    si
+G(m,1/2)          20  0.70   13   0.650    14.0    si
+G(m,1/2)          20  0.30    8   0.400     6.0    si
+G(m,1/2)          20  0.40    9   0.450     8.0    si
+G(m,1/2)          20  0.50   11   0.550    10.0    si
+G(m,1/2)          20  0.60   11   0.550    12.0    si
+G(m,1/2)          20  0.70    0   0.000    14.0    si
+G(m,1/2)          20  0.30    8   0.400     6.0    si
+G(m,1/2)          20  0.40    9   0.450     8.0    si
+G(m,1/2)          20  0.50   10   0.500    10.0    si
+G(m,1/2)          20  0.60   12   0.600    12.0    si
+G(m,1/2)          20  0.70    0   0.000    14.0    si
+spread1 denso     20  0.30    8   0.400     6.0    si
+spread1 denso     20  0.40    8   0.400     8.0    si
+spread1 denso     20  0.50   11   0.550    10.0    si
+spread1 denso     20  0.60   11   0.550    12.0    si
+spread1 denso     20  0.70    0   0.000    14.0    si
+spread1 denso     20  0.30    9   0.450     6.0    si
+spread1 denso     20  0.40    8   0.400     8.0    si
+spread1 denso     20  0.50   10   0.500    10.0    si
+spread1 denso     20  0.60   11   0.550    12.0    si
+spread1 denso     20  0.70    0   0.000    14.0    si
+spread1 denso     20  0.30    8   0.400     6.0    si
+spread1 denso     20  0.40    8   0.400     8.0    si
+spread1 denso     20  0.50   11   0.550    10.0    si
+spread1 denso     20  0.60   11   0.550    12.0    si
+spread1 denso     20  0.70    0   0.000    14.0    si
+G(m,1/2)          24  0.30    9   0.375     7.2    si
+G(m,1/2)          24  0.40   11   0.458     9.6    si
+G(m,1/2)          24  0.50   12   0.500    12.0    si
+G(m,1/2)          24  0.60    0   0.000    14.4    si
+G(m,1/2)          24  0.70    0   0.000    16.8    si
+G(m,1/2)          24  0.30   10   0.417     7.2    si
+G(m,1/2)          24  0.40   11   0.458     9.6    si
+G(m,1/2)          24  0.50   12   0.500    12.0    si
+G(m,1/2)          24  0.60    0   0.000    14.4    si
+G(m,1/2)          24  0.70    0   0.000    16.8    si
+G(m,1/2)          24  0.30   10   0.417     7.2    si
+G(m,1/2)          24  0.40   11   0.458     9.6    si
+G(m,1/2)          24  0.50   11   0.458    12.0    si
+G(m,1/2)          24  0.60   14   0.583    14.4    si
+G(m,1/2)          24  0.70    0   0.000    16.8    si
+spread1 denso     24  0.30   10   0.417     7.2    si
+spread1 denso     24  0.40   11   0.458     9.6    si
+spread1 denso     24  0.50   12   0.500    12.0    si
+spread1 denso     24  0.60   15   0.625    14.4    si
+spread1 denso     24  0.70    0   0.000    16.8    si
+spread1 denso     24  0.30    8   0.333     7.2    si
+spread1 denso     24  0.40   11   0.458     9.6    si
+spread1 denso     24  0.50   12   0.500    12.0    si
+spread1 denso     24  0.60   15   0.625    14.4    si
+spread1 denso     24  0.70    0   0.000    16.8    si
+spread1 denso     24  0.30   10   0.417     7.2    si
+spread1 denso     24  0.40   11   0.458     9.6    si
+spread1 denso     24  0.50   12   0.500    12.0    si
+spread1 denso     24  0.60   14   0.583    14.4    si
+spread1 denso     24  0.70    0   0.000    16.8    si
+G(m,1/2)          28  0.30   11   0.393     8.4    si
+G(m,1/2)          28  0.40   12   0.429    11.2    si
+G(m,1/2)          28  0.50   14   0.500    14.0    si
+G(m,1/2)          28  0.60    0   0.000    16.8    si
+G(m,1/2)          28  0.70    0   0.000    19.6    si
+G(m,1/2)          28  0.30   10   0.357     8.4    si
+G(m,1/2)          28  0.40   12   0.429    11.2    si
+G(m,1/2)          28  0.50   14   0.500    14.0    si
+G(m,1/2)          28  0.60    0   0.000    16.8    si
+G(m,1/2)          28  0.70    0   0.000    19.6    si
+G(m,1/2)          28  0.30   11   0.393     8.4    si
+G(m,1/2)          28  0.40   12   0.429    11.2    si
+G(m,1/2)          28  0.50   13   0.464    14.0    si
+G(m,1/2)          28  0.60    0   0.000    16.8    si
+G(m,1/2)          28  0.70    0   0.000    19.6    si
+spread1 denso     28  0.30   10   0.357     8.4    si
+spread1 denso     28  0.40   13   0.464    11.2    si
+spread1 denso     28  0.50   14   0.500    14.0    si
+spread1 denso     28  0.60    0   0.000    16.8    si
+spread1 denso     28  0.70    0   0.000    19.6    si
+spread1 denso     28  0.30   10   0.357     8.4    si
+spread1 denso     28  0.40   12   0.429    11.2    si
+spread1 denso     28  0.50   15   0.536    14.0    si
+spread1 denso     28  0.60   16   0.571    16.8    si
+spread1 denso     28  0.70    0   0.000    19.6    si
+spread1 denso     28  0.30   10   0.357     8.4    si
+spread1 denso     28  0.40   12   0.429    11.2    si
+spread1 denso     28  0.50   15   0.536    14.0    si
+spread1 denso     28  0.60   16   0.571    16.8    si
+spread1 denso     28  0.70    0   0.000    19.6    si
+
+resumen (solo certificados): media de |S|/m - beta por (familia, beta)
+  G(m,1/2)         beta=0.30  media=+0.1001  n=9
+  G(m,1/2)         beta=0.40  media=+0.0456  n=9
+  G(m,1/2)         beta=0.50  media=+0.0025  n=9
+  G(m,1/2)         beta=0.60  media=-0.3407  n=9
+  G(m,1/2)         beta=0.70  media=-0.6278  n=9
+  spread1 denso    beta=0.30  media=+0.0876  n=9
+  spread1 denso    beta=0.40  media=+0.0329  n=9
+  spread1 denso    beta=0.50  media=+0.0190  n=9
+  spread1 denso    beta=0.60  media=-0.0860  n=9
+  spread1 denso    beta=0.70  media=-0.7000  n=9

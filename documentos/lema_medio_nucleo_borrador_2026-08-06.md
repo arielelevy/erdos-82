@@ -1,0 +1,163 @@
+# Borrador del lema de medio-núcleo: enunciados, reducción y estado de cada pieza
+
+**Fecha: 2026-08-06.** Objetivo: demostrar (H′). Estrategia de dos fases (discrepancia +
+absorción), elegida por dos mediciones de hoy: el mecanismo es **unilateral puro** (chequeo de
+dualidad: la fracción balanceada del complemento es indistinguible del azar, 0.11–0.50 contra
+referencia ~0.3, `dualidad_check.py`) y el target del centro tiene **holgura de ventana** (la
+rotación de targets queda plana hasta ventana 1 y colapsa recién en ventana 0).
+Etiquetas: **Probado / Medido / Abierto**.
+
+## ⚠ CORRECCIÓN MAYOR (misma tarde): el piso clavado es FALSO; el enunciado correcto es con redondeo libre
+
+La versión con target `⌊d_v/2⌋` exacto quedó **refutada con certificado**: una instancia de
+`G(36,1/2)` (semilla 82, muestra 1, grados en `[13,25]`) tiene `max|S| = 0` — ni un solo
+conjunto no vacío — probado óptimo por Gurobi y reproducido con 600 s. El culpable es el
+redondeo: en vértices de grado impar el piso fuerza `(d−1)/2` y la identidad
+`2e(S) = Σ_{v∈S} t_v` impone paridad global; a `m` chico (≤ 32) siempre hubo escapatoria,
+a `m = 36` apareció la primera instancia sin ninguna.
+
+**El enunciado corregido, y su test en la instancia refutadora:**
+
+> **(H″)** Todo grafo de orden `m` tiene `S` con `|S| ≥ m/2 − O(1)` y
+> `|2·deg_S(v) − d_v| ≤ 1` para todo `v ∈ S`
+> (equivalentemente `deg_S(v) ∈ {⌊d_v/2⌋, ⌈d_v/2⌉}`, redondeo libre por vértice).
+
+En la instancia que certificó 0 para el piso, (H″) da `|S| = 20 > 18 = m/2`, **certificado
+óptimo y verificado a mano**. En forma ±1 el enunciado queda aún más limpio:
+
+> **(H″±)** Existe `z ∈ {±1}^V` con `#{z=+1} ≥ m/2 − O(1)` y `|(Az)_v| ≤ 1` para todo `v`
+> del lado `+` — **discrepancia unilateral ≤ 1** de todas las vecindades del lado positivo
+> (con la paridad forzada: `(Az)_v = 0` si `d_v` par, `= ±1` si impar).
+
+Esto es una **mejora** del programa, no un retroceso: un target de discrepancia acotada es
+exactamente lo que las técnicas de partial coloring saben perseguir — pedir `≤ 1` es mucho
+más natural que pedir `= 0`. Todo lo que sigue en esta nota se lee con (H″) en lugar de
+(H′); las mediciones de criticalidad en β = 1/2 no cambian (el quiebre es del centro, no
+del redondeo), y la fragilidad del piso explica la caída "por exactamente 1" de
+`G(28,1/2)` que antes parecía misteriosa.
+
+## 0. Notación
+
+`G` de orden `m`, grados `d_v`. Para `S ⊆ V` y `v ∈ S`, el **defecto** es
+`δ_S(v) = deg_S(v) − ⌊d_v/2⌋`. (H′) pide `S` con `|S| ≥ m/2 − O(1)` y `δ_S ≡ 0` en `S`
+(⚠ refutada como universal; ver arriba — el objetivo vigente es (H″)).
+
+## 1. La reducción en dos fases
+
+> **Lema A (balanceo unilateral, ABIERTO — el corazón).** Existen constantes `c, D` tales
+> que todo `G` tiene `S₀` con `|S₀| ≥ m/2 − o(m)` y `|δ_{S₀}(v)| ≤ D` para todo `v ∈ S₀`,
+> y además `G` retiene una reserva `R ⊆ V∖S₀`, `|R| ≥ c·m`, disjunta de `S₀`.
+
+> **Lema B (absorción entera, ABIERTO pero con tecnología conocida).** Si `S₀` tiene defecto
+> total `T = Σ_{v∈S₀}|δ_{S₀}(v)|` y la reserva `R` es rica en trazas (las diferencias de
+> trazas `N(u)∩S₀`, `u ∈ R`, generan una malla suficientemente fina de `ℤ^{S₀}` en normas
+> chicas), entonces existe `S ⊆ S₀ ∪ R` con `δ_S ≡ 0` y `|S| ≥ |S₀| − O(T)`.
+
+> **Reducción (aritmética, PROBADA trivialmente).** A + B ⟹ (H′) con pérdida
+> `o(m) + O(T)`. Con `D = O(1)` y `T = O(m/√d̄)` la pérdida es `o(m)`; para llegar a
+> `m/2 − O(1)` hace falta `T = O(1)`, que es la versión fuerte de A.
+
+**El crux, dicho sin vueltas**: A con `D = O(√(d log m))` es gratis (S aleatorio + unión).
+A con `D = O(1)` para **todos** los vértices retenidos está por debajo de la barrera de
+discrepancia de sistemas generales — lo que lo hace plausible acá es la **unilateralidad**
+(los vértices incorregibles se descartan, no se corrigen) y que el target está en el centro
+(el descarte no sesga: la mitad sobra). Ninguna variante publicada de partial coloring
+(Spencer, Lovett–Meka, Banaszczyk) tiene el modo "descartar la restricción junto con el
+punto"; ésa es exactamente la pieza nueva a probar.
+
+## 2. Casos resueltos hoy (para calibrar el enunciado)
+
+- **Clique `K_m` (Probado)**: `S` = cualquier `⌈m/2⌉` vértices: `deg_S = |S|−1 = ⌊(m−1)/2⌋` ✓.
+  Pérdida 0.
+- **Unión disjunta de cliques (Probado)**: aplicar lo anterior por componente; la suma de
+  `⌈s_i/2⌉` es ≥ m/2. Pérdida 0. (Explica el 0.625 medido en "cliques distintas": hay
+  holgura, no déficit.)
+- **Grafos con gemelos abundantes (Probado, esbozo)**: pares de gemelos `u,u'` (misma
+  vecindad) se meten "uno sí, uno no": cada gemelo dentro ve exactamente la mitad de cada
+  clase gemela. Si `G` es unión de clases gemelas de tamaño par, la partición mitad-por-clase
+  balancea todo exacto. Consistente con que blow-ups eran los casos fáciles de la escalera.
+
+Los casos duros son los twin-free densos — los mismos de siempre.
+
+## 3. Dos hallazgos de hoy que fijan la forma del lema
+
+**(a) Unilateralidad (Medido).** Las soluciones no vienen en pares complementarios: el
+complemento de un testigo óptimo queda balanceado sólo al nivel del azar. La involución
+`S ↔ V∖S` actúa en la **condición de densidad** (hace factible el centro: `e(S) = e(S,S̄)/2
+en esperanza sólo en β = 1/2`), no apareando soluciones. ⟹ no hay que buscar un teorema de
+punto fijo que produzca pares; hay que buscar un proceso que construya UN lado.
+
+**(b) La escalera de ventanas (Medido, `target_rotation_scan.py`).** Con targets interpolados
+`t_v(θ) = ⌊(1−θ)d_v/2 + θr⌋` en `G(m,1/2)`, `m ≤ 28`:
+
+```
+θ:        0.00   0.20   0.40   0.60   0.80   1.00
+|S|/m:    0.508  0.511  0.496  0.488  0.484  0.290
+```
+
+Plano mientras el target toma ≥ 2 valores; colapso exactamente cuando se vuelve constante
+(ventana 0 = regularidad). **Toda la dureza de #82 es el último escalón de ventana.** Para el
+lema esto significa: la fase A puede permitirse ventana `D` generosa (hasta `D = 1` parece
+gratis a `m` chico), y la fase B (absorción) es la única que paga el escalón final — donde
+está la pared conocida `t/d = 0.5`. La absorción NO intenta regularizar un grafo: corrige
+`T` unidades de defecto con `O(T)` cirugías puntuales usando la reserva; la pared histórica
+era para producir el balanceo entero por absorción, no para el remate.
+
+⚠ Advertencia de escala: `m ≤ 28` es la zona donde todo coincide. El barrido a `m = 36, 44`
+decide si la meseta de ventana 1 es real o artefacto chico. Si a `m` grande la ventana 1
+también colapsa a `Θ(m^{2/3})`, la fase A debe apuntar a `D = O(1)` genuino, no a `D = 1`.
+
+## 4. Plan de demostración del Lema A (la pieza nueva)
+
+**Forma del proceso** (iterated one-sided partial coloring con descarte):
+
+1. Arrancar de `x = 0` (todos fraccionarios, "mitad adentro") sobre `V∖R`.
+2. En cada ronda, caminar en el subespacio que mantiene `⟨fila_v, x⟩` congelado para los
+   `v` **activos** (los que siguen con chance de quedar adentro y balanceados), hasta
+   redondear la mitad de las coordenadas (Lovett–Meka estándar).
+3. **La novedad**: cuando la pared de restricciones activas impide avanzar (el subespacio se
+   queda sin dimensiones), en vez de aceptar discrepancia se **descartan** las restricciones
+   más costosas — y descartarlas es legal porque descartar `v` sólo requiere sacarlo de `S`,
+   no arreglar su grado. El punto a probar: se puede elegir qué descartar de modo que (i) el
+   total descartado sea `o(m)`, y (ii) los `v` retenidos terminen con `|δ| ≤ D`.
+4. La cuenta de dimensiones a hacer: en cada ronda hay `~n_t/2` coordenadas vivas y `~n_t/2`
+   restricciones vivas (una por vértice retenido esperado) — **el sistema es cuadrado en
+   cada escala**, que es la firma del punto crítico β = 1/2 medido. En sistemas cuadrados
+   Lovett–Meka no da `D = O(1)`; el margen tiene que salir del descarte (cada descarte
+   durante el redondeo libera una dimensión Y una restricción, y NO corre el centro,
+   porque el tamaño objetivo `m/2` se mantiene con otros vértices del pool fraccionario).
+
+**⚠ Corrección importante (mismo día): no existe la versión débil `(1/2−η)m`.** A tamaño
+final `m/2 − t` el centro de `deg_S(v)` se corre a `(1/2 − t/m)d_v`, o sea el defecto
+respecto de `⌊d_v/2⌋` queda **forzado** a `≳ t·d_v/m ≈ t·p`. Con defecto `D = O(1)` el
+tamaño final tiene que ser `≥ m/2 − O(1/p)`: en densos, `m/2 − O(1)`. Esto tiene dos caras:
+(i) explica por qué la pérdida medida es exactamente 0 o 1 — **la forma `m/2 − O(1)` de
+(H′) no es un accidente, es la única posible**; (ii) elimina el refugio de una meta débil
+por tamaño: toda la presión está en la fase A a tamaño `m/2` clavado, y el único grado de
+libertad blando es el defecto `D` (que la fase B debe rematar). La medición 3 (curva
+`D*(t)`) cuantifica esta rigidez en instancias reales.
+
+## 5. Plan del Lema B (absorción entera)
+
+Los movimientos disponibles: agregar `u ∈ R` (suma su traza `χ_{N(u)∩S}` al vector de grados
+y agrega su propia ecuación) o borrar `w ∈ S₀` (resta su traza y borra su ecuación). Para
+corregir `δ ∈ ℤ^{S₀}` con `‖δ‖₁ = T`:
+
+- **mod 2**: el span de las clases de trazas en `F₂^{S₀}` — resuelto por la maquinaria
+  propia (Lema 7.2) y ahora también por Ramos–Hulak–de Queiroz (Teorema 8.9: el span es
+  exactamente el de las clases de trazas en `F₂^U/⟨1⟩`). Tecnología existente.
+- **sobre ℤ**: hace falta que las **diferencias de trazas** (pares `u, u' ∈ R` con
+  `N(u)∩S₀` y `N(u')∩S₀` cercanas) generen los `e_v` con combinaciones cortas. En grafos
+  densos aleatorios las trazas están `√d`-separadas y los pares cercanos son raros — acá
+  el diseño correcto es dyadico: corregir primero el bit alto del defecto con trazas
+  cualesquiera (barato porque `|δ| ≤ D = O(1)`) y el bit bajo con paridad (F₂). Con
+  `D = O(1)` el problema entero es de rango finito y **medible**: el rango de la malla de
+  diferencias de trazas sobre instancias reales es una corrida de una tarde.
+
+## 6. Qué medir la próxima (barato, decide enunciados)
+
+1. Rotación y ventana a `m = 36, 44` (¿la meseta de ventana 1 es real?).
+2. El rango entero de la malla de trazas de una reserva aleatoria contra `S₀` (¿Lema B
+   plausible con `D = 1, 2`?).
+3. La versión `(1/2 − η)m` del ILP: fijar `|S| = (1/2 − η)m` y medir cuánta holgura de
+   defecto sobra — calibra la conjetura de trabajo del §4.

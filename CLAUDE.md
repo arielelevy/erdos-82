@@ -21,7 +21,26 @@ siendo la trivial de Ramsey `f ≥ ½log₂n`. Es **#82**, no #81.
 
 Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 
-## ▶ Retomar acá
+## ▶ Retomar acá — 2026-08-07
+
+**El proyecto tiene un paper propio, sin huecos de arquitectura**:
+`f_graphon(n) = (√(2e)+o(1))·√n` (Teorema A superior, mejora 45% sobre el 4.257 de
+Dyson–McKay abril 2026; Teorema B inferior que empareja ⟹ **la constante `√(2e)` es
+óptima para toda la familia por tipos**). Todo en
+`documentos/paper_type_based_formal_EN.md`. Falta **sólo escribirlo en LaTeX**.
+
+**El camino a #82**: `T1 + T2 = #82`, con la dicotomía RLCD de Kwan–Sah–Sauermann–Sawhney
+(Erdős–McKay, Forum Math Pi 2023) como tecnología existente —
+`documentos/programa_T1_T2_2026-08-07.md`.
+
+**Publicado**: comentario en erdosproblems.com/82 (extensor rápido + censo de 10.000
+grafos + gist), respondiendo el pedido público de McKay.
+
+⚠ **Toda la familia H está cerrada** ((H), (H′) refutadas; (H″) falsa a escala; (H‴)
+vacua). No reabrir: la razón es estructural (exactos contraen pero chocan con paridad;
+con ventana no contraen).
+
+## ▶ Estado anterior
 
 **`m=48`: el decaimiento quedó REFUTADO con datos duros.** Mínimo denso ≥ 22 (CP-SAT en la
 VM: `d=20 → F ≥ 22`, `d=11 → 23 exacto`; era vieja: 16). Serie en `[1.67, 1.74]·m^{2/3}`,

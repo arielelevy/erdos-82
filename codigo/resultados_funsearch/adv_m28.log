@@ -1,3 +1,5 @@
 m=28 d=12: F inicial (aleatorio) = 16   1.4m^(2/3)=12.9  sqrt(m)=5.3  2log2(m)=9.6
   paso    5: NUEVO MINIMO F=14  (F/m^(2/3)=1.52  F/sqrt(m)=2.65)
   paso   71: NUEVO MINIMO F=13  (F/m^(2/3)=1.41  F/sqrt(m)=2.46)
+
+FINAL m=28 d=12: min F adversarial = 13  F/m^(2/3) = 1.410  F/sqrt(m) = 2.457  [380 aceptados, 1 descartados por timeout]

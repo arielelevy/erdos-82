@@ -629,16 +629,32 @@ un vértice:
 
 #### 15.2 Los dos teoremas en construcción
 
-**(a) Constante de Dyson–McKay.** Enunciado objetivo: **`f(n) ≤ (√(2e)+o(1))·√n ≈
-2.34·√n`** (la constante verdadera del método de DM; hoy publican 4.257). Mecanismo: en
-la escala que domina su integral (`s² = Θ(1)`, perfiles casi-degenerados) rige la
-curvatura local `1/(2λ(1−λ))`, la dependencia en `λ` se cancela contra el CLT local y
-`α → 0` optimiza. **Etiqueta: Reducción con programa** — quedan por escribir tres lemas
-estándar (L1: Taylor con curvatura local y error cúbico `O(Σ|w|³)`; L2: régimen `s²`
-grande con la cota cruda de DM; L3: outliers por partición small/big y conteo). Vías
-evaluadas y **cerradas**: mejora puntual-en-y (tope 4.2494, no rinde) y factor de gran
-desvío de `ā` (ganancia sólo polinomial). Detalle:
-`documentos/nota_DM_constante_lema22_2026-08-06.md`.
+**(a) La constante exacta de la familia por tipos.** Dos enunciados, una sola cuenta leída
+en las dos direcciones:
+
+> **A (superior)**: `f(n) ≤ (√(2e)+o(1))·√n ≈ 2.34·√n` (hoy publican 4.257).
+> **B (inferior, misma constante)**: todo modelo tipo graphon cumple
+> `F ≥ (√(2e)−o(1))·√n` c.a.s. ⟹ **`√(2e)` es óptima para toda la familia**; bajar de
+> ahí exige salir de los graphon.
+
+Mecanismo de A: en la escala que domina la integral (`s² = Θ(1)`) rige la curvatura
+**local** `1/(2λ(1−λ))` vía la forma cuadrática exacta `yᵀQ_H y` integrada por
+determinante; los autovalores típicos de `A_H` dan la mezcla ideal para todo `H` (ratio
+verificado numéricamente: `0.962 → 0.992` al crecer `k`) y la traza acota los extremos en
+`O(1)` direcciones, constante en `k`. B sale del mismo umbral: el primer momento es
+**crítico exactamente en `y = m^{1/2}` con ventana `m^{−1/4}`** — que coincide con el
+`s² = Θ(1)` de A, por dos derivaciones independientes.
+
+**Estado: sin huecos de arquitectura.** L1 y L3 probados; L2 estándar con control que
+reproduce el Lema 2.3 de DM; Prop 3.4 (la constante) **probada** con doble control;
+Prop 3.5 (ralo + empalme) **probada** con constante explícita `M > max(6.51, 1/ε₅)`;
+Prop 3.6 (outliers) resuelta con `δ = (log k)^{−1/2}`; Prop 4.2 (segundo momento)
+**probada** vía Efron–Stein + ultra-log-concavidad, **sin CLT local**. Dependencias
+externas verificadas rango por rango (McKay–Wormald 1991 para `d = o(√k)`,
+Liebenau–Wormald 2024 para el medio, McKay–Wormald 1990 para denso) — ⚠ citar sólo a
+Liebenau–Wormald dejaría un hueco en `c₄log k ≤ d ≤ √k`. Falta: escribirlo en LaTeX.
+Vías evaluadas y **cerradas**: mejora puntual-en-y (tope 4.2494) y factor de gran desvío
+de `ā` (sólo polinomial). Detalle: `documentos/paper_type_based_formal_EN.md`.
 
 **(b) La reducción por retención** *(reemplaza a toda la familia H — (H) y (H′)
 refutadas con certificado, (H″) falsa a escala, (H‴) vacua; razón estructural: targets
@@ -679,6 +695,28 @@ se toca con la cota de DM. Detalle: `documentos/teorema_pendiente_2026-08-07.md`
 - **VM Azure `erdos`** (16 cores, ~24× la máquina local): cola autónoma con sync a blob
   (`erdosres5121/resultados`) y auto-deallocate. Clave y credenciales en `secretos/`
   (fuera de git).
+
+#### 15.4bis El programa T1 + T2 hacia #82, y la tecnología que ya existe
+
+```
+T1 (rama fluctuante) + T2 (paso de contracción) = #82
+```
+
+> **T1**: todo grafo de spread acotado tiene `F ≥ m^{2/3−o(1)}` — sería la **primera cota
+> superlogarítmica para una clase natural**. Evidencia: `F ≈ 1.4·m^{2/3}` en spread 1,
+> exactos certificados hasta `m=48`, robusto bajo minimización adversarial.
+> **T2**: todo grafo tiene un inducido con `≥ r·m` vértices (`r > 1/2`) y la mitad del
+> spread. Evidencia: retención adversarial `0.70 → 0.75 → 0.80 → 0.796` (`m = 20…44`),
+> estable y muy por encima del umbral; el pelado por cores alcanza 0.749 vs óptimo 0.817.
+
+★ **La dicotomía que T1 necesita ya está desarrollada y publicada**: Kwan–Sah–Sauermann–
+Sawhney (Forum Math. Pi 2023, demostración de la conjetura de Erdős–McKay) proceden vía
+una *"additive structure dichotomy on the degree sequence"* — RLCD chico ⟹ los vértices
+caen en pocos **buckets** de grado casi igual (nuestro caso casi-gemelos/blow-up, donde el
+proyecto ya tiene el caso resuelto); RLCD grande ⟹ **CLT local** (lo que el conteo
+necesita). Distancia real: ellos controlan `e(G[U])` (escalar cuadrático), T1 pide el
+**vector de grados completo** constante. Programa detallado, con las vías de ataque y las
+referencias operativas: `documentos/programa_T1_T2_2026-08-07.md`.
 
 #### 15.5 Blancos públicos abiertos donde este repo ya tiene máquina
 

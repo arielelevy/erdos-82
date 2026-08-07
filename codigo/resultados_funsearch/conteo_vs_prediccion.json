@@ -1,0 +1,202 @@
+[
+ {
+  "familia": "G(m,1/2)",
+  "m": 20,
+  "y": 4,
+  "N": 626,
+  "log_N": 6.44,
+  "pred_log": 5.73
+ },
+ {
+  "familia": "G(m,1/2)",
+  "m": 20,
+  "y": 5,
+  "N": 227,
+  "log_N": 5.42,
+  "pred_log": 5.53
+ },
+ {
+  "familia": "G(m,1/2)",
+  "m": 20,
+  "y": 6,
+  "N": 235,
+  "log_N": 5.46,
+  "pred_log": 4.96
+ },
+ {
+  "familia": "G(m,1/2)",
+  "m": 20,
+  "y": 7,
+  "N": 39,
+  "log_N": 3.66,
+  "pred_log": 4.07
+ },
+ {
+  "familia": "G(m,1/2)",
+  "m": 20,
+  "y": 8,
+  "N": 17,
+  "log_N": 2.83,
+  "pred_log": 2.89
+ },
+ {
+  "familia": "G(m,1/2) #2",
+  "m": 20,
+  "y": 4,
+  "N": 630,
+  "log_N": 6.45,
+  "pred_log": 5.73
+ },
+ {
+  "familia": "G(m,1/2) #2",
+  "m": 20,
+  "y": 5,
+  "N": 248,
+  "log_N": 5.51,
+  "pred_log": 5.53
+ },
+ {
+  "familia": "G(m,1/2) #2",
+  "m": 20,
+  "y": 6,
+  "N": 203,
+  "log_N": 5.31,
+  "pred_log": 4.96
+ },
+ {
+  "familia": "G(m,1/2) #2",
+  "m": 20,
+  "y": 7,
+  "N": 34,
+  "log_N": 3.53,
+  "pred_log": 4.07
+ },
+ {
+  "familia": "G(m,1/2) #2",
+  "m": 20,
+  "y": 8,
+  "N": 31,
+  "log_N": 3.43,
+  "pred_log": 2.89
+ },
+ {
+  "familia": "cliques",
+  "m": 20,
+  "y": 4,
+  "N": 1492,
+  "log_N": 7.31,
+  "pred_log": 5.73
+ },
+ {
+  "familia": "cliques",
+  "m": 20,
+  "y": 5,
+  "N": 727,
+  "log_N": 6.59,
+  "pred_log": 5.53
+ },
+ {
+  "familia": "cliques",
+  "m": 20,
+  "y": 6,
+  "N": 2548,
+  "log_N": 7.84,
+  "pred_log": 4.96
+ },
+ {
+  "familia": "cliques",
+  "m": 20,
+  "y": 7,
+  "N": 0,
+  "log_N": null,
+  "pred_log": 4.07
+ },
+ {
+  "familia": "cliques",
+  "m": 20,
+  "y": 8,
+  "N": 4595,
+  "log_N": 8.43,
+  "pred_log": 2.89
+ },
+ {
+  "familia": "grados pares",
+  "m": 20,
+  "y": 4,
+  "N": 618,
+  "log_N": 6.43,
+  "pred_log": 5.73
+ },
+ {
+  "familia": "grados pares",
+  "m": 20,
+  "y": 5,
+  "N": 218,
+  "log_N": 5.38,
+  "pred_log": 5.53
+ },
+ {
+  "familia": "grados pares",
+  "m": 20,
+  "y": 6,
+  "N": 165,
+  "log_N": 5.11,
+  "pred_log": 4.96
+ },
+ {
+  "familia": "grados pares",
+  "m": 20,
+  "y": 7,
+  "N": 21,
+  "log_N": 3.04,
+  "pred_log": 4.07
+ },
+ {
+  "familia": "grados pares",
+  "m": 20,
+  "y": 8,
+  "N": 14,
+  "log_N": 2.64,
+  "pred_log": 2.89
+ },
+ {
+  "familia": "adversarial",
+  "m": 20,
+  "y": 4,
+  "N": 578,
+  "log_N": 6.36,
+  "pred_log": 5.73
+ },
+ {
+  "familia": "adversarial",
+  "m": 20,
+  "y": 5,
+  "N": 213,
+  "log_N": 5.36,
+  "pred_log": 5.53
+ },
+ {
+  "familia": "adversarial",
+  "m": 20,
+  "y": 6,
+  "N": 104,
+  "log_N": 4.64,
+  "pred_log": 4.96
+ },
+ {
+  "familia": "adversarial",
+  "m": 20,
+  "y": 7,
+  "N": 11,
+  "log_N": 2.4,
+  "pred_log": 4.07
+ },
+ {
+  "familia": "adversarial",
+  "m": 20,
+  "y": 8,
+  "N": 0,
+  "log_N": null,
+  "pred_log": 2.89
+ }
+]

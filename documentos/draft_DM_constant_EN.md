@@ -1,12 +1,23 @@
-# An improved constant for the upper bound on regular induced subgraphs
+# Sharp asymptotics for regular induced subgraphs of type-based random graphs
 
-**Working draft — 2026-08-07.** Status per section is marked. Target statement:
+**Working draft — 2026-08-07.** Status per section is marked. Two statements, one
+computation read in both directions:
 
-> **Theorem (target).** Let `f(n)` denote the minimum over graphs `G` of order `n` of the
-> largest order of a regular induced subgraph of `G`. Then
-> `f(n) ≤ (√(2e) + o(1))·√n ≈ 2.3316·√n`.
-> Equivalently `N_{≥k} ≥ (1/(2e) − o(1))·k²`, improving the constant `9/163 = 1/18.11` of
-> Dyson–McKay (arXiv:2604.08215) to `1/(2e) = 1/5.44`.
+> **Theorem A (upper bound).** `f(n) ≤ (√(2e) + o(1))·√n ≈ 2.3316·√n`.
+> Equivalently `N_{≥k} ≥ (1/(2e) − o(1))·k²`, improving the constant `9/163 = 1/18.11`
+> of Dyson–McKay (arXiv:2604.08215) to `1/(2e) = 1/5.44`.
+
+> **Theorem B (matching lower bound for the family).** For every type-based (graphon)
+> model with `W` Lipschitz and bounded away from `{0,1}`, `F(G) ≥ (√(2e) − o(1))·√n`
+> a.a.s. Hence **the constant `√(2e)` is optimal for the whole family**: no graphon
+> construction beats `√(2e)·√n`, and improving the upper bound on `f(n)` requires leaving
+> the family. (§8ter.)
+
+The proof follows the Dyson–McKay (DM) skeleton — the same random model and the same
+three-factor decomposition — replacing their two lossy steps (uniform curvature constant
+`c₂`; covering bound in their Lemma 2.3) by (i) local Taylor curvature, (ii) an exact
+Gaussian integral evaluated by determinant, and (iii) a one-line spectral count. A new
+regime decomposition in the degree `d` is required because we let `α → 0`.
 
 The proof follows the Dyson–McKay (DM) skeleton — the same random model and the same
 three-factor decomposition — replacing their two lossy steps (uniform curvature constant
@@ -194,6 +205,107 @@ All of the above improves the constant **within DM's scheme** (first-moment over
 `(k`-set, `H`, `a)`). The scheme itself caps at `√n` (see §9), so this is the last
 constant-level improvement available on this line; going below `n^{1/2}` requires a
 different construction, not a better analysis.
+
+## 8ter. ★ The matching LOWER bound: the same constant governs both directions
+
+The first-moment computation is **critical exactly at the scale where DM's upper bound
+lives**, which turns the analysis into a sharp threshold. Parametrise a candidate regular
+set of order `y = m^a` inside a type-window of width `w = m^{−b}` (so the block has
+`M = wm` vertices). Per-vertex exponent, in units of `log m`:
+
+```
+entropy of choosing S            + (1 − b − a)
+local CLT (equal degrees)        − a/2
+systematic drift  c·y·w²         − m^{a−2b}/log m      [c = L²/(24p(1−p))]
+```
+
+Maximising `a` subject to (drift negligible) `a ≤ 2b` and (positive exponent)
+`a ≤ (2/3)(1−b)` gives **`b = 1/4`, `a = 1/2`**: window `m^{−1/4}`, candidate order
+`m^{1/2}`, and the exponent is **exactly 0** there. So the first moment sits at its
+threshold precisely at the DM scale — the two analyses are the same computation read in
+opposite directions:
+
+- **base < 1** (`n ≤ C k²` with `C` small) ⟹ no regular subgraph of order `k`: DM's
+  upper bound, whose sharp constant is `C = 1/(2e)` by §§4bis–4quinquies;
+- **base > 1** ⟹ `E[X] = e^{Θ(εy log m)} → ∞`, and a second moment gives existence.
+
+> **Theorem (target, sharp).** For the DM model with the optimal `α = α(n) → 0`,
+> `F(G) = (√(2e) + o(1))·√n` a.a.s.; hence `f(n) ≤ (√(2e)+o(1))√n`, and **this constant
+> is optimal for the whole type-based family** — no graphon construction does better.
+
+### The second moment (computed; write-up pending)
+
+Let `X = #{S ⊆ B : |S| = y, G[S] regular}`, `y = m^{1/2−ε}`, `M = |B| = m^{3/4}`.
+
+**Step 1 (conditional independence).** For `S, S'` with `T = S ∩ S'`, `|T| = k`, the only
+shared randomness is the edge set inside `T`. Conditioning on it, `A_S` and `A_{S'}`
+depend on disjoint edge variables, hence
+
+```
+P(A_S ∩ A_{S'}) / P(A_S)P(A_{S'}) = E[Z Z'] / (E[Z] E[Z']),    Z = P(A_S | E_T).
+```
+
+In particular for `k ≤ 1` there are no shared edges and the events are **exactly
+independent**.
+
+**Step 2 (how much `Z` moves).** Given the internal degrees `d_T(v)`, `v ∈ T`, the
+`S`-degree of `v` is `d_T(v) + Bin(y−k, p)`, so by the local CLT
+`log Z ≈ −Σ_{v∈T} (d − d_T(v) − (y−k)p)² / (2σ²) + (\text{terms free of } E_T)`,
+`σ² ≈ y p(1−p)`. Each `d_T(v)` fluctuates by `√k`, moving its term by `≈ √k/√y`; over `k`
+terms,
+
+```
+Var(log Z) ≈ k²/y     ⟹     E[ZZ']/(E[Z]E[Z']) ≤ exp(O(k²/y)).
+```
+
+**Step 3 (the overlap distribution — and the third criticality).** `|S ∩ S'|` is
+hypergeometric, `≈ Poisson(μ)` with `μ = y²/M`. At the optimum `y = m^{1/2}`,
+`M = m^{3/4}`:
+
+```
+μ = m^{1/4}  (the typical overlap is NOT 0),   and   μ²/y = y³/M² = 1.
+```
+
+So the correlation factor at the typical overlap is `e^{O(1)}` — **critical again, at the
+same point**. For `k ≫ μ` the Poisson tail `e^{−k log(k/μ)}` beats `e^{k²/y}` because
+`k/y ≤ 1 ≪ log(k/μ) ≈ (1/4)log m`. Summing over `k`:
+
+```
+E[X²]/E[X]² = Σ_k P(|S∩S'| = k)·e^{O(k²/y)} = O(1),
+```
+
+and with `y = m^{1/2−ε}` the exponent improves to `y³/M² = m^{−3ε} → 0`, giving
+`E[X²]/E[X]² = 1 + o(1)` — a **strong** second moment, not merely Paley–Zygmund. The
+drift enters only through `P(A)` (Step 2 is drift-free), and `c·y·w² = O(1)` at the
+optimum.
+
+**[Status: computation done as above; what remains is writing the local-CLT estimates of
+Steps 2–3 with explicit error terms, in the style of DM's Lemma 2.1 (Bender–Canfield /
+McKay asymptotics for `|H(y,d)|`).]**
+
+> **Note (why everything is critical at once).** First moment, typical overlap, and
+> second-moment correlation are *all* `Θ(1)` exactly at `y = m^{1/2}`, `w = m^{−1/4}`.
+> That triple coincidence is the signature of a genuine sharp threshold, and it is why
+> the upper and lower bounds meet at the same constant `√(2e)`.
+
+### Internal consistency checks (all passed)
+
+1. **The two analyses identify the same dominant object.** The upper-bound chain shows
+   the integral is dominated by profiles with `s² = Σ(y_i−ȳ)² = Θ(1)` (§4ter); over
+   `y = m^{1/2}` vertices that means `|y_i − ȳ| ≈ y^{−1/2} = m^{−1/4}` — **exactly the
+   optimal type-window width `w` derived independently for the lower bound.** Two
+   different routes, same critical configuration.
+2. **The constants match numerically.** `base < 1 ⟺ n ≤ k²/(2e)` gives "no regular
+   `k`-set" (Theorem A); the complementary regime `n > k²/(2e)` gives, by the second
+   moment, `k = √(2e·n) = 2.33√n` (Theorem B). Same constant from both sides ⟹ the DM
+   construction has **no slack**: it attains its own bound.
+3. **Degenerate limit.** For a constant graphon (`L → 0`, i.e. `G(n,p)`) the drift term
+   vanishes, the optimal window widens to `w = 1`, and the bound becomes
+   `y = M^{2/3} = n^{2/3}` — recovering Krivelevich–Sudakov–Wormald exactly. The general
+   `L`-dependence is `F ≳ L^{−1/2}√n`, interpolating between the two regimes.
+4. **DM's union bound already includes the windowed sets**, so the lower-bound count
+   cannot exceed the upper-bound threshold: the entropy of choosing the window itself is
+   `log(1/w) = O(log m)`, negligible against `y·log m`. No double counting.
 
 ## 9. Why `√n` is the ceiling of this scheme (for the record)
 

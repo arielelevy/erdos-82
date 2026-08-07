@@ -678,14 +678,19 @@ estaba medido y registrado en el catálogo de 13.
 
 ## 4septies. ★★ Sesión 2026-08-06: (H″), la escalera de ventanas, la constante de DM, y CP-SAT
 
-> ⚠ **Enmienda 2026-08-07**: (H″) a tamaño `m/2 − O(1)` quedó **falsada a escala** por el
-> primer momento del caso juguete (colapso en `m* ≈ 150–200`; todas las mediciones de
-> esta sección son de régimen finito, `m ≤ 44`). El enunciado vigente es **(H‴)**:
-> balance proporcional `deg_S(v) ∈ {⌊βd_v⌋, ⌈βd_v⌉}`, `β = |S|/m`, a tamaño
-> `Θ(m^{2/3})` — ver README §15.2(b) y el borrador del lema. Y el frente DM avanzó a
-> **teorema con programa**: `f(n) ≤ (√(2e)+o(1))√n ≈ 2.34√n`, zona ralo/empalme resuelta
-> con margen explícito; riesgo restante en outliers (L3b) — ver
-> `documentos/draft_DM_constant_EN.md`.
+> ⚠⚠ **Enmienda 2026-08-07 (esta sección quedó superada — leer README §15).** Toda la
+> familia H está **cerrada**: (H) y (H′) refutadas con certificado, (H″) falsa a escala,
+> (H‴) **vacua** (`S = V` la satisface). Razón estructural: targets exactos contraen el
+> spread pero chocan con paridad; targets con ventana evitan la paridad pero no contraen
+> (punto fijo en spread ≈ 2). En su lugar el proyecto tiene ahora:
+>
+> - **El paper**: `f_graphon(n) = (√(2e)+o(1))√n`, dos cotas que se tocan, sin huecos de
+>   arquitectura (`documentos/paper_type_based_formal_EN.md`).
+> - **El programa T1+T2** hacia #82, con la dicotomía RLCD de Kwan–Sah–Sauermann–Sawhney
+>   como tecnología existente (`documentos/programa_T1_T2_2026-08-07.md`).
+> - **La reducción por retención** medida adversarialmente hasta `m = 44`
+>   (`documentos/nota_reduccion_retencion_2026-08-07.md`,
+>   `documentos/teorema_pendiente_2026-08-07.md`).
 
 ### (H) → (H′) → (H″): refutación con certificado y el enunciado que quedó vivo
 

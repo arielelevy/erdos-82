@@ -1,11 +1,10 @@
 {
  "m": 28,
  "d": 12,
- "F_inicial_aleatorio": null,
  "mejor": 13,
- "pasos": 151,
- "aceptados": 127,
- "descartados_timeout": 0,
+ "pasos": 500,
+ "aceptados": 380,
+ "descartados_timeout": 1,
  "ratio_23": 1.41,
  "ratio_sqrt": 2.457,
  "upper": [
@@ -388,255 +387,255 @@
   0,
   1
  ],
- "segundos": 2608.9,
+ "segundos": 8424.0,
  "hist": [
   {
-   "paso": 101,
+   "paso": 450,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 102,
+   "paso": 451,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 103,
+   "paso": 452,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 104,
+   "paso": 453,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 105,
+   "paso": 454,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 106,
+   "paso": 455,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 107,
+   "paso": 456,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 108,
+   "paso": 457,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 109,
+   "paso": 458,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 110,
-   "F": 13,
-   "mejor": 13
-  },
-  {
-   "paso": 111,
-   "F": 13,
-   "mejor": 13
-  },
-  {
-   "paso": 112,
-   "F": 13,
-   "mejor": 13
-  },
-  {
-   "paso": 113,
+   "paso": 459,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 114,
+   "paso": 460,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 115,
+   "paso": 461,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 116,
+   "paso": 462,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 117,
+   "paso": 463,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 118,
+   "paso": 464,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 119,
+   "paso": 465,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 120,
+   "paso": 466,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 121,
+   "paso": 467,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 122,
+   "paso": 468,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 123,
+   "paso": 469,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 124,
+   "paso": 470,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 125,
+   "paso": 471,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 126,
-   "F": 16,
-   "mejor": 13
-  },
-  {
-   "paso": 127,
-   "F": 16,
-   "mejor": 13
-  },
-  {
-   "paso": 128,
-   "F": 16,
-   "mejor": 13
-  },
-  {
-   "paso": 129,
+   "paso": 472,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 130,
+   "paso": 473,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 131,
+   "paso": 474,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 132,
-   "F": 15,
-   "mejor": 13
-  },
-  {
-   "paso": 133,
+   "paso": 475,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 134,
+   "paso": 476,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 135,
+   "paso": 477,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 136,
+   "paso": 478,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 137,
+   "paso": 479,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 138,
+   "paso": 480,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 139,
+   "paso": 481,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 140,
+   "paso": 482,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 141,
+   "paso": 483,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 142,
+   "paso": 484,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 143,
+   "paso": 485,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 144,
+   "paso": 486,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 145,
+   "paso": 487,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 146,
+   "paso": 488,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 147,
+   "paso": 489,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 148,
+   "paso": 490,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 149,
+   "paso": 491,
    "F": 14,
    "mejor": 13
   },
   {
-   "paso": 150,
+   "paso": 492,
+   "F": 14,
+   "mejor": 13
+  },
+  {
+   "paso": 493,
+   "F": 14,
+   "mejor": 13
+  },
+  {
+   "paso": 494,
+   "F": 14,
+   "mejor": 13
+  },
+  {
+   "paso": 495,
+   "F": 14,
+   "mejor": 13
+  },
+  {
+   "paso": 496,
+   "F": 14,
+   "mejor": 13
+  },
+  {
+   "paso": 497,
+   "F": 14,
+   "mejor": 13
+  },
+  {
+   "paso": 498,
+   "F": 14,
+   "mejor": 13
+  },
+  {
+   "paso": 499,
    "F": 14,
    "mejor": 13
   }

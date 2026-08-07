@@ -1,6 +1,56 @@
 # Mejorar la constante 4.257 de Dyson–McKay: el margen NO está en el Lema 2.3
 
-> ⚠ **VEREDICTO 2026-08-07 (leer primero).** La forma cerrada del perfil dos-puntos
+> ★★★ **LA DERIVACIÓN FINAL (2026-08-07, madrugada): la constante verdadera del método
+> es `√(2e) ≈ 2.332`.** Tres pasos, cada uno etiquetado:
+>
+> **(1) La vena de la medida es polinomial (Probado, fórmula de la rebanada).**
+> Descomponiendo `a = u·1 + w` con `w ⊥ 1`: como `Σw_i = 0` anula el término lineal del
+> producto de densidades, `E[ā^m(1−ā)^{K−m}e^{−βs²}] ≈ √k(π/β)^{(k−1)/2}∫e^{φ(u)}h(u)^k du`,
+> y contra el bound de DM la ganancia es `Θ(1/k)` — polinomial. El factor de gran desvío
+> `e^{−kI(λ)}` que parecía regalado está ya pagado por la libertad diagonal del Lema 2.3.
+> Cierra la "vena de la medida" como espejismo (las tres contabilidades de ayer quedan
+> explicadas: la optimista contaba doble).
+>
+> **(2) La escala vinculante es `s² = Θ(1)` (Probado, del propio Lema 2.3).** Con
+> `β = Θ(k)`, la integral se domina por perfiles `|y_i| = O(k^{−1/2})` — empíricamente
+> casi-degenerados. **El adversario dos-puntos (el del 4.2494) necesita `s² = Θ(k)` y
+> paga `e^{−Θ(k²)}`: está exponencialmente suprimido en el régimen que decide.** El
+> resultado "puntual-en-y" del §arriba era el peor caso de una región irrelevante.
+>
+> **(3) En la escala vinculante manda la curvatura LOCAL = la ideal (programa de 3
+> lemas).** Con `w = O(k^{−1/2})`: el error cúbico del Taylor suma `Σ|w|³ = O(k^{−1/2})`
+> (despreciable); la curvatura local en `v = ā` da a cada fila la mezcla forzada
+> `λ/(2λ²) + (1−λ)/(2(1−λ)²)·`pesos`= 1/(2λ(1−λ))` **sin LP ni adversario** (a `w → 0`
+> la asignación arista/no-arista no puede sesgar); la cancelación `λ(1−λ)` contra el CLT
+> local es exacta, el factor por `k` queda `2/(1−2α)`, TODA λ es equi-vinculante, y
+> `α → 0` optimiza:
+>
+> **`f(n) ≤ (√(2e) + o(1))·√n ≈ 2.34·√n`** — mejora del 45% sobre 4.257.
+>
+> Contaminación (pocos outliers `Θ(1)`): no pueden esconder aristas a escala `s² = O(1)`
+> (el canal cruzado necesita `Θ(k)` outliers, suprimidos por `e^{−βs²}`), y su
+> medida×penalización pierde contra `e^{−c₂ k y*²/4}` con conteo `e^{O(n_b log k)}`.
+>
+> **Programa de demostración (todo estándar):**
+> - **L1** (Taylor local): `log(u/v) ≤ (u−v)/v − (u−v)²/(2v²) + C·|u−v|³/v³` en
+>   `[α,1−α]`; el cúbico agrega `O(Σ|w|³)` al exponente.
+> - **L2** (régimen `s²` grande): para `s² ≥ k^{ε}`, el `c₂` crudo de DM ya da
+>   `e^{−Ω(k^{1+ε})}` — despreciable.
+> - **L3** (régimen intermedio / outliers): partición small/big por `|y| ≥ k^{−1/2+ε'}`;
+>   bigs pagan `c₂` sobre su peso propio + conteo `C(k,n_b)·(ancho)^{n_b}`; smalls pagan
+>   curvatura local por L1. Pegar los regímenes.
+> Más el borde `α → 0` (colas del caso (a) y `λ` extremos): fijar `α` chico y absorber
+> en `o(1)`, o cuantificar `A(α) = √(2e/(1−2α))`-tipo.
+>
+> ⚠ Etiqueta global: **Reducción con programa** — los pasos (1) y (2) son cuentas
+> completas; (3) tiene los enunciados exactos y mecanismo verificado, falta escribir
+> las pruebas de L1–L3 con las constantes. Nada de esto necesita cómputo.
+>
+> *(Los §§ que siguen documentan el camino histórico: curvatura por transporte, peor
+> perfil dos-puntos, grilla — todo superseded por lo de arriba, conservado por
+> trazabilidad.)*
+>
+> ⚠ **VEREDICTO 2026-08-07 previo (superseded por lo de arriba, conservado).** La forma cerrada del perfil dos-puntos
 > (validada contra la grilla fina a 3 decimales: `c*(0.09, 0.131) = 0.633` vs `0.634`)
 > cierra la pregunta del enfoque puntual-en-y:
 >
@@ -14,12 +64,29 @@
 > **Conclusión en dos partes**: (1) resultado negativo nítido — la constante de DM es
 > casi óptima para cualquier esquema que use el ínfimo puntual sobre los perfiles `y`;
 > la holgura del Lema 2.2 no es explotable uniformemente. (2) La mejora real, si existe,
-> vive en la **estratificación por medida**: los perfiles malos (dos-puntos) requieren
-> que los `a_i` se concentren en dos ventanas — conjuntos de medida `e^{−Θ(k)}` bajo el
-> cubo uniforme — y la cadena que pondere por medida (Lipschitz de `c*` en `μ` +
-> covering + cota de medida del conjunto malo) puede recuperar curvatura refinada en el
-> conjunto típico. Ese es el único camino abierto de este frente, y es un teorema más
-> interesante que el original. Los §§ siguientes quedan como registro del camino.
+> vive en la **cadena ponderada por medida**. Ver el estado de esa vena abajo.
+>
+> **La vena de la medida (2026-08-07, tres contabilidades y un veredicto pendiente).**
+> DM acotan `ā^m(1−ā)^{K−m}` por su máximo en `ā = λ`, descartando el costo de gran
+> desvío `e^{−k·I(λ)}` de que la media de los `a_i` esté en `λ` (Cramér para uniformes;
+> `I > 0` en todo `λ ≠ ½`, y la curvatura `K ~ k²` del binomio clava la silla en `ā = λ`,
+> así que el factor es real). Pero condicionar deforma la densidad (tilt exponencial,
+> `τ` resolviendo `coth τ − 1/τ = (λ−½)/(½−α)`) y el Lema 2.3 se paga distinto:
+>
+> - contabilidad **optimista** (ignora el tilt): `A ≈ 3.35` solo-medida, `2.82` con
+>   curvatura — falsa por omisión;
+> - contabilidad **cruda** (sup-densidad tildada `S(τ) = τe^τ/senh τ`): `A ≈ 6.9` — la
+>   sup-densidad en el borde es el instrumento equivocado y destruye la ganancia;
+> - **asintótica a mano** en el borde ralo: `I(λ) ≈ log(2|τ|)` y la densidad tildada en
+>   su propia media `≈ (2/e)·τ/ancho` — cancelación a `~1/e` por unidad de `k`, que
+>   daría `A ≈ A_DM/√e ≈ 2.6`. Sospechosamente buena; constantes sin verificar.
+>
+> **El veredicto requiere UNA derivación fina** (media jornada de análisis): el Laplace
+> condicional exacto — silla de `F(ā)·e^{−kI(ā)}`, y la integral gaussiana bajo tilt vía
+> CLT local EN LA MEDIA (no sup-densidad), con el factor neto por `k` en forma cerrada.
+> Salidas posibles: ganancia de factor constante (nueva mejor cota, paper) o negativa
+> limpia (cierra el frente entero con demostración). Prohibido decidirlo con más
+> numeritos: las tres contabilidades ya mostraron que el instrumento grueso no resuelve.
 
 **Fecha: 2026-08-06.** Corrige el diagnóstico de MAPA §4quater a la luz de la lectura completa
 de la prueba del Teorema 1.1 (arXiv:2604.08215, Sección 2). Etiquetas: **Probado / Verificado

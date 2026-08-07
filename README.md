@@ -629,15 +629,17 @@ un vértice:
 
 #### 15.2 Los dos teoremas en construcción
 
-**(a) La constante de Dyson–McKay — pregunta RESPONDIDA, en dos partes** (07-ago). La
-forma cerrada del peor perfil (dos puntos en `±(λ−α)`, aristas escondidas en el canal
-`w = 0`; validada contra la búsqueda numérica a 3 decimales) da
-`c*₂ₚₜ = ¼[1/(1−α)² + 1/(1−λ)²]` y óptimo global `A = 4.2494` contra 4.2557:
-**la constante de DM es casi óptima para todo esquema puntual-en-y** — la holgura de su
-Lema 2.2 no es explotable uniformemente (resultado negativo nítido). La mejora real, si
-existe, requiere **estratificación por medida** (los perfiles malos pesan `e^{−Θ(k)}` en
-el cubo): único camino abierto de este frente, teorema más interesante que el original.
-Detalle y veredicto: `documentos/nota_DM_constante_lema22_2026-08-06.md`.
+**(a) La constante de Dyson–McKay — derivación final (07-ago): la constante verdadera
+del método es `√(2e) ≈ 2.332`** — objetivo `f(n) ≤ 2.34·√n`, mejora del 45%. Cadena de
+tres pasos: (1) la "vena de la medida" es sólo polinomial (fórmula de la rebanada,
+`Σw_i = 0` mata el término lineal); (2) la escala vinculante del propio Lema 2.3 es
+`s² = Θ(1)` — perfiles casi-degenerados, el adversario dos-puntos (que capa el enfoque
+puntual en 4.2494) está suprimido por `e^{−Θ(k²)}`; (3) en esa escala manda la curvatura
+LOCAL `1/(2λ(1−λ))` sin LP ni adversario, la dependencia en λ se cancela exacta y
+`α → 0` optimiza. **Programa de 3 lemas estándar (L1 Taylor local con error cúbico,
+L2 régimen s² grande con el c₂ crudo, L3 outliers por partición y conteo)** — falta
+escribir las pruebas con constantes; cero cómputo. Detalle completo y trazabilidad:
+`documentos/nota_DM_constante_lema22_2026-08-06.md`.
 
 **(b) El lema de medio-núcleo (H″)**. Enunciado vigente (el piso clavado `⌊d_v/2⌋` quedó
 REFUTADO con certificado en `G(36,1/2)`): existe `S` con `|S| ≥ m/2 − O(1)` y

@@ -1,0 +1,15 @@
+censo de 2500 grafos (desde 5000); umbral de conteo ~ 1276
+  200: min=4598 max=5107 media=4880 [276s]
+  400: min=4539 max=5259 media=4863 [584s]
+  600: min=4539 max=5297 media=4867 [817s]
+  800: min=4539 max=5297 media=4852 [1094s]
+  1000: min=4539 max=5335 media=4858 [1361s]
+  1200: min=4539 max=5335 media=4860 [1619s]
+  1400: min=4539 max=5335 media=4861 [1828s]
+  1600: min=4539 max=5335 media=4861 [2029s]
+  1800: min=4539 max=5335 media=4860 [2194s]
+  2000: min=4539 max=5335 media=4852 [2346s]
+  2200: min=4508 max=5335 media=4850 [2499s]
+  2400: min=4476 max=5335 media=4842 [2654s]
+
+FINAL: 2500 grafos | min=4476 max=5335 media=4839 | bajo umbral (1276): 0

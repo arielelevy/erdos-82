@@ -741,9 +741,19 @@ de α = 0.08 vienen en 2.4–3.2. **Queda UNA pieza para teorema**: certificar e
   fluyen a blob storage (`erdosres5121/resultados`) cada 10 min. Ya certificó `F=23` exacto
   en `m=48, d=11` (extiende la refutación de `F ≥ ⌊m/2⌋` a m=48).
 - **arXiv:2604.23882** (Ramos–Hulak–de Queiroz, 26/04/2026): desarrolla el marco modular
-  del proyecto (testigos q-modulares, criterio terminal, lifts diádicos) **sin citar el
-  foro**. No reabre nada (su Conjecture 7.1 = el lift en cociente, capado por `ρ ≈ 1`).
-  Pendiente de Ariel: verificar fecha del comentario propio en el thread 82 vs 26/04.
+  independientemente y ANTES que este proyecto (verificado con el thread completo: los dos
+  comentarios de Ariel son posteriores y no contienen el marco). **Citarlos en el writeup y
+  la nota de intractabilidad.** No reabre nada (su Conjecture 7.1 = el lift en cociente,
+  capado por `ρ ≈ 1`). Además: **Zach Hunter planteó públicamente α(n) mod 3 el 19/09/2025**
+  ("debería ser lineal") — es exactamente la pregunta `M₃` worst-case del proyecto, blanco
+  público abierto.
+- **COMENTARIO PUBLICADO en erdosproblems.com/82 (07/08/2026, 01:26)**: el método del
+  extensor rápido (reducción de T peligrosos + CEGAR) respondiendo el pedido público de
+  McKay, con 66/66 no-extensibles certificados, el censo de cláusulas (**10.000 grafos:
+  4.467–5.343 contra umbral 1.276, NINGUNO debajo** — censo completo, comentario editado
+  con los números finales) y la lectura `G(7) = 30` exacto como evidencia, con cautela de
+  muestra parcial. Gist público (3 archivos, ejecutable end-to-end):
+  gist.github.com/arielelevy/0968dfbd5395921ea73a725259c3d36c. Declaración de IA incluida.
 
 ## 5. Plan vigente — decisión del 2026-08-05
 

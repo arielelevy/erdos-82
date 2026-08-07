@@ -1,0 +1,6 @@
+m=24: retencion de UN halving (aleatorio) = 0.875  [spread 8 -> <= 4]   umbral 0.500   techo DM 0.707
+  paso    3: NUEVA MINIMA retencion halving = 0.8333  [spread 7 -> 3]
+  paso    4: NUEVA MINIMA retencion halving = 0.7500  [spread 7 -> 3]
+  paso  246: NUEVA MINIMA retencion halving = 0.7083  [spread 5 -> 2]
+
+FINAL m=24: retencion adversarial de un halving = 0.7083   (umbral 0.5 para que la reduccion resuelva #82; techo 0.707 por DM)

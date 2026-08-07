@@ -1,0 +1,4 @@
+m=32 d=14: F inicial (aleatorio) = 17   1.4m^(2/3)=14.1  sqrt(m)=5.7  2log2(m)=10.0
+  paso    0: NUEVO MINIMO F=16  (F/m^(2/3)=1.59  F/sqrt(m)=2.83)
+  paso    8: NUEVO MINIMO F=15  (F/m^(2/3)=1.49  F/sqrt(m)=2.65)
+  paso   10: NUEVO MINIMO F=14  (F/m^(2/3)=1.39  F/sqrt(m)=2.47)

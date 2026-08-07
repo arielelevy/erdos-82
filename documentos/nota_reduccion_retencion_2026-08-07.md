@@ -35,10 +35,21 @@ Ninguna variante de prescripción de grados puede dar la escalera. **Familia cer
 
 > **Corolario 1 (#82).** `r > 1/2` ⟹ `f(n) ≥ n^{δ}`, `δ = 1+log₂ r > 0` ⟹ **#82 resuelto**.
 
-> **Corolario 2 (techo, condicional a Dyson–McKay).** Como `f(n) ≤ 4.26√n`, todo paso de
-> contracción cumple `r ≤ 2^{−1/2} ≈ 0.7071`. **Ningún paso puede retener más del 70.7 %.**
+> ⚠ **CORRECCIÓN (revisión del mismo día).** La Proposición de arriba es correcta pero su
+> **hipótesis es asintóticamente falsa**: a spread 1 el paso obliga a spread 0 (exhibir un
+> regular) y ahí la retención medida es `1.4·m^{−1/3} → 0`, no constante. Hay que separar
+> el endgame (ver `teorema_pendiente_2026-08-07.md`, Prop. 1′):
+>
+> ```
+> Fase 1 (spread → 1): n → n^{1−1/p}      Fase 2 (spread 1 → 0): m → 1.4·m^{2/3}
+> ⟹ f(n) ≳ n^{(1−1/p)·(2/3)}
+> ```
+>
+> Sobrevive intacto: **`r > 1/2` (equivalentemente `p > 1`) ⟹ #82 resuelto**, y la
+> selección aleatoria da exactamente el umbral. **Cambia el techo**: con el endgame
+> contabilizado, `f ≤ 4.26√n` fuerza `r ≤ 2^{−1/4} ≈ 0.841` (no 0.707).
 
-⟹ **#82 se reduce a una única constante `r ∈ (0.5, 0.707]`.** Enunciado finitario, con
+⟹ **#82 se reduce a una única constante `r ∈ (0.5, 0.841]`.** Enunciado finitario, con
 umbral explícito y techo demostrado.
 
 ## 3. Lo que dicen nuestros datos, y la tensión que los delata
@@ -57,6 +68,41 @@ clase (Havel–Hakimi + intercambios), no sobre los peores. La construcción de 
 razón de grados 1.894 — lejos de spread 1 — así que no refuta directamente ninguna de las
 dos; la pregunta es si existe una construcción **de spread 1** (o de retención) tan pobre
 en regulares como la de DM.
+
+## 3bis. ★★★ MEDICIÓN ADVERSARIAL (2026-08-07): `r ≈ 2^{−1/2}`, el techo teórico
+
+Recocido sobre todos los grafos (volteo de aristas), máximos **certificados** por CP-SAT.
+
+**(a) Retención de UN halving** — la hipótesis exacta de la reducción
+(`adversarial_halving.py`, fitness `max{|S| : spread(G[S]) ≤ ⌊spread(G)/2⌋}/m`):
+
+```
+m = 20 → 0.7000     m = 24 → 0.7083     m = 28 → 0.7500
+umbral que resuelve #82: 0.5    techo (DM, con endgame): 0.841
+```
+
+Los tres **muy por encima del umbral 0.5** y por debajo del techo corregido. El valor
+`≈ 0.70–0.71` coincide con el que predice el mecanismo tipo-graphon (`w² = ½ ⟹
+w = 2^{−1/2}`) y con la cota de aristas del core en densidad ½ (`√(2e)/m = 2^{−1/2}`):
+**tres derivaciones del mismo número, todas sobre grafos densos por tipos.** ⚠ La
+"cuarta coincidencia" (techo de DM) era artefacto de la versión ingenua de la reducción y
+queda retirada: el techo real es `2^{−1/4}`.
+
+**(b) Contracción COMPLETA en un paso (a spread ≤ 1): REFUTADA**
+(`adversarial_retencion.py`): `m = 20 → 0.450`, `m = 24 → 0.500`, `m = 28 → 0.500`.
+No todo grafo tiene un inducido de ventana 1 de tamaño `≥ m/2`. Esto **resuelve la
+tensión de §3**: el eslabón que falla es la retención en su versión de un tiro, no la
+serie `F ≈ 1.4·m^{2/3}`.
+
+**(c) `F` adversarial en spread 1** (`adversarial_spread1.py`, dobles intercambios que
+preservan la clase): `m=24 → F=12` (ratio 1.44), `m=28 → F=13` (ratio 1.41) contra 14
+aleatorio. El adversario apenas araña un punto: **la serie `1.4·m^{2/3}` es robusta**,
+no un artefacto del muestreo aleatorio. `(BOOT′)` sale fortalecida.
+
+**(d) Anatomía del enemigo**: los grafos extremales de (b) tienen densidad `≈ ½`,
+spread `≈ m/2` y 10–12 grados distintos en escalera — **el recocido redescubrió por su
+cuenta la familia por tipos de Dyson–McKay**. Evidencia directa de que el enemigo del
+problema es la familia tipo graphon.
 
 ## 4. El experimento que desbloquea (barato, decisivo)
 

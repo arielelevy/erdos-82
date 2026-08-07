@@ -1,0 +1,7 @@
+m=20: retencion inicial (aleatorio) = 13/20 = 0.650   umbral de la reduccion: 0.500   techo DM: 0.707
+  paso   17: NUEVA MINIMA retencion = 12/20 = 0.600
+  paso   25: NUEVA MINIMA retencion = 11/20 = 0.550
+  paso   79: NUEVA MINIMA retencion = 10/20 = 0.500
+  paso  150: NUEVA MINIMA retencion = 9/20 = 0.450   <-- POR DEBAJO DE 0.5
+
+FINAL m=20: retencion adversarial minima = 9/20 = 0.4500   (umbral 0.5, techo 0.707)

@@ -1,0 +1,5 @@
+m=28: retencion inicial (aleatorio) = 16/28 = 0.571   umbral de la reduccion: 0.500   techo DM: 0.707
+  paso  146: NUEVA MINIMA retencion = 15/28 = 0.536
+  paso  254: NUEVA MINIMA retencion = 14/28 = 0.500
+
+FINAL m=28: retencion adversarial minima = 14/28 = 0.5000   (umbral 0.5, techo 0.707)

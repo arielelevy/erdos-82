@@ -645,18 +645,19 @@ refutadas con certificado, (H″) falsa a escala, (H‴) vacua; razón estructur
 exactos contraen el spread pero chocan con paridad, targets con ventana evitan la
 paridad pero no contraen — punto fijo en spread ≈ 2)*.
 
-> **Paso de contracción con retención `r`**: todo grafo tiene un inducido de tamaño
-> `≥ r·m` con `spread ≤ spread/2`. Iterado `log₂n` veces da un regular de tamaño
-> `n^{1+log₂ r}`. Luego **`r > 1/2` ⟹ `f(n) ≥ n^δ` ⟹ #82 resuelto**, y por
-> `f ≤ 4.26√n` (DM) **necesariamente `r ≤ 2^{−1/2} ≈ 0.707`**.
+> **Paso de contracción**: un inducido de tamaño `≥ ρm` con `spread ≤ θ·spread`.
+> Con **pendiente** `p = log(1/θ)/log(1/ρ)` y el endgame medido (`F ≈ 1.4·m^{2/3}` en
+> spread 1), la iteración en dos fases da `f(n) ≳ n^{(1−1/p)·(2/3)}`. Luego
+> **`p > 1` ⟹ #82 resuelto**, la selección **aleatoria** da `p = 1` clavado (umbral
+> inútil), y `f ≤ 4.26√n` (DM) fuerza `p ≤ 4`.
 
-**#82 queda reducido a una constante en `(0.5, 0.707]`.** Datos propios certificados
-(ventana 1 con target constante: retención **0.546** en `G(36,½)`, **0.568** en
-`G(44,¼)`) caen dentro de la ventana viable — pero son grafos aleatorios de la clase, y
-componerlos con la serie `F ≈ 1.4·m^{2/3}` daría `n^{2/3}`, **contradiciendo a DM**: al
-menos uno de los dos eslabones falla en el caso adversarial, y cuál falla es la pregunta
-abierta. Experimento decisivo (barato, sin teoría nueva): minimizar `F` y la retención
-**adversarialmente** sobre spread 1. Detalle:
+**#82 queda reducido a superar la selección aleatoria por un `ε` en la pendiente.**
+Medido (mínimos certificados, aleatorios y adversariales): **`p ∈ [1.8, 5.2]`**, y la
+retención adversarial de un halving da 0.70 / 0.708 / 0.75 en `m = 20/24/28` contra el
+umbral 0.5. El pelado por cores (algoritmo demostrable) alcanza retención 0.749 media
+contra el óptimo exacto 0.817. **Probado para la familia tipo graphon**: pendiente 2
+exacta por cancelación grado–pérdida, y `F ≥ m^{1/2−o(1)}` iterando bandas + conteo, que
+se toca con la cota de DM. Detalle: `documentos/teorema_pendiente_2026-08-07.md` y
 `documentos/nota_reduccion_retencion_2026-08-07.md`.
 
 #### 15.3 La medición decisiva y `(BOOT′)`

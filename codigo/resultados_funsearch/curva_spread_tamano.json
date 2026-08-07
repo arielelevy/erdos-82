@@ -1,0 +1,282 @@
+[
+ {
+  "grafo": "G(20,1/2)#0",
+  "m": 20,
+  "x": 20,
+  "x_sobre_m": 1.0,
+  "min_spread": 5
+ },
+ {
+  "grafo": "G(20,1/2)#0",
+  "m": 20,
+  "x": 18,
+  "x_sobre_m": 0.9,
+  "min_spread": 3
+ },
+ {
+  "grafo": "G(20,1/2)#0",
+  "m": 20,
+  "x": 16,
+  "x_sobre_m": 0.8,
+  "min_spread": 2
+ },
+ {
+  "grafo": "G(20,1/2)#0",
+  "m": 20,
+  "x": 14,
+  "x_sobre_m": 0.7,
+  "min_spread": 2
+ },
+ {
+  "grafo": "G(20,1/2)#0",
+  "m": 20,
+  "x": 12,
+  "x_sobre_m": 0.6,
+  "min_spread": 1
+ },
+ {
+  "grafo": "G(20,1/2)#0",
+  "m": 20,
+  "x": 10,
+  "x_sobre_m": 0.5,
+  "min_spread": 0
+ },
+ {
+  "grafo": "G(20,1/2)#1",
+  "m": 20,
+  "x": 20,
+  "x_sobre_m": 1.0,
+  "min_spread": 8
+ },
+ {
+  "grafo": "G(20,1/2)#1",
+  "m": 20,
+  "x": 18,
+  "x_sobre_m": 0.9,
+  "min_spread": 5
+ },
+ {
+  "grafo": "G(20,1/2)#1",
+  "m": 20,
+  "x": 16,
+  "x_sobre_m": 0.8,
+  "min_spread": 3
+ },
+ {
+  "grafo": "G(20,1/2)#1",
+  "m": 20,
+  "x": 14,
+  "x_sobre_m": 0.7,
+  "min_spread": 2
+ },
+ {
+  "grafo": "G(20,1/2)#1",
+  "m": 20,
+  "x": 12,
+  "x_sobre_m": 0.6,
+  "min_spread": 1
+ },
+ {
+  "grafo": "G(20,1/2)#1",
+  "m": 20,
+  "x": 10,
+  "x_sobre_m": 0.5,
+  "min_spread": 0
+ },
+ {
+  "grafo": "adversarial m=20",
+  "m": 20,
+  "x": 20,
+  "x_sobre_m": 1.0,
+  "min_spread": 11
+ },
+ {
+  "grafo": "adversarial m=20",
+  "m": 20,
+  "x": 18,
+  "x_sobre_m": 0.9,
+  "min_spread": 8
+ },
+ {
+  "grafo": "adversarial m=20",
+  "m": 20,
+  "x": 16,
+  "x_sobre_m": 0.8,
+  "min_spread": 6
+ },
+ {
+  "grafo": "adversarial m=20",
+  "m": 20,
+  "x": 14,
+  "x_sobre_m": 0.7,
+  "min_spread": 4
+ },
+ {
+  "grafo": "adversarial m=20",
+  "m": 20,
+  "x": 12,
+  "x_sobre_m": 0.6,
+  "min_spread": 3
+ },
+ {
+  "grafo": "adversarial m=20",
+  "m": 20,
+  "x": 10,
+  "x_sobre_m": 0.5,
+  "min_spread": 2
+ },
+ {
+  "grafo": "adversarial m=20",
+  "m": 20,
+  "x": 8,
+  "x_sobre_m": 0.4,
+  "min_spread": 1
+ },
+ {
+  "grafo": "adversarial m=20",
+  "m": 20,
+  "x": 6,
+  "x_sobre_m": 0.3,
+  "min_spread": 0
+ },
+ {
+  "grafo": "G(24,1/2)#0",
+  "m": 24,
+  "x": 24,
+  "x_sobre_m": 1.0,
+  "min_spread": 8
+ },
+ {
+  "grafo": "G(24,1/2)#0",
+  "m": 24,
+  "x": 21,
+  "x_sobre_m": 0.875,
+  "min_spread": 5
+ },
+ {
+  "grafo": "G(24,1/2)#0",
+  "m": 24,
+  "x": 19,
+  "x_sobre_m": 0.792,
+  "min_spread": 3
+ },
+ {
+  "grafo": "G(24,1/2)#0",
+  "m": 24,
+  "x": 16,
+  "x_sobre_m": 0.667,
+  "min_spread": 2
+ },
+ {
+  "grafo": "G(24,1/2)#0",
+  "m": 24,
+  "x": 14,
+  "x_sobre_m": 0.583,
+  "min_spread": 1
+ },
+ {
+  "grafo": "G(24,1/2)#0",
+  "m": 24,
+  "x": 12,
+  "x_sobre_m": 0.5,
+  "min_spread": 1
+ },
+ {
+  "grafo": "G(24,1/2)#0",
+  "m": 24,
+  "x": 9,
+  "x_sobre_m": 0.375,
+  "min_spread": 0
+ },
+ {
+  "grafo": "G(24,1/2)#1",
+  "m": 24,
+  "x": 24,
+  "x_sobre_m": 1.0,
+  "min_spread": 7
+ },
+ {
+  "grafo": "G(24,1/2)#1",
+  "m": 24,
+  "x": 21,
+  "x_sobre_m": 0.875,
+  "min_spread": 5
+ },
+ {
+  "grafo": "G(24,1/2)#1",
+  "m": 24,
+  "x": 19,
+  "x_sobre_m": 0.792,
+  "min_spread": 3
+ },
+ {
+  "grafo": "G(24,1/2)#1",
+  "m": 24,
+  "x": 16,
+  "x_sobre_m": 0.667,
+  "min_spread": 2
+ },
+ {
+  "grafo": "G(24,1/2)#1",
+  "m": 24,
+  "x": 14,
+  "x_sobre_m": 0.583,
+  "min_spread": 1
+ },
+ {
+  "grafo": "G(24,1/2)#1",
+  "m": 24,
+  "x": 12,
+  "x_sobre_m": 0.5,
+  "min_spread": 0
+ },
+ {
+  "grafo": "adversarial m=24",
+  "m": 24,
+  "x": 24,
+  "x_sobre_m": 1.0,
+  "min_spread": 11
+ },
+ {
+  "grafo": "adversarial m=24",
+  "m": 24,
+  "x": 21,
+  "x_sobre_m": 0.875,
+  "min_spread": 6
+ },
+ {
+  "grafo": "adversarial m=24",
+  "m": 24,
+  "x": 19,
+  "x_sobre_m": 0.792,
+  "min_spread": 5
+ },
+ {
+  "grafo": "adversarial m=24",
+  "m": 24,
+  "x": 16,
+  "x_sobre_m": 0.667,
+  "min_spread": 3
+ },
+ {
+  "grafo": "adversarial m=24",
+  "m": 24,
+  "x": 14,
+  "x_sobre_m": 0.583,
+  "min_spread": 2
+ },
+ {
+  "grafo": "adversarial m=24",
+  "m": 24,
+  "x": 12,
+  "x_sobre_m": 0.5,
+  "min_spread": 1
+ },
+ {
+  "grafo": "adversarial m=24",
+  "m": 24,
+  "x": 9,
+  "x_sobre_m": 0.375,
+  "min_spread": 0
+ }
+]

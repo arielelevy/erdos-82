@@ -1,0 +1,6 @@
+m=24: retencion inicial (aleatorio) = 15/24 = 0.625   umbral de la reduccion: 0.500   techo DM: 0.707
+  paso   25: NUEVA MINIMA retencion = 14/24 = 0.583
+  paso   69: NUEVA MINIMA retencion = 13/24 = 0.542
+  paso  323: NUEVA MINIMA retencion = 12/24 = 0.500
+
+FINAL m=24: retencion adversarial minima = 12/24 = 0.5000   (umbral 0.5, techo 0.707)

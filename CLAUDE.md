@@ -4,8 +4,10 @@
 > **sólo cuando hacen falta**:
 > - **`MAPA.md` ← LEER SIEMPRE AL EMPEZAR.** Mapa de decisión vigente (603 líneas): logrado,
 >   vigente, cerrado, retomable.
-> - **`documentos/sintesis_RAM_2026-08-08.md` ← la línea de trabajo actual**, con todas las
->   demostraciones consolidadas (trece notas en una).
+> - **`documentos/consolidacion_RAM_2026-08-08.md` ← la línea de trabajo actual**: la cadena
+>   (RAM) completa con cuantificadores, la tricotomía de host (⚠ banda rala = costura nueva),
+>   M1+M2-min como núcleo, y el mapa a #82. Las pruebas en detalle: `sintesis_RAM_2026-08-08.md`
+>   y las notas del 2026-08-08 (N1, N4, switching, M2, EQ/T2).
 > - **Plan operativo**: `documentos/plan_ideas_2026-08-08.md` (10 ideas nuevas N1–N10,
 >   BOOT′ primero, sin VM; actualiza a `plan_iteraciones_2026-08-07.md`, cuyas I1–I5 están
 >   hechas).

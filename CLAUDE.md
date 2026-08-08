@@ -46,9 +46,15 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
    (EQ) están cerrados por el régimen `t ≪ k`, que **Ramsey fuerza**; T2 sigue abierto y es
    comparable en dificultad a #82. Para avanzar hace falta una idea nueva en `t ≪ k`.
 
-**En vuelo**: regeneración de la grilla de transición (`transicion_heterogeneidad.py --seed 82`,
-local, background) para publicar los **106 valores certificados** como gist — el dataset
-original **se había perdido**.
+**▶ Mañana, primero (2026-08-09)**: re-derivar **en frío** el Lema E y el Lema S2 (dos
+líneas cada uno) antes de construir encima. Después, el ensamblaje de R2 en orden:
+fairness-whp (segundo momento) → `w=1` riguroso en el slice → interacciones (covarianza de
+codegrees) → M2-min sin gemelos. Entrada: `documentos/R2_slice_gauss_2026-08-08.md` §4.
+
+**En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso
+desacoplado PID 73380, log en `resultados_funsearch/repesca.log`) → al terminar, publicar
+el gist (`paper/gist_106/`, README listo) y mandar link a McKay. **Lunes ~21:00 AR**: número
+de arXiv → foro #82, README §15.1, respuesta a McKay (borrador aprobado en sesión).
 
 ## Reglas de trabajo
 

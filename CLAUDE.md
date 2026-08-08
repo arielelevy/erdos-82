@@ -6,8 +6,9 @@
 >   vigente, cerrado, retomable.
 > - **`documentos/sintesis_RAM_2026-08-08.md` ← la línea de trabajo actual**, con todas las
 >   demostraciones consolidadas (trece notas en una).
-> - **Plan operativo**: `documentos/plan_iteraciones_2026-08-07.md` (27 propuestas con
->   criterio de corte + 10 iteraciones).
+> - **Plan operativo**: `documentos/plan_ideas_2026-08-08.md` (10 ideas nuevas N1–N10,
+>   BOOT′ primero, sin VM; actualiza a `plan_iteraciones_2026-08-07.md`, cuyas I1–I5 están
+>   hechas).
 > - Paper: **enviado a arXiv el 2026-08-08** (`submit/7926821`, pendiente de anuncio;
 >   endorsement de McKay). McKay avisó por mail que Dyson–McKay preparan v2 con `2.424√n`
 >   (peor que nuestro `√(2e) = 2.3316`): el timestamp ya está asegurado. `paper/arxiv/`,

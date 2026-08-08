@@ -1558,5 +1558,35 @@
   "F_sobre_pred": 1.186,
   "spread_grados": 25,
   "segundos": 367.6
+ },
+ {
+  "m": 48,
+  "h": 0.3,
+  "muestra": 2,
+  "F": 15,
+  "certificado": false,
+  "grado_testigo": 6,
+  "grafo_hex": "0x15d6142f9e6d5d89ed9cda8eae79708e0524e7fdd77c5fd2029f37593c25e6c6519f31bef38a2d01746ff3117dac9de83010de22a1d2779452d254331392e63120fca3f3b4b8104100005cd272937300d186191a2e0a07f154fff7eaa9611a0280184767b9815a122732a26b17d8e7c26bd07a7658549ff7158d513e81682480143dd60eaa345d191038821751",
+  "m23": 13.21,
+  "sqrt_m_sobre_h": 12.65,
+  "prediccion": 12.65,
+  "F_sobre_pred": 1.186,
+  "spread_grados": 27,
+  "segundos": 600.7
+ },
+ {
+  "m": 48,
+  "h": 0.4,
+  "muestra": 0,
+  "F": 14,
+  "certificado": true,
+  "grado_testigo": 8,
+  "grafo_hex": "0x91c1dffcf7b64eaa0063e4bdf78429420af14370c2f1108f0a40a9671e22249a1e12067df0edfb63cfd8f665d4edf3ec5712bbae5d10bd7f905f02fa1e7793fd08f7e5a722bec7de2a2d5fb7cddbecaccd8a95f275b3ffef93b874841c5020709c0ca8c0819c6f71c9b5f981d7ebc6f7f5b778d070acfae5ab37771fbe711bfd6cfcf77fbfe3a3e69290ce757e",
+  "m23": 13.21,
+  "sqrt_m_sobre_h": 10.95,
+  "prediccion": 10.95,
+  "F_sobre_pred": 1.278,
+  "spread_grados": 27,
+  "segundos": 255.5
  }
 ]

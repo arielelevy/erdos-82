@@ -46,10 +46,15 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
    (EQ) están cerrados por el régimen `t ≪ k`, que **Ramsey fuerza**; T2 sigue abierto y es
    comparable en dificultad a #82. Para avanzar hace falta una idea nueva en `t ≪ k`.
 
-**▶ Mañana, primero (2026-08-09)**: re-derivar **en frío** el Lema E y el Lema S2 (dos
-líneas cada uno) antes de construir encima. Después, el ensamblaje de R2 en orden:
-fairness-whp (segundo momento) → `w=1` riguroso en el slice → interacciones (covarianza de
-codegrees) → M2-min sin gemelos. Entrada: `documentos/R2_slice_gauss_2026-08-08.md` §4.
+**▶ Re-derivación en frío HECHA (2026-08-08 noche) — resultado dispar**: el **Lema E
+resiste** (nota de borde en `ζ = ½`, cosmética); el **Lema S2 quedó REFUTADO con
+certificado** (`C₅`, `y=4`: LHS = 1, RHS = 0; falso en 85–90 % de los grafos chicos —
+`codigo/refutar_S2.py`). El paso "itera" no itera: la torre da un solo factor. El objetivo
+de R2 sigue vivo medido (`G(m,½)`: sesgo ≈ 0 en `y ≪ m`; `K_m`: ±1 = caso A1,
+`codigo/medir_sesgo_slice.py`). **Mañana (2026-08-09)**: R2 por la ruta algebraica —
+`w=1` riguroso en el slice, después sesgo cuadrático vía **motor Gauss-rango** (rango F₂ +
+gemelos), el cuello de botella único. Entrada: `documentos/R2_S2_refutacion_2026-08-08.md`
+§4 y `R2_gauss_rango_2026-08-08.md`.
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso
 desacoplado PID 73380, log en `resultados_funsearch/repesca.log`) → al terminar, publicar

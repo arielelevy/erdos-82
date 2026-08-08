@@ -5,7 +5,13 @@
 ralo. Tres avances y una corrección de contabilidad que cambia el plan.
 Etiquetas: **Probado / Esquema / Abierto**.
 
-## 1. Lema S2 (supermartingala de exposición) — **Probado, tres líneas**
+## 1. Lema S2 (supermartingala de exposición) — ⚠ **REFUTADO 2026-08-08 (noche)**
+
+> ⚠ **La re-derivación en frío lo refutó con certificado** (`B = C₅`, `y = 4`: LHS = 1,
+> RHS = 0) y es falso genéricamente (85–90 % de los grafos chicos). El paso "itera" de la
+> prueba no itera: la torre entrega un solo factor `E[g_y]`, no el producto. Detalle,
+> mecanismo (paridad/retículo) y plan corregido: **`R2_S2_refutacion_2026-08-08.md`**.
+> Se conserva el texto original como registro.
 
 Exponer `S` secuencialmente (`v_1, …, v_y` uniformes sin reemplazo). El paso `j` suma a
 `e_B(S)` el flip `L_j = e_B(v_j, S_{j−1}) mod 2`. Por torre de esperanzas condicionales:
@@ -58,20 +64,23 @@ existente es el andamio de la prueba.
 ## 4. Estado del programa R2 tras esta pasada
 
 ```
-Lema S2 (exposición, exacto)                     PROBADO
-Reducción a paridad 1-dim + umbral m/(ηy)        ESQUEMA   (segundo momento sobre T)
+Lema S2 (exposición, exacto)                     REFUTADO  2026-08-08 noche: C₅/y=4, LHS=1
+                                                          vs RHS=0 (R2_S2_refutacion)
+Reducción a paridad 1-dim + umbral m/(ηy)        CAÍDA     dependía de S2 como paraguas
 Marginalización de frecuencias localizadas       ESQUEMA   (S∩A₁ = ∅ whp; formalizar)
 Correlación estructural ⟹ rango/gemelos ⟹ A1     ESQUEMA   (motor Gauss-rango + Lema 7.2)
-Contabilidad por coordenada ((1−2η)^{yw})        ESQUEMA   caso w=1 elemental; interacciones =
-                                                          covarianza de codegrees (medida)
+                                                          — ahora la RUTA ÚNICA
+Contabilidad por coordenada ((1−2η)^{yw})        HEURÍSTICA caso w=1 elemental (en pie, no
+                                                          usaba S2); el resto sin paraguas
 Ensamblaje ⟹ M2-min (hosts sin gemelos)          ABIERTO   la redacción con cuantificadores
 ```
 
-**La foto**: la pieza central de R2 ya no es una esperanza — tiene una desigualdad exacta
-(S2), un umbral de dicotomía que emerge solo (`m/(ηy)`), la contabilidad correcta
-identificada (por coordenada, con margen), y todos los modos de falla con dueño
-(localizado → marginalizar; correlacionado → gemelos → A1). Lo abierto es ensamblaje con
-cuantificadores — la clase de trabajo que este proyecto sabe hacer y donde encuentra sus
-errores. El orden: (1) fairness-whp (segundo momento), (2) `w = 1` riguroso en el slice,
+**La foto (corregida 2026-08-08 noche)**: la pieza central de R2 volvió a ser abierta.
+Ninguna cota de tipo "producto de sesgos por paso" es cierta — el contraejemplo mata a la
+familia entera; la versión válida de un factor da una constante, y el CLT local necesita
+`2^{−Θ(y)}`. El objetivo sigue vivo (medido: `G(m,½)` da sesgo ≈ 0 en `y ≪ m`, y `K_m` da
+`±1`, exactamente el caso A1), pero la única ruta es la **algebraica**: el motor
+Gauss-rango. Orden corregido: (1) `w = 1` riguroso en el slice, (2) sesgo cuadrático vía
+rango F₂ con la degeneración de gemelos explícita — **el cuello de botella único**,
 (3) interacciones vía covarianza, (4) ensamblar M2-min sin gemelos, (5) enchufar T v2 para
-el caso gemelo, y con eso **Teorema (RAM) módulo M1 + banda rala**.
+el caso gemelo. Detalle: `R2_S2_refutacion_2026-08-08.md`.

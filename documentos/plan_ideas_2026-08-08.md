@@ -39,8 +39,9 @@ cota "producto de sesgos por paso" es falsa. En la misma pasada quedó **probado
 `w = 1`** (Lema W1, Krawtchouk + Cauchy, `R2_w1_slice_2026-08-08.md`, verificado 0/560).
 Neto: el objetivo de R2 sigue vivo (medido), y el cuello de botella único es el **sesgo
 cuadrático vía Gauss-rango** — es decir, N7 pasa de "apuesta de la semana" a **el frente
-central obligado**. ⚠ Pendiente de la regla de re-derivación: la **identidad del flujo**
-(consolidación §5, regla para mañana) aún no se re-derivó en frío.
+central obligado**. La regla de re-derivación quedó **completada** la misma noche: la
+**identidad del flujo también resiste** (exacta, 0 fallas; dos costuras de cuantificadores
+para M1, una medida en 5–31 % — `RAM_flujo_rederivacion_2026-08-08.md`).
 
 ---
 

@@ -115,5 +115,11 @@ las notas quedan como respaldo con las pruebas en detalle.
 > **probado el átomo `w = 1`** (Lema W1, Krawtchouk + Cauchy, `R2_w1_slice_2026-08-08.md`,
 > 0/560 violaciones). Estado neto de la pieza 9 (M2-min): el objetivo sigue vivo (medido:
 > sesgo ≈ 0 en `G(m,½)`, `±1` en `K_m` = caso A1), y dentro de R2 la ruta única es el
-> **motor Gauss-rango** (sesgo cuadrático vía rango F₂ + gemelos). ⚠ La **identidad del
-> flujo** (pieza 7) aún no se re-derivó en frío: hacerlo antes de usarla en M1.
+> **motor Gauss-rango** (sesgo cuadrático vía rango F₂ + gemelos). La **identidad del
+> flujo** (pieza 7) también se re-derivó en frío la misma noche: **resiste** (exacta,
+> 0 fallas verificadas), con dos costuras de cuantificadores para la redacción de M1 —
+> los promedios son por par de niveles y los insumos `E[Z|nivel]` son agregados (medido:
+> 5–31 % de las aristas saltan niveles), y la cadena requiere no-foso (= M2, medido vacío
+> a escala chica). Salida mínima: bandas + último escalón con destino único.
+> Detalle: `RAM_flujo_rederivacion_2026-08-08.md`. **Regla de re-derivación: completada
+> (E ✓, S2 ✗ refutado, flujo ✓).**

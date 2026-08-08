@@ -53,7 +53,10 @@ certificado** (`C₅`, `y=4`: LHS = 1, RHS = 0; falso en 85–90 % de los grafos
 de R2 sigue vivo medido (`G(m,½)`: sesgo ≈ 0 en `y ≪ m`; `K_m`: ±1 = caso A1,
 `codigo/medir_sesgo_slice.py`). **Misma noche, `w=1` PROBADO**: Lema W1
 (Krawtchouk + Cauchy, dos regímenes, `κ(η) = log₂ 1/(1−2η)`), verificado 0/560
-(`documentos/R2_w1_slice_2026-08-08.md`, `codigo/verificar_w1.py`).
+(`documentos/R2_w1_slice_2026-08-08.md`, `codigo/verificar_w1.py`). **Y la identidad del
+flujo re-derivada: resiste** — regla completada (E ✓, S2 ✗, flujo ✓); dos costuras de
+cuantificadores para M1 (por-par vs agregado, medida 5–31 %; no-foso = M2)
+(`documentos/RAM_flujo_rederivacion_2026-08-08.md`).
 **Mañana (2026-08-09)**: el cuello de botella único — sesgo cuadrático
 `|E[(−1)^{Q_B(S)}]|` en el slice vía **motor Gauss-rango** (rango F₂ + gemelos).
 Entrada: `R2_gauss_rango_2026-08-08.md` y `R2_w1_slice_2026-08-08.md` §5.

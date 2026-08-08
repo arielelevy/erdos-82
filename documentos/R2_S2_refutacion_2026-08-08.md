@@ -100,7 +100,8 @@ el slice, con la degeneración de filas gemelas explícita; (3) interacciones/co
 Lema E (auto-cota de pobreza)             PROBADO     re-derivado en frío; nota de borde ζ=1/2
 Lema S2 (supermartingala de exposición)   REFUTADO    C₅/y=4: LHS=1, RHS=0; falso genéricamente
 Objetivo de R2 en régimen y ≪ m           MEDIDO      G(m,½): |sesgo| < 0.005; K_m: ±1 → A1
-w=1 en el slice                           EN PIE      elemental, no dependía de S2
+w=1 en el slice                           PROBADO     misma noche: Lema W1 (Krawtchouk+Cauchy),
+                                                      R2_w1_slice_2026-08-08.md, 0/560 violaciones
 Sesgo cuadrático (pieza central de R2)    ABIERTO     única ruta: motor Gauss-rango (algebraico)
 ```
 

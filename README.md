@@ -638,9 +638,12 @@ una v2 con `f(n) ≤ 2.424√n` — hicieron "los mismos dos cambios, por la mis
 `2.424 > √(2e)`: nuestro valor sigue siendo el mejor, y el Teorema B les pone el techo.
 El timestamp del envío asegura la prioridad. McKay cargó él mismo el endorsement.
 
-**Dataset de los 106 certificados**: en regeneración con `transicion_heterogeneidad.py
---seed 82` (ahora guarda cada grafo en el JSON, campo `grafo_hex`); se publica como gist con
-README, verificador independiente (`verificar_106.py`) y el solver. Paquete: `paper/gist_106/`.
+**Dataset de los 106 certificados**: grilla regenerada **completa** (108 puntos,
+`transicion_heterogeneidad.py --seed 82`, ahora guarda cada grafo en el JSON, campo
+`grafo_hex`; lectura: `F/pred ≈ constante` en toda la grilla, consistente con el Teorema B);
+repesca de certificación de los 25 puntos no certificados **en curso** (2026-08-08 noche).
+Al terminar se publica como gist con README, verificador independiente (`verificar_106.py`)
+y el solver. Paquete: `paper/gist_106/`.
 
 **Comentario publicado en [erdosproblems.com/82](https://www.erdosproblems.com/82)**
 (07-ago-2026), respondiendo el pedido de Brendan McKay de un test rápido de extensión por
@@ -833,6 +836,45 @@ es par, luego el vector de grados vive en un subretículo de índice 2; `y` par 
 
 Esto **no toca el paper**: `(*)` corrige por un factor `O(1)`, invisible contra la escala
 exponencial que fija la constante `√(2e)`.
+
+#### 15.4ter La línea (RAM) — la primera cota no heredada de Ramsey (2026-08-08)
+
+**Objetivo**: `f(n) ≥ (½+δ)·log₂ n − O(1)` con `δ ∈ (0, 0.13)` — sería la primera cota
+inferior de `f` que no es la de Ramsey con otra constante. Documento de entrada:
+`documentos/consolidacion_RAM_2026-08-08.md` (la cadena completa con cuantificadores).
+
+**Probado + medido en la cadena**: el **teorema de umbral** de los 1-swaps
+(`#swaps ≈ y²m^{1−c}`, umbral en `c = 1`; confirmado estático y dinámico — colapso del
+steering 0–4 % en `c ≈ 1.9`, éxito 99–100 % en `c ≤ 1`); el álgebra del move-set (los
+1-swaps generan exactamente el subretículo de suma par — la paridad es la única
+degeneración, confirmada por el modo de falla de la dinámica); **Teorema T v2**
+(`F ≥ ηm` por gemelos/A1 **o** `E[#swaps] = Ω(y²)`); **Lemas P y E** (pobreza ⟹ bola;
+auto-cota `#{γ<ζ} ≤ ζm+1`) que disuelven el viejo factor 3 de la clausura por conteo;
+el steering como **b-matching** realizado en 2–4 pasos sobre instancias reales.
+**Arquitectura restante**: M1 (momentos condicionados, técnico) + **M2-min** (el núcleo:
+la familia ventana-1 no puede estar toda bloqueada) + la **banda rala**
+(`m/log²m < d < η₁m`, costura aislada, presumiblemente fácil).
+
+**2026-08-08 (noche) — la disciplina de re-derivar pagó.** La re-derivación en frío
+prescrita antes de ensamblar R2 (la ruta central a M2-min) dio: **Lema E resiste**;
+**Lema S2 refutado con certificado** — `B = C₅`, `y = 4`: todo 4-subconjunto induce `P₄`
+(3 aristas), el signo es constante y LHS = 1, mientras el sesgo por paso se anula y
+RHS = 0. Falso en 85–90 % de los grafos chicos (`codigo/refutar_S2.py`): **ninguna cota
+"producto de sesgos por paso" es cierta**, el paso "itera" de la prueba entrega un solo
+factor. En la misma pasada quedó **probado el átomo `w = 1`**:
+
+> **Lema W1** (`documentos/R2_w1_slice_2026-08-08.md`): para `X ~ Hyp(M,D,Y)`,
+> `β = |1−2D/M|`, `Y ≤ M/8`:
+> `|E[(−1)^X]| ≤ e√Y · e^{Y²/(M−Y)} · max(β, √(2Y/M))^Y`.
+> Prueba: identidad de Krawtchouk + estimación de Cauchy en `|z| = r`, dos regímenes.
+> Verificado contra el valor exacto: 560 puntos, 0 violaciones (`codigo/verificar_w1.py`).
+> Corolario: en hosts normalizados el átomo decae `m^{−c·κ(η)}`, `κ(η) = log₂ 1/(1−2η)`.
+
+El objetivo de R2 sigue vivo donde importa (medido: sesgo ≈ 0 en `G(m,½)` con `y ≪ m`;
+`K_m` da `±1` = exactamente el caso que la rama de gemelos/A1 absorbe,
+`codigo/medir_sesgo_slice.py`). **Cuello de botella único**: el sesgo cuadrático
+`|E[(−1)^{Q_B(S)}]|` en el slice vía rango F₂ (motor Gauss-rango) — fenómeno algebraico,
+no de martingala. Detalle de la refutación: `documentos/R2_S2_refutacion_2026-08-08.md`.
 
 #### 15.5 Blancos públicos abiertos donde este repo ya tiene máquina
 

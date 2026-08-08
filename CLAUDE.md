@@ -51,10 +51,12 @@ resiste** (nota de borde en `ζ = ½`, cosmética); el **Lema S2 quedó REFUTADO
 certificado** (`C₅`, `y=4`: LHS = 1, RHS = 0; falso en 85–90 % de los grafos chicos —
 `codigo/refutar_S2.py`). El paso "itera" no itera: la torre da un solo factor. El objetivo
 de R2 sigue vivo medido (`G(m,½)`: sesgo ≈ 0 en `y ≪ m`; `K_m`: ±1 = caso A1,
-`codigo/medir_sesgo_slice.py`). **Mañana (2026-08-09)**: R2 por la ruta algebraica —
-`w=1` riguroso en el slice, después sesgo cuadrático vía **motor Gauss-rango** (rango F₂ +
-gemelos), el cuello de botella único. Entrada: `documentos/R2_S2_refutacion_2026-08-08.md`
-§4 y `R2_gauss_rango_2026-08-08.md`.
+`codigo/medir_sesgo_slice.py`). **Misma noche, `w=1` PROBADO**: Lema W1
+(Krawtchouk + Cauchy, dos regímenes, `κ(η) = log₂ 1/(1−2η)`), verificado 0/560
+(`documentos/R2_w1_slice_2026-08-08.md`, `codigo/verificar_w1.py`).
+**Mañana (2026-08-09)**: el cuello de botella único — sesgo cuadrático
+`|E[(−1)^{Q_B(S)}]|` en el slice vía **motor Gauss-rango** (rango F₂ + gemelos).
+Entrada: `R2_gauss_rango_2026-08-08.md` y `R2_w1_slice_2026-08-08.md` §5.
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso
 desacoplado PID 73380, log en `resultados_funsearch/repesca.log`) → al terminar, publicar

@@ -463,7 +463,15 @@ trece notas con todas las demostraciones. Resumen en diez líneas:
   chequeados contra el `.tex`: `0.99986`, `9/163`, Remark 3.8, 106 certificados).
   ⚠ **El dataset crudo de los 106 se había perdido** (no estaba en repo, git ni blob): se está
   **regenerando** con `transicion_heterogeneidad.py --seed 82` (ahora guarda el grafo en el
-  JSON) para poder publicarlo como gist.
+  JSON) para poder publicarlo como gist. Grilla completa (108 puntos, `F/pred ≈ cte`);
+  repesca de certificación en curso.
+- **Noche (re-derivación en frío, la regla pagó)**: Lema E resiste; **Lema S2 REFUTADO con
+  certificado** (`C₅/y=4`: LHS=1 vs RHS=0; toda cota "producto de sesgos por paso" es falsa
+  — `R2_S2_refutacion_2026-08-08.md`) y **Lema W1 probado** (átomo `w=1` del slice,
+  Krawtchouk + Cauchy, `κ(η) = log₂ 1/(1−2η)`, verificado 0/560 —
+  `R2_w1_slice_2026-08-08.md`). R2 queda obligado a la ruta algebraica (motor Gauss-rango),
+  su cuello de botella único. El objetivo sigue vivo medido (`G(m,½)`: sesgo ≈ 0; `K_m`:
+  ±1 = caso A1).
 
 ## 5. Plan vigente — decisión del 2026-08-05
 

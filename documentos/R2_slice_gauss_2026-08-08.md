@@ -70,8 +70,8 @@ Reducción a paridad 1-dim + umbral m/(ηy)        CAÍDA     dependía de S2 co
 Marginalización de frecuencias localizadas       ESQUEMA   (S∩A₁ = ∅ whp; formalizar)
 Correlación estructural ⟹ rango/gemelos ⟹ A1     ESQUEMA   (motor Gauss-rango + Lema 7.2)
                                                           — ahora la RUTA ÚNICA
-Contabilidad por coordenada ((1−2η)^{yw})        HEURÍSTICA caso w=1 elemental (en pie, no
-                                                          usaba S2); el resto sin paraguas
+Contabilidad por coordenada ((1−2η)^{yw})        HEURÍSTICA caso w=1 PROBADO (Lema W1,
+                                                          R2_w1_slice); el resto sin paraguas
 Ensamblaje ⟹ M2-min (hosts sin gemelos)          ABIERTO   la redacción con cuantificadores
 ```
 

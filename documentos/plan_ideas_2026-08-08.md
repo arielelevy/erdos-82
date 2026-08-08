@@ -12,6 +12,38 @@ Etiquetas de costo: **[T]** teoría pura, ya · **[CL]** cómputo local barato, 
 
 ---
 
+## ► Estado de las ideas — actualizado 2026-08-08 (noche)
+
+```
+N1  (A_ε explícita)                HECHA     probada: A_ε = √(2e/ε) (N1_ventana_angosta);
+                                             alimenta la Ruta B de la consolidación
+N2  (teorema condicional H-typ)    EN PIE    pendiente de formalizar; orden 4 de la
+                                             consolidación §5
+N3  (construcciones no-graphon)    EN PIE    [CL] cola de cómputo, tras N10
+N4  (evicción + Lema E)            HECHA     N4_eviccion_autocota; el Lema E además
+                                             RE-DERIVADO EN FRÍO ✓ (R2_S2_refutacion §1)
+N5  (casi-módulo ⟹ blow-ups)       RESERVA   N4 supersedió al Caso B como obstáculo
+N6  (recursión por potencial)      RESERVA   ídem N5
+N7  (modular ⟹ no-degeneración)    ABSORBIDA vive dentro de R2 como motor Gauss-rango;
+                                             tras la refutación de S2 es LA ruta única
+                                             de la pieza central (ver abajo)
+N8  (EQ por emparejamiento)        RESERVA   sin cambios
+N9  (T2 pelado dirigido)           EN PIE    [CL] cola de cómputo
+N10 (minar certificados duales)    EN PIE    [CL] primera de la cola; la repesca está
+                                             terminando (2026-08-08 ~18:30)
+```
+
+**Lo que cambió esta noche (línea R2 / M2-min)**: la re-derivación en frío prescrita
+refutó el **Lema S2** con certificado (`C₅/y=4`; `R2_S2_refutacion_2026-08-08.md`) — toda
+cota "producto de sesgos por paso" es falsa. En la misma pasada quedó **probado el átomo
+`w = 1`** (Lema W1, Krawtchouk + Cauchy, `R2_w1_slice_2026-08-08.md`, verificado 0/560).
+Neto: el objetivo de R2 sigue vivo (medido), y el cuello de botella único es el **sesgo
+cuadrático vía Gauss-rango** — es decir, N7 pasa de "apuesta de la semana" a **el frente
+central obligado**. ⚠ Pendiente de la regla de re-derivación: la **identidad del flujo**
+(consolidación §5, regla para mañana) aún no se re-derivó en frío.
+
+---
+
 ## A. `(BOOT′)` — prioridad 1 (el blanco con margen medido)
 
 ### N1. `A_ε` explícita: re-optimizar el funcional del paper bajo ventana angosta **[T]** ★★★

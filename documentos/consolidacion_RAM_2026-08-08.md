@@ -107,3 +107,13 @@ mecanismo conocido que sube más allá.
 Lema E y la identidad del flujo (dos líneas cada uno; la disciplina importa más que el
 riesgo). Este documento reemplaza a las cinco notas como **entrada de la línea (RAM)**;
 las notas quedan como respaldo con las pruebas en detalle.
+
+> **► Actualización 2026-08-08 (noche) — la regla pagó.** Re-derivación en frío hecha:
+> **Lema E resiste** (nota de borde en `ζ = ½`, cosmética); el **Lema S2 de R2 quedó
+> REFUTADO con certificado** (`C₅/y=4`, LHS = 1 vs RHS = 0; `R2_S2_refutacion_2026-08-08.md`)
+> — el ensamblaje de R2 se iba a apoyar en una desigualdad falsa. En la misma pasada quedó
+> **probado el átomo `w = 1`** (Lema W1, Krawtchouk + Cauchy, `R2_w1_slice_2026-08-08.md`,
+> 0/560 violaciones). Estado neto de la pieza 9 (M2-min): el objetivo sigue vivo (medido:
+> sesgo ≈ 0 en `G(m,½)`, `±1` en `K_m` = caso A1), y dentro de R2 la ruta única es el
+> **motor Gauss-rango** (sesgo cuadrático vía rango F₂ + gemelos). ⚠ La **identidad del
+> flujo** (pieza 7) aún no se re-derivó en frío: hacerlo antes de usarla en M1.

@@ -57,9 +57,16 @@ de R2 sigue vivo medido (`G(m,½)`: sesgo ≈ 0 en `y ≪ m`; `K_m`: ±1 = caso 
 flujo re-derivada: resiste** — regla completada (E ✓, S2 ✗, flujo ✓); dos costuras de
 cuantificadores para M1 (por-par vs agregado, medida 5–31 %; no-foso = M2)
 (`documentos/RAM_flujo_rederivacion_2026-08-08.md`).
-**Mañana (2026-08-09)**: el cuello de botella único — sesgo cuadrático
-`|E[(−1)^{Q_B(S)}]|` en el slice vía **motor Gauss-rango** (rango F₂ + gemelos).
-Entrada: `R2_gauss_rango_2026-08-08.md` y `R2_w1_slice_2026-08-08.md` §5.
+**Gauss-rango ABIERTO la misma noche, dos resultados**
+(`documentos/R2_G1_dicotomia_slice_2026-08-08.md`): **Lema G1 probado** — primera cota
+rigurosa del sesgo cuadrático en el slice, `|E|² ≤ 1/m + media de W1 sobre pares de
+filas`, con dicotomía cuantificada y transitiva (G1′); y el eslabón
+"gemelos-entre-clases ⟹ A1 ⟹ F lineal" **refutado con certificado** (bloque `K_{A₀,Y}` +
+aleatorio en clases: sesgo +0.50 constante, `F = 10,10,11` certificado a `m=24`).
+**Mañana (2026-08-09)**: la reparación (R-mod) — probar que las frecuencias malas de un
+host sin gemelos forman un coset chico (herramienta: transitividad `D_vw = D_uvΔD_uw`) y
+que entran al conteo ventana-1 como factor constante, calco del término de paridad de
+`(*)`. Entrada: `R2_G1_dicotomia_slice_2026-08-08.md` §3.
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso
 desacoplado PID 73380, log en `resultados_funsearch/repesca.log`) → al terminar, publicar

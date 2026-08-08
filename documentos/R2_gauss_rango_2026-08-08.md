@@ -28,6 +28,13 @@ bipartición `{a_v = 0} ⊔ {a_v = 1}`. Sobre `x` **uniforme** en `F₂^m`, la s
 
 > **concentración ⟺ rango F₂ chico ⟺ pocas filas distintas del bloque ⟺ clases grandes
 > de gemelos-entre-clases ⟹ Lema A1 ⟹ `F` lineal.**
+>
+> ⚠ **El último eslabón quedó REFUTADO con certificado (2026-08-08 noche)**: A1 exige
+> gemelos de fila **completa** y los de entre-clases no lo son. Contraejemplo: bloque
+> `K_{A₀,Y}` + `G(·,½)` dentro de clases ⟹ sesgo `+0.50` constante con `F = 10,10,11`
+> **certificado** a `m=24` (escala Ramsey). La reparación: las frecuencias degeneradas se
+> absorben en el conteo como la paridad (factor constante), no vía F. Ver
+> **`R2_G1_dicotomia_slice_2026-08-08.md`** — que además prueba el lado spread (Lema G1).
 
 La cadena "degeneración ⟹ estructura ⟹ A1" **existe entera para `q = 2`, uniforme**. Y la
 semilla es el **Lema 7.2 del proyecto** ("rango vía sumas de Gauss F₂", probado para

@@ -55,6 +55,8 @@ def main():
     ap.add_argument("--ilp-time", type=float, default=300.0)
     ap.add_argument("--presupuesto", type=float, default=3600.0)
     ap.add_argument("--out", default="resultados_funsearch/transicion_heterogeneidad.json")
+    ap.add_argument("--workers", type=int, default=2,
+                    help="hilos de CP-SAT por punto (paraleliza solo)")
     args = ap.parse_args()
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     prng = random.Random(args.seed)
@@ -67,12 +69,22 @@ def main():
                 adj, a = grafo_tipos(m, h, prng)
                 degs = [adj[v].bit_count() for v in range(m)]
                 t0 = time.time()
-                F, cert, dg = certified_F(adj, m, None, args.ilp_time, args.presupuesto)
+                F, cert, dg = certified_F(adj, m, None, args.ilp_time, args.presupuesto,
+                                          workers=args.workers)
                 p23 = m ** (2 / 3)
                 psq = math.sqrt(m / h) if h > 0 else float("inf")
                 pred = min(p23, psq)
+                # el grafo, auto-contenido: bit k del entero = par k-esimo (i<j, row-major)
+                cod = 0
+                k = 0
+                for i in range(m):
+                    for j in range(i + 1, m):
+                        if (adj[i] >> j) & 1:
+                            cod |= 1 << k
+                        k += 1
                 rec = {"m": m, "h": h, "muestra": s, "F": F, "certificado": bool(cert),
-                       "grado_testigo": dg, "m23": round(p23, 2),
+                       "grado_testigo": dg, "grafo_hex": hex(cod),
+                       "m23": round(p23, 2),
                        "sqrt_m_sobre_h": None if h == 0 else round(psq, 2),
                        "prediccion": round(pred, 2), "F_sobre_pred": round(F / pred, 3),
                        "spread_grados": max(degs) - min(degs),

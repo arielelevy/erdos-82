@@ -1,0 +1,13 @@
+[
+ {
+  "archivo": "boot64_d29_s2.json",
+  "m": 64,
+  "d": 29,
+  "F_previo": 20,
+  "F": 24,
+  "certificado": false,
+  "grado_testigo": 11,
+  "F_sobre_m23": 1.5,
+  "segundos": 19463.8
+ }
+]

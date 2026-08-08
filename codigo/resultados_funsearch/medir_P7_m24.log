@@ -1,0 +1,4 @@
+{'grafo': 'cert_m24_F12_0', 'm': 24, 'y': 12, 't': 4, 'r': 4, 'tasa_ronda1': 0.7039, 'suma_R': 2475, 'E_R_dado_ronda1': 0.004781, 'N_r_implicado': 5.0, 'R_regular_interno': 386, 'R_monocromatico': 71}
+   identidad: implicado 5.0 vs exacto 5  -> OK
+{'grafo': 'cert_m24_F12_1', 'm': 24, 'y': 12, 't': 4, 'r': 4, 'tasa_ronda1': 0.6772, 'suma_R': 6930, 'E_R_dado_ronda1': 0.013913, 'N_r_implicado': 14.0, 'R_regular_interno': 1141, 'R_monocromatico': 172}
+   identidad: implicado 14.0 vs exacto 14  -> OK

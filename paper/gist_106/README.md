@@ -1,0 +1,80 @@
+# Certified values of `F` for type-based random graphs, and the parameter-free prediction
+
+Companion data and code for *Sharp asymptotics for regular induced subgraphs of type-based
+random graphs* (A. E. Levy). Everything here is **self-contained and independently
+re-verifiable**: the graphs are stored explicitly, so nothing depends on reproducing a
+random-number stream.
+
+## What is being tested
+
+For `G` a graph, `F(G)` is the largest order of a **regular induced** subgraph. The type-based
+model `G(m, h)`: types `a_i` iid uniform on `[½−h, ½+h]`, edge `ij` present with probability
+`(a_i + a_j)/2`. `h = 0` is `G(m, ½)`; large `h` is the Dyson–McKay regime.
+
+The mechanism behind the matching lower bound predicts, with **no free parameter**,
+
+```
+F(m, h)  ≍  min( m^{2/3},  sqrt(m/h) ),        the two branches crossing at h = m^{-1/3}
+```
+
+the first branch being entropy-limited (Krivelevich–Sudakov–Wormald) and the second
+drift-limited. The test is whether the ratio `F / prediction` stays flat **across the change of
+binding branch** — which is what a correct parameter-free prediction must do, and what a fitted
+one need not.
+
+## Files
+
+| file | contents |
+|---|---|
+| `transicion_heterogeneidad.json` | one record per measurement: `m`, `h`, sample index, `F`, whether `F` is **certified**, the witness degree, the prediction, the ratio, the induced-degree spread, seconds, and **`grafo_hex`** — the graph itself (bit `k` of the integer is the `k`-th pair `(i<j)` in row-major order) |
+| `transicion_heterogeneidad.py` | generator: builds the grid and decides `F` with CP-SAT |
+| `verificar_106.py` | **independent verifier**: rebuilds each graph from `grafo_hex` and re-decides `F` in both directions |
+| `exact_F_cpsat.py` | the exact-`F` routine (OR-Tools CP-SAT), validated 10/10 against Gurobi and HiGHS |
+
+## How `F` is decided, and what "certified" means
+
+`F` is not obtained by maximising. The question asked of the solver is the threshold form
+*"is there an induced `d`-regular subgraph of order at least `k`?"* (`Σx ≥ k`, with
+`x_v = 1 ⟹ Σ_{u∼v} x_u = d` as an enforced constraint). Then:
+
+- a returned witness is **verified by hand** (all induced degrees equal, by popcount) and gives
+  a proved **lower** bound;
+- `INFEASIBLE` for **every** degree `d` at `k = F+1` gives a proved **upper** bound;
+- a **timeout proves nothing** and is reported as undecided — such points are excluded from the
+  comparison rather than read as "no such set exists".
+
+A record is `certificado: true` only when both directions closed. This asymmetry matters: a
+weak lower bound looks exactly like a small `F`, and at larger `m` the weakness grows, so a
+saturated search imitates a decay. (In this project that artefact was diagnosed three times.)
+
+## Reproducing
+
+```bash
+pip install ortools
+
+# verify the published values from the stored graphs (recommended)
+python verificar_106.py transicion_heterogeneidad.json --ilp-time 120
+
+# or regenerate the grid from scratch (deterministic given the seed)
+python transicion_heterogeneidad.py --ms 28,32,36,40,44,48 \
+    --hs 0,0.05,0.12,0.20,0.30,0.40 --muestras 3 --seed 82 \
+    --ilp-time 90 --presupuesto 600 --workers 14
+```
+
+The verifier re-derives a witness at `k = F`, checks it without the solver, and re-proves
+infeasibility at `k = F+1` for every degree. It prints `OK` per point only when both hold.
+
+## Note on provenance
+
+The dataset behind the figure and table of the paper was regenerated with the script and seed
+above; the graphs are now stored in the JSON so that the values can be checked without
+re-running any random generator. The regenerated grid reproduces the reported behaviour — the
+ratio stays flat across the crossover — with cell means differing from the published table by
+about `1/prediction ≈ 0.1`, which is the granularity of an integer-valued `F` over three
+samples per cell.
+
+## AI assistance
+
+The analysis and the numerical work were developed with substantial assistance from Claude
+(Anthropic). Every derivation was checked by hand and against exact computation; the point of
+publishing the graphs and the verifier is that no step here needs to be taken on trust.

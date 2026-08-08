@@ -580,6 +580,21 @@ lejos de lo computable, pero con el signo correcto. Lo que decide es si ese coci
 o decae hacia `4.26·m^{-1/6}`.
 Instrumento: `spread1_scaling.py` (dirección barata, cotas inferiores verificadas, llega a `m=128`).
 
+> ★ **Recalibración 2026-08-08 — el Teorema A abarata `(BOOT′)`.** La forma suficiente usaba
+> la constante de Dyson–McKay (4.257). Con el paper enviado (`f(m) ≤ (√(2e)+o(1))√m`,
+> arXiv `submit/7926821`), **alcanza cualquier constante `> √(2e) = 2.3316`**:
+>
+> > **(BOOT′ v2)** Todo grafo `(1+ε)`-casi-regular de orden `m` cumple `F(H) ≥ 2.34·√m`.
+>
+> Consecuencias: (i) el umbral empírico `1.4·m^{1/6} > A` pasa de `m ≈ 790` a **`m ≈ 34`** —
+> dentro del rango ya medido: `m=48`: min denso `≥ 22` vs objetivo `16.2` ✓; `m=64`: `≥ 20`
+> vs `18.7` ✓. (ii) La advertencia "`F/√m` no informa" **caduca**: `2.34√m ≤ 0.4m` desde
+> `m ≈ 34`, la comparación es estructuralmente posible ahora. (iii) La repesca de certificar
+> el `≥ 20` de `m=64` sube de valor: es un punto **en la región viva** del nuevo umbral.
+> ⚠ Sin inflar: muestras que cumplen no prueban el ∀ de la clase — sólo dejan de refutar, y
+> con margen. McKay confirmó por mail (2026-08-08) que su v2 llega a `2.424√n`: nuestro techo
+> `√(2e)` sigue siendo el mejor y el Teorema B acota su ruta.
+
 ### Orden de trabajo
 
 1. **Cerrar la serie `F/m^{2/3}`** hasta `m = 128` *(en curso)*, tomando siempre el **mínimo sobre

@@ -25,6 +25,7 @@ Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de est
 | **★ el conteo de conjuntos regulares lo gobierna un determinante de codegrees** | `log N_y ≈ log C(m,y) − (y−1)/2·log(2π(σ²−ρ)) − ½log y + [y par]·log 2`, con `ρ ≈ q(1−q)·codeg`. Contra conteo **exhaustivo**: sd del desvío `0.510 → 0.160` y **desaparece la deriva**. El término de paridad sale de que `Σ deg_S(v) = 2e(G[S])` es par (subretículo de índice 2): razón par/impar = 2 exacta, medida `1.043 × log 2`. §15.4bis |
 | **★ los testigos regulares máximos son genéricos** | `d_reg/d_host = 0.517` y `d_reg ≈ d·\|S\|/m` (grado **medio**, no extremo); `dist(S)/dist(host) = 1.015`. Mata la ruta algorítmica y **desactiva la interpretación del `0.5`** heredada de la familia H. §15.4bis |
 | **`(BOOT′)` confirmada: la serie `F/m^{2/3}` no decae** | el aparente 1.00 en `m=64` era **artefacto de búsqueda saturada**; con presupuesto real el mínimo denso da `F = 20`, no 16. Serie **1.25–1.53** de `m=20` a `m=64`. §15.3 |
+| **★ la cadena (RAM) medida de punta a punta** (2026-08-08) | clausura del steering **vacía** en instancias reales (0 vértices pobres en 57 grafos certificados, `γ_min = 0.903`); steering por 1-swaps **99–100 % de éxito en 2–4 pasos** bajo el umbral (`c ≤ 1`), colapso a **0–4 %** en `c ≈ 1.9` — el teorema de umbral confirmado **en la dinámica**, y la paridad como única degeneración (visible como modo de falla del potencial ingenuo). Teoría: dicotomía por pobreza (Lema P + Caso A cierran; queda el Caso B adversarial). `documentos/RAM_clausura_dicotomia_2026-08-08.md` |
 
 **Reducciones probadas**
 
@@ -616,12 +617,30 @@ Plan detallado y reglas de evidencia:
 
 </details>
 
-### 15. Estado y plan vigente — 2026-08-07
+### 15. Estado y plan vigente — 2026-08-08
 
 Detalle operativo día a día: `MAPA.md` (§4septies para la sesión 2026-08-06/07) y el
 "Retomar acá" de `CLAUDE.md`. Acá va sólo el estado actual.
 
 #### 15.1 Contribución pública
+
+**★ Paper enviado a arXiv (2026-08-08)**: *Sharp asymptotics for regular induced subgraphs
+of type-based random graphs* — `submit/7926821`, `math.CO` + cross-list `math.PR`, licencia
+default de arXiv, endorsement de Brendan McKay. Número público pendiente del anuncio
+(lunes 2026-08-11 ~20:00 ET). Contenido: Teorema A (`f(n) ≤ (√(2e)+o(1))√n = 2.3316…√n`,
+45 % de mejora sobre Dyson–McKay), Teorema B (toda la familia por tipos cumple
+`F ≥ (√(2e)−o(1))√n` c.a.s.) y Corolario C (`√(2e)` es óptima para la familia: cualquier
+mejora ulterior debe salir de las construcciones por tipos). Declaración de uso de IA en
+los agradecimientos. Paquete y checklist: `paper/arxiv/`.
+
+**Contexto de prioridad**: McKay confirmó por mail (2026-08-08) que Dyson–McKay preparan
+una v2 con `f(n) ≤ 2.424√n` — hicieron "los mismos dos cambios, por la misma razón", pero
+`2.424 > √(2e)`: nuestro valor sigue siendo el mejor, y el Teorema B les pone el techo.
+El timestamp del envío asegura la prioridad. McKay cargó él mismo el endorsement.
+
+**Dataset de los 106 certificados**: en regeneración con `transicion_heterogeneidad.py
+--seed 82` (ahora guarda cada grafo en el JSON, campo `grafo_hex`); se publica como gist con
+README, verificador independiente (`verificar_106.py`) y el solver. Paquete: `paper/gist_106/`.
 
 **Comentario publicado en [erdosproblems.com/82](https://www.erdosproblems.com/82)**
 (07-ago-2026), respondiendo el pedido de Brendan McKay de un test rápido de extensión por
@@ -639,10 +658,11 @@ un vértice:
 
 #### 15.2 Los dos teoremas en construcción
 
-**(a) La constante exacta de la familia por tipos.** Dos enunciados, una sola cuenta leída
-en las dos direcciones:
+**(a) La constante exacta de la familia por tipos — ★ ESCRITO Y ENVIADO A ARXIV
+(2026-08-08, ver §15.1).** Dos enunciados, una sola cuenta leída en las dos direcciones:
 
-> **A (superior)**: `f(n) ≤ (√(2e)+o(1))·√n ≈ 2.34·√n` (hoy publican 4.257).
+> **A (superior)**: `f(n) ≤ (√(2e)+o(1))·√n ≈ 2.34·√n` (DM publican 4.257; su v2 en
+> preparación llega a 2.424).
 > **B (inferior, misma constante)**: todo modelo tipo graphon cumple
 > `F ≥ (√(2e)−o(1))·√n` c.a.s. ⟹ **`√(2e)` es óptima para toda la familia**; bajar de
 > ahí exige salir de los graphon.
@@ -662,7 +682,8 @@ Prop 3.6 (outliers) resuelta con `δ = (log k)^{−1/2}`; Prop 4.2 (segundo mome
 **probada** vía Efron–Stein + ultra-log-concavidad, **sin CLT local**. Dependencias
 externas verificadas rango por rango (McKay–Wormald 1991 para `d = o(√k)`,
 Liebenau–Wormald 2024 para el medio, McKay–Wormald 1990 para denso) — ⚠ citar sólo a
-Liebenau–Wormald dejaría un hueco en `c₄log k ≤ d ≤ √k`. Falta: escribirlo en LaTeX.
+Liebenau–Wormald dejaría un hueco en `c₄log k ≤ d ≤ √k`. **Escrito (9 páginas, 1 figura),
+compilado limpio y enviado**: `paper/arxiv/erdos82_arxiv.tar.gz`.
 Vías evaluadas y **cerradas**: mejora puntual-en-y (tope 4.2494) y factor de gran desvío
 de `ā` (sólo polinomial). Detalle: `documentos/paper_type_based_formal_EN.md`.
 
@@ -711,6 +732,14 @@ se toca con la cota de DM. Detalle: `documentos/teorema_pendiente_2026-08-07.md`
 - La escalera de ventanas (medida, certificada a escala): targets con ≥ 2 valores dan
   tamaño lineal (ventana 1: `0.55m` en `G(36,1/2)`, `0.57m` en `G(44,1/4)`); la ventana 0
   colapsa. **Toda la dureza de #82 es el último escalón de ventana.**
+- **★ Recalibración 2026-08-08 — el Teorema A abarata `(BOOT′)`**: con
+  `f(m) ≤ (√(2e)+o(1))√m` propio, la forma suficiente pasa a **`F ≥ 2.34·√m`** (cualquier
+  constante `> √(2e) = 2.3316`, antes 4.26). El umbral empírico `1.4·m^{1/6} > A` baja de
+  `m ≈ 790` a **`m ≈ 34`** — región ya medida: `m=48` min denso `≥ 22` vs objetivo 16.2 ✓;
+  `m=64` `≥ 20` vs 18.7 ✓. La advertencia "`F/√m` no informa" caduca desde `m ≈ 34`, y la
+  repesca de certificar el `≥ 20` de `m=64` sube de valor (punto en la región viva).
+  ⚠ Muestras que cumplen no prueban el ∀ de la clase — sólo dejan de refutar, con margen.
+  Detalle: `MAPA.md` §5.
 
 #### 15.4 Infraestructura vigente
 

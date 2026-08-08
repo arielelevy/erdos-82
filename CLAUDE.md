@@ -8,8 +8,10 @@
 >   demostraciones consolidadas (trece notas en una).
 > - **Plan operativo**: `documentos/plan_iteraciones_2026-08-07.md` (27 propuestas con
 >   criterio de corte + 10 iteraciones).
-> - Paper (terminado, enviado a McKay, pendiente de arXiv): `paper/arxiv/`, checklist en
->   `ENVIO_arxiv.md`.
+> - Paper: **enviado a arXiv el 2026-08-08** (`submit/7926821`, pendiente de anuncio;
+>   endorsement de McKay). McKay avisó por mail que Dyson–McKay preparan v2 con `2.424√n`
+>   (peor que nuestro `√(2e) = 2.3316`): el timestamp ya está asegurado. `paper/arxiv/`,
+>   checklist post-envío en `ENVIO_arxiv.md`.
 > - Techo de la ruta modular, `ρ(n)`: `documentos/reformulacion_rho_2026-08-04.md`.
 > - Las 13+2 herramientas descartadas: `documentos/nota_structural_intractability_draft_v0.md`
 >   y `sintesis_RAM` §7.

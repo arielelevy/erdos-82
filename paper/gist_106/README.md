@@ -1,9 +1,34 @@
 # Certified values of `F` for type-based random graphs, and the parameter-free prediction
 
 Companion data and code for *Sharp asymptotics for regular induced subgraphs of type-based
-random graphs* (A. E. Levy). Everything here is **self-contained and independently
+random graphs* (A. E. Levy, submitted to arXiv on 2026-08-08, math.CO / math.PR; number to be
+added on announcement). Everything here is **self-contained and independently
 re-verifiable**: the graphs are stored explicitly, so nothing depends on reproducing a
 random-number stream.
+
+## Background: the problem of Erdős, Fajtlowicz and Staton
+
+For a graph `G`, `F(G)` is the largest order of a regular **induced** subgraph, and
+`f(n) = min{F(G) : |V(G)| = n}`. Erdős–Fajtlowicz–Staton (~1980) asked whether
+`f(n)/log n → ∞` — [problem #82 at erdosproblems.com](https://www.erdosproblems.com/82).
+Ramsey gives `f(n) ≥ (½+o(1))log₂ n`; every improvement of the **upper** bound has come from
+a type-based random model: Bollobás `O(√(n log n))`, Alon–Krivelevich–Sudakov
+`O(√n log^{3/4} n)` ([arXiv:0710.2106](https://arxiv.org/abs/0710.2106)), and Dyson–McKay
+`√(163n/9) = 4.2557√n` ([arXiv:2604.08215](https://arxiv.org/abs/2604.08215)).
+
+## What the paper proves
+
+| | statement |
+|---|---|
+| **Theorem A** | `f(n) ≤ (√(2e)+o(1))·√n = 2.3316…√n` — a 45 % improvement over Dyson–McKay |
+| **Theorem B** | **every** type-based model satisfies `F(G) ≥ (√(2e)−o(1))·√n` a.a.s. |
+| **Corollary C** | `√(2e)` is **optimal for the entire type-based family**: any further improvement on the upper bound for `f` — in particular any counterexample to the conjecture — must come from a construction that is not type-based |
+
+The mechanism: at the scale that dominates the integral (`s² = Θ(1)`) the relevant curvature
+is the **local** one, `1/(2λ(1−λ))`, not the uniform one; it enters through the exact
+quadratic form integrated by determinant. Theorems A and B reach the same constant by
+independent derivations — that agreement is the paper's internal control, and this dataset is
+its experimental one.
 
 ## What is being tested
 

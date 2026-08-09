@@ -58,6 +58,13 @@ Con `k = y`, Markov:
 > para `m ≥ C'·B_spec·y⁵` y `θ_j ≤ m^{−j/4}` — o sea, **la forma-cola de (H_w) que Ψ
 > necesita se deduce; ya no es hipótesis**. La redacción con constantes (multiplicidades
 > del emparejamiento, productos centrados) es plantilla estándar de momentos.
+>
+> ⚠ **Corregido en la redacción (2026-08-09, `Hcola_momentos_2026-08-09.md`)**: (i) las
+> colas necesarias son **polinomiales** (`2^y = m^c`), no exponenciales — Chebyshev con
+> el colapso §1 alcanza en los extremos; (ii) `B_spec` **se retira** del enunciado (el
+> bound crudo basta); (iii) (H̄) **se debilita a orden constante** `j ≤ O(1/cκ̃)` — el
+> rango `j ≤ 6` ya medido cubre lo necesario; (iv) el régimen medio NO es plantilla:
+> es un **bootstrap convergente en O(1) rondas**, inducción por escribir.
 
 ## 3. (H̄) — la hipótesis única que queda — **Hipótesis, medida en j ≤ 6**
 

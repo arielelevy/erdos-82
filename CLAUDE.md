@@ -115,11 +115,17 @@ gap de gemelos); la **cola** `δ_w ≪ 2^{−y}` sale por momentos `2k = 2y` con
 `B_spec` (tercera aparición del parámetro) módulo **UNA** hipótesis limpia:
 **(H̄)** — fracción de XOR-módulos de orden `j ≤ 2y` acotada `≤ m^{−j/4}` (medida ≈ 0 en
 hosts reales a `j ≤ 6`; prueba candidata = no-step/P27b, tipo Frieze–Kannan).
-**Hoy (2026-08-09)**: (i) M1 (bulk gaussiano, calco Prop 4.2, con las bandas del flujo;
-incluye formalizar S1 ⟸ B_spec y la redacción de los momentos de H-cola); (ii) (H̄) vía
-no-step — el único enunciado no-plantilla que queda; (iii) banda rala; (iv) al liberar
-máquina: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82, README §15.1,
-respuesta a McKay (borrador aprobado).
+**H-cola redactada en parte (2026-08-09, `Hcola_momentos_2026-08-09.md`) — dos
+simplificaciones y una corrección**: (i) las colas necesarias son **polinomiales**
+(`2^y = m^c`) — Chebyshev + colapso alcanzan en los extremos; (ii) **side-swap**
+(condicionar el lado grande `w* ≥ y/2`); (iii) `B_spec` fuera de H-cola; (iv) **(H̄)
+debilitada a orden constante** `j ≤ O(1/cκ̃)` — el rango `j ≤ 6` ya medido la cubre.
+⚠ Corrección: el régimen medio es un **bootstrap convergente en O(1) rondas** (inducción
+real por escribir), no plantilla — el "estándar" de anoche era optimista en precio.
+**Hoy (2026-08-09)**: (i) el bootstrap del régimen medio (la inducción de H-cola);
+(ii) M1 (bulk gaussiano + S1 ⟸ B_spec); (iii) (H̄) vía no-step; (iv) banda rala;
+(v) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
+README §15.1, respuesta a McKay (borrador aprobado).
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso
 desacoplado PID 73380, log en `resultados_funsearch/repesca.log`) → al terminar, publicar

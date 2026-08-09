@@ -84,10 +84,16 @@ converger bajo la jerarquía **(H_w)** de gaps de gemelos generalizados (`w=1` =
 normalización, `w=2` = gap de gemelos, `w≥3` = XOR-módulos, nueva). Medido con criterio
 prefijado: **6/6 CUMPLE** — minimizadores certificados `Ψ = 2.00–2.06`, contraejemplo
 `2.997` vs 3.0 predicho, y (H_w) de hosts reales **en el piso de fluctuación** `√(2/πm)`.
-**Mañana (2026-08-09)**: (i) capas mod-q, `q > 2` (mismo esquema: caracteres `Z_q` +
-W1-q); (ii) ensamblaje capa mod-2 ⟹ cocientes ventana-1 (el bookkeeping final de
-M2-min); (iii) probar (H_w) desde hipótesis del host o encapsular sus fallas en la rama
-XOR-módulos ⟹ A1/N5.
+**Capas q>2 hechas la misma noche** (`documentos/R2_capas_q_2026-08-08.md`): **W1-q
+probado** (dos regímenes, Cauchy 2º orden; parámetro = Fourier del histograma `ĝ_k`;
+`q=3` regala `ĝ₂ = conj ĝ₁`; `q=4` paga la sombra de paridad en nivel 2 y `λ₄ = 0.707`
+lento). ⚠ **Ψ-q a `y=6` FALLA prefijada** — autopsia: baseline finito mal calibrado
+(indep exacto da 1.555, no 1) + `q=4` dominado por átomos casi-regulares; el mecanismo
+intacto: **(H_w, q=3) clava `√(λ₃^{2w}+piso²)` a 2–3 decimales sin parámetros** y la capa
+2 era especial (`λ₂ = 0` exacto). El mapa gráfico del camino: **README §15.4ter**.
+**Mañana (2026-08-09)**: (i) ensamblaje capa mod-2 ⟹ cocientes ventana-1 (bookkeeping
+final de M2-min, q chico primo primero, q=4 recursa a capa 2); (ii) (H_w) desde hipótesis
+del host o rama XOR-módulos ⟹ A1/N5; (iii) M1 con las bandas del flujo.
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso
 desacoplado PID 73380, log en `resultados_funsearch/repesca.log`) → al terminar, publicar

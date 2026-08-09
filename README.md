@@ -843,6 +843,56 @@ exponencial que fija la constante `√(2e)`.
 inferior de `f` que no es la de Ramsey con otra constante. Documento de entrada:
 `documentos/consolidacion_RAM_2026-08-08.md` (la cadena completa con cuantificadores).
 
+**El mapa, y dónde estamos** (estado al cierre del 2026-08-08):
+
+```
+ERDŐS #82 :  f(n)/log n → ∞
+│
+├─■ RUTA B — condicional, de un saque:  (H-typ) ⟹ f ≥ n^δ ⟹ #82
+│  │
+│  ├── ✔  N1: A_ε = √(2e/ε) explícita (el costo de la ventana angosta, probado)
+│  ├── ☐  N2: formalizar el teorema condicional (corto, publicable)
+│  └── ☐  N3: construcciones no-graphon (refutar o dar evidencia)  [cómputo local]
+│
+└─■ RUTA A — incondicional, por etapas   ★ LA CAMPAÑA ACTUAL
+   │
+   │   etapa 1:  (RAM)  f ≥ (½+δ)·log₂ n      ← primera cota NO heredada de Ramsey
+   │   etapa 2:  M2-min = caso base de T1-débil (escalera de ventanas)
+   │   etapa 3:  T1-débil + T2  =  #82
+   │
+   └─ LA CADENA (RAM) — pieza por pieza:
+      │
+      ├── ✔   normalización AKS (WLOG casi-regular y denso)
+      ├── ✔✔  umbral de 1-swaps + álgebra del move-set (paridad = única degeneración)
+      ├── ✔   Teorema T v2:  F ≥ ηm (gemelos, A1)  ∨  E[#swaps] = Ω(y²)
+      ├── ✔   Lemas P / E / E1 — clausura por conteo   (re-derivado en frío ✔)
+      ├── ✔✔  steering = b-matching  (medido: 99–100 % de éxito, 2–4 pasos)
+      ├── ✔   identidad del flujo — switching estático (re-derivada ✔; 2 costuras → M1)
+      │
+      ├── ☐   M1: momentos condicionados por nivel  (técnico; plantilla Prop 4.2)
+      ├── ☐   banda rala  m/log²m < d < η₁m  (aislada, presumiblemente fácil)
+      │
+      └── ◐   M2-min — EL NÚCLEO        ◄────────────  ACÁ ESTAMOS
+          │        (se ataca vía R2; todo lo de abajo se construyó el 2026-08-08)
+          │
+          ├── ✘  Lema S2 (supermartingala)          REFUTADO con certificado (C₅/y=4)
+          ├── ✔  Lema W1 — átomo w=1 (Krawtchouk)   probado, verificado 0/560
+          ├── ✔  Lema G1 — lado spread              probado, verificado 0/9
+          ├── ✘  «entre-clases ⟹ A1 ⟹ F lineal»     REFUTADO (F = 10 certificado)
+          ├── ✔  Lema R1 — malas = bola de norma;   probado, exacto
+          │          el centro de la bola es la paridad
+          ├── ✔  Mod-2 — modulación aditiva          probado + medido clavado (±0.1)
+          ├── ✔  Teorema Ψ — capa mod-2 converge     condicional a (H_w); medido 6/6
+          ├── ✔  W1-q — capas q>2, dos regímenes     probado; (H_w,q=3) clava la
+          │          cuadratura √(λ²ʷ+piso²) a 2–3 decimales (Ψ-q a y=6: FALLA
+          │          prefijada; autopsia = baseline finito, escala y no mecanismo)
+          │
+          ├── ☐  (H_w) — jerarquía XOR-módulos: hipótesis de host o rama A1/N5
+          └── ☐  ensamblaje ⟹ cocientes ventana-1 (el bookkeeping final de M2-min)
+
+✔ probado · ✔✔ probado y medido · ◐ en curso · ☐ abierto · ✘ refutado (y reemplazado)
+```
+
 **Probado + medido en la cadena**: el **teorema de umbral** de los 1-swaps
 (`#swaps ≈ y²m^{1−c}`, umbral en `c = 1`; confirmado estático y dinámico — colapso del
 steering 0–4 % en `c ≈ 1.9`, éxito 99–100 % en `c ≤ 1`); el álgebra del move-set (los

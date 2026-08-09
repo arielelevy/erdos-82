@@ -128,10 +128,17 @@ exacta (`yd/m ≥ ln y/2`, la cadena corre igual); ⚠ **rendija Poisson nueva**
 (`m/y < d < m·ln y/(2y)`, ancho loglog): presupuesto sobrado (`y·ln y` vs `1.26y²`),
 falta el CLT local en régimen Poisson — tercera parametrización de lo ya construido.
 Tricotomía → **cuatricotomía**.
-**Hoy (2026-08-09)**: (i) el bootstrap del régimen medio (la inducción de H-cola);
-(ii) M1 (bulk gaussiano + S1 ⟸ B_spec); (iii) CLT-Poisson de la rendija; (iv) (H̄) vía
-no-step; (v) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
-README §15.1, respuesta a McKay (borrador aprobado).
+**Bootstrap de H-cola RESUELTO en estructura (2026-08-09,
+`Hcola_bootstrap_2026-08-09.md`)**: es **UNA ronda** (hipótesis a orden constante →
+momentos al nivel `ℓ` → Markov), sin recursión. ⚠ Pared identificada y esquivada: el
+peor caso del gap pediría `ε₀ > 3/8`; la salida es **tipicidad + layer-cake** (el
+colapso da el típico `(1−2ε₀)^{j/2}`, elevado a `ℓ` recupera la potencia `r`). Precio:
+**(H̄-final)** = `P(β̃_J > m^{−γ'}) ≤ m^{−C}` a órdenes constantes — medida consistente
+con `C ≈ 1` a `j ≤ 6`. Queda el layer-cake con constantes (bookkeeping).
+**Hoy (2026-08-09)**: (i) layer-cake de H-cola con constantes; (ii) M1 (bulk gaussiano +
+S1 ⟸ B_spec); (iii) CLT-Poisson de la rendija; (iv) [CL] medición del escalamiento de
+(H̄-final) en `m` sobre la grilla certificada; (v) máquina libre: N10 → N3 → P24.
+Lunes ~21:00 AR: número de arXiv → foro #82, README §15.1, respuesta a McKay (aprobado).
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso
 desacoplado PID 73380, log en `resultados_funsearch/repesca.log`) → al terminar, publicar

@@ -915,12 +915,13 @@ xychart-beta
   │  🟡  S1: herencia bajo borrado        MEDIDA ✅ (0.0002 vs 2% permitido) y
   │                                       reducida a B_spec = O(1); falta la pasada
   │  🟡  (H_w) cuantificada               media PROBADA (colapsa a niveles 1–2);
-  │                                       cola: bastan colas POLINOMIALES (2^y = m^c) —
-  │                                       extremos probados (Chebyshev + side-swap);
-  │                                       queda el bootstrap del medio (O(1) rondas)
-  │  ⬜  (H̄) / no-step                    LA hipótesis, debilitada a ORDEN CONSTANTE
-  │                                       (j ≤ O(1)); el rango j ≤ 6 ya medido ≈ 0
-  │                                       en hosts reales la cubre (P27b)
+  │                                       cola: polinomial basta (2^y = m^c); extremos
+  │                                       probados; bootstrap = UNA ronda (probado en
+  │                                       estructura; pared ε₀>3/8 esquivada por
+  │                                       tipicidad); queda el layer-cake c/constantes
+  │  ⬜  (H̄-final) / no-step              LA hipótesis, forma definitiva:
+  │                                       P(β̃_J > m^(−γ')) ≤ m^(−C) a orden constante;
+  │                                       medida consistente con C ≈ 1 (j ≤ 6) (P27b)
   └─────────────────────────────────────────────────────────────────
   ✅ probado · ✅✅ probado y medido · 🟡 en curso · ⬜ abierto · ❌ refutado (y reemplazado)
 ```

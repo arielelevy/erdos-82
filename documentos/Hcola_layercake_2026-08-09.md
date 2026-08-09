@@ -76,6 +76,22 @@ El trade-off `(γ, r, w₃)` permite bajar el requisito sobre `C`:
 `m^{−C}` con `C ≥ 0.8`?) queda como el test [CL] decisivo de la hipótesis — barato,
 sobre la grilla certificada, cuando la máquina se libere.
 
+> **► Test de escalamiento HECHO (2026-08-09, `codigo/medir_Hbar_escalamiento.py`,
+> umbral `m^{−1/4}`, 100k muestras/celda).** Excedencias en `G(m,½)`:
+> ```
+> m:        100     200     400     800
+> j=4:      125      14       1       0        (por 100k)
+> j=6:      237      25       1       0
+> ```
+> **`C_emp ≈ 3.2–3.8` y acelerando** (consistente con `exp(−Θ(√m))`) — contra el
+> `C > 0.8` requerido: margen de 4×. Control positivo: el host con XOR-módulos mantiene
+> masa **constante** (`0.118 → 0.123`, `m = 100 → 400`): `C ≈ 0`, el detector separa.
+> ⚠ El criterio C1 tal como se fijó FALLA (pedía 0 excedencias también a `m = 100`,
+> donde el umbral es sólo `3.2σ` y lo medido es exactamente la cola gaussiana pura
+> `1.4×10^{−3}` — barra mal puesta, mecanismo intacto; quinta vez, se registra).
+> Pendiente fino: el mismo test sobre minimizadores certificados grandes cuando haya
+> (la grilla llega a `m = 48`; los aleatorios son el proxy del régimen).
+
 ## 4. Estado — H-cola CERRADA condicional
 
 ```

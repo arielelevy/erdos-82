@@ -748,7 +748,11 @@ se toca con la cota de DM. Detalle: `documentos/teorema_pendiente_2026-08-07.md`
   contra lo que `(BOOT′ v2)` necesita (abajo, decayendo como `2.34·m^{−1/6}`); los puntos
   `m = 48, 64` de la serie son **pisos** (cotas inferiores, no exactos):
 
+  🔵 **azul = la serie medida** (`F/m^{2/3}`, mínimo sobre `d`; `m = 48, 64` son pisos) ·
+  🔴 **rojo = el objetivo de (BOOT′ v2)** (`2.34·m^{−1/6}`, decayendo):
+
 ```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#1565c0, #c62828"}}}}%%
 xychart-beta
     title "F/m^(2/3), minimo sobre d  —  medido vs objetivo (BOOT' v2)"
     x-axis "m" [20, 24, 28, 32, 36, 48, 64]
@@ -865,7 +869,10 @@ inferior de `f` que no es la de Ramsey con otra constante. Documento de entrada:
 `f(n) ≥ ½·log₂n`** — casi plana. Todo #82 vive en esa brecha; (RAM) apenas levantaría la
 de abajo a `(½+δ)log₂n` y ya sería la primera mejora de la historia del problema:
 
+🔵 **azul = cota superior** (Levy 2026, `2.3316√n`) · 🔴 **rojo = cota inferior** (Ramsey, `½log₂n`):
+
 ```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#1565c0, #c62828"}}}}%%
 xychart-beta
     title "Cotas probadas de f(n) — log2 f  vs  log2 n"
     x-axis "log2 n" [8, 16, 24, 32, 40, 48, 56, 64]
@@ -881,7 +888,11 @@ de **(RAM)** (`(½+δ)·log₂n`, `δ = 0.13` — paralela, apenas arriba, prime
 historia); arriba la **etapa 2** (T1-débil, `f ≥ log^{1.5}n` como ejemplo de `ω(log)`) —
 ahí la curva **se despega del régimen logarítmico** y #82 queda resuelto:
 
+🟢 **verde = etapa 2, T1-débil** (`log^{1.5}n`, se despega) · 🟡 **amarillo = (RAM)**
+(`(½+δ)log₂n`, la subida) · 🔴 **rojo = Ramsey** (`½log₂n`, el piso actual):
+
 ```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2e7d32, #f9a825, #c62828"}}}}%%
 xychart-beta
     title "El piso, ampliado: Ramsey vs (RAM) vs T1-debil"
     x-axis "log2 n" [8, 16, 24, 32, 40, 48, 56, 64]
@@ -934,9 +945,11 @@ xychart-beta
   │  ✅  Teorema H-cola COMPLETO           layer-cake de dos capas, constantes
   │                                       explícitas ⟹ el Teorema Ψ y la capa mod-2
   │                                       de M2-min PROBADOS condicionales a (H̄-final)
-  │  ⬜  (H̄-final) / no-step              LA hipótesis (única): P(β̃_J > m^(−γ')) ≤
-  │                                       m^(−C), C > c+¼ basta; medida C_emp ≈ 1.0–1.2
-  │                                       ✓; test decisivo = escalamiento en m [CL]
+  │  🟡  (H̄-final) / no-step              LA hipótesis (única): P(β̃_J > m^(−γ')) ≤
+  │                                       m^(−C), C > c+¼ basta; ESCALAMIENTO MEDIDO:
+  │                                       C_emp ≈ 3.2–3.8 y acelerando (m ≤ 800),
+  │                                       control XOR-módulos constante ✓; queda la
+  │                                       prueba (no-step, P27b) o asumirla
   └─────────────────────────────────────────────────────────────────
   ✅ probado · ✅✅ probado y medido · 🟡 en curso · ⬜ abierto · ❌ refutado (y reemplazado)
 ```

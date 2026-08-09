@@ -135,10 +135,16 @@ peor caso del gap pediría `ε₀ > 3/8`; la salida es **tipicidad + layer-cake*
 colapso da el típico `(1−2ε₀)^{j/2}`, elevado a `ℓ` recupera la potencia `r`). Precio:
 **(H̄-final)** = `P(β̃_J > m^{−γ'}) ≤ m^{−C}` a órdenes constantes — medida consistente
 con `C ≈ 1` a `j ≤ 6`. Queda el layer-cake con constantes (bookkeeping).
-**Hoy (2026-08-09)**: (i) layer-cake de H-cola con constantes; (ii) M1 (bulk gaussiano +
-S1 ⟸ B_spec); (iii) CLT-Poisson de la rendija; (iv) [CL] medición del escalamiento de
-(H̄-final) en `m` sobre la grilla certificada; (v) máquina libre: N10 → N3 → P24.
-Lunes ~21:00 AR: número de arXiv → foro #82, README §15.1, respuesta a McKay (aprobado).
+**H-cola CERRADA condicional (2026-08-09, `Hcola_layercake_2026-08-09.md`)**: el
+layer-cake colapsa a **dos capas** (arriba del umbral paga (H̄-final) `m^{−C}`; abajo,
+W1 da `m^{−γ'y/4}` superpolinomial) — **Teorema H-cola PROBADO con constantes
+explícitas, condicional a (H̄-final) con `C > c+¼`** (trade-off `γ`), y con él el
+Teorema Ψ y la capa mod-2 de M2-min. `C_emp ≈ 1.0–1.2` medido ✓.
+**Hoy (2026-08-09)**: (i) M1 (bulk gaussiano + S1 ⟸ B_spec) — el último bloque grande;
+(ii) CLT-Poisson de la rendija; (iii) [CL] **escalamiento de (H̄-final) en `m`** — el
+test decisivo de LA hipótesis, sobre la grilla certificada; (iv) capas q>2 del cociente;
+(v) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
+README §15.1, respuesta a McKay (aprobado).
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso
 desacoplado PID 73380, log en `resultados_funsearch/repesca.log`) → al terminar, publicar

@@ -914,14 +914,12 @@ xychart-beta
   │  ✅  ensamblaje (cocientes v-1)       escrito; expuso la costura S1
   │  🟡  S1: herencia bajo borrado        MEDIDA ✅ (0.0002 vs 2% permitido) y
   │                                       reducida a B_spec = O(1); falta la pasada
-  │  🟡  (H_w) cuantificada               media PROBADA (colapsa a niveles 1–2);
-  │                                       cola: polinomial basta (2^y = m^c); extremos
-  │                                       probados; bootstrap = UNA ronda (probado en
-  │                                       estructura; pared ε₀>3/8 esquivada por
-  │                                       tipicidad); queda el layer-cake c/constantes
-  │  ⬜  (H̄-final) / no-step              LA hipótesis, forma definitiva:
-  │                                       P(β̃_J > m^(−γ')) ≤ m^(−C) a orden constante;
-  │                                       medida consistente con C ≈ 1 (j ≤ 6) (P27b)
+  │  ✅  Teorema H-cola COMPLETO           layer-cake de dos capas, constantes
+  │                                       explícitas ⟹ el Teorema Ψ y la capa mod-2
+  │                                       de M2-min PROBADOS condicionales a (H̄-final)
+  │  ⬜  (H̄-final) / no-step              LA hipótesis (única): P(β̃_J > m^(−γ')) ≤
+  │                                       m^(−C), C > c+¼ basta; medida C_emp ≈ 1.0–1.2
+  │                                       ✓; test decisivo = escalamiento en m [CL]
   └─────────────────────────────────────────────────────────────────
   ✅ probado · ✅✅ probado y medido · 🟡 en curso · ⬜ abierto · ❌ refutado (y reemplazado)
 ```

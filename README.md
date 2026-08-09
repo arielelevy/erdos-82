@@ -744,6 +744,22 @@ se toca con la cota de DM. Detalle: `documentos/teorema_pendiente_2026-08-07.md`
   ⚠ Muestras que cumplen no prueban el ∀ de la clase — sólo dejan de refutar, con margen.
   Detalle: `MAPA.md` §5.
 
+  La foto de la carrera — la serie medida (arriba, plana: la escala `m^{2/3}` de KSW)
+  contra lo que `(BOOT′ v2)` necesita (abajo, decayendo como `2.34·m^{−1/6}`); los puntos
+  `m = 48, 64` de la serie son **pisos** (cotas inferiores, no exactos):
+
+```mermaid
+xychart-beta
+    title "F/m^(2/3), minimo sobre d  —  medido vs objetivo (BOOT' v2)"
+    x-axis "m" [20, 24, 28, 32, 36, 48, 64]
+    y-axis "F / m^(2/3)" 1.0 --> 1.8
+    line [1.36, 1.44, 1.53, 1.50, 1.46, 1.67, 1.25]
+    line [1.42, 1.38, 1.34, 1.31, 1.29, 1.23, 1.17]
+```
+
+  Desde `m ≈ 24` la serie medida corre **por encima** del objetivo, con margen creciente
+  salvo el piso de `m=64` (aún sin certificar; la repesca lo está subiendo).
+
 #### 15.4 Infraestructura vigente
 
 - **Backend `exact_F_cpsat.py` (OR-Tools CP-SAT), validado 10/10**: 2.5× en probar
@@ -843,54 +859,81 @@ exponencial que fija la constante `√(2e)`.
 inferior de `f` que no es la de Ramsey con otra constante. Documento de entrada:
 `documentos/consolidacion_RAM_2026-08-08.md` (la cadena completa con cuantificadores).
 
-**El mapa, y dónde estamos** (estado al cierre del 2026-08-08):
+**El mapa, y dónde estamos** (estado al cierre del 2026-08-08).
+🟢 probado · 🟩 probado **y** medido · 🟡 acá estamos · ⬜ abierto · 🔴 refutado (y reemplazado):
 
+```mermaid
+flowchart BT
+    classDef probado fill:#d7f0d7,stroke:#2e7d32,color:#14401a
+    classDef medido fill:#9fd8a5,stroke:#1b5e20,color:#0d3010
+    classDef abierto fill:#eceff1,stroke:#78909c,color:#37474f
+    classDef aca fill:#fff59d,stroke:#f9a825,color:#4e342e,stroke-width:3px
+    classDef refutado fill:#ffcdd2,stroke:#c62828,color:#7f1d1d
+    classDef meta fill:#e3f2fd,stroke:#1565c0,color:#0d47a1,stroke-width:2px
+
+    E82(["🎯 ERDŐS #82 — f(n)/log n → ∞"]):::meta
+
+    subgraph RB["RUTA B — condicional, de un saque"]
+        direction TB
+        N1["🟢 N1 — A_ε = √(2e/ε): la ventana angosta<br/>le cuesta a los tipos un factor divergente"]:::probado
+        N2["🟢 N2 — Teorema bootstrap lineal +<br/>corolarios (H-typ-débil)/(BOOT′) ⟹ #82"]:::probado
+        N3["⬜ N3 — construcciones no-graphon<br/>(el único refutador; cola de cómputo)"]:::abierto
+        N1 ~~~ N2 ~~~ N3
+    end
+
+    subgraph RA["RUTA A — incondicional ★ LA CAMPAÑA: (RAM) f ≥ (½+δ)·log₂n, después M2-min = caso base de T1-débil, y T1+T2 = #82"]
+        direction TB
+        AKS["🟢 normalización AKS (WLOG casi-regular denso)"]:::probado
+        UMB["🟩 umbral de 1-swaps + álgebra del move-set<br/>(paridad = única degeneración)"]:::medido
+        TV2["🟢 Teorema T v2: F ≥ ηm (A1) ∨ E[#swaps] = Ω(y²)"]:::probado
+        PE["🟢 Lemas P/E/E1 — clausura por conteo (re-derivados ✔)"]:::probado
+        STE["🟩 steering = b-matching (99–100 %, 2–4 pasos)"]:::medido
+        FLU["🟢 identidad del flujo (re-derivada ✔; 2 costuras → M1)"]:::probado
+        M1["⬜ M1 — momentos por nivel (técnico, plantilla Prop 4.2)"]:::abierto
+        BR["⬜ banda rala (aislada, presumiblemente fácil)"]:::abierto
+        M2["🟡 M2-min — EL NÚCLEO ◄ ACÁ ESTAMOS (vía R2)"]:::aca
+        AKS ~~~ UMB ~~~ TV2 ~~~ PE ~~~ STE ~~~ FLU ~~~ M1 ~~~ BR ~~~ M2
+    end
+
+    subgraph R2SG["R2 — la pieza central de M2-min (construida entera el 2026-08-08)"]
+        direction TB
+        S2["🔴 Lema S2 (supermartingala) — refutado con certificado (C₅/y=4)"]:::refutado
+        W1["🟩 Lema W1 — átomo w=1, Krawtchouk+Cauchy (0/560)"]:::medido
+        G1["🟢 Lema G1 — lado spread vía perfil de gemelos (0/9)"]:::probado
+        A1L["🔴 «entre-clases ⟹ A1 ⟹ F lineal» — refutado (F=10 certif.)"]:::refutado
+        R1["🟢 Lema R1 — malas = bola de norma de grupo;<br/>el centro de la bola es LA PARIDAD"]:::probado
+        MOD["🟩 Mod-2 — modulación aditiva, calco de la paridad<br/>(test prefijado clavado: +0.90/+1.01 vs +1.00)"]:::medido
+        PSI["🟩 Teorema Ψ — la capa mod-2 converge bajo (H_w)<br/>(medido 6/6 prefijado; hosts reales en el piso √(2/πm))"]:::medido
+        W1Q["🟢 W1-q — capas q>2, dos regímenes; (H_w,q=3) clava<br/>√(λ²ʷ+piso²) a 2–3 decimales (Ψ-q a y=6: FALLA, autopsia = escala)"]:::probado
+        HW["⬜ (H_w) — jerarquía XOR-módulos (hipótesis o rama A1/N5)"]:::abierto
+        ENS["⬜ ensamblaje ⟹ cocientes ventana-1 (el bookkeeping final)"]:::abierto
+        S2 ~~~ W1 ~~~ G1 ~~~ A1L ~~~ R1 ~~~ MOD ~~~ PSI ~~~ W1Q ~~~ HW ~~~ ENS
+    end
+
+    R2SG --> M2
+    RA --> E82
+    RB --> E82
 ```
-ERDŐS #82 :  f(n)/log n → ∞
-│
-├─■ RUTA B — condicional, de un saque:  (H-typ) ⟹ f ≥ n^δ ⟹ #82
-│  │
-│  ├── ✔  N1: A_ε = √(2e/ε) explícita (el costo de la ventana angosta, probado)
-│  ├── ✔  N2: Teorema N2 (bootstrap lineal) + corolarios (H-typ-débil)/(BOOT′) ⟹ #82
-│  └── ☐  N3: construcciones no-graphon (refutar o dar evidencia)  [cómputo local]
-│
-└─■ RUTA A — incondicional, por etapas   ★ LA CAMPAÑA ACTUAL
-   │
-   │   etapa 1:  (RAM)  f ≥ (½+δ)·log₂ n      ← primera cota NO heredada de Ramsey
-   │   etapa 2:  M2-min = caso base de T1-débil (escalera de ventanas)
-   │   etapa 3:  T1-débil + T2  =  #82
-   │
-   └─ LA CADENA (RAM) — pieza por pieza:
-      │
-      ├── ✔   normalización AKS (WLOG casi-regular y denso)
-      ├── ✔✔  umbral de 1-swaps + álgebra del move-set (paridad = única degeneración)
-      ├── ✔   Teorema T v2:  F ≥ ηm (gemelos, A1)  ∨  E[#swaps] = Ω(y²)
-      ├── ✔   Lemas P / E / E1 — clausura por conteo   (re-derivado en frío ✔)
-      ├── ✔✔  steering = b-matching  (medido: 99–100 % de éxito, 2–4 pasos)
-      ├── ✔   identidad del flujo — switching estático (re-derivada ✔; 2 costuras → M1)
-      │
-      ├── ☐   M1: momentos condicionados por nivel  (técnico; plantilla Prop 4.2)
-      ├── ☐   banda rala  m/log²m < d < η₁m  (aislada, presumiblemente fácil)
-      │
-      └── ◐   M2-min — EL NÚCLEO        ◄────────────  ACÁ ESTAMOS
-          │        (se ataca vía R2; todo lo de abajo se construyó el 2026-08-08)
-          │
-          ├── ✘  Lema S2 (supermartingala)          REFUTADO con certificado (C₅/y=4)
-          ├── ✔  Lema W1 — átomo w=1 (Krawtchouk)   probado, verificado 0/560
-          ├── ✔  Lema G1 — lado spread              probado, verificado 0/9
-          ├── ✘  «entre-clases ⟹ A1 ⟹ F lineal»     REFUTADO (F = 10 certificado)
-          ├── ✔  Lema R1 — malas = bola de norma;   probado, exacto
-          │          el centro de la bola es la paridad
-          ├── ✔  Mod-2 — modulación aditiva          probado + medido clavado (±0.1)
-          ├── ✔  Teorema Ψ — capa mod-2 converge     condicional a (H_w); medido 6/6
-          ├── ✔  W1-q — capas q>2, dos regímenes     probado; (H_w,q=3) clava la
-          │          cuadratura √(λ²ʷ+piso²) a 2–3 decimales (Ψ-q a y=6: FALLA
-          │          prefijada; autopsia = baseline finito, escala y no mecanismo)
-          │
-          ├── ☐  (H_w) — jerarquía XOR-módulos: hipótesis de host o rama A1/N5
-          └── ☐  ensamblaje ⟹ cocientes ventana-1 (el bookkeeping final de M2-min)
 
-✔ probado · ✔✔ probado y medido · ◐ en curso · ☐ abierto · ✘ refutado (y reemplazado)
+**La convergencia — todas las rutas vivas terminan en el mismo núcleo** (por eso R2 es
+la apuesta central; medido el 2026-08-08: los hosts duros son codegree-balanceados al
+decimal, `B_spec ≤ 1.0`):
+
+```mermaid
+flowchart LR
+    classDef ruta fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+    classDef nuc fill:#fff59d,stroke:#f9a825,color:#4e342e,stroke-width:3px
+
+    M2["M2-min (RAM):<br/>cocientes ventana-1"]:::ruta
+    T1["T1: escalera de<br/>ventanas k → k−1"]:::ruta
+    EQ["(EQ) 4º acceso:<br/>birthday j*-columnas"]:::ruta
+    T2["T2 rama «contar»:<br/>B_spec chico ⟹ (*)"]:::ruta
+    NUC{{"EL NÚCLEO<br/>no-degeneración / anticoncentración<br/>en versión cociente-ventana<br/>= R2 (Gauss-rango) + arsenal M_q"}}:::nuc
+
+    M2 --> NUC
+    T1 --> NUC
+    EQ --> NUC
+    T2 --> NUC
 ```
 
 **Probado + medido en la cadena**: el **teorema de umbral** de los 1-swaps

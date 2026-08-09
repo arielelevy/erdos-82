@@ -301,9 +301,22 @@ graduada; Lema 11 local; C1-E). Descartados por las auditorías, no reabrir: "ma
 dinámica" (el CLT local directo es FALSO host-free y probaría `f = Ω(n^{2/3})`), Halász
 para C1 (los pesos `m^{−w_J}` son `C(m,w)/m^w ≤ 1/w!`, contabilidad), KSSS a escala log
 (su Thm 1.5 pide `|U|` lineal; `m^c` frecuencias dejan la unión en el borde).
-**Lo que queda (lista final, en orden)**: (i) estratificación de plantillas para la
-zona residual rank-`O(1)` (la rama `B_spec`-grande, plantilla Mod-2; junto con C2);
-(ii) entrada blanda bajo el perfil; (iii) bookkeeping
+**★ RESIDUO CERRADO — (RAM) SIN ASTERISCOS DE IDEA (`residuo_bloques_2026-08-09.md`,
+`verificar_residuo_bloques.py`)**: lo habilita el propio C1 (que (TD) tolere
+`B̂_spec ≤ m^{1−ρ}` en vez de `O(1)`) ⟹ el residuo sólo tiene que matar correlaciones de
+**escala constante y masa constante**, que es exactamente lo que hace **Frieze–Kannan** a
+`γ` constante. **Lema RES**: partición en `K = 2^{O(1/γ²)} = O(1)` partes ⟹ bloque
+`|W| ≥ m/K` donde (1) la rama de conteo corre (la componente estructurada es constante
+sobre `W×W` = traslación de densidad, absorbida por `q`; W1 vale para todo `q` y el
+umbral **mejora** al alejarse de ½), o (2) densidad fuera de `[η,1−η]` ⟹ **A1/A2** da
+`F ≥ Ω(|W|)`. Monotonía de `F` bajo inducidos ⟹ pérdida `log₂K = O(1)` **bits**, que el
+`−O(1)` del enunciado ya lleva. **Profundidad 1** (FK hace todas las escalas de una vez;
+la recursión por autovectores, que tendría profundidad `O(log m)`, queda evitada).
+Medido: **B1 6/6** (`B_spec` de 4.9–22.9 baja a ≤ 0.9 en 1–2 restricciones), **B3
+control ✓** (`G(m,½)`: cero restricciones), B2 falla 1/6 y la falla ES la rama 2 (aterriza
+en un independiente de tamaño 10 = A1; 3 de 6 casos terminan en A1, cierre más fuerte).
+Pendiente: constante de FK explícita (fea pero `O(1)`, entra en el `−O(1)`, no en `δ`).
+**Lo que queda (lista final, en orden)**: (i) bookkeeping
 (constantes de (TD), GNNW `ℛ*`/`L₀`/PDF, uniformidad `|𝒲(a,b)|`, sub-hosts,
 telescopio, banda rala); (iv) integración final de constantes; (v) manuscrito;
 (vi) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,

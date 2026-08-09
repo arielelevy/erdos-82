@@ -17,23 +17,31 @@ Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de est
 todo lo de abajo sí (o está medido con criterio prefijado):
 
 ```
-        ERDŐS #82:  f(n)/log n → ∞                        ABIERTO
+        ERDŐS #82:  f(n)/log n → ∞                        ABIERTO — pero con ruta nueva:
+                                                          umbral móvil por granularidad
+                                                          (k = ω(1) ⟹ #82; §15.4quater)
         T2 (paso de contracción, spread > 1)              ABIERTO (≈ tamaño de #82)
         T1-débil (F ≥ ω(log) en spread ≤ 1)               ABIERTO (M2-min es su caso base)
-        (RAM) — UNA costura abierta + molienda            C1: la demanda de energía de
-                                                          (TD) vs el perfil de la dicotomía
-                                                          (adversarial_RAM §C1 — masa
-                                                          sesgada m^{−1}…m^{−0.5} no
-                                                          cubierta por ninguna rama aún);
-                                                          después: molienda declarada
+        (RAM) — molienda declarada, SIN asteriscos        bookkeeping: constantes de (TD),
+                                                          ℛ*/L₀/PDF de GNNW, |𝒲(a,b)| (C2),
+                                                          telescopio, banda rala, Frieze–
+                                                          Kannan de RES, integración final
 ════════════════════ LO DEMOSTRADO LLEGA HASTA ACÁ ════════════════════════════
         (RAM) f ≥ (½+δ)log₂n — arquitectura de dicotomía  δ* = 0.025–0.030 > vara 0.0192
-                                                          (conjunta prefijada CUMPLE, para
-                                                          las demandas de Ψ/layer-cake);
+                                                          (conjunta prefijada CUMPLE);
                                                           capas chicas: cake gratis;
                                                           grandes: pivote + Lema 11 GNNW
                                                           (local). (H̄-final) disuelta.
-                                                          ⚠ ventana provisoria hasta C1.
+        C1 (energía de (TD) vs perfil) RESUELTA           holgura m^{½} en la cadena ε; la
+                                                          energía colapsa al perfil de
+                                                          orden 2 (En-K) y el Lema C1-E
+                                                          (μ₂ ≤ 4B̂_spec/m, verificado)
+                                                          mata toda masa polinomialmente
+                                                          rara. (TD) tolera B̂ ≤ m^{1−ρ}
+        Lema RES: el residuo cierra por restricción       masa Θ(1) a escala constante ⟹
+                                                          Frieze–Kannan ⟹ bloque |W| ≥ m/K,
+                                                          K = O(1) ⟹ −O(1) bits; o A1.
+                                                          Medido 6/6, control ✓
         M2-min ⟸ (TD) ⟸ energía (H_w)                     R1 exacto; (TD) medida z² ≈ 1
         M1 (telescopio por niveles)                       sin abierto propio
         banda rala (tricotomía: Turán / 𝓗-conteo / CLT)   probada / citada / validada
@@ -900,6 +908,16 @@ inducidos regulares). La ventana de `δ`: superar el piso heredado `0.5192·log�
 (`documentos/piso_GNNW_2026-08-09.md`). Documento de entrada:
 `documentos/consolidacion_RAM_2026-08-08.md` (la cadena completa con cuantificadores).
 
+> **Estado al 2026-08-09 (cierre)**: la versión **incondicional** (v2) quedó con
+> `δ ∈ (0.02, ~0.03)` — el techo real lo fija la dicotomía conjunta, no `1/log₂3`.
+> **C1 resuelta** (`C1_energia_TD_2026-08-09.md`) y **residuo cerrado** por el Lema RES
+> (`residuo_bloques_2026-08-09.md`): no queda ningún asterisco de idea, sólo molienda.
+> ⚠ **Vara paramétrica** (`teorema_RAM` §0.16): la vara `0.0192` es `1/log₂B − ½` con
+> `B = 3.8`; el break-even está en `B ≈ 3.70–3.745` (margen 1.4–2.7 % contra el estado
+> del arte). La rama de sesgo **compone** con mejoras de `B` vía el interfaz de books; la
+> de conteo es ciega a `B` — y eso es estructural, no redaccional (unión-de-cliques
+> refuta "piso + δ′" host-free). Por eso la contribución primaria es el **mecanismo**.
+
 **La brecha de #82 — lo probado en ~46 años, en un gráfico** (escala log-log:
 `x = log₂n`, `y = log₂f`). Arriba: la cota superior — **Teorema A propio (Levy 2026),
 `f(n) ≤ 2.3316·√n`** — una recta de pendiente ½. Abajo: la cota inferior — **heredada de
@@ -1086,6 +1104,63 @@ El objetivo de R2 sigue vivo donde importa (medido: sesgo ≈ 0 en `G(m,½)` con
 `codigo/medir_sesgo_slice.py`). **Cuello de botella único**: el sesgo cuadrático
 `|E[(−1)^{Q_B(S)}]|` en el slice vía rango F₂ (motor Gauss-rango) — fenómeno algebraico,
 no de martingala. Detalle de la refutación: `documentos/R2_S2_refutacion_2026-08-08.md`.
+
+#### 15.4quater Lo que (RAM) deja como herramienta — y el umbral móvil (2026-08-09)
+
+Detalle: `documentos/tecnicas_exportables_2026-08-09.md`. Tres auditorías adversariales
+(dinámica / Halász / KSSS) contra los textos concluyen que **la única pared dura de la
+arquitectura es el umbral de movimientos locales `c = 1`**; todo lo demás son constantes.
+
+**El umbral está probado sólo para `k = 1`, y la granularidad es parámetro libre.** Un
+`k`-swap intercambia `k` vértices por `k` dejando intactos los `y−k` grados restantes
+salvo uno (misma álgebra `±(e_w+e_slot)`, mismo subretículo de suma par, misma paridad):
+
+```
+p_k = C(2k,k)/4^k ≈ 1/√(πk)          #k-swaps ≈ m^{k − c·log₂(1/p_k)}
+UMBRAL:  c_k = k/log₂(1/p_k) ≈ 2k/log₂(πk) → ∞
+  k:      1       2       3       4       6       8
+  c_k:  1.000   1.413   1.788   2.138   2.793   3.407
+```
+
+`k = 1` reproduce **exacto** el teorema ya probado. **Medido con criterio prefijado**
+(`codigo/medir_kswaps.py`): la ley de conteo acierta **45/45 puntos**, `obs/pred ∈
+[0.65, 1.38]` (criterio `[0.4, 2.5]`), `k = 1,2,3`, sobre minimizadores certificados y
+`G(m,½)`; y la disponibilidad crece con `k` como predice (a `m=40, y=10`: 5.8 → 109 →
+1435 movimientos). Los `k` recién llegados no heredan grado, lo que cuesta `y^{−k/2}` =
+**polilog**: el umbral sobrevive.
+
+> **La barrera "no hay argumento constructivo arriba de `log₂m`" — que explicaba cuatro
+> negativos del proyecto con una sola cuenta — es del MOVIMIENTO, no del problema.**
+> Escalera (con `c*_k ≈ 0.63·c_k`, conjetura): `k ≈ 8` sería el primer mecanismo capaz de
+> superar `2·log₂n`, el techo de **toda** ruta Ramsey; y **`k = ω(1)` creciendo
+> arbitrariamente lento ⟹ `f/log n → ∞` = #82**. Precio identificado y finito: re-derivar
+> la clausura para `k`-testigos, y sustituir la rama de books por A1/A2 en el lado
+> estructural (GNNW topa en `2log₂n`; A1/A2 no).
+
+**¿Sirve para (RAM) mismo?** No para el número: (RAM) vive en `c = ½+δ < 1`, donde los
+1-swaps ya abundan (`m^{½−δ}` por conjunto), y lo que ata `δ` es la conjunta de la
+dicotomía, no la disponibilidad de movimientos. **Sirve para el paper**: es la sección
+*outlook* que convierte (RAM) de teorema aislado en programa — publicar (RAM) junto con
+las técnicas que apuntan a T2 y a #82, que es la decisión tomada.
+
+**Las siete técnicas exportables** (cada una con ancestro clásico y alcance):
+
+| # | técnica | qué es nuevo | dónde más sirve |
+|---|---|---|---|
+| T1 | **cocientes en vez de absolutos** | pro-concentración vectorial por switching, donde la literatura sólo tiene cotas superiores (`sup` vs `inf`) | existencia de cualquier objeto exactamente balanceado |
+| T2 | umbral de granularidad | criterio general de disponibilidad de métodos constructivos | cualquier local-search sobre subconjuntos |
+| T3 | W1 + identidad **En-K** | Fourier en el *slice* (hipergeométrico) con constantes; energía = distribución de distancias | conteo de patrones en subconjuntos de tamaño fijo |
+| T4 | **Lema R1** sobre F₂ | el teorema inverso de degeneración, por álgebra lineal en vez de importado | degeneración de retículo en CLT locales sobre grafos |
+| T5 | **eliminación de hipótesis por dicotomía graduada** | un condicional pasa a incondicional sin probar la hipótesis | cualquier teorema bajo hipótesis de cuasialeatoriedad |
+| T6 | Lema 11 de GNNW **local** | densidad certificada ⟹ el lema rinde más que el teorema que lo contiene | donde se invoque una cota Ramsey global con densidad local certificable |
+| T7 | **Lema C1-E** | "cuasialeatorio en nivel 2, o `O(1)` direcciones", en una línea y con constantes | sustituto barato de regularidad débil |
+
+**Cerrado por las auditorías, no reabrir**: *matar la dinámica* (el CLT local directo es
+**falso host-free** — unión-de-cliques da `P(Φ ≤ Ky) = m^{−Θ(y)}` — y probaría demasiado:
+daría `f = Ω(n^{2/3−o(1)})`); *Halász para C1* (los pesos `m^{−w_J}` son `C(m,w)/m^w ≤
+1/w!`, contabilidad; el rol de la función característica lo cumple W1/En-K); *KSSS a
+escala log* (su Thm 1.5 pide `|U|` **lineal**, y a escala log hay `m^c` frecuencias que
+dejan la unión en el borde: la escala log **encarece**, no abarata).
 
 #### 15.5 Blancos públicos abiertos donde este repo ya tiene máquina
 

@@ -481,8 +481,12 @@ trece notas con todas las demostraciones. Resumen en diez líneas:
   F₂-lineal, `rank(M_a)` norma de grupo, núcleo = paridad; malas ⟺ **casi-módulos** del
   host = el objeto de N5); **Lema Mod-2 probado y medido clavado** (identidad exacta:
   malas = modulación aditiva `≤ 2Σσ`, calco de la paridad; test prefijado CUMPLE,
-  +0.90/+1.01 vs pred +1.00). Queda UNA pieza matemática nueva: **(R-count)** (conteo de
-  malas sin casi-módulos), más ensamblaje.
+  +0.90/+1.01 vs pred +1.00); y **(R-count) DISUELTO + Teorema Ψ probado**
+  (`R2_Rcount_capa2`): la capa mod-2 converge por particiones bajo la jerarquía **(H_w)**
+  de gaps de gemelos generalizados (`O_c` = soporte de suma de filas; `w=1` normalización,
+  `w=2` gap de gemelos, `w≥3` XOR-módulos) — medido 6/6 con criterio prefijado,
+  minimizadores reales en el piso de fluctuación `√(2/πm)`. Quedan: capas `q>2` (mismo
+  esquema), ensamblaje a cocientes ventana-1, y (H_w) como hipótesis o rama estructural.
 
 ## 5. Plan vigente — decisión del 2026-08-05
 

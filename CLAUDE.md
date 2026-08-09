@@ -76,10 +76,18 @@ término de paridad de `(*)`. **(R-modulación) PROBADA la misma noche**
 (`2^y·P(deg ≡ ε) = Σ_c ±sesgo de partición`), la paridad y las malas son los términos
 coherentes, modulación **aditiva** `≤ 2Σσ` — y el test con criterio prefijado CUMPLE
 clavado (dif. medida +0.90/+1.01 vs predicción +1.00; control en el baseline teórico 2).
-**Mañana (2026-08-09)**: **(R-count)** — la última pieza matemática nueva del motor:
-`#{a : σ(a) ≥ σ₀} ≤ f(ε,δ,σ₀)` y `Σσ` chico para hosts sin casi-módulos (herramientas:
-transitividad de G1′, norma de R1, el puente malas ⟺ casi-módulos). Después: ensamblaje
-M2-min (G1 + R1 + Mod-2 + marginalización) y el transfer a cocientes ventana-1.
+**(R-count) DISUELTO la misma noche**
+(`documentos/R2_Rcount_capa2_2026-08-08.md`): era la pregunta equivocada — la capa mod-2
+reindexada por particiones da `Ψ = Σ C(y,w)β_w` con cada término W1 puro
+(`O_c` = soporte de `Σ filas` sobre F₂), y el **Teorema Ψ** (probado condicional) la hace
+converger bajo la jerarquía **(H_w)** de gaps de gemelos generalizados (`w=1` =
+normalización, `w=2` = gap de gemelos, `w≥3` = XOR-módulos, nueva). Medido con criterio
+prefijado: **6/6 CUMPLE** — minimizadores certificados `Ψ = 2.00–2.06`, contraejemplo
+`2.997` vs 3.0 predicho, y (H_w) de hosts reales **en el piso de fluctuación** `√(2/πm)`.
+**Mañana (2026-08-09)**: (i) capas mod-q, `q > 2` (mismo esquema: caracteres `Z_q` +
+W1-q); (ii) ensamblaje capa mod-2 ⟹ cocientes ventana-1 (el bookkeeping final de
+M2-min); (iii) probar (H_w) desde hipótesis del host o encapsular sus fallas en la rama
+XOR-módulos ⟹ A1/N5.
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso
 desacoplado PID 73380, log en `resultados_funsearch/repesca.log`) → al terminar, publicar

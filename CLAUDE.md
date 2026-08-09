@@ -91,9 +91,15 @@ lento). ⚠ **Ψ-q a `y=6` FALLA prefijada** — autopsia: baseline finito mal c
 (indep exacto da 1.555, no 1) + `q=4` dominado por átomos casi-regulares; el mecanismo
 intacto: **(H_w, q=3) clava `√(λ₃^{2w}+piso²)` a 2–3 decimales sin parámetros** y la capa
 2 era especial (`λ₂ = 0` exacto). El mapa gráfico del camino: **README §15.4ter**.
+**Además, misma noche**: **N2 formalizado** (Teorema N2 bootstrap lineal + corolarios;
+Ruta B empaquetada — `N2_teorema_condicional_2026-08-08.md`) y **B(G) de T2 medido**
+(`T2_B_codeg_2026-08-08.md`): minimizadores codegree-balanceados = `G(m,½)` al decimal ⟹
+T2-para-hosts-duros es la rama "contar" = **el mismo núcleo R2**; el parámetro operativo
+es `B_spec` (C2 falló en `B_par` — rango bajo se diluye en RMS); N9 baja de prioridad.
 **Mañana (2026-08-09)**: (i) ensamblaje capa mod-2 ⟹ cocientes ventana-1 (bookkeeping
 final de M2-min, q chico primo primero, q=4 recursa a capa 2); (ii) (H_w) desde hipótesis
-del host o rama XOR-módulos ⟹ A1/N5; (iii) M1 con las bandas del flujo.
+del host o rama XOR-módulos ⟹ A1/N5; (iii) M1 con las bandas del flujo; (iv) "B_spec
+chico ⟹ (*) sin degeneración" (la traducción corta que le da T2 a los hosts duros).
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso
 desacoplado PID 73380, log en `resultados_funsearch/repesca.log`) → al terminar, publicar

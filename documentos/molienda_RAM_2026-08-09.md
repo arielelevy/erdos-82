@@ -42,11 +42,36 @@ equivalente en la práctica medida y encajonado en teoría. La "identificación 
 interlacing" que `M1_bulk` §5 dejó pendiente **no hace falta**: se unifica el parámetro
 en vez de identificar dos.
 
-## 3. Lo que sigue en la lista (sin tocar hoy)
+## 3. Pasada 2 (misma noche): S2, S3 y la suma sobre plantillas — **Reducciones**
 
-S2/S3 (plantillas; S3 tiene la vía DFT-de-soporte-finito anotada en borrador de sesión:
-el vector de grados tiene rango `≤ y+1` ⟹ la integral del toro es una **suma finita**
-sobre frecuencias racionales de denominador `O(y)` — sin arcos menores continuos),
-suma sobre plantillas (forma `ψ`), entrada blanda, constantes del telescopio, banda
-rala determinística. El grueso del riesgo bajó: los dos ítems con álgebra nueva ya
-están verificados exactos.
+**S2 (la meseta, `a ∼ b` / paso doble) — Reducción probada.** La meseta
+`Δ = (+1,−1)` tiene una jugada de plateau a `𝒲` por CADA slot nulo con testigo: el
+movimiento baja el `+1` y sube un cero (M1-P §2 de `M1_bulk`), y la disponibilidad del
+testigo es el mismo conteo `W₁` del kernel (Q) con **multiplicidad `y−2`** (cualquier
+slot nulo sirve). La meseta hereda el estatus de M2-min con margen `Θ(y)` — no es un
+abierto propio. (Medido desde antes: rescate de 2 pasos = 95 %+.)
+
+**S3 (arcos menores / `q > Q₀`) — DISUELTA en suma finita.** El vector de grados vive
+en `{0,…,y−1}^{y−1}` (soporte acotado) ⟹ la inversión de Fourier del CLT local es
+**exacta sobre `ℤ_Q^{y−1}`** con cualquier `Q ≥ y` (DFT de soporte finito): no hay
+integral del toro ni arcos menores continuos — sólo frecuencias racionales de
+denominador `Q = O(y)`. Con `Q = 2^{⌈log₂ y⌉+1}`, las capas son diádicas `q = 2^j ≤ 2y`
+y cada una la paga W1-q/Ψ-q (probadas; `q = 4` lenta pero positiva, `λ₄ = 0.707`).
+La "plantilla estándar de CLT local" del ensamblaje §2 queda reemplazada por una suma
+finita con dueños existentes.
+
+**Suma sobre plantillas (el margen `η`) — identidad + forma `ψ`.** La suma
+`Σ_{S∈𝒲}N₁(S) = Σ_{(a,c)}Σ_{b∈N(c)∖N(a)}W₁(a,b,c)` (ensamblaje §1, exacta) con
+`(Q) = V·(1±o(1))` (probado condicional vía (TD)) da, por plantilla `(a,c)`:
+`#b·V ≈ (x_ac·m/2)·(1−x_ac)^{y−2}` — **la forma `ψ(x) = x(1−x)^{y−2}` de T v2**: la
+suma agregada es el primer momento de T v2 transferido a la familia 𝒲, y los extremos
+de `ψ` ya tienen dueño (Lema D el lejano, A1 el cercano). Falta sólo la uniformidad
+de `|𝒲(a,b)|` sobre pares dentro del rango `x ≤ x*` (mismo género que (TD), una
+aplicación más del switching de gemelos).
+
+## 4. Lo que sigue en la lista (sin tocar)
+
+Entrada blanda (Berry–Esseen por coordenada), constantes del telescopio (K = 1.5),
+banda rala determinística (patrón-pesos del 𝓗-conteo), constantes de (TD) §2, y el
+afinado GNNW (`ℛ*`/`L₀`/`o(k)`). El grueso del riesgo bajó: todos los ítems con
+álgebra nueva de hoy están verificados exactos o con criterio prefijado cumplido.

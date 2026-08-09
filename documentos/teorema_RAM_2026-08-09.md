@@ -1,12 +1,47 @@
-# Teorema (RAM) — el enunciado completo, condicional, con todas las dependencias
+# Teorema (RAM) — el enunciado completo, con todas las dependencias
 
-**2026-08-09 (noche).** La redacción de cierre que el plan pedía "si M1+M2 cierran"
-(`RAM_switching_flow` §5.3). M1 cerró hoy (sin abierto propio), M2-min quedó
-condicional a (H̄-final)+B_spec vía R1/(TD)/TD-X. Este documento fija el enunciado, la
-cadena de dependencias con su estatus, y la lista **exhaustiva** de pasadas pendientes.
-Etiquetas: **Teorema condicional / dependencias etiquetadas**.
+**2026-08-09 (noche).** La redacción de cierre que el plan pedía "si M1+M2 cierran".
+**v2 (misma noche, §0): la versión INCONDICIONAL** — (H̄-final) disuelta en la
+dicotomía de sesgos (DIC/calco GNNW/perfil de capas, conjunta cumplida). La v1
+condicional queda abajo (§1–§4) como registro y como fallback con ventana más ancha.
+Etiquetas: **Teorema (arquitectura completa, molienda declarada) / dependencias
+etiquetadas**.
 
-## 1. El enunciado
+## 0. ★ v2 — El enunciado INCONDICIONAL
+
+> **Teorema (RAM) v2 [arquitectura completa; molienda declarada en §0.2].**
+> Existen `δ ∈ (0.0192, ~0.03)` y `n₀` tales que
+> ```
+> f(n) ≥ (½+δ)·log₂ n − O(1)      para todo n ≥ n₀ .
+> ```
+> Primera cota inferior de `f` cuyo mecanismo no es Ramsey, y estrictamente por
+> encima del piso heredado `(0.5192−o(1))·log₂n` (GNNW 2024).
+
+**§0.1 La dicotomía que reemplaza a (H̄-final).** Para el host post-AKS (C-Ramsey,
+casi-regular denso) y cada orden `j ≤ 2r` y escala de sesgo `t`:
+
+- **Sesgos raros** (fracción `≤ m^{−C_cake(t)}`, `C_cake(t) = c(1−log₂(1/t)/2) + 4γ`):
+  el layer-cake de H-cola corre con el perfil graduado (potencia `w* ≥ y/2`;
+  `γ` chico al costo `w₃ = O(c/γ)` — layercake §3) ⟹ el Teorema Ψ y toda la cadena
+  probabilística (M1 + M2-min vía (Q)/(TD)) dan `F ≥ y = (½+δ)log₂m`.
+- **Sesgos abundantes** (fracción `> m^{−C_cake(t)}` en algún `(j,t)`): pivote de
+  prefijo (`perfil_capas` §1) ⟹ `m^{1−C}` filas `(½+t/2)`-densas hacia un conjunto
+  fijo ⟹ **Lema 11 de GNNW (local)** con densidad garantizada ⟹
+  `hom ≥ (1−C/2)·K(½+t/2)·log₂m > (½+δ)log₂m` ⟹ `F ≥ hom`.
+- **La conjunta cumple** (`perfil_capas` §5, criterio prefijado): `C_boost ≥ C_cake`
+  para todo `t`, con `δ* = 0.025–0.030 > 0.0192`; binding `t = 0.63`.
+
+**§0.2 Molienda declarada de la v2** (además de la lista §3 de la v1): afinado
+`ℛ*`/`L₀`/`o(k)` del Lema 11 y de `K(p)` (`K_p_gnnw.py` usa la región interior por
+su propio `G` — sólo puede mejorar); la conversión sesgo→densidad con constantes
+(`ε₀`-casi-regularidad en la identidad `acuerdo = 2|N(v)∩Z|`); el lado
+anticorrelacionado (color azul del candidato — el Lema 11 ya es bicolor); y el perfil
+graduado `F(t)` escrito dentro de la prueba del layercake (§2 de esa nota, cambio
+mecánico de la capa alta).
+
+---
+
+## 1. El enunciado (v1, condicional — registro y fallback con ventana ancha)
 
 > **Teorema (RAM) [condicional].** Existen `δ ∈ (0.02, 0.131)` y `m₀` tales que, si
 > todo host `(1+ε₀)`-casi-regular denso de orden `m ≥ m₀` satisface

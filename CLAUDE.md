@@ -229,11 +229,18 @@ solapamiento `[0.134, 0.25]`. Precio: la ventana de (RAM) incondicional baja a
 `δ ∈ (0.02, ~0.045)` (fina en la frontera `t₁ ≈ 0.23`, justo sobre la vara GNNW).
 ⚠ Falla registrada: dicotomía de UNA escala imposible (C = 0.8 vs pivote) — misma
 lección que la dicotomía métrica de T1.
-**Lo que queda para (RAM) incondicional (todo molienda o lectura dirigida, CERO
-hipótesis con nombre)**: (i) afinado de `K(p)` (borde `ℛ*`, `L₀`, óptimo exacto);
-(ii) caso `j ≥ 4` (DIC-C/desdoblamiento) y lado azul; (iii) perfil de capas `F(t)` en
-H-cola + constantes del solapamiento; (iv) resto de molienda (S2/S3 —vía DFT-finita—,
-suma sobre plantillas, entrada blanda, telescopio); (v) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
+**Perfil de capas con navaja (`perfil_capas_2026-08-09.md`, cierre)**: `j ≥ 4`
+CERRADO (pivote de prefijo → recursión a j=2, DIC-C de repuesto); curvas
+`C_boost/C_cake` punto a punto **corrigen el "sin gap"**: bajo `ℓ = y/2` el `δ*` da
+≈ 0.017 (✗ debajo de la vara); bajo la estructura real `ℓ = y−w` da ≈ 0.03 (✓).
+⚠ Amplificación recursiva del pivote: NO existe (2t−1 < t), registrada muerta.
+**EL número que decide: la optimización conjunta `(w,t)`** (30 líneas sobre
+`K_p_gnnw.py` + pesos de Ψ, criterio prefijado `δ* > 0.0192`) — el próximo bloque.
+**Lo que queda para (RAM) incondicional**: (i) **LA CONJUNTA (w,t)** — decide δ*;
+(ii) si da corto: mejorar `K(p)` en `p` alto (donde Lemma 11 pierde vs extremo
+completo) o usar el lado azul del candidato; (iii) afinado `ℛ*`/`L₀`; (iv) resto de
+molienda (S2/S3 —vía DFT-finita—, suma sobre plantillas, entrada blanda, telescopio);
+(v) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
 README §15.1, respuesta a McKay (aprobado).
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso

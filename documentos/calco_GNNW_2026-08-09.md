@@ -95,8 +95,13 @@ Molienda §5                         PENDIENTE    afinado numérico + j≥4 + co
 ```
 
 **La foto**: (H̄-final) **deja de ser una hipótesis** — se disuelve en una dicotomía
-con las dos ramas demostrables: sesgos chicos los mata el layer-cake solo (`t ≤ ¼`,
-gratis), sesgos grandes los convierte el Lema 11 de GNNW (local, citado) en
-`hom > (½+δ)log₂m` vía el pivote. El precio: la ventana de `δ` baja a `(0.02, ~0.04)`.
-**(RAM) incondicional queda a molienda declarada de distancia** — por primera vez sin
-ninguna hipótesis con nombre.
+con las dos ramas demostrables: sesgos chicos los mata el layer-cake solo, sesgos
+grandes los convierte el Lema 11 de GNNW (local, citado) en `hom > (½+δ)log₂m` vía el
+pivote. **(RAM) incondicional queda a molienda declarada de distancia** — por primera
+vez sin ninguna hipótesis con nombre.
+
+> ⚠ **Corrección de la misma noche (`perfil_capas_2026-08-09.md`)**: el "sin gap" de
+> arriba vale en la frontera baja; la cobertura en la cola alta (`t ∈ [0.5, 1)`) y el
+> `δ*` final dependen de la potencia por nivel del cake (`ℓ = y−w`): la conjunta
+> `(w,t)` — computable, criterio prefijado — decide entre `δ* ≈ 0.03` (publicable) y
+> `≈ 0.017` (subsumido). Ver esa nota antes de citar la ventana.

@@ -975,8 +975,15 @@ xychart-beta
   │                                                  cuantificado ✅; rendija = 𝓗-conteo
   │                                                  (MW 1991, cita del paper) validado
   │                                                  1.014, vacía si y ≤ 7
-  │  🟡  M2-min — EL NÚCLEO   ◄── ACÁ ESTAMOS       (vía R2 ↓; cociente (Q) MEDIDO = 1:
-  │                                                  agregado 0.92–1.01 exhaustivo)
+  │  ✅✅ M2-min (ya no es "el escalón misterioso")   reducción (Q) probada; gaussiano ⟸
+  │                                                  (TD) probado (R1 sin residuo); capas
+  │                                                  mod-q probadas; S2 y S3 DISUELTAS
+  │                                                  (meseta = (Q)·y; DFT soporte finito);
+  │                                                  (Q) medido = 1 exhaustivo
+  │  🟡  MOLIENDA FINAL   ◄── ACÁ ESTAMOS            bootstrap del régimen medio +
+  │                                                  entrada blanda + integración de
+  │                                                  constantes (~2 semanas; lista
+  │                                                  completa en teorema_RAM v2 §0.2)
   └─────────────────────────────────────────────────
             ▲
   ┌─────────┴─ R2 — LA PIEZA CENTRAL DE M2-MIN (construida el 2026-08-08) ─────
@@ -1010,11 +1017,15 @@ xychart-beta
   ✅ probado · ✅✅ probado y medido · 🟡 en curso · ⬜ abierto · ❌ refutado (y reemplazado)
 ```
 
-**Lo que separa a (RAM) de teorema**: ya no hay hipótesis con nombre — queda la
-**molienda declarada** (`teorema_RAM_2026-08-09.md` §3 + afinado de la conjunta:
-borde `ℛ*`/`L₀` de GNNW, constantes de (TD), S2/S3, suma sobre plantillas, entrada
-blanda, telescopio). La ventana final es `δ ∈ (0.02, ~0.03)`: más angosta que la
-condicional, pero **incondicional** y arriba del piso heredado.
+**Lo que separa a (RAM) de teorema** (enunciado v2 incondicional:
+`teorema_RAM_2026-08-09.md` §0): ya no hay hipótesis con nombre ni ideas pendientes —
+queda **molienda declarada, ~2 semanas + redacción**: (1) el bootstrap del régimen
+medio (la única inducción real por escribir), (2) la entrada blanda, (3) seis pasadas
+de bookkeeping (constantes de (TD), afinado GNNW `ℛ*`/`L₀`, uniformidad de plantillas,
+telescopio, banda rala determinística, perfil `F(t)` en el layercake), y (4) la
+integración final de constantes. Ventana: `δ ∈ (0.02, ~0.03)` — más angosta que la
+condicional, pero **incondicional** y arriba del piso heredado. Los dos márgenes a
+vigilar: `δ* = 0.025–0.030` vs vara `0.0192`, y el encaje global de constantes.
 
 **La convergencia — todas las rutas vivas terminan en el mismo núcleo** (por eso R2 es
 la apuesta central; medido el 2026-08-08: los hosts duros son codegree-balanceados al

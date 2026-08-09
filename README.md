@@ -13,6 +13,26 @@ arXiv enviado)**, que mejora la de Dyson–McKay (4.257, y 2.424 en su v2 anunci
 
 Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de este archivo.
 
+**La línea de flotación** (al 2026-08-09) — todo lo de arriba **no** está demostrado;
+todo lo de abajo sí (o está medido con criterio prefijado):
+
+```
+        ERDŐS #82:  f(n)/log n → ∞                        ABIERTO
+        T2 (paso de contracción, spread > 1)              ABIERTO (≈ tamaño de #82)
+        T1-débil (F ≥ ω(log) en spread ≤ 1)               ABIERTO (M2-min es su caso base)
+        (H̄-final)  — LA hipótesis                         medida a favor (C_emp 3.2–3.8
+                                                          vs 0.8), sin prueba
+════════════════════ LO DEMOSTRADO LLEGA HASTA ACÁ ════════════════════════════
+        (RAM) f ≥ (½+δ)log₂n, δ ∈ (0.02, 0.131)           condicional a (H̄-final)+B_spec
+                                                          (módulo pasadas de constantes)
+        M2-min ⟸ (TD) ⟸ energía (H_w)                     R1 exacto; (TD) medida z² ≈ 1
+        M1 (telescopio por niveles)                       sin abierto propio
+        banda rala (tricotomía: Turán / 𝓗-conteo / CLT)   probada / citada / validada
+        S1 · Lema D · T v2 · umbral de swaps · flujo      probados (+ medidos)
+        Teorema A: f(n) ≤ 2.3316·√n                       enviado a arXiv (submit/7926821)
+        piso heredado 0.5192·log₂n (GNNW) y techo 2·log₂n de toda la ruta Ramsey
+```
+
 ---
 
 ## Resultados concretos de este repositorio

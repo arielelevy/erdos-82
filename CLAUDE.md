@@ -187,9 +187,19 @@ XOR-módulo que predice `N(a)ΔN(c)`). Medida prefijada CT1/CT2: **CUMPLE** —
 `z² = 0.985–1.03` en `G(256/512,½)`, 0 colas; contraejemplo elevado 3× (la predicción
 discriminante ✓). **La dureza de M2-min quedó comprimida en (TD) + (H̄-final)** — dos
 enunciados de la misma familia espectral.
-**Lo que queda**: (i) (TD) ⟸ W1/Cauchy–Schwarz — la pasada formal (la reducción está
-esbozada en §3 de la nota); (ii) capas q>2 del cociente; (iii) máquina libre:
-N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
+**(TD) FORMALIZADA y TEOREMA (RAM) REDACTADO (2026-08-09 noche,
+`TD_formal_2026-08-09.md` + `teorema_RAM_2026-08-09.md`)**: **Lema TD-X** (exacto,
+0/200): `1_{D'} = (1−χ_{ac})/2` ⟹ los sesgos cruzados son (H_w) **puros** en órdenes
+`≤ y+1` — no hay familia cruzada; intercambio de sumas + C-S por peso ⟹ (TD) contra la
+energía (H_w) con `ε = O(m^{−½})` ⟹ **(TD) condicional a (H̄-final)+B_spec, sin
+hipótesis nueva**. Con eso el **Teorema (RAM) quedó enunciado completo y condicional
+sólo a (H̄-final) + B_spec = O(1)**, con la lista exhaustiva de pasadas pendientes
+(molienda, sin ideas: teorema_RAM §3) y el encuadre de publicación (mecanismo
+no-Ramsey vs piso GNNW). README: línea de flotación al tope.
+**Lo que queda para (RAM)**: (i) LA decisión — probar (H̄-final) (P27b/no-step) o
+publicar condicional; (ii) la molienda de teorema_RAM §3 (constantes de (TD), energía
+en el piso, S2/S3, suma sobre plantillas, entrada blanda, λ↔B_spec, banda rala
+determinística); (iii) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
 README §15.1, respuesta a McKay (aprobado).
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso

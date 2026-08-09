@@ -510,8 +510,14 @@ trece notas con todas las demostraciones. Resumen en diez líneas:
   por `(F,π)` sin residuo ⟹ ratio hipergeométrico exacto). (TD) = equidistribución de
   clases de tipo a través de `D'`; por Fourier = sesgos (H_w) cruzados; **medida
   prefijada CUMPLE** (`z² ≈ 1` en `G(256/512)`, contraejemplo elevado 3× = la
-  predicción discriminante). Estado de (RAM): todo probado, reducido o citado salvo
-  **(TD)** (pasada formal W1/Cauchy–Schwarz esbozada) y **(H̄-final)**.
+  predicción discriminante).
+- **2026-08-09 noche — (TD) formalizada y TEOREMA (RAM) REDACTADO**
+  (`TD_formal_2026-08-09.md`, `teorema_RAM_2026-08-09.md`): **Lema TD-X** exacto
+  (`1_{D'} = (1−χ_{ac})/2` ⟹ sesgos cruzados = (H_w) puros, órdenes ≤ y+1, 0/200) +
+  intercambio de sumas + C-S por peso ⟹ (TD) contra energía (H_w), `ε = O(m^{−½})`.
+  **Teorema (RAM) condicional SOLO a (H̄-final) + B_spec = O(1)**, enunciado completo
+  con dependencias etiquetadas y lista exhaustiva de molienda (§3). Queda: probar
+  (H̄-final) (P27b) o publicar condicional.
 
 ## 5. Plan vigente — decisión del 2026-08-05
 

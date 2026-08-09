@@ -275,6 +275,32 @@ paramétrica** escrita en `teorema_RAM` (pedido de Ariel): enunciado contra
 `1/log₂B`, break-even `B ≈ 3.70–3.745` vs 3.8 vigente; la rama de sesgo compone con
 mejoras vía interfaz de books, la de conteo es ciega a `B` (estructural:
 unión-de-cliques refuta "piso+δ′" host-free).
+**★★★ RAMA PARALELA — EL UMBRAL ES MÓVIL (`tecnicas_exportables_2026-08-09.md`,
+`medir_kswaps.py` + `medir_kswaps_dinamica.py`)**. Tres auditorías adversariales del memo
+de compresión (dinámica / Halász / KSSS) coinciden: **la única pared dura de la
+arquitectura es el umbral de swaps `c = 1`** — todo lo demás son constantes. Pero el
+umbral está probado sólo para `k = 1`, y la granularidad es **parámetro libre**. Con
+`k`-swaps (granularidad 1 sobre los `y−k` intactos): `p_k = C(2k,k)/4^k` ⟹
+`#k-swaps ≈ m^{k − c·log₂(1/p_k)}` ⟹ **umbral `c_k = k/log₂(1/p_k) ≈ 2k/log₂(πk) → ∞`**
+(`c_1 = 1.000` reproduce exacto el teorema probado; `c_2 = 1.413`, `c_4 = 2.138`,
+`c_8 = 3.407`). **K1 CUMPLE 45/45** (obs/pred 0.65–1.38 vs criterio [0.4,2.5], `k=1,2,3`,
+certificados + `G(m,½)`); K2 CUMPLE (a `m=40,y=10`: 5.8 → 109 → 1435 movimientos);
+K3′ parcial (`k=2` 60 % vs `k=1` 0 % en la escala dura; `k≥3` confundido por cobertura
+0.8 %/0.06 % — mide buscabilidad, no disponibilidad; el flujo sólo necesita existencia).
+Los `k` recién llegados no heredan grado ⟹ factor `y^{−k/2}` = **polilog, el umbral
+sobrevive**; álgebra/paridad/retículo se heredan sin tocar. **La barrera "no hay
+constructivo arriba de `log₂m`" — que explicaba cuatro negativos del proyecto — es del
+MOVIMIENTO, no del problema.** Escalera (con `c*_k ≈ 0.63·c_k`, conjetura): `k≈8` sería
+el primer mecanismo capaz de superar `2log₂n` = techo de TODA ruta Ramsey; **`k = ω(1)`
+creciendo arbitrariamente lento ⟹ `f/log n → ∞` = #82**. Precio identificado y finito:
+(a) re-derivar la clausura para `k`-testigos, (b) la rama estructural a escala `ω(log)`
+debe ir por **A1/A2 (gemelos), no por books** (GNNW topa en `2log₂n`). Además: 7 técnicas
+exportables inventariadas con ancestro (cocientes-vs-absolutos = pro-concentración por
+switching, la más valiosa; W1/En-K; R1/F₂; eliminación de hipótesis por dicotomía
+graduada; Lema 11 local; C1-E). Descartados por las auditorías, no reabrir: "matar la
+dinámica" (el CLT local directo es FALSO host-free y probaría `f = Ω(n^{2/3})`), Halász
+para C1 (los pesos `m^{−w_J}` son `C(m,w)/m^w ≤ 1/w!`, contabilidad), KSSS a escala log
+(su Thm 1.5 pide `|U|` lineal; `m^c` frecuencias dejan la unión en el borde).
 **Lo que queda (lista final, en orden)**: (i) estratificación de plantillas para la
 zona residual rank-`O(1)` (la rama `B_spec`-grande, plantilla Mod-2; junto con C2);
 (ii) entrada blanda bajo el perfil; (iii) bookkeeping

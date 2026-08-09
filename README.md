@@ -894,7 +894,10 @@ xychart-beta
   │  ✅✅ steering = b-matching                       (99–100 % medido, 2–4 pasos)
   │  ✅  identidad del flujo (switching)             (re-derivada ✅; 2 costuras → M1)
   │  ⬜  M1: momentos por nivel                      (técnico, plantilla Prop 4.2)
-  │  ⬜  banda rala                                  (aislada, presumiblemente fácil)
+  │  🟡  banda rala → cuatricotomía                  piso Turán subido a d ≤ m/y ✅;
+  │                                                  CLT-ralo cuantificado (yd/m ≥ ln y/2) ✅;
+  │                                                  queda la rendija Poisson (ancho loglog,
+  │                                                  presupuesto sobrado)
   │  🟡  M2-min — EL NÚCLEO   ◄── ACÁ ESTAMOS       (vía R2 ↓, ensamblaje escrito)
   └─────────────────────────────────────────────────
             ▲
@@ -912,9 +915,12 @@ xychart-beta
   │  🟡  S1: herencia bajo borrado        MEDIDA ✅ (0.0002 vs 2% permitido) y
   │                                       reducida a B_spec = O(1); falta la pasada
   │  🟡  (H_w) cuantificada               media PROBADA (colapsa a niveles 1–2);
-  │                                       cola = momentos + B_spec + (H̄) [esquema]
-  │  ⬜  (H̄) / no-step                    LA hipótesis: fracción de XOR-módulos
-  │                                       ≤ m^(−j/4); medida ≈ 0 en reales (P27b)
+  │                                       cola: bastan colas POLINOMIALES (2^y = m^c) —
+  │                                       extremos probados (Chebyshev + side-swap);
+  │                                       queda el bootstrap del medio (O(1) rondas)
+  │  ⬜  (H̄) / no-step                    LA hipótesis, debilitada a ORDEN CONSTANTE
+  │                                       (j ≤ O(1)); el rango j ≤ 6 ya medido ≈ 0
+  │                                       en hosts reales la cubre (P27b)
   └─────────────────────────────────────────────────────────────────
   ✅ probado · ✅✅ probado y medido · 🟡 en curso · ⬜ abierto · ❌ refutado (y reemplazado)
 ```

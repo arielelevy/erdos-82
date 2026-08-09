@@ -122,9 +122,15 @@ simplificaciones y una corrección**: (i) las colas necesarias son **polinomiale
 debilitada a orden constante** `j ≤ O(1/cκ̃)` — el rango `j ≤ 6` ya medido la cubre.
 ⚠ Corrección: el régimen medio es un **bootstrap convergente en O(1) rondas** (inducción
 real por escribir), no plantilla — el "estándar" de anoche era optimista en precio.
+**Banda rala HECHA en pasada de constantes (2026-08-09, `banda_rala_2026-08-09.md`)**:
+piso de independencia sube a `d ≤ m/y` (Turán, probado); rama CLT-rala cuantificada
+exacta (`yd/m ≥ ln y/2`, la cadena corre igual); ⚠ **rendija Poisson nueva**
+(`m/y < d < m·ln y/(2y)`, ancho loglog): presupuesto sobrado (`y·ln y` vs `1.26y²`),
+falta el CLT local en régimen Poisson — tercera parametrización de lo ya construido.
+Tricotomía → **cuatricotomía**.
 **Hoy (2026-08-09)**: (i) el bootstrap del régimen medio (la inducción de H-cola);
-(ii) M1 (bulk gaussiano + S1 ⟸ B_spec); (iii) (H̄) vía no-step; (iv) banda rala;
-(v) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
+(ii) M1 (bulk gaussiano + S1 ⟸ B_spec); (iii) CLT-Poisson de la rendija; (iv) (H̄) vía
+no-step; (v) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
 README §15.1, respuesta a McKay (borrador aprobado).
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso

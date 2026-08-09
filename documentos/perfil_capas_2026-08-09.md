@@ -74,3 +74,25 @@ pero el `δ*` es una carrera de constantes genuina cuyo resultado depende de la 
 por nivel del cake — un número que ya está en `Hcola_momentos`, no una incógnita nueva.
 La regla del proyecto aplica: la conjunta se corre con criterio prefijado antes de
 declarar la ventana.
+
+## 5. ► LA CONJUNTA, CORRIDA (misma noche) — **CUMPLE el criterio prefijado**
+
+Con el cableado completo (`Hcola_layercake` §2–3): potencia = `w* ≥ y/2` ✓ (el
+escenario conservador), y la pared del `+¼` **se disuelve** — el trade-off
+`(γ, r, w₃)` del layercake §3 da `C > c + 4γ` con `γ` arbitrariamente chico pagando
+`w₃ = O(c/γ)` constante. Primer intento: `δ* = 0.013` ✗ — autopsia: **bug en `K(p)`**
+(usé `G(λ)` para `λ > 1`; el Teorema 1 vale para `ℓ ≤ k` — corresponde `λ·G(1/λ)`, y
+`G(s) < 0` para `s < 1.59`: la región estaba subestimada justo donde muerde).
+Corregido (`K_p_gnnw.py`):
+
+```
+K(p):  0.505 (p=½)  0.551 (0.6)  0.597 (0.7)  0.645 (0.8)  0.695 (0.9)
+conjunta:  γ=0.02 → δ* = 0.014 ✗ | γ=0.01 → δ* = 0.025 ✓ | γ=0.005 → δ* = 0.030 ✓
+                                    (binding t = 0.63 en todos)
+```
+
+> **δ* = 0.025–0.030 > 0.0192 = vara GNNW: la dicotomía CIERRA, incondicional,**
+> con `γ ≤ 0.01` (constante, permitido). La ventana final de (RAM) incondicional:
+> **`δ ∈ (0.02, ~0.03)`**. Caveats declarados: región `ℛ` por aproximación interior
+> (sólo puede mejorar), pérdidas `o(k)` de GNNW y `ℓ ≥ L₀` van al `−O(1)` del
+> enunciado, y el binding `t = 0.63` deja margen si `K(p)` se afina.

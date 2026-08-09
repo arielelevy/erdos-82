@@ -20,11 +20,17 @@ todo lo de abajo sí (o está medido con criterio prefijado):
         ERDŐS #82:  f(n)/log n → ∞                        ABIERTO
         T2 (paso de contracción, spread > 1)              ABIERTO (≈ tamaño de #82)
         T1-débil (F ≥ ω(log) en spread ≤ 1)               ABIERTO (M2-min es su caso base)
-        (H̄-final)  — LA hipótesis                         medida a favor (C_emp 3.2–3.8
-                                                          vs 0.8), sin prueba
+        (RAM) — molienda declarada                        lista finita (teorema_RAM §3 +
+                                                          afinado de la conjunta); SIN
+                                                          hipótesis con nombre
 ════════════════════ LO DEMOSTRADO LLEGA HASTA ACÁ ════════════════════════════
-        (RAM) f ≥ (½+δ)log₂n, δ ∈ (0.02, 0.131)           condicional a (H̄-final)+B_spec
-                                                          (módulo pasadas de constantes)
+        (RAM) f ≥ (½+δ)log₂n — ARQUITECTURA COMPLETA      δ ∈ (0.02, ~0.03): la dicotomía
+                                                          de sesgos cierra — capas chicas:
+                                                          layer-cake (gratis); grandes:
+                                                          pivote + Lema 11 de GNNW (local,
+                                                          citado); conjunta (w,t) CUMPLE
+                                                          prefijado (δ* = 0.025–0.030 >
+                                                          vara 0.0192). (H̄-final) disuelta.
         M2-min ⟸ (TD) ⟸ energía (H_w)                     R1 exacto; (TD) medida z² ≈ 1
         M1 (telescopio por niveles)                       sin abierto propio
         banda rala (tricotomía: Turán / 𝓗-conteo / CLT)   probada / citada / validada
@@ -990,20 +996,25 @@ xychart-beta
   │  ✅  Teorema H-cola COMPLETO           layer-cake de dos capas, constantes
   │                                       explícitas ⟹ el Teorema Ψ y la capa mod-2
   │                                       de M2-min PROBADOS condicionales a (H̄-final)
-  │  🟡  (H̄-final) / no-step              LA hipótesis (única): P(β̃_J > m^(−γ')) ≤
-  │                                       m^(−C), C > c+¼ basta; ESCALAMIENTO MEDIDO:
-  │                                       C_emp ≈ 3.2–3.8 y acelerando (m ≤ 800),
-  │                                       control XOR-módulos constante ✓; queda la
-  │                                       prueba (no-step, P27b) o asumirla
+  │  ✅✅ (Q) gaussiano ⟸ (TD) ⟸ (H_w)      R1 switching sin residuo (probado); Lema
+  │                                       TD-X exacto 0/200; (TD) medida z² ≈ 1;
+  │                                       (Q) medido = 1 exhaustivo (CQ 10/10)
+  │  ✅✅ (H̄-final) DISUELTA               ya no es hipótesis: dicotomía por capas —
+  │                                       sesgos t ≤ ¼: layer-cake gratis; t grandes:
+  │                                       pivote (½+t/2 por fila) + Lema 11 de GNNW
+  │                                       (LOCAL, citado) ⟹ hom > (½+δ)log₂m; la
+  │                                       conjunta (w,t) CUMPLE prefijado: δ* = 0.025
+  │                                       –0.030 > vara 0.0192 (binding t = 0.63);
+  │                                       escalamiento medido C_emp ≈ 3.2–3.8 ✓
   └─────────────────────────────────────────────────────────────────
   ✅ probado · ✅✅ probado y medido · 🟡 en curso · ⬜ abierto · ❌ refutado (y reemplazado)
 ```
 
-**Lo que separa a (RAM) de teorema, en dos líneas**: (1) el término gaussiano del
-cociente (Q) de M2-min — medido = 1 exhaustivo, por probar (rutas R1/R2 del ensamblaje);
-(2) la hipótesis **(H̄-final)** — medida con `C_emp ≈ 3.2–3.8` contra `0.8` requerido,
-por probar (P27b) o asumir (versión condicional). Todo lo demás de la cadena está
-probado, reducido a esas dos piezas, o citado.
+**Lo que separa a (RAM) de teorema**: ya no hay hipótesis con nombre — queda la
+**molienda declarada** (`teorema_RAM_2026-08-09.md` §3 + afinado de la conjunta:
+borde `ℛ*`/`L₀` de GNNW, constantes de (TD), S2/S3, suma sobre plantillas, entrada
+blanda, telescopio). La ventana final es `δ ∈ (0.02, ~0.03)`: más angosta que la
+condicional, pero **incondicional** y arriba del piso heredado.
 
 **La convergencia — todas las rutas vivas terminan en el mismo núcleo** (por eso R2 es
 la apuesta central; medido el 2026-08-08: los hosts duros son codegree-balanceados al

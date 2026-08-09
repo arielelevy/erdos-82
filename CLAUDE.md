@@ -236,11 +236,17 @@ CERRADO (pivote de prefijo → recursión a j=2, DIC-C de repuesto); curvas
 ⚠ Amplificación recursiva del pivote: NO existe (2t−1 < t), registrada muerta.
 **EL número que decide: la optimización conjunta `(w,t)`** (30 líneas sobre
 `K_p_gnnw.py` + pesos de Ψ, criterio prefijado `δ* > 0.0192`) — el próximo bloque.
-**Lo que queda para (RAM) incondicional**: (i) **LA CONJUNTA (w,t)** — decide δ*;
-(ii) si da corto: mejorar `K(p)` en `p` alto (donde Lemma 11 pierde vs extremo
-completo) o usar el lado azul del candidato; (iii) afinado `ℛ*`/`L₀`; (iv) resto de
-molienda (S2/S3 —vía DFT-finita—, suma sobre plantillas, entrada blanda, telescopio);
-(v) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
+**★★★ LA CONJUNTA CORRIDA Y CUMPLE (2026-08-09, cierre real — `perfil_capas` §5)**:
+la pared del `+¼` se disuelve (layercake §3: `C > c+4γ`, `γ` chico gratis); primer
+intento 0.013 ✗ → autopsia: bug en `K(p)` (`λ>1` pide `λ·G(1/λ)`, no `G(λ)`) →
+corregido: **`δ* = 0.025–0.030 > 0.0192`** (γ = 0.01/0.005, binding `t = 0.63`).
+**La dicotomía CIERRA incondicional: (RAM) con `δ ∈ (0.02, ~0.03)`, sin ninguna
+hipótesis con nombre.** README actualizado (línea de flotación + mapa).
+**Lo que queda (todo molienda declarada)**: (i) afinado `ℛ*`/`L₀`/`o(k)` de GNNW y
+la conversión sesgo→densidad con constantes; (ii) constantes de (TD) y energía;
+(iii) S2/S3 (vía DFT-finita), suma sobre plantillas, entrada blanda, telescopio;
+(iv) redactar **Teorema (RAM) v2 incondicional** consolidando teorema_RAM +
+DIC/calco/perfil; (v) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
 README §15.1, respuesta a McKay (aprobado).
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso

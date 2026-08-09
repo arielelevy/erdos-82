@@ -526,11 +526,14 @@ trece notas con todas las demostraciones. Resumen en diez líneas:
 - **★★ 2026-08-09 (cierre) — EL CALCO DE GNNW CIERRA LA DICOTOMÍA
   (`calco_GNNW_2026-08-09.md`, `K_p_gnnw.py`)**: Lema 11 de GNNW es **local** ⟹ sesgo
   `t` ⟹ candidato `(B, N(u₀))` con densidad `½+t/2` por fila ⟹ `hom ≥ K(½+t/2)·log₂m`
-  con `K(p)` computado de su propia región (cruce en `p ≈ 0.567`; `K(0.625) = 0.5448`).
-  Layer-cake mata `t ≤ ¼` gratis; boost cubre `t ≥ 0.134`: **solapamiento, sin gap,
-  sin hipótesis con nombre**. (H̄-final) deja de ser hipótesis. Ventana incondicional:
-  `δ ∈ (0.02, ~0.045)`. Queda molienda declarada (ℛ*/L₀, j ≥ 4, perfil F(t),
-  constantes). **(RAM) incondicional: arquitectura completa.**
+  con `K(p)` computado de su propia región. (H̄-final) deja de ser hipótesis.
+- **★★★ 2026-08-09 (cierre real) — LA CONJUNTA (w,t) CORRIDA Y CUMPLE
+  (`perfil_capas_2026-08-09.md` §5)**: `j ≥ 4` cerrado (pivote de prefijo); la pared
+  del `+¼` se disuelve (layercake §3, `γ` chico); bug de `K(p)` encontrado y corregido
+  (`λ>1 ⟹ λ·G(1/λ)`); **`δ* = 0.025–0.030 > vara 0.0192`** (binding `t = 0.63`).
+  **(RAM) INCONDICIONAL con `δ ∈ (0.02, ~0.03)` — arquitectura completa, dos ramas
+  demostrables, CERO hipótesis con nombre.** Queda molienda declarada (ℛ*/L₀/o(k),
+  constantes de (TD), S2/S3, plantillas, telescopio) + redactar Teorema (RAM) v2.
 
 ## 5. Plan vigente — decisión del 2026-08-05
 

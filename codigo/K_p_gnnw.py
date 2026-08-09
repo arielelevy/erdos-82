@@ -10,7 +10,10 @@ def G(l):
     return (-0.25 * l + 0.03 * l * l + 0.08 * l ** 3) * math.exp(-l)
 
 def h(l):
-    return math.exp(-G(l)) * l ** l / (1 + l) ** (1 + l)
+    # R(k, l*k): para l <= 1 usa G(l) directo; para l > 1, swap (Teorema 1 vale
+    # para ell <= k): exponente por k = l * G(1/l).
+    expo = G(l) if l <= 1 else l * G(1.0 / l)
+    return math.exp(-expo) * l ** l / (1 + l) ** (1 + l)
 
 LAMS = [0.05 * i for i in range(1, 200)]
 

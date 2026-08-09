@@ -851,7 +851,7 @@ ERDŐS #82 :  f(n)/log n → ∞
 ├─■ RUTA B — condicional, de un saque:  (H-typ) ⟹ f ≥ n^δ ⟹ #82
 │  │
 │  ├── ✔  N1: A_ε = √(2e/ε) explícita (el costo de la ventana angosta, probado)
-│  ├── ☐  N2: formalizar el teorema condicional (corto, publicable)
+│  ├── ✔  N2: Teorema N2 (bootstrap lineal) + corolarios (H-typ-débil)/(BOOT′) ⟹ #82
 │  └── ☐  N3: construcciones no-graphon (refutar o dar evidencia)  [cómputo local]
 │
 └─■ RUTA A — incondicional, por etapas   ★ LA CAMPAÑA ACTUAL

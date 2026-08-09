@@ -17,8 +17,10 @@ Etiquetas de costo: **[T]** teoría pura, ya · **[CL]** cómputo local barato, 
 ```
 N1  (A_ε explícita)                HECHA     probada: A_ε = √(2e/ε) (N1_ventana_angosta);
                                              alimenta la Ruta B de la consolidación
-N2  (teorema condicional H-typ)    EN PIE    pendiente de formalizar; orden 4 de la
-                                             consolidación §5
+N2  (teorema condicional H-typ)    HECHA     formalizada 2026-08-08 noche: Teorema N2
+                                             (motor) + corolarios N2.1/N2.2; el corte
+                                             (¿≡ BOOT′?) NO se dispara
+                                             (N2_teorema_condicional_2026-08-08.md)
 N3  (construcciones no-graphon)    EN PIE    [CL] cola de cómputo, tras N10
 N4  (evicción + Lema E)            HECHA     N4_eviccion_autocota; el Lema E además
                                              RE-DERIVADO EN FRÍO ✓ (R2_S2_refutacion §1)

@@ -494,7 +494,9 @@ trece notas con todas las demostraciones. Resumen en diez líneas:
   meseta = ½ de `𝒮₂`, medida 0.50); el calco del Prop 4.2 corregido (`Z` log-normal,
   `Var(lnZ) = Θ(y)` — alcanza igual); **Lema S1 PROBADO** para todo par
   (`Σdev² ≤ λ/κ₀`, `λ = ‖A−p𝟙ᵀ‖²`, 0/2400); ley `avg-baj_t = 0.3(t/y)²E[Z]` universal;
-  único núcleo abierto: **(M1-tilt)**, medido 1±0.005. Y **recalibración del piso**
+  **v2: sin abierto propio** — el telescopio cierra con subidas triviales
+  (`K < 2/(1−ν')`), (M1-tilt) degradado a lectura (1±0.005), y (M1-desc) = kernel (Q)
+  de M2-min con multiplicidad `Θ(t²)`. Y **recalibración del piso**
   (`piso_GNNW_2026-08-09.md`): GNNW 2024 ⟹ piso heredado `0.5192·log₂n`, ventana
   publicable de (RAM) `δ ∈ (0.02, 0.131)`, encuadre = mecanismo no-Ramsey.
 

@@ -153,16 +153,18 @@ telescopio tolera `m^{Θ(1)}` por nivel), **Lema S1 PROBADO** (todo par,
 `Σdev² ≤ λ/κ₀` con `λ = ‖A−p𝟙ᵀ‖²`, verificado 0/2400, margen 5–12×; parámetro
 `B̂_spec = λ/m` ≈ 1 en hosts reales, 2.74 en contraejemplo; ⚠ `λ ↔ B_spec` de T2 queda
 como cálculo), **ley de bajadas** `avg-baj_t = 0.3·(t/y)²·E[Z]` universal en tres
-escalas, y el único núcleo abierto propio: **(M1-tilt)** `E[Z|Φ=t] ≤ poly·E[Z]` —
-medido **1 ± 0.005** (ortogonalidad empírica; candidato: intercambiabilidad).
+escalas. **Corrección v2 (misma jornada): M1 quedó SIN abierto propio** — con la ley
+`(t/y)²·E[Z]` el telescopio cierra con la cota **trivial** de subidas (`K < 2/(1−ν')`,
+margen en toda la ventana); (M1-tilt) degradado a lectura (medido 1 ± 0.005); el único
+condicional de M1 ((M1-desc)) es el kernel (Q) de M2-min con multiplicidad `Θ(t²)`.
+**Todo el peso de (RAM) vuelve a un solo lugar: M2-min.**
 **Y recalibración del piso (`piso_GNNW_2026-08-09.md`, misma sesión)**: ver meta 1
 arriba — ventana publicable `δ ∈ (0.02, 0.131)`, encuadre "mecanismo no-Ramsey",
 README (gráficos con banda Ramsey `[0.519, 2]`), MAPA, síntesis y consolidación
 actualizados; "~70 años" → "~46 / desde ~1980" en todo lo que circula (paper arXiv
 limpio, no menciona la edad).
-**Hoy (2026-08-09), lo que queda**: (i) **(M1-tilt)** por intercambiabilidad — el único
-núcleo propio de M1; (ii) CLT-Poisson de la rendija; (iii) capas q>2 del cociente;
-(iv) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
+**Hoy (2026-08-09), lo que queda**: (i) CLT-Poisson de la rendija; (ii) capas q>2 del
+cociente; (iii) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
 README §15.1, respuesta a McKay (aprobado).
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso

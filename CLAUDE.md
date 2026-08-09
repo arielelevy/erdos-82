@@ -163,8 +163,18 @@ arriba — ventana publicable `δ ∈ (0.02, 0.131)`, encuadre "mecanismo no-Ram
 README (gráficos con banda Ramsey `[0.519, 2]`), MAPA, síntesis y consolidación
 actualizados; "~70 años" → "~46 / desde ~1980" en todo lo que circula (paper arXiv
 limpio, no menciona la edad).
-**Hoy (2026-08-09), lo que queda**: (i) CLT-Poisson de la rendija; (ii) capas q>2 del
-cociente; (iii) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
+**Rendija Poisson RESUELTA en marco (2026-08-09 tarde,
+`rendija_poisson_2026-08-09.md`)**: (i) la rendija es **vacía para `y ≤ 7`**
+(`m ≲ 6700`) y de ancho 4 % en su mínimo — 100 % asintótica; (ii) el marco CLT-Poisson
+de la mañana **REFUTADO con criterio prefijado** (producto marginal falla 8.8×: los
+pares compartidos son el fenómeno a `λ ≈ 1`); (iii) el marco correcto es **𝓗-conteo**
+(`Σ_r |𝓗(y,r)|·p^{yr/2}(1−p)^{…}`, McKay–Wormald 1991 = la cita del paper, sin factor
+de paridad) — validado fresco, ratio 1.014 — y **absorbe el tramo bajo del CLT-ralo**:
+la cuatricotomía tiende a volver a tricotomía. Queda: patrón-pesos en host
+determinístico = kernel (Q)/S1 (el de siempre).
+**Hoy (2026-08-09), lo que queda**: (i) capas q>2 del cociente; (ii) máquina libre:
+N10 → N3 → P24. El peso real: **M2-min (cociente gaussiano de (Q)) y (H̄-final)** —
+todo lo demás de (RAM) está probado, reducido o citado. Lunes ~21:00 AR: número de arXiv → foro #82,
 README §15.1, respuesta a McKay (aprobado).
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso

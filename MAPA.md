@@ -499,6 +499,12 @@ trece notas con todas las demostraciones. Resumen en diez líneas:
   de M2-min con multiplicidad `Θ(t²)`. Y **recalibración del piso**
   (`piso_GNNW_2026-08-09.md`): GNNW 2024 ⟹ piso heredado `0.5192·log₂n`, ventana
   publicable de (RAM) `δ ∈ (0.02, 0.131)`, encuadre = mecanismo no-Ramsey.
+- **2026-08-09 tarde — rendija Poisson resuelta en marco
+  (`rendija_poisson_2026-08-09.md`)**: vacía para `y ≤ 7` (100 % asintótica, ancho 4 %
+  mínimo); el CLT-Poisson de la mañana REFUTADO prefijado (8.8×; pares compartidos);
+  marco correcto = **𝓗-conteo** (MW 1991, cita del paper) + kernel (Q)/S1, validado
+  1.014, que además absorbe el tramo bajo del CLT-ralo. Estado de (RAM): todo probado,
+  reducido o citado salvo **M2-min** (cociente gaussiano) y **(H̄-final)**.
 
 ## 5. Plan vigente — decisión del 2026-08-05
 

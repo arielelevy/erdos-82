@@ -32,6 +32,13 @@ direccionales `d·(1−x)^y ≫ 1` ✓ en toda la sub-banda.
 
 ## 3. ⚠ La rendija Poisson: `m/y < d < m·ln y/(2y)` — **Costura nueva, con presupuesto sobrado**
 
+> **► SUPERADO la misma tarde (`rendija_poisson_2026-08-09.md`)**: el marco
+> "CLT-Poisson por coordenada" de esta sección quedó **REFUTADO con criterio prefijado**
+> (producto marginal falla 8.8× — los pares compartidos son todo el fenómeno a `λ ≈ 1`);
+> el marco correcto es **conteo de patrones `|𝓗(y,r)|`** (McKay–Wormald 1991, la cita
+> del paper) + kernel (Q)/S1, validado fresco (ratio 1.014). Y la rendija es **vacía
+> para `y ≤ 7`** (`m ≲ 6700`): costura 100 % asintótica, ancho 4 % en su mínimo.
+
 Entre el techo de Turán y el piso del CLT queda una rendija de **ancho multiplicativo
 `(ln y)/2`** (un `loglog m`). Ahí:
 

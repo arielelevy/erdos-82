@@ -109,10 +109,17 @@ normalización bajo borrado de `D_ac`** — forma (H_2)-cruzada, medible.
 mal calibrada, |D'|≈10 quita potencia a 3σ) **y reducida a `B_spec = O(1)`** (traza de
 codegrees centrada sobre `D'×D'` — el parámetro de T2): esquema de dos líneas, formalizar
 en la pasada de M1 (`M2min_ensamblaje` §4, bloque S1).
+**(H_w) CUANTIFICADA (2026-08-09 madrugada, `Hw_cuantificada_2026-08-09.md`)**: la
+jerarquía **en media colapsa a niveles 1–2** (PROBADO, dos líneas — sólo normalización +
+gap de gemelos); la **cola** `δ_w ≪ 2^{−y}` sale por momentos `2k = 2y` con constante
+`B_spec` (tercera aparición del parámetro) módulo **UNA** hipótesis limpia:
+**(H̄)** — fracción de XOR-módulos de orden `j ≤ 2y` acotada `≤ m^{−j/4}` (medida ≈ 0 en
+hosts reales a `j ≤ 6`; prueba candidata = no-step/P27b, tipo Frieze–Kannan).
 **Hoy (2026-08-09)**: (i) M1 (bulk gaussiano, calco Prop 4.2, con las bandas del flujo;
-incluye formalizar S1 ⟸ B_spec); (ii) cuantificación de (H_w) / (H ⟸ no-step) — LA
-hipótesis; (iii) banda rala; (iv) al liberar máquina: N10 → N3 → P24. Lunes ~21:00 AR:
-número de arXiv → foro #82, README §15.1, respuesta a McKay (borrador aprobado).
+incluye formalizar S1 ⟸ B_spec y la redacción de los momentos de H-cola); (ii) (H̄) vía
+no-step — el único enunciado no-plantilla que queda; (iii) banda rala; (iv) al liberar
+máquina: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82, README §15.1,
+respuesta a McKay (borrador aprobado).
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso
 desacoplado PID 73380, log en `resultados_funsearch/repesca.log`) → al terminar, publicar

@@ -911,7 +911,10 @@ xychart-beta
   │  ✅  ensamblaje (cocientes v-1)       escrito; expuso la costura S1
   │  🟡  S1: herencia bajo borrado        MEDIDA ✅ (0.0002 vs 2% permitido) y
   │                                       reducida a B_spec = O(1); falta la pasada
-  │  ⬜  (H_w) cuantificada / no-step     la hipótesis del programa (P27b)
+  │  🟡  (H_w) cuantificada               media PROBADA (colapsa a niveles 1–2);
+  │                                       cola = momentos + B_spec + (H̄) [esquema]
+  │  ⬜  (H̄) / no-step                    LA hipótesis: fracción de XOR-módulos
+  │                                       ≤ m^(−j/4); medida ≈ 0 en reales (P27b)
   └─────────────────────────────────────────────────────────────────
   ✅ probado · ✅✅ probado y medido · 🟡 en curso · ⬜ abierto · ❌ refutado (y reemplazado)
 ```

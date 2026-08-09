@@ -96,10 +96,18 @@ Ruta B empaquetada — `N2_teorema_condicional_2026-08-08.md`) y **B(G) de T2 me
 (`T2_B_codeg_2026-08-08.md`): minimizadores codegree-balanceados = `G(m,½)` al decimal ⟹
 T2-para-hosts-duros es la rama "contar" = **el mismo núcleo R2**; el parámetro operativo
 es `B_spec` (C2 falló en `B_par` — rango bajo se diluye en RMS); N9 baja de prioridad.
-**Mañana (2026-08-09)**: (i) ensamblaje capa mod-2 ⟹ cocientes ventana-1 (bookkeeping
-final de M2-min, q chico primo primero, q=4 recursa a capa 2); (ii) (H_w) desde hipótesis
-del host o rama XOR-módulos ⟹ A1/N5; (iii) M1 con las bandas del flujo; (iv) "B_spec
-chico ⟹ (*) sin degeneración" (la traducción corta que le da T2 a los hosts duros).
+**(H_w) FORMALIZADA y el ENSAMBLAJE DE M2-MIN ESCRITO, misma noche**
+(`RAM_Hw_jerarquia_2026-08-08.md`, `M2min_ensamblaje_2026-08-08.md`): (H_w) es el
+espectro de pesos de entradas ralas de `A` (norma `wt(Ax)`; `w=1,2` = hipótesis
+existentes; fallas = XOR-gemelos en cosets; colas medidas finas en hosts reales, gordas
+en el contraejemplo exactamente en `w=1,2`; puente P27b: (H ⟸ no-step)). El ensamblaje
+reduce M2-min a **cocientes host/sub-host** (identidad exacta) con cada término
+adjudicado a una pieza de la noche, y expone **la costura nueva (S1): herencia de la
+normalización bajo borrado de `D_ac`** — forma (H_2)-cruzada, medible.
+**Mañana (2026-08-09)**: (i) **S1** — medirla y probarla (segundo momento de
+`deg(v, D'_ac)` con covarianzas de codegrees); (ii) M1 (bulk gaussiano, calco Prop 4.2,
+con las bandas del flujo); (iii) cuantificación de (H_w) / (H ⟸ no-step); (iv) banda
+rala; (v) al liberar máquina: N10 → N3 → P24.
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso
 desacoplado PID 73380, log en `resultados_funsearch/repesca.log`) → al terminar, publicar

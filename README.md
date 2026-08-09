@@ -909,7 +909,8 @@ xychart-beta
   │  ✅  W1-q (capas q > 2)               dos regímenes; (H_w,q=3) clava √(λ²ʷ+piso²)
   │  ✅  (H_w) formalizada                = wt(A·x); fallas = XOR-gemelos en cosets
   │  ✅  ensamblaje (cocientes v-1)       escrito; expuso la costura S1
-  │  ⬜  S1: herencia bajo borrado        ◄── LO PRÓXIMO (medible ya)
+  │  🟡  S1: herencia bajo borrado        MEDIDA ✅ (0.0002 vs 2% permitido) y
+  │                                       reducida a B_spec = O(1); falta la pasada
   │  ⬜  (H_w) cuantificada / no-step     la hipótesis del programa (P27b)
   └─────────────────────────────────────────────────────────────────
   ✅ probado · ✅✅ probado y medido · 🟡 en curso · ⬜ abierto · ❌ refutado (y reemplazado)

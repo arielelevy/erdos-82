@@ -87,6 +87,26 @@ probarlo: segundo momento sobre `v` de `deg(v, D')`, con las covarianzas de code
 que el proyecto ya modela. **Es la (H_w) de la próxima sesión: nombrada, medible, con
 la misma forma que todo lo demás.**
 
+> **► S1 MEDIDA (2026-08-09, madrugada — `codigo/medir_S1.py`, 2000 pares/host).**
+> Fracción de vértices con `|dev| > 3σ` por par plantilla:
+> ```
+> 6 minimizadores certificados   media 0.0000–0.0003   P95 = 0.0000   ← C1 CUMPLE holgado
+> G(40,½)                        media 0.0001          P95 = 0.0000
+> contraejemplo                  media 0.0035          P95 = 0.0345   ← C2 FALLA como se
+>                                                                       fijó (barra mal
+>                                                                       calibrada: |D'|≈10
+>                                                                       quita potencia al
+>                                                                       test 3σ; señal
+>                                                                       relativa 17×, real)
+> ```
+> **S1 vale en hosts reales con dos órdenes de magnitud de margen.** Y la autopsia da la
+> forma de la prueba: `Σ_v var_v·dev(v)² = Σ_{u,u'∈D'} Σ_v (A_vu−p_v)(A_vu'−p_v)` =
+> diagonal `O(|D'|·m)` + traza de la **matriz de codegrees centrada** sobre `D'×D'` —
+> controlada por `B_spec(G)` (el parámetro de T2, medido `≤ 1.0` en hosts duros):
+> `Σ ≤ |D'|·m + λ_max(C)·|D'| ≤ |D'|·m·(1 + 2B_spec·√m·s̄/m·…)`. Chebyshev ⟹ #outliers
+> `= O(m/t²)` con constante `B_spec`. **S1 ⟸ B_spec = O(1): esquema de dos líneas sobre
+> maquinaria existente** — a formalizar con constantes en la pasada de M1.
+
 **(S2) El caso `a ~ b` y los pasos dobles — plantilla existente.** El flujo con
 switchings compuestos de largo ≤ 2 (multigrafo) quedó verificado en la re-derivación;
 falta escribir la variante de (Q) para el desvío de 2 pasos (medido: cubre el 95 % ya a

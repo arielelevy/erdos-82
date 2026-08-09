@@ -242,11 +242,17 @@ intento 0.013 ✗ → autopsia: bug en `K(p)` (`λ>1` pide `λ·G(1/λ)`, no `G(
 corregido: **`δ* = 0.025–0.030 > 0.0192`** (γ = 0.01/0.005, binding `t = 0.63`).
 **La dicotomía CIERRA incondicional: (RAM) con `δ ∈ (0.02, ~0.03)`, sin ninguna
 hipótesis con nombre.** README actualizado (línea de flotación + mapa).
-**Lo que queda (todo molienda declarada)**: (i) afinado `ℛ*`/`L₀`/`o(k)` de GNNW y
-la conversión sesgo→densidad con constantes; (ii) constantes de (TD) y energía;
-(iii) S2/S3 (vía DFT-finita), suma sobre plantillas, entrada blanda, telescopio;
-(iv) redactar **Teorema (RAM) v2 incondicional** consolidando teorema_RAM +
-DIC/calco/perfil; (v) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
+**Cierre de la noche**: Teorema (RAM) v2 redactado (`teorema_RAM` §0); S2 y S3
+DISUELTAS (meseta = (Q)·y; DFT de soporte finito — `molienda` §3); suma sobre
+plantillas = forma ψ de T v2; **H-cola SIN hipótesis** (`Hcola_layercake` §3bis:
+perfil graduado sustituido en tres líneas + conteo `C_r` explícito — el "bootstrap
+por escribir" quedó cerrado; la negación del perfil activa la rama GNNW).
+**Lo que queda (lista final)**: (i) **entrada blanda** `P(Φ ≤ Ky)` — el ÚNICO ítem de
+escritura matemática real; (ii) bookkeeping: constantes de (TD), afinado GNNW
+(`ℛ*`/`L₀`/`o(k)`, conversión con `ε₀`, lado azul), uniformidad de `|𝒲(a,b)|`,
+telescopio, banda rala determinística; (iii) **integración final de constantes**
+(`c, δ, γ, ε₀, ν, K` coherentes de punta a punta); (iv) redacción del manuscrito;
+(v) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
 README §15.1, respuesta a McKay (aprobado).
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso

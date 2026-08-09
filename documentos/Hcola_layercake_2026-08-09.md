@@ -92,6 +92,43 @@ sobre la grilla certificada, cuando la máquina se libere.
 > Pendiente fino: el mismo test sobre minimizadores certificados grandes cuando haya
 > (la grilla llega a `m = 48`; los aleatorios son el proxy del régimen).
 
+## 3bis. ► Addendum v2 (misma noche): el perfil graduado y el conteo `C_r` — H-cola SIN (H̄-final)
+
+**(a) La sustitución del perfil graduado (tres líneas — el puente a la dicotomía).**
+En el paso (ii), reemplazar la capa alta plana por el perfil por escalas: con
+`F(t) := P_{|J|=j}(β̃_J ∈ [t, 2t))` y la cota de la dicotomía
+`F(t) ≤ m^{−C_cake(t)}`, `C_cake(t) = c(1 − log₂(1/t)/2) + 4γ` (capas diádicas en `t`):
+
+```
+E_J[min(1, W1)] ≤ Σ_{capas t ≥ m^{−γ'}} F(t)·P₀·t^{ℓ}  +  P₀·m^{−γ'y/4}
+              ≤ O(log m)·P₀·m^{−(c+4γ)}              +  P₀·m^{−γ'y/4}
+```
+
+porque **por construcción** `C_cake(t) + (c/2)·log₂(1/t) ≥ c + 4γ` para toda capa
+(`ℓ ≥ y/2` ⟹ `t^ℓ ≤ m^{−(c/2)log₂(1/t)}`). Es exactamente lo que el paso (iii)
+consumía de `(H̄-final)` con `C > c + 4γ` — **el teorema corre igual con el perfil, y
+el perfil es lo que la dicotomía de `calco_GNNW`/`perfil_capas` garantiza en la rama
+probabilística**. (H̄-final) queda formalmente reemplazada; su negación a cualquier
+escala activa la rama GNNW.
+
+**(b) El conteo de emparejamientos `C_r` (el término `m^{−r}`, explícito).**
+`E[β_R^{2r}] = (m−ℓ)^{−2r}·Σ_{(v_1…v_{2r})} E[Π σ_{v_i}]`; agrupando por el conjunto
+impar `J` (`|J| = j` par): el número de `2r`-tuplas con conjunto impar `J` es
+`≤ (2r)^{2r}·m^{(2r−j)/2}` (los `2r−j` slots restantes se aparean: elegir el patrón de
+apareamiento `≤ (2r)^{2r}` y los `≤ (2r−j)/2 + j` valores libres). Con `|E[Πσ]| ≤ 1`
+para `J = ∅` y `≤ E_J`-promedio para `J ≠ ∅`:
+
+```
+E[β_R^{2r}] ≤ (2r)^{2r}·[ m^{−r}  +  max_{j ≤ 2r, par}  m^{j/2−r}·E_{|J|=j}[min(1, W1(β̃_J; ℓ))] ]
+```
+
+y `m^{j/2−r} ≤ 1`: la forma del bootstrap §1 con `C_r = (2r)^{2r}` (r = 2: `C₂ = 256`,
+absorbida en `polylog`). Sin `B_spec`, como anunciaba la corrección de `Hcola_momentos`.
+
+⟹ **El Teorema H-cola queda probado con el perfil graduado en lugar de (H̄-final)** —
+las dos piezas que faltaban del "bootstrap por escribir" están arriba; lo que la
+sección §2 llama "(H̄-final)" se lee ahora como "el perfil de la dicotomía".
+
 ## 4. Estado — H-cola CERRADA condicional
 
 ```
@@ -99,6 +136,10 @@ Teorema H-cola (completo, constantes explícitas)   PROBADO condicional a (H̄-f
 ⟹ Teorema Ψ / capa mod-2 de M2-min                 PROBADO condicional a (H̄-final)
 (H̄-final): P(β̃_J > m^{−γ'}) ≤ m^{−C}, C > c+¼      HIPÓTESIS  medida C_emp ≈ 1.0–1.2 ✓;
                                                               escalamiento en m = test [CL]
+► v2 (§3bis): perfil graduado + conteo C_r          PROBADO   (H̄-final) reemplazada por el
+                                                              perfil de la dicotomía; su
+                                                              negación activa la rama GNNW
+                                                              ⟹ H-cola SIN hipótesis
 ```
 
 **La foto**: el tramo probabilístico de M2-min quedó **enteramente probado condicional a

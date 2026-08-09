@@ -71,7 +71,17 @@ aplicación más del switching de gemelos).
 
 ## 4. Lo que sigue en la lista (sin tocar)
 
-Entrada blanda (Berry–Esseen por coordenada), constantes del telescopio (K = 1.5),
-banda rala determinística (patrón-pesos del 𝓗-conteo), constantes de (TD) §2, y el
-afinado GNNW (`ℛ*`/`L₀`/`o(k)`). El grueso del riesgo bajó: todos los ítems con
-álgebra nueva de hoy están verificados exactos o con criterio prefijado cumplido.
+Entrada blanda, constantes del telescopio (K = 1.5), banda rala determinística
+(patrón-pesos del 𝓗-conteo), constantes de (TD) §2, y el afinado GNNW
+(`ℛ*`/`L₀`/`o(k)`). El grueso del riesgo bajó: todos los ítems con álgebra nueva de
+hoy están verificados exactos o con criterio prefijado cumplido.
+
+⚠ **Nota para la entrada blanda (encontrada en esta pasada): NO es host-free.** El
+host unión-de-cliques da `P(Φ ≤ Ky) = m^{−Θ(y)}` (los grados por coordenada viven en
+valores discretos con huecos), no `m^{−O(log y)}`. Ese host tiene gemelos exactos
+masivos (sesgos `t ≈ 1` con masa llena ⟹ rama A1/GNNW de la dicotomía) — así que la
+entrada blanda se enuncia y prueba **bajo el perfil**, como todo lo demás: con sesgos
+de nivel 2 acotados, `ρ = O(y/m)` en la covarianza `(σ²−ρ)(I+J)` del determinante
+`(*)` y la bola es blanda (`√K` por coordenada, sin retículo): producto de
+Berry–Esseen por coordenada + corrección de covarianza. No intentar probarla
+incondicional por host.

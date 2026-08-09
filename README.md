@@ -874,6 +874,23 @@ xychart-beta
     line [2.0, 3.0, 3.6, 4.0, 4.3, 4.6, 4.8, 5.0]
 ```
 
+**Zoom del piso — cómo lo levantaría la campaña.** A la escala de arriba, la subida de
+(RAM) es invisible (+0.33 en `log₂f`): ésa es exactamente la dimensión del problema. En
+el zoom: abajo **Ramsey** (`½·log₂n`, lo único probado en 70 años); al medio la subida
+de **(RAM)** (`(½+δ)·log₂n`, `δ = 0.13` — paralela, apenas arriba, primera mejora de la
+historia); arriba la **etapa 2** (T1-débil, `f ≥ log^{1.5}n` como ejemplo de `ω(log)`) —
+ahí la curva **se despega del régimen logarítmico** y #82 queda resuelto:
+
+```mermaid
+xychart-beta
+    title "El piso, ampliado: Ramsey vs (RAM) vs T1-debil"
+    x-axis "log2 n" [8, 16, 24, 32, 40, 48, 56, 64]
+    y-axis "log2 f(n)" 0 --> 10
+    line [4.5, 6.0, 6.9, 7.5, 8.0, 8.4, 8.7, 9.0]
+    line [2.3, 3.3, 3.9, 4.3, 4.7, 4.9, 5.1, 5.3]
+    line [2.0, 3.0, 3.6, 4.0, 4.3, 4.6, 4.8, 5.0]
+```
+
 **El mapa, y dónde estamos** (estado al cierre del 2026-08-08):
 
 ```

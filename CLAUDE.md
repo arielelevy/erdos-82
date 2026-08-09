@@ -71,8 +71,15 @@ esconde las diferencias de una clase grande ⟹ **casi-módulo del host** (= el 
 N5; la arquitectura converge). Queda: **(R-count)** conjetura de conteo (#malas ≤
 `f(ε,δ,σ₀)` sin casi-módulos; el ejemplo blow-up-estrella la cumple: 6 malas coset, rango
 2, sesgo +0.5) y **(R-modulación)** — malas ⟹ factor `Θ(1)` en el conteo, calco del
-término de paridad de `(*)`. **Mañana (2026-08-09)**: (R-modulación) primero (tiene
-plantilla), después (R-count).
+término de paridad de `(*)`. **(R-modulación) PROBADA la misma noche**
+(`documentos/R2_Rmodulacion_2026-08-08.md`): identidad exacta mod-2
+(`2^y·P(deg ≡ ε) = Σ_c ±sesgo de partición`), la paridad y las malas son los términos
+coherentes, modulación **aditiva** `≤ 2Σσ` — y el test con criterio prefijado CUMPLE
+clavado (dif. medida +0.90/+1.01 vs predicción +1.00; control en el baseline teórico 2).
+**Mañana (2026-08-09)**: **(R-count)** — la última pieza matemática nueva del motor:
+`#{a : σ(a) ≥ σ₀} ≤ f(ε,δ,σ₀)` y `Σσ` chico para hosts sin casi-módulos (herramientas:
+transitividad de G1′, norma de R1, el puente malas ⟺ casi-módulos). Después: ensamblaje
+M2-min (G1 + R1 + Mod-2 + marginalización) y el transfer a cocientes ventana-1.
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso
 desacoplado PID 73380, log en `resultados_funsearch/repesca.log`) → al terminar, publicar

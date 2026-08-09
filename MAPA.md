@@ -471,7 +471,18 @@ trece notas con todas las demostraciones. Resumen en diez líneas:
   Krawtchouk + Cauchy, `κ(η) = log₂ 1/(1−2η)`, verificado 0/560 —
   `R2_w1_slice_2026-08-08.md`). R2 queda obligado a la ruta algebraica (motor Gauss-rango),
   su cuello de botella único. El objetivo sigue vivo medido (`G(m,½)`: sesgo ≈ 0; `K_m`:
-  ±1 = caso A1).
+  ±1 = caso A1). Identidad del flujo re-derivada: resiste, con dos costuras para M1
+  (`RAM_flujo_rederivacion_2026-08-08.md`).
+- **Noche, frente Gauss-rango abierto y avanzado en tres piezas** (notas
+  `R2_G1_dicotomia_slice`, `R2_Rmod_estructura`, `R2_Rmodulacion`): **Lema G1 probado**
+  (sesgo slice ≤ perfil de diferencias de filas vía W1; dicotomía transitiva G1′);
+  eslabón "gemelos-entre-clases ⟹ A1 ⟹ F lineal" **REFUTADO con certificado** (sesgo
+  +0.50 constante con `F = 10,10,11` exacto a `m=24`); **Lema R1 probado** (`a ↦ M_a`
+  F₂-lineal, `rank(M_a)` norma de grupo, núcleo = paridad; malas ⟺ **casi-módulos** del
+  host = el objeto de N5); **Lema Mod-2 probado y medido clavado** (identidad exacta:
+  malas = modulación aditiva `≤ 2Σσ`, calco de la paridad; test prefijado CUMPLE,
+  +0.90/+1.01 vs pred +1.00). Queda UNA pieza matemática nueva: **(R-count)** (conteo de
+  malas sin casi-módulos), más ensamblaje.
 
 ## 5. Plan vigente — decisión del 2026-08-05
 

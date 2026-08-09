@@ -503,8 +503,15 @@ trece notas con todas las demostraciones. Resumen en diez líneas:
   (`rendija_poisson_2026-08-09.md`)**: vacía para `y ≤ 7` (100 % asintótica, ancho 4 %
   mínimo); el CLT-Poisson de la mañana REFUTADO prefijado (8.8×; pares compartidos);
   marco correcto = **𝓗-conteo** (MW 1991, cita del paper) + kernel (Q)/S1, validado
-  1.014, que además absorbe el tramo bajo del CLT-ralo. Estado de (RAM): todo probado,
-  reducido o citado salvo **M2-min** (cociente gaussiano) y **(H̄-final)**.
+  1.014, que además absorbe el tramo bajo del CLT-ralo.
+- **2026-08-09 tarde — R1 ejecutada (`R1_switching_TD_2026-08-09.md`)**: el gaussiano
+  de (Q) — medido = 1 exhaustivo la misma tarde (`Q_cociente_medido`, CQ1/CQ2 10/10) —
+  quedó **probado condicional a (TD)** vía switching de gemelos-sobre-core (factoriza
+  por `(F,π)` sin residuo ⟹ ratio hipergeométrico exacto). (TD) = equidistribución de
+  clases de tipo a través de `D'`; por Fourier = sesgos (H_w) cruzados; **medida
+  prefijada CUMPLE** (`z² ≈ 1` en `G(256/512)`, contraejemplo elevado 3× = la
+  predicción discriminante). Estado de (RAM): todo probado, reducido o citado salvo
+  **(TD)** (pasada formal W1/Cauchy–Schwarz esbozada) y **(H̄-final)**.
 
 ## 5. Plan vigente — decisión del 2026-08-05
 

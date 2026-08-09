@@ -177,10 +177,19 @@ central de M2-min, exhaustivo con criterio prefijado — CQ1/CQ2 cumplen 10/10
 (agregado 0.92–1.01 en minimizadores y `G(40,½)`; contraejemplo apenas 1.08–1.28: el
 bloqueo, si existiera, es coherencia, no volumen — lo que Mod-2/Ψ modela). La
 contraparte del tilt de M1: patrón ⊥ posición, medido de los dos lados.
-**Hoy (2026-08-09), lo que queda**: (i) capas q>2 del cociente; (ii) máquina libre:
-N10 → N3 → P24. El peso real: **probar el gaussiano de (Q)** (rutas R1/R2 del
-ensamblaje; el enunciado ya está acreditado empíricamente) **y (H̄-final)** — todo lo
-demás de (RAM) está probado, reducido o citado. Lunes ~21:00 AR: número de arXiv → foro #82,
+**R1 EJECUTADA: (Q)-gaussiano ⟸ (TD), exacto y medido (2026-08-09 tarde,
+`R1_switching_TD_2026-08-09.md`)**: el switching de gemelos-sobre-core factoriza por
+`(F,π)` **sin residuo** (las dos identidades comparten `Σ|T_π|`) ⟹ ratio
+hipergeométrico ⟹ `|𝒲_0| ≥ (1−x)^{y−2}|𝒲|(1−O(yε))` **condicional sólo a (TD)**
+(equidistribución de clases de tipo a través de `D'`; clases grandes ⟺ `c < 1`, el
+umbral de siempre). (TD) por Fourier = sesgos (H_w) **cruzados** con `D'` (falla ⟺
+XOR-módulo que predice `N(a)ΔN(c)`). Medida prefijada CT1/CT2: **CUMPLE** —
+`z² = 0.985–1.03` en `G(256/512,½)`, 0 colas; contraejemplo elevado 3× (la predicción
+discriminante ✓). **La dureza de M2-min quedó comprimida en (TD) + (H̄-final)** — dos
+enunciados de la misma familia espectral.
+**Lo que queda**: (i) (TD) ⟸ W1/Cauchy–Schwarz — la pasada formal (la reducción está
+esbozada en §3 de la nota); (ii) capas q>2 del cociente; (iii) máquina libre:
+N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
 README §15.1, respuesta a McKay (aprobado).
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso

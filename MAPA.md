@@ -523,6 +523,14 @@ trece notas con todas las demostraciones. Resumen en diez líneas:
   queda UN eslabón idea-sized: **alineación ⟹ hom > (½+δ)log₂m** (boost de ES, género
   CGMS). Molienda 1: identidad de Krawtchouk (exacta) + λ↔B_spec unificado
   (`B̂_spec`, ratio 1.000).
+- **★★ 2026-08-09 (cierre) — EL CALCO DE GNNW CIERRA LA DICOTOMÍA
+  (`calco_GNNW_2026-08-09.md`, `K_p_gnnw.py`)**: Lema 11 de GNNW es **local** ⟹ sesgo
+  `t` ⟹ candidato `(B, N(u₀))` con densidad `½+t/2` por fila ⟹ `hom ≥ K(½+t/2)·log₂m`
+  con `K(p)` computado de su propia región (cruce en `p ≈ 0.567`; `K(0.625) = 0.5448`).
+  Layer-cake mata `t ≤ ¼` gratis; boost cubre `t ≥ 0.134`: **solapamiento, sin gap,
+  sin hipótesis con nombre**. (H̄-final) deja de ser hipótesis. Ventana incondicional:
+  `δ ∈ (0.02, ~0.045)`. Queda molienda declarada (ℛ*/L₀, j ≥ 4, perfil F(t),
+  constantes). **(RAM) incondicional: arquitectura completa.**
 
 ## 5. Plan vigente — decisión del 2026-08-05
 

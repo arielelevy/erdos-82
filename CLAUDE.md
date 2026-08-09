@@ -216,10 +216,24 @@ la moneda de CGMS); discriminante MEDIDO (`hom` exacto a m=40: contraejemplo 9�
 2303.09521 con la pregunta "¿corre local sobre (B,Z)?"), o el dilema de incremento
 (la caída de densidad por fila = masa de sesgo para la otra rama); la vara es MÁS BAJA
 que CGMS (el exceso de books ya viene de hipótesis).
-**Lo que queda para (RAM) incondicional**: (i) (BOOST) — leer CGMS key lemma y calcar;
-(ii) validar (H̄-const) contra el layer-cake; (iii) resto de molienda (S2/S3 —S3 tiene
-la vía DFT-finita—, suma sobre plantillas, entrada blanda, constantes); (iv) máquina
-libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
+**★★ EL CALCO HECHO (`calco_GNNW_2026-08-09.md` + `K_p_gnnw.py`) — (H̄-final) SE
+DISUELVE EN UNA DICOTOMÍA CON LAS DOS RAMAS DEMOSTRABLES**: (i) el **Lema 11 de GNNW
+es LOCAL** (candidato = cualquier par; verbatim en la nota) — importa directo;
+(ii) sesgo `t` ⟹ candidato `(B,Z)` con densidad `½+t/2` POR FILA (probado, dos líneas
+— dos autocorrecciones en la pasada: el factor 2 de densidad y el κ_G lineal falso);
+(iii) `K(p)` computado con su propia región `ℛ` (verificado por código): cruce con la
+vara en `p ≈ 0.567`, `K(0.625) = 0.5448` — su 0.5192 paga una dicotomía de densidad
+que nuestro candidato no paga; (iv) **dicotomía por capas SIN gap**: zona libre del
+layer-cake `t ≤ ¼` (sin hipótesis, `(c/2)log₂(1/t) ≥ c`) + zona boost `t ≥ 0.134` —
+solapamiento `[0.134, 0.25]`. Precio: la ventana de (RAM) incondicional baja a
+`δ ∈ (0.02, ~0.045)` (fina en la frontera `t₁ ≈ 0.23`, justo sobre la vara GNNW).
+⚠ Falla registrada: dicotomía de UNA escala imposible (C = 0.8 vs pivote) — misma
+lección que la dicotomía métrica de T1.
+**Lo que queda para (RAM) incondicional (todo molienda o lectura dirigida, CERO
+hipótesis con nombre)**: (i) afinado de `K(p)` (borde `ℛ*`, `L₀`, óptimo exacto);
+(ii) caso `j ≥ 4` (DIC-C/desdoblamiento) y lado azul; (iii) perfil de capas `F(t)` en
+H-cola + constantes del solapamiento; (iv) resto de molienda (S2/S3 —vía DFT-finita—,
+suma sobre plantillas, entrada blanda, telescopio); (v) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
 README §15.1, respuesta a McKay (aprobado).
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso

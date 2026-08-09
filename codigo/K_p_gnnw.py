@@ -1,0 +1,40 @@
+# K(p): el exponente de hom que el Lema 11 de GNNW (arXiv 2407.19026) entrega a un
+# candidato (X,Y) con densidad GARANTIZADA d >= p y |X||Y| = m^2 (presupuesto pleno).
+# max x*y*mu  s.a.  x <= p^{1/(1-mu)}(1-mu)  y  (x,y) en R, con R bootstrapeada de su
+# propio Teorema 1: x*y^lam <= h(lam) = e^{-G(lam)} lam^lam/(1+lam)^{1+lam}.
+# Salida verificada 2026-08-09: cruce K(p) = 0.5193 en p ~ 0.567; K(0.625) = 0.5448.
+# Uso en calco_GNNW_2026-08-09.md secc. 3-4 (dicotomia por capas de (RAM) incondicional).
+import math
+
+def G(l):
+    return (-0.25 * l + 0.03 * l * l + 0.08 * l ** 3) * math.exp(-l)
+
+def h(l):
+    return math.exp(-G(l)) * l ** l / (1 + l) ** (1 + l)
+
+LAMS = [0.05 * i for i in range(1, 200)]
+
+def ymax(x):
+    best = 1.0
+    for l in LAMS:
+        best = min(best, (h(l) / x) ** (1.0 / l))
+    return best
+
+def K(p):
+    best = (0.0, None)
+    for imu in range(5, 95):
+        mu = imu / 100
+        x = p ** (1.0 / (1.0 - mu)) * (1.0 - mu)
+        if not 0 < x < 1:
+            continue
+        val = x * ymax(x) * mu
+        if val > best[0]:
+            best = (val, mu)
+    return 2 * math.log(2) / math.log(1 / best[0]), best[1]
+
+if __name__ == '__main__':
+    print('p      K(p)/log2m   mu*')
+    for p in (0.50, 0.55, 0.567, 0.588, 0.60, 0.625, 0.65, 0.70, 0.75):
+        k, mu = K(p)
+        print(f'{p:.3f}  {k:.4f}      {mu:.2f}')
+    print('vara GNNW =', 1 / math.log2(3.7992))

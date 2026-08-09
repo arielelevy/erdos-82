@@ -516,8 +516,13 @@ trece notas con todas las demostraciones. Resumen en diez líneas:
   (`1_{D'} = (1−χ_{ac})/2` ⟹ sesgos cruzados = (H_w) puros, órdenes ≤ y+1, 0/200) +
   intercambio de sumas + C-S por peso ⟹ (TD) contra energía (H_w), `ε = O(m^{−½})`.
   **Teorema (RAM) condicional SOLO a (H̄-final) + B_spec = O(1)**, enunciado completo
-  con dependencias etiquetadas y lista exhaustiva de molienda (§3). Queda: probar
-  (H̄-final) (P27b) o publicar condicional.
+  con dependencias etiquetadas y lista exhaustiva de molienda (§3).
+- **2026-08-09 noche, decisión: INCONDICIONAL** (`DIC_Hfinal_2026-08-09.md` +
+  `molienda_RAM_2026-08-09.md`): re-scoping — sólo sesgos a escala **constante** cargan
+  ((H̄-const), más débil); falla j=2 ⟹ alineación a patrón fijo (pivote/Lema DIC-C ✓);
+  queda UN eslabón idea-sized: **alineación ⟹ hom > (½+δ)log₂m** (boost de ES, género
+  CGMS). Molienda 1: identidad de Krawtchouk (exacta) + λ↔B_spec unificado
+  (`B̂_spec`, ratio 1.000).
 
 ## 5. Plan vigente — decisión del 2026-08-05
 

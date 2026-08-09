@@ -196,10 +196,21 @@ hipótesis nueva**. Con eso el **Teorema (RAM) quedó enunciado completo y condi
 sólo a (H̄-final) + B_spec = O(1)**, con la lista exhaustiva de pasadas pendientes
 (molienda, sin ideas: teorema_RAM §3) y el encuadre de publicación (mecanismo
 no-Ramsey vs piso GNNW). README: línea de flotación al tope.
-**Lo que queda para (RAM)**: (i) LA decisión — probar (H̄-final) (P27b/no-step) o
-publicar condicional; (ii) la molienda de teorema_RAM §3 (constantes de (TD), energía
-en el piso, S2/S3, suma sobre plantillas, entrada blanda, λ↔B_spec, banda rala
-determinística); (iii) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
+**DECISIÓN (2026-08-09 noche): (RAM) INCONDICIONAL — condicional no sirve como método.**
+Ataque abierto en `DIC_Hfinal_2026-08-09.md`: (i) **re-scoping** — en el layer-cake un
+`J` con `β̃ ≤ m^{−α}` contribuye `β̃^ℓ` = cuasi-poli-chico GRATIS ⟹ (H̄-final) se achica
+a **(H̄-const)** (sólo sesgos a escala CONSTANTE, fracción `≤ m^{−C}`; validar contra el
+bookkeeping fino); (ii) falla j=2 ⟹ `m^{1−C}` vértices `(½+ρ)`-alineados a patrón fijo
+(trivial por pivote; **Lema DIC-C** centroide probado+verificado para clusters/j≥4);
+(iii) **el único eslabón idea-sized que queda**: *alineación a patrón fijo ⟹
+`hom > (½+δ)log₂m`* — boost de Erdős–Szekeres, el género de CGMS/books: hay literatura
+fresca para calcar. **Molienda pasada 1 (`molienda_RAM_2026-08-09.md`)**: energía =
+identidad de Krawtchouk (exacta, 0 fallas) y λ↔B_spec cerrado por unificación
+(`B̂_spec = ‖A−p𝟙ᵀ‖²/m`, ratio medido 1.000; typo de TD_formal corregido).
+**Lo que queda para (RAM) incondicional**: (i) el boost de ES (DIC §4) — EL eslabón;
+(ii) validar (H̄-const) contra el layer-cake; (iii) resto de molienda (S2/S3 —S3 tiene
+la vía DFT-finita—, suma sobre plantillas, entrada blanda, constantes); (iv) máquina
+libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
 README §15.1, respuesta a McKay (aprobado).
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso

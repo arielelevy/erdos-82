@@ -879,45 +879,40 @@ xychart-beta
 ```
                           ERDŐS #82 :  f(n)/log n → ∞
                                       ▲
-            ┌─────────────────────────┴─────────────────────────────────┐
-            │ RUTA A — incondicional  ★ LA CAMPAÑA                      │ RUTA B — condicional
-            │                                                           │
-      (RAM) f ≥ (½+δ)·log₂n  →  M2-min = caso base de T1-débil          │ (H-typ) ⟹ f ≥ n^δ ⟹ #82
-      →  T1-débil + T2  =  #82                                          │   N1 ✔  A_ε = √(2e/ε)
-            ▲                                                           │   N2 ✔  Teorema bootstrap
-            │                                                           │   N3 ☐  no-graphon [CL]
-  ┌─────────┴──────────────────────────────────────┐                    └───────────────────────
-  │ LA CADENA (RAM)                                │
-  │   normalización AKS (casi-regular denso)  ✔    │
-  │   umbral de swaps + álgebra del move-set  ✔✔   │  paridad = única degeneración
-  │   Teorema T v2 (A1  ∨  E[Z] = Ω(y²))      ✔    │
-  │   Lemas P / E / E1 (clausura por conteo)  ✔    │  re-derivados en frío ✔
-  │   steering = b-matching                   ✔✔   │  99–100 % medido, 2–4 pasos
-  │   identidad del flujo (switching)         ✔    │  re-derivada ✔ (2 costuras → M1)
-  │   M1: momentos por nivel                  ☐    │  técnico, plantilla Prop 4.2
-  │   banda rala                              ☐    │  aislada, presumiblemente fácil
-  │   M2-min — EL NÚCLEO   ◄── ACÁ ESTAMOS    ◐    │  vía R2 ↓ (ensamblaje escrito)
-  └────────────────────────────────────────────────┘
+            ┌─────────────────────────┴─────────────────────────────
+            │ RUTA A — incondicional  ★ LA CAMPAÑA                  │ RUTA B — condicional
+            │                                                       │
+      (RAM) f ≥ (½+δ)·log₂n  →  M2-min = caso base de T1-débil      │ (H-typ) ⟹ f ≥ n^δ ⟹ #82
+      →  T1-débil + T2  =  #82                                      │  ✅ N1: A_ε = √(2e/ε)
+            ▲                                                       │  ✅ N2: Teorema bootstrap
+            │                                                       │  ⬜ N3: no-graphon [CL]
+  ┌─────────┴─ LA CADENA (RAM) ─────────────────────
+  │  ✅  normalización AKS (casi-regular denso)
+  │  ✅✅ umbral de swaps + álgebra del move-set      (paridad = única degeneración)
+  │  ✅  Teorema T v2 (A1  ∨  E[Z] = Ω(y²))
+  │  ✅  Lemas P / E / E1 (clausura por conteo)      (re-derivados en frío ✅)
+  │  ✅✅ steering = b-matching                       (99–100 % medido, 2–4 pasos)
+  │  ✅  identidad del flujo (switching)             (re-derivada ✅; 2 costuras → M1)
+  │  ⬜  M1: momentos por nivel                      (técnico, plantilla Prop 4.2)
+  │  ⬜  banda rala                                  (aislada, presumiblemente fácil)
+  │  🟡  M2-min — EL NÚCLEO   ◄── ACÁ ESTAMOS       (vía R2 ↓, ensamblaje escrito)
+  └─────────────────────────────────────────────────
             ▲
-  ┌─────────┴───────────────────────────────────────────────────────┐
-  │ R2 — LA PIEZA CENTRAL DE M2-MIN (construida el 2026-08-08)      │
-  │   Lema S2 (supermartingala)       ✘  REFUTADO (C₅/y=4)          │
-  │   Lema W1 (átomo w=1, Krawtchouk) ✔  probado, 0/560             │
-  │   Lema G1 (lado spread)           ✔  probado, 0/9               │
-  │   «entre-clases ⟹ A1 ⟹ F lineal»  ✘  REFUTADO (F=10 certif.)    │
-  │   Lema R1 (malas = bola de norma) ✔  el centro es LA PARIDAD    │
-  │   Mod-2 (modulación aditiva)      ✔✔ test prefijado clavado     │
-  │   Teorema Ψ (capa mod-2)          ✔✔ 6/6; condicional a (H_w)   │
-  │   W1-q (capas q > 2)              ✔  dos regímenes; (H_w,q=3)   │
-  │                                      clava √(λ²ʷ+piso²)         │
-  │   (H_w) formalizada               ✔  = wt(A·x); fallas =        │
-  │                                      XOR-gemelos en cosets      │
-  │   ensamblaje (cocientes v-1)      ✔  escrito; expuso S1         │
-  │   S1: herencia bajo borrado       ☐  ◄── LO PRÓXIMO             │
-  │   (H_w) cuantificada / no-step    ☐  la hipótesis del programa  │
-  └─────────────────────────────────────────────────────────────────┘
-
-  ✔ probado · ✔✔ probado y medido · ◐ en curso · ☐ abierto · ✘ refutado (y reemplazado)
+  ┌─────────┴─ R2 — LA PIEZA CENTRAL DE M2-MIN (construida el 2026-08-08) ─────
+  │  ❌  Lema S2 (supermartingala)        REFUTADO con certificado (C₅/y=4)
+  │  ✅  Lema W1 (átomo w=1, Krawtchouk)  probado, verificado 0/560
+  │  ✅  Lema G1 (lado spread)            probado, verificado 0/9
+  │  ❌  «entre-clases ⟹ A1 ⟹ F lineal»   REFUTADO (F = 10 certificado)
+  │  ✅  Lema R1 (malas = bola de norma)  el centro de la bola es LA PARIDAD
+  │  ✅✅ Mod-2 (modulación aditiva)       test prefijado clavado (+0.90/+1.01 vs +1.00)
+  │  ✅✅ Teorema Ψ (capa mod-2)           6/6 prefijado; condicional a (H_w)
+  │  ✅  W1-q (capas q > 2)               dos regímenes; (H_w,q=3) clava √(λ²ʷ+piso²)
+  │  ✅  (H_w) formalizada                = wt(A·x); fallas = XOR-gemelos en cosets
+  │  ✅  ensamblaje (cocientes v-1)       escrito; expuso la costura S1
+  │  ⬜  S1: herencia bajo borrado        ◄── LO PRÓXIMO (medible ya)
+  │  ⬜  (H_w) cuantificada / no-step     la hipótesis del programa (P27b)
+  └─────────────────────────────────────────────────────────────────
+  ✅ probado · ✅✅ probado y medido · 🟡 en curso · ⬜ abierto · ❌ refutado (y reemplazado)
 ```
 
 **La convergencia — todas las rutas vivas terminan en el mismo núcleo** (por eso R2 es

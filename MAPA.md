@@ -555,26 +555,31 @@ y **(b) es un enunciado inverso de Littlewood–Offord / RLCD**, o sea la tecnol
 trabajo concreto es transportar la dicotomía RLCD de "escalar `e(G[U])`" a "vector de grados
 completo".
 
-### Inventario: 7 abiertas, 11 cerradas  *(actualizado 2026-08-07)*
+### Inventario: 8 abiertas, 16 cerradas  *(actualizado 2026-08-08 noche; revisión integral
+en `plan_iteraciones_2026-08-07.md` §1ter)*
 
 | # | abierta | calidad |
 |---|---|---|
-| 1 | **(BOOT′)**: `F ≥ 4.26√m` en la ventana estrecha | ★★★ **confirmada** 2026-08-07: la serie no decae (§4octies) |
-| 1b | **T1**, reducido a no-degeneración de retículo (RLCD) | ★★★ **nueva 2026-08-07**, y con tecnología existente (KSSS) |
-| 2 | **Rama 9**: redondear el autovector local no negativo a 0/1 | ★★★ único mecanismo que evade el Teorema 5.1 |
-| 3 | **Rama 1 como optimización**: `min_{|S|=s} Var(deg_S) = 0`, relajaciones SDP/espectrales | ★★ concreto y **sin explorar** |
-| 4 | **Constante de DM** vía el cubrimiento del Lema 2.3 | ★★ el más **seguro** y publicable |
-| 5 | **Rama 7**: minar los certificados duales | ★★ barato, sin hacer |
-| 6 | **Rama 8** + star complements | ★ vago |
+| 0 | **R2 frontera**: (H_w) jerarquía XOR-módulos + ensamblaje ⟹ cocientes ventana-1 | ★★★ **el frente central**: capa mod-2 probada condicional, 6/6 medido; queda el cierre |
+| 1 | **(BOOT′ v2)**: `F ≥ 2.34√m` en la ventana estrecha (vara del Teorema A) | ★★★ confirmada: serie 1.25–1.53 no decae; adversarial (P13) pendiente de VM |
+| 1b | **T1** → RLCD → **el núcleo R2** (misma maquinaria; M2-min es su caso base) | ★★★ ya no es "aplicar KSSS": es el frente 0 |
+| 1c | **T2 rama "contar"**: `B_spec` chico ⟹ `(*)` sin degeneración | ★★ nueva 2026-08-08: hosts duros medidos balanceados; traducción corta |
+| 2 | **Rama 9**: redondear el autovector local no negativo a 0/1 | ★★ único mecanismo que evade el Teorema 5.1 |
+| 3 | **Rama 1 como optimización**: SDP/Lasserre sobre `Var(deg_S)` | ★★ concreto y sin explorar |
+| 4 | **N3/P27**: caza del enemigo no-graphon (ataca (H-typ) y `√(2e)` a la vez) | ★★ [CL] primera de la cola con P15/N10 |
+| 5 | **P4**: T1 para SRGs (codegrees bi-valuados = caso limpio de la maquinaria Ψ/W1) | ★★ ⬆ subió: lateral publicable natural |
 
-Cerradas: ruta del cruce (`ρ ≈ 1`) · Weisfeiler–Leman · método del círculo · Chevalley–Warning ·
-entrelazado · transplante de KSSS · el `log` de Caro–Yuster · extensión por un vértice para `N_{≥k}` ·
-`(H)` y `F ≥ ⌊m/2⌋` · **la dicotomía métrica para T1** (2026-08-07, tensión de parámetros) · **la
-ruta algorítmica para T1** (los testigos son genéricos). **Once**, casi todas con demostración o
-medición, no con opinión.
+Cerradas (16): las once anteriores (cruce `ρ≈1` · WL · círculo · Chevalley–Warning ·
+entrelazado · transplante KSSS · Caro–Yuster · extensión `N_{≥k}` · `(H)`/`⌊m/2⌋` ·
+dicotomía métrica T1 · ruta algorítmica T1) **más cinco del 2026-08-08**:
+**Lema S2** (refutado con certificado, `C₅/y=4`) · **eslabón "entre-clases ⟹ A1 ⟹ F
+lineal"** (refutado, `F = 10` certificado) · **constante de DM vía Lema 2.3** (obsoleta:
+el Teorema A propio da `2.3316 < 3.96`) · **cirugía de ensanchamiento P14** (innecesaria
+por N1: `A_ε` ya probada) · **P6 forma original** ("degeneración ⟹ gemelos": el
+contraejemplo la refuta; el objeto correcto es casi-módulo/XOR-módulo, vive en (H_w)).
 
-⚠ "Abierta" no es "prometedora": de las siete, las que valen inversión real son **1b (T1)**, 2 y 1;
-la 4 es la que más chance tiene de producir algo citable en poco tiempo.
+⚠ "Abierta" no es "prometedora": la inversión real va al **frente 0** (que arrastra 1b y
+1c); la 4 y la 5 son las laterales con mejor cociente valor/costo.
 
 ### El único blanco con margen medido
 

@@ -859,6 +859,21 @@ exponencial que fija la constante `√(2e)`.
 inferior de `f` que no es la de Ramsey con otra constante. Documento de entrada:
 `documentos/consolidacion_RAM_2026-08-08.md` (la cadena completa con cuantificadores).
 
+**La brecha de #82 — lo único probado en ~70 años, en un gráfico** (escala log-log:
+`x = log₂n`, `y = log₂f`). Arriba: la cota superior — **Teorema A propio (Levy 2026),
+`f(n) ≤ 2.3316·√n`** — una recta de pendiente ½. Abajo: la cota inferior — **Ramsey,
+`f(n) ≥ ½·log₂n`** — casi plana. Todo #82 vive en esa brecha; (RAM) apenas levantaría la
+de abajo a `(½+δ)log₂n` y ya sería la primera mejora de la historia del problema:
+
+```mermaid
+xychart-beta
+    title "Cotas probadas de f(n) — log2 f  vs  log2 n"
+    x-axis "log2 n" [8, 16, 24, 32, 40, 48, 56, 64]
+    y-axis "log2 f(n)" 0 --> 35
+    line [5.2, 9.2, 13.2, 17.2, 21.2, 25.2, 29.2, 33.2]
+    line [2.0, 3.0, 3.6, 4.0, 4.3, 4.6, 4.8, 5.0]
+```
+
 **El mapa, y dónde estamos** (estado al cierre del 2026-08-08).
 🟢 probado · 🟩 probado **y** medido · 🟡 acá estamos · ⬜ abierto · 🔴 refutado (y reemplazado):
 

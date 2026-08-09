@@ -30,7 +30,11 @@ N7  (modular ⟹ no-degeneración)    ABSORBIDA vive dentro de R2 como motor Gau
                                              tras la refutación de S2 es LA ruta única
                                              de la pieza central (ver abajo)
 N8  (EQ por emparejamiento)        RESERVA   sin cambios
-N9  (T2 pelado dirigido)           EN PIE    [CL] cola de cómputo
+N9  (T2 pelado dirigido)           BAJADA    2026-08-08 noche: B(G) medido — los hosts
+                                             duros son codegree-balanceados al decimal ⟹
+                                             no hay sesgo que explotar ahí; N9 queda como
+                                             control de la rama "contraer" solamente
+                                             (T2_B_codeg_2026-08-08.md)
 N10 (minar certificados duales)    EN PIE    [CL] primera de la cola; la repesca está
                                              terminando (2026-08-08 ~18:30)
 ```

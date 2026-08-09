@@ -328,6 +328,76 @@ background con la disciplina de siempre (logs, PID, blob).
 - I6 (T2 formal) sube de prioridad: con T1-débil casi armado, T2 pasa a ser el eslabón
   más exigente de #82.
 
+## 1ter. Revisión integral 2026-08-08 (noche) — qué queda y qué se descartó
+
+Tras la noche del 2026-08-08 (refutación de S2 y del eslabón A1, cadena W1→G1→R1→Mod-2→Ψ,
+W1-q, N2 formal, B(G) de T2). Estado de las 27 propuestas:
+
+**Hechas** (6): P1 (vara baja ✔), P2 (retículo medido, sin degeneración rala ✔),
+P7 (dos rondas → arquitectura de (EQ) ✔), P25a (arXiv enviado ✔), P26 (repesca corriendo,
+casi completa), + N1/N2/N4 del plan de ideas.
+
+**Absorbidas — viven dentro de algo más grande** (6):
+- **P3** (B1 piloto) → el núcleo R2/(EQ): el CLT condicional ES la capa mod-q (Teorema Ψ).
+- **P6** (inverso de paridad ⟹ gemelos) → **(H_w)/XOR-módulos**. ⚠ La forma original
+  quedó **refutada** por el contraejemplo del 08-08 (degeneración con `F = 10`
+  certificado, sin gemelos plenos): la conclusión correcta es *casi-módulo*, no
+  *gemelos-A1*. El objeto correcto ya tiene teoría (R1) y jerarquía ((H_w)).
+- **P8** (cadena a `e` fijo por switchings) → el flujo de switching de (RAM) (misma idea,
+  mejor potencial).
+- **P9 + P10** (T2 formal / halving) → la **dicotomía contraer-o-contar** + `B(G)`:
+  medido que los hosts duros son codegree-balanceados ⟹ la rama "contraer" (P9/P10/N9)
+  **baja de prioridad** — sólo paga en hosts estructurados, que ya caen por A1/N5.
+- **P21** (`f ≥ (½+ε)log₂n` rescatando la recursión de Ramsey) → **es la campaña (RAM)**
+  entera, por otra vía (swaps/switching). La "loca" de hace dos días es el programa actual.
+- **N7** (modular ⟹ no-degeneración) → el motor Gauss-rango de R2 (es su encarnación).
+
+**Muertas / obsoletas** (2, nuevas):
+- **P12 / I7** (certificar `f ≤ 3.96√n` vía Lema 2.3 de DM): **obsoleta** — nuestro
+  Teorema A da `f ≤ 2.3316√n ≪ 3.96√n`, la supersede como paper y como vara de (BOOT′)
+  (que ya bajó a 2.34 por la recalibración del 08-08). No invertir.
+- **P14** (cirugía de ensanchamiento `H → H′`): **muerta por N1 §3c** — el costo de la
+  ventana ya está probado dentro de tipos (`A_ε = √(2e/ε)`); el transfer no hace falta.
+
+**Vivas — el frente central** (en orden): ensamblaje M2-min (cocientes ventana-1) ·
+(H_w) como hipótesis o rama · M1 (con las bandas del flujo) · banda rala ·
+"`B_spec` chico ⟹ `(*)` sin degeneración" (T2) · pasada formal del 4º acceso a (EQ).
+
+**Vivas — cola de cómputo [VM/CL]** (cuando terminen las repescas): N10/P15 (duales →
+gadgets) · N3/P27a (caza no-graphon; ataca (H-typ) y la barrera `√(2e)` a la vez) ·
+P11/I4 (curva `c_t`) · P13 (adversarial a (BOOT′), ahora con vara 2.34) · N9 (bajada:
+sólo como control de la rama contraer).
+
+**Vivas — laterales publicables** (elegir UNA cuando el frente central respire):
+**P4** (T1 para SRGs — ⬆ *subió*: codegrees bi-valuados = el caso más limpio para la
+maquinaria Ψ/W1 recién construida) · P22 (casi-todo-Ramsey vía KSSS) · P23 (graphon-T1) ·
+P5 (KSW d-regular) · P20 (M₃ de Hunter).
+
+**Las locas, revisadas con la lente del 2026-08-08** (¿aporta o diverge?):
+- **P27b (no-graphon como hipótesis estructural): ⬆ DEJÓ DE SER LOCA — aporta directo.**
+  La arquitectura de R2 dice: frecuencias malas ⟺ **casi-módulos**, y los step-graphons
+  (blow-ups) son exactamente los hosts con módulos. "No-graphon cuantitativo" (distancia
+  de corte a los `W` escalonados) es el candidato natural a formalizar **"sin
+  casi-módulos"** — o sea, la hipótesis que le falta a (H_w). Se promueve al frente
+  central como la vía de formalización de (H_w).
+- **P24 (productos supermultiplicativos): en cola [CL], barata.** Si algún producto
+  supermultiplica, compone con el Teorema N2 recién formalizado (un (BOOT) sin AKS).
+  Un día de cómputo detrás de N3/N10. No diverge: es un experimento cerrado con corte.
+- **P15 (gadgets de IIS): en cola [CL]**, mismo slot que N3 (siembra de la caza
+  no-graphon). No diverge pero no salta la cola.
+- **P18 (Nullstellensatz/Gröbner): diverge hoy.** El entendimiento algebraico del
+  problema se movió a sumas de Gauss/rango sobre F₂ (R1, W1-q); el ángulo de pertenencia
+  al ideal es ortogonal y la autorreferencia ya mató tres rutas de esa familia. Queda con
+  reloj capado para un día muerto.
+- **P19 (star complements): diverge hoy.** `B_spec` mide el espectro de `A²` centrada,
+  no la estructura de autovectores de `A` que P19 necesita. Reloj capado.
+- **P16/P17 (Lasserre / censo KKT): seguros de vida, sin cambios.** Son los únicos
+  mecanismos independientes del conteo (P17 = Rama 9, evade el Teorema 5.1); se activan
+  sólo si el frente central se atasca.
+
+**Difusión pendiente**: P25b/c (foro + carta a Sah/Sawhney/Kwan) — esperan el número de
+arXiv del lunes; siempre con resumen y aprobación previa.
+
 ## 2. El plan: 10 iteraciones, una decisión por iteración
 
 Cada iteración es un bloque de trabajo con **un** objetivo y su criterio de corte escrito

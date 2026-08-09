@@ -63,10 +63,16 @@ rigurosa del sesgo cuadrático en el slice, `|E|² ≤ 1/m + media de W1 sobre p
 filas`, con dicotomía cuantificada y transitiva (G1′); y el eslabón
 "gemelos-entre-clases ⟹ A1 ⟹ F lineal" **refutado con certificado** (bloque `K_{A₀,Y}` +
 aleatorio en clases: sesgo +0.50 constante, `F = 10,10,11` certificado a `m=24`).
-**Mañana (2026-08-09)**: la reparación (R-mod) — probar que las frecuencias malas de un
-host sin gemelos forman un coset chico (herramienta: transitividad `D_vw = D_uvΔD_uw`) y
-que entran al conteo ventana-1 como factor constante, calco del término de paridad de
-`(*)`. Entrada: `R2_G1_dicotomia_slice_2026-08-08.md` §3.
+**(R-mod) avanzado la misma noche** (`documentos/R2_Rmod_estructura_2026-08-08.md`):
+**Lema R1 probado** — `a ↦ M_a = D_aA + AD_a` es F₂-lineal, `rank(M_a)` es norma de
+grupo, núcleo = `{0,𝟙}` = la paridad (¡el centro de la bola de degeneración!), sesgo cubo
+`≤ 2^{−rank/2}` (Weyl, verificado exacto). Puente probado: mala-en-slice ⟹ `supp(a)`
+esconde las diferencias de una clase grande ⟹ **casi-módulo del host** (= el objeto de
+N5; la arquitectura converge). Queda: **(R-count)** conjetura de conteo (#malas ≤
+`f(ε,δ,σ₀)` sin casi-módulos; el ejemplo blow-up-estrella la cumple: 6 malas coset, rango
+2, sesgo +0.5) y **(R-modulación)** — malas ⟹ factor `Θ(1)` en el conteo, calco del
+término de paridad de `(*)`. **Mañana (2026-08-09)**: (R-modulación) primero (tiene
+plantilla), después (R-count).
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso
 desacoplado PID 73380, log en `resultados_funsearch/repesca.log`) → al terminar, publicar

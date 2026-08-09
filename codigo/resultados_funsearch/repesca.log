@@ -11,3 +11,6 @@
   m=44 h=0.2 s=0: F=16 CERTIFICADO (776.9s)
   m=44 h=0.3 s=0: F=17 CERTIFICADO (573.8s)
   m=48 h=0.0 s=0: F=17 sigue sin certificar (43355.6s)
+  m=48 h=0.0 s=1: F=18 sigue sin certificar (3674.2s)
+  m=48 h=0.0 s=2: F=19 sigue sin certificar (2680.0s)
+  m=48 h=0.05 s=0: F=20 CERTIFICADO (1069.7s)

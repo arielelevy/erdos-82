@@ -1,0 +1,22 @@
+min m=36 h=0.0       y=4 c=0.774 n=60000 E[Z]=48.0 (pred 36) VarlnZ=0.0130 fracZ0=0.0000 medianaPhi=2 tilt=1.0 (11.1s)
+min m=36 h=0.0       y=5 c=0.967 n=60000 E[Z]=38.7 (pred 28) VarlnZ=0.0201 fracZ0=0.0000 medianaPhi=4 tilt=0.999 (9.0s)
+min m=36 h=0.05      y=4 c=0.774 n=60000 E[Z]=49.0 (pred 36) VarlnZ=0.0150 fracZ0=0.0000 medianaPhi=2 tilt=1.0 (10.7s)
+min m=36 h=0.05      y=5 c=0.967 n=60000 E[Z]=40.5 (pred 28) VarlnZ=0.0232 fracZ0=0.0000 medianaPhi=4 tilt=0.992 (9.4s)
+min m=36 h=0.12      y=4 c=0.774 n=60000 E[Z]=48.6 (pred 36) VarlnZ=0.0142 fracZ0=0.0000 medianaPhi=2 tilt=1.0 (10.6s)
+min m=36 h=0.12      y=5 c=0.967 n=60000 E[Z]=39.8 (pred 28) VarlnZ=0.0219 fracZ0=0.0000 medianaPhi=4 tilt=0.994 (9.1s)
+min m=36 h=0.2       y=4 c=0.774 n=60000 E[Z]=49.1 (pred 36) VarlnZ=0.0143 fracZ0=0.0000 medianaPhi=2 tilt=1.0 (22.6s)
+min m=36 h=0.2       y=5 c=0.967 n=60000 E[Z]=40.6 (pred 28) VarlnZ=0.0227 fracZ0=0.0000 medianaPhi=4 tilt=0.989 (18.9s)
+G(128,1/2)           y=5 c=0.714 n=30000 E[Z]=153.9 (pred 100) VarlnZ=0.0050 fracZ0=0.0000 medianaPhi=4 tilt=1.0 (23.7s)
+G(256,1/2)           y=5 c=0.625 n=20000 E[Z]=313.8 (pred 200) VarlnZ=0.0024 fracZ0=0.0000 medianaPhi=4 tilt=1.0 (22.8s)
+G(512,1/2)           y=5 c=0.556 n=12000 E[Z]=634.1 (pred 400) VarlnZ=0.0012 fracZ0=0.0000 medianaPhi=4 tilt=1.0 (49.6s)
+contraejemplo m=40   y=5 c=0.940 n=60000 E[Z]=48.2 (pred 31) VarlnZ=0.0633 fracZ0=0.0000 medianaPhi=6 tilt=0.936 (19.3s)
+S1 min m=36 h=0.0       lam/m=1.065 pares=300 violaciones=0 peor_ratio=0.1309
+S1 min m=36 h=0.05      lam/m=1.038 pares=300 violaciones=0 peor_ratio=0.1578
+S1 min m=36 h=0.12      lam/m=0.873 pares=300 violaciones=0 peor_ratio=0.1806
+S1 min m=36 h=0.2       lam/m=0.969 pares=300 violaciones=0 peor_ratio=0.1268
+S1 G(128,1/2)           lam/m=0.988 pares=300 violaciones=0 peor_ratio=0.1342
+S1 G(256,1/2)           lam/m=1.005 pares=300 violaciones=0 peor_ratio=0.0913
+S1 G(512,1/2)           lam/m=1.022 pares=300 violaciones=0 peor_ratio=0.0839
+S1 contraejemplo m=40   lam/m=2.742 pares=300 violaciones=0 peor_ratio=0.1532
+
+VEREDICTO C2/C3/C4: CUMPLEN

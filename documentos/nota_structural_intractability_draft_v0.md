@@ -247,7 +247,7 @@ The thirteen failures listed above all reduce to the absence, in the #82-extrema
 
 The Bollobás-AKS construction — which establishes the upper bound $F(n) \leq O(n^{1/2} \log^{3/4} n)$ — provably violates all of these. It is dense but not bounded-density-extreme; it is not $H$-free for any fixed $H$; it is structurally heterogeneous (not jumbled); it contains induced half-graphs (not stable); it has no a priori matroidal subset structure; the "regular induced" property is not submodular on its edge set; and it has no useful topological or continuum extension.
 
-This is the structural core of why #82 has remained open for seventy years: the extremal graphs lack precisely the properties that the modern combinatorial toolkit exploits.
+This is the structural core of why #82 has remained open for over four decades: the extremal graphs lack precisely the properties that the modern combinatorial toolkit exploits.
 
 ## §9. What kind of tool would work?
 

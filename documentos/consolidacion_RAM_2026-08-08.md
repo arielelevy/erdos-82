@@ -75,7 +75,9 @@ piso) y el flujo idéntico. **Tarea concreta y aislada; nada conceptual.**
 RUTA A — (RAM) incondicional:      §2 completo salvo M1 (técnico) + M2-min (núcleo) + §3
                                    M2-min ← R2 (modular/N7: degeneración ⟹ coset ⟹ hom)
                                           ← R1 (switchings de cociente, molienda)
-   Valor: primera cota no heredada de Ramsey en ~70 años. NO resuelve #82 por sí sola
+   Valor: primera cota inferior de `f` con mecanismo no-Ramsey (⚠ vara 2026-08-09: el
+   piso heredado ya es `0.5192·log₂n` por GNNW 2024 ⟹ publicable exige `δ > 0.02`,
+   ver `piso_GNNW_2026-08-09.md`). NO resuelve #82 por sí sola
    (da (½+δ)log, no ω(log)) — pero la maquinaria (flujo + ventana-1 + no-degeneración)
    es exactamente la antesala de T1-débil: si M2-min cae por R2, la misma técnica
    ataca T1 con g = ω(log) cualquiera, y ahí #82 = T1-débil + T2.

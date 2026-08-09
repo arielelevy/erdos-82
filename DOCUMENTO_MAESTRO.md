@@ -27,11 +27,11 @@ Erdős, Fajtlowicz y Staton (c. 1980) preguntaron:
 > Sea F(n) el mayor entero tal que todo grafo en n vértices contiene un subgrafo regular inducido en al menos F(n) vértices. ¿Es cierto que F(n)/log n → ∞?
 
 Estado de conocimiento previo:
-- **Cota inferior trivial** (Ramsey): F(n) ≥ ½ log₂ n
-- **Cota superior** (Dyson–McKay 2026): F(n) ≤ √(163n/9) para n suficientemente grande
+- **Cota inferior** (heredada de Ramsey; vigente 2026: GNNW, `R(k,k) ≤ 3.8^{k+o(k)}`): F(n) ≥ (0.5192−o(1))·log₂n — y toda la ruta Ramsey tiene techo (2+o(1))·log₂n (Erdős 1947)
+- **Cota superior** (Levy 2026, Teorema A, arXiv enviado): F(n) ≤ (√(2e)+o(1))·√n = 2.3316√n — mejora la de Dyson–McKay (√(163n/9) = 4.257√n; su v2 anuncia 2.424)
 - **Valores pequeños**: `f(16)=4`, `f(17)=...=f(20)=5`; `5≤f(n)≤6` para `21≤n≤29`
 
-La conjetura sigue **abierta desde hace 70 años**.
+La conjetura sigue **abierta desde ~1980 (~46 años)**.
 
 ---
 
@@ -399,7 +399,7 @@ erdos82_proyecto/
 - Cinco direcciones identificadas que merecen evaluación seria
 - Herramienta computacional funcionando y validada hasta n=200
 
-**Lo que requiere humildad**: 70 años de matemáticos con nivel medalla Fields no resolvieron esto. La probabilidad de que cualquier dirección listada acá efectivamente resuelva #82 es **baja**. La probabilidad de que ninguna funcione es **alta**.
+**Lo que requiere humildad**: 46 años de matemáticos con nivel medalla Fields no resolvieron esto. La probabilidad de que cualquier dirección listada acá efectivamente resuelva #82 es **baja**. La probabilidad de que ninguna funcione es **alta**.
 
 **Esto sigue siendo trabajo válido**: cada evaluación negativa (cuando es estructural y bien hecha) es contribución al campo. Saber por qué una técnica NO aplica importa.
 

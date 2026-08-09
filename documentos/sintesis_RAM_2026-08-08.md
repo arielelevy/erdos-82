@@ -14,10 +14,15 @@ Etiquetas: **Probado / Reducción / Abierto / Cerrado**.
 | **#82** | `f(n)/log n → ∞` | lejos: dos piezas abiertas del tamaño del problema |
 | **(RAM)** | `f(n) ≥ (½+δ)log₂ n` | **el blanco alcanzable**: primera cota inferior de `f` no heredada de Ramsey |
 
-⚠ Encuadre corregido: `f ≥ ½log₂ n` es **corolario automático** de `R(k,k) ≤ 4^k`, así que
-mejoró sola con Campos–Griffiths–Morris–Sahasrabudhe 2023 (`≈3.993^k ⟹ 0.5006 log₂ n`). Lo
-valioso es un `δ` **genuino**, no heredado. *(Verificar el numérico contra el paper de CGMS
-antes de citarlo.)*
+⚠ Encuadre corregido (**v2, 2026-08-09 — verificado contra los papers**,
+`documentos/piso_GNNW_2026-08-09.md`): `f ≥ ½log₂ n` es **corolario automático** de
+`R(k,k) ≤ 4^k` y **ya no es el piso**: CGMS (Annals 203:3, 2026) dio `(4−ε)^k`, y
+Gupta–Ndiaye–Norin–Wei 2024 (arXiv 2407.19026) lo optimizó a `R(k,k) ≤ 3.8^{k+o(k)}`
+⟹ `f(n) ≥ (0.5192−o(1))·log₂n` **gratis** (el `o(k)` del exponente hace el piso
+asintótico, sin constante explícita a `n` finito). Vara de (RAM): para superar también
+el número hace falta `δ > 0.0192` — ventana publicable `δ ∈ (0.02, 0.131)`. Lo valioso
+sigue siendo el **mecanismo no-Ramsey**; y el argumento a favor: la ruta Ramsey entera
+tiene techo `(2+o(1))·log₂n` (Erdős 1947) — ni una cota de Ramsey perfecta resuelve #82.
 
 ---
 

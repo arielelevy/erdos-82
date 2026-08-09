@@ -26,7 +26,7 @@
 ## El problema
 
 **Erdős #82** (Erdős–Fajtlowicz–Staton, ~1980). `F(G) = max{|U| : G[U] regular}` (inducido),
-`f(n) = min{F(G) : |V|=n}`. Probar `f(n)/log n → ∞`. Abierto ~70 años. Es **#82**, no #81.
+`f(n) = min{F(G) : |V|=n}`. Probar `f(n)/log n → ∞`. Abierto desde ~1980 (~46 años). Es **#82**, no #81.
 
 Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 
@@ -34,8 +34,11 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 
 **Dos metas, deliberadamente separadas** (detalle y pruebas: `sintesis_RAM_2026-08-08.md`):
 
-1. **(RAM) `f(n) ≥ (½+δ)log₂ n` — el blanco alcanzable.** Sería la primera cota inferior de
-   `f` **no heredada** de Ramsey. Está probado: el **álgebra de los 1-swaps** (mueven
+1. **(RAM) `f(n) ≥ (½+δ)log₂ n` — el blanco alcanzable.** La primera cota inferior de
+   `f` con **mecanismo no-Ramsey**. ⚠ Vara recalibrada (2026-08-09): el piso heredado
+   vigente es `0.5192·log₂n` (GNNW 2024, `R(k,k) ≤ 3.8^{k+o(k)}`, verificado), no `½` ⟹
+   ventana publicable `δ ∈ (0.02, 0.131)`; comparar siempre contra 0.5192, no contra 0.5
+   (`documentos/piso_GNNW_2026-08-09.md`). Está probado: el **álgebra de los 1-swaps** (mueven
    exactamente dos grados ⟹ generan el subretículo de suma par = lo que la paridad permite),
    el **teorema de umbral** (`#1-swaps ≈ y²m^{1−c}`, umbral en `c = 1`; unifica cuatro
    negativos viejos del proyecto), el **Lema D** (distancia media entre filas `≤ m/2`) y el
@@ -140,10 +143,26 @@ layer-cake colapsa a **dos capas** (arriba del umbral paga (H̄-final) `m^{−C}
 W1 da `m^{−γ'y/4}` superpolinomial) — **Teorema H-cola PROBADO con constantes
 explícitas, condicional a (H̄-final) con `C > c+¼`** (trade-off `γ`), y con él el
 Teorema Ψ y la capa mod-2 de M2-min. `C_emp ≈ 1.0–1.2` medido ✓.
-**Hoy (2026-08-09)**: (i) M1 (bulk gaussiano + S1 ⟸ B_spec) — el último bloque grande;
-(ii) CLT-Poisson de la rendija; (iii) [CL] **escalamiento de (H̄-final) en `m`** — el
-test decisivo de LA hipótesis, sobre la grilla certificada; (iv) capas q>2 del cociente;
-(v) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
+**M1 REDACTADO Y MEDIDO (2026-08-09 mediodía, `M1_bulk_2026-08-09.md`) — C2/C3/C4
+CUMPLEN, re-derivado en frío en la misma sesión**: telescopio destino-agregado (cierra
+la costura (a) del flujo), **Lema M1-P** (pares candidatos; la meseta `(+1,−1)` = mitad
+de `𝒮₂`, medida 0.49–0.51 clavada; ⚠ la adyacencia del signo vive en el testigo), calco
+del Prop 4.2 **corregido** (`Z` es log-normal, `Var(lnZ) = Θ(y)` vía Efron–Stein + pares
+con solapamiento `e^{qr}`; el calco es el método, no la conclusión — y alcanza: el
+telescopio tolera `m^{Θ(1)}` por nivel), **Lema S1 PROBADO** (todo par,
+`Σdev² ≤ λ/κ₀` con `λ = ‖A−p𝟙ᵀ‖²`, verificado 0/2400, margen 5–12×; parámetro
+`B̂_spec = λ/m` ≈ 1 en hosts reales, 2.74 en contraejemplo; ⚠ `λ ↔ B_spec` de T2 queda
+como cálculo), **ley de bajadas** `avg-baj_t = 0.3·(t/y)²·E[Z]` universal en tres
+escalas, y el único núcleo abierto propio: **(M1-tilt)** `E[Z|Φ=t] ≤ poly·E[Z]` —
+medido **1 ± 0.005** (ortogonalidad empírica; candidato: intercambiabilidad).
+**Y recalibración del piso (`piso_GNNW_2026-08-09.md`, misma sesión)**: ver meta 1
+arriba — ventana publicable `δ ∈ (0.02, 0.131)`, encuadre "mecanismo no-Ramsey",
+README (gráficos con banda Ramsey `[0.519, 2]`), MAPA, síntesis y consolidación
+actualizados; "~70 años" → "~46 / desde ~1980" en todo lo que circula (paper arXiv
+limpio, no menciona la edad).
+**Hoy (2026-08-09), lo que queda**: (i) **(M1-tilt)** por intercambiabilidad — el único
+núcleo propio de M1; (ii) CLT-Poisson de la rendija; (iii) capas q>2 del cociente;
+(iv) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
 README §15.1, respuesta a McKay (aprobado).
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso

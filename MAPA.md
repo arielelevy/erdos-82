@@ -446,7 +446,9 @@ trece notas con todas las demostraciones. Resumen en diez líneas:
 - **★ Teorema de umbral (Probado y medido)**: los 1-swaps existen sii `y < log₂ m`, y **eso
   unifica cuatro negativos** sueltos del proyecto. Álgebra: un swap mueve exactamente dos
   grados ⟹ genera el **subretículo de suma par** = lo que la paridad permite.
-- **★ Pivote a (RAM)** (`f ≥ (½+δ)log₂n`, primera cota **no heredada** de Ramsey): cae del lado
+- **★ Pivote a (RAM)** (`f ≥ (½+δ)log₂n`, primera cota con **mecanismo no-Ramsey**;
+  ⚠ vara 2026-08-09: el piso heredado ya es `0.5192·log₂n` — GNNW 2024, `R ≤ 3.8^{k+o(k)}` —
+  ⟹ ventana publicable `δ ∈ (0.02, 0.131)`, ver `piso_GNNW_2026-08-09.md`): cae del lado
   **constructivo** del umbral. **Lema D** (distancia media entre filas `≤ m/2`, dos líneas) +
   **Lema A1** ⟹ **Teorema T v2**: `F ≥ ηm` o `E[#swaps] = Ω(y²)`. Steering = **b-matching**.
 - ⚠ **Hueco cuantificado**: la clausura del steering falla por un **factor ≈3** y el Lema D es
@@ -487,6 +489,14 @@ trece notas con todas las demostraciones. Resumen en diez líneas:
   `w=2` gap de gemelos, `w≥3` XOR-módulos) — medido 6/6 con criterio prefijado,
   minimizadores reales en el piso de fluctuación `√(2/πm)`. Quedan: capas `q>2` (mismo
   esquema), ensamblaje a cocientes ventana-1, y (H_w) como hipótesis o rama estructural.
+- **2026-08-09 — M1 redactado y medido (`M1_bulk_2026-08-09.md`, C2/C3/C4 cumplen)**:
+  telescopio destino-agregado probado (cierra costura (a) del flujo); Lema M1-P (pares;
+  meseta = ½ de `𝒮₂`, medida 0.50); el calco del Prop 4.2 corregido (`Z` log-normal,
+  `Var(lnZ) = Θ(y)` — alcanza igual); **Lema S1 PROBADO** para todo par
+  (`Σdev² ≤ λ/κ₀`, `λ = ‖A−p𝟙ᵀ‖²`, 0/2400); ley `avg-baj_t = 0.3(t/y)²E[Z]` universal;
+  único núcleo abierto: **(M1-tilt)**, medido 1±0.005. Y **recalibración del piso**
+  (`piso_GNNW_2026-08-09.md`): GNNW 2024 ⟹ piso heredado `0.5192·log₂n`, ventana
+  publicable de (RAM) `δ ∈ (0.02, 0.131)`, encuadre = mecanismo no-Ramsey.
 
 ## 5. Plan vigente — decisión del 2026-08-05
 

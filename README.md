@@ -2,9 +2,14 @@
 
 **El problema.** Sea `F(G) = max{|U| : G[U] es regular}` (mayor subgrafo *inducido* regular) y
 `f(n) = min{F(G) : |V(G)| = n}`. Erdős, Fajtlowicz y Staton (~1980) conjeturaron
-`f(n)/log n → ∞`. Abierto ~70 años. La cota inferior sigue siendo la trivial de Ramsey,
-`f(n) ≥ ½log₂n`; la superior es `f(n) ≤ 4.257√n` (Dyson–McKay 2026). **Toda la dificultad está
-en la cota inferior.**
+`f(n)/log n → ∞`. Abierto desde ~1980 (~46 años). La única cota inferior conocida es la
+heredada de Ramsey vía `F ≥ max(ω,α)`: hoy `f(n) ≥ (0.5192−o(1))·log₂n`, por
+`R(k,k) ≤ 3.8^{k+o(k)}` (Gupta–Ndiaye–Norin–Wei 2024, optimizando el breakthrough de
+CGMS, Annals 2026). Y esa ruta tiene **techo estructural** `(2+o(1))·log₂n` (Erdős 1947):
+ni una cota de Ramsey perfecta resuelve #82 — hace falta un mecanismo no-Ramsey. La
+superior es `f(n) ≤ (√(2e)+o(1))·√n = 2.3316√n` — **Teorema A propio (Levy 2026,
+arXiv enviado)**, que mejora la de Dyson–McKay (4.257, y 2.424 en su v2 anunciada).
+**Toda la dificultad está en la cota inferior.**
 
 Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de este archivo.
 
@@ -859,47 +864,61 @@ exponencial que fija la constante `√(2e)`.
 
 #### 15.4ter La línea (RAM) — la primera cota no heredada de Ramsey (2026-08-08)
 
-**Objetivo**: `f(n) ≥ (½+δ)·log₂ n − O(1)` con `δ ∈ (0, 0.13)` — sería la primera cota
-inferior de `f` que no es la de Ramsey con otra constante. Documento de entrada:
-`documentos/consolidacion_RAM_2026-08-08.md` (la cadena completa con cuantificadores).
+**Objetivo**: `f(n) ≥ (½+δ)·log₂ n − O(1)` con `δ ∈ (0.02, 0.131)` — la primera cota
+inferior de `f` cuyo **mecanismo no es Ramsey** (swaps, steering, conteo directo de
+inducidos regulares). ⚠ Vara recalibrada el 2026-08-09 (`documentos/piso_GNNW_2026-08-09.md`):
+el piso heredado ya no es `½` sino `0.5192·log₂n` (GNNW 2024), así que superar también el
+**número** exige `δ > 0.0192`; el techo `c < 1/log₂3` da `δ < 0.1309`. Documento de
+entrada: `documentos/consolidacion_RAM_2026-08-08.md` (la cadena completa con
+cuantificadores).
 
-**La brecha de #82 — lo único probado en ~70 años, en un gráfico** (escala log-log:
+**La brecha de #82 — lo probado en ~46 años, en un gráfico** (escala log-log:
 `x = log₂n`, `y = log₂f`). Arriba: la cota superior — **Teorema A propio (Levy 2026),
-`f(n) ≤ 2.3316·√n`** — una recta de pendiente ½. Abajo: la cota inferior — **Ramsey,
-`f(n) ≥ ½·log₂n`** — casi plana. Todo #82 vive en esa brecha; (RAM) apenas levantaría la
-de abajo a `(½+δ)log₂n` y ya sería la primera mejora de la historia del problema:
+`f(n) ≤ 2.3316·√n`** — una recta de pendiente ½. Abajo: la cota inferior — **heredada de
+Ramsey**: Erdős–Szekeres 1935 daba `½·log₂n`; tras CGMS (Annals 2026) y la optimización
+de Gupta–Ndiaye–Norin–Wei 2024 (`R(k,k) ≤ 3.8^{k+o(k)}`, arXiv 2407.19026), el piso
+vigente es `(0.5192−o(1))·log₂n`. Y la ruta Ramsey entera tiene **techo**: la construcción
+probabilística de Erdős da grafos con `max(ω,α) ≤ (2+o(1))·log₂n`, así que todo argumento
+que pase por `F ≥ max(ω,α)` vive en la banda `[0.519, 2]·log₂n` y **ni una cota de Ramsey
+perfecta resuelve #82**. Ésa es la justificación estructural del programa: #82 exige un
+mecanismo no-Ramsey, que es exactamente lo que (RAM) construye:
 
-🔵 **azul = cota superior** (Levy 2026, `2.3316√n`) · 🔴 **rojo = cota inferior** (Ramsey, `½log₂n`):
+🔵 **azul = cota superior** (Levy 2026, `2.3316√n`) · 🟠 **naranja = techo de toda la ruta
+Ramsey** (`2·log₂n`, Erdős 1947) · 🔴 **rojo = piso heredado vigente** (GNNW 2024,
+`0.5192·log₂n`) — la banda naranja–roja es todo lo que Ramsey puede dar:
 
 ```mermaid
-%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#1565c0, #c62828"}}}}%%
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#1565c0, #ef6c00, #c62828"}}}}%%
 xychart-beta
     title "Cotas probadas de f(n) — log2 f  vs  log2 n"
     x-axis "log2 n" [8, 16, 24, 32, 40, 48, 56, 64]
     y-axis "log2 f(n)" 0 --> 35
     line [5.2, 9.2, 13.2, 17.2, 21.2, 25.2, 29.2, 33.2]
-    line [2.0, 3.0, 3.6, 4.0, 4.3, 4.6, 4.8, 5.0]
+    line [4.0, 5.0, 5.6, 6.0, 6.3, 6.6, 6.8, 7.0]
+    line [2.1, 3.1, 3.6, 4.1, 4.4, 4.6, 4.9, 5.1]
 ```
 
 **Zoom del piso — cómo lo levantaría la campaña.** A la escala de arriba, la subida de
-(RAM) es invisible (+0.33 en `log₂f`): ésa es exactamente la dimensión del problema. En
-el zoom: abajo **Ramsey** (`½·log₂n`, lo único probado en 70 años); al medio la subida
-de **(RAM)** (`(½+δ)·log₂n`, `δ = 0.13` — paralela, apenas arriba, primera mejora de la
-historia); arriba la **etapa 2** (T1-débil, `f ≥ log^{1.5}n` como ejemplo de `ω(log)`) —
-ahí la curva **se despega del régimen logarítmico** y #82 queda resuelto:
+(RAM) es invisible (+0.28 en `log₂f` contra el piso GNNW): ésa es exactamente la
+dimensión del problema. En el zoom: abajo el **piso heredado** (`0.5192·log₂n`, GNNW 2024
+— ya no el `½` de Erdős–Szekeres); al medio la subida de **(RAM)** (`(½+δ)·log₂n`,
+`δ = 0.13` — paralela, apenas arriba, pero con **mecanismo propio**: publicable exige
+`δ > 0.02`); arriba la **etapa 2** (T1-débil, `f ≥ log^{1.5}n` como ejemplo de `ω(log)`)
+— ahí la curva **se despega del régimen logarítmico**, sale de la banda Ramsey
+`[0.519, 2]·log₂n` y #82 queda resuelto:
 
 🟢 **verde = etapa 2, T1-débil** (`log^{1.5}n`, se despega) · 🟡 **amarillo = (RAM)**
-(`(½+δ)log₂n`, la subida) · 🔴 **rojo = Ramsey** (`½log₂n`, el piso actual):
+(`(½+δ)log₂n`, la subida) · 🔴 **rojo = piso heredado** (`0.5192·log₂n`, GNNW 2024):
 
 ```mermaid
 %%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2e7d32, #f9a825, #c62828"}}}}%%
 xychart-beta
-    title "El piso, ampliado: Ramsey vs (RAM) vs T1-debil"
+    title "El piso, ampliado: piso heredado (GNNW) vs (RAM) vs T1-debil"
     x-axis "log2 n" [8, 16, 24, 32, 40, 48, 56, 64]
     y-axis "log2 f(n)" 0 --> 10
     line [4.5, 6.0, 6.9, 7.5, 8.0, 8.4, 8.7, 9.0]
     line [2.3, 3.3, 3.9, 4.3, 4.7, 4.9, 5.1, 5.3]
-    line [2.0, 3.0, 3.6, 4.0, 4.3, 4.6, 4.8, 5.0]
+    line [2.1, 3.1, 3.6, 4.1, 4.4, 4.6, 4.9, 5.1]
 ```
 
 **El mapa, y dónde estamos** (estado al cierre del 2026-08-08):

@@ -10,7 +10,7 @@ La pregunta de Erdős, Fajtlowicz y Staton, planteada alrededor de 1980, es: **�
 
 Llamémosle F(n) al tamaño del grupo regular más grande que se garantiza en cualquier fiesta de n personas. La conjetura dice que F(n) crece más rápido que el logaritmo de n. En la práctica eso significa: a medida que la fiesta crece, los grupos regulares grandes son inevitables, y crecen relativamente rápido.
 
-Hace 70 años que está abierto.
+Hace unos 46 años que está abierto.
 
 ## Por qué es difícil
 
@@ -48,7 +48,7 @@ Hay un caso que las técnicas estándar no muerden. Es el caso donde la fiesta t
 
 Evaluamos las tres herramientas más potentes de combinatoria moderna que aparecieron en las últimas dos décadas: una que se llama "elección dependiente aleatoria", otra que se llama "método de containers", y una tercera para grafos casi-aleatorios. Las tres se descartan, cada una por una razón estructural específica. La conclusión es: para resolver el caso difícil hace falta una idea genuinamente nueva, no una combinación de técnicas existentes.
 
-Por eso lleva 70 años abierto.
+Por eso lleva unos 46 años abierto.
 
 ## Lo que sigue
 

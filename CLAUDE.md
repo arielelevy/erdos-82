@@ -172,9 +172,15 @@ pares compartidos son el fenómeno a `λ ≈ 1`); (iii) el marco correcto es **�
 de paridad) — validado fresco, ratio 1.014 — y **absorbe el tramo bajo del CLT-ralo**:
 la cuatricotomía tiende a volver a tricotomía. Queda: patrón-pesos en host
 determinístico = kernel (Q)/S1 (el de siempre).
+**(Q) MEDIDO = 1 (2026-08-09 tarde, `Q_cociente_medido_2026-08-09.md`)**: el cociente
+central de M2-min, exhaustivo con criterio prefijado — CQ1/CQ2 cumplen 10/10
+(agregado 0.92–1.01 en minimizadores y `G(40,½)`; contraejemplo apenas 1.08–1.28: el
+bloqueo, si existiera, es coherencia, no volumen — lo que Mod-2/Ψ modela). La
+contraparte del tilt de M1: patrón ⊥ posición, medido de los dos lados.
 **Hoy (2026-08-09), lo que queda**: (i) capas q>2 del cociente; (ii) máquina libre:
-N10 → N3 → P24. El peso real: **M2-min (cociente gaussiano de (Q)) y (H̄-final)** —
-todo lo demás de (RAM) está probado, reducido o citado. Lunes ~21:00 AR: número de arXiv → foro #82,
+N10 → N3 → P24. El peso real: **probar el gaussiano de (Q)** (rutas R1/R2 del
+ensamblaje; el enunciado ya está acreditado empíricamente) **y (H̄-final)** — todo lo
+demás de (RAM) está probado, reducido o citado. Lunes ~21:00 AR: número de arXiv → foro #82,
 README §15.1, respuesta a McKay (aprobado).
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso
@@ -204,7 +210,8 @@ de arXiv → foro #82, README §15.1, respuesta a McKay (borrador aprobado en se
 - No mencionar errores ya arreglados como advertencias; arreglar y seguir.
 - **Nunca correr un solver o experimento largo en una llamada interactiva.** Siempre en
   segundo plano, con logs, guardado incremental y PID verificado vivo.
-- **No commitear/pushear en cada cambio.** Commit cuando yo lo pida o al cerrar algo.
+- **No commitear en cada cambio.** Commit cuando yo lo pida o al cerrar algo — y
+  **después de cada commit, push** (pedido 2026-08-09).
 - Al publicar: declaración explícita de uso de IA en agradecimientos (estilo Alexeev–Mixon).
 - **Commitear los JSON que respaldan un paper.** El dataset de los 106 certificados se perdió
   por no estar en git ni en el blob, con el paper ya escrito y enviado.

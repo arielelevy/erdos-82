@@ -740,12 +740,12 @@ se toca con la cota de DM. Detalle: `documentos/teorema_pendiente_2026-08-07.md`
 - La escalera de ventanas (medida, certificada a escala): targets con ≥ 2 valores dan
   tamaño lineal (ventana 1: `0.55m` en `G(36,1/2)`, `0.57m` en `G(44,1/4)`); la ventana 0
   colapsa. **Toda la dureza de #82 es el último escalón de ventana.**
-- **★ Recalibración 2026-08-08 — el Teorema A abarata `(BOOT′)`**: con
-  `f(m) ≤ (√(2e)+o(1))√m` propio, la forma suficiente pasa a **`F ≥ 2.34·√m`** (cualquier
-  constante `> √(2e) = 2.3316`, antes 4.26). El umbral empírico `1.4·m^{1/6} > A` baja de
-  `m ≈ 790` a **`m ≈ 34`** — región ya medida: `m=48` min denso `≥ 22` vs objetivo 16.2 ✓;
-  `m=64` `≥ 20` vs 18.7 ✓. La advertencia "`F/√m` no informa" caduca desde `m ≈ 34`, y la
-  repesca de certificar el `≥ 20` de `m=64` sube de valor (punto en la región viva).
+- **★ `(BOOT′ v2)` — la forma suficiente con el Teorema A propio**: con
+  `f(m) ≤ (√(2e)+o(1))√m`, alcanza **`F ≥ 2.34·√m`** en la ventana estrecha (cualquier
+  constante `> √(2e) = 2.3316`). El umbral empírico `1.4·m^{1/6} > A` queda en
+  **`m ≈ 34`** — región ya medida: `m=48` min denso `≥ 22` vs objetivo 16.2 ✓;
+  `m=64` `≥ 20` vs 18.7 ✓. La comparación `F/√m` es estructuralmente posible desde
+  `m ≈ 34`, y certificar el `≥ 20` de `m=64` es un punto en la región viva.
   ⚠ Muestras que cumplen no prueban el ∀ de la clase — sólo dejan de refutar, con margen.
   Detalle: `MAPA.md` §5.
 
@@ -866,11 +866,10 @@ exponencial que fija la constante `√(2e)`.
 
 **Objetivo**: `f(n) ≥ (½+δ)·log₂ n − O(1)` con `δ ∈ (0.02, 0.131)` — la primera cota
 inferior de `f` cuyo **mecanismo no es Ramsey** (swaps, steering, conteo directo de
-inducidos regulares). ⚠ Vara recalibrada el 2026-08-09 (`documentos/piso_GNNW_2026-08-09.md`):
-el piso heredado ya no es `½` sino `0.5192·log₂n` (GNNW 2024), así que superar también el
-**número** exige `δ > 0.0192`; el techo `c < 1/log₂3` da `δ < 0.1309`. Documento de
-entrada: `documentos/consolidacion_RAM_2026-08-08.md` (la cadena completa con
-cuantificadores).
+inducidos regulares). La ventana de `δ`: superar el piso heredado `0.5192·log₂n`
+(GNNW 2024) exige `δ > 0.0192`, y el techo `c < 1/log₂3` da `δ < 0.1309`
+(`documentos/piso_GNNW_2026-08-09.md`). Documento de entrada:
+`documentos/consolidacion_RAM_2026-08-08.md` (la cadena completa con cuantificadores).
 
 **La brecha de #82 — lo probado en ~46 años, en un gráfico** (escala log-log:
 `x = log₂n`, `y = log₂f`). Arriba: la cota superior — **Teorema A propio (Levy 2026),
@@ -901,7 +900,7 @@ xychart-beta
 **Zoom del piso — cómo lo levantaría la campaña.** A la escala de arriba, la subida de
 (RAM) es invisible (+0.28 en `log₂f` contra el piso GNNW): ésa es exactamente la
 dimensión del problema. En el zoom: abajo el **piso heredado** (`0.5192·log₂n`, GNNW 2024
-— ya no el `½` de Erdős–Szekeres); al medio la subida de **(RAM)** (`(½+δ)·log₂n`,
+); al medio la subida de **(RAM)** (`(½+δ)·log₂n`,
 `δ = 0.13` — paralela, apenas arriba, pero con **mecanismo propio**: publicable exige
 `δ > 0.02`); arriba la **etapa 2** (T1-débil, `f ≥ log^{1.5}n` como ejemplo de `ω(log)`)
 — ahí la curva **se despega del régimen logarítmico**, sale de la banda Ramsey
@@ -921,7 +920,7 @@ xychart-beta
     line [2.1, 3.1, 3.6, 4.1, 4.4, 4.6, 4.9, 5.1]
 ```
 
-**El mapa, y dónde estamos** (estado al cierre del 2026-08-08):
+**El mapa, y dónde estamos** (estado al 2026-08-09):
 
 ```
                           ERDŐS #82 :  f(n)/log n → ∞
@@ -930,7 +929,7 @@ xychart-beta
             │ RUTA A — incondicional  ★ LA CAMPAÑA                  │ RUTA B — condicional
             │                                                       │
       (RAM) f ≥ (½+δ)·log₂n  →  M2-min = caso base de T1-débil      │ (H-typ) ⟹ f ≥ n^δ ⟹ #82
-      →  T1-débil + T2  =  #82                                      │  ✅ N1: A_ε = √(2e/ε)
+      →  T1-débil + T2  =  #82   (δ ∈ (0.02, 0.131), piso GNNW)     │  ✅ N1: A_ε = √(2e/ε)
             ▲                                                       │  ✅ N2: Teorema bootstrap
             │                                                       │  ⬜ N3: no-graphon [CL]
   ┌─────────┴─ LA CADENA (RAM) ─────────────────────
@@ -939,13 +938,19 @@ xychart-beta
   │  ✅  Teorema T v2 (A1  ∨  E[Z] = Ω(y²))
   │  ✅  Lemas P / E / E1 (clausura por conteo)      (re-derivados en frío ✅)
   │  ✅✅ steering = b-matching                       (99–100 % medido, 2–4 pasos)
-  │  ✅  identidad del flujo (switching)             (re-derivada ✅; 2 costuras → M1)
-  │  ⬜  M1: momentos por nivel                      (técnico, plantilla Prop 4.2)
-  │  🟡  banda rala → cuatricotomía                  piso Turán subido a d ≤ m/y ✅;
-  │                                                  CLT-ralo cuantificado (yd/m ≥ ln y/2) ✅;
-  │                                                  queda la rendija Poisson (ancho loglog,
-  │                                                  presupuesto sobrado)
-  │  🟡  M2-min — EL NÚCLEO   ◄── ACÁ ESTAMOS       (vía R2 ↓, ensamblaje escrito)
+  │  ✅  identidad del flujo (switching)             (re-derivada ✅)
+  │  ✅✅ M1: telescopio por niveles                  SIN abierto propio: cierra con
+  │                                                  subidas triviales (K < 2/(1−ν'));
+  │                                                  ley avg-baj = 0.3(t/y)²E[Z] medida
+  │                                                  universal; Z es log-normal y basta;
+  │                                                  quedan plantillas (entrada blanda,
+  │                                                  Warnke) — M1_bulk_2026-08-09
+  │  ✅  banda rala → tricotomía                     piso Turán d ≤ m/y ✅; CLT-ralo
+  │                                                  cuantificado ✅; rendija = 𝓗-conteo
+  │                                                  (MW 1991, cita del paper) validado
+  │                                                  1.014, vacía si y ≤ 7
+  │  🟡  M2-min — EL NÚCLEO   ◄── ACÁ ESTAMOS       (vía R2 ↓; cociente (Q) MEDIDO = 1:
+  │                                                  agregado 0.92–1.01 exhaustivo)
   └─────────────────────────────────────────────────
             ▲
   ┌─────────┴─ R2 — LA PIEZA CENTRAL DE M2-MIN (construida el 2026-08-08) ─────
@@ -959,8 +964,9 @@ xychart-beta
   │  ✅  W1-q (capas q > 2)               dos regímenes; (H_w,q=3) clava √(λ²ʷ+piso²)
   │  ✅  (H_w) formalizada                = wt(A·x); fallas = XOR-gemelos en cosets
   │  ✅  ensamblaje (cocientes v-1)       escrito; expuso la costura S1
-  │  🟡  S1: herencia bajo borrado        MEDIDA ✅ (0.0002 vs 2% permitido) y
-  │                                       reducida a B_spec = O(1); falta la pasada
+  │  ✅✅ Lema S1 (herencia bajo borrado)  PROBADO para todo par (Σdev² ≤ λ/κ₀,
+  │                                       λ = ‖A−p𝟙ᵀ‖², B̂_spec = λ/m); verificado
+  │                                       0/2400, margen 5–12×
   │  ✅  Teorema H-cola COMPLETO           layer-cake de dos capas, constantes
   │                                       explícitas ⟹ el Teorema Ψ y la capa mod-2
   │                                       de M2-min PROBADOS condicionales a (H̄-final)
@@ -972,6 +978,12 @@ xychart-beta
   └─────────────────────────────────────────────────────────────────
   ✅ probado · ✅✅ probado y medido · 🟡 en curso · ⬜ abierto · ❌ refutado (y reemplazado)
 ```
+
+**Lo que separa a (RAM) de teorema, en dos líneas**: (1) el término gaussiano del
+cociente (Q) de M2-min — medido = 1 exhaustivo, por probar (rutas R1/R2 del ensamblaje);
+(2) la hipótesis **(H̄-final)** — medida con `C_emp ≈ 3.2–3.8` contra `0.8` requerido,
+por probar (P27b) o asumir (versión condicional). Todo lo demás de la cadena está
+probado, reducido a esas dos piezas, o citado.
 
 **La convergencia — todas las rutas vivas terminan en el mismo núcleo** (por eso R2 es
 la apuesta central; medido el 2026-08-08: los hosts duros son codegree-balanceados al

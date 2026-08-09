@@ -62,6 +62,48 @@ Fraseo recomendado para el abstract: *"la primera cota inferior de `f` que super
 la heredada de Ramsey; el excedente proviene de un mecanismo de conteo de subgrafos
 regulares inducidos"* — factualmente blindado.
 
+**§0.16 Vara paramétrica — sensibilidad a mejoras de `R(k,k)` (2026-08-09, pedido
+de Ariel).** La vara `0.0192` no es constante de la naturaleza: es `1/log₂B − ½` con
+`B = 3.8` (GNNW 2024). El enunciado publicable lleva la dependencia explícita:
+
+> **Teorema (vara paramétrica).** Para todo `B` tal que `R(k,k) ≤ B^{k+o(k)}` esté
+> probado: `f(n) ≥ max(1/log₂B, ½+δ*)·log₂n − O(1)`, con `δ* ∈ [0.025, 0.030]`.
+> El término `½+δ*` (la contribución de este trabajo) aporta mientras
+> `B > 2^{1/(½+δ*)}`: **break-even `B ≈ 3.745`** (δ*=0.025) **/ `3.698`** (δ*=0.030),
+> contra el `3.8` vigente — margen 1.4–2.7 %; el paso CGMS→GNNW fue 4.8 %.
+
+Las dos ramas se comportan distinto frente a `B`, y eso VA ESCRITO:
+
+1. **La rama de sesgo compone.** Está construida con el interfaz de books de GNNW
+   (Lema 11 local + `K(p)` con su región): toda mejora de `B` obtenida *por ese
+   interfaz* mejora `K_B(p)` en simultáneo y la conjunta se re-optimiza hacia arriba.
+   En esa rama no hay carrera: piso y boost se mueven juntos.
+2. **La rama de conteo es ciega a `B` — y es estructural, no redaccional.** El `½` es
+   el exponente de paridad del umbral de swaps (`#swaps ≈ y²m^{1−c}`); `B` no aparece
+   en la maquinaria. Dos obstrucciones a "enunciar δ como ganancia sobre `1/log₂B`":
+   (a) si algún día `B → √2` (piso → `2log₂n`), ningún conteo con `c < 1` lo persigue;
+   (b) unión-de-cliques da `F = max(ω,α)` **exacto** (`k = √n` cliques: ganancia
+   cero) ⟹ todo enunciado "piso Ramsey + δ′" es falso host-free — requeriría el
+   perfil, y bajo perfil plano la maquinaria no ve `B`. La versión relativa
+   (`F ≥ (1+γ)·max(ω,α)` bajo perfil) es un teorema NUEVO, no una re-enunciación.
+
+**Exposición residual, sin vueltas**: sólo las mejoras de `B` *ajenas al interfaz de
+books* comen la ventana; el break-even está a <3 % del estado del arte. Consecuencia:
+(i) la contribución primaria es el mecanismo (§0.15) — los mecanismos sobreviven a
+las carreras de constantes, los números no; (ii) el paper de maquinaria (split del
+veredicto adversarial) es inmune a `B` por completo; (iii) velocidad: C1 y manuscrito
+antes que cualquier pulido opcional.
+
+**§0.17 C1 resuelta (misma jornada, `C1_energia_TD_2026-08-09.md`).** La costura
+(TD)×perfil del adversarial quedó cerrada como fue enunciada: la cadena `ε` de (TD)
+tiene holgura `m^{½}` (el piso `Σ S_J² ≤ C(m,w)·O(m)` era suficiente, no necesario),
+la energía colapsa al perfil de orden 2 (En-K + W1: `μ_w = E[β̃₂^w]`), y el **Lema
+C1-E** (`μ₂ ≤ 4B̂_spec/m`, dos lados, verificado exacto) mata toda masa
+polinomialmente rara. Bonus: (TD) tolera `B̂_spec ≤ m^{1−ρ}`, no necesita `O(1)`.
+Residuo: masa Θ(1) a escala `< 0.134` = la rama `B_spec`-grande de §3 (declarada
+desde antes), cuantificada como rango `O(1)` graphon; plantilla de cierre =
+estratificación de plantillas + cancelación en (Q) (mecanismo Mod-2), junto con C2.
+
 **§0.2 Molienda declarada de la v2** (además de la lista §3 de la v1): afinado
 `ℛ*`/`L₀`/`o(k)` del Lema 11 y de `K(p)` (`K_p_gnnw.py` usa la región interior por
 su propio `G` — sólo puede mejorar); la conversión sesgo→densidad con constantes

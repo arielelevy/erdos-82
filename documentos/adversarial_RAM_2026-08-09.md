@@ -56,6 +56,15 @@ lista. Etiquetas: **HALLAZGO (crítico/menor) / PASA / ACARREO**.
   estructural a masa `m^{−0.7}` da algo más débil que hom pero suficiente
   (¿(TD)-restringida a plantillas limpias?). **Hasta resolver C1, la v2 se etiqueta
   "arquitectura completa CON UNA COSTURA ABIERTA", no "molienda solamente".**
+  > **► C1 RESUELTA (mismo día, `C1_energia_TD_2026-08-09.md`)**: la derivación
+  > fresca muestra que la zona `m^{−1}…m^{−0.5}` rompía el *piso*, no la cadena —
+  > el telescopio sólo pide `yε = o(1)` y hay holgura `m^{½}` (ε extra
+  > `= t^{w/2}m^{−ρ/2}`, sin descarte de plantillas). La energía colapsa al perfil
+  > de orden 2 (En-K) y el **Lema C1-E** (`16B̂²/m² − 1/m ≤ μ₂ ≤ 4B̂_spec/m`,
+  > verificado 0 fallas) deja como residuo sólo masa **constante** a escala
+  > `< 0.134` = la rama `B_spec`-grande YA declarada, ahora cuantificada
+  > (rank `O(1)` por traza) con plantilla de cierre (estratificación + Mod-2),
+  > compartida con C2.
 - **C2 (ACARREO, mismo género)**: la uniformidad de `|𝒲(a,b)|` sobre plantillas — ya
   listada; resolver junto con C1 (comparten el mecanismo de descarte).
 

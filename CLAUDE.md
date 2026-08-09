@@ -258,8 +258,26 @@ obligatoria. **Ventana δ provisoria hasta C1**; fallback: v1 condicional. Frami
 "no-Ramsey" escrito en `teorema_RAM` §0.15 (tres capas; fraseo blindado de abstract).
 README degradado a la verdad. La entrada blanda NO es host-free (unión-de-cliques la
 refuta): va bajo el perfil (`molienda` §4).
-**Lo que queda (lista final, en orden)**: (i) **C1** — la costura (TD)×perfil, con
-los índices por escrito; (ii) entrada blanda bajo el perfil; (iii) bookkeeping
+**★ C1 RESUELTA (2026-08-09, `C1_energia_TD_2026-08-09.md` +
+`verificar_C1_energia.py`, 0 fallas)**: la derivación fresca muestra que la zona
+`m^{−1}…m^{−0.5}` rompía el *piso*, no la cadena — el telescopio pide sólo
+`yε = o(1)` y hay holgura `m^{½}` (`ε` extra `= t^{w/2}m^{−ρ/2}`; el descarte de
+plantillas NO hizo falta). La energía de (TD) colapsa **entera al perfil de orden 2**
+(En-K + W1: `μ_w = E[β̃₂^w]`) y el **Lema C1-E** (`16B̂²/m² − 1/m ≤ μ₂ ≤ 4B̂_spec/m`,
+espectral de 1 línea, verificado exacto; `B̂ = 1.00` en `G(200,½)` clava la medición)
+mata toda masa polinomialmente rara vía Chebyshev (`F₂(t) ≤ 4B̂/(mt²)`). Bonus: (TD)
+tolera `B̂_spec ≤ m^{1−ρ}`, ya no pide `O(1)`. **Residuo** (más angosto que C1): masa
+Θ(1) a escala `< 0.134` = la rama `B_spec`-grande YA declarada, ahora cuantificada
+(rank `O(1)` graphon por traza) con plantilla de cierre: estratificación de
+plantillas + cancelación en (Q) (mecanismo Mod-2), compartida con C2. **La ventana
+`δ ∈ (0.02, ~0.03)` deja de ser provisoria por C1.** Además: **§0.16 vara
+paramétrica** escrita en `teorema_RAM` (pedido de Ariel): enunciado contra
+`1/log₂B`, break-even `B ≈ 3.70–3.745` vs 3.8 vigente; la rama de sesgo compone con
+mejoras vía interfaz de books, la de conteo es ciega a `B` (estructural:
+unión-de-cliques refuta "piso+δ′" host-free).
+**Lo que queda (lista final, en orden)**: (i) estratificación de plantillas para la
+zona residual rank-`O(1)` (la rama `B_spec`-grande, plantilla Mod-2; junto con C2);
+(ii) entrada blanda bajo el perfil; (iii) bookkeeping
 (constantes de (TD), GNNW `ℛ*`/`L₀`/PDF, uniformidad `|𝒲(a,b)|`, sub-hosts,
 telescopio, banda rala); (iv) integración final de constantes; (v) manuscrito;
 (vi) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,

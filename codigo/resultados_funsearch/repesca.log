@@ -1,0 +1,13 @@
+25 puntos sin certificar de 108
+  m=40 h=0.0 s=0: F=16 CERTIFICADO (405.9s)
+  m=44 h=0.0 s=0: F=16 CERTIFICADO (707.8s)
+  m=44 h=0.0 s=1: F=18 CERTIFICADO (353.0s)
+  m=44 h=0.0 s=2: F=16 CERTIFICADO (751.2s)
+  m=44 h=0.05 s=0: F=1 < previo 13, se conserva el previo como cota; cert=False
+  m=44 h=0.05 s=1: F=17 CERTIFICADO (2785.4s)
+  m=44 h=0.05 s=2: F=16 CERTIFICADO (1141.9s)
+  m=44 h=0.12 s=0: F=17 CERTIFICADO (580.1s)
+  m=44 h=0.12 s=2: F=17 CERTIFICADO (903.2s)
+  m=44 h=0.2 s=0: F=16 CERTIFICADO (776.9s)
+  m=44 h=0.3 s=0: F=17 CERTIFICADO (573.8s)
+  m=48 h=0.0 s=0: F=17 sigue sin certificar (43355.6s)

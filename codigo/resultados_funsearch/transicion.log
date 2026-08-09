@@ -105,3 +105,40 @@
   48   0.30   15    si     13.2       12.6        12.6   1.186      25
   48   0.30   15    NO     13.2       12.6        12.6   1.186      27
   48   0.40   14    si     13.2       11.0        11.0   1.278      27
+  48   0.40   16    si     13.2       11.0        11.0   1.461      23
+  48   0.40   14    si     13.2       11.0        11.0   1.278      26
+
+resumen: F/prediccion medio por (m, h)  [solo certificados]
+  m= 28 h=0.00: F/pred = 1.337  (n=3)
+  m= 28 h=0.05: F/pred = 1.301  (n=3)
+  m= 28 h=0.12: F/pred = 1.265  (n=3)
+  m= 28 h=0.20: F/pred = 1.265  (n=3)
+  m= 28 h=0.30: F/pred = 1.229  (n=3)
+  m= 28 h=0.40: F/pred = 1.355  (n=3)
+  m= 32 h=0.00: F/pred = 1.290  (n=3)
+  m= 32 h=0.05: F/pred = 1.323  (n=3)
+  m= 32 h=0.12: F/pred = 1.257  (n=3)
+  m= 32 h=0.20: F/pred = 1.191  (n=3)
+  m= 32 h=0.30: F/pred = 1.290  (n=3)
+  m= 32 h=0.40: F/pred = 1.230  (n=3)
+  m= 36 h=0.00: F/pred = 1.284  (n=3)
+  m= 36 h=0.05: F/pred = 1.376  (n=3)
+  m= 36 h=0.12: F/pred = 1.223  (n=3)
+  m= 36 h=0.20: F/pred = 1.284  (n=3)
+  m= 36 h=0.30: F/pred = 1.223  (n=3)
+  m= 36 h=0.40: F/pred = 1.300  (n=3)
+  m= 40 h=0.00: F/pred = 1.410  (n=2)
+  m= 40 h=0.05: F/pred = 1.339  (n=3)
+  m= 40 h=0.12: F/pred = 1.311  (n=3)
+  m= 40 h=0.20: F/pred = 1.225  (n=3)
+  m= 40 h=0.30: F/pred = 1.241  (n=3)
+  m= 40 h=0.40: F/pred = 1.267  (n=3)
+  m= 44 h=0.12: F/pred = 1.284  (n=1)
+  m= 44 h=0.20: F/pred = 1.204  (n=2)
+  m= 44 h=0.30: F/pred = 1.156  (n=2)
+  m= 44 h=0.40: F/pred = 1.430  (n=3)
+  m= 48 h=0.30: F/pred = 1.186  (n=1)
+  m= 48 h=0.40: F/pred = 1.339  (n=3)
+
+lectura: F/pred ~ constante en toda la grilla => la teoria del Teorema B
+describe grafos reales y la transicion sistematico<->fluctuante es la correcta.

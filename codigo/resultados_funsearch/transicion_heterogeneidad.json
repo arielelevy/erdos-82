@@ -814,7 +814,7 @@
   "h": 0.0,
   "muestra": 0,
   "F": 16,
-  "certificado": false,
+  "certificado": true,
   "grado_testigo": 8,
   "grafo_hex": "0xf3bb4b56c2d2e933ce9b7f185b5f726d61399daea60f8c3c1249882cfeda53848d52e48d61311778a7b9c744990cfb27f84281c67c82ab9b67a3573000e7464ba23db5e4769f3aab62817c3ca6ede3fcd9595f1b82ad9ba8ef7515be9fd3e6f7948",
   "m23": 11.7,
@@ -822,7 +822,7 @@
   "prediccion": 11.7,
   "F_sobre_pred": 1.368,
   "spread_grados": 11,
-  "segundos": 540.2
+  "segundos": 946.1
  },
  {
   "m": 40,
@@ -1084,7 +1084,7 @@
   "h": 0.0,
   "muestra": 0,
   "F": 16,
-  "certificado": false,
+  "certificado": true,
   "grado_testigo": 6,
   "grafo_hex": "0x1c9811dc92d4db84f404b17d9a5308409e00a07c20e0f3d7246f55868ef4caeb8a25da4f39969fa8c981d592ef4478c8604dc7cd1bfdf5694af3e195ec73eb242742a103cd07035d4bc2b43141c7a6c0c99a19fbc78975752fc2480b8b34bae819a355dddad43f62a1ba5e4f3b6213e551ee9e3e965c1",
   "m23": 12.46,
@@ -1092,29 +1092,29 @@
   "prediccion": 12.46,
   "F_sobre_pred": 1.284,
   "spread_grados": 17,
-  "segundos": 664.4
+  "segundos": 1372.1999999999998
  },
  {
   "m": 44,
   "h": 0.0,
   "muestra": 1,
   "F": 18,
-  "certificado": false,
+  "certificado": true,
   "grado_testigo": 9,
   "grafo_hex": "0xd09d0ca5aaa7945286fb8a425d6068ca031d7994f8d0c963d2f6b640ffafaf8da7bf2066ae66d4a981bf1f934fd7004d553c3871d3b4a06d853964fe6074f7ad9c1e0275a61bfc91b6d7b37b8ab0378189b15615df801418ca31b0d713e4c02a98558b1cf4385de1578c8e66f94e380cc9a5782f32dc",
   "m23": 12.46,
   "sqrt_m_sobre_h": null,
   "prediccion": 12.46,
-  "F_sobre_pred": 1.444,
+  "F_sobre_pred": 1.445,
   "spread_grados": 14,
-  "segundos": 339.0
+  "segundos": 692.0
  },
  {
   "m": 44,
   "h": 0.0,
   "muestra": 2,
   "F": 16,
-  "certificado": false,
+  "certificado": true,
   "grado_testigo": 8,
   "grafo_hex": "0x2978e245a11448577a88f9928420e8a15f056f0a6d9d446a4ead2c1a1acdf1afe4c50e737ab867fdba6634f3f575ccbbbc27a02611413b26212495f63786ba7c02184fec39d36535b43aa0154c4b65c6318676c5f810ed5dff9754d13b43f3ae25a2904a01f0710c263bc9d6b456eafbc12c493883e00",
   "m23": 12.46,
@@ -1122,7 +1122,7 @@
   "prediccion": 12.46,
   "F_sobre_pred": 1.284,
   "spread_grados": 13,
-  "segundos": 642.6
+  "segundos": 1393.8000000000002
  },
  {
   "m": 44,
@@ -1137,14 +1137,14 @@
   "prediccion": 12.46,
   "F_sobre_pred": 1.043,
   "spread_grados": 13,
-  "segundos": 625.6
+  "segundos": 9152.9
  },
  {
   "m": 44,
   "h": 0.05,
   "muestra": 1,
   "F": 17,
-  "certificado": false,
+  "certificado": true,
   "grado_testigo": 8,
   "grafo_hex": "0x2f7f4fedaa73a513634b33a11bd41d755f8c96126c00dbcd417a754e5e266858b2fa9ab10fc2368d9b95c4f6080a16c67d6fdc47b9459f16d1d0108fcb18765315541d743bab40e5e60f2bb5a502c246979b0e3b2f6fe7ef6397565b32f83746402df45ad5eea2607b9f1df592f8933314c59f81d7038",
   "m23": 12.46,
@@ -1152,14 +1152,14 @@
   "prediccion": 12.46,
   "F_sobre_pred": 1.364,
   "spread_grados": 15,
-  "segundos": 658.3
+  "segundos": 3443.7
  },
  {
   "m": 44,
   "h": 0.05,
   "muestra": 2,
   "F": 16,
-  "certificado": false,
+  "certificado": true,
   "grado_testigo": 8,
   "grafo_hex": "0x1c64a4653162f9c6c1a5efac85bb764838d6c30e3ee5c3a9dff211d8c42ef55132f25aada60e32feb0dfe92331e616cd4404adffb1ef2f349c7266a3965c1721f9bd488ddfa2d2e3403d927ba8c0d712b4ecf2e2d40b1a8ab3ad206a034e501b14581e337b47b246306301a583ee1678695e5b329e9c1",
   "m23": 12.46,
@@ -1167,14 +1167,14 @@
   "prediccion": 12.46,
   "F_sobre_pred": 1.284,
   "spread_grados": 13,
-  "segundos": 626.4
+  "segundos": 1768.3000000000002
  },
  {
   "m": 44,
   "h": 0.12,
   "muestra": 0,
   "F": 17,
-  "certificado": false,
+  "certificado": true,
   "grado_testigo": 8,
   "grafo_hex": "0x33a82e9f4f0e45b2762ee489e4a89026c57be6f4130e4fdd0608b8b8f6c57d6f01560c356ffe1d6306f566fc0e7248f038cdcc2a497d916ccdb6f698298fd61f8789cbc22a60ebedb90eb9065045b963db5c024c687e737d18b809c225d1b993232b8b319fd4a62c48ae24d86a0ea0437e79abb431f8a",
   "m23": 12.46,
@@ -1182,7 +1182,7 @@
   "prediccion": 12.46,
   "F_sobre_pred": 1.364,
   "spread_grados": 15,
-  "segundos": 639.5
+  "segundos": 1219.6
  },
  {
   "m": 44,
@@ -1203,31 +1203,31 @@
   "m": 44,
   "h": 0.12,
   "muestra": 2,
-  "F": 15,
-  "certificado": false,
+  "F": 17,
+  "certificado": true,
   "grado_testigo": 8,
   "grafo_hex": "0x1c42088479d6f95e8d59563323d93c3d3a948aa31d8e7729375e9ca3eb76329fec697c32a6bf32470ab125239d10c6bb071fc91ce9726fa107cc267a82a98f6d952ea543344d0fd3d29942ac5edc54d4f88603a7f038cce274d7987c81b4a386a5da8fdf7df63f870d7132e85d4039d15c6811f07967d",
   "m23": 12.46,
   "sqrt_m_sobre_h": 19.15,
   "prediccion": 12.46,
-  "F_sobre_pred": 1.204,
+  "F_sobre_pred": 1.364,
   "spread_grados": 15,
-  "segundos": 2738.9
+  "segundos": 3642.1000000000004
  },
  {
   "m": 44,
   "h": 0.2,
   "muestra": 0,
-  "F": 15,
-  "certificado": false,
+  "F": 16,
+  "certificado": true,
   "grado_testigo": 8,
   "grafo_hex": "0x16a349b74b72d12626a658033954019ccea7442cff454ca3fb34294614935f90f64d01474c52c8f8f2c91526d7732a0042f5b2c384c0e4514c19bd3dfdcceb646b5c2d41ee01de6a9b99fc89975d452a991877678d850712b35983dad97605faaabeb86dff4f86df9fd7839dfeea73b67f75590a4931f",
   "m23": 12.46,
   "sqrt_m_sobre_h": 14.83,
   "prediccion": 12.46,
-  "F_sobre_pred": 1.204,
+  "F_sobre_pred": 1.284,
   "spread_grados": 16,
-  "segundos": 615.8
+  "segundos": 1392.6999999999998
  },
  {
   "m": 44,
@@ -1264,7 +1264,7 @@
   "h": 0.3,
   "muestra": 0,
   "F": 17,
-  "certificado": false,
+  "certificado": true,
   "grado_testigo": 8,
   "grafo_hex": "0x11d836bc4ebe8c992bb6364ad15b467668e0d9ddf7b66e1cefbaa359688c3f9c8f64f3b2de224f0a3831e157f63fb17b3c46ae401d4f4673c83edcb4a4e3a6602d4861ae48ef367c13a42dddd919ddd39bfecb363e77d76508649135339f4fdffcff201004a5e7be52c7853c3de693db4f7e715d17679",
   "m23": 12.46,
@@ -1272,7 +1272,7 @@
   "prediccion": 12.11,
   "F_sobre_pred": 1.404,
   "spread_grados": 21,
-  "segundos": 655.7
+  "segundos": 1229.5
  },
  {
   "m": 44,
@@ -1353,16 +1353,16 @@
   "m": 48,
   "h": 0.0,
   "muestra": 0,
-  "F": 14,
+  "F": 17,
   "certificado": false,
-  "grado_testigo": 9,
+  "grado_testigo": 8,
   "grafo_hex": "0xbfd48745e3821a62637f3020c7beb55836dae27f21f4a3ffb839140860869f9970920087323ac0194614d95d93f2d920429eb800cb60a54cc2f67ebe247f7f98b7714941ebe2ee5c8683a55fe27a35f9251654c15e59271e12747b5a2e695d944696d28e008131b84f0498ecf5f5b72cb002eba3932d722d5915506caa0f71435351e9b0a956b39fad7cb7c8a8",
   "m23": 13.21,
   "sqrt_m_sobre_h": null,
   "prediccion": 13.21,
-  "F_sobre_pred": 1.06,
+  "F_sobre_pred": 1.287,
   "spread_grados": 18,
-  "segundos": 674.5
+  "segundos": 44030.1
  },
  {
   "m": 48,
@@ -1603,5 +1603,20 @@
   "F_sobre_pred": 1.461,
   "spread_grados": 23,
   "segundos": 483.1
+ },
+ {
+  "m": 48,
+  "h": 0.4,
+  "muestra": 2,
+  "F": 14,
+  "certificado": true,
+  "grado_testigo": 4,
+  "grafo_hex": "0xd000245a48ec9e520af844a2eebfa742c3434a48339410e65fea7bfa6388725f7ffdf9d675ce9fb7bfd27ffe5c1397dcfe13d456051f592e24132ff50b5dc8838455304701758012beac5db3f3dd244b39eef6e113c016071602ffabefbd7bf3a95a04036d21324e59ef777150180348c781103a99627ffaffbf79d6d1671b340c6ffd62fbaafb89250a9a4140",
+  "m23": 13.21,
+  "sqrt_m_sobre_h": 10.95,
+  "prediccion": 10.95,
+  "F_sobre_pred": 1.278,
+  "spread_grados": 26,
+  "segundos": 244.3
  }
 ]

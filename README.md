@@ -20,17 +20,20 @@ todo lo de abajo sí (o está medido con criterio prefijado):
         ERDŐS #82:  f(n)/log n → ∞                        ABIERTO
         T2 (paso de contracción, spread > 1)              ABIERTO (≈ tamaño de #82)
         T1-débil (F ≥ ω(log) en spread ≤ 1)               ABIERTO (M2-min es su caso base)
-        (RAM) — molienda declarada                        lista finita (teorema_RAM §3 +
-                                                          afinado de la conjunta); SIN
-                                                          hipótesis con nombre
+        (RAM) — UNA costura abierta + molienda            C1: la demanda de energía de
+                                                          (TD) vs el perfil de la dicotomía
+                                                          (adversarial_RAM §C1 — masa
+                                                          sesgada m^{−1}…m^{−0.5} no
+                                                          cubierta por ninguna rama aún);
+                                                          después: molienda declarada
 ════════════════════ LO DEMOSTRADO LLEGA HASTA ACÁ ════════════════════════════
-        (RAM) f ≥ (½+δ)log₂n — ARQUITECTURA COMPLETA      δ ∈ (0.02, ~0.03): la dicotomía
-                                                          de sesgos cierra — capas chicas:
-                                                          layer-cake (gratis); grandes:
-                                                          pivote + Lema 11 de GNNW (local,
-                                                          citado); conjunta (w,t) CUMPLE
-                                                          prefijado (δ* = 0.025–0.030 >
-                                                          vara 0.0192). (H̄-final) disuelta.
+        (RAM) f ≥ (½+δ)log₂n — arquitectura de dicotomía  δ* = 0.025–0.030 > vara 0.0192
+                                                          (conjunta prefijada CUMPLE, para
+                                                          las demandas de Ψ/layer-cake);
+                                                          capas chicas: cake gratis;
+                                                          grandes: pivote + Lema 11 GNNW
+                                                          (local). (H̄-final) disuelta.
+                                                          ⚠ ventana provisoria hasta C1.
         M2-min ⟸ (TD) ⟸ energía (H_w)                     R1 exacto; (TD) medida z² ≈ 1
         M1 (telescopio por niveles)                       sin abierto propio
         banda rala (tricotomía: Turán / 𝓗-conteo / CLT)   probada / citada / validada
@@ -1017,15 +1020,18 @@ xychart-beta
   ✅ probado · ✅✅ probado y medido · 🟡 en curso · ⬜ abierto · ❌ refutado (y reemplazado)
 ```
 
-**Lo que separa a (RAM) de teorema** (enunciado v2 incondicional:
-`teorema_RAM_2026-08-09.md` §0): ya no hay hipótesis con nombre ni ideas pendientes —
-queda **molienda declarada, ~2 semanas + redacción**: (1) el bootstrap del régimen
-medio (la única inducción real por escribir), (2) la entrada blanda, (3) seis pasadas
-de bookkeeping (constantes de (TD), afinado GNNW `ℛ*`/`L₀`, uniformidad de plantillas,
-telescopio, banda rala determinística, perfil `F(t)` en el layercake), y (4) la
-integración final de constantes. Ventana: `δ ∈ (0.02, ~0.03)` — más angosta que la
-condicional, pero **incondicional** y arriba del piso heredado. Los dos márgenes a
-vigilar: `δ* = 0.025–0.030` vs vara `0.0192`, y el encaje global de constantes.
+**Lo que separa a (RAM) de teorema** (enunciado v2: `teorema_RAM_2026-08-09.md` §0;
+revisión adversarial ×3: `adversarial_RAM_2026-08-09.md`): **una costura abierta y
+la molienda**. La costura — **C1**: la demanda de energía de (TD)
+(`Σ S_J² ≤ C(m,w)·O(m)`) no está cubierta por el perfil que la conjunta negoció —
+masa sesgada entre `m^{−1}` y `m^{−0.5}` a escala constante rompe la energía sin ser
+pivotable; defensa candidata: el descarte de plantillas del ensamblaje (pesos
+`m^{−w_J}`), derivación fresca obligatoria. Después: molienda declarada (~2 semanas:
+entrada blanda **bajo el perfil** —no es host-free, `molienda` §4—, cuantificar el
+perfil sobre sub-hosts, blindar la cita del Lema 11 contra el PDF, bookkeeping,
+integración de constantes) + redacción. La ventana `δ ∈ (0.02, ~0.03)` es
+**provisoria hasta que C1 cierre**; el fallback siempre disponible: la v1
+condicional a (H̄-final) con ventana `(0.02, 0.131)`.
 
 **La convergencia — todas las rutas vivas terminan en el mismo núcleo** (por eso R2 es
 la apuesta central; medido el 2026-08-08: los hosts duros son codegree-balanceados al

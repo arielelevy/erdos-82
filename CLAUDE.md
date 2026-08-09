@@ -247,12 +247,22 @@ DISUELTAS (meseta = (Q)·y; DFT de soporte finito — `molienda` §3); suma sobr
 plantillas = forma ψ de T v2; **H-cola SIN hipótesis** (`Hcola_layercake` §3bis:
 perfil graduado sustituido en tres líneas + conteo `C_r` explícito — el "bootstrap
 por escribir" quedó cerrado; la negación del perfil activa la rama GNNW).
-**Lo que queda (lista final)**: (i) **entrada blanda** `P(Φ ≤ Ky)` — el ÚNICO ítem de
-escritura matemática real; (ii) bookkeeping: constantes de (TD), afinado GNNW
-(`ℛ*`/`L₀`/`o(k)`, conversión con `ε₀`, lado azul), uniformidad de `|𝒲(a,b)|`,
-telescopio, banda rala determinística; (iii) **integración final de constantes**
-(`c, δ, γ, ε₀, ν, K` coherentes de punta a punta); (iv) redacción del manuscrito;
-(v) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
+**ADVERSARIAL ×3 HECHO (`adversarial_RAM_2026-08-09.md`) — un crítico, dos citas,
+framing resuelto**: pasadas 1–2 sobreviven (A1: cuantificar el perfil sobre
+sub-hosts — arreglo limpio por monotonía de hom; B2: re-leer el PDF de GNNW para
+blindar el Lema 11 asimétrico); **pasada 3 encuentra C1, LA COSTURA**: la demanda de
+energía de (TD) (`ΣS² ≤ C(m,w)·O(m)`) no está en el perfil de la conjunta — masa
+sesgada `m^{−1}…m^{−0.5}` a escala constante rompe la energía sin ser pivotable;
+defensa candidata: descarte de plantillas (pesos `m^{−w_J}`), derivación fresca
+obligatoria. **Ventana δ provisoria hasta C1**; fallback: v1 condicional. Framing
+"no-Ramsey" escrito en `teorema_RAM` §0.15 (tres capas; fraseo blindado de abstract).
+README degradado a la verdad. La entrada blanda NO es host-free (unión-de-cliques la
+refuta): va bajo el perfil (`molienda` §4).
+**Lo que queda (lista final, en orden)**: (i) **C1** — la costura (TD)×perfil, con
+los índices por escrito; (ii) entrada blanda bajo el perfil; (iii) bookkeeping
+(constantes de (TD), GNNW `ℛ*`/`L₀`/PDF, uniformidad `|𝒲(a,b)|`, sub-hosts,
+telescopio, banda rala); (iv) integración final de constantes; (v) manuscrito;
+(vi) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,
 README §15.1, respuesta a McKay (aprobado).
 
 **En vuelo**: regeneración de la grilla 107/108 + **repesca automática** detrás (proceso

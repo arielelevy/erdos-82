@@ -31,6 +31,37 @@ casi-regular denso) y cada orden `j ≤ 2r` y escala de sesgo `t`:
 - **La conjunta cumple** (`perfil_capas` §5, criterio prefijado): `C_boost ≥ C_cake`
   para todo `t`, con `δ* = 0.025–0.030 > 0.0192`; binding `t = 0.63`.
 
+**§0.15 El sentido preciso de "no-Ramsey" — escrito acá, no improvisado ante el
+referee.** La objeción esperable: "la rama de sesgos grandes concluye vía
+`hom = max(ω,α)` usando un lema de un paper de Ramsey — ¿en qué sentido el mecanismo
+no es Ramsey?". La respuesta, en tres capas, de la más técnica a la más conceptual:
+
+1. **El número.** "Heredada de Ramsey" significa: deducida de una cota superior de
+   `R(k,k)` vía `F ≥ max(ω,α)`. La mejor herencia posible hoy es
+   `(0.5192−o(1))·log₂n` (GNNW); este teorema da `(½+δ)·log₂n` con `δ > 0.0192` —
+   **excede lo que toda la literatura de Ramsey implica**. El excedente tiene que
+   salir de otro lado, y sale de la rama de conteo.
+2. **La herramienta vs el teorema.** La rama estructural no usa el *teorema* de GNNW
+   (que vale para todo grafo y da 0.5192): usa su **Lema 11, local, con densidad
+   garantizada** `p > 0.567` — un régimen que el teorema global no puede asumir y por
+   el cual paga su constante. Usar un lema local de un paper de Ramsey sobre una
+   estructura que nosotros certificamos (masa de sesgo ⟹ candidato denso por fila) no
+   es heredar la cota de Ramsey: es usar su caja de herramientas donde nuestra
+   dicotomía la habilita.
+3. **Dónde vive la dureza.** Los hosts duros de #82 — los minimizadores medidos — son
+   espectralmente balanceados (`B̂_spec ≈ 1`, colas en el piso, indistinguibles de
+   `G(m,½)` al decimal): caen en la **rama de conteo** (swaps, flujo, ventana-1,
+   anticoncentración), donde ningún argumento tipo Ramsey aporta nada. La rama
+   estructural cubre exactamente los hosts donde los mecanismos de Ramsey son fuertes
+   *más allá de su peor caso* (anti-cuasialeatoriedad = books). La división del
+   trabajo es el contenido: **el mecanismo nuevo trabaja donde Ramsey se atasca, y
+   Ramsey trabaja donde el conteo necesita ayuda** — y ninguna de las dos ramas sola
+   cubre todos los grafos.
+
+Fraseo recomendado para el abstract: *"la primera cota inferior de `f` que supera a
+la heredada de Ramsey; el excedente proviene de un mecanismo de conteo de subgrafos
+regulares inducidos"* — factualmente blindado.
+
 **§0.2 Molienda declarada de la v2** (además de la lista §3 de la v1): afinado
 `ℛ*`/`L₀`/`o(k)` del Lema 11 y de `K(p)` (`K_p_gnnw.py` usa la región interior por
 su propio `G` — sólo puede mejorar); la conversión sesgo→densidad con constantes

@@ -207,7 +207,16 @@ bookkeeping fino); (ii) falla j=2 ⟹ `m^{1−C}` vértices `(½+ρ)`-alineados 
 fresca para calcar. **Molienda pasada 1 (`molienda_RAM_2026-08-09.md`)**: energía =
 identidad de Krawtchouk (exacta, 0 fallas) y λ↔B_spec cerrado por unificación
 (`B̂_spec = ‖A−p𝟙ᵀ‖²/m`, ratio medido 1.000; typo de TD_formal corregido).
-**Lo que queda para (RAM) incondicional**: (i) el boost de ES (DIC §4) — EL eslabón;
+**(BOOST) atacado (`BOOST_ES_2026-08-09.md`)**: caso extremo PROBADO (alineación
+completa ⟹ `ω(B)+ω(T)` ⟹ boost `(1−C/2)`); **ganancia por paso PROBADA** (convexidad:
+spine aleatorio da `E|B_s| ≥ M(½+ρ)^σ` vs `M2^{−σ}` — exceso exponencial de books =
+la moneda de CGMS); discriminante MEDIDO (`hom` exacto a m=40: contraejemplo 9–10 vs
+`G(m,½)` 7–8). **La pared con nombre**: la ventaja por fila no hereda al refinamiento
+(= el contenido del teorema CGMS). Plan: calcar el key lemma de CGMS/GNNW (leer
+2303.09521 con la pregunta "¿corre local sobre (B,Z)?"), o el dilema de incremento
+(la caída de densidad por fila = masa de sesgo para la otra rama); la vara es MÁS BAJA
+que CGMS (el exceso de books ya viene de hipótesis).
+**Lo que queda para (RAM) incondicional**: (i) (BOOST) — leer CGMS key lemma y calcar;
 (ii) validar (H̄-const) contra el layer-cake; (iii) resto de molienda (S2/S3 —S3 tiene
 la vía DFT-finita—, suma sobre plantillas, entrada blanda, constantes); (iv) máquina
 libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,

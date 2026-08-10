@@ -353,8 +353,48 @@ línea de flotación hasta que (TD) se repare (ε por CV) y la conjunta se re-co
 Todo lo demás de la molienda cerró. **Entrada blanda re-scopeada**: sólo necesita
 `m^{−θy}` con `θ ≥ ¼` (no `m^{−O(log y)}`), hay ruta candidata a `m^{−0.15y}`; su hueco
 se llama **(EB-Ψ)**.
-**Lo que queda (lista final, en orden)**: (0) ⚠ **reparar (TD)** por la ruta CV + centrar
-caracteres + re-correr la conjunta — es matemática, no bookkeeping; (i) bookkeeping
+**★★ REPARACIÓN CORRIDA (2026-08-09, madrugada) — el centrado CIERRA TODO; (TD) pasa de
+fatal a dicotomía.**
+**(A) Centrado (`centrado_y_conjunta_2026-08-09.md`, `verificar_centrado.py` C1–C8
+0 fallas, `conjunta_centrada.py`)**: la base de Fourier `q`-sesgada
+(`σ_v = (A_v−p_v)/√(p_v(1−p_v))`) devuelve `μ₂ = Θ(1/m)` a **toda** densidad (medido
+`m·μ₂^c = 1.00–1.05` en `q ∈ [0.2,0.8]`, contra `26→54→103` sin centrar) ⟹
+**incompatibilidad 2 RESUELTA**, (TD) con margen `m/polylog`. Y **la 1 se disuelve**: los
+dos `B̂_spec` eran el mismo objeto mal normalizado ⟹ **un solo parámetro density-free
+`B̂_σ = ‖Σ‖²_op/m ∈ [3.87,4.37]`**, con sandwich probado `κ₀B̂_σ ≤ B̂_spec ≤ B̂_σ/4` (el
+`1/κ₀` de S1 era el jacobiano del centrado). Las cuatro piezas propagadas: **En-K** →
+`q`-Krawtchouk de 4 valores (exacta, err ≤ 5e−14); **C1-E** vale palabra por palabra con
+constante **1** en vez de 4 (`μ₂^c ≤ (B̂_σ−1)/(m−1)`, 0/8); **W1** con
+`κ(q) = log₂1/|1−2q|` (y `q=½` es su MEJOR caso); **C_cake** queda density-free.
+Bonus: la conversión sesgo→densidad centrada es `p = q + t(1−q)` exacta.
+**WLOG `q ≥ ½` PROBADO** (Lema COMP: `β₂^c` es complemento-invariante salvo `O(1/m)`,
+0/12 ⟹ el perfil no se mueve al complementar, el boost sí) ⟹ la maquinaria **sólo se
+necesita en `q ∈ [0.500, 0.544]`**. **Conjunta re-corrida: `δ* = 0.02489` (γ=0.01) /
+`0.03024` (γ=0.005), binding `t = 0.624` — dígito por dígito igual que antes**; con
+`ℓ/y = 1`: 0.0353/0.0408. **D2 CUMPLE: `δ*(q)` no decreciente ⟹ `q = ½` queda PROBADO
+peor caso, ya no supuesto.** La ventana `δ ∈ (0.02, ~0.03)` sobrevive intacta y el
+teorema deja de depender de que la reducción entregue `q = ½`.
+**(B) (TD) (`TD_reparacion_2026-08-09.md`, `verificar_TD_reparacion.py`)**: el hueco
+**deja de ser exponencial**. Descartes confirmados numéricamente (espectro plano: Parseval
+gana sólo `√2`; C-S sobre cores no ve signos). El segundo momento **no se acota: se
+calcula** — tres identidades exactas nuevas (0 fallas), incluida `𝒞_w` en forma Krawtchouk
+(hace automático `w ≤ s`) y `1−2d/s` = **gemelos generalizados** entre `F∖F'` y `F'∖F`
+(el análogo exacto del `e^{qr}` de M1). **Lema TD-F (0/4348)**: el signo **factoriza por
+vértice del core**, `ĉ_J(F) = ±2^{−(k+2)}η_F·Π_{u∈F∖J₀}χ_{J'}(u)` con `χ_{J'}` **el mismo
+carácter de `B_J`** ⟹ la cancelación pedida es **no-alineación (H_w)**, no un objeto
+nuevo. Cota reparada: `ε ≤ 1.36(2y−1)(1−κ/2)^{y−3}m^{c−½}/x` (el `(2−κ)^k` reemplaza al
+`2^{y−3}`) ⟹ **cierra sii `κ > 2 − 2^{1/(2c)}`** (`κ ≥ 0.078` en `c=0.52`). Medido
+`κ_emp = 0.26–0.44` en hosts duros y minimizadores (**margen 3–5×**); el contraejemplo
+separa (0.12) y aun así pasa. **Y la negación activa la otra rama**: exige un XOR de
+`≤ y+1` filas constante en el 95 % de los vértices (`t ≈ 0.90`), que el boost absorbe
+**6.7×** sobre `t_boost`. Pendientes localizados: (a) transferencia "familia libre →
+cores compatibles" (registrado un intento muerto: el switching de tipo no sirve); (b)
+(TD-NA) es **falsa punto a punto** ⟹ forma agregada + layer-cake (plantilla de
+`Hcola_layercake` §3bis). ⚠ Criterios C-TD6a/7a/10 fallan por mala calibración: a
+`m ≤ 32` ni (TD) misma vale numéricamente (`n̄ = 0.1–3`) — séptima vez que la barra mal
+puesta da falso negativo.
+**Lo que queda (lista final, en orden)**: (0) cerrar (TD): forma agregada de (TD-NA) +
+layer-cake, y la transferencia familia-libre→cores; (i) bookkeeping
 (constantes de (TD), GNNW `ℛ*`/`L₀`/PDF, uniformidad `|𝒲(a,b)|`, sub-hosts,
 telescopio, banda rala); (iv) integración final de constantes; (v) manuscrito;
 (vi) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,

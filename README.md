@@ -39,24 +39,17 @@ todo lo de abajo sí (o está medido con criterio prefijado):
                                                           (k = ω(1) ⟹ #82; §15.4quater)
         T2 (paso de contracción, spread > 1)              ABIERTO (≈ tamaño de #82)
         T1-débil (F ≥ ω(log) en spread ≤ 1)               ABIERTO (M2-min es su caso base)
-        (RAM) rama de conteo — ⚠ HUECO NUEVO (molienda)   (TD): la pasada de constantes
-                                                          NO cierra. TD_formal §2 usaba
-                                                          N_w/#F_j ≈ m^{−w}; el valor
-                                                          correcto es C(y−3,w)/C(m−3,w) y
-                                                          Σ_w C(y−3,w) = 2^y = m^c: la suma
-                                                          sobre pesos es binomial, no
-                                                          geométrica ⟹ yε vale para c < ½
-                                                          y falla justo en la ventana (RAM).
-                                                          Pérdida localizada en UN paso (la
-                                                          triangular sobre cores, artefacto:
-                                                          medido z² ≈ 1). Reparación con
-                                                          dirección, sin escribir.
-        (RAM) — incompatibilidad de densidad              (TD) con caracteres NO centrados
-                                                          exige q = ½ ± O(1/log m), pero AKS
-                                                          da q ∈ [η₁,½] y RES traslada
-                                                          densidad a propósito. Arreglo
-                                                          mecánico (centrar) verificado —
-                                                          obliga a re-correr la conjunta.
+        (TD) — el último eslabón, ahora en forma de     tras la reparación: la cota es
+        dicotomía (ya no fatal)                          ε ≤ 1.36(2y−1)(1−κ/2)^{y−3}m^{c−½}/x
+                                                        ⟹ cierra sii κ > 2−2^{1/2c} ≈ 0.078.
+                                                        Medido κ = 0.26–0.44 (margen 3–5×) y
+                                                        su NEGACIÓN pide un XOR de ≤ y+1
+                                                        filas constante en el 95 % de los
+                                                        vértices (t ≈ 0.90) ⟹ el boost lo
+                                                        absorbe 6.7× sobre t_boost.
+                                                        Falta: forma agregada de (TD-NA) +
+                                                        layer-cake, y la transferencia
+                                                        familia-libre → cores compatibles
 ════════════════════ LO DEMOSTRADO LLEGA HASTA ACÁ ════════════════════════════
         (RAM) f ≥ (½+δ)log₂n — arquitectura de dicotomía  δ* = 0.025–0.030 > vara 0.0192
                                                           (conjunta prefijada CUMPLE);
@@ -86,6 +79,18 @@ todo lo de abajo sí (o está medido con criterio prefijado):
                                                           a q = ½: δ* = 0.0249, margen 29 %
                                                           sobre la vara; K = 1.5 es la media
                                                           geométrica de sus dos paredes
+        Centrado: la base de Fourier q-sesgada            μ₂ = Θ(1/m) a TODA densidad
+                                                          (medido 1.00–1.05 vs 26→103 sin
+                                                          centrar); UN parámetro density-free
+                                                          B̂_σ = ‖Σ‖²_op/m; C1-E con constante
+                                                          1 (no 4); WLOG q ≥ ½ PROBADO (Lema
+                                                          COMP) ⟹ sólo hace falta la máquina
+                                                          en q ∈ [0.500, 0.544]
+        Conjunta re-corrida, centrada y post-fix          δ* = 0.02489 (γ=.01) / 0.03024
+                                                          (γ=.005), binding t = 0.624 —
+                                                          idéntica dígito por dígito. Y δ*(q)
+                                                          no decreciente ⟹ q = ½ es el peor
+                                                          caso PROBADO, ya no supuesto
         M2-min ⟸ (TD) ⟸ energía (H_w)                     R1 exacto; (TD) medida z² ≈ 1
         M1 (telescopio por niveles)                       sin abierto propio
         banda rala (tricotomía: Turán / 𝓗-conteo / CLT)   probada / citada / validada

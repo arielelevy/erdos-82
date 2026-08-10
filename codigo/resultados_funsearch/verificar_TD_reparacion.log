@@ -1,0 +1,86 @@
+D:\Apps\Teorema\codigo\verificar_TD_reparacion.py:18: SyntaxWarning: invalid escape sequence '\{'
+  U0 = V\{a,b,c};  D' = (N(a) xor N(c)) \ {a,b,c};  x = |D'|/|U0|;  xi_v = 1_{D'}(v) - x
+=== FASE 1: identidades exactas (C-TD1..C-TD5), m chico, pares completos ===
+  G(18,1/2)    k=2 pl= 6 C-TD1 fallas=0 C-TD5 fallas=0/276 I1=4.44e-16 I2=0.00e+00 I3=0.00e+00
+  G(20,1/2)    k=2 pl= 6 C-TD1 fallas=0 C-TD5 fallas=0/400 I1=3.22e-15 I2=0.00e+00 I3=0.00e+00
+  G(22,1/2)    k=3 pl= 6 C-TD1 fallas=0 C-TD5 fallas=0/2824 I1=3.55e-15 I2=0.00e+00 I3=0.00e+00
+  spread(20)   k=2 pl= 6 C-TD1 fallas=0 C-TD5 fallas=0/316 I1=4.44e-16 I2=0.00e+00 I3=0.00e+00
+  cross(20)    k=2 pl= 6 C-TD1 fallas=0 C-TD5 fallas=0/532 I1=1.78e-15 I2=0.00e+00 I3=0.00e+00
+
+=== FASE 2: cadena exacta vs triangular, y la ruta CV (C-TD6..C-TD8) ===
+  G(24,1/2)              pl=8 y*cadena_exacta=48.203  y*cadena_tri=72.034  y*cotaCV=3.669  CV=0.6265  R2grado=0.083  eps_real=0.0889  Ralign=0.29411764705882354
+  G(28,1/2)              pl=8 y*cadena_exacta=44.194  y*cadena_tri=62.277  y*cotaCV=3.603  CV=0.7633  R2grado=0.117  eps_real=0.1139  Ralign=0.38461538461538464
+  spread(24)             pl=8 y*cadena_exacta=185.181  y*cadena_tri=239.872  y*cotaCV=8.765  CV=1.1895  R2grado=0.170  eps_real=0.2588  Ralign=0.45454545454545453
+  spread(28)             pl=8 y*cadena_exacta=47.988  y*cadena_tri=71.164  y*cotaCV=4.062  CV=0.6504  R2grado=0.109  eps_real=0.0842  Ralign=0.3125
+  cross(28)              pl=8 y*cadena_exacta=67.336  y*cadena_tri=81.422  y*cotaCV=7.165  CV=1.7407  R2grado=0.252  eps_real=0.4595  Ralign=0.7777777777777778
+  minimizador(28) F=10   pl=8 y*cadena_exacta=87.668  y*cadena_tri=122.629  y*cotaCV=4.896  CV=1.0186  R2grado=0.160  eps_real=0.2749  Ralign=0.38461538461538464
+
+=== FASE 3: escalamiento en y (k = 2,3,4) — C-TD9 ===
+  G(24,1/2)    k=2 y=5 CV=1.1227 y*cotaCV=7.048 R2grado=0.100 eps_real=0.31250 tri/exacta=1.106 exacta/restr=1.709 CS_loss=9.2
+  G(24,1/2)    k=3 y=6 CV=0.7301 y*cotaCV=4.725 R2grado=0.049 eps_real=0.18182 tri/exacta=1.441 exacta/restr=1.577 CS_loss=22.7
+  G(24,1/2)    k=4 y=7 CV=1.1446 y*cotaCV=10.213 R2grado=0.140 eps_real=0.50000 tri/exacta=1.351 exacta/restr=2.205 CS_loss=42.3
+  spread(24)   k=2 y=5 CV=1.1083 y*cotaCV=4.799 R2grado=0.093 eps_real=0.25000 tri/exacta=1.167 exacta/restr=1.507 CS_loss=8.6
+  spread(24)   k=3 y=6 CV=1.0164 y*cotaCV=8.624 R2grado=0.254 eps_real=0.16000 tri/exacta=1.312 exacta/restr=1.688 CS_loss=39.8
+  spread(24)   k=4 y=7 CV=1.2036 y*cotaCV=11.915 R2grado=0.106 eps_real=1.00000 tri/exacta=1.315 exacta/restr=2.371 CS_loss=54.5
+
+=== FASE 4: la direccion grado, aislada (C-TD10) ===
+  spreadC(28)  k=2 pl=30 bins(grado creciente)=['0.640', '0.851', '1.161', '0.966', '1.347']  max/min=2.103
+  spreadC(28)  k=3 pl=30 bins(grado creciente)=['0.689', '0.830', '1.035', '1.133', '1.269']  max/min=1.841
+  spreadC(28)  k=4 pl=30 bins(grado creciente)=['0.710', '0.832', '1.004', '1.295', '1.135']  max/min=1.823
+  G(28,1/2)    k=2 pl=30 bins(grado creciente)=['0.827', '0.943', '1.140', '0.855', '1.239']  max/min=1.498
+  G(28,1/2)    k=3 pl=30 bins(grado creciente)=['0.734', '0.918', '1.123', '1.009', '1.184']  max/min=1.613
+  G(28,1/2)    k=4 pl=30 bins(grado creciente)=['0.803', '0.816', '1.079', '1.095', '1.176']  max/min=1.465
+  spreadC(32)[.1,.9] k=2 pl=30 bins(grado creciente)=['0.504', '0.710', '1.012', '1.232', '1.437']  max/min=2.850
+  spreadC(32)[.1,.9] k=3 pl=30 bins(grado creciente)=['0.584', '0.819', '1.133', '1.204', '1.217']  max/min=2.083
+  spreadC(32)[.1,.9] k=4 pl=30 bins(grado creciente)=['0.545', '0.800', '1.312', '1.055', '1.208']  max/min=2.405
+  spreadC(32)[.3,.7] k=2 pl=30 bins(grado creciente)=['0.665', '0.944', '1.001', '1.290', '1.088']  max/min=1.939
+  spreadC(32)[.3,.7] k=3 pl=30 bins(grado creciente)=['0.772', '0.916', '1.051', '1.124', '1.090']  max/min=1.456
+  spreadC(32)[.3,.7] k=4 pl=30 bins(grado creciente)=['0.624', '0.904', '1.057', '1.271', '1.110']  max/min=2.038
+C-TD10 (spreadC(28)) max/min ['2.10', '1.84', '1.82'] (>=1.3 a k=4 y creciente)  FALLA
+C-TD10 (G(28,1/2)) max/min ['1.50', '1.61', '1.47'] (>=1.3 a k=4 y creciente)  FALLA
+C-TD10 (spreadC(32)[.1,.9]) max/min ['2.85', '2.08', '2.40'] (>=1.3 a k=4 y creciente)  FALLA
+C-TD10 (spreadC(32)[.3,.7]) max/min ['1.94', '1.46', '2.04'] (>=1.3 a k=4 y creciente)  FALLA
+
+=== VEREDICTO (criterios prefijados) ===
+C-TD1 (espectro plano)     fallas=0          CUMPLE
+C-TD2 (identidad I1)       max err=2.84e-14    CUMPLE
+C-TD3 (identidad I2 pares) max err=0.00e+00    CUMPLE
+C-TD4 (identidad I3 Kraw)  max err=0.00e+00    CUMPLE
+C-TD5 (factorizacion I4)   fallas=0          CUMPLE
+C-TD6a (cadena exacta)     44.194 <= 0.5?   FALLA
+C-TD6b (cadena triangular) 62.277 >= 2?     CUMPLE
+C-TD7a (CV en G(m,1/2))    3.603 <= 0.5?   FALLA
+C-TD8 (R_align mediana)    0.3333333333333333 <= 0.5?  CUMPLE
+  lectura: ratio tri/exacta=1.446  exacta/restr=1.624  perdida C-S=52.6
+C-TD9a (G(24,1/2)) tri/exacta ['1.11', '1.44', '1.35'] creciente? FALLA
+C-TD9b (G(24,1/2)) exacta/restr ['1.71', '1.58', '2.20'] creciente? FALLA
+C-TD9a (spread(24)) tri/exacta ['1.17', '1.31', '1.32'] creciente? CUMPLE
+C-TD9b (spread(24)) exacta/restr ['1.51', '1.69', '2.37'] creciente? CUMPLE
+C-TD7b (CV en spread)      4.226 >= 2?     CUMPLE
+C-TD7c (R2 grado spread)   0.127 >= 0.5?   FALLA
+
+=== TASA POR VERTICE  R_align^{1/(k-w)}  (= 1-kappa empirico) ===
+    umbral: kappa_min(c) = 2 - 2^{(1/2-theta)/c};  c=0.52 -> 1-kappa = 0.922
+  G(22,1/2)                sz=1  tasa mediana=0.739  tasa max=1.000  (n plantillas=6)
+  G(22,1/2)                sz=2  tasa mediana=0.333  tasa max=1.000  (n plantillas=3)
+  G(24,1/2)                sz=1  tasa mediana=0.600  tasa max=1.000  (n plantillas=13)
+  G(24,1/2)                sz=2  tasa mediana=0.333  tasa max=1.000  (n plantillas=11)
+  G(28,1/2)                sz=1  tasa mediana=0.620  tasa max=1.000  (n plantillas=8)
+  G(28,1/2)                sz=2  tasa mediana=0.333  tasa max=1.000  (n plantillas=8)
+  cross(28)                sz=1  tasa mediana=0.882  tasa max=1.000  (n plantillas=8)
+  cross(28)                sz=2  tasa mediana=0.800  tasa max=1.000  (n plantillas=7)
+  minimizador(28) F=10     sz=1  tasa mediana=0.620  tasa max=1.000  (n plantillas=8)
+  minimizador(28) F=10     sz=2  tasa mediana=0.333  tasa max=1.000  (n plantillas=8)
+  spread(24)               sz=1  tasa mediana=0.674  tasa max=1.000  (n plantillas=13)
+  spread(24)               sz=2  tasa mediana=0.333  tasa max=1.000  (n plantillas=7)
+  spread(28)               sz=1  tasa mediana=0.559  tasa max=1.000  (n plantillas=8)
+  spread(28)               sz=2  tasa mediana=0.333  tasa max=1.000  (n plantillas=8)
+  [tasa max = 1.000 => (TD-NA) NO vale punto a punto: hace falta la forma agregada + layer-cake]
+  c=0.500  kappa_min(theta=0)=0.0000  kappa_min(theta=.01)=0.0275  sesgo t de la negacion=0.972  t/t_boost=7.3
+  c=0.520  kappa_min(theta=0)=0.0526  kappa_min(theta=.01)=0.0784  sesgo t de la negacion=0.922  t/t_boost=6.9
+  c=0.530  kappa_min(theta=0)=0.0770  kappa_min(theta=.01)=0.1019  sesgo t de la negacion=0.898  t/t_boost=6.7
+  c=0.550  kappa_min(theta=0)=0.1221  kappa_min(theta=.01)=0.1457  sesgo t de la negacion=0.854  t/t_boost=6.4
+  c=0.600  kappa_min(theta=0)=0.2182  kappa_min(theta=.01)=0.2387  sesgo t de la negacion=0.761  t/t_boost=5.7
+  c=0.631  kappa_min(theta=0)=0.2681  kappa_min(theta=.01)=0.2870  sesgo t de la negacion=0.713  t/t_boost=5.3
+
+(25s)  -> D:\Apps\Teorema\codigo\resultados_funsearch\verificar_TD_reparacion.json

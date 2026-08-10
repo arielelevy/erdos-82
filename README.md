@@ -98,18 +98,21 @@ todo lo de abajo sí (o está medido con criterio prefijado):
         Eslabones 1 y 2 de (TD) son EL MISMO argumento     el swap dentro de la clase
                                                           preserva los grados internos y
                                                           voltea el signo sii χ difiere
-        ★ Lema TD-S: la caminata de swaps mata el         la caminata es SIMÉTRICA y
-        carácter — cancelación EXACTA, no una tasa        transforma σ por un escalar ⟹
-                                                          |Pσ| ≤ ρ|σ| puntual y, como P es
-                                                          doblemente estocástica,
-                                                          |Σσ| ≤ ρ^t|𝒟| ∀t ⟹ = 0 si ninguna
-                                                          clase de tipo es χ-monocromática.
-                                                          Medido: en hosts sanos el sesgo
-                                                          NO se separa del piso (razón
-                                                          0.71–1.63) = el cero predicho;
-                                                          control gemelos 1.0000, razón 10×.
-                                                          Queda UN ítem: acotar la fracción
-                                                          b de clases monocromáticas
+        ⛔ Lema TD-S REFUTADO POR VACUIDAD (2026-08-10)   J' ⊆ J₀∪{a} y J₀ ⊆ F∖{u},
+        — décima refutación interna del proyecto          mientras la clase de tipo exige
+                                                          acuerdo en toda F∖{u}: χ_{J'} es
+                                                          constante en cada clase, SIEMPRE
+                                                          (medido 1.0000, 40/40) ⟹ la
+                                                          caminata no contrae. Sobrevive la
+                                                          cancelación MEDIDA (sesgo por
+                                                          clase en el piso, razón 0.71–1.63
+                                                          vs control gemelos 10.3) y el
+                                                          Lema TD-C. El mecanismo verdadero
+                                                          está en los movimientos que
+                                                          preservan la FIRMA sin preservar
+                                                          los grados individuales (ahí
+                                                          40–86 % de las clases tienen
+                                                          ambos signos)
         Conjunta re-corrida, centrada y post-fix          δ* = 0.02489 (γ=.01) / 0.03024
                                                           (γ=.005), binding t = 0.624 —
                                                           idéntica dígito por dígito. Y δ*(q)

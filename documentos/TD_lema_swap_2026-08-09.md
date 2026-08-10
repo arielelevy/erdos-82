@@ -1,3 +1,36 @@
+# ⛔ Lema TD-S — **REFUTADO POR VACUIDAD el 2026-08-10** (se conserva por trazabilidad)
+
+> **RETRACTACIÓN, con certificado.** El Lema TD-S de §2 es **vacuo**: su hipótesis
+> (`|μ_u| ≤ ρ < 1`, o sea que alguna clase de tipo no sea `χ`-monocromática) **no se
+> cumple nunca**. Argumento, de dos líneas:
+>
+> `J' ⊆ J₀ ∪ {a}` (Corolario TD-F′) y `J₀ ⊆ F∖{u}` — porque `u ∈ R = F∖J₀` es disjunto
+> de `J₀`. Pero la clase de tipo `T(R,u)` exige acuerdo de `v` con `u` en **toda** la
+> vecindad sobre `F∖{u}` y sobre `a,b`. Luego `|N(v)∩J'| = |N(u)∩J'|` para todo
+> `v ∈ T(R,u)`: **`χ_{J'}` es constante en cada clase de tipo, siempre**. Entonces
+> `μ_u = χ(u)`, `χ(u)μ_u = 1`, `Pσ = σ`: la caminata **no contrae nada**.
+>
+> **Verificado** (`codigo/refutar_TD_S.py`): fracción de clases de tipo monocromáticas =
+> **1.0000** en `G(24/28/32,½)`, `spread(28)` y `twin(28)` — 40/40 muestras, sin una sola
+> excepción. Décima vez que un enunciado del proyecto muere al testearlo (precedente:
+> Lema S2, refutado con `C₅`).
+>
+> **Qué sobrevive.** (i) La **cancelación medida es real** — en hosts sanos el sesgo por
+> clase no se separa del piso de fluctuación (`TD_piso`, razón 0.71–1.63 vs control de
+> gemelos 10.25–10.72). Lo que estaba mal era el *mecanismo* propuesto, no el hecho.
+> (ii) El Lema TD-C (`#clases = O(y²)`) y la reducción a "sesgo por clase" de
+> `TD_eslabon_eta` **no dependen de TD-S** y siguen en pie.
+>
+> **Dónde vive el mecanismo verdadero (lo que el control indica).** La clase `𝒟` está
+> definida por la **firma ordenada** de grados internos, no por los grados individuales.
+> Los movimientos que preservan la firma **sin** preservar los grados individuales son
+> mucho más ricos, y ahí el signo **sí** se voltea: en la clase relajada (acuerdo sólo en
+> el *grado* de `u` sobre `F∖{u}`, no en la vecindad) la fracción monocromática cae a
+> **0.14–0.60**, o sea que el 40–86 % de esas clases contiene ambos signos. La caminata
+> correcta es la que actúa sobre la firma; escribirla es el ítem que reemplaza a §3.
+
+---
+
 # Lema TD-S: la caminata de swaps mata el carácter — (TD-η′) con mecanismo exacto
 
 **2026-08-09.** Continúa `TD_eslabon_eta_2026-08-09.md` §3. El enunciado que faltaba,

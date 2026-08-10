@@ -98,6 +98,20 @@ todo lo de abajo sí (o está medido con criterio prefijado):
         Eslabones 1 y 2 de (TD) son EL MISMO argumento     el swap dentro de la clase
                                                           preserva los grados internos y
                                                           voltea el signo sii χ difiere
+        ★★ Lema TD-DFT (2026-08-10): (TD) se queda sin  del Lema Π sale Σπ_u = k(q+1) −
+        objetos propios                                  (2e(F)+α+β) ⟹ la FIRMA es función
+                                                          de (q, e(F), α, β) — verificado
+                                                          0 colisiones / 25.344 cores. Los
+                                                          cuatro viven en rangos O(y) ⟹ DFT
+                                                          exacta sobre ℤ_Q⁴, Q = 2^{⌈log₂y⌉+1}
+                                                          ⟹ T = combinación de O(y⁴)
+                                                          caracteres mod-Q de combinaciones
+                                                          lineales de grados, SIN condicionar
+                                                          por clase. Precio polylog, que la
+                                                          raíz (k−w)-ésima disuelve.
+                                                          ⟹ lo único que le queda a (TD) es
+                                                          la capa mod-q (W1-q probado; Ψ-q
+                                                          con criterio fallado a y=6)
         ★ (TD-η′) ES el β_c del Teorema Ψ (2026-08-10)   dos identidades inmediatas:
                                                           σ(R) = (−1)^{e(R,J')} (doble
                                                           conteo) y Ω⁻ = supp(Σ filas de J')

@@ -1,3 +1,4 @@
+
 # (TD-η′) **es** el `β_c` del Teorema Ψ — la identificación, y el hueco que queda exactamente
 
 **2026-08-10.** Después de la refutación del Lema TD-S (`TD_lema_swap`, retractación),

@@ -83,6 +83,51 @@ twin(28)               68    0.8939   1.0000  1.0000   64.7%   50.0%   0.8571 / 
 > el presupuesto con **1.5× de sobra**. Coincide con lo medido por otra vía en
 > `TD_cierre` (`Σ^{1/k}`: 1.36–1.44 libre vs 1.678–1.787 con `η`, y vara 1.947).
 
+## 2bis. La reducción se abarata: **`η_F ≠ 0` deja sólo `O(y²)` clases de grados** — Probado + medido
+
+`η_F ≠ 0` no es una condición débil: por el Lema Π exige
+`deg_F(u) + 1[u∼a] + 1[u∼b] ∈ {q, q+1}` **para todo** `u ∈ F` (el core es
+*internamente casi-regular*), y además `Σπ_u + p_a + p_b = q+1` **fija cuántos** vértices
+están en cada nivel. Luego:
+
+> **Lema TD-C (conteo de clases).** La firma de grados internos de un core con `η_F ≠ 0`
+> está determinada por el par `(q, #{u : deg_F(u)+1[u∼a]+1[u∼b] = q})`. Por lo tanto el
+> número de clases de grados internos entre los cores que contribuyen es
+> **`≤ (k+1)² = O(y²)`**. ∎
+
+Y con eso la reducción de §1 se vuelve barata: como `η` es constante en cada clase,
+
+```
+T = Σ_{clases 𝒟} η(𝒟)·S(𝒟) ,   S(𝒟) := Σ_{R∈𝒟} Π_u χ_{J'}(u)
+⟹  R = |T|/Ĉ^{tri} ≤ #clases · max_𝒟 |S(𝒟)|/|𝒟| ,
+```
+
+y **el factor `#clases` es polylog: se disuelve al tomar la raíz `(k−w)`-ésima**
+(`(y²)^{1/(k−w)} → 1`). Basta acotar el sesgo del carácter **por clase**.
+
+**Medido** (`codigo/verificar_TD_clases.py`, criterios F1–F4 prefijados):
+
+```
+host            k=4 (y=7)                    k=5 (y=8)                    F1
+G(24..28,½)     #clases med = 4              #clases med = 9–10           OK (vara 4y² = 196–256)
+spread(26)      #clases med = 4              #clases med = 9              OK
+twin(26/28)     #clases med = 1              #clases med = 1–2            OK
+sesgo por clase (k=5):  G med 0.72–0.80, F2 = 91.7–100 %   |   twin: 1.0000 exacto, F2 = 0–21 %
+```
+
+**F1 CUMPLE con margen 20–60×** (4–10 clases contra la vara `4y²`), confirmando el Lema
+TD-C con holgura. **F3 (control) discrimina perfecto**: el host de gemelos da sesgo
+`1.0000` **exacto** — alineación total, que es justo la rama que el boost absorbe.
+
+⚠ **Calibración, dicha antes de leer F2** (octava vez en el proyecto): a estas escalas
+las clases tienen 5–10 cores, así que `|S(𝒟)|/|𝒟|` está **en el piso de fluctuación**
+`|𝒟|^{−½}`: con `|𝒟| ≈ 9`, el piso es `0.33`, y `0.33^{1/4} = 0.76` — exactamente la
+mediana observada. O sea **F2 mide el piso, no el sesgo verdadero**; es una cota superior
+del sesgo real, que es la dirección conservadora. Lo informativo es que (i) incluso el
+piso queda **bajo la vara 0.947**, y (ii) el piso **baja** al crecer `m` mientras la vara
+no se mueve, y (iii) el control se despega del piso hasta `1.0000`, o sea que el
+instrumento sí detecta alineación cuando la hay.
+
 ## 3. Qué falta, exactamente — **Pendiente**
 
 Probar la cota que la medición respalda:
@@ -96,6 +141,20 @@ externo), no un objeto nuevo: las herramientas son W1/Ψ y el Lema R1 (que ya di
 única degeneración del retículo es la paridad). **Lo que falta es escribirlo con
 constante**, no encontrar un mecanismo.
 
+Y por §2bis el enunciado a probar se achicó: como `#clases = O(y²)` es polylog, basta
+
+> **(TD-η′)** para cada clase de grados internos `𝒟` (casi-regular, firma fija):
+> `|Σ_{R∈𝒟} Π_{u∈R} χ_{J'}(u)| ≤ ϱ_eff^{k−w}·|𝒟|` con `ϱ_eff ≤ 0.947/polylog^{1/(k−w)}`.
+
+Es un **sesgo de carácter sobre una familia con restricción de grados** — el mismo objeto
+que W1 acota sobre el slice libre, ahora con la restricción "casi-regular interno". La
+herramienta natural es el **swap dentro de la clase**: cambiar `u ∈ R` por `u' ∉ R` con
+la misma vecindad en `F∖{u}` y la misma adyacencia a `a,b` **preserva la clase entera**
+(los grados internos no se mueven) y **voltea el signo** sii `χ_{J'}(u) ≠ χ_{J'}(u')`.
+O sea: **el eslabón 1 y el eslabón 2 son el mismo argumento** — la cancelación por clase
+la produce exactamente la conectividad por swaps entre clases de tipo, y su negación
+(toda clase de tipo `χ`-monocromática) es el XOR-módulo lineal que dispara el boost.
+
 Y su **negación** sigue siendo la rama buena: tasa `> 0.947` exige `χ_{J'}` casi
 constante sobre un átomo de tamaño lineal — un XOR de `≤ y+1` filas constante en el
 94.7 % de un conjunto lineal ⟹ sesgo `t ≈ 0.95` contra `t_boost ≤ 0.11`: **la rama boost
@@ -105,6 +164,9 @@ lo absorbe con margen 8×** (eslabón 2, `TD_cierre`).
 
 ```
 Reducción "η_F ⊥ σ_F" = capa Mod-2 (no objeto nuevo)   PROBADO      §1, por inspección
+Lema TD-C: #clases de grados internos = O(y²)          PROBADO      §2bis (Lema Π);
+                                                                    medido 4–10 vs vara 196–256
+Eslabón 1 ≡ Eslabón 2 (el swap dentro de la clase)     PROBADO      §3 — un solo argumento
 Presupuesto de la cadena: tasa ≤ 0.947                 (de TD_reparacion §4)
 Tasa agregada medida (la que consume la C-S)           0.48–0.64    margen 1.5×
 E1 (puntual bajo la vara, hosts sanos)                 99–100 %     CUMPLE

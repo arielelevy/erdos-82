@@ -30,7 +30,24 @@
 
 Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 
-## ▶ Retomar acá — 2026-08-08
+## ▶▶ ESTADO AUTORITATIVO — leer `documentos/estado_2026-08-09.md` PRIMERO
+
+**(RAM) NO está probada.** Arquitectura completa; todas las piezas cerradas menos
+**(TD)**, reducida a una condición numérica constante (`Σ^{1/k} ≤ 1.947`, medido
+`1.678–1.787`, **margen 4–6×**) más dos eslabones localizados: (i) `casi-regularidad
+interna ⊥ paridad Σ_u|N(u)∩J'|` (η_F no absorbible, Lema η negativo); (ii) conectividad
+de 2-swaps entre clases de tipo (herramienta existente, `R1_switching_TD` §1) ⟹ la
+negación fuerza XOR-módulo lineal, sesgo `t ≈ 0.89` vs `t_boost ≤ 0.11`, **margen 8×**.
+Segundo abierto: **(EB-Ψ)** (entrada blanda bajo el perfil).
+**Decisiones vigentes**: WLOG `q ≥ ½` adoptada ⟹ **la cuatricotomía COLAPSA** (las tres
+ramas ralas tienen `d < m/2`: vacías; rango operativo `q ∈ [0.500, 0.544]`);
+`t_boost(δ)` es función (0.0626 / 0.0871 / 0.1102 — el `0.134` está muerto); un solo
+parámetro `B̂_σ` density-free; `ε₀ > 0.088` es constante nueva del sistema.
+⚠ **Regla adoptada**: ninguna nota declara el estado global; sólo el suyo, y apunta a
+`estado_2026-08-09.md`. (El 2026-08-09 se declararon tres estados incompatibles el mismo
+día.) Grilla: **100/108 certificados** (faltan 8, todos `m=48`).
+
+## ▶ Histórico de la jornada — 2026-08-08/09
 
 **Dos metas, deliberadamente separadas** (detalle y pruebas: `sintesis_RAM_2026-08-08.md`):
 

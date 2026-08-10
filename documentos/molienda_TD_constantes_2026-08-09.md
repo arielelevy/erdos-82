@@ -121,12 +121,18 @@ factor `1.01`. Definimos
 A_w := 1.01·( 1 + m·μ̄_w ) ,        Ê_w(R) ≤ C(m,w)·m·A_w .                    (2)
 ```
 
-**Cota de `A_w` por Lema C1-E** (`C1_energia` §3, verificado exacto): `|β̃₂| ≤ 1` ⟹
-`μ̄_w ≤ μ̄_2 = μ₂ ≤ 4B̂_spec/m` para `w ≥ 2`, y `μ̄_1 ≤ √μ₂ ≤ 2√(B̂_spec/m)` (C-S). Luego
+**Cota de `A_w` por Lema C1-E-c** (base centrada, `centrado_y_conjunta` §2.2, verificado
+0/8; reemplaza al C1-E viejo, que no era density-free): `|β₂^c| ≤ 1` ⟹
+`μ̄_w ≤ μ̄_2 = μ₂^c ≤ B̂_σ/(m−1)` para `w ≥ 2`, y `μ̄_1 ≤ √(μ₂^c) ≤ √(B̂_σ/(m−1))` (C-S),
+con `B̂_σ = ‖P^{−1/2}(A−p𝟙ᵀ)‖²_op/m ∈ [3.87,4.37]` **density-free**. Luego
 
 ```
-A_w ≤ 1.01·(1 + 4B̂_spec)   (w ≥ 2) ,        A_1 ≤ 1.01·(1 + 2√(B̂_spec·m)) .   (3)
+A_w ≤ 1.01·(1 + B̂_σ)   (w ≥ 2) ,        A_1 ≤ 1.01·(1 + √(B̂_σ·m)) .           (3)
 ```
+
+*(⚠ Renombre, no cambio de valor: la versión vieja decía `1.01(1+4B̂_spec)` con
+`B̂_spec = ‖A−½J‖²_op/m ≈ 1` a `q = ½`, y `4·1 = B̂_σ ≈ 4` — el número final `√(1.01·5)`
+es el mismo. Fuera de `q = ½` sólo el centrado es correcto.)*
 
 ### 1.4 Paso 4 — el lado `Ĉ` y la Cauchy–Schwarz por peso
 
@@ -251,18 +257,19 @@ usa.)
 ## 3. La cota final, con constante numérica — y el veredicto
 
 Sustituyendo en (5) las constantes de §1–§2 (banda central, `√ρ_w ≤ 1.19`,
-`R_Π ≤ 2y−1`, `A_w ≤ 1.01(1+4B̂_spec)`, `(1+2w/m) ≤ 1.01`):
+`R_Π ≤ 2y−1`, `A_w ≤ 1.01(1+B̂_σ)`, `(1+2w/m) ≤ 1.01`):
 
 ```
-Σ_{w≥2} ε_w  ≤  4·(2y−1)·√(1.01(1+4B̂_spec)·m)/(x(m−3)) · 1.19·1.01 · Σ_{w≥2}C(y−3,w)
-             ≤  4.81·(2y−1)·√(1.01(1+4B̂))·2^{y−3}/(x·√m)·(1+o(1))
+Σ_{w≥2} ε_w  ≤  4·(2y−1)·√(1.01(1+B̂_σ)·m)/(x(m−3)) · 1.19·1.01 · Σ_{w≥2}C(y−3,w)
+             ≤  4.81·(2y−1)·√(1.01(1+B̂_σ))·2^{y−3}/(x·√m)·(1+o(1))
 ```
 
-y con `B̂_spec ≤ 1` (medido en todos los hosts duros, `molienda_RAM` §2):
+y con `B̂_σ ≤ 4.37` (density-free, Bai–Yin; medido `3.87–4.37` en todo `q` y todo `m`;
+antes se escribía `B̂_spec ≤ 1` con la normalización a `q = ½`, mismo número):
 `√(1.01·5) = 2.247`, `4.81·2.247/8 = 1.351`. Sumando el peso `w = 1` (que usa `A_1` de
 (3): `ε_1 ≤ 5.7·y²·B̂^{1/4}·m^{−1/4}/x`) y los bordes `δ_a, δ_b`:
 
-> **Cota final de la pasada.** Para `m ≥ m₀`, `B̂_spec ≤ 1`, estratos con `|z| ≤ z_max = O(1)`:
+> **Cota final de la pasada.** Para `m ≥ m₀`, `B̂_σ ≤ 4.37`, estratos con `|z| ≤ z_max = O(1)`:
 > ```
 > ε  ≤  1.36·(2y−1)·m^{c−½}/x   +   5.7·y²·m^{−¼}/x   +   2y/(x·m)   +   (y+3)m^{c−1}/2
 > ```
@@ -346,8 +353,9 @@ Qué gana y qué no:
 - **Gana**: el objeto a controlar es **una función `n_j(v)`**, no `C(m,w)` coeficientes;
   y `n_j(v)` depende de `v` a través de su fila (`deg(v)`, `deg(v,D')`, y la interacción
   con la estructura de `𝔉_j`) — la forma exacta que **Lema S1** controla
-  (`#{v : |deg(v,D')−D p_v| > t√(Dp_v(1−p_v))} ≤ λ/(κ₀t²)`, `λ = B̂_spec·m`, probado para
-  todo par).
+  (`#{v : |deg(v,D')−D p_v| > t√(Dp_v(1−p_v))} ≤ m·B̂_σ/t²` — forma centrada y **afilada**
+  de S1: `dev_v = (Σ·𝟙_{D'})_v` ⟹ `Σ_v dev_v² ≤ ‖Σ‖²_op·D = m·B̂_σ·D`; la versión vieja
+  `λ/(κ₀t²)` es más floja por el sandwich `m·B̂_σ ≤ λ/κ₀`; probado para todo par).
 - **No gana solo**: `Var(n_j) = Σ_{J≠∅}Ĉ_J²·(1+\text{fuera-de-diagonal }S_{JΔJ'}/|U₀|)`,
   o sea los **mismos** `Ĉ_J`. La pregunta pendiente es idéntica en las dos formas —
   **cancelación en `Σ_F ĉ_J(F)`** — pero en la forma `CV(n)` es una afirmación sobre un
@@ -356,8 +364,8 @@ Qué gana y qué no:
 
 **Estimación de plausibilidad (Cuenta, no prueba)**: linealizando `n_j(v)/n̄` en
 `(θ₁,θ₂) = (deg(v,D')/D, deg(v,V∖D')/(m−D))` y usando `∂ln n/∂θ ≈ z√y`:
-`Σ_vξ_v n_j(v)/(n̄|U₀|) ≈ z√y·‖B‖·D/(D·m)= z√(y·B̂_spec/m)` ⟹
-`ε ≈ √(y·B̂_spec/m)/x = O(√(log m/m))` — con margen `m^{1/2}`. Es la ruta natural, y
+`Σ_vξ_v n_j(v)/(n̄|U₀|) ≈ z√y·‖Σ‖·D/(D·m)= z√(y·B̂_σ/m)` ⟹
+`ε ≈ √(y·B̂_σ/m)/x = O(√(log m/m))` — con margen `m^{1/2}`. Es la ruta natural, y
 usa exactamente `S1`. **Pero requiere escribir la sensibilidad del CLT local del estrato
 (la linealización) — no está escrita, y no es un término de borde: es el cuerpo de la
 prueba.** No se declara cerrada.
@@ -393,7 +401,8 @@ TÉRMINO / PASO                                 ESTADO       CONSTANTE / VEREDIC
                                                Cuenta
 Lema En-K′ (En-K anclada) — pieza faltante      NUEVA        1 línea; verificada 0/300;
   que TD-X exige                               Cuenta       misma constante que En-K
-Lema C1-E ⟹ A_w ≤ 1.01(1+4B̂_spec)              Probado      importado, verificado
+Lema C1-E-c ⟹ A_w ≤ 1.01(1+B̂_σ)                Probado      centrado §2.2 (constante 1,
+                                                            no 4); density-free
 ─────────────────────────────────────────────────────────────────────────────────────
 CADENA TRONCAL: Σ_w C-S por peso               ✗ NO CIERRA  ε ≤ 1.36(2y−1)m^{c−½}/x
                                                (hueco)      ⟹ yε = o(1) sólo si c < ½;
@@ -408,7 +417,7 @@ Reordenamiento ε ≤ √((1−x)/x)·CV(n_j)          PENDIENTE    exacto (2 l�
 Estratos extremos (corte |z| ≤ z_max)          PENDIENTE    plantilla, no evaluable aún
 ─────────────────────────────────────────────────────────────────────────────────────
 Consecuencia sobre teorema_RAM §3              (TD) NO está probada condicional a
-                                               (H̄-final)+B_spec con la cuenta de
+                                               (H̄-final)+B̂_σ con la cuenta de
                                                TD_formal §2. Todo lo aguas abajo
                                                ((Q) gaussiano ⟸ (TD), M2-min, la
                                                ventana δ) hereda el estado.

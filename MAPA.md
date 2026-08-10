@@ -429,6 +429,28 @@ fija la constante `√(2e)`. Teoremas A y B quedan como están.
 
 ---
 
+## 4decies. ★ ESTADO VIGENTE — 2026-08-09 (lo de abajo es histórico)
+
+**El documento que manda es [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md).**
+En diez líneas:
+
+- **(RAM) NO está probada.** Arquitectura completa (dicotomía perfil ↔ boost GNNW), todas
+  las piezas cerradas **menos (TD)**, más el abierto secundario **(EB-Ψ)**.
+- **(TD)** quedó reducido a un número: `Σ^{1/k} ≤ 1.947` (`κ ≥ 0.0526`), **medido
+  1.678–1.787 en 7 hosts duros — margen 4–6×**, plano en `k`, controles separados.
+- Le faltan **dos eslabones**: (i) `casi-regularidad interna ⊥ paridad Σ_u|N(u)∩J'|`;
+  (ii) conectividad de 2-swaps entre clases de tipo (**herramienta existente**) ⟹ la
+  negación fuerza XOR-módulo lineal (sesgo `t ≈ 0.89` vs `t_boost ≤ 0.11`, margen 8×).
+- **Ventana**: `δ* = 0.0249–0.0302` sobre la vara GNNW `0.0193`; `q = ½` es **peor caso
+  probado**; break-even paramétrico `B ≈ 3.70–3.745` contra `3.8`.
+- **La cuatricotomía de host COLAPSA**: WLOG `q ≥ ½` (Lema COMP) deja vacías las tres
+  ramas ralas; rango operativo `q ∈ [0.500, 0.544]`.
+- **Rutas muertas registradas hoy**: I2/I3 gemelos generalizados; CV de `molienda_TD`;
+  Halász/KSSS (tres auditorías); "matar la dinámica".
+- **Fuera de (RAM)**: el **umbral de movimientos es móvil** (`c_k → ∞`, ley medida 45/45)
+  ⟹ `k = ω(1)` es ruta a #82; y 7 técnicas exportables (README §15.4quater).
+- Medición: **100/108 certificados**.
+
 ## 4novies. Sesiones 2026-08-07 (tarde) y 2026-08-08 — resumen; el detalle está en la síntesis
 
 **★ Documento de entrada de esta línea: `documentos/sintesis_RAM_2026-08-08.md`.** Consolida

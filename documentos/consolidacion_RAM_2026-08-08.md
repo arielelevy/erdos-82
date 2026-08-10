@@ -26,7 +26,23 @@ Dado `G` de orden `n`: complementar si hace falta (toda la cadena es invariante 
 complemento: los 1-swaps, `D(u,v)`, la regularidad y `Φ` son los mismos en `Ḡ`), aplicar
 AKS Teorema 1.2 con `p = ½`: queda `H` inducido, `(1+ε₀)`-casi-regular, `|H| = m ≥ γn`,
 `γ = γ(ε₀)` constante. Pérdida: `log₂ m = log₂ n − O(1)` — absorbe en el `−O(1)` de (RAM).
-Post-AKS, WLOG `d := δ(H) ≤ m/2`. **Tricotomía por densidad del host:**
+Post-AKS, WLOG `d := δ(H) ≤ m/2`.
+
+> ⚠⚠ **DADA VUELTA (2026-08-09, `centrado_y_conjunta` §5.1 / `consistencia_post_centrado`
+> §2).** La WLOG vigente es **`q := p̄ ≥ ½`**, no `d ≤ m/2`: el grado de libertad del
+> complemento (`F(G) = F(Ḡ)`, Lema COMP) se gasta del lado del **boost**, que es el
+> binding (`dens(candidato) = q + t(1−q)` crece con `q`), y el perfil / el cake / (H_w)
+> son complemento-invariantes salvo `O(1/m)`.
+>
+> **Consecuencia que hay que decidir, no aplicada acá:** con `q ≥ ½` los tres regímenes
+> ralos de la tabla de abajo (ultra-ralo, rendija Poisson, CLT-ralo — todos con
+> `d < m/2`) **quedan vacíos**, porque un host ralo se complementa. La cuatricotomía
+> colapsaría a una sola rama, y el rango útil sería `q ∈ [½, 0.544]`
+> (`centrado_y_conjunta` §5.2). Antes de borrar nada hay que chequear el único lugar
+> donde el flip cuesta: la existencia del intermediario `a₀` de C2
+> (`molienda_C2` §1.4, pide `ε₀ > 0.088`).
+
+**Tricotomía por densidad del host** *(bajo la WLOG VIEJA `d ≤ m/2`)*:
 
 | régimen | qué pasa |
 |---|---|

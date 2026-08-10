@@ -1,0 +1,60 @@
+D:\Apps\Teorema\codigo\verificar_TD_cierre.py:16: SyntaxWarning: invalid escape sequence '\{'
+  U0 = V\{a,b,c};  D' = (N(a) xor N(c))\{a,b,c};  x = |D'|/|U0|
+=== parametros: c=0.52 delta=0.020  VARA=SIGMA^{1/k}<=1.94739  zona libre rho<=0.94739  C_TD(1)=0.0400 ===
+
+=== C1-P : producto de libres (8 atomos de Venn), fuerza bruta ===
+  G(16,1/2)    k=3  acumulado fallas=0 / tests=75
+  G(18,1/2)    k=3  acumulado fallas=0 / tests=150
+  spread(16)   k=4  acumulado fallas=0 / tests=225
+  cross(16)    k=3  acumulado fallas=0 / tests=300
+
+=== C2-K : W1 sobre Krawtchouk (tasa por vertice = sesgo) ===
+  violaciones=0 / 2369   peor cociente |K|/cota = 0.3656
+
+=== C3-X : sesgo restringido a D' = (H_w) puro ===
+  fallas=0 / tests=1440
+
+=== C4/C5/C6 : el obstaculo eta, SIGMA agregada y el perfil ===
+  G(22,1/2)        k=3 pl=8 | SIG^1/k=1.7277 (lib 1.4302) | rho_com med/max=1.000/1.000 | rho_lib med/max=0.277/1.000 | nu(1)=0.5751 C_emp=0.179
+  G(24,1/2)        k=3 pl=8 | SIG^1/k=1.6891 (lib 1.4086) | rho_com med/max=1.000/1.000 | rho_lib med/max=0.250/1.000 | nu(1)=0.5034 C_emp=0.216
+  G(28,1/2)        k=3 pl=8 | SIG^1/k=1.7072 (lib 1.3998) | rho_com med/max=1.000/1.000 | rho_lib med/max=0.231/1.000 | nu(1)=0.5422 C_emp=0.184
+  G(28,1/2)b       k=4 pl=8 | SIG^1/k=1.7874 (lib 1.3579) | rho_com med/max=1.000/1.000 | rho_lib med/max=0.214/1.000 | nu(1)=0.7096 C_emp=0.103
+  spread(24)       k=3 pl=8 | SIG^1/k=1.7214 (lib 1.4047) | rho_com med/max=1.000/1.000 | rho_lib med/max=0.250/1.000 | nu(1)=0.6053 C_emp=0.158
+  spread(28)       k=3 pl=8 | SIG^1/k=1.6779 (lib 1.3872) | rho_com med/max=1.000/1.000 | rho_lib med/max=0.231/1.000 | nu(1)=0.4893 C_emp=0.214
+  minimiz(28)F=10  k=3 pl=8 | SIG^1/k=1.6995 (lib 1.3765) | rho_com med/max=1.000/1.000 | rho_lib med/max=0.200/1.000 | nu(1)=0.5160 C_emp=0.199
+  cross(28)        k=3 pl=8 | SIG^1/k=1.8457 (lib 1.6244) | rho_com med/max=1.000/1.000 | rho_lib med/max=0.426/1.000 | nu(1)=0.6838 C_emp=0.114
+  twin(28)         k=3 pl=8 | SIG^1/k=1.8103 (lib 1.6133) | rho_com med/max=1.000/1.000 | rho_lib med/max=0.286/1.000 | nu(1)=0.7118 C_emp=0.102
+
+=== C7-RHO : estratos extremos (segundo momento, no N_max) ===
+  (a) forma cerrada vs exacta: fallas=17 / 30
+  (b) cota rho_w <= exp(w z^2/|F|): violaciones=5 / 30
+     z=-1.90 w=1  rho_ex=1.3597  cerr=1.3600  cota=1.4333
+     z=-1.90 w=3  rho_ex=2.3345  cerr=2.5155  cota=2.9447
+     z=-1.90 w=6  rho_ex=4.6488  cerr=6.3275  cota=8.6711
+     z=-1.26 w=1  rho_ex=1.1598  cerr=1.1600  cota=1.1735
+     z=-1.26 w=3  rho_ex=1.4974  cerr=1.5609  cota=1.6161
+     z=-1.26 w=6  rho_ex=2.1862  cerr=2.4364  cota=2.6117
+     z=+0.00 w=1  rho_ex=1.0000  cerr=1.0000  cota=1.0000
+     z=+0.00 w=3  rho_ex=1.0369  cerr=1.0000  cota=1.0000
+     z=+0.00 w=6  rho_ex=1.2208  cerr=1.0000  cota=1.0000
+     z=+1.26 w=1  rho_ex=1.1602  cerr=1.1600  cota=1.1735
+     z=+1.26 w=3  rho_ex=1.4987  cerr=1.5609  cota=1.6161
+     z=+1.26 w=6  rho_ex=2.1893  cerr=2.4364  cota=2.6117
+     z=+1.90 w=1  rho_ex=1.3603  cerr=1.3600  cota=1.4333
+     z=+1.90 w=3  rho_ex=2.3374  cerr=2.5155  cota=2.9447
+     z=+1.90 w=6  rho_ex=4.6586  cerr=6.3275  cota=8.6711
+  (c) m=2^16 z_max=2.355  masa_cola=0.06250 (<=0.06250)  sqrt(rho)max=4.000 (<=4.000)  OK
+  (c) m=2^20 z_max=2.448  masa_cola=0.05000 (<=0.05000)  sqrt(rho)max=4.472 (<=4.472)  OK
+  (c) m=2^24 z_max=2.521  masa_cola=0.04167 (<=0.04167)  sqrt(rho)max=4.899 (<=4.899)  OK
+
+=== VEREDICTO (criterios prefijados) ===
+C1-P  producto de libres          fallas=0/300      CUMPLE
+C2-K  W1 sobre Krawtchouk         viol=0/2369 peor=0.366  CUMPLE
+C3-X  sesgo restringido a D'      fallas=0/1440      CUMPLE
+C4a   mediana rho_lib <= 0.94739     7/7 hosts duros   CUMPLE
+C4b   mediana rho_com <= 0.94739     0/7 hosts duros   FALLA
+C5    SIGMA^{1/k} <= 1.94739         7/7 duros (pide >=5)  separacion control=True   CUMPLE
+C6    C_emp(1) >= 0.120 (3x demanda) 6/7 duros; control por debajo=True   FALLA
+C7    rho_w segundo momento        (a)17 (b)5 (c)True   FALLA
+
+(2s) -> D:\Apps\Teorema\codigo\resultados_funsearch\verificar_TD_cierre.json

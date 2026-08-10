@@ -96,7 +96,11 @@ sobre la grilla certificada, cuando la máquina se libere.
 
 **(a) La sustitución del perfil graduado (tres líneas — el puente a la dicotomía).**
 En el paso (ii), reemplazar la capa alta plana por el perfil por escalas: con
-`F(t) := P_{|J|=j}(β̃_J ∈ [t, 2t))` y la cota de la dicotomía
+`F(t) := P_{|J|=j}(β̂_J ∈ [t, 2t))` —⚠ **el sesgo CENTRADO** `β̂_J = |E_v[φ_J(v)]|`,
+no el `β̃_J` de la base `χ`: a `|J| = j` constante la diferencia es el término coherente
+`(1−2q)^{j} = Θ(1)` del diccionario (`centrado_y_conjunta` §1), que el cambio de base
+saca del argumento pagando un `O(1)`; `C_cake` es **density-free** en la variable
+centrada (§2.4 de esa nota)— y la cota de la dicotomía
 `F(t) ≤ m^{−C_cake(t)}`, `C_cake(t) = c(1 − log₂(1/t)/2) + 4γ` (capas diádicas en `t`):
 
 ```

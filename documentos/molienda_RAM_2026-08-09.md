@@ -36,11 +36,23 @@ xᵀĈx = xᵀA²x        y        xᵀC̃x = xᵀA²x − (dᵀx)²/m ≤ xᵀ�
 ⟹ ambos `λ_max` encajonan a `max_{x⊥𝟙} xᵀA²x` (con corrección `(dᵀx)²/m`, chica cuando
 el autovector top es casi ⊥ a `d ≈ p̄m𝟙` — el caso medido). **Medido: ratio = 1.000 en
 los 4 hosts** (`‖R‖/m ≈ 0.4–0.5` y sin efecto en el top: el residuo vive lejos del
-autovector dominante). **Resolución**: el parámetro único del programa es
-`B̂_spec := λ_max(Ĉ)/m = ‖A−p𝟙ᵀ‖²/m` (el del Lema S1); el `B_spec` de T2 es
-equivalente en la práctica medida y encajonado en teoría. La "identificación por
-interlacing" que `M1_bulk` §5 dejó pendiente **no hace falta**: se unifica el parámetro
-en vez de identificar dos.
+autovector dominante).
+
+⚠ **Resolución CORREGIDA (2026-08-09, `centrado_y_conjunta` §3).** La unificación de
+esta sección se midió en 4 hosts con `q ≈ ½`, que es exactamente donde las
+normalizaciones coinciden; fuera de ahí **no** coinciden (`integracion_constantes` §4.1
+midió factores 30–56×). El parámetro único del programa es el **centrado**:
+
+```
+B̂_σ := ‖Σ‖²_op/m ,  Σ = P^{−1/2}(A − p𝟙ᵀ) ,  P = diag(p_v(1−p_v))
+B̂_σ ∈ [3.87, 4.37]  para TODA densidad y todo m  (Bai–Yin; medido C3, 0/21)
+sandwich probado:  κ₀·B̂_σ  ≤  B̂_spec  ≤  ¼·B̂_σ ,   B̂_spec = ‖A−p𝟙ᵀ‖²_op/m  (el de S1)
+```
+
+Con eso: C1-E pasa a constante **1** (`μ₂^c ≤ (B̂_σ−1)/(m−1)`) y S1 se afila a
+`Σdev² ≤ m·B̂_σ·D`. **El `B_spec` de T2 (`λ_max(codeg centrada)/(2s̄√m)`, `T2_B_codeg`)
+sigue siendo una tercera escala** y su identificación con `B̂_σ` **no** queda cerrada por
+esta sección: es el `λ ↔ B_spec` que `M1_bulk` §5 declara pendiente.
 
 ## 3. Pasada 2 (misma noche): S2, S3 y la suma sobre plantillas — **Reducciones**
 

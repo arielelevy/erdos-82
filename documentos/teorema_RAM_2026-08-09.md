@@ -49,7 +49,9 @@ no es Ramsey?". La respuesta, en tres capas, de la más técnica a la más conce
    es heredar la cota de Ramsey: es usar su caja de herramientas donde nuestra
    dicotomía la habilita.
 3. **Dónde vive la dureza.** Los hosts duros de #82 — los minimizadores medidos — son
-   espectralmente balanceados (`B̂_spec ≈ 1`, colas en el piso, indistinguibles de
+   espectralmente balanceados (`B̂_σ ≈ 3.9–4.4`, el valor Bai–Yin de una matriz de
+   varianza 1 — antes se escribía `B̂_spec ≈ 1` en la normalización a `q = ½`, mismo
+   objeto; los hosts estructurados pagan `26 / 60 / 101`; colas en el piso, indistinguibles de
    `G(m,½)` al decimal): caen en la **rama de conteo** (swaps, flujo, ventana-1,
    anticoncentración), donde ningún argumento tipo Ramsey aporta nada. La rama
    estructural cubre exactamente los hosts donde los mecanismos de Ramsey son fuertes
@@ -98,11 +100,33 @@ antes que cualquier pulido opcional.
 (TD)×perfil del adversarial quedó cerrada como fue enunciada: la cadena `ε` de (TD)
 tiene holgura `m^{½}` (el piso `Σ S_J² ≤ C(m,w)·O(m)` era suficiente, no necesario),
 la energía colapsa al perfil de orden 2 (En-K + W1: `μ_w = E[β̃₂^w]`), y el **Lema
-C1-E** (`μ₂ ≤ 4B̂_spec/m`, dos lados, verificado exacto) mata toda masa
-polinomialmente rara. Bonus: (TD) tolera `B̂_spec ≤ m^{1−ρ}`, no necesita `O(1)`.
-Residuo: masa Θ(1) a escala `< 0.134` = la rama `B_spec`-grande de §3 (declarada
+C1-E-c** (`μ₂^c ≤ (B̂_σ−1)/(m−1)`, dos lados, verificado exacto; ⚠ constante **1**, no
+4 — el `4` era el jacobiano de `σ = 2A−J` a `q = ½`) mata toda masa
+polinomialmente rara. Bonus: (TD) tolera `B̂_σ ≤ m^{1−ρ}`, no necesita `O(1)`.
+Residuo: masa Θ(1) a escala `< 0.087` (⚠ corregido: `0.134` era la tabla `K(p)`
+pre-fix) = la rama `B̂_σ`-grande de §3 (declarada
 desde antes), cuantificada como rango `O(1)` graphon; plantilla de cierre =
 estratificación de plantillas + cancelación en (Q) (mecanismo Mod-2), junto con C2.
+
+**§0.18 ⚠ Estado post-centrado (2026-08-09, `consistencia_post_centrado_2026-08-09.md`).**
+Cuatro cosas que cambian la lectura de §1–§3 y que van acá para que nadie cite la
+versión vieja:
+
+1. **El parámetro espectral es UNO y es `B̂_σ = ‖P^{−1/2}(A−p𝟙ᵀ)‖²_op/m ∈ [3.87,4.37]`,
+   density-free** (`centrado_y_conjunta` §3, sandwich probado `κ₀B̂_σ ≤ B̂_spec ≤ B̂_σ/4`).
+   Los tres nombres viejos (`B̂_½` de C1-E, `B̂_spec = λ/m` de S1, `B_spec` de T2) eran
+   el mismo objeto mal normalizado — salvo el de T2, que sigue siendo otra escala.
+2. **WLOG `q ≥ ½`** (Lema COMP, probado) reemplaza a la vieja «WLOG `d ≤ m/2`», y con
+   ella la cadena sólo se necesita en `q ∈ [½, 0.544]`. ⚠ **Consecuencia no trivial: las
+   tres ramas ralas de la cuatricotomía (fila 2 de §2) quedan VACÍAS** — un host ralo se
+   complementa. Decisión pendiente, no aplicada.
+3. **(TD) NO está probada en la ventana** `c = ½+δ`: la cuenta troncal de `TD_formal` §2
+   fue refutada (`molienda_TD_constantes` §3, factor `2^y`) y reparada sólo hasta
+   «condicional a (TD-NA) agregada con `κ ≥ 0.10`» (`TD_reparacion` §4/§7), cuya negación
+   cae en la rama GNNW. **Toda la fila 8 de §2 hereda ese estado.**
+4. **`t_boost` post-fix**: `0.0626` a la vara / `0.0871` en el punto de trabajo
+   `δ* = 0.0249`. El `0.134` que aparece en `calco_GNNW`, `C1_energia_TD` §5,
+   `residuo_bloques` y §0.17 de acá es **pre-fix y está muerto**.
 
 **§0.2 Molienda declarada de la v2** (además de la lista §3 de la v1): afinado
 `ℛ*`/`L₀`/`o(k)` del Lema 11 y de `K(p)` (`K_p_gnnw.py` usa la región interior por
@@ -148,12 +172,20 @@ mecánico de la capa alta).
                                                           (Ψ, W1-q, H-cola layer-cake)
  8c. (Q) gaussiano ⟸ (TD)                                 PROBADO (R1: switching de
                                                           gemelos-sobre-core, sin residuo)
- 8d. (TD) ⟸ energía (H_w) + H-cola                        PROBADO cond. (TD-X exacto 0/200;
-                                                          intercambio de sumas + C-S por peso;
-                                                          ε = O(m^{−½}))
- 8e. S1 (parámetros del sub-host)                         PROBADO (Lema S1, todo par, 0/2400)
- 9. (H̄-final) + B_spec = O(1)                             LAS HIPÓTESIS — medidas a favor
-                                                          (C_emp 3.2–3.8 vs 0.8; B_spec ≤ 1.0)
+ 8d. (TD) ⟸ energía (H_w) + H-cola                        ⚠ NO PROBADA en c = ½+δ. TD-X
+                                                          exacto (0/200) y energía centrada en
+                                                          el piso (En-K-c) son incondicionales;
+                                                          la cuenta troncal fue REFUTADA
+                                                          (molienda_TD §3: factor 2^y) y la
+                                                          reparación (TD_reparacion §4) queda
+                                                          condicional a (TD-NA) agregada con
+                                                          κ ≥ 0.10 — su negación ⟹ rama GNNW
+ 8e. S1 (parámetros del sub-host)                         PROBADO (Lema S1, todo par, 0/2400;
+                                                          forma centrada Σdev² ≤ m·B̂_σ·D)
+ 9. (H̄-final) + B_spec = O(1)                             ⚠ SUPERADAS las dos: (H̄-final)
+                                                          disuelta en el perfil (§0.1);
+                                                          B_spec → B̂_σ ∈ [3.87,4.37]
+                                                          density-free (§0.18)
 10. Paridad / factibilidad de targets                     PROBADO (única degeneración; la
                                                           ventana-1 la evade)
 ```

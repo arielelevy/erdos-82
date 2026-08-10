@@ -1,0 +1,22 @@
+D:\Apps\Teorema\codigo\verificar_TD_cierre.py:16: SyntaxWarning: invalid escape sequence '\{'
+  U0 = V\{a,b,c};  D' = (N(a) xor N(c))\{a,b,c};  x = |D'|/|U0|
+=== C5' : tendencia en k de SIGMA^{1/k} ===
+  G(24,1/2)  k=2 pl=6  SIGMA^{1/k}=1.8036 (lib 1.4934)  vara=1.9474  ok
+  G(24,1/2)  k=3 pl=6  SIGMA^{1/k}=1.7041 (lib 1.3944)  vara=1.9474  ok
+  G(24,1/2)  k=4 pl=6  SIGMA^{1/k}=1.7746 (lib 1.3817)  vara=1.9474  ok
+  G(24,1/2)  k=5 pl=6  SIGMA^{1/k}=1.7168 (lib 1.3854)  vara=1.9474  ok
+  G(24,1/2)  ajuste: SIGMA^{1/k} = 1.8163 -0.0190 k  -> k=8: 1.6643   CUMPLE
+  G(28,1/2)  k=2 pl=6  SIGMA^{1/k}=1.7723 (lib 1.4547)  vara=1.9474  ok
+  G(28,1/2)  k=3 pl=6  SIGMA^{1/k}=1.7081 (lib 1.3986)  vara=1.9474  ok
+  G(28,1/2)  k=4 pl=6  SIGMA^{1/k}=1.7661 (lib 1.3545)  vara=1.9474  ok
+  G(28,1/2)  k=5 pl=6  SIGMA^{1/k}=1.7281 (lib 1.3488)  vara=1.9474  ok
+  G(28,1/2)  ajuste: SIGMA^{1/k} = 1.7697 -0.0074 k  -> k=8: 1.7102   CUMPLE
+
+=== C7' : R(z) = sum_w C(k,w) sqrt(rho_w) / 2^k <= 1.2 e^{z^2/4} ===
+  violaciones=0 / 495   peor R/cota=0.9132  en (x,k,jm1,z,R,cota)=(0.3, 6, 2, 0.18, 1.104568719835409, 1.2095617025986394)
+  m=2^16 z_max=2.355 masa_cola=0.0625 (=1/log2m=0.0625) precio=4.800 (=1.2 sqrt(log2m)=4.800)
+  m=2^20 z_max=2.448 masa_cola=0.0500 (=1/log2m=0.0500) precio=5.367 (=1.2 sqrt(log2m)=5.367)
+  m=2^24 z_max=2.521 masa_cola=0.0417 (=1/log2m=0.0417) precio=5.879 (=1.2 sqrt(log2m)=5.879)
+  m=2^28 z_max=2.582 masa_cola=0.0357 (=1/log2m=0.0357) precio=6.350 (=1.2 sqrt(log2m)=6.350)
+
+C5'  CUMPLE      C7'  CUMPLE

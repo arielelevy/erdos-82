@@ -98,7 +98,12 @@ que el teorema que lo contiene*.
 
 ### T7. Lema C1-E: cuasialeatoriedad de nivel 2 contra el espectro, en una línea
 
-`16B̂²/m² − 1/m ≤ μ₂ ≤ 4B̂_spec/m` con `B̂_spec = ‖A−p𝟙ᵀ‖²/m` (**Probado**, verificado
+⚠ **CORREGIDO (2026-08-09)**: la versión que circulaba acá —`16B̂²/m² − 1/m ≤ μ₂ ≤
+4B̂_spec/m` con `B̂_spec = ‖A−p𝟙ᵀ‖²/m`— **es falsa** (mezcla el enunciado de C1-E, que
+va con `‖A−½J‖²_op/m`, con el parámetro de S1; medido: falla a `q ≤ 0.3`,
+`integracion_constantes` §4.1 criterio Q4). El enunciado vigente es el **centrado**:
+`(B̂_σ²/m − 1)/(m−1) ≤ μ₂^c ≤ (B̂_σ−1)/(m−1)` con
+`B̂_σ = ‖P^{−1/2}(A−p𝟙ᵀ)‖²_op/m ∈ [3.87,4.37]` density-free (**Probado**, verificado
 0 fallas hoy), más `tr(SSᵀ) = m²` ⟹ masa `F` a escala `t` fuerza **`≤ 1/(Ft²) = O(1)`
 direcciones espectrales**. Es un sustituto barato de regularidad débil: "o el perfil de
 orden 2 es cuasialeatorio, o hay `O(1)` direcciones coherentes", con constantes y sin

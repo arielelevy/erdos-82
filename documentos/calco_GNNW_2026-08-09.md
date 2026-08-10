@@ -46,24 +46,39 @@ Su 0.5192 diagonal **incluye el costo del caso `d < p`** (que un grafo arbitrari
 promete). Nosotros entregamos la densidad como hipótesis ⟹ optimizar
 `max x₀y₀μ₀` sujeto a `x₀ < p^{1/(1−μ₀)}(1−μ₀)` y `(x₀,y₀) ∈ ℛ` (vía su `G`):
 
+⚠ **TABLA PRE-FIX — MUERTA** (se conserva para trazabilidad; el bug era `λ > 1 ⟹
+usar `λ·G(1/λ)`, no `G(λ)` — ver `perfil_capas` §5):
+
 ```
 p          0.50    0.55    0.57    0.588   0.60    0.625   0.65    0.70
-K(p)/log₂m 0.4929  0.5137  0.5220  0.5294  0.5344  0.5448  0.5552  0.5763
+K(p)/log₂m 0.4929  0.5137  0.5220  0.5294  0.5344  0.5448  0.5552  0.5763     ✗ MUERTA
 ```
 
-(Verificado por código: `K_p_gnnw.py`, barrido `μ ∈ [0.05,0.95]`, `λ ∈ (0,10)`.)
-Cruce con la vara `0.5193` en `p ≈ 0.567` ⟹ **zona boost: `t ≥ t_b ≈ 0.134`**
-(`p = ½+t/2`). Sanity: `K(0.5) = 0.493 < 0.5192` — consistente: su 0.5192 paga la
-dicotomía de densidad que nuestro candidato no paga. Afinar el borde `ℛ*`/`L₀` es
-molienda declarada.
+**Tabla vigente (post-fix, `K_p_gnnw.py` re-corrida 2026-08-09; reproducida en frío por
+`integrar_constantes.py` con malla 10× más fina):**
+
+```
+p          0.50    0.55    0.567   0.588   0.60    0.625   0.65    0.70
+K(p)/log₂m 0.5048  0.5279  0.5357  0.5453  0.5509  0.5624  0.5739  0.5971
+```
+
+Cruce con la vara `0.51929` en **`p ≈ 0.531`** ⟹ **zona boost: `t ≥ t_boost = 0.0626`**
+a la vara (`p = ½+t/2`), y `t_boost = 0.0871` en el punto de trabajo `δ* = 0.0249`
+(γ = 0.01), `0.1102` a `δ* = 0.0302` (γ = 0.005). ⚠ **El `t_b ≈ 0.134` de la versión
+pre-fix está muerto**; ver `consistencia_post_centrado_2026-08-09.md` §4 para cuál de
+los dos valores post-fix va en cada lugar. Sanity: `K(0.5) = 0.505 < 0.5193` —
+consistente: su 0.5192 paga la dicotomía de densidad que nuestro candidato no paga.
+Afinar el borde `ℛ*`/`L₀` es molienda declarada.
 
 ## 4. La dicotomía por capas: cierra SIN gap — **Cuenta + Falla registrada**
 
 - **Zona libre del layer-cake (sin hipótesis)**: la capa de sesgo `t` contribuye
   `≤ t^ℓ` con `ℓ ≥ y/2` ⟹ exponente `(c/2)·log₂(1/t) ≥ c ⟺ t ≤ ¼` — para TODO `c`.
-- **Zona boost (GNNW local)**: `t ≥ t_b ≈ 0.14` con masa `> m^{−C(t)}`:
-  `hom ≥ (1−C(t)/2)·K(½+t/2) > (½+δ)·log₂m`.
-- **Solapamiento `[0.14, 0.25]`** — sin gap. (⚠ Registrada la falla del intento de una
+- **Zona boost (GNNW local)**: `t ≥ t_boost = 0.063` (a la vara) / `0.087` (en el punto
+  de trabajo) con masa `> m^{−C(t)}`: `hom ≥ (1−C(t)/2)·K(½+t/2) > (½+δ)·log₂m`.
+  *(⚠ corregido: decía `0.14`, tabla `K` pre-fix.)*
+- **Solapamiento `[0.087, 0.225]`** (post-fix; era `[0.14, 0.25]`) — sin gap.
+  (⚠ Registrada la falla del intento de una
   sola escala: momentos piden `C ≈ 0.8`, la extracción pivote pierde `(1−C/2)` — un
   umbral único no sirve a los dos lados; es la versión GNNW de la lección de la
   dicotomía métrica de T1.)
@@ -88,9 +103,11 @@ molienda declarada.
 ```
 Lema 11 local                       VERIFICADO   verbatim, sin hipótesis global
 Sesgo t ⟹ candidato d = ½+t/2       PROBADO      dos líneas (corregido ×2 en la pasada)
-K(p) con densidad garantizada       CUENTA       cruce en p ≈ 0.57; K(0.625) ≈ 0.545
+K(p) con densidad garantizada       CUENTA       post-fix: cruce en p ≈ 0.531;
+                                                 K(0.625) = 0.5624
 Zona libre del cake t ≤ ¼           PROBADO      (c/2)log₂(1/t) ≥ c, sin hipótesis
-Dicotomía por capas                 CIERRA       solapamiento [0.14, 0.25]; δ ∈ (0.02, 0.04)
+Dicotomía por capas                 CIERRA       solapamiento [0.087, 0.225];
+                                                 δ ∈ (0.02, ~0.03) (conjunta corrida)
 Molienda §5                         PENDIENTE    afinado numérico + j≥4 + constantes
 ```
 

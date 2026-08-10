@@ -26,7 +26,11 @@ Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de est
 > | 🏗️ | **Arquitectura (RAM)**: dicotomía completa para `f ≥ (½+δ)log₂n` con **mecanismo no-Ramsey**, `δ* = 0.025–0.030` sobre la vara GNNW `0.0192` | 🟡 **arquitectura cerrada**, molienda con un hueco vivo (ver ⚠ abajo) |
 > | 🔓 | **El umbral de movimientos es MÓVIL**: `c_k = k/log₂(1/p_k) → ∞`. La barrera «no hay constructivo arriba de `log₂m`» es del **movimiento**, no del problema — `k = ω(1)` ⟹ #82 | ✅ ley medida **45/45**, criterio prefijado |
 > | 🧰 | **7 técnicas exportables** con ancestro clásico (§15.4quater) — la mejor: *cocientes en vez de absolutos* = pro-concentración por switching, donde la literatura sólo tiene la dirección contraria | ✅ inventariadas |
-> | 🔬 | **Máquina de medición**: `F` exacto **certificado** (CP-SAT, infactibilidad probada), grilla de minimizadores | ✅ **99/108 certificados** |
+> | 🔬 | **Máquina de medición**: `F` exacto **certificado** (CP-SAT, infactibilidad probada), grilla de minimizadores | ✅ **100/108 certificados** (faltan 8, todos `m=48`) |
+>
+> **Estado autoritativo**: [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md).
+> **(RAM) no está probada**: falta **(TD)**, reducido a una condición constante medida con
+> margen 4–6× más dos eslabones localizados; y **(EB-Ψ)**.
 
 ---
 

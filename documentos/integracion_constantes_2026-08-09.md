@@ -181,7 +181,13 @@ y el binomio `δ* ↔ n₀` es la carrera real de esta construcción.
 
 ## 4. ⚠ LAS TRES INCOMPATIBILIDADES
 
-### 4.1 ⚠ INCOMPATIBLE — **`B̂_spec` no es un parámetro, son dos**
+### 4.1 ⚠ INCOMPATIBLE — **`B̂_spec` no es un parámetro, son dos** — ✅ **RESUELTA**
+
+> **Resuelta (`centrado_y_conjunta` §3):** los dos eran el mismo objeto mal normalizado.
+> El parámetro único es `B̂_σ = ‖P^{−1/2}(A−p𝟙ᵀ)‖²_op/m ∈ [3.87,4.37]`, density-free,
+> con sandwich probado `κ₀B̂_σ ≤ B̂_spec ≤ B̂_σ/4` (C3, 0/21). C1-E pasa a constante 1.
+> ⚠ Queda vivo un **tercer** objeto con el mismo nombre: el `B_spec` de T2
+> (`λ_max(codeg centrada)/(2s̄√m)`, `T2_B_codeg`), que sigue sin identificar.
 
 `molienda_RAM` §2 cierra el ítem «λ ↔ B_spec» **por unificación**: *«el parámetro único
 del programa es `B̂_spec := λ_max(Ĉ)/m = ‖A − p𝟙ᵀ‖²/m`»*, con ratio medido 1.000 en 4
@@ -212,7 +218,16 @@ validó exactamente donde la diferencia se anula. **Corrección requerida**: man
 dos nombres (`B̂_op := ‖A−p𝟙ᵀ‖²/m` para S1; `B̂_½ := ‖A−½J‖²_op/m` para C1-E) o —
 mejor — reescribir C1-E con caracteres centrados, que es el arreglo de §4.2.
 
-### 4.2 ⚠⚠ INCOMPATIBLE (la grande) — **(TD) exige `q = ½ ± O(1/log m)`; la reducción de host entrega `q` arbitrario**
+### 4.2 ⚠⚠ INCOMPATIBLE (la grande) — **(TD) exige `q = ½ ± O(1/log m)`** — ✅ **RESUELTA**
+
+> **Resuelta (`centrado_y_conjunta` §4):** en la base de Fourier `q`-sesgada
+> `φ_J(v) = Π_{u∈J}σ_{vu}` se recupera `μ₂^c = Θ(1/m)` a toda densidad (medido
+> `m·μ₂^c = 1.00–1.05`), y `ε_w = O(m^{−½})/w!` — margen `m/polylog`. ⚠ **Dos
+> correcciones a lo que esta sección proponía**: (i) el centrado **no** es «restar
+> `(1−2q)²`» a secas: hay que reescalar por `4q(1−q)`; (ii) la conversión sesgo→densidad
+> del boost es **`p = q + t(1−q)`** (exacta, verificada 1e−16), **no** `1 − (1−t)/(4q)`
+> — y con ella el boost **mejora** con `q`, de donde sale WLOG `q ≥ ½`. La conjunta
+> re-corrida da el MISMO `δ* = 0.0249 / 0.0302`.
 
 **El presupuesto de (TD).** De `C1_energia_TD` §1–§4: `ε_w ≈ (1/w!x)·m^{−½}√(1+mμ_w)`,
 `μ₁ ≤ √μ₂` ⟹ `ε₁ ≈ μ₂^{1/4}`, y el telescopio de (TD) pide `y·ε = o(1)`. Luego
@@ -277,7 +292,12 @@ conjunta con la `ρ`-parametrización**, no darlo por hecho.
 obliga a una pasada de reescritura + una re-corrida de la conjunta. Es exactamente el
 tipo de costura que el adversarial buscaba y no encontró.
 
-### 4.3 ⚠ Corrección — `t_boost = 0.087`, no `0.134`
+### 4.3 ⚠ Corrección — `t_boost = 0.087`, no `0.134` — ✅ **CONFIRMADA y propagada**
+
+> Verificada re-corriendo `K_p_gnnw.py` post-fix (2026-08-09):
+> `t_boost = 0.0626` a la vara `δ = 0.01929`, `0.0871` a `δ* = 0.0249`, `0.1102` a
+> `δ* = 0.0302`. Propagada a `calco_GNNW`, `C1_energia_TD`, `residuo_bloques`,
+> `teorema_RAM`, `TD_reparacion`. Ver `consistencia_post_centrado` §4.
 
 `calco_GNNW` §3 fija `t_b ≈ 0.134` desde el cruce `K(p) = 0.5193` en `p ≈ 0.567`. Con la
 tabla `K` corregida el cruce está en `p ≈ 0.531` ⟹ **`t_boost = 0.0628` a la vara,
@@ -290,6 +310,8 @@ tabla `K` corregida el cruce está en `p ≈ 0.531` ⟹ **`t_boost = 0.0628` a l
   pero es el término dominante de `n₀`.
 
 ### 4.4 Nuevo presupuesto: `ε_reg ≤ 0.0172` — la casi-regularidad **no es gratis**
+*(⚠ recalculado con la conversión centrada: `ε_reg ≤ 0.0229` (γ=0.01) / `0.0443`
+(γ=0.005), +33 % — `centrado_y_conjunta` §6.3.)*
 
 La identidad del calco (`acuerdo = 2|N(v)∩Z|`) usa `|N(v)| = |Z|`; con
 `(1+ε_reg)`-casi-regularidad la densidad **garantizada** del candidato baja a
@@ -307,7 +329,12 @@ constantes»); acá queda **cuantificado**: la normalización AKS debe correrse 
 `−O(1)` ✓ compatible. Pero es una **restricción real que hay que fijar antes** de la
 normalización, no después.
 
-### 4.5 ⚠ INCOMPATIBLE (banda polilogarítmica) — **entre (TD) y RES queda un hueco de ancho `log³m`** — *Cuenta*
+### 4.5 ⚠ INCOMPATIBLE (banda polilogarítmica) — **hueco de ancho `log³m`** — 🟡 **RE-EXPRESADA, SIGUE ABIERTA**
+
+> En variables centradas el hueco no se cierra: se re-expresa como
+> `B̂_σ ≥ m/log m`, o sea `≤ log m` direcciones espectrales = **exactamente la rama
+> `B̂_σ`-grande ya declarada** (`centrado_y_conjunta` §4). Salida barata sin cambios:
+> afinar el presupuesto `y^{−4}` de (TD), que sale de una C-S cruda `μ₁ ≤ √μ₂`.
 
 Aun después de centrar (§4.2), queda la tensión estructural:
 
@@ -414,9 +441,10 @@ c < 1 (umbral swaps)     0.5249                          ✓  holgado
 **Con los tres asteriscos, sin adornos:**
 
 ```
-⚠ 4.1  B̂_spec unificado    FALSO fuera de q = ½          medido, factor 30–56×
-⚠ 4.2  (TD) pide q = ½     la reducción entrega q ≠ ½    medido, viola por 10^9–10^10
-⚠ 4.5  hueco μ₂ polilog    (TD) ↔ RES, ancho log³m       cuenta; salida barata (i)
+✅ 4.1  B̂_spec unificado    RESUELTA: un solo B̂_σ density-free ∈ [3.87,4.37]
+✅ 4.2  (TD) pide q = ½     RESUELTA: base φ centrada; δ* no se mueve (0.0249/0.0302)
+🟡 4.5  hueco μ₂ polilog    RE-EXPRESADA: = rama B̂_σ-grande; sigue ABIERTA
+⚠ NUEVO (TD) no cierra     molienda_TD §3 + TD_reparacion §4: falta (TD-NA) agregada
 ```
 
 **Lectura.** El sistema **cierra**, y cierra con margen medible en los dos parámetros

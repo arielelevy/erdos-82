@@ -15,8 +15,9 @@ sii
 > (con margen `θ = 0.01` para absorber `y²`).
 
 La negación de eso es un **sesgo `t ≥ 0.90`** de un XOR de `≤ y+1` filas — objeto que la
-rama GNNW/boost de la dicotomía ya existente se come con margen **6.7×** sobre `t_boost`
-y **3.9×** sobre `t₁`. Medido: la tasa por vértice en `G(m,½)` y en los minimizadores es
+rama GNNW/boost de la dicotomía ya existente se come con margen **10.3×** sobre
+`t_boost = 0.087` (⚠ corregido: era 6.7× con el `t_boost = 0.134` pre-fix) y **4.0×**
+sobre `t_free = 0.225`. Medido: la tasa por vértice en `G(m,½)` y en los minimizadores es
 **0.56–0.74** (`κ_emp ≈ 0.26–0.44`, margen 3–4× sobre lo pedido), y en el contraejemplo
 **0.88** (`κ_emp = 0.12`, todavía pasa).
 
@@ -210,21 +211,25 @@ y·ε ≤ 2.72·y²·m^{ c·log₂(2−κ) − ½ }/x
 >            κ  ≥  2 − 2^{(½−θ)/c}               (θ > 0 fijo, absorbe el y²·polylog)
 > ```
 
-| `c = ½+δ` | `κ_min` (θ=0) | `κ_min` (θ=0.01) | sesgo `t` que exige la NEGACIÓN | `t/t_boost` | `t/t₁` |
+| `c = ½+δ` | `κ_min` (θ=0) | `κ_min` (θ=0.01) | sesgo `t` que exige la NEGACIÓN | `t/t_boost` | `t/t_free` |
 |---|---|---|---|---|---|
-| 0.500 | 0.0000 | 0.0275 | 0.973 | 7.3 | 4.2 |
-| 0.520 | 0.0526 | 0.0784 | **0.922** | **6.9** | **4.0** |
-| 0.530 | 0.0770 | 0.1019 | **0.898** | **6.7** | **3.9** |
-| 0.550 | 0.1221 | 0.1457 | 0.854 | 6.4 | 3.7 |
-| 0.600 | 0.2182 | 0.2387 | 0.761 | 5.7 | 3.3 |
-| 0.631 | 0.2681 | 0.2870 | 0.713 | 5.3 | 3.1 |
+| 0.500 | 0.0000 | 0.0275 | 0.973 | 11.2 | 4.3 |
+| 0.520 | 0.0526 | 0.0784 | **0.922** | **10.6** | **4.1** |
+| 0.530 | 0.0770 | 0.1019 | **0.898** | **10.3** | **4.0** |
+| 0.550 | 0.1221 | 0.1457 | 0.854 | 9.8 | 3.8 |
+| 0.600 | 0.2182 | 0.2387 | 0.761 | 8.7 | 3.4 |
+| 0.631 | 0.2681 | 0.2870 | 0.713 | 8.2 | 3.2 |
 
-(`t_boost = 0.134` y `t₁ ≈ 0.23` son las varas de `calco_GNNW` / `perfil_capas` §5.)
+(⚠ **Corregido 2026-08-09**: la tabla usaba `t_boost = 0.134`, que es la tabla `K(p)`
+**pre-fix** de `calco_GNNW` §3. Post-fix, `t_boost = 0.0871` en el punto de trabajo
+`δ* = 0.0249` — el conservador de los dos valores post-fix, ya que un `t_boost` mayor
+achica el margen; a la vara sería `0.0626` y los márgenes suben a `14–15×`. Y `t₁` es
+`t_free = 0.2249` de `integracion_constantes` §3.2.)
 
 **La lectura.** En la ventana incondicional vigente (`c ∈ (0.52, 0.53)`) hace falta una
 tasa de cancelación **del 8–10 % por vértice**. Su negación es un XOR de `≤ y+1` filas
 constante en el **95 %** de los vértices del soporte — un sesgo `t ≈ 0.90`, que la rama
-GNNW/boost de la dicotomía de `calco_GNNW_2026-08-09.md` absorbe con margen **6.7×**.
+GNNW/boost de la dicotomía de `calco_GNNW_2026-08-09.md` absorbe con margen **10.3×**.
 **El hueco `m^δ·y²` de `molienda` quedó convertido en una constante, y la constante
 pedida es chica.**
 
@@ -370,8 +375,9 @@ Cadena reparada: Σ_w C(k,w)(1−κ)^{k−w}=(2−κ)^k CUENTA      ε ≤ 1.36(
                                                            molienda §2 intactas
 Condición de cierre  κ > 2 − 2^{1/(2c)}        CUENTA      κ ≥ 0.078 (c=0.52),
                                                            κ ≥ 0.102 (c=0.53)
-Negación ⟹ sesgo t ≥ 0.90 ⟹ rama GNNW          REDUCCIÓN   margen 6.7× sobre t_boost,
-                                                           3.9× sobre t₁
+Negación ⟹ sesgo t ≥ 0.90 ⟹ rama GNNW          REDUCCIÓN   margen 10.3× sobre
+                                                           t_boost = 0.087 (post-fix),
+                                                           4.0× sobre t_free = 0.225
 κ_emp medido (tasa por vértice)                MEDIDO      0.26–0.44 hosts duros;
                                                            0.12 contraejemplo — todos
                                                            pasan la vara

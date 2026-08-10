@@ -43,11 +43,14 @@ testigos `c` con `x_{ac}` malo). El cuantificador que hace falta es por lo tanto
 > **(C2)** El peso `|𝒲(a,b)|` no puede concentrarse en el conjunto de pares con `Λ` chico.
 
 **Cuánta uniformidad hace falta — la respuesta es "poquísima" (Probado).** Por el
-Corolario de C1-E (`C1_energia_TD` §3), `F₂(t) = P_{v≠v'}(|β̃₂| ≥ t) ≤ 4B̂_spec/(mt²)`,
-y `x_{ac} = ½(1 − β̃₂(a,c)) + O(1/m)`. Con `t = m^{−¼}`:
+Corolario de C1-E-c (base centrada, `centrado_y_conjunta` §2.2),
+`F₂^c(t) = P_{v≠v'}(|β₂^c| ≥ t) ≤ B̂_σ/((m−1)t²)`, y — sustituyendo la definición del
+centrado (`β̃₂ = (1−2q)² + 4q(1−q)β₂^c`) en `x_{ac} = (1 − β̃₂(a,c))/2 + O(1/m)` —
+**`x_{ac} = 2q(1−q)·(1 − β₂^c) + O(1/m)`**, que a `q = ½` da `(1−t)/2` como antes. Con
+`t = m^{−¼}`:
 
 ```
-#{pares (a,c) con |x_ac − ½| > ½m^{−¼}}  ≤  4B̂_spec·m^{3/2}      (fracción ≤ 4B̂_spec·m^{−½})
+#{pares (a,c) con |x_ac − 2q(1−q)| > q(1−q)m^{−¼}}  ≤  B̂_σ·m^{3/2}   (fracción ≤ B̂_σ·m^{−½})
 ```
 
 O sea: **casi todos los pares tienen `x ≈ ½`**, y ahí `ψ(x)·(#b) ≈ (m/4)·2^{−(y−2)}
@@ -115,29 +118,45 @@ afirmación sobre pares cercanos: vale para el par genérico.
 
 De `C1_energia_TD` §1–§2 (derivación fresca, con En-K y W1):
 `ε_w ≤ (1/(w!·x))·m^{−½}·√(1 + m·μ_w)`, `μ_w = E_{v≠v'}[β̃₂^w] ≤ μ₂^{w/2}` (Jensen/C-S),
-y por el **Lema C1-E** `μ₂ ≤ 4B̂_spec/m` ⟹ `m·μ_w ≤ (4B̂_spec)^{w/2} ≤ 4B̂_spec` para
-`w ≥ 2`, y `m·μ₁ ≤ m√μ₂ ≤ 2√(B̂_spec m)` (el peso 1 se trata como en C1 §4:
-`ε₁ = O((B̂/m)^{¼})`, dominado). Sumando en `w` (la serie `Σ 1/w!` converge a `e`):
+y por el **Lema C1-E-c** `μ₂^c ≤ B̂_σ/(m−1)` ⟹ `m·μ_w ≤ B̂_σ^{w/2} ≤ B̂_σ` para
+`w ≥ 2`, y `m·μ₁ ≤ m√(μ₂^c) ≤ √(B̂_σ m)` (el peso 1 se trata como en C1 §4:
+`ε₁ = O((B̂_σ/m)^{¼})`, dominado). Sumando en `w` (la serie `Σ 1/w!` converge a `e`):
 
 ```
-ε  ≤  (e/x)·√(1 + 4B̂_spec)·m^{−½}  +  O((B̂_spec/m)^{¼}) .
+ε  ≤  (e/x)·√(1 + B̂_σ)·m^{−½}  +  O((B̂_σ/m)^{¼}) .
 ```
+
+⚠⚠ **Dos advertencias que esta constante hereda y que NO son cosméticas.**
+(i) La suma `Σ_w 1/w! = e` es exactamente el paso que `molienda_TD_constantes` §3
+**refutó** (el factor combinatorio real es `Σ_w C(y−3,w) = 2^{y−3} = m^c/8`) ⟹ el `ε`
+de abajo, y con él `C2-glob`, **heredan el hueco de (TD)**: quedan condicionales a la
+reparación de `TD_reparacion` §4 ((TD-NA) agregada, `κ ≥ 0.10`), no al perfil solo.
+(ii) `4B̂_spec → B̂_σ` es sólo renombre: `√(1+4·1) = √(1+4) = √5`, la constante numérica
+`183·m^{−½}log₂m` no se mueve.
 
 **El piso de `x`.** `x_{aa'} = D(a,a')/m` y la normalización de host trae el **gap de
 gemelos** `ε₀` (`β̃₂ ≤ 1−2ε₀`, i.e. `x ≥ ε₀`): su falla es A1/A2 ⟹ `F = Ω(m)` ⟹ (RAM)
 trivial. El lado alto (`x ≤ 1−ε₀`, "gap de anti-gemelos") sale **gratis por simetría de
 complemento**: `G[U]` es `d`-regular ⟺ `Ḡ[U]` es `(|U|−1−d)`-regular ⟹ `F(G) = F(Ḡ)`,
-y C-Ramsey y la banda de densidad son autocomplementarias ⟹ WLOG el gap es **bilateral**
-(y WLOG `p̄ ≤ ½`). No es una hipótesis nueva: es A1/A2 leída en `Ḡ`.
+y C-Ramsey y la banda de densidad son autocomplementarias ⟹ WLOG el gap es **bilateral**.
+No es una hipótesis nueva: es A1/A2 leída en `Ḡ`.
+
+⚠ **Dada vuelta (2026-08-09)**: donde esta nota decía «WLOG `p̄ ≤ ½`» va ahora
+**WLOG `q := p̄ ≥ ½`** (Lema COMP, `centrado_y_conjunta` §5.1: `β₂^c` es
+complemento-invariante salvo `O(1/m)`, y el boost crece con `q` —
+`dens(candidato) = q + t(1−q)`). El grado de libertad del complemento se gasta del lado
+del boost, que es el binding; el perfil, el cake y (H_w) no lo notan. **Y con eso la
+cadena sólo se necesita en `q ∈ [½, 0.544]`** (arriba de `0.544` el Lema 11 cierra
+directo, §5.2 de esa nota). Ver §1.4 para el único lugar donde el flip **cuesta**.
 
 ⟹ con `ε₀ ≤ x ≤ 1−ε₀`:
 
 ```
-ε ≤ (e/ε₀)·√(1+4B̂_spec)·m^{−½}·(1+o(1)) ,
-5yε ≤ (5ec/ε₀)·√(1+4B̂_spec)·m^{−½}·log₂m .
+ε ≤ (e/ε₀)·√(1+B̂_σ)·m^{−½}·(1+o(1)) ,
+5yε ≤ (5ec/ε₀)·√(1+B̂_σ)·m^{−½}·log₂m .
 ```
 
-Con los valores medidos del proyecto (`B̂_spec ≈ 1`, `c ≈ 0.6`, `ε₀ = 0.1`):
+Con los valores medidos del proyecto (`B̂_σ ≈ 4`, `c ≈ 0.6`, `ε₀ = 0.1`):
 `5yε ≤ 183·m^{−½}log₂m`. La condición de validez `yε ≤ 1/10` se cumple para
 `m ≥ 4·10^7` (asintótico, como todo el enunciado).
 
@@ -160,9 +179,28 @@ biyección `E∪{a₀,b} ↦ E∪{a₀,b'}` con `D' = D'_{bb'}`, idéntica palab
                              =  ¾ − (p_b+p_{b'})/2 + β̃₂(b,b')/4
 ```
 
-(identidad exacta; se verifica contra `G(m,p)`: da `(1−p)²` ✓). Con `p̄ ≤ ½` (WLOG por
-complemento, §1.3) y el gap bilateral (`β̃₂ ≥ −(1−2ε₀)`):
-`#{a₀} ≥ m·(¼ − (1−2ε₀)/4) = ε₀m/2 > 0` ✓.
+(identidad exacta; se verifica contra `G(m,p)`: da `(1−p)²` ✓).
+
+⚠⚠ **ACÁ EL FLIP DE LA WLOG CUESTA — corrección de `centrado_y_conjunta` §5.1.** Esa
+nota dice que la WLOG de C2 «se da vuelta cambiando vecino por no-vecino», y **no es
+así**: `𝒫 = {(a,b) : a ≁ b}` por definición del patrón ventana-1 deficiente, así que el
+intermediario `a₀` tiene que seguir siendo **no-vecino común** de `b` y `b'` — el caso
+`a₀ ∼ b` es la meseta S2, otra familia. La cuenta correcta, en el caso balanceado
+`p_b = p_{b'} = q`:
+
+```
+#{a₀ ≁ b, a₀ ≁ b'}/m  =  (1−q)² − ¼(1−2q)² + β̃₂/4  =  (¾ − q) + β̃₂/4
+                      ≥  (½ − q) + ε₀/2            (gap bilateral β̃₂ ≥ −(1−2ε₀))
+```
+
+Con la WLOG vieja (`q ≤ ½`) esto era `≥ ε₀/2 > 0` **gratis**. Con **WLOG `q ≥ ½`** el
+piso baja a `(½ − q) + ε₀/2` y es positivo **sólo si `q < ½ + ε₀/2`** — o sea el flip
+**no es cosmético para C2: consume rango de densidad**. Lo que lo salva es que el rango
+útil ya está acotado por arriba: `q ≤ p_δ = 0.544` (`centrado_y_conjunta` §5.2) ⟹ piso
+`≥ ε₀/2 − 0.044 > 0` **sii `ε₀ > 0.088`**. El proyecto tiene `ε₀ = 0.1` medido y
+`ε_twin = 0.388` desde la zona libre del cake (`integracion_constantes` fila 10), así
+que **cierra — pero con un margen que antes no existía y que hay que declarar**:
+`ε₀ > 0.088` pasa a ser una restricción del sistema de constantes.
 
 > **Corolario C2-glob.** Bajo el perfil (vía C1-E) y el gap bilateral:
 > ```
@@ -181,12 +219,12 @@ avg N₁ = (1 ± 32yε)·(1/|𝒫|)·Σ_{(a,b)∈𝒫} Λ(a,b)
 ```
 
 y ahí la forma `ψ(x) = x(1−x)^{y−2}` de T v2 se integra contra la **distribución de `x`
-sobre pares**, que es exactamente lo que C1-E controla (`F₂(t) ≤ 4B̂/(mt²)`: masa
-concentrada en `x = ½ ± m^{−¼}`). Con `(Q) = (1−x)^{y−2}(1±o(1))` (R1+TD) y
+sobre pares**, que es exactamente lo que C1-E-c controla (`F₂^c(t) ≤ B̂_σ/((m−1)t²)`:
+masa concentrada en `x = 2q(1−q) ± m^{−¼}`). Con `(Q) = (1−x)^{y−2}(1±o(1))` (R1+TD) y
 `#{c ∼ b} ≥ ηm`:
 
 ```
-avg N₁ ≥ (1−o(1))·η·m·2^{−(y−2)}·(1 − 4B̂_spec m^{−½})  =  4η·m^{1−c−o(1)}  ≥  m^{ν+Ω(1)} ,
+avg N₁ ≥ (1−o(1))·η·m·2^{−(y−2)}·(1 − B̂_σ m^{−½})  =  4η·m^{1−c−o(1)}  ≥  m^{ν+Ω(1)} ,
 ```
 
 usando `1−c > ν = 1−c/c*` (estricto, porque `c* < 1`). **El margen `η` del ensamblaje
@@ -201,10 +239,13 @@ Lema C2-B (biyección exacta, sin residuo)          PROBADO   §1.1 — 4 renglo
 R1/TD-X corren con D'_{aa'} (no usan c ∼ b)        PROBADO   §1.2 — observación
 Lema C2 (uniformidad por par, 1 ± 5yε)             PROBADO   §1.2, condicional al perfil
                                                              (vía (TD), como todo M2-min)
-Constante ε = (e/ε₀)√(1+4B̂)·m^{−½}                 PROBADO   §1.3 (En-K + W1 + C1-E)
+Constante ε = (e/ε₀)√(1+B̂_σ)·m^{−½}                ⚠ HEREDA   §1.3 (En-K + W1 + C1-E-c);
+                                                   el hueco   Σ1/w! = e refutado
+                                                   de (TD)    (molienda_TD §3)
 Gap bilateral (anti-gemelos) por complemento       PROBADO   §1.3 — F(G) = F(Ḡ)
-Cadena de 3 pasos + existencia de a₀               PROBADO   §1.4 — identidad de
-                                                             no-vecinos comunes, exacta
+Cadena de 3 pasos + existencia de a₀               PROBADO   §1.4 — identidad exacta;
+                                                             ⚠ bajo WLOG q ≥ ½ exige
+                                                             ε₀ > 0.088 y q ≤ 0.544
 C2-glob: 1 ± 585·m^{−½}log₂m sobre todo 𝒫          PROBADO   §1.4
 Suma de plantillas con constante 4η·m^{1−c}        PROBADO   §1.5
 ```
@@ -220,8 +261,9 @@ agrega dependencias**: usa (TD) sobre una familia de pares más grande (todos, n
 
 Objetivo (M1 §4): `P_S(Φ(S) ≤ Ky) ≥ m^{−O(log y)}` para `S` uniforme en `binom(V,y)`,
 `Φ(S) = min_r Σ_{v∈S}(deg_S(v) − r)²`, `K ∈ (1,2)`. El host es post-AKS
-(`p_v ∈ [η,1−η]`, `p̄ ≤ ½` WLOG), con **el perfil** (masa de orden 2 acotada por escala:
-`F(t) ≤ m^{−C_cake(t)}`, y su consecuencia operativa `μ₂ ≤ 4B̂_spec/m` — Lema C1-E).
+(`p_v ∈ [η,1−η]`, ⚠ **`q ≥ ½` WLOG** — dado vuelta, §1.3), con **el perfil** (masa de
+orden 2 acotada por escala: `F(t) ≤ m^{−C_cake(t)}`, y su consecuencia operativa
+`μ₂^c ≤ B̂_σ/(m−1)` — Lema C1-E-c).
 No es host-free (`molienda` §4: unión-de-cliques da `m^{−Θ(y)}`).
 
 ## 2.1 Reducción a la bola blanda por coordenada — **Probado (elemental)**
@@ -275,13 +317,14 @@ casi-regular ⟹ **`|ρ| = O(y/m)` — exactamente la forma que la receta prescr
    la forma `(σ²−ρ)(I+J)` del determinante `(*)` de §4octies, ahora con la razón
    escrita: **el `J` es el grado de libertad `2e(S)` que el `min_r` absorbe.**
 2. **`Ξ` es Frobenius-chica por el perfil.** Por C1-E,
-   `E_{u≠v}[ρ̃²] ≤ 2(μ₂ + m^{−1}) ≤ 8B̂_spec/m + 2/m`, luego
+   `E_{u≠v}[ρ̃²] ≤ 2(μ₂^c + m^{−1}) ≤ 2B̂_σ/m + 2/m`, luego
    ```
-   ‖Ξ‖_F ≤ (y/4)·y·√(8B̂_spec/m + 2/m) = (y²/4)·√((8B̂+2)/m) ,
-   ‖Ξ‖_F / (σ²√y) ≤ √y·√((8B̂+2)/m)/(4·η(1−η)/2·…) = O(√(y·B̂_spec/m)) = o(1) .
+   ‖Ξ‖_F ≤ (y/4)·y·√(2B̂_σ/m + 2/m) = (y²/4)·√((2B̂_σ+2)/m) ,
+   ‖Ξ‖_F / (σ²√y) ≤ √y·√((2B̂_σ+2)/m)/(4·η(1−η)/2·…) = O(√(y·B̂_σ/m)) = o(1) .
    ```
    **Ésta es la única entrada del perfil en la entrada blanda**, y entra con constante
-   explícita `O(√(yB̂_spec/m))`. (En unión-de-cliques `B̂_spec = 18.6` y crece con `m`:
+   explícita `O(√(yB̂_σ/m))`. (En unión-de-cliques `B̂_σ` es grande y crece con `m`
+   (`26` a `k = 25` medido, contra `4.1` en `G(m,q)`):
    el contraejemplo de `molienda` §4 falla exactamente acá ✓ — la nota queda validada
    desde el lado del mecanismo.)
 
@@ -403,7 +446,7 @@ Covarianza Σ = σ²I + ρJ + Ξ, ρ/σ² = O(y/m)         PROBADO    §2.2, ide
                                                               (V3 ✓; coef. κ corregido
                                                               por la medición)
 ρJ anulado por min_r (⟹ el (σ²−ρ) del det (*))     PROBADO    §2.2 — Φ vive en 𝟙^⊥
-‖Ξ‖_F/(σ²√y) = O(√(yB̂_spec/m))  [entra el perfil]  PROBADO    §2.2 vía Lema C1-E
+‖Ξ‖_F/(σ²√y) = O(√(yB̂_σ/m))  [entra el perfil]    PROBADO    §2.2 vía Lema C1-E-c
 Lema EB-1 (moda hipergeométrica ≥ 1/(6σ))          PROBADO    §2.3 — reemplaza a BE y
                                                               libera la ventana K ∈ (1,1.4)
 Constante: EB = m^{−(c/2)log₂(y/2eK) − O(1)}       CUENTA     §2.4 (modelo gaussiano + GCI)
@@ -447,12 +490,13 @@ identidad, así que cualquier falla la mataría. 0 de 2341.
 
 | # | Pieza | Estado | Constante / cota |
 |---|---|---|---|
-| 1 | C2: cuantificador exacto y holgura tolerada | **Probado** | basta `m^{½−ρ}`; C1-E da los pares malos `≤ 4B̂m^{−½}` |
+| 1 | C2: cuantificador exacto y holgura tolerada | **Probado** | basta `m^{½−ρ}`; C1-E-c da los pares malos `≤ B̂_σ m^{−½}` |
 | 1 | Lema C2-B (biyección exacta del switching) | **Probado** | error 0 (identidad); **verificado 0/2341** |
 | 1 | R1/TD-X válidos con `D'_{aa'}` | **Probado** | sin hipótesis nueva |
 | 1 | Lema C2 (uniformidad por par) | **Probado** cond. perfil | `1 ± 5yε` |
-| 1 | `ε` explícito (En-K + W1 + C1-E) | **Probado** | `ε ≤ (e/ε₀)√(1+4B̂_spec)·m^{−½}` |
+| 1 | `ε` explícito (En-K + W1 + C1-E-c) | ⚠ **hereda el hueco de (TD)** | `ε ≤ (e/ε₀)√(1+B̂_σ)·m^{−½}` |
 | 1 | Gap bilateral por complemento (`F(G)=F(Ḡ)`) | **Probado** | libera `ε₀ ≤ x ≤ 1−ε₀` |
+| 1 | ⚠ WLOG `q ≥ ½` (flip) vs existencia de `a₀` | **Cuenta** | pide `ε₀ > 0.088` y `q ≤ 0.544` (§1.4) |
 | 1 | Cadena de 3 pasos + existencia de `a₀` | **Probado** | `≥ ε₀m/2` intermediarios |
 | 1 | **C2-glob (el ítem)** | **Probado** cond. perfil | `1 ± 585·m^{−½}log₂m` |
 | 1 | Suma de plantillas con C2 | **Probado** | `avg N₁ ≥ 4η·m^{1−c−o(1)} ≫ m^{ν}` |

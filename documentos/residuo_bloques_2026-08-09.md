@@ -1,7 +1,7 @@
 # El residuo de C1 cierra por restricción: (RAM) sin asteriscos (salvo bookkeeping)
 
 **2026-08-09.** Continúa `C1_energia_TD_2026-08-09.md` §5. Ése dejó **un** residuo:
-masa `Θ(1)` de pares de filas a escala **constante** `t < t_boost ≈ 0.134` — la vieja
+masa `Θ(1)` de pares de filas a escala **constante** `t < t_boost = 0.087` (⚠ corregido: el `0.134` era la tabla `K(p)` pre-fix) — la vieja
 rama «`B_spec` grande», declarada desde antes del adversarial y nunca escrita. Acá se
 cierra, y el cierre lo habilita justamente el resultado de hoy. Etiquetas: **Probado /
 Medido / Bookkeeping**.
@@ -9,7 +9,12 @@ Medido / Bookkeeping**.
 ## 1. Por qué ahora sí se puede — el requisito bajó de `O(1)` a polinomial
 
 `C1_energia_TD` §4 (Probado): la cadena `ε` de (TD) tiene holgura `m^{½}`, y con eso
-**(TD) tolera `B̂_spec ≤ m^{1−ρ}`**, no `O(1)`. Consecuencia decisiva: lo único que el
+**(TD) tolera `B̂_σ ≤ m^{1−ρ}`**, no `O(1)` (⚠ el parámetro es el centrado
+`B̂_σ = ‖P^{−1/2}(A−p𝟙ᵀ)‖²_op/m`, density-free ∈ [3.87,4.37]; los `B_spec` medidos de §3
+están en la escala vieja `‖A−p𝟙ᵀ‖²/m` y hay que re-medirlos en `B̂_σ` — sandwich
+`κ₀B̂_σ ≤ B̂_spec ≤ B̂_σ/4`). ⚠ Y la holgura `m^{½}` de la cadena `ε` supone la cuenta
+troncal de `TD_formal` §2, **refutada** por `molienda_TD_constantes` §3: ver
+`TD_reparacion` §4 para el estado real. Consecuencia decisiva: lo único que el
 residuo tiene que eliminar son las correlaciones de **escala constante y masa constante**
 — no hace falta llevar el host al nivel espectral aleatorio (`‖S‖_op = O(√m)`), que sería
 inalcanzable por descomposición. Y matar correlaciones a escala constante con `O(1)`
@@ -50,6 +55,7 @@ Restricción por patrón de signos de los autovectores grandes (`|μ| ≥ m/4`),
 
 ```
 host                     B_spec inicial  ->  tras restringir        B1     B2
+                         (escala vieja ‖A−p𝟙ᵀ‖²/m; ×4 aprox. en B̂_σ a q≈½)
 union-5-cliques m=200         7.68       ->  m=40,  p=1.00, B=0.00   OK     OK  (2.3 bits)
 union-3-cliques m=210        22.89       ->  m=70,  p=1.00, B=0.00   OK     OK  (1.6 bits)
 blowup-gemelos 10x20         14.17       ->  m=40,  p=0.00, B=0.00   OK     OK  (2.3 bits)
@@ -77,11 +83,16 @@ de base de `G(m,½)` es `1.00`. Exactamente lo que el lema predice.
 
 ```
 C1 (zona m^{−1}…m^{−0.5})                RESUELTA    C1_energia_TD §4 — holgura m^{½}
-Residuo (masa Θ(1), escala < 0.134)      CERRADO     Lema RES; medido 6/6 (B1), control ✓
-Rama «B_spec grande» (declarada, vieja)  ABSORBIDA   es el caso 1 del Lema RES
-(TD) tolera B̂_spec ≤ m^{1−ρ}             PROBADO     C1_energia_TD §4 — lo que habilita RES
+Residuo (masa Θ(1), escala < 0.087)      CERRADO     Lema RES; medido 6/6 (B1), control ✓
+Rama «B̂_σ grande» (declarada, vieja)     ABSORBIDA   es el caso 1 del Lema RES
+(TD) tolera B̂_σ ≤ m^{1−ρ}                PROBADO     C1_energia_TD §4 — lo que habilita RES
 ```
 
+> ⚠ **DESACTUALIZADO (misma jornada, más tarde).** Este veredicto quedó superado por
+> `molienda_C2` §2.5–2.7 ((EB-Ψ) pendiente, con contenido matemático) y por
+> `TD_reparacion` §7 ((TD) no cierra en la ventana; falta la transferencia
+> familia libre → cores compatibles). Ver `consistencia_post_centrado_2026-08-09.md` §5.
+>
 > **(RAM) queda incondicional sin ningún asterisco de idea.** Lo que resta es
 > **bookkeeping declarado**: constantes de (TD) §2, `ℛ*`/`L₀`/PDF de GNNW, uniformidad de
 > `|𝒲(a,b)|` (C2), telescopio, banda rala, constantes de Frieze–Kannan en RES, y la

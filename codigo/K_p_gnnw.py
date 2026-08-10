@@ -2,7 +2,10 @@
 # candidato (X,Y) con densidad GARANTIZADA d >= p y |X||Y| = m^2 (presupuesto pleno).
 # max x*y*mu  s.a.  x <= p^{1/(1-mu)}(1-mu)  y  (x,y) en R, con R bootstrapeada de su
 # propio Teorema 1: x*y^lam <= h(lam) = e^{-G(lam)} lam^lam/(1+lam)^{1+lam}.
-# Salida verificada 2026-08-09: cruce K(p) = 0.5193 en p ~ 0.567; K(0.625) = 0.5448.
+# Salida verificada 2026-08-09 POST-FIX (lam>1 => lam*G(1/lam)): K(0.5)=0.5048,
+# K(0.567)=0.5357, K(0.625)=0.5624; cruce con la vara 0.51929 en p ~ 0.531
+# => t_boost = 0.0626 a la vara, 0.0871 a delta*=0.0249, 0.1102 a delta*=0.0302.
+# (Los valores viejos "cruce en p ~ 0.567, K(0.625)=0.5448" son PRE-FIX: muertos.)
 # Uso en calco_GNNW_2026-08-09.md secc. 3-4 (dicotomia por capas de (RAM) incondicional).
 import math
 

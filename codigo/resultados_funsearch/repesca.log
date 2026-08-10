@@ -14,3 +14,15 @@
   m=48 h=0.0 s=1: F=18 sigue sin certificar (3674.2s)
   m=48 h=0.0 s=2: F=19 sigue sin certificar (2680.0s)
   m=48 h=0.05 s=0: F=20 CERTIFICADO (1069.7s)
+  m=48 h=0.05 s=1: F=18 sigue sin certificar (2729.9s)
+  m=48 h=0.05 s=2: F=18 sigue sin certificar (4198.2s)
+  m=48 h=0.12 s=0: F=18 sigue sin certificar (3627.7s)
+  m=48 h=0.12 s=1: F=17 CERTIFICADO (2032.2s)
+  m=48 h=0.12 s=2: F=18 sigue sin certificar (3695.0s)
+  m=48 h=0.2 s=0: F=17 sigue sin certificar (3887.5s)
+  m=48 h=0.2 s=1: F=17 CERTIFICADO (2975.4s)
+  m=48 h=0.2 s=2: F=16 CERTIFICADO (399.3s)
+  m=48 h=0.3 s=0: F=16 CERTIFICADO (408.9s)
+  m=48 h=0.3 s=2: F=15 CERTIFICADO (380.8s)
+
+certificados: 99/108

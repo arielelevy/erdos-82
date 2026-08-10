@@ -179,8 +179,29 @@ ley de bajadas 0.3(t/y)² universal · fosos sólo en Φ=2/c≳1 (fuera de venta
 - Suma sobre plantillas (margen η, Lema E/E1): escribir la cuenta agregada.
 - Entrada blanda `P(Φ ≤ Ky)` (Berry–Esseen por coordenada) y cola Warnke de M1.
 - `λ ↔ B_spec` (rango ≤ 3): cálculo corto.
-- Pasada final de constantes del telescopio (K = 1.5) y del balance `ν, ν', c*`.
-- Banda rala: patrón-pesos del 𝓗-conteo en host determinístico (mismo kernel (Q)).
+- ~~Pasada final de constantes del telescopio (K = 1.5) y del balance `ν, ν', c*`.~~
+  **HECHA** (`integracion_constantes_2026-08-09.md` §2): `K = 1.5` cierra en toda la
+  ventana con margen 1.51× (conservador `ν'=ν`) / 2.5× (típico `ν'=1−c`); exponente
+  sobrante ≥ `0.337·y`. Sale de la lista.
+- ~~Banda rala: patrón-pesos del 𝓗-conteo en host determinístico.~~ **REDUCIDA**
+  (id. §5): no faltan constantes (S1 idéntica dimension-free, `c*` se libera porque
+  `ρ → 1`, MW1991 citado con margen `O(ln y) ≪ √y`); falta **un enunciado**, (Q)-ralo
+  = (TD) a densidad `q` — o sea el MISMO ítem que la incompatibilidad §4.2. ⚠ Y hay que
+  registrar que el lema de conteo espectral **no sirve** ahí (corto por
+  `m^{Θ((loglog m)²)}`).
+
+> **★ INTEGRACIÓN FINAL HECHA (`integracion_constantes_2026-08-09.md`)**: el sistema de
+> constantes **es simultáneamente satisfacible a `q = ½`** — `δ* = 0.0249` vs vara
+> `0.01929` (margen 29 %), testigo completo en §6, criterios prefijados S1–S4 CUMPLEN.
+> Tres hallazgos que la lista no tenía: (i) **⚠ los dos `B̂_spec` no son el mismo
+> parámetro** (difieren `Θ(m(1−2q)²)`; C1-E es falso con el de S1 — medido); (ii) **⚠⚠
+> (TD) exige `μ₂ = o(y^{−4})`, que con caracteres no centrados obliga a
+> `q = ½ ± O(1/log m)` — y AKS/RES entregan `q ≠ ½` a propósito** (medido: viola por
+> 10⁹–10¹⁰); arreglo mecánico (centrar) pero **obliga a re-correr la conjunta**;
+> (iii) **⚠ hueco `μ₂ ∈ ((log m)^{−4}, (log m)^{−1})`** entre lo que (TD) tolera y lo
+> que RES puede restaurar barato. Además: `γ ≤ 0.0152` tiene pared (γ=0.02 ⟹ δ*=0.0142
+> ✗), `t_boost = 0.087` (no 0.134 — tabla `K(p)` vieja en `calco_GNNW` §3),
+> `ε_reg ≤ 0.0172` (nuevo presupuesto), `δ_cake = 4γ`, y `n₀ ≥ 2^{3.3·10⁴}` forzado.
 
 ## 4. Cómo se publica
 

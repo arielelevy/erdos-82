@@ -316,7 +316,45 @@ Medido: **B1 6/6** (`B_spec` de 4.9–22.9 baja a ≤ 0.9 en 1–2 restricciones
 control ✓** (`G(m,½)`: cero restricciones), B2 falla 1/6 y la falla ES la rama 2 (aterriza
 en un independiente de tamaño 10 = A1; 3 de 6 casos terminan en A1, cierre más fuerte).
 Pendiente: constante de FK explícita (fea pero `O(1)`, entra en el `−O(1)`, no en `δ`).
-**Lo que queda (lista final, en orden)**: (i) bookkeeping
+**★★ MOLIENDA CORRIDA EN CINCO FRENTES (2026-08-09 noche) — DOS CIERRES, UN HUECO
+NUEVO, UNA INCOMPATIBILIDAD**. Cierres: **B2 BLINDADO** (`GNNW_lema11_blindaje`): el
+Lema 11 verificado verbatim contra el **PDF v1** — no hay condición sobre `|X|` ni sobre
+el split, sólo `|X||Y| ≥ x₀^{−k}y₀^{−ℓ}μ₀^{−t}` y `ℓ ≥ L₀`, y **la asimetría es su caso
+FÁCIL** (la otra rama de su dicotomía); el fix `λ>1 ⟹ λ·G(1/λ)` es obligatorio (test de
+simetría 1.00000000 con fix, 0.92–0.96 sin él); `h(1) = 0.2632131 ⟹ 3.7992027` reproduce
+su constante exacta. ⚠ `t_boost` real es **0.063–0.087**, no 0.134 (la tabla de `calco`
+§3 era pre-fix) — corrección **a favor**. **C2 CERRADA** (`molienda_C2_entrada_blanda`):
+no es estimación sino **biyección exacta** (0/2341), el factor `(1−x)^{y−2}` se cancela
+⟹ `1 ± 585·m^{−½}log₂m`, cinco órdenes de sobra. **Telescopio + integración**
+(`integracion_constantes`): sistema de constantes **satisfacible a q = ½** (δ*=0.0249,
+margen 29 %; K=1.5 es la media geométrica de sus paredes 1 y 2.26); ⚠ `γ ≤ 0.0152` tiene
+pared y fuerza `log₂n₀ ≥ 3.3·10⁴`.
+⚠⚠ **EL HUECO (`molienda_TD_constantes`)**: la pasada de constantes de (TD) **NO cierra**.
+`TD_formal` §2 usaba `N_w/#F_j ≈ m^{−w}` (tuplas ordenadas); el correcto es
+`C(y−3,w)/C(m−3,w)`, y `Σ_w C(y−3,w) = 2^y = m^c`: **la suma sobre pesos es binomial, no
+geométrica** ⟹ `yε ≈ 2.72y²m^{c−½}/x` vale para `c < ½` y **falla en toda la ventana
+(RAM)**. Los cuatro términos declarados SÍ cerraron ((a) bordes `O(log m/m)`; (b)
+exclusiones = exactamente 0; (c) estratos: el factor del estrato se cancela idéntico,
+verificado 0/785; (d) `R_Π ≤ 2y−1`), más **En-K′ anclada** (pieza faltante suplida,
+0/300). La pérdida está localizada en **UN** paso — la triangular sobre cores
+`|Ĉ_J| ≤ Σ_F|ĉ_J(F)|`, que pierde hasta `√#F_j` y está `m^{Θ(y)}` lejos de lo medido
+(`z² ≈ 1`): **artefacto, no obstrucción**. Reparación con dirección y sin escribir:
+`ε_j ≤ √((1−x)/x)·CV(n_j)` con `n_j(v) = #{F ∈ 𝔉_j : v compatible}` (exacto, dos líneas)
+⟹ reduce (TD) a **Lema S1 + sensibilidad del CLT local del estrato**.
+⚠ **INCOMPATIBILIDAD DE DENSIDAD**: (TD) con caracteres **no centrados** exige
+`q = ½ ± O(1/log m)` (μ₂ → (1−2q)⁴, constante), pero AKS entrega `q ∈ [η₁,½]` y **RES
+traslada densidad a propósito**. Arreglo mecánico (centrar los caracteres) verificado que
+restaura `μ₂ = Θ(1/m)`, pero toca En-K, C1-E, W1 y `C_cake` ⟹ **obliga a re-correr la
+conjunta**. Salida limpia candidata: WLOG `q ≥ ½` por complemento. Ídem: los dos
+`B̂_spec` (S1 usa `‖A−p𝟙ᵀ‖²/m`, C1-E usa `‖A−½J‖²/m`) **no son el mismo parámetro** fuera
+de `q = ½`.
+**⟹ ESTADO REAL: (RAM) NO está "sin asteriscos"**. La rama de conteo vuelve arriba de la
+línea de flotación hasta que (TD) se repare (ε por CV) y la conjunta se re-corra centrada.
+Todo lo demás de la molienda cerró. **Entrada blanda re-scopeada**: sólo necesita
+`m^{−θy}` con `θ ≥ ¼` (no `m^{−O(log y)}`), hay ruta candidata a `m^{−0.15y}`; su hueco
+se llama **(EB-Ψ)**.
+**Lo que queda (lista final, en orden)**: (0) ⚠ **reparar (TD)** por la ruta CV + centrar
+caracteres + re-correr la conjunta — es matemática, no bookkeeping; (i) bookkeeping
 (constantes de (TD), GNNW `ℛ*`/`L₀`/PDF, uniformidad `|𝒲(a,b)|`, sub-hosts,
 telescopio, banda rala); (iv) integración final de constantes; (v) manuscrito;
 (vi) máquina libre: N10 → N3 → P24. Lunes ~21:00 AR: número de arXiv → foro #82,

@@ -13,6 +13,23 @@ arXiv enviado)**, que mejora la de Dyson–McKay (4.257, y 2.424 en su v2 anunci
 
 Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de este archivo.
 
+---
+
+> [!TIP]
+> ## 🏆 Los logros, en una pantalla
+>
+> | | logro | estado |
+> |:--:|---|---|
+> | 📄 | **Teorema A: `f(n) ≤ (√(2e)+o(1))·√n = 2.3316·√n`** — mejora la cota superior de Dyson–McKay (4.257; 2.424 en su v2) | ✅ **enviado a arXiv** (`submit/7926821`), endorsement de McKay |
+> | 🎯 | **`F(G)` es UNA ecuación**: `G[S]` regular ⟺ `‖S‖·Σdeg² − (Σdeg)² = 0` — Cauchy–Schwarz apretado ⟹ `F` = mayor submatriz principal con `𝟙` de autovector | ✅ **probado** + 53.580 subconjuntos, 0 fallas |
+> | 🧩 | **`F = M_{q*}` es identidad, no cota** — reformula #82 en lenguaje modular | ✅ **probado** + 34.584 grafos, 0 fallas |
+> | 🏗️ | **Arquitectura (RAM)**: dicotomía completa para `f ≥ (½+δ)log₂n` con **mecanismo no-Ramsey**, `δ* = 0.025–0.030` sobre la vara GNNW `0.0192` | 🟡 **arquitectura cerrada**, molienda con un hueco vivo (ver ⚠ abajo) |
+> | 🔓 | **El umbral de movimientos es MÓVIL**: `c_k = k/log₂(1/p_k) → ∞`. La barrera «no hay constructivo arriba de `log₂m`» es del **movimiento**, no del problema — `k = ω(1)` ⟹ #82 | ✅ ley medida **45/45**, criterio prefijado |
+> | 🧰 | **7 técnicas exportables** con ancestro clásico (§15.4quater) — la mejor: *cocientes en vez de absolutos* = pro-concentración por switching, donde la literatura sólo tiene la dirección contraria | ✅ inventariadas |
+> | 🔬 | **Máquina de medición**: `F` exacto **certificado** (CP-SAT, infactibilidad probada), grilla de minimizadores | ✅ **99/108 certificados** |
+
+---
+
 **La línea de flotación** (al 2026-08-09) — todo lo de arriba **no** está demostrado;
 todo lo de abajo sí (o está medido con criterio prefijado):
 
@@ -22,10 +39,24 @@ todo lo de abajo sí (o está medido con criterio prefijado):
                                                           (k = ω(1) ⟹ #82; §15.4quater)
         T2 (paso de contracción, spread > 1)              ABIERTO (≈ tamaño de #82)
         T1-débil (F ≥ ω(log) en spread ≤ 1)               ABIERTO (M2-min es su caso base)
-        (RAM) — molienda declarada, SIN asteriscos        bookkeeping: constantes de (TD),
-                                                          ℛ*/L₀/PDF de GNNW, |𝒲(a,b)| (C2),
-                                                          telescopio, banda rala, Frieze–
-                                                          Kannan de RES, integración final
+        (RAM) rama de conteo — ⚠ HUECO NUEVO (molienda)   (TD): la pasada de constantes
+                                                          NO cierra. TD_formal §2 usaba
+                                                          N_w/#F_j ≈ m^{−w}; el valor
+                                                          correcto es C(y−3,w)/C(m−3,w) y
+                                                          Σ_w C(y−3,w) = 2^y = m^c: la suma
+                                                          sobre pesos es binomial, no
+                                                          geométrica ⟹ yε vale para c < ½
+                                                          y falla justo en la ventana (RAM).
+                                                          Pérdida localizada en UN paso (la
+                                                          triangular sobre cores, artefacto:
+                                                          medido z² ≈ 1). Reparación con
+                                                          dirección, sin escribir.
+        (RAM) — incompatibilidad de densidad              (TD) con caracteres NO centrados
+                                                          exige q = ½ ± O(1/log m), pero AKS
+                                                          da q ∈ [η₁,½] y RES traslada
+                                                          densidad a propósito. Arreglo
+                                                          mecánico (centrar) verificado —
+                                                          obliga a re-correr la conjunta.
 ════════════════════ LO DEMOSTRADO LLEGA HASTA ACÁ ════════════════════════════
         (RAM) f ≥ (½+δ)log₂n — arquitectura de dicotomía  δ* = 0.025–0.030 > vara 0.0192
                                                           (conjunta prefijada CUMPLE);
@@ -42,6 +73,19 @@ todo lo de abajo sí (o está medido con criterio prefijado):
                                                           Frieze–Kannan ⟹ bloque |W| ≥ m/K,
                                                           K = O(1) ⟹ −O(1) bits; o A1.
                                                           Medido 6/6, control ✓
+        Lema 11 de GNNW (uso local asimétrico)            BLINDADO contra el PDF v1: no hay
+                                                          condición sobre |X| ni sobre el
+                                                          split, sólo el producto |X||Y| y
+                                                          ℓ ≥ L₀. La asimetría es su caso
+                                                          FÁCIL. h(1) = 0.26321 ⟹ 3.79920,
+                                                          reproduce su constante exacta
+        C2 (uniformidad de |𝒲(a,b)|)                      CERRADA por biyección exacta
+                                                          (0/2341); el factor (1−x)^{y−2}
+                                                          se cancela ⟹ 1 ± 585·m^{−½}log₂m
+        Telescopio (K = 1.5) e integración                sistema de constantes SATISFACIBLE
+                                                          a q = ½: δ* = 0.0249, margen 29 %
+                                                          sobre la vara; K = 1.5 es la media
+                                                          geométrica de sus dos paredes
         M2-min ⟸ (TD) ⟸ energía (H_w)                     R1 exacto; (TD) medida z² ≈ 1
         M1 (telescopio por niveles)                       sin abierto propio
         banda rala (tricotomía: Turán / 𝓗-conteo / CLT)   probada / citada / validada
@@ -118,34 +162,6 @@ siete sólo tres valen inversion real: T1, (BOOT') y la Rama 9.
 - **13 herramientas clásicas** catalogadas con su razón de falla.
 
 Ramas cerradas con su motivo: §15.6. Estado anterior completo: `historia/`.
-
-<details>
-<summary>Registro de la corrección de julio 2026 (trazabilidad)</summary>
-
-La refutación del marco del cruce del 2026-07-30 estaba **sobregirada**. La identidad `F = M_{q*}`
-es real, y la minimalidad de `k*` regala información: hay **dos** cotas,
-
-```
-(B1)  F = M_{2^{k*}} ≥ n/s(2^{k*})                  cumulativa, decrece con k*
-(B2)  F = M_{2^{k*}} ≥ M_{2^{k*−1}}/C > 2^{k*−1}/C   un RATIO en el cruce, crece con k*
-```
-
-y la garantizada es `min_k max(B1,B2)`. Antes se evaluaba sólo (B1) en `q=n`. **(B2) pide una
-hipótesis de cociente `M_{2q} ≥ M_q/C`, no una densidad absoluta**: la misma desigualdad en forma
-absoluta da `O(1)` y en forma de cociente da `f ≥ √n/4`. El cruce afilado `F ≥ min(q,M_q)` sigue
-siendo falso, pero el contraejemplo más filoso (14 vértices, `M₂=M₄=M₈=14=n`, `F=7`) falla por
-exactamente un nivel de pérdida y **satisface** (B2).
-
-Presupuesto corregido (verificado contra `F` por fuerza bruta, 63 grafos, 0 violaciones):
-`log₂f ≥ (N − x − x²)/(1+x)` con `C = 2^x`, `N = log₂n`. El diccionario
-`f ≥ n^{1/(1+log₂C)}` **no estaba refutado**. Dos afirmaciones del erratum eran falsas por usar la
-fórmula sólo-cumulativa: pérdida polylog por nivel **sí** alcanza, y el umbral exacto es
-`C ≤ 2^{√log₂n}`, cuya clase es cuasi-polinomial y no "cualquier sub-exponencial".
-
-Registro: `documentos/refutacion_marco_cruce_2026-07-30.md`,
-`documentos/extraccion_lema_2_5_FK.md`.
-
-</details>
 
 Autor: **Ariel Levy**. Experimento computacional y análisis realizados con asistencia de IA
 (estilo Alexeev–Mixon 2025). La cota superior `f(n) ≤ √(163n/9)` de Dyson–McKay elimina el factor

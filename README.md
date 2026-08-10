@@ -43,17 +43,17 @@ todo lo de abajo sí (o está medido con criterio prefijado):
                                                           (k = ω(1) ⟹ #82; §15.4quater)
         T2 (paso de contracción, spread > 1)              ABIERTO (≈ tamaño de #82)
         T1-débil (F ≥ ω(log) en spread ≤ 1)               ABIERTO (M2-min es su caso base)
-        (TD) — el último eslabón, ahora en forma de     tras la reparación: la cota es
-        dicotomía (ya no fatal)                          ε ≤ 1.36(2y−1)(1−κ/2)^{y−3}m^{c−½}/x
-                                                        ⟹ cierra sii κ > 2−2^{1/2c} ≈ 0.078.
-                                                        Medido κ = 0.26–0.44 (margen 3–5×) y
-                                                        su NEGACIÓN pide un XOR de ≤ y+1
-                                                        filas constante en el 95 % de los
-                                                        vértices (t ≈ 0.90) ⟹ el boost lo
-                                                        absorbe 6.7× sobre t_boost.
-                                                        Falta: forma agregada de (TD-NA) +
-                                                        layer-cake, y la transferencia
-                                                        familia-libre → cores compatibles
+        (TD) — el último eslabón, en forma de           cierra sii la tasa por vértice
+        dicotomía (ya no fatal)                         ≤ 0.947. Medido: agregada 0.48–0.64
+                                                        (margen 1.5×), Σ^{1/k} 1.678–1.787
+                                                        vs vara 1.947 (margen 4–6×), plano
+                                                        en k. Su NEGACIÓN pide un XOR de
+                                                        ≤ y+1 filas constante en el 95 % de
+                                                        un conjunto lineal ⟹ el boost lo
+                                                        absorbe 8× sobre t_boost.
+                                                        Falta UN enunciado: (TD-η′), el
+                                                        sesgo del carácter sobre una clase
+                                                        de grados — maquinaria Mod-2/W1
 ════════════════════ LO DEMOSTRADO LLEGA HASTA ACÁ ════════════════════════════
         (RAM) f ≥ (½+δ)log₂n — arquitectura de dicotomía  δ* = 0.025–0.030 > vara 0.0192
                                                           (conjunta prefijada CUMPLE);
@@ -90,6 +90,26 @@ todo lo de abajo sí (o está medido con criterio prefijado):
                                                           1 (no 4); WLOG q ≥ ½ PROBADO (Lema
                                                           COMP) ⟹ sólo hace falta la máquina
                                                           en q ∈ [0.500, 0.544]
+        Lema TD-C: η≠0 ⟹ sólo O(y²) clases de grados      la firma interna la fija el par
+                                                          (q, #vértices del nivel bajo).
+                                                          Medido 4–10 clases vs vara 196–256
+                                                          ⟹ el factor polylog se disuelve al
+                                                          tomar la raíz (k−w)-ésima
+        Eslabones 1 y 2 de (TD) son EL MISMO argumento     el swap dentro de la clase
+                                                          preserva los grados internos y
+                                                          voltea el signo sii χ difiere
+        ★ Lema TD-S: la caminata de swaps mata el         la caminata es SIMÉTRICA y
+        carácter — cancelación EXACTA, no una tasa        transforma σ por un escalar ⟹
+                                                          |Pσ| ≤ ρ|σ| puntual y, como P es
+                                                          doblemente estocástica,
+                                                          |Σσ| ≤ ρ^t|𝒟| ∀t ⟹ = 0 si ninguna
+                                                          clase de tipo es χ-monocromática.
+                                                          Medido: en hosts sanos el sesgo
+                                                          NO se separa del piso (razón
+                                                          0.71–1.63) = el cero predicho;
+                                                          control gemelos 1.0000, razón 10×.
+                                                          Queda UN ítem: acotar la fracción
+                                                          b de clases monocromáticas
         Conjunta re-corrida, centrada y post-fix          δ* = 0.02489 (γ=.01) / 0.03024
                                                           (γ=.005), binding t = 0.624 —
                                                           idéntica dígito por dígito. Y δ*(q)

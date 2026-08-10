@@ -1,0 +1,12 @@
+k=5, w=1, MIN_D=100, 10 plantillas/host
+
+G(m,1/2)           m=32 sin clases con |D| >= 100
+G(m,1/2)           m=36 clases=   9 |D|med=  117 | sesgo=0.0683 piso=0.0925 razon=0.87 | tasa med=0.5113 max=0.8346 G2=100.0%
+G(m,1/2)           m=40 clases=  14 |D|med=  136 | sesgo=0.1429 piso=0.0867 razon=1.63 | tasa med=0.6148 max=0.9047 G2=100.0%
+spread             m=36 clases=   1 |D|med=  161 | sesgo=0.0559 piso=0.0788 razon=0.71 | tasa med=0.4862 max=0.4862 G2=100.0%
+
+--- CONTROL (gemelos) ---
+twin               m=32 clases=   1 |D|med=  105 | sesgo=1.0000 piso=0.0976 razon=10.25 | tasa med=1.0000 max=1.0000 G2=  0.0%
+twin               m=36 clases=   6 |D|med=  124 | sesgo=1.0000 piso=0.0913 razon=10.72 | tasa med=1.0000 max=1.0000 G2= 33.3%
+
+G4 escalamiento m=36->40: dlog(sesgo)=+0.738  dlog(piso)=-0.064  razon=-11.51 NO sigue

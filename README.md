@@ -29,124 +29,64 @@ Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de est
 > | 🔬 | **Máquina de medición**: `F` exacto **certificado** (CP-SAT, infactibilidad probada), grilla de minimizadores | ✅ **100/108 certificados** (faltan 8, todos `m=48`) |
 >
 > **Estado autoritativo**: [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md).
-> **(RAM) no está probada**: falta **(TD)**, reducido a una condición constante medida con
-> margen 4–6× más dos eslabones localizados; y **(EB-Ψ)**.
+> **(RAM) no está probada**: faltan **dos enunciados**, `P1` y `(EB-cond)` — ver la línea
+> de flotación. Todo lo demás de la cadena está probado o medido con criterio prefijado.
 
 ---
 
-**La línea de flotación** (al 2026-08-09) — todo lo de arriba **no** está demostrado;
+**La línea de flotación** (al 2026-08-10) — todo lo de arriba **no** está demostrado;
 todo lo de abajo sí (o está medido con criterio prefijado):
 
 ```
-        ERDŐS #82:  f(n)/log n → ∞                        ABIERTO — pero con ruta nueva:
-                                                          umbral móvil por granularidad
+        ERDŐS #82:  f(n)/log n → ∞                        ABIERTO — ruta nueva: umbral
+                                                          móvil por granularidad
                                                           (k = ω(1) ⟹ #82; §15.4quater)
         T2 (paso de contracción, spread > 1)              ABIERTO (≈ tamaño de #82)
         T1-débil (F ≥ ω(log) en spread ≤ 1)               ABIERTO (M2-min es su caso base)
-        (TD) — el último eslabón, en forma de           cierra sii la tasa por vértice
-        dicotomía (ya no fatal)                         ≤ 0.947. Medido: agregada 0.48–0.64
-                                                        (margen 1.5×), Σ^{1/k} 1.678–1.787
-                                                        vs vara 1.947 (margen 4–6×), plano
-                                                        en k. Su NEGACIÓN pide un XOR de
-                                                        ≤ y+1 filas constante en el 95 % de
-                                                        un conjunto lineal ⟹ el boost lo
-                                                        absorbe 8× sobre t_boost.
-                                                        Falta UN enunciado: (TD-η′), el
-                                                        sesgo del carácter sobre una clase
-                                                        de grados — maquinaria Mod-2/W1
+
+        (RAM) f ≥ (½+δ)log₂n — faltan DOS enunciados:
+          · P1  transferencia a la familia compatible     el condicionamiento cuadrático
+                                                          DE ENTRADA (B1 disuelve el de
+                                                          adentro). Vía viva: expandir el
+                                                          indicador conservando el producto
+                                                          sobre u∈F ⟹ capa q/Ψ-q.
+                                                          Medido: el objeto exacto agregado
+                                                          da 0.567–0.759 vs vara 0.947, 7/7
+          · (EB-cond)  Plancherel conjunto en el árbol    el Lema EB-L² está probado para
+                                                          host fijo; la recursión lo aplica
+                                                          a poblaciones condicionadas
 ════════════════════ LO DEMOSTRADO LLEGA HASTA ACÁ ════════════════════════════
-        (RAM) f ≥ (½+δ)log₂n — arquitectura de dicotomía  δ* = 0.025–0.030 > vara 0.0192
-                                                          (conjunta prefijada CUMPLE);
-                                                          capas chicas: cake gratis;
-                                                          grandes: pivote + Lema 11 GNNW
-                                                          (local). (H̄-final) disuelta.
-        C1 (energía de (TD) vs perfil) RESUELTA           holgura m^{½} en la cadena ε; la
-                                                          energía colapsa al perfil de
-                                                          orden 2 (En-K) y el Lema C1-E
-                                                          (μ₂ ≤ 4B̂_spec/m, verificado)
-                                                          mata toda masa polinomialmente
-                                                          rara. (TD) tolera B̂ ≤ m^{1−ρ}
-        Lema RES: el residuo cierra por restricción       masa Θ(1) a escala constante ⟹
-                                                          Frieze–Kannan ⟹ bloque |W| ≥ m/K,
-                                                          K = O(1) ⟹ −O(1) bits; o A1.
-                                                          Medido 6/6, control ✓
-        Lema 11 de GNNW (uso local asimétrico)            BLINDADO contra el PDF v1: no hay
-                                                          condición sobre |X| ni sobre el
-                                                          split, sólo el producto |X||Y| y
-                                                          ℓ ≥ L₀. La asimetría es su caso
-                                                          FÁCIL. h(1) = 0.26321 ⟹ 3.79920,
-                                                          reproduce su constante exacta
-        C2 (uniformidad de |𝒲(a,b)|)                      CERRADA por biyección exacta
-                                                          (0/2341); el factor (1−x)^{y−2}
-                                                          se cancela ⟹ 1 ± 585·m^{−½}log₂m
-        Telescopio (K = 1.5) e integración                sistema de constantes SATISFACIBLE
-                                                          a q = ½: δ* = 0.0249, margen 29 %
-                                                          sobre la vara; K = 1.5 es la media
-                                                          geométrica de sus dos paredes
-        Centrado: la base de Fourier q-sesgada            μ₂ = Θ(1/m) a TODA densidad
-                                                          (medido 1.00–1.05 vs 26→103 sin
-                                                          centrar); UN parámetro density-free
-                                                          B̂_σ = ‖Σ‖²_op/m; C1-E con constante
-                                                          1 (no 4); WLOG q ≥ ½ PROBADO (Lema
-                                                          COMP) ⟹ sólo hace falta la máquina
-                                                          en q ∈ [0.500, 0.544]
-        Lema TD-C: η≠0 ⟹ sólo O(y²) clases de grados      la firma interna la fija el par
-                                                          (q, #vértices del nivel bajo).
-                                                          Medido 4–10 clases vs vara 196–256
-                                                          ⟹ el factor polylog se disuelve al
-                                                          tomar la raíz (k−w)-ésima
-        Eslabones 1 y 2 de (TD) son EL MISMO argumento     el swap dentro de la clase
-                                                          preserva los grados internos y
-                                                          voltea el signo sii χ difiere
-        ★★ Lema TD-DFT (2026-08-10): (TD) se queda sin  del Lema Π sale Σπ_u = k(q+1) −
-        objetos propios                                  (2e(F)+α+β) ⟹ la FIRMA es función
-                                                          de (q, e(F), α, β) — verificado
-                                                          0 colisiones / 25.344 cores. Los
-                                                          cuatro viven en rangos O(y) ⟹ DFT
-                                                          exacta sobre ℤ_Q⁴, Q = 2^{⌈log₂y⌉+1}
-                                                          ⟹ T = combinación de O(y⁴)
-                                                          caracteres mod-Q de combinaciones
-                                                          lineales de grados, SIN condicionar
-                                                          por clase. Precio polylog, que la
-                                                          raíz (k−w)-ésima disuelve.
-                                                          ⟹ lo único que le queda a (TD) es
-                                                          la capa mod-q (W1-q probado; Ψ-q
-                                                          con criterio fallado a y=6)
-        ★ (TD-η′) ES el β_c del Teorema Ψ (2026-08-10)   dos identidades inmediatas:
-                                                          σ(R) = (−1)^{e(R,J')} (doble
-                                                          conteo) y Ω⁻ = supp(Σ filas de J')
-                                                          sobre F₂ = el O_c de Ψ. Misma
-                                                          esperanza, mismo soporte. Explica
-                                                          las 4 muertes: la cancelación no
-                                                          es de movimientos, es de W1.
-                                                          Hueco exacto: de β_c sobre la
-                                                          familia ventana-1 (que Ψ acota) a
-                                                          β_c por clase de firma — media
-                                                          ponderada de O(y²) términos
-        ⛔ Lema TD-S REFUTADO POR VACUIDAD (2026-08-10)   J' ⊆ J₀∪{a} y J₀ ⊆ F∖{u},
-        — décima refutación interna del proyecto          mientras la clase de tipo exige
-                                                          acuerdo en toda F∖{u}: χ_{J'} es
-                                                          constante en cada clase, SIEMPRE
-                                                          (medido 1.0000, 40/40) ⟹ la
-                                                          caminata no contrae. Sobrevive la
-                                                          cancelación MEDIDA (sesgo por
-                                                          clase en el piso, razón 0.71–1.63
-                                                          vs control gemelos 10.3) y el
-                                                          Lema TD-C. El mecanismo verdadero
-                                                          está en los movimientos que
-                                                          preservan la FIRMA sin preservar
-                                                          los grados individuales (ahí
-                                                          40–86 % de las clases tienen
-                                                          ambos signos)
-        Conjunta re-corrida, centrada y post-fix          δ* = 0.02489 (γ=.01) / 0.03024
-                                                          (γ=.005), binding t = 0.624 —
-                                                          idéntica dígito por dígito. Y δ*(q)
-                                                          no decreciente ⟹ q = ½ es el peor
-                                                          caso PROBADO, ya no supuesto
-        M2-min ⟸ (TD) ⟸ energía (H_w)                     R1 exacto; (TD) medida z² ≈ 1
-        M1 (telescopio por niveles)                       sin abierto propio
-        banda rala (tricotomía: Turán / 𝓗-conteo / CLT)   probada / citada / validada
-        S1 · Lema D · T v2 · umbral de swaps · flujo      probados (+ medidos)
+        Dicotomía perfil ↔ boost, incondicional           δ* = 0.0249 (γ=.01) / 0.0302
+                                                          (γ=.005) > vara GNNW 0.0193;
+                                                          binding t = 0.624; δ*(q) no
+                                                          decreciente ⟹ q = ½ es peor caso
+                                                          PROBADO. Lema 11 de GNNW blindado
+                                                          contra el PDF v1
+        Base centrada (q-sesgada)                         μ₂ = Θ(1/m) a toda densidad; UN
+                                                          parámetro density-free B̂_σ;
+                                                          WLOG q ≥ ½ ⟹ la cuatricotomía de
+                                                          host COLAPSA (rango operativo
+                                                          q ∈ [0.500, 0.544])
+        (TD) — toda la cadena salvo P1                    TD-X, TD-F, TD-Prod, TD-C, TD-MOD
+                                                          (mod-q = combinación exacta de
+                                                          mod-2), TD-DIAD (recursión
+                                                          diádica, pérdida constante 2),
+                                                          B0 (≤ 5 clases, nº absoluto),
+                                                          B1 (e(F) queda FIJO), Teorema B
+                                                          (cota por clase, familia libre),
+                                                          G1-q (Gauss cuadrático)
+        Entrada blanda — todo salvo (EB-cond)             Lema EB-L² (Plancherel); ε₂ = la
+                                                          energía de Krawtchouk ya probada;
+                                                          schedule con margen 9.6×–543×
+                                                          sobre m^{−y/4}; barrera c<1 ✓
+        M2-min: (Q), R1-switching, S1, C2, RES, C1        C2 por biyección exacta (0/2341);
+                                                          C1-E-c con constante 1; RES cierra
+                                                          el residuo por Frieze–Kannan
+        M1 (telescopio, K = 1.5)                          sin abierto propio; sistema de
+                                                          constantes satisfacible (29 % de
+                                                          margen sobre la vara)
+        Ψ, W1, W1-q, En-K, R1, layer-cake graduado        el núcleo analítico
+        T v2 · umbral de swaps · flujo · banda rala       probados (+ medidos)
         Teorema A: f(n) ≤ 2.3316·√n                       enviado a arXiv (submit/7926821)
         piso heredado 0.5192·log₂n (GNNW) y techo 2·log₂n de toda la ruta Ramsey
 ```

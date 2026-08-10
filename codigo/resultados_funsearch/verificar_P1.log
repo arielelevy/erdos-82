@@ -1,0 +1,19 @@
+=== verificar_P1 : descomposicion L2 (media + fluctuacion).  VARA = 0.94739, k = 5, w = 1 ===
+
+  G(26,1/2)        m=26 n=23 j=3 cores= 375 pbar=0.0291 (pred 0.1172) c1=1.00 c2=1.00 | Q=5.7 (pred 5.9) | tasa exacta=0.6480 piso=0.1104 cotaL2=1.5259 | Gam/Gam*=4.85
+  G(26,1/2)        m=26 n=23 j=3 cores= 267 pbar=0.0207 (pred 0.1172) c1=1.00 c2=1.00 | Q=6.8 (pred 6.9) | tasa exacta=0.6725 piso=0.1325 cotaL2=1.5921 | Gam/Gam*=4.67
+  G(28,1/2)        m=28 n=25 j=3 cores= 501 pbar=0.0250 (pred 0.1172) c1=1.00 c2=1.00 | Q=6.2 (pred 6.3) | tasa exacta=0.6184 piso=0.1026 cotaL2=1.5615 | Gam/Gam*=5.54
+  G(28,1/2)        m=28 n=25 j=3 cores= 533 pbar=0.0355 (pred 0.1172) c1=1.00 c2=1.00 | Q=5.1 (pred 5.3) | tasa exacta=0.6306 piso=0.1031 cotaL2=1.5012 | Gam/Gam*=5.49
+  G(30,1/2)        m=30 n=27 j=2 cores=1063 pbar=0.0374 (pred 0.1172) c1=1.00 c2=1.00 | Q=5.1 (pred 5.2) | tasa exacta=0.6040 piso=0.0716 cotaL2=1.4936 | Gam/Gam*=6.16
+  G(30,1/2)        m=30 n=27 j=3 cores= 292 pbar=0.0097 (pred 0.1172) c1=1.00 c2=1.00 | Q=11.1 (pred 10.1) | tasa exacta=0.7568 piso=0.1459 cotaL2=1.7292 | Gam/Gam*=5.54
+  G(32,1/2)        m=32 n=29 j=3 cores=1304 pbar=0.0291 (pred 0.1172) c1=1.00 c2=1.00 | Q=5.8 (pred 5.9) | tasa exacta=0.5674 piso=0.0667 cotaL2=1.5429 | Gam/Gam*=6.53
+  G(32,1/2)        m=32 n=29 j=3 cores= 996 pbar=0.0228 (pred 0.1172) c1=1.00 c2=1.00 | Q=6.8 (pred 6.6) | tasa exacta=0.6373 piso=0.0788 cotaL2=1.5801 | Gam/Gam*=6.43
+  spread(30)       m=30 n=27 j=1 cores= 431 pbar=0.0156 (pred 0.1172) c1=1.00 c2=1.00 | Q=8.5 (pred 8.0) | tasa exacta=0.6542 piso=0.1155 cotaL2=1.6363 | Gam/Gam*=5.7
+  spread(30)       m=30 n=27 j=2 cores= 340 pbar=0.0120 (pred 0.1172) c1=1.00 c2=1.00 | Q=9.3 (pred 9.1) | tasa exacta=0.6755 piso=0.1387 cotaL2=1.7015 | Gam/Gam*=5.77
+  twin(28)         m=28 n=25 j=5 cores= 954 pbar=0.0469 (pred 0.1172) c1=1.00 c2=1.00 | Q=4.1 (pred 4.6) | tasa exacta=0.8726 piso=0.0605 cotaL2=1.4218 | Gam/Gam*=6.14
+  twin(28)         m=28 n=25 j=4 cores= 524 pbar=0.0320 (pred 0.1172) c1=1.00 c2=1.00 | Q=5.9 (pred 5.6) | tasa exacta=0.8692 piso=0.1098 cotaL2=1.5171 | Gam/Gam*=6.44
+  minimiz(32)F=10  m=32 n=29 j=2 cores= 232 pbar=0.0061 (pred 0.1172) c1=1.00 c2=1.00 | Q=13.5 (pred 12.8) | tasa exacta=0.7588 piso=0.1826 cotaL2=1.8350 | Gam/Gam*=6.22
+  minimiz(32)F=10  m=32 n=29 j=3 cores= 757 pbar=0.0183 (pred 0.1172) c1=1.00 c2=1.00 | Q=7.5 (pred 7.4) | tasa exacta=0.5984 piso=0.0874 cotaL2=1.6139 | Gam/Gam*=6.29
+
+P1-c  exponente empirico de Q en m:  theta = 0.442   (c/2 ~ 0.26)
+guardado: D:\Apps\Teorema\codigo\resultados_funsearch\verificar_P1.json

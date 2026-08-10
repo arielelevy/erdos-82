@@ -98,6 +98,17 @@ todo lo de abajo sí (o está medido con criterio prefijado):
         Eslabones 1 y 2 de (TD) son EL MISMO argumento     el swap dentro de la clase
                                                           preserva los grados internos y
                                                           voltea el signo sii χ difiere
+        ★ (TD-η′) ES el β_c del Teorema Ψ (2026-08-10)   dos identidades inmediatas:
+                                                          σ(R) = (−1)^{e(R,J')} (doble
+                                                          conteo) y Ω⁻ = supp(Σ filas de J')
+                                                          sobre F₂ = el O_c de Ψ. Misma
+                                                          esperanza, mismo soporte. Explica
+                                                          las 4 muertes: la cancelación no
+                                                          es de movimientos, es de W1.
+                                                          Hueco exacto: de β_c sobre la
+                                                          familia ventana-1 (que Ψ acota) a
+                                                          β_c por clase de firma — media
+                                                          ponderada de O(y²) términos
         ⛔ Lema TD-S REFUTADO POR VACUIDAD (2026-08-10)   J' ⊆ J₀∪{a} y J₀ ⊆ F∖{u},
         — décima refutación interna del proyecto          mientras la clase de tipo exige
                                                           acuerdo en toda F∖{u}: χ_{J'} es

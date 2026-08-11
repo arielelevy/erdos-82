@@ -1,0 +1,14 @@
+P1 por pares · vara t²=0.647 · E1 factor 2 · E2 P<=0.323 · E3 control · E4 escala
+
+G(m,1/2)     m=28 n=40 | E[s²]=0.0851 | P=0.0149 P1=+0.0249 | P/E[s²]= 0.18 E1 FALLA  E2 OK     | piso=0.0108 b_max=0.704 cota=0.5058 | E0 fallas=0
+G(m,1/2)     m=32 n=40 | E[s²]=0.1102 | P=0.0138 P1=+0.0237 | P/E[s²]= 0.13 E1 FALLA  E2 OK     | piso=0.0103 b_max=0.656 cota=0.4409 | E0 fallas=0
+G(m,1/2)     m=36 n=40 | E[s²]=0.1337 | P=0.0132 P1=+0.0217 | P/E[s²]= 0.10 E1 FALLA  E2 OK     | piso=0.0101 b_max=0.629 cota=0.4059 | E0 fallas=0
+spread(32)   m=32 n=40 | E[s²]=0.0960 | P=0.0170 P1=+0.0319 | P/E[s²]= 0.18 E1 FALLA  E2 OK     | piso=0.0111 b_max=0.669 cota=0.4583 | E0 fallas=0
+spread(36)   m=36 n=40 | E[s²]=0.1380 | P=0.0166 P1=+0.0306 | P/E[s²]= 0.12 E1 FALLA  E2 OK     | piso=0.0103 b_max=0.646 cota=0.4274 | E0 fallas=0
+
+--- E3 CONTROL (gemelos) ---
+twin         m=28 n=40 | E[s²]=0.4860 | P=0.2246 P1=+0.3180 | P/E[s²]= 0.46 E1 FALLA  E2 OK     | piso=0.0116 b_max=1.000 cota=1.0116 | E0 fallas=0
+twin         m=32 n=40 | E[s²]=0.6647 | P=0.2923 P1=+0.3928 | P/E[s²]= 0.44 E1 FALLA  E2 OK     | piso=0.0114 b_max=1.000 cota=1.0114 | E0 fallas=0
+
+E3: P_control/P_sano = 18.47x  E3 OK
+E4 escala: m=28:P=0.0149  m=32:P=0.0138  m=36:P=0.0132   no crece

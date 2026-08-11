@@ -131,7 +131,7 @@ def plantilla(H, rng):
     return None
 
 
-def s2_muestreado(H, a, b, c, rng, K, nsamp, ncomp_obj=900):
+def s2_muestreado(H, a, b, c, rng, K, nsamp, ncomp_obj=600):
     """s^2 = (|num|/den)^2 en el estrato dominante, por muestreo de cores."""
     m = H.m
     u0 = rng.randrange(m)
@@ -211,8 +211,10 @@ if __name__ == "__main__":
           flush=True)
     print("S1 curva (pendiente <= +0.02) - S2 separacion - S3 control - S4 piso\n",
           flush=True)
-    NPL = {3: 24, 4: 24, 5: 20, 6: 16, 7: 12}
-    NSA = {3: 40000, 4: 60000, 5: 90000, 6: 140000, 7: 220000}
+    # la fraccion compatible cae ~4.8x por unidad de k (medido: 0.0242 a k=5, 0.0050 a
+    # k=6) => el presupuesto de muestras tiene que crecer a esa tasa, no linealmente.
+    NPL = {3: 24, 4: 24, 5: 20, 6: 12, 7: 10}
+    NSA = {3: 40000, 4: 80000, 5: 200000, 6: 900000, 7: 4000000}
 
     print("--- SOBRE LA CURVA", flush=True)
     ks, rs = [], []

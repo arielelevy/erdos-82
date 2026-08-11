@@ -111,9 +111,51 @@ control `twin` da `0.32–0.65`). ⟹ el `≈ 0.03` es señal, no ruido de muest
    **`k ≈ 35`**, o sea `m ≈ 2^{73}`. La extrapolación lineal de §3 era el modelo equivocado
    (`ϱ ≤ 1` siempre).
 3. Lo que **sí** se sostiene: `ϱ_typ` sube `+0.046/k` sobre la curva y `E[s²]` no muestra
-   decaimiento exponencial ⟹ **S1 FALLA** (pedía `≤ +0.02`). Pero **S2 CUMPLE**: la
+   decaimiento exponencial ⟹ **S1 FALLA** (pedía `≤ +0.02`). Y **S2 CUMPLE en `G(m,½)`**: la
    pendiente sobre la curva (`+0.046`) es menor que a `m` fijo (`+0.057`), o sea parte de la
-   deriva era `k/log₂m` — parte, no toda.
+   deriva era `k/log₂m` — parte, no toda. ⚠ Con los otros dos hosts medidos (§5ter) **S2 se
+   cae**: vale sólo en el host sano.
+
+## 5ter. Los tres hosts sobre la curva — S2 vale sólo en `G(m,½)`
+
+Corrida completa de `verificar_TD_curva.py` en los tres hosts, mismo criterio S1–S4
+(logs `TD_curva2_{gnp,spread,twin}.log`; `m = 2^{12}…2^{20}` sobre la curva, más el barrido
+a `m = 2^{16}` fijo que es lo que separa «deriva en `k`» de «deriva en `k/log₂m`»):
+
+```
+ϱ_typ SOBRE LA CURVA      k=3     k=4     k=5     k=6     k=7   | pend. curva  pend. m fijo
+G(m,½)                   0.554   0.564   0.641   0.709   0.712  |   +0.046       +0.057
+spread                   0.557   0.673   0.716   0.758   0.787  |   +0.055       +0.043
+twin  (CONTROL)          0.774   0.876   0.877   0.927   0.920  |   +0.034       +0.022
+                                                          vara  =  0.947
+zona alta q_alta:  sanos 0 % en las 10 celdas  |  twin 8 / 29 / 20 / 42 / 20 %
+```
+
+- **S4 OK en las 15 celdas** (`E[s²] ≥ 3×` piso; `den_med ≈ 600`, piso `≈ 0.0017`), y el
+  estimador cruzado sin piso confirma con **ratio 1.00** también en `twin`
+  (`TD_cruzado_twin.log`: `0.355 / 0.652 / 0.316 / 0.531`, frac(+) 100 %) ⟹ ninguna de las
+  tres curvas es ruido de muestreo.
+- **S1 FALLA en los tres** (pendientes `+0.034…+0.055` contra `≤ +0.02`). Su segunda mitad
+  —`ϱ_typ ≤ 0.947` en todo el rango— **se cumple en los tres**, incluido el control.
+- **★ S2 FALLA en `spread` y en `twin`**: la pendiente sobre la curva es **mayor** que a `m`
+  fijo (`+0.055` vs `+0.043`; `+0.034` vs `+0.022`). En el host sano la lectura de §5bis se
+  sostiene; en los estructurados **la deriva no es un artefacto `k/log₂m`** — sube al
+  aumentar `m` junto con `k`. Con `n = 10–24` plantillas por celda las diferencias
+  (`0.012`, `0.012`) están al borde del ruido, pero **el signo es el mismo en los dos hosts
+  estructurados y el opuesto en el sano**, que es exactamente la dirección que preocupa.
+- **S3 parcial**: `twin` domina al sano en los cinco `k` (margen `0.21 → 0.31`) ⟹ el
+  mecanismo discrimina; pero **no cruza `0.947`** (máximo `0.9273` en `k=6`). Sobre la curva
+  y a `k ≤ 7` la vara no la cruza ni el peor host conocido: el rango medible no contiene
+  todavía el fenómeno que (TD) tiene que excluir.
+
+> **Lectura**: (TD) sigue cumpliendo con margen en todo lo medible, y el margen sigue sin
+> ser asintótico. Lo nuevo es que la salida barata de §5bis —«parte de la deriva era `k/m`»—
+> **es propiedad de `G(m,½)`, no del mecanismo**. Con eso, la pregunta que decide deja de ser
+> extrapolable desde estos tres hosts y pasa a ser exactamente la de
+> `busqueda_adversarial_diseno_2026-08-11.md`: la ley de escala sobre finalistas de una
+> búsqueda, no sobre hosts elegidos a mano. ⚠ Y el control `twin` marca el precio: para que
+> la búsqueda sea informativa tiene que llegar a `k ≥ 8` (`m ≥ 2^{22}`), donde el peor host
+> conocido sí cruzaría.
 
 > **Lectura calibrada**: (TD) no está refutada ni sostenida asintóticamente. Lo medido la
 > respalda con margen holgado hasta `k = 7`; lo que falta es distinguir «`E[s²]` plano» de
@@ -133,6 +175,14 @@ E[s²] no decae con k (sube) a den grande         MEDIDO    A2 FALLA
 Efecto k/m como explicación alternativa          ABIERTO   §4: 2 de 3 comparaciones lo
                                                           apoyan; el régimen real es
                                                           inaccesible (m ≈ 2^19)
+────────────────── medido SOBRE la curva operativa (§5bis, §5ter) ──────────────────
+(TD) cumple con margen 8–30× en k = 3…7          MEDIDO    S1(2ª mitad), S4, cruzado
+Estimador sin piso validado (ratio 1.00)         MEDIDO    3 hosts, frac(+) 75–100 %
+ϱ_typ deriva +0.034…+0.055 por unidad de k       MEDIDO    S1 FALLA en los tres hosts
+La deriva NO es artefacto k/log₂m                MEDIDO    S2 FALLA en spread y twin
+                                                          (OK sólo en G(m,½))
+Ni el peor host conocido cruza la vara a k ≤ 7   MEDIDO    S3 parcial: twin tope 0.927
+⟹ decidir pide k ≥ 8 (m ≥ 2^22) y búsqueda       ABIERTO   busqueda_adversarial_diseno
 ```
 
 **La foto**: el bloque no cerró nada y abrió algo. La ganancia es de dirección: hasta hoy

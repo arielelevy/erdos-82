@@ -4,3 +4,4 @@ X1 senal (>=0.5x) - X2 ruido (<=0.2x) - X3 control - X4 coherencia
   m=2^12 k=3     k=3 n=24 | E[cA*cB]=+0.3545 | E[s2]=0.3547 piso=0.0008 corr=0.3539 | ratio=+1.00 | frac(+)=100.0% | X1 SENAL
   m=2^14 k=4     k=4 n=24 | E[cA*cB]=+0.6517 | E[s2]=0.6519 piso=0.0009 corr=0.6509 | ratio=+1.00 | frac(+)=100.0% | X1 SENAL
   m=2^16 k=5     k=5 n=20 | E[cA*cB]=+0.3160 | E[s2]=0.3170 piso=0.0008 corr=0.3161 | ratio=+1.00 | frac(+)=100.0% | X1 SENAL
+  m=2^18 k=6     k=6 n=12 | E[cA*cB]=+0.5306 | E[s2]=0.5314 piso=0.0010 corr=0.5304 | ratio=+1.00 | frac(+)=100.0% | X1 SENAL

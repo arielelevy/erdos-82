@@ -686,10 +686,12 @@ Detalle operativo día a día: `MAPA.md` (§4septies para la sesión 2026-08-06/
 
 #### 15.1 Contribución pública
 
-**★ Paper enviado a arXiv (2026-08-08)**: *Sharp asymptotics for regular induced subgraphs
-of type-based random graphs* — `submit/7926821`, `math.CO` + cross-list `math.PR`, licencia
-default de arXiv, endorsement de Brendan McKay. Número público pendiente del anuncio
-(lunes 2026-08-11 ~20:00 ET). Contenido: Teorema A (`f(n) ≤ (√(2e)+o(1))√n = 2.3316…√n`,
+**★ Paper publicado en arXiv — [arXiv:2608.08169](https://arxiv.org/abs/2608.08169)**
+(enviado 2026-08-08, anunciado 2026-08-10 ~20:00 ET): *Sharp asymptotics for regular induced subgraphs
+of type-based random graphs* — `math.CO` + cross-list `math.PR`, licencia
+default de arXiv, endorsement de Brendan McKay. Anunciado en el foro
+([erdosproblems.com/82](https://www.erdosproblems.com/82), comentario del 2026-08-11 14:04).
+Contenido: Teorema A (`f(n) ≤ (√(2e)+o(1))√n = 2.3316…√n`,
 45 % de mejora sobre Dyson–McKay), Teorema B (toda la familia por tipos cumple
 `F ≥ (√(2e)−o(1))√n` c.a.s.) y Corolario C (`√(2e)` es óptima para la familia: cualquier
 mejora ulterior debe salir de las construcciones por tipos). Declaración de uso de IA en

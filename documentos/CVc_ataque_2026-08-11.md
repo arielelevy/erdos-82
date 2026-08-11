@@ -98,3 +98,55 @@ Las dos puntas del programa piden el mismo objeto.
 con control que la rompe en la dirección predicha**. No está probado. Pero a diferencia de
 la rama `J` —donde R1 mostró que la herramienta que falta (`sgn(B_J)`) no existe— acá la
 herramienta que falta es un CLT local en dimensión 2, que es maquinaria estándar.
+
+## 5. ★ El cierre: Fourier sobre las filas parte (CV-c) en dos, y la diagonal se prueba
+
+`1_F(v)` depende de `v` **sólo** por el patrón `(A_{v,u})_{u∈F}`, luego admite expansión de
+Fourier sobre `{0,1}^F`, y con `n(v) = Σ_T N̂_T χ_T(v)`, `N̂_T = Σ_{F⊇T} ĉ_{|T|}(F)`:
+
+> **Identidad (exacta).**
+> `Var_v(n) = Σ_{T,T'} N̂_T N̂_{T'} ( β_{TΔT'} − β_T β_{T'} )` , con
+> `β_T = E_v[(−1)^{|N(v)∩T|}]` = **el sesgo (H_w) de orden `|T|`**.
+>
+> **Coeficiente (exacto).** `ĉ(s) = 2^{−k}[K_q(s;k) + K_{q+1}(s;k)]` — el polinomio de
+> Krawtchouk de **grado `q`** evaluado en `s`. ⚠ Registrado: escribí primero `K_s(q)` y el
+> verificador lo cazó (`X1` falla por `1.3·10²`); con el orden correcto **`X1` da `0.00e+00`
+> exacto** para `k = 2…12` y todo `q`.
+
+**Diagonal — PROBADA.** Parseval sobre la ventana da `Σ_{s≥1} C(k,s)ĉ(s)² = h(1−h)`, y con
+`C(k,s)/C(m,s) ≤ (k/m)^s`:
+
+```
+CV²_diag  ≤  (k/m) · h(1−h)/h² · ρ̄²  ≈  ρ̄² · Θ(k^{3/2}/m)
+```
+
+⟹ la demanda `o(1/y)` con `y ≈ k` **se cumple con margen `√m/polylog`**, y lo único que se
+pide es `ρ̄ ≤ ε√m/k^{7/4}`: la no-uniformidad **`L²`** (no el máximo) del conteo de cores por
+`T`. Eso es **mucho más débil** que el `ρ = m^{o(1)}` que R2 había anotado, por dos razones
+independientes: Parseval fija `Σĉ² = h` sin necesitar ninguna cota `ℓ¹`, y en la suma sólo
+pesa `s = 1` (los `s ≥ 2` entran con `(k/m)^{s−1}`).
+
+**Medido**: `ρ_1 = 1.07–1.15` en hosts sanos (`ρ_2 = 1.31–1.56`, `ρ_3 = 2.4–3.3`, que ya no
+pesan). `CV_diag·y = 0.80–1.61` a `m ≤ 40` — arriba de 1 por tamaño finito, con la ley
+`m^{−1/2}` que a `m = 2^{20}` lo deja en `≈ 0.007`.
+
+⚠ **X4 y X5 fallan como los fijé, y las dos fallas están diagnosticadas.** X4 comparaba
+`max_s ρ_s` contra la demanda, cuando la demanda sólo aprieta en `s=1` (`ρ_3 = 3.33` no entra
+en el presupuesto). X5 pedía que el control se separara en `ρ` — **y no se separa**
+(`twin/sano = 0.59–1.53`). Esa falla es **informativa**: el daño de los gemelos **no vive en
+la diagonal**, y por eso el control no tiene por qué verse ahí. Concuerda exacto con lo que
+R2 midió por otra vía (`θ = Var/Σ N̂² = 0.56–1.11` en sanos contra **9.7–17.9** en el
+control): todo el daño está en el **off-diagonal**.
+
+**Off-diagonal — reducido, no probado.** Es `Σ_{T≠T'} N̂_T N̂_{T'}(β_{TΔT'} − β_Tβ_{T'})`, o
+sea **exactamente los sesgos `(H_w)` a orden `≤ 2k`**. Y la negación es la de siempre:
+`{χ_T}` no ortogonales sobre `U₀` ⟺ XOR-módulo ⟺ **rama boost**.
+
+> **⟹ (CV-c) queda partido en dos, con la partición probada:**
+> **(a) la parte producto se cierra sola** (Parseval + `ρ̄ ≈ 1`, margen `√m/polylog`);
+> **(b) el resto ES la dicotomía `(H_w)` a orden constante que el programa ya tiene.**
+> No hace falta CLT local en dimensión 2 —lo que dije antes de escribir la expansión—:
+> la expansión de Fourier lo reemplaza por `(H_w)`, que está construida.
+
+**Lo que falta, en una línea**: escribir la cota del off-diagonal contra la energía `(H_w)`
+—el mismo movimiento que `En-K` hace en la rama `J`— y verificar que las constantes entran.

@@ -1,0 +1,6 @@
+host=gnp modo=rapido | SIGMA^(1/k) COMPLETA sobre la curva k = 0.52*log2(m) - 3
+vara S1/S2 = 1.94739 | vara S4/S5b = 1.37701 (= vara/sqrt2, TD_leyk 4)
+G0 nucleo - G1 Lambda<=1 - G2 Krawtchouk - G3 vs TD_curva2 | S1 SIGMA - S2 resolucion - S3 tendencia - S4 ventana 2.7% - S5 RMS/media limpio - S6 CONTROL - S7 piso
+
+  m=2^12 k=3 npl=12 x=0.496 z=1 | Lam_w: 0.26 0.03 0.59 1.00
+          SIG^1/k=1.6357 (pt 1.626) [lo 1.562, hi 1.692] curva=1.6964 | 2^(1-L/k)=1.267 | S4=1.291 | Q_limpio^1/k=1.378 | Lam1=0.0255 (curva 0.0635) | noresu(w:pl/npl)={1: '4/12'} | 3s 205k draws topes=0

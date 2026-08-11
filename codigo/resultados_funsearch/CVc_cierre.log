@@ -1,0 +1,24 @@
+Cierre de (CV-c): Parseval sobre la ventana + demanda sobre rho.  X1-X5
+
+  X1 Parseval  sum_S c_S^2 = h : err_max = 0.00e+00 OK  (k=2..12, todo q)
+  gnp     m= 32 k=3 nfam=  779 | CV_diag=0.1692 (x y = 1.015) | rho_s = 1.09 1.36 2.84 | demanda rho <= 0.8
+  gnp     m= 40 k=3 nfam= 1234 | CV_diag=0.1505 (x y = 0.903) | rho_s = 1.10 1.43 3.24 | demanda rho <= 0.9
+  gnp     m= 32 k=4 nfam= 1240 | CV_diag=0.1604 (x y = 1.123) | rho_s = 1.10 1.35 2.41 | demanda rho <= 0.5
+  gnp     m= 40 k=4 nfam= 1640 | CV_diag=0.1980 (x y = 1.386) | rho_s = 1.11 1.51 2.56 | demanda rho <= 0.6
+  spread  m= 32 k=3 nfam=  608 | CV_diag=0.1676 (x y = 1.006) | rho_s = 1.11 1.43 3.33 | demanda rho <= 0.8
+  spread  m= 40 k=3 nfam= 1748 | CV_diag=0.1336 (x y = 0.802) | rho_s = 1.07 1.31 2.51 | demanda rho <= 0.9
+  spread  m= 32 k=4 nfam=  730 | CV_diag=0.2295 (x y = 1.606) | rho_s = 1.15 1.56 3.14 | demanda rho <= 0.5
+  spread  m= 40 k=4 nfam= 2532 | CV_diag=0.1818 (x y = 1.273) | rho_s = 1.11 1.40 2.64 | demanda rho <= 0.6
+  twin    m= 32 k=3 nfam= 1531 | CV_diag=0.0319 (x y = 0.191) | rho_s = 1.10 1.28 1.98 | demanda rho <= 0.8
+  twin    m= 40 k=3 nfam= 1692 | CV_diag=0.0626 (x y = 0.375) | rho_s = 1.11 1.46 2.68 | demanda rho <= 0.9
+  twin    m= 32 k=4 nfam=  439 | CV_diag=0.1953 (x y = 1.367) | rho_s = 1.14 1.79 3.80 | demanda rho <= 0.5
+  twin    m= 40 k=4 nfam=  822 | CV_diag=0.1462 (x y = 1.023) | rho_s = 1.35 2.08 4.05 | demanda rho <= 0.6
+
+RESUMEN
+  X4 uniformidad (sanos): rho_max = 3.33 FALLA (barra 3.0) | margen contra la demanda = 0.2x FALLA (barra 10x)
+  X5 control m=32 k=3: twin/sano = 0.59 FALLA
+  X5 control m=40 k=3: twin/sano = 0.83 FALLA
+  X5 control m=32 k=4: twin/sano = 1.21 FALLA
+  X5 control m=40 k=4: twin/sano = 1.53 FALLA
+
+-> resultados_funsearch/CVc_cierre.json

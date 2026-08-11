@@ -40,11 +40,15 @@ CONVENCION (identica a verificar_TD_cierre.py / verificar_TD_curva.py):
     Chat_J = sum_{F sup J0} c_J(F) ;  Ctri_J = sum_{F sup J0} |c_J(F)|
 El factor 2^{-(k+2)} se cancela en todo cociente: se trabaja con el entero
     s_tau(F) = sum_{pi} (-1)^{<J,pi>}  en {0,+-1,+-2}   (|Pi| <= 2, Lema Pi).
-Se reportan DOS denominadores, porque no son el mismo objeto:
-    ESTRICTO  nu = E[|s_tau|]      <- el de la cadena (triangular POR CORE, TD_cierre)
-    CURVA     nu' = E[|Pi(F)|]     <- el que uso verificar_TD_curva (den = sum_F n_F)
-nu' >= nu siempre, luego SIGMA_curva <= SIGMA_estricta: el protocolo viejo era OPTIMISTA.
-El primario es el ESTRICTO.
+Se reportan DOS lecturas, porque no son el mismo objeto:
+    ESTRICTA  nu = E[|s_tau|], los 4 tau   <- la de la cadena (triangular POR CORE,
+                                              TD_cierre) y la PRIMARIA de este script
+    CURVA     nu' = E[|Pi(F)|], solo tau=0 <- el protocolo de verificar_TD_curva.py
+                                              (den = sum_F n_F), extendido a todo w
+A tau fijo nu' >= nu siempre, o sea el r del protocolo viejo es una COTA INFERIOR del
+estricto: en el eslabon w=1 el protocolo viejo era optimista. Las dos SIGMA agregadas no
+son comparables termino a termino (la estricta promedia 4 tau, la curva 1): la CURVA
+esta para continuidad con lo ya publicado y para G3, no para decidir.
 
 DOS ESTIMADORES DE mu^2, como pide el protocolo del proyecto:
   (i)  CON PISO RESTADO: mu^2_est = mu_hat^2 - Var_hat(s)/n_comp  (el piso explicito).
@@ -179,6 +183,9 @@ VARA = 2.0 ** (1.0 - DELTA / C_PAR)          # 1.94739  (S1, S2)
 VARA_Q = VARA / math.sqrt(2.0)               # 1.37701  (S4, S5b)
 # E[s^2] corregido, gnp SOBRE LA CURVA (resultados_funsearch/TD_curva2_gnp.log) -> G3
 REF_S2_GNP = {3: 0.0942, 4: 0.0323, 5: 0.0285, 6: 0.0321, 7: 0.0171}
+# los otros dos hosts, para eyeballing (no llevan criterio; ver docstring de G3):
+#   spread : 0.0965 0.0927 0.0689 0.0630 0.0568
+#   twin   : 0.3581 0.4515 0.3502 0.4702 0.3676
 
 
 # --------------------------------------------------------------------------- utilidades

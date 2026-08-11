@@ -1,8 +1,8 @@
 # Certified values of `F` for type-based random graphs, and the parameter-free prediction
 
 Companion data and code for *Sharp asymptotics for regular induced subgraphs of type-based
-random graphs* (A. E. Levy, submitted to arXiv on 2026-08-08, math.CO / math.PR; number to be
-added on announcement). Everything here is **self-contained and independently
+random graphs* (A. E. Levy, [arXiv:2608.08169](https://arxiv.org/abs/2608.08169), math.CO /
+math.PR). Everything here is **self-contained and independently
 re-verifiable**: the graphs are stored explicitly, so nothing depends on reproducing a
 random-number stream.
 

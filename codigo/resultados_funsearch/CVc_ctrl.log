@@ -1,0 +1,22 @@
+  twin ncl=4 m= 24 k=3 nfam=   203 clase=  6 | CV_0=0.3169 CV_c=0.1875 | CV_c*y=1.1249 | CV_c*sqrt(m)/k=0.3061
+  twin ncl=4 m= 32 k=3 nfam=   281 clase=  8 | CV_0=0.3564 CV_c=0.2302 | CV_c*y=1.3814 | CV_c*sqrt(m)/k=0.4341
+  twin ncl=4 m= 40 k=3 nfam=  1541 clase= 10 | CV_0=0.4129 CV_c=0.3534 | CV_c*y=2.1205 | CV_c*sqrt(m)/k=0.7451
+  twin ncl=4 m= 48 k=3 nfam=  2513 clase= 12 | CV_0=0.5176 CV_c=0.1982 | CV_c*y=1.1893 | CV_c*sqrt(m)/k=0.4578
+    -> ncl=4 k=3: escala max/min = 2.43 W1-prime OK (rompe la ley = discrimina)
+  twin ncl=4 m= 24 k=4 nfam=   105 clase=  6 | CV_0=0.5193 CV_c=0.5767 | CV_c*y=4.0371 | CV_c*sqrt(m)/k=0.7063
+  twin ncl=4 m= 32 k=4 nfam=   173 clase=  8 | CV_0=0.5707 CV_c=0.2230 | CV_c*y=1.5609 | CV_c*sqrt(m)/k=0.3154
+  twin ncl=4 m= 40 k=4 nfam=   924 clase= 10 | CV_0=0.4349 CV_c=0.2058 | CV_c*y=1.4405 | CV_c*sqrt(m)/k=0.3254
+  twin ncl=4 m= 48 k=4 nfam=  1654 clase= 12 | CV_0=0.5585 CV_c=0.4406 | CV_c*y=3.0842 | CV_c*sqrt(m)/k=0.7631
+    -> ncl=4 k=4: escala max/min = 2.42 W1-prime OK (rompe la ley = discrimina)
+  twin ncl=3 m= 24 k=3 nfam=   460 clase=  8 | CV_0=0.2869 CV_c=0.0952 | CV_c*y=0.5711 | CV_c*sqrt(m)/k=0.1554
+  twin ncl=3 m= 32 k=3 nfam=  1531 clase= 10 | CV_0=0.0742 CV_c=0.1133 | CV_c*y=0.6800 | CV_c*sqrt(m)/k=0.2137
+  twin ncl=3 m= 40 k=3 nfam=  1125 clase= 13 | CV_0=0.2102 CV_c=0.1522 | CV_c*y=0.9131 | CV_c*sqrt(m)/k=0.3208
+  twin ncl=3 m= 48 k=3 nfam=  1707 clase= 16 | CV_0=0.1997 CV_c=0.1691 | CV_c*y=1.0149 | CV_c*sqrt(m)/k=0.3906
+    -> ncl=3 k=3: escala max/min = 2.51 W1-prime OK (rompe la ley = discrimina)
+  twin ncl=3 m= 24 k=4 nfam=   207 clase=  8 | CV_0=0.4373 CV_c=0.3665 | CV_c*y=2.5657 | CV_c*sqrt(m)/k=0.4489
+  twin ncl=3 m= 32 k=4 nfam=   414 clase= 10 | CV_0=0.4013 CV_c=0.1610 | CV_c*y=1.1268 | CV_c*sqrt(m)/k=0.2277
+  twin ncl=3 m= 40 k=4 nfam=   441 clase= 13 | CV_0=0.4824 CV_c=0.2655 | CV_c*y=1.8584 | CV_c*sqrt(m)/k=0.4198
+  twin ncl=3 m= 48 k=4 nfam=  2794 clase= 16 | CV_0=0.4446 CV_c=0.2470 | CV_c*y=1.7291 | CV_c*sqrt(m)/k=0.4278
+    -> ncl=3 k=4: escala max/min = 1.97 W1-prime FALLA (cumple la ley igual)
+
+-> resultados_funsearch/CVc_ctrl.json

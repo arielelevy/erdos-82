@@ -1,0 +1,49 @@
+(CV-c): CV(n_j - g(d_.)) contra la demanda o(1/y).  W0-W4 prefijados
+
+  gnp     m= 24 k=3 nfam=   195 mu=   113.9 | CV_0=0.2115 CV_c=0.1174 | CV_c*y=0.7043 | CV_c*sqrt(m)/k=0.1917
+  gnp     m= 32 k=3 nfam=   684 mu=   376.8 | CV_0=0.1678 CV_c=0.0884 | CV_c*y=0.5302 | CV_c*sqrt(m)/k=0.1666
+  gnp     m= 40 k=3 nfam=  1483 mu=   832.2 | CV_0=0.2031 CV_c=0.0638 | CV_c*y=0.3826 | CV_c*sqrt(m)/k=0.1344
+  gnp     m= 48 k=3 nfam=  2725 mu=  1535.1 | CV_0=0.1953 CV_c=0.0697 | CV_c*y=0.4183 | CV_c*sqrt(m)/k=0.1610
+    -> gnp k=3: escala max/min = 1.43 W1 OK
+  gnp     m= 24 k=4 nfam=   191 mu=   116.1 | CV_0=0.2706 CV_c=0.1091 | CV_c*y=0.7638 | CV_c*sqrt(m)/k=0.1336
+  gnp     m= 32 k=4 nfam=  1033 mu=   691.6 | CV_0=0.2486 CV_c=0.1189 | CV_c*y=0.8323 | CV_c*sqrt(m)/k=0.1682
+  gnp     m= 40 k=4 nfam=  1854 mu=   912.8 | CV_0=0.1573 CV_c=0.1134 | CV_c*y=0.7937 | CV_c*sqrt(m)/k=0.1793
+  gnp     m= 48 k=4 nfam=  5251 mu=  2706.2 | CV_0=0.1761 CV_c=0.1116 | CV_c*y=0.7812 | CV_c*sqrt(m)/k=0.1933
+    -> gnp k=4: escala max/min = 1.45 W1 OK
+  spread  m= 24 k=3 nfam=   254 mu=   154.4 | CV_0=0.1950 CV_c=0.0970 | CV_c*y=0.5819 | CV_c*sqrt(m)/k=0.1584
+  spread  m= 32 k=3 nfam=   854 mu=   585.5 | CV_0=0.1401 CV_c=0.0722 | CV_c*y=0.4330 | CV_c*sqrt(m)/k=0.1361
+  spread  m= 40 k=3 nfam=  1670 mu=   959.1 | CV_0=0.2221 CV_c=0.0849 | CV_c*y=0.5095 | CV_c*sqrt(m)/k=0.1790
+  spread  m= 48 k=3 nfam=  2987 mu=  1781.5 | CV_0=0.1808 CV_c=0.0581 | CV_c*y=0.3484 | CV_c*sqrt(m)/k=0.1341
+    -> spread k=3: escala max/min = 1.33 W1 OK
+  spread  m= 24 k=4 nfam=   220 mu=   135.1 | CV_0=0.2395 CV_c=0.1801 | CV_c*y=1.2604 | CV_c*sqrt(m)/k=0.2205
+  spread  m= 32 k=4 nfam=   763 mu=   406.6 | CV_0=0.2062 CV_c=0.1359 | CV_c*y=0.9512 | CV_c*sqrt(m)/k=0.1922
+  spread  m= 40 k=4 nfam=  2752 mu=  1677.1 | CV_0=0.1830 CV_c=0.0809 | CV_c*y=0.5662 | CV_c*sqrt(m)/k=0.1279
+  spread  m= 48 k=4 nfam=  5671 mu=  3211.3 | CV_0=0.1948 CV_c=0.1154 | CV_c*y=0.8081 | CV_c*sqrt(m)/k=0.2000
+    -> spread k=4: escala max/min = 1.72 W1 OK
+  twin    m= 24 k=3 nfam=   317 mu=   164.0 | CV_0=0.4634 CV_c=0.2025 | CV_c*y=1.2151 | CV_c*sqrt(m)/k=0.3307
+  twin    m= 32 k=3 nfam=   605 mu=   306.9 | CV_0=0.6244 CV_c=0.2391 | CV_c*y=1.4347 | CV_c*sqrt(m)/k=0.4509
+  twin    m= 40 k=3 nfam=  2215 mu=  1640.9 | CV_0=0.3441 CV_c=0.1530 | CV_c*y=0.9177 | CV_c*sqrt(m)/k=0.3224
+  twin    m= 48 k=3 nfam=   376 mu=   250.5 | CV_0=0.3891 CV_c=0.2421 | CV_c*y=1.4526 | CV_c*sqrt(m)/k=0.5591
+    -> twin k=3: escala max/min = 1.73 W1 OK
+  twin    m= 24 k=4 nfam=   538 mu=   412.5 | CV_0=0.3416 CV_c=0.1946 | CV_c*y=1.3622 | CV_c*sqrt(m)/k=0.2383
+  twin    m= 32 k=4 nfam=   382 mu=   191.5 | CV_0=0.5384 CV_c=0.3763 | CV_c*y=2.6339 | CV_c*sqrt(m)/k=0.5321
+  twin    m= 40 k=4 nfam=  2041 mu=  1246.8 | CV_0=0.3284 CV_c=0.2097 | CV_c*y=1.4682 | CV_c*sqrt(m)/k=0.3316
+  twin    m= 48 k=4 nfam=  6981 mu=  4377.2 | CV_0=0.4162 CV_c=0.1974 | CV_c*y=1.3820 | CV_c*sqrt(m)/k=0.3420
+    -> twin k=4: escala max/min = 2.23 W1 FALLA
+
+RESUMEN
+  W2 demanda k=3: max CV_c*y (sanos) = 0.7043 FALLA  (barra 0.3333)
+  W3 control k=3 m=24: twin/sano = 2.09 FALLA
+  W3 control k=3 m=32: twin/sano = 3.31 OK
+  W3 control k=3 m=40: twin/sano = 2.40 FALLA
+  W3 control k=3 m=48: twin/sano = 4.17 OK
+  W2 demanda k=4: max CV_c*y (sanos) = 1.2604 FALLA  (barra 0.3333)
+  W3 control k=4 m=24: twin/sano = 1.78 FALLA
+  W3 control k=4 m=32: twin/sano = 3.16 OK
+  W3 control k=4 m=40: twin/sano = 2.59 FALLA
+  W3 control k=4 m=48: twin/sano = 1.77 FALLA
+
+  W4 mecanismo (gnp m=32 k=3): por solapamiento r -> r=0:+608.838 r=1:+1244.591 r=2:+360.700 r=3:+89.178
+     r=1 / sum_{r>=1} = 0.735 OK
+
+-> resultados_funsearch/CVc.json

@@ -427,9 +427,16 @@ def analiza_plantilla(H, a, b, c, k, rng, cfg, chk):
     D = x * U0
     Ecomp = U0 - D
 
+    # TOPE DE DRAWS POR J0, escalado en k. La fraccion compatible cae ~4.8x por unidad
+    # de k (0.163 medida a k=3), asi que un tope CONSTANTE es 8000x el costo esperado a
+    # k=3 y una sola J0 de estrato estructuralmente incompatible cuelga la celda (visto
+    # en twin). Con mult x el costo esperado, el peor caso queda acotado y una J0 que no
+    # llega a ncomp devuelve igual sus cores (el estimador cruzado es insesgado con
+    # cualquier n); si quedan < 4, se descarta y se cuenta en 'topes'.
+    maxdraw = int(cfg["mult"] * cfg["ncomp"] * (4.8 ** (k - 3)) / 0.163)
     out_w = {}
     tot_alpha = tot_pb = tot_npi = 0
-    tot_draw = tot_comp = 0
+    tot_draw = tot_comp = topes = 0
     for w in range(0, k):
         nj = cfg["nJ0"] if w > 0 else min(8, cfg["nJ0"])
         nc = cfg["ncomp"] if w > 0 else cfg["ncomp"]
@@ -445,9 +452,11 @@ def analiza_plantilla(H, a, b, c, k, rng, cfg, chk):
             J0 = tuple(rng.sample(range(m), w)) if w else ()
             if any(u in (a, b, c) for u in J0) or len(set(J0)) != w:
                 continue
-            pk = muestrea_J0(H, a, b, c, k, z, J0, rng, nc, cfg["maxdraw"], chk)
+            pk = muestrea_J0(H, a, b, c, k, z, J0, rng, nc, maxdraw, chk)
             if pk is None:
                 continue
+            if pk["ncomp"] < nc:
+                topes += 1
             l1 = lcomb(D - pk["w_in"], z - pk["w_in"])
             l2 = lcomb(Ecomp - (w - pk["w_in"]), (k - z) - (w - pk["w_in"]))
             if l1 is None or l2 is None:
@@ -569,7 +578,8 @@ def analiza_plantilla(H, a, b, c, k, rng, cfg, chk):
                         for w in range(k + 1)},
             "se": {w: (out_w[w]["se"] if out_w[w] else None) for w in range(k + 1)},
             "med": {w: (out_w[w]["med"] if out_w[w] else None) for w in range(k + 1)},
-            "no_resueltos": noresu, "draws": tot_draw, "comp": tot_comp}
+            "no_resueltos": noresu, "draws": tot_draw, "comp": tot_comp,
+            "topes": topes, "maxdraw": maxdraw}
 
 
 # --------------------------------------------------------------------------- celda
@@ -592,7 +602,8 @@ def celda(tipo, lg, k, cfg, chk, seed):
         print(f"  m=2^{lg:<2d} k={k} SIN PLANTILLAS UTILES", flush=True)
         return None
     ag = {"m_log": lg, "k": k, "npl": len(res), "seg": dt,
-          "draws": sum(r["draws"] for r in res), "comp": sum(r["comp"] for r in res)}
+          "draws": sum(r["draws"] for r in res), "comp": sum(r["comp"] for r in res),
+          "topes": sum(r["topes"] for r in res), "maxdraw": res[0]["maxdraw"]}
     for campo in ("SIG_1k", "SIG_opt_1k", "SIG_hi_1k", "SIG_lo_1k", "SIG_cur_1k",
                   "escala_firmada", "Q_limpio", "L", "x"):
         ag[campo] = mediana([r[campo] for r in res])
@@ -636,7 +647,7 @@ def celda(tipo, lg, k, cfg, chk, seed):
           f"| Q_limpio^1/k={(ag['Q_limpio'] ** (1.0/k)) if ag['Q_limpio'] else 0:.3f} "
           f"| Lam1={lam1:.4f} (curva {lam1c:.4f}) | noresu(w:pl/npl)="
           f"{ {w: '%d/%d' % tuple(v) for w, v in ag['noresu'].items()} } "
-          f"| {dt:.0f}s {ag['draws']/1000:.0f}k draws", flush=True)
+          f"| {dt:.0f}s {ag['draws']/1000:.0f}k draws topes={ag['topes']}", flush=True)
     return ag
 
 
@@ -680,13 +691,13 @@ def _hm(s):
 
 # --------------------------------------------------------------------------- main
 CFG = {
-    "humo":   {"nJ0": 6,  "ncomp": 30,  "maxdraw": 200_000,   "nx": 1500,
+    "humo":   {"nJ0": 6,  "ncomp": 30,  "mult": 8,  "nx": 1500,
                "npl": {3: 2, 4: 2, 5: 2, 6: 2, 7: 2}},
-    "rapido": {"nJ0": 12, "ncomp": 80,  "maxdraw": 4_000_000, "nx": 4000,
+    "rapido": {"nJ0": 12, "ncomp": 80,  "mult": 12, "nx": 4000,
                "npl": {3: 12, 4: 10, 5: 8, 6: 8, 7: 6}},
-    "normal": {"nJ0": 20, "ncomp": 150, "maxdraw": 8_000_000, "nx": 4000,
+    "normal": {"nJ0": 20, "ncomp": 150, "mult": 12, "nx": 4000,
                "npl": {3: 16, 4: 12, 5: 10, 6: 8, 7: 8}},
-    "vm":     {"nJ0": 40, "ncomp": 300, "maxdraw": 30_000_000, "nx": 8000,
+    "vm":     {"nJ0": 40, "ncomp": 300, "mult": 16, "nx": 8000,
                "npl": {3: 24, 4: 20, 5: 16, 6: 12, 7: 12}},
 }
 

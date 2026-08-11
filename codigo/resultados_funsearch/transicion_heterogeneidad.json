@@ -1369,7 +1369,7 @@
   "h": 0.0,
   "muestra": 1,
   "F": 18,
-  "certificado": false,
+  "certificado": true,
   "grado_testigo": 9,
   "grafo_hex": "0xb354d32b866c473d7c1974c8483dc53cb6bd103ac754c345e27ced057b85c5ae7232e8b68ae9ee15a9c0a6e8165d6f4cb8ab399d5c32a1857bf95c1960bbaaa448689a81bd9e759cfbbc3e760618257d5b4ec044df0be286b13adea635443d41936dee5b7f1c5b61e4184308f9ad673e86fea99b9ac66f2602dc9d7bd858f2172f71b0ee7769affed6c334c13b",
   "m23": 13.21,
@@ -1377,7 +1377,7 @@
   "prediccion": 13.21,
   "F_sobre_pred": 1.363,
   "spread_grados": 15,
-  "segundos": 4311.4
+  "segundos": 32692.699999999997
  },
  {
   "m": 48,

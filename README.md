@@ -11,6 +11,11 @@ superior es `f(n) ≤ (√(2e)+o(1))·√n = 2.3316√n` — **Teorema A propio 
 arXiv enviado)**, que mejora la de Dyson–McKay (4.257, y 2.424 en su v2 anunciada).
 **Toda la dificultad está en la cota inferior.**
 
+**¿Querés entender la técnica sin entrar en el detalle?** →
+**[`LA_LOGICA_DE_RAM.md`](LA_LOGICA_DE_RAM.md)** — la lógica de (RAM) en prosa: por qué
+Ramsey topa en `2·log₂n`, por qué hay que contar cocientes en vez de conteos, y cómo una
+hipótesis se disuelve en una dicotomía.
+
 Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de este archivo.
 
 ---
@@ -23,10 +28,10 @@ Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de est
 > | 📄 | **Teorema A: `f(n) ≤ (√(2e)+o(1))·√n = 2.3316·√n`** — mejora la cota superior de Dyson–McKay (4.257; 2.424 en su v2) | ✅ **enviado a arXiv** (`submit/7926821`), endorsement de McKay |
 > | 🎯 | **`F(G)` es UNA ecuación**: `G[S]` regular ⟺ `‖S‖·Σdeg² − (Σdeg)² = 0` — Cauchy–Schwarz apretado ⟹ `F` = mayor submatriz principal con `𝟙` de autovector | ✅ **probado** + 53.580 subconjuntos, 0 fallas |
 > | 🧩 | **`F = M_{q*}` es identidad, no cota** — reformula #82 en lenguaje modular | ✅ **probado** + 34.584 grafos, 0 fallas |
-> | 🏗️ | **Arquitectura (RAM)**: dicotomía completa para `f ≥ (½+δ)log₂n` con **mecanismo no-Ramsey**, `δ* = 0.025–0.030` sobre la vara GNNW `0.0192` | 🟡 **arquitectura cerrada**, molienda con un hueco vivo (ver ⚠ abajo) |
+> | 🏗️ | **Arquitectura (RAM)**: dicotomía completa para `f ≥ (½+δ)log₂n` con **mecanismo no-Ramsey**, `δ* = 0.0249–0.0302` sobre la vara GNNW `0.0193` | 🟡 **arquitectura cerrada**; faltan **dos enunciados**: `P1` y `(EB-cond)` |
 > | 🔓 | **El umbral de movimientos es MÓVIL**: `c_k = k/log₂(1/p_k) → ∞`. La barrera «no hay constructivo arriba de `log₂m`» es del **movimiento**, no del problema — `k = ω(1)` ⟹ #82 | ✅ ley medida **45/45**, criterio prefijado |
-> | 🧰 | **7 técnicas exportables** con ancestro clásico (§15.4quater) — la mejor: *cocientes en vez de absolutos* = pro-concentración por switching, donde la literatura sólo tiene la dirección contraria | ✅ inventariadas |
-> | 🔬 | **Máquina de medición**: `F` exacto **certificado** (CP-SAT, infactibilidad probada), grilla de minimizadores | ✅ **100/108 certificados** (faltan 8, todos `m=48`) |
+> | 🧰 | **10 técnicas exportables** con ancestro clásico (§15.4quater) — la mejor: *cocientes en vez de absolutos* = pro-concentración por switching, donde la literatura sólo tiene la dirección contraria; las tres últimas son de 2026-08-10 (TD-MOD, G1-q, ancla de orden 2) | ✅ inventariadas |
+> | 🔬 | **Máquina de medición**: `F` exacto **certificado** (CP-SAT, infactibilidad probada), grilla de minimizadores | ✅ **101/108 certificados** (faltan 7, todos `m=48`; repesca sin tope en curso) |
 >
 > **Estado autoritativo**: [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md).
 > **(RAM) no está probada**: faltan **dos enunciados**, `P1` y `(EB-cond)` — ver la línea
@@ -672,7 +677,7 @@ Plan detallado y reglas de evidencia:
 
 </details>
 
-### 15. Estado y plan vigente — 2026-08-08
+### 15. Estado y plan vigente — 2026-08-10
 
 Detalle operativo día a día: `MAPA.md` (§4septies para la sesión 2026-08-06/07) y el
 "Retomar acá" de `CLAUDE.md`. Acá va sólo el estado actual.
@@ -914,14 +919,16 @@ exponencial que fija la constante `√(2e)`.
 
 #### 15.4ter La línea (RAM) — la primera cota no heredada de Ramsey (2026-08-08)
 
-**Objetivo**: `f(n) ≥ (½+δ)·log₂ n − O(1)` con `δ ∈ (0.02, 0.131)` — la primera cota
+**Objetivo**: `f(n) ≥ (½+δ)·log₂ n − O(1)` — la primera cota
 inferior de `f` cuyo **mecanismo no es Ramsey** (swaps, steering, conteo directo de
 inducidos regulares). La ventana de `δ`: superar el piso heredado `0.5192·log₂n`
-(GNNW 2024) exige `δ > 0.0192`, y el techo `c < 1/log₂3` da `δ < 0.1309`
+(GNNW 2024) exige `δ > 0.0193`. En la **v1 condicional** el techo `c < 1/log₂3` daba
+`δ < 0.1309`; en la **v2 incondicional** el techo real lo fija la dicotomía conjunta:
+`δ* = 0.0249–0.0302`
 (`documentos/piso_GNNW_2026-08-09.md`). Documento de entrada:
 `documentos/consolidacion_RAM_2026-08-08.md` (la cadena completa con cuantificadores).
 
-> **Estado al 2026-08-09 (cierre)**: la versión **incondicional** (v2) quedó con
+> **Estado al 2026-08-10**: la versión **incondicional** (v2) quedó con
 > `δ ∈ (0.02, ~0.03)` — el techo real lo fija la dicotomía conjunta, no `1/log₂3`.
 > **C1 resuelta** (`C1_energia_TD_2026-08-09.md`) y **residuo cerrado** por el Lema RES
 > (`residuo_bloques_2026-08-09.md`): no queda ningún asterisco de idea, sólo molienda.
@@ -980,7 +987,7 @@ xychart-beta
     line [2.1, 3.1, 3.6, 4.1, 4.4, 4.6, 4.9, 5.1]
 ```
 
-**El mapa, y dónde estamos** (estado al 2026-08-09):
+**El mapa, y dónde estamos** (estado al 2026-08-10):
 
 ```
                           ERDŐS #82 :  f(n)/log n → ∞
@@ -989,80 +996,80 @@ xychart-beta
             │ RUTA A — incondicional  ★ LA CAMPAÑA                  │ RUTA B — condicional
             │                                                       │
       (RAM) f ≥ (½+δ)·log₂n  →  M2-min = caso base de T1-débil      │ (H-typ) ⟹ f ≥ n^δ ⟹ #82
-      →  T1-débil + T2  =  #82   (δ ∈ (0.02, 0.131), piso GNNW)     │  ✅ N1: A_ε = √(2e/ε)
-            ▲                                                       │  ✅ N2: Teorema bootstrap
+      →  T1-débil + T2  =  #82      δ ∈ (0.02, 0.03), vara GNNW     │  ✅ N1: A_ε = √(2e/ε)
+            ▲                        0.0193; δ* = 0.0249–0.0302     │  ✅ N2: Teorema bootstrap
             │                                                       │  ⬜ N3: no-graphon [CL]
   ┌─────────┴─ LA CADENA (RAM) ─────────────────────
-  │  ✅  normalización AKS (casi-regular denso)
-  │  ✅✅ umbral de swaps + álgebra del move-set      (paridad = única degeneración)
-  │  ✅  Teorema T v2 (A1  ∨  E[Z] = Ω(y²))
-  │  ✅  Lemas P / E / E1 (clausura por conteo)      (re-derivados en frío ✅)
-  │  ✅✅ steering = b-matching                       (99–100 % medido, 2–4 pasos)
-  │  ✅  identidad del flujo (switching)             (re-derivada ✅)
-  │  ✅✅ M1: telescopio por niveles                  SIN abierto propio: cierra con
-  │                                                  subidas triviales (K < 2/(1−ν'));
-  │                                                  ley avg-baj = 0.3(t/y)²E[Z] medida
-  │                                                  universal; Z es log-normal y basta;
-  │                                                  quedan plantillas (entrada blanda,
-  │                                                  Warnke) — M1_bulk_2026-08-09
-  │  ✅  banda rala → tricotomía                     piso Turán d ≤ m/y ✅; CLT-ralo
-  │                                                  cuantificado ✅; rendija = 𝓗-conteo
-  │                                                  (MW 1991, cita del paper) validado
-  │                                                  1.014, vacía si y ≤ 7
-  │  ✅✅ M2-min (ya no es "el escalón misterioso")   reducción (Q) probada; gaussiano ⟸
-  │                                                  (TD) probado (R1 sin residuo); capas
-  │                                                  mod-q probadas; S2 y S3 DISUELTAS
-  │                                                  (meseta = (Q)·y; DFT soporte finito);
-  │                                                  (Q) medido = 1 exhaustivo
-  │  🟡  MOLIENDA FINAL   ◄── ACÁ ESTAMOS            bootstrap del régimen medio +
-  │                                                  entrada blanda + integración de
-  │                                                  constantes (~2 semanas; lista
-  │                                                  completa en teorema_RAM v2 §0.2)
+  │  ✅  normalización AKS + WLOG q ≥ ½ (Lema COMP)  ⟹ la cuatricotomía de host COLAPSA:
+  │                                                  las 3 ramas ralas quedan vacías;
+  │                                                  rango operativo q ∈ [0.500, 0.544]
+  │  ✅✅ umbral de swaps + álgebra del move-set      paridad = única degeneración; y el
+  │                                                  umbral es MÓVIL: c_k → ∞ (§15.4quater)
+  │  ✅  Teorema T v2 (A1 ∨ E[Z] = Ω(y²))
+  │  ✅  Lemas P / E / E1 (clausura por conteo)      re-derivados en frío ✅
+  │  ✅  identidad del flujo (switching)             re-derivada ✅
+  │  ✅✅ M1: telescopio por niveles                  SIN abierto propio; K = 1.5 es la
+  │                                                  media geométrica de sus dos paredes
+  │  ✅✅ dicotomía perfil ↔ boost (incondicional)    Lema 11 de GNNW blindado contra el
+  │                                                  PDF v1; δ*(q) no decreciente ⟹ q = ½
+  │                                                  es peor caso PROBADO
+  │  ✅✅ M2-min                                      (Q), R1-switching, S1, C2 (biyección
+  │                                                  exacta 0/2341), RES, C1, C1-E-c
+  │  🟡  (TD) — falta P1                             todo probado salvo la transferencia
+  │                                                  a la familia compatible ◄── ACÁ
+  │  🟡  entrada blanda — falta (EB-cond)            Lema EB-L² probado; falta el
+  │                                                  Plancherel conjunto en el árbol
+  │  ⬜  molienda + integración + manuscrito         sin ideas adentro
   └─────────────────────────────────────────────────
             ▲
-  ┌─────────┴─ R2 — LA PIEZA CENTRAL DE M2-MIN (construida el 2026-08-08) ─────
-  │  ❌  Lema S2 (supermartingala)        REFUTADO con certificado (C₅/y=4)
+  ┌─────────┴─ EL NÚCLEO ANALÍTICO (construido 2026-08-08/10) ─────
   │  ✅  Lema W1 (átomo w=1, Krawtchouk)  probado, verificado 0/560
-  │  ✅  Lema G1 (lado spread)            probado, verificado 0/9
-  │  ❌  «entre-clases ⟹ A1 ⟹ F lineal»   REFUTADO (F = 10 certificado)
-  │  ✅  Lema R1 (malas = bola de norma)  el centro de la bola es LA PARIDAD
-  │  ✅✅ Mod-2 (modulación aditiva)       test prefijado clavado (+0.90/+1.01 vs +1.00)
-  │  ✅✅ Teorema Ψ (capa mod-2)           6/6 prefijado; condicional a (H_w)
   │  ✅  W1-q (capas q > 2)               dos regímenes; (H_w,q=3) clava √(λ²ʷ+piso²)
-  │  ✅  (H_w) formalizada                = wt(A·x); fallas = XOR-gemelos en cosets
-  │  ✅  ensamblaje (cocientes v-1)       escrito; expuso la costura S1
-  │  ✅✅ Lema S1 (herencia bajo borrado)  PROBADO para todo par (Σdev² ≤ λ/κ₀,
-  │                                       λ = ‖A−p𝟙ᵀ‖², B̂_spec = λ/m); verificado
-  │                                       0/2400, margen 5–12×
-  │  ✅  Teorema H-cola COMPLETO           layer-cake de dos capas, constantes
-  │                                       explícitas ⟹ el Teorema Ψ y la capa mod-2
-  │                                       de M2-min PROBADOS condicionales a (H̄-final)
-  │  ✅✅ (Q) gaussiano ⟸ (TD) ⟸ (H_w)      R1 switching sin residuo (probado); Lema
-  │                                       TD-X exacto 0/200; (TD) medida z² ≈ 1;
-  │                                       (Q) medido = 1 exhaustivo (CQ 10/10)
-  │  ✅✅ (H̄-final) DISUELTA               ya no es hipótesis: dicotomía por capas —
-  │                                       sesgos t ≤ ¼: layer-cake gratis; t grandes:
-  │                                       pivote (½+t/2 por fila) + Lema 11 de GNNW
-  │                                       (LOCAL, citado) ⟹ hom > (½+δ)log₂m; la
-  │                                       conjunta (w,t) CUMPLE prefijado: δ* = 0.025
-  │                                       –0.030 > vara 0.0192 (binding t = 0.63);
-  │                                       escalamiento medido C_emp ≈ 3.2–3.8 ✓
+  │  ✅  Lema G1 (sesgo cuadrático)       probado, verificado 0/9
+  │  ✅  Lema G1-q (2026-08-10)           G1 a nivel mod-Q: pela un vértice ⟹ W1-q.
+  │                                       Verificado 0/23, ambos lados exactos
+  │  ✅  identidad En-K                   energía = distribución de distancias entre filas
+  │  ✅  Lema R1 (malas = bola de norma)  el centro de la bola es LA PARIDAD
+  │  ✅✅ Teorema Ψ (capa mod-2)           6/6 prefijado
+  │  ✅✅ layer-cake graduado              disuelve la hipótesis: su negación activa el boost
+  │  ✅✅ Lema S1 (herencia bajo borrado)  todo par, verificado 0/2400, margen 5–12×
+  │  ✅  Lema C1-E-c (base centrada)      μ₂ ≤ (B̂_σ−1)/(m−1), constante 1; B̂_σ density-free
+  │  ✅  Lema RES (residuo por bloques)   Frieze–Kannan + A1; medido 6/6
+  │  ✅✅ Lema TD-MOD (2026-08-10)         el sesgo mod-q es combinación EXACTA de los
+  │                                       sesgos mod-2; identidad, verificada 6e−14
+  │  ✅✅ Lema TD-DIAD (2026-08-10)        recursión diádica con ancla de orden 2: sin
+  │                                       restricción de rango en Q; pérdida constante 2
+  │  ✅  Lemas B0 / B1 / Teorema B        ≤ 5 clases (nº absoluto); e(F) queda FIJO
+  │                                       (0/5320 + 96.884 re-verificados); cota por
+  │                                       clase sobre la familia libre, con constante
+  │  ✅  Lema EB-L² (2026-08-10)          Plancherel: ε₂ = la energía de Krawtchouk
   └─────────────────────────────────────────────────────────────────
-  ✅ probado · ✅✅ probado y medido · 🟡 en curso · ⬜ abierto · ❌ refutado (y reemplazado)
+  ✅ probado · ✅✅ probado y medido · 🟡 en curso · ⬜ abierto
 ```
 
-**Lo que separa a (RAM) de teorema** (enunciado v2: `teorema_RAM_2026-08-09.md` §0;
-revisión adversarial ×3: `adversarial_RAM_2026-08-09.md`): **una costura abierta y
-la molienda**. La costura — **C1**: la demanda de energía de (TD)
-(`Σ S_J² ≤ C(m,w)·O(m)`) no está cubierta por el perfil que la conjunta negoció —
-masa sesgada entre `m^{−1}` y `m^{−0.5}` a escala constante rompe la energía sin ser
-pivotable; defensa candidata: el descarte de plantillas del ensamblaje (pesos
-`m^{−w_J}`), derivación fresca obligatoria. Después: molienda declarada (~2 semanas:
-entrada blanda **bajo el perfil** —no es host-free, `molienda` §4—, cuantificar el
-perfil sobre sub-hosts, blindar la cita del Lema 11 contra el PDF, bookkeeping,
-integración de constantes) + redacción. La ventana `δ ∈ (0.02, ~0.03)` es
-**provisoria hasta que C1 cierre**; el fallback siempre disponible: la v1
-condicional a (H̄-final) con ventana `(0.02, 0.131)`.
+**Lo que separa a (RAM) de teorema** (estado autoritativo:
+[`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md)): **dos enunciados**,
+y ninguno de mecanismo nuevo.
+
+- **P1 — la transferencia a la familia compatible.** El objeto es una suma *pesada sobre
+  la familia libre* (el peso se anula en los cores incompatibles). El Teorema B ya la
+  acota por clase sobre la familia libre; el gap es el condicionamiento cuadrático **de
+  entrada** (el de adentro lo disuelve B1, que **fija** `e(F)`). Cuatro vías registradas
+  muertas con certificado (CV, gemelos generalizados, L², expansión del indicador — ésta
+  con exponente: la tasa tiende a `8/π = 2.55` por vértice, independiente de cuán buena
+  sea la cota de Gauss). ⚠ El **enunciado es cierto y está medido**: el objeto exacto
+  agregado da `0.567–0.759` contra la vara `0.947`, 7/7, con control `twin` en 0.87 — lo
+  que falla son los métodos, no la afirmación.
+- **(EB-cond) — el Plancherel conjunto en el árbol.** El Lema EB-L² está probado para
+  host fijo y `ε₂` resultó ser la energía de Krawtchouk ya probada; la recursión lo aplica
+  a poblaciones condicionadas, y ahí falta el Plancherel conjunto. La barrera de sanidad
+  **pasó exacta**: la condición vale si y sólo si `c < 1`. ⚠ Registrado para no volver: la
+  versión **L¹** de (EB-Ψ) **es equivalente a T1** — el `Ψ = 2.00–2.06` medido está clavado
+  en ese umbral, así que bajarlo sería probar T1.
+
+Después de esos dos: molienda declarada (constante de Frieze–Kannan en RES, `masa→sesgo`,
+`ε₀ > 0.088` en el sistema, condición (A) de plantilla) + integración final de constantes
+(ya verificada satisfacible, 29 % de margen sobre la vara) + manuscrito.
 
 **La convergencia — todas las rutas vivas terminan en el mismo núcleo** (por eso R2 es
 la apuesta central; medido el 2026-08-08: los hosts duros son codegree-balanceados al
@@ -1156,7 +1163,7 @@ dicotomía, no la disponibilidad de movimientos. **Sirve para el paper**: es la 
 *outlook* que convierte (RAM) de teorema aislado en programa — publicar (RAM) junto con
 las técnicas que apuntan a T2 y a #82, que es la decisión tomada.
 
-**Las siete técnicas exportables** (cada una con ancestro clásico y alcance):
+**Las diez técnicas exportables** (cada una con ancestro clásico y alcance; T8–T10 son de 2026-08-10):
 
 | # | técnica | qué es nuevo | dónde más sirve |
 |---|---|---|---|
@@ -1167,6 +1174,9 @@ las técnicas que apuntan a T2 y a #82, que es la decisión tomada.
 | T5 | **eliminación de hipótesis por dicotomía graduada** | un condicional pasa a incondicional sin probar la hipótesis | cualquier teorema bajo hipótesis de cuasialeatoriedad |
 | T6 | Lema 11 de GNNW **local** | densidad certificada ⟹ el lema rinde más que el teorema que lo contiene | donde se invoque una cota Ramsey global con densidad local certificable |
 | T7 | **Lema C1-E** | "cuasialeatorio en nivel 2, o `O(1)` direcciones", en una línea y con constantes | sustituto barato de regularidad débil |
+| T8 | **Lema TD-MOD** (2026-08-10) | el sesgo **mod-`q` es una combinación lineal EXACTA de los sesgos mod-2** (`ĝ₁ = Σ_J(Πb)(Πa)S_J`, por `A_{uv}∈{0,1}`) — identidad, no estimación | colapsa toda la torre modular sobre la capa F₂: donde haya capas mod-`q` sobre una matriz 0/1 |
+| T9 | **Lema G1-q** (2026-08-10) | el sesgo **cuadrático** en el slice a nivel mod-`Q`: la prueba de G1 pela un vértice y cae en W1-q | cualquier conteo con fase cuadrática sobre subconjuntos de tamaño fijo |
+| T10 | **ancla de orden 2** (TD-DIAD) | una coordenada de orden exactamente 2 anula el término coherente (`a_v = 0`) y **elimina la restricción de rango en `Q`** | sumas de caracteres mixtos mod-`2^j`: elegir `Q` par no es cosmético |
 
 **Cerrado por las auditorías, no reabrir**: *matar la dinámica* (el CLT local directo es
 **falso host-free** — unión-de-cliques da `P(Φ ≤ Ky) = m^{−Θ(y)}` — y probaría demasiado:
@@ -1186,13 +1196,33 @@ dejan la unión en el borde: la escala log **encarece**, no abarata).
 
 #### 15.6 Ramas cerradas — no volver a abrirlas
 
-Ruta del cruce modular (techo `ρ ≈ 1`) · Fourier L1 sobre `Z₄` · lift de Gallai en coset ·
-rama FK / núcleo fijo · maximizar `M_q` como densidad · minimizar `F` a `n ≤ 22` ·
-Weisfeiler–Leman · método del círculo · Chevalley–Warning directo · entrelazado espectral ·
-transplante KSSS · `log` de Caro–Yuster · extensión por un vértice para `N_{≥k}`
-(imposible por densidad de cláusulas; publicado) · `(H)` y `F ≥ ⌊m/2⌋` y
-(H′)-piso (refutadas con certificado) · simplex recortado y flujo espectral (Rama 9b/9c,
-6/6 negativo) · SAT puro con totalizers · las 13 herramientas clásicas del catálogo.
+**De antes**: ruta del cruce modular (techo `ρ ≈ 1`) · Fourier L1 sobre `Z₄` · lift de
+Gallai en coset · rama FK / núcleo fijo · maximizar `M_q` como densidad · minimizar `F` a
+`n ≤ 22` · Weisfeiler–Leman · método del círculo · Chevalley–Warning directo · entrelazado
+espectral · transplante KSSS · `log` de Caro–Yuster · extensión por un vértice para
+`N_{≥k}` · `(H)`, `F ≥ ⌊m/2⌋` y (H′)-piso (refutadas con certificado) · simplex recortado
+y flujo espectral · SAT puro con totalizers · las 13 herramientas clásicas del catálogo ·
+steering como *trayectoria* (reemplazado por switching estático).
+
+**De la campaña (RAM), con certificado**:
+
+| rama muerta | cómo murió |
+|---|---|
+| Lema S2 (supermartingala) | contraejemplo `C₅`, `y=4`; falso en 85–90 % de los grafos chicos |
+| «entre-clases ⟹ A1 ⟹ F lineal» | `F = 10` certificado |
+| CLT local directo sobre `N_y` | **falso host-free** (unión-de-cliques: `m^{−Θ(y)}`); y probaría `f = Ω(n^{2/3})` |
+| Halász / inverse-LO para C1 | dirección invertida (`sup` vs `inf`) y frontera `Q ≥ 0` |
+| KSSS a escala log | su Thm 1.5 pide `\|U\|` **lineal**; y `m^c` frecuencias dejan la unión en el borde |
+| ruta CV para (TD) | `n_j(v)` depende del grado exponencialmente en `y` |
+| gemelos generalizados (I2/I3) | el estrato dominante `s=w` da `\|K_w(d;w)\| = 1` |
+| Parseval / C-S sobre cores | el espectro es plano: la triangular ya era ajustada |
+| Lema TD-S (caminata de swaps) | **vacuo**: `χ_{J'}` es constante en cada clase de tipo, 40/40 |
+| salida (b) (no-cancelación entre clases) | refutada con certificado exacto (numerador 0, denominador 16) |
+| L² para P1 | déficit `m^{0.30}`; y la energía no ayuda (`‖σ‖₂² = \|familia\|` exacto) |
+| expansión del indicador para P1 | la tasa tiende a `8/π = 2.55` por vértice, sea cual sea la cota de Gauss |
+| identidad de dígitos para mod-`2^s` | contraejemplo con brecha **polinomial** (razón ×2.03 al duplicar `m`) |
+| CRT con primos impares | `Q` debe ser **par** para absorber el ancla |
+| (EB-Ψ) en versión L¹ | **es equivalente a T1** — no es una ruta, es el problema |
 
 ## Estructura del repositorio
 

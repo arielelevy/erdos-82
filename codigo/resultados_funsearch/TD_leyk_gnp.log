@@ -1,0 +1,16 @@
+host=gnp m=2^14 | identidad k-2L, ley 1/k, primer momento
+L0 identidad (0 fallas) - L1 primer momento - L2 ley 1/k - L3 control - L4 numerador
+
+  k=3 n= 10 den=  5514 | s_prom=0.2569 s_pred=0.2569 err=0.0e+00 | s*k=0.771 | num=0.771 E[a]=1.287 E[pb]=0.401 | s_fijo=0.2833 (s_fijo*k=0.850) | L0 OK
+  k=4 n= 10 den=  4136 | s_prom=0.1934 s_pred=0.1934 err=1.4e-16 | s*k=0.774 | num=0.774 E[a]=1.851 E[pb]=0.464 | s_fijo=0.2307 (s_fijo*k=0.923) | L0 OK
+  k=5 n=  8 den=  3278 | s_prom=0.1137 s_pred=0.1137 err=2.4e-16 | s*k=0.569 | num=0.569 E[a]=2.189 E[pb]=0.405 | s_fijo=0.1794 (s_fijo*k=0.897) | L0 OK
+  k=6 n=  8 den=  2527 | s_prom=0.0633 s_pred=0.0633 err=4.4e-16 | s*k=0.380 | num=0.380 E[a]=2.592 E[pb]=0.402 | s_fijo=0.1587 (s_fijo*k=0.952) | L0 OK
+  k=7 n=  6 den=  1786 | s_prom=0.0358 s_pred=0.0358 err=1.5e-15 | s*k=0.251 | num=0.251 E[a]=3.124 E[pb]=0.498 | s_fijo=0.1859 (s_fijo*k=1.301) | L0 OK
+
+RESUMEN gnp m=2^14
+  L0 identidad k-2L        : OK (0 fallas)
+  L1 primer momento        : err_max=1.55e-15 OK
+  L2 ley 1/k (s*k const)   : 0.77 0.77 0.57 0.38 0.25 | max/min=3.08 FALLA
+  L4 numerador Theta(1)    : max=0.77 OK
+
+-> resultados_funsearch/TD_leyk_gnp_m14.json

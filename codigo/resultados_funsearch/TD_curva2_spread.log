@@ -1,0 +1,8 @@
+host=spread | curva operativa k = 0.52*log2(m) - 3 | vara rho <= 0.947
+S1 curva (pendiente <= +0.02) - S2 separacion - S3 control - S4 piso
+
+--- SOBRE LA CURVA
+  m=2^12 (curva)         k=3 n=24 den_med=  688 | E[s2]=0.0980 piso=0.0015 corr=0.0965 | rho=0.5574 OK    | q_alta= 0.0% | S4 OK
+  m=2^14 (curva)         k=4 n=24 den_med=  605 | E[s2]=0.0945 piso=0.0018 corr=0.0927 | rho=0.6728 OK    | q_alta= 0.0% | S4 OK
+  m=2^16 (curva)         k=5 n=20 den_med=  605 | E[s2]=0.0706 piso=0.0017 corr=0.0689 | rho=0.7158 OK    | q_alta= 0.0% | S4 OK
+  m=2^18 (curva)         k=6 n=12 den_med=  439 | E[s2]=0.0652 piso=0.0023 corr=0.0630 | rho=0.7584 OK    | q_alta= 0.0% | S4 OK

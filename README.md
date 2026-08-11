@@ -8,7 +8,8 @@ heredada de Ramsey vía `F ≥ max(ω,α)`: hoy `f(n) ≥ (0.5192−o(1))·log�
 CGMS, Annals 2026). Y esa ruta tiene **techo estructural** `(2+o(1))·log₂n` (Erdős 1947):
 ni una cota de Ramsey perfecta resuelve #82 — hace falta un mecanismo no-Ramsey. La
 superior es `f(n) ≤ (√(2e)+o(1))·√n = 2.3316√n` — **Teorema A propio (Levy 2026,
-arXiv enviado)**, que mejora la de Dyson–McKay (4.257, y 2.424 en su v2 anunciada).
+[arXiv:2608.08169](https://arxiv.org/abs/2608.08169))**, que mejora la de Dyson–McKay
+(4.257, y 2.424 en su v2 anunciada).
 **Toda la dificultad está en la cota inferior.**
 
 **¿Querés entender la técnica sin entrar en el detalle?** →
@@ -25,21 +26,30 @@ Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de est
 >
 > | | logro | estado |
 > |:--:|---|---|
-> | 📄 | **Teorema A: `f(n) ≤ (√(2e)+o(1))·√n = 2.3316·√n`** — mejora la cota superior de Dyson–McKay (4.257; 2.424 en su v2) | ✅ **enviado a arXiv** (`submit/7926821`), endorsement de McKay |
+> | 📄 | **Teorema A: `f(n) ≤ (√(2e)+o(1))·√n = 2.3316·√n`** — mejora la cota superior de Dyson–McKay (4.257; 2.424 en su v2) | ✅ **publicado**: [arXiv:2608.08169](https://arxiv.org/abs/2608.08169) (anunciado 2026-08-10), endorsement de McKay, anunciado en el foro |
 > | 🎯 | **`F(G)` es UNA ecuación**: `G[S]` regular ⟺ `‖S‖·Σdeg² − (Σdeg)² = 0` — Cauchy–Schwarz apretado ⟹ `F` = mayor submatriz principal con `𝟙` de autovector | ✅ **probado** + 53.580 subconjuntos, 0 fallas |
 > | 🧩 | **`F = M_{q*}` es identidad, no cota** — reformula #82 en lenguaje modular | ✅ **probado** + 34.584 grafos, 0 fallas |
-> | 🏗️ | **Arquitectura (RAM)**: dicotomía completa para `f ≥ (½+δ)log₂n` con **mecanismo no-Ramsey**, `δ* = 0.0249–0.0302` sobre la vara GNNW `0.0193` | 🟡 **arquitectura cerrada**; faltan **dos enunciados**: `P1` y `(EB-cond)` |
+> | 🏗️ | **Arquitectura (RAM)**: dicotomía completa para `f ≥ (½+δ)log₂n` con **mecanismo no-Ramsey**, `δ* = 0.0249–0.0302` sobre la vara GNNW `0.0193` | 🟠 **arquitectura cerrada, pero el margen de (TD) NO está establecido** (2026-08-11): `E[s²] = Λ₁` no decae con `k` sobre la curva operativa — ver abajo |
 > | 🔓 | **El umbral de movimientos es MÓVIL**: `c_k = k/log₂(1/p_k) → ∞`. La barrera «no hay constructivo arriba de `log₂m`» es del **movimiento**, no del problema — `k = ω(1)` ⟹ #82 | ✅ ley medida **45/45**, criterio prefijado |
 > | 🧰 | **10 técnicas exportables** con ancestro clásico (§15.4quater) — la mejor: *cocientes en vez de absolutos* = pro-concentración por switching, donde la literatura sólo tiene la dirección contraria; las tres últimas son de 2026-08-10 (TD-MOD, G1-q, ancla de orden 2) | ✅ inventariadas |
-> | 🔬 | **Máquina de medición**: `F` exacto **certificado** (CP-SAT, infactibilidad probada), grilla de minimizadores | ✅ **101/108 certificados** (faltan 7, todos `m=48`; repesca sin tope en curso) |
+> | 🔬 | **Máquina de medición**: `F` exacto **certificado** (CP-SAT, infactibilidad probada), grilla de minimizadores | ✅ **104/108 certificados** (faltan 4, todos `m=48`; corriendo en paralelo por sidecar) |
 >
 > **Estado autoritativo**: [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md).
-> **(RAM) no está probada**: faltan **dos enunciados**, `P1` y `(EB-cond)` — ver la línea
-> de flotación. Todo lo demás de la cadena está probado o medido con criterio prefijado.
+> **(RAM) no está probada.** ⚠ Y el **2026-08-11** se midió por primera vez (TD) **en su
+> régimen**: `E[s²]`, la cantidad que P1 mide, **es `Λ₁`** — la que cierra (TD),
+> `Σ^{1/k} ≈ 1 + ϱ_typ` — y se midió **sobre la curva operativa** `k = c·log₂m − 3` con
+> `m = 2^12…2^20` (muestreo + host perezoso por hash; medias cruzadas confirman señal, no
+> ruido, ratio 1.00). Resultado en dos partes: **(TD) se cumple con margen 8–30× en todos
+> los `k` medibles** (`E[s²] = 0.094 → 0.017` contra vara `0.804 → 0.520`, `k = 3…7`), pero
+> `E[s²]` **no decae exponencialmente** y `ϱ_typ` sube `+0.046/k` (`0.554 → 0.712`) contra
+> la vara `0.947`: si la planitud persiste, el cruce cae en `k ≈ 35`, o sea `m ≈ 2^73`.
+> ⟹ **el «margen 4–6×» que este README citaba era una foto a `k = 5–8`**, y el margen
+> asintótico sigue sin establecerse. Detalle:
+> [`documentos/TD_lambda_deriva_2026-08-11.md`](documentos/TD_lambda_deriva_2026-08-11.md).
 
 ---
 
-**La línea de flotación** (al 2026-08-10) — todo lo de arriba **no** está demostrado;
+**La línea de flotación** (al 2026-08-11) — todo lo de arriba **no** está demostrado;
 todo lo de abajo sí (o está medido con criterio prefijado):
 
 ```
@@ -50,15 +60,28 @@ todo lo de abajo sí (o está medido con criterio prefijado):
         T1-débil (F ≥ ω(log) en spread ≤ 1)               ABIERTO (M2-min es su caso base)
 
         (RAM) f ≥ (½+δ)log₂n — faltan DOS enunciados:
-          · P1-frac  cota sobre el PROMEDIO              la cadena nunca pidió el máximo: los
-                                                          términos son ≥ 0 y hace falta cota
-                                                          INFERIOR ⟹ basta una fracción
-                                                          m^{−o(1)} de plantillas. Markov lo
-                                                          deduce de E[s²] ≤ κ₁ < 0.646, que
-                                                          es una ENERGÍA (En-K, C1-E-c).
-                                                          Medido: 99.2–100 % de plantillas
-                                                          pasan; E[s²] = 0.081–0.134,
-                                                          margen 5×; control en 49–58 %
+          · P1-frac ⟹ E[s²], y E[s²] = Λ₁               ⚠ 2026-08-11: E[s²] no es una
+                                                          reducción codiciosa de P1 — ES la
+                                                          cantidad que cierra (TD)
+                                                          (Σ^{1/k} ≈ 1 + ϱ_typ, control de
+                                                          consistencia ✓). Medida SOBRE la
+                                                          curva operativa k = c·log₂m − 3,
+                                                          m = 2^12…2^20 (muestreo + host
+                                                          perezoso por hash; medias cruzadas
+                                                          ⟹ señal real, ratio 1.00):
+                                                            E[s²] 0.094 0.032 0.029 0.032 0.017
+                                                            vara  0.804 0.721 0.647 0.580 0.520
+                                                            ϱ_typ 0.554 0.564 0.641 0.709 0.712
+                                                          ⟹ CUMPLE con margen 8–30× en todo
+                                                          k medible, pero E[s²] NO decae
+                                                          exponencialmente y ϱ_typ sube
+                                                          +0.046/k contra la vara 0.947:
+                                                          si la planitud persiste el cruce
+                                                          cae en k ≈ 35 (m ≈ 2^73). El
+                                                          «margen 5×» que figuraba acá era la
+                                                          vara floja de k = 5. Toca el
+                                                          eslabón 1 de (TD): casi-regularidad
+                                                          interna ⊥ paridad
           · (EB-cond)  Plancherel conjunto en el árbol    el Lema EB-L² está probado para
                                                           host fijo; la recursión lo aplica
                                                           a poblaciones condicionadas

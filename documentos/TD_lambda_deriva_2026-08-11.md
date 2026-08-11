@@ -80,6 +80,46 @@ otro régimen. Ninguna medición accesible toca el régimen operativo; lo único
 hacer es **medir la superficie `E[s²](k,m)` y extrapolar a lo largo de la curva operativa**
 `m = 2^{(k+3)/c}`.
 
+## 5bis. ★ MEDIDO SOBRE LA CURVA — y corrige dos de las tres lecturas de §3–§4
+
+Dos cambios de método hacen alcanzable lo que §4 daba por inaccesible
+(`codigo/verificar_TD_curva.py`): **muestreo** de cores (desaparece el `C(m−4,k−1)` que
+topaba `m ≈ 40`) y **host perezoso por hash** (`A[u][v] = mix(seed,u,v)&1`: memoria `O(1)`,
+consulta `O(1)`, `m = 2^{20}` cuesta lo mismo que `m = 40`). Con eso la curva operativa
+`k = 0.52·log₂m − 3` cae **exactamente** en `k = 3…7` para `m = 2^{12}…2^{20}`, o sea se
+mide **sobre** la curva en vez de extrapolar hacia ella.
+
+```
+G(m,½) SOBRE LA CURVA    k=3     k=4     k=5     k=6     k=7      (m = 2^12 … 2^20)
+E[s²] (piso restado)    0.094   0.032   0.029   0.032   0.017
+vara 0.947^{2(k−1)}     0.804   0.721   0.647   0.580   0.520   ⟹ margen 8× – 30×
+ϱ_typ                   0.554   0.564   0.641   0.709   0.712   (vara 0.947)
+E[cA·cB] (medias cruz.) 0.047   0.046   0.038   0.040     —     ratio 1.00 vs E[s²]
+```
+
+**El estimador está validado** (`codigo/verificar_TD_cruzado.py`): partiendo la muestra en
+dos mitades independientes, el producto **con signo** `E[cA·cB]` estima `s²` **sin piso**, y
+reproduce el valor corregido con **ratio 1.00** en `k = 3,4,5,6` (frac(+) = 75–100 %; el
+control `twin` da `0.32–0.65`). ⟹ el `≈ 0.03` es señal, no ruido de muestreo.
+
+**Tres correcciones a §3–§4:**
+
+1. **(TD) CUMPLE con margen 8–30× en todo `k` medible sobre la curva.** No hay refutación en
+   ningún régimen accesible. La alarma de §3 valía para la *extrapolación*, no para lo
+   medido.
+2. **El cruce no está en `k ≈ 9` ni en `k ≈ 23`**: con `E[s²]` plano en `≈ 0.025` cae en
+   **`k ≈ 35`**, o sea `m ≈ 2^{73}`. La extrapolación lineal de §3 era el modelo equivocado
+   (`ϱ ≤ 1` siempre).
+3. Lo que **sí** se sostiene: `ϱ_typ` sube `+0.046/k` sobre la curva y `E[s²]` no muestra
+   decaimiento exponencial ⟹ **S1 FALLA** (pedía `≤ +0.02`). Pero **S2 CUMPLE**: la
+   pendiente sobre la curva (`+0.046`) es menor que a `m` fijo (`+0.057`), o sea parte de la
+   deriva era `k/log₂m` — parte, no toda.
+
+> **Lectura calibrada**: (TD) no está refutada ni sostenida asintóticamente. Lo medido la
+> respalda con margen holgado hasta `k = 7`; lo que falta es distinguir «`E[s²]` plano» de
+> «`E[s²]` decayendo lento», y el ruido a `n = 10–24` plantillas por celda no alcanza. Ése
+> es exactamente el trabajo de la VM: la misma curva con 200 plantillas por celda.
+
 ## 5. Estado de este bloque
 
 ```

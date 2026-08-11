@@ -1,0 +1,8 @@
+host=gnp | curva operativa k = 0.52*log2(m) - 3 | vara rho <= 0.947
+S1 curva (pendiente <= +0.02) - S2 separacion - S3 control - S4 piso
+
+--- SOBRE LA CURVA
+  m=2^12 (curva)         k=3 n=24 den_med=  953 | E[s2]=0.1040 piso=0.0010 corr=0.1030 | rho=0.5665 OK    | q_alta= 0.0% | S4 OK
+  m=2^14 (curva)         k=4 n=24 den_med=  676 | E[s2]=0.0476 piso=0.0016 corr=0.0459 | rho=0.5985 OK    | q_alta= 0.0% | S4 OK
+  m=2^16 (curva)         k=5 n=20 den_med=  820 | E[s2]=0.0416 piso=0.0013 corr=0.0403 | rho=0.6694 OK    | q_alta= 0.0% | S4 OK
+  m=2^18 (curva)         k=6 n=0 insuficiente

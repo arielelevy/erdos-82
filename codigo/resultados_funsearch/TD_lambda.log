@@ -1,0 +1,22 @@
+﻿A1 artefacto (q cae 3x con den>=300) - A2 decaimiento en k - A3 corr<0 - A4 control
+
+--- G(36,1/2)
+  G(36,1/2)   k=4 n= 60 den_med=   67 | E[s2]=0.1571 q_alta=  1.7% || den>=300: n=  0 E[s2]=nan q=  nan% | corr(log den,s2)=-0.227
+  G(36,1/2)   k=5 n= 40 den_med=  312 | E[s2]=0.0754 q_alta=  0.0% || den>=300: n= 20 E[s2]=0.0629 q=  0.0% | corr(log den,s2)=-0.087
+  G(36,1/2)   k=6 n= 24 den_med=  235 | E[s2]=0.1218 q_alta=  0.0% || den>=300: n=  6 E[s2]=0.0654 q=  0.0% | corr(log den,s2)=-0.153
+  G(36,1/2)   k=7 n= 12 den_med=  659 | E[s2]=0.1130 q_alta=  0.0% || den>=300: n= 11 E[s2]=0.1208 q=  0.0% | corr(log den,s2)=-0.206
+--- G(40,1/2)
+  G(40,1/2)   k=4 n= 60 den_med=   74 | E[s2]=0.1424 q_alta=  1.7% || den>=300: n=  0 E[s2]=nan q=  nan% | corr(log den,s2)=-0.249
+  G(40,1/2)   k=5 n= 40 den_med=  596 | E[s2]=0.0542 q_alta=  0.0% || den>=300: n= 38 E[s2]=0.0548 q=  0.0% | corr(log den,s2)=-0.307
+  G(40,1/2)   k=6 n= 24 den_med=  546 | E[s2]=0.0832 q_alta=  0.0% || den>=300: n= 20 E[s2]=0.0803 q=  0.0% | corr(log den,s2)=-0.418
+  G(40,1/2)   k=7 n= 12 den_med= 1608 | E[s2]=0.0933 q_alta=  0.0% || den>=300: n= 12 E[s2]=0.0933 q=  0.0% | corr(log den,s2)=-0.608
+--- spread(36)
+  spread(36)  k=4 n= 60 den_med=   50 | E[s2]=0.1574 q_alta=  1.7% || den>=300: n=  0 E[s2]=nan q=  nan% | corr(log den,s2)=-0.157
+  spread(36)  k=5 n= 40 den_med=  171 | E[s2]=0.1794 q_alta=  5.0% || den>=300: n=  5 E[s2]=0.0723 q=  0.0% | corr(log den,s2)=-0.528
+  spread(36)  k=6 n= 24 den_med=  112 | E[s2]=0.1527 q_alta=  8.3% || den>=300: n=  0 E[s2]=nan q=  nan% | corr(log den,s2)=-0.471
+  spread(36)  k=7 n= 12 den_med=  169 | E[s2]=0.1685 q_alta=  8.3% || den>=300: n=  1 E[s2]=0.0006 q=  0.0% | corr(log den,s2)=-0.001
+--- A4 CONTROL (gemelos)
+  twin(36)    k=4 n= 60 den_med=   65 | E[s2]=0.5993 q_alta= 48.3% || den>=300: n=  2 E[s2]=0.0577 q=  0.0% | corr(log den,s2)=-0.249
+  twin(36)    k=5 n= 40 den_med=  184 | E[s2]=0.6060 q_alta= 55.0% || den>=300: n= 13 E[s2]=0.5201 q= 53.8% | corr(log den,s2)=-0.342
+  twin(36)    k=6 n= 24 den_med=   94 | E[s2]=0.8116 q_alta= 79.2% || den>=300: n=  1 E[s2]=1.0000 q=100.0% | corr(log den,s2)=-0.220
+  twin(36)    k=7 n= 12 den_med=  242 | E[s2]=0.6326 q_alta= 66.7% || den>=300: n=  5 E[s2]=0.6287 q= 60.0% | corr(log den,s2)=-0.181

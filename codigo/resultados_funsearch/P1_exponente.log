@@ -1,0 +1,40 @@
+﻿K1 nivel r<=0.947 - K2 deriva a k=30 - K3 control - K4 escala en m
+
+--- G(28,1/2)
+  G(28,1/2)   m=28 k=3 n= 13 | E[s2]=0.0701 vara=0.8043 | r=0.5146 OK 
+  G(28,1/2)   m=28 k=4 n= 40 | E[s2]=0.0995 vara=0.7213 | r=0.6807 OK 
+  G(28,1/2)   m=28 k=5 n= 30 | E[s2]=0.0716 vara=0.6468 | r=0.7192 OK 
+  G(28,1/2)   m=28 k=6 n= 16 | E[s2]=0.1365 vara=0.5801 | r=0.8194 OK 
+  G(28,1/2)   m=28 k=7 n=  8 | E[s2]=0.0863 vara=0.5202 | r=0.8153 OK 
+  G(28,1/2)   m=28 k=8 n=5 insuficiente
+  >> G(28,1/2): pendiente=+0.0740/k  r(30)=2.5606  K2 FALLA
+
+--- G(32,1/2)
+  G(32,1/2)   m=32 k=3 n= 40 | E[s2]=0.1710 vara=0.8043 | r=0.6431 OK 
+  G(32,1/2)   m=32 k=4 n= 40 | E[s2]=0.1890 vara=0.7213 | r=0.7576 OK 
+  G(32,1/2)   m=32 k=5 n= 30 | E[s2]=0.1504 vara=0.6468 | r=0.7891 OK 
+  G(32,1/2)   m=32 k=6 n= 16 | E[s2]=0.0476 vara=0.5801 | r=0.7375 OK 
+  G(32,1/2)   m=32 k=7 n=  8 | E[s2]=0.0994 vara=0.5202 | r=0.8250 OK 
+  >> G(32,1/2): pendiente=+0.0344/k  r(30)=1.6101  K2 FALLA
+
+--- spread(32)
+  spread(32)  m=32 k=3 n= 40 | E[s2]=0.1297 vara=0.8043 | r=0.6001 OK 
+  spread(32)  m=32 k=4 n= 40 | E[s2]=0.0984 vara=0.7213 | r=0.6794 OK 
+  spread(32)  m=32 k=5 n= 30 | E[s2]=0.1287 vara=0.6468 | r=0.7739 OK 
+  spread(32)  m=32 k=6 n= 16 | E[s2]=0.0867 vara=0.5801 | r=0.7831 OK 
+  spread(32)  m=32 k=7 n=  8 | E[s2]=0.2341 vara=0.5202 | r=0.8860 OK 
+  >> spread(32): pendiente=+0.0676/k  r(30)=2.4333  K2 FALLA
+
+--- K3 CONTROL (gemelos)
+  twin(28)    m=28 k=3 n= 40 | E[s2]=0.2530 vara=0.8043 | r=0.7092 OK 
+  twin(28)    m=28 k=4 n= 40 | E[s2]=0.4656 vara=0.7213 | r=0.8804 OK 
+  twin(28)    m=28 k=5 n= 30 | E[s2]=0.6404 vara=0.6468 | r=0.9458 OK 
+  twin(28)    m=28 k=6 n= 16 | E[s2]=0.6227 vara=0.5801 | r=0.9537 SOBRE
+  twin(28)    m=28 k=7 n=  8 | E[s2]=0.7160 vara=0.5202 | r=0.9725 SOBRE
+  twin(28)    m=28 k=8 n=5 insuficiente
+  >> twin(28): pendiente=+0.0600/k  r(30)=2.3924
+
+RESUMEN
+  G(28,1/2)   pendiente=+0.0740  r(30)=2.5606  K2 FALLA
+  G(32,1/2)   pendiente=+0.0344  r(30)=1.6101  K2 FALLA
+  spread(32)  pendiente=+0.0676  r(30)=2.4333  K2 FALLA

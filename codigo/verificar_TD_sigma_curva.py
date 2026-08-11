@@ -92,6 +92,11 @@ LA MEDICION (lo que se quiere saber)
      curva (m = 2^12..2^20 <-> k = 3..7), en gnp y en spread.
      La barra NO es elegida: 1.94739 = 2^{1-delta/c} con c = 0.52, delta = 0.02 sale de
      la cadena (TD_cierre 3.1). Es LA condicion de cierre.
+     VEREDICTO EN TRES ESTADOS, para no producir el octavo falso negativo del proyecto:
+     el SIGMA de S1 reemplaza por el trivial sqrt(Lambda)=1 toda celda que falle S7, asi
+     que si S1 se pasa de la vara se mira SIGMA_pt (estimador puntual en todo w, sin
+     reemplazo): SIGMA_pt <= VARA => NO RESUELTO (falta presupuesto, no violacion);
+     SIGMA_pt > VARA => FALLA de verdad.
 
  S2  RESOLUCION (anti-falso-POSITIVO). SIGMA_hi^{1/k} <= VARA, con
      SIGMA_hi = sum_w C(k,w) * min(1, sqrt(Lambda_w^cruzado) + 2*SE_w),
@@ -152,7 +157,10 @@ Uso:
       --rapido  presupuesto /4 (una noche local).
       (default) presupuesto nominal.
       --vm      presupuesto x8 (VM 80 cores, una celda por core).
-    Salida: resultados_funsearch/TD_sigma_curva_{host}[_{modo}].json
+      --celda=N corre SOLO m = 2^N (N en 12,14,16,18,20). Las 15 celdas (3 hosts x 5 m)
+                son independientes: se despachan como 15 procesos y el reloj de pared
+                es el de la celda k=7, que es la que domina.
+    Salida: resultados_funsearch/TD_sigma_curva_{host}[_{modo}][_m{N}].json
 """
 import json
 import math
@@ -502,7 +510,7 @@ def analiza_plantilla(H, a, b, c, k, rng, cfg, chk):
                 "analitico": True}
 
     # ---- SIGMA en sus tres lecturas + S7 (celda no resuelta -> trivial)
-    SIG = SIG_hi = SIG_lo = SIG_cur = 0.0
+    SIG = SIG_hi = SIG_lo = SIG_cur = SIG_opt = 0.0
     SIG_med = 0.0
     noresu = []
     for w in range(k + 1):
@@ -513,9 +521,14 @@ def analiza_plantilla(H, a, b, c, k, rng, cfg, chk):
             SIG += cw
             SIG_hi += cw
             SIG_cur += cw
+            SIG_opt += cw
             continue
         if d["med"] is not None:
             SIG_med += cw * abs(d["med"])
+        # SIG_opt: estimador puntual en TODO w (sin el reemplazo conservador). Separa
+        # "no resuelto" de "falla": si SIG conservador supera la vara pero SIG_opt no,
+        # el veredicto es falta de presupuesto, no violacion de (TD).
+        SIG_opt += cw * math.sqrt(min(max(d["lam_c"], 0.0), 1.0))
         lc = min(max(d["lam_c"], 0.0), 1.0)
         lp = min(max(d["lam_p"] if d["lam_p"] is not None else lc, 0.0), 1.0)
         se = d["se"] if d["se"] is not None else 0.0
@@ -543,7 +556,8 @@ def analiza_plantilla(H, a, b, c, k, rng, cfg, chk):
     Epb = tot_pb / max(tot_npi, 1)
     L = Ealpha + 1.0 - Epb
     return {"k": k, "m": m, "x": x, "z": z, "L": L, "E_alpha": Ealpha, "E_pb": Epb,
-            "SIG_1k": SIG ** (1.0 / k), "SIG_hi_1k": SIG_hi ** (1.0 / k),
+            "SIG_1k": SIG ** (1.0 / k), "SIG_opt_1k": SIG_opt ** (1.0 / k),
+            "SIG_hi_1k": SIG_hi ** (1.0 / k),
             "SIG_lo_1k": SIG_lo ** (1.0 / k) if SIG_lo > 0 else 0.0,
             "SIG_cur_1k": SIG_cur ** (1.0 / k),
             "SIG_med": SIG_med, "SIG_med_1k": SIG_med ** (1.0 / k) if SIG_med > 0 else 0,
@@ -579,8 +593,8 @@ def celda(tipo, lg, k, cfg, chk, seed):
         return None
     ag = {"m_log": lg, "k": k, "npl": len(res), "seg": dt,
           "draws": sum(r["draws"] for r in res), "comp": sum(r["comp"] for r in res)}
-    for campo in ("SIG_1k", "SIG_hi_1k", "SIG_lo_1k", "SIG_cur_1k", "escala_firmada",
-                  "Q_limpio", "L", "x"):
+    for campo in ("SIG_1k", "SIG_opt_1k", "SIG_hi_1k", "SIG_lo_1k", "SIG_cur_1k",
+                  "escala_firmada", "Q_limpio", "L", "x"):
         ag[campo] = mediana([r[campo] for r in res])
     lam1 = mediana([r["lam"].get(1) for r in res])
     lam1c = mediana([r["lam_cur"].get(1) for r in res])
@@ -588,7 +602,12 @@ def celda(tipo, lg, k, cfg, chk, seed):
     ag["lam1_cur"] = lam1c
     ag["rho_typ"] = (lam1c ** (1.0 / (2 * (k - 1)))) if lam1c and lam1c > 0 else None
     ag["lam_perfil"] = [mediana([r["lam"].get(w) for r in res]) for w in range(k + 1)]
-    ag["noresu"] = sorted({w for r in res for w in r["no_resueltos"]})
+    # no resueltos: w -> en cuantas plantillas de las npl (la union sola enganaria)
+    cnt = {}
+    for r in res:
+        for w in r["no_resueltos"]:
+            cnt[w] = cnt.get(w, 0) + 1
+    ag["noresu"] = {w: [cnt[w], len(res)] for w in sorted(cnt)}
     ag["S4"] = (ag["SIG_1k"] / ag["escala_firmada"]) if ag["escala_firmada"] else None
     # S5c CONTAMINACION. Mismo numerador en las dos lecturas; lo que cambia es DONDE
     # entra el |.|:  limpio = |.| dentro de cada plantilla (mean_t sum_w C |med_w(t)|),
@@ -610,11 +629,13 @@ def celda(tipo, lg, k, cfg, chk, seed):
                     for v in ag["lam_perfil"])
     print(f"  m=2^{lg:<2d} k={k} npl={len(res):2d} x={ag['x']:.3f} z={res[0]['z']} "
           f"| Lam_w: {perf}", flush=True)
-    print(f"          SIG^1/k={ag['SIG_1k']:.4f} [lo {ag['SIG_lo_1k']:.3f}, "
+    print(f"          SIG^1/k={ag['SIG_1k']:.4f} (pt {ag['SIG_opt_1k']:.3f}) "
+          f"[lo {ag['SIG_lo_1k']:.3f}, "
           f"hi {ag['SIG_hi_1k']:.3f}] curva={ag['SIG_cur_1k']:.4f} | "
           f"2^(1-L/k)={ag['escala_firmada']:.3f} | S4={ag['S4']:.3f} "
           f"| Q_limpio^1/k={(ag['Q_limpio'] ** (1.0/k)) if ag['Q_limpio'] else 0:.3f} "
-          f"| Lam1={lam1:.4f} (curva {lam1c:.4f}) | noresu={ag['noresu']} "
+          f"| Lam1={lam1:.4f} (curva {lam1c:.4f}) | noresu(w:pl/npl)="
+          f"{ {w: '%d/%d' % tuple(v) for w, v in ag['noresu'].items()} } "
           f"| {dt:.0f}s {ag['draws']/1000:.0f}k draws", flush=True)
     return ag
 
@@ -672,8 +693,11 @@ CFG = {
 if __name__ == "__main__":
     tipo = "gnp"
     modo = "normal"
+    solo = None
     for arg in sys.argv[1:]:
-        if arg.startswith("--"):
+        if arg.startswith("--celda="):
+            solo = int(arg.split("=")[1])          # log2(m): 12,14,16,18,20
+        elif arg.startswith("--"):
             modo = arg[2:]
         else:
             tipo = arg
@@ -692,6 +716,8 @@ if __name__ == "__main__":
           "S5 RMS/media limpio - S6 CONTROL - S7 piso\n", flush=True)
 
     lgs = (12, 14) if modo == "humo" else (12, 14, 16, 18, 20)
+    if solo is not None:
+        lgs = (solo,)
     filas = []
     for lg in lgs:
         k = int(round(C_PAR * lg - 3))
@@ -730,11 +756,18 @@ if __name__ == "__main__":
         ks = [f["k"] for f in filas]
         s1 = [f["SIG_1k"] for f in filas]
         shi = [f["SIG_hi_1k"] for f in filas]
+        sop = [f["SIG_opt_1k"] for f in filas]
         okS1 = sum(1 for v in s1 if v <= VARA)
+        okOpt = sum(1 for v in sop if v <= VARA)
         okS2 = sum(1 for v in shi if v <= VARA)
+        ver1 = ("CUMPLE" if okS1 == len(s1)
+                else ("NO RESUELTO (falta presupuesto: el puntual cumple)"
+                      if okOpt == len(sop) else "FALLA"))
         print("  S1 SIGMA^(1/k) <= %.5f : %s  -> %d/%d  %s"
               % (VARA, " ".join("k=%d:%.3f" % (k, v) for k, v in zip(ks, s1)),
-                 okS1, len(s1), "CUMPLE" if okS1 == len(s1) else "FALLA"))
+                 okS1, len(s1), ver1))
+        print("     (puntual, sin reemplazo conservador): %s"
+              % " ".join("k=%d:%.3f" % (k, v) for k, v in zip(ks, sop)))
         print("  S2 cota superior (hi)   : %s  -> %d/%d  %s"
               % (" ".join("k=%d:%.3f" % (k, v) for k, v in zip(ks, shi)),
                  okS2, len(shi), "RESUELTO" if okS2 == len(shi) else "NO RESUELTO"))
@@ -761,9 +794,11 @@ if __name__ == "__main__":
                  else "FALLA (debe ser >=1)"))
         print("  S6 CONTROL              : correr con 'twin' y comparar contra 'gnp' "
               "(margen >= 0.10 en >= 4 de 5 celdas). SIN S6 LA MEDICION NO VALE.")
-        nr = [(f["k"], f["noresu"]) for f in filas if f["noresu"]]
-        print("  S7 piso                 : celdas no resueltas (entran con el trivial):"
-              " %s" % (nr if nr else "ninguna"))
+        nr = ["k=%d:%s" % (f["k"], {w: "%d/%d" % tuple(v)
+                                    for w, v in f["noresu"].items()})
+              for f in filas if f["noresu"]]
+        print("  S7 piso                 : (w: plantillas no resueltas / npl) -> entran"
+              " con el trivial: %s" % (" ".join(nr) if nr else "ninguna"))
 
     if modo == "humo" and filas:
         f = filas[0]
@@ -776,7 +811,8 @@ if __name__ == "__main__":
                   % (nm, CFG[nm]["nJ0"], CFG[nm]["ncomp"], CFG[nm]["npl"]))
             costo(CFG[nm], rate, frac, f["k"])
 
-    suf = "" if modo == "normal" else "_" + modo
+    suf = ("" if modo == "normal" else "_" + modo) + \
+          ("" if solo is None else "_m%d" % solo)
     sal = os.path.join(BASE, "resultados_funsearch",
                        f"TD_sigma_curva_{tipo}{suf}.json")
     with open(sal, "w", encoding="utf-8") as fh:

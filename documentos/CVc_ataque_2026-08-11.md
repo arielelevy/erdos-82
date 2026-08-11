@@ -150,3 +150,73 @@ sea **exactamente los sesgos `(H_w)` a orden `≤ 2k`**. Y la negación es la de
 
 **Lo que falta, en una línea**: escribir la cota del off-diagonal contra la energía `(H_w)`
 —el mismo movimiento que `En-K` hace en la rama `J`— y verificar que las constantes entran.
+
+## 6. El off-diagonal por energía: evita el `ℓ¹`, pero el `2^k` se muda — y el muro es la vara
+
+La cota cruda del off-diagonal (`max|β_U|` por `ℓ¹` de `N̂`) reintroduce el `2^k` y falla.
+La versión de **energía** lo evita limpiamente, y llega igual al mismo muro. Vale la pena
+escribir las dos cuentas porque la segunda identifica *qué* es el muro.
+
+### 6.1 La reducción a un par, sin `ℓ¹` — **Probada**
+
+Primero, una cancelación exacta que achica el objeto: con `S := Σ_{T≠∅}N̂_Tβ_T`,
+
+```
+Var_v(n) = Σ_{T≠∅}N̂_T²  +  Σ_{T≠T', ambos ≠∅} N̂_T N̂_{T'} β_{TΔT'}  −  S²
+```
+
+—los términos con `T = ∅` del off-diagonal **cancelan exactamente** contra el `−2N̂_∅S`.
+Luego sólo intervienen `1 ≤ |T|,|T'| ≤ k`, o sea `|TΔT'| ≤ 2k`: **(H_w) a orden constante**.
+
+Para un par `(F,F')`, la medida empírica de las filas restringida a `F∪F'` (a lo sumo `2k`
+coordenadas) es `μ(x) = 2^{−|F∪F'|}Σ_U β_U χ_U(x)`, y `g := 1_F·1_{F'}` es `{0,1}` con
+`‖ĝ‖₂² = E_unif[g] = P(las dos ventanas) ≈ h²`. Cauchy–Schwarz **sobre `U`**:
+
+> `|Cov_v(1_F,1_{F'}) − Cov_unif(1_F,1_{F'})| ≤ Σ_{U≠∅}|β_U||ĝ_U| ≤ ‖β‖₂·h` ,
+> con `‖β‖₂² = Σ_{∅≠U⊆F∪F'} β_U²` = **la energía (H_w) a orden ≤ 2k**.
+
+Ningún `ℓ¹`, ninguna cota sobre `max|β_U|`, ningún `ρ`. Es el objeto que `En-K` y `C1-E` ya
+controlan.
+
+### 6.2 Y el muro, cuantificado — **Cuenta**
+
+En el piso de fluctuación (`|β_U| ≈ m^{−1/2}`, que es lo que da un host sano y **no se puede
+mejorar genéricamente**):
+
+```
+‖β‖₂ ≈ 2^k/√m      ⟹     |OD|/μ²  ≤  (2^k/√m)·h/h²  =  2^k√k/√m
+demanda o(1/y²)    ⟹     2^k ≲ √m/k^{5/2}   ⟺   m^c ≲ m^{1/2}/polylog   ⟺   c < ½ .
+```
+
+**El `2^k` no desaparece: se muda de la diagonal al off-diagonal, vía la energía a orden
+`2k`.** Falla por `m^{c−½} = m^{0.02}` en la ventana operativa `c ∈ [0.52, 0.53]`.
+
+### 6.3 Por qué ese exponente no es casual — **la identificación**
+
+En la cadena del lado `J` (`molienda_TD` §3): `yε ≈ polylog·m^{c−½}·(Σ/2^k)`, y la vara
+`Σ ≤ 1.947^k` aporta exactamente `(1.947/2)^k = 2^{−kδ/c} = m^{−δ}`, que compensa el
+`m^{c−½}` porque `c = ½+δ` **por definición de la vara** (`VARA = 2^{1−δ/c}`).
+
+> **⟹ El muro `c < ½` del lado `v` ES la vara del lado `J`.** El lado `v` llega al mismo
+> lugar sin ninguna ganancia equivalente al `Σ/2^k`.
+
+**Conclusión fría: (CV-c) no es una ruta más barata — es la misma demanda reescrita.**
+Necesita el mismo `m^δ` por encima del piso de fluctuación, que es de lo que se trata toda
+la pelea de (TD). Segundo caso del día del mismo patrón: R1 mostró que «`η ≥ 0.053`» era
+(TD-perfil) disfrazado; esto muestra que el off-diagonal de (CV-c) es **la vara** disfrazada.
+
+### 6.4 Lo que igual queda ganado
+
+No es poco, y es de forma, no de dificultad:
+
+```
+lado J (vigente)   Σ_w C(k,w)√Λ_w ≤ 1.947^k     aparato con perfil en w, RMS por nivel,
+                                                 layer-cake, zona libre/zona alta
+lado v (CV-c)      ‖β‖₂ a orden ≤ 2k, con una    UNA cantidad, que es exactamente la que
+                   ganancia m^δ sobre el piso     En-K y C1-E ya acotan
+```
+
+Misma dificultad, enunciado mucho más chico y en la coordenada donde el programa ya tiene
+herramientas (`C1-E`: `μ₂^c ≤ (B̂_σ−1)/(m−1)`, probada con constante 1). **Lo que hay que
+buscar es la ganancia `m^δ` sobre el piso, y ahora se sabe que ésa es la única pregunta —
+del lado `J` y del lado `v`, la misma.**

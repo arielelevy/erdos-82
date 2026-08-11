@@ -50,13 +50,15 @@ todo lo de abajo sí (o está medido con criterio prefijado):
         T1-débil (F ≥ ω(log) en spread ≤ 1)               ABIERTO (M2-min es su caso base)
 
         (RAM) f ≥ (½+δ)log₂n — faltan DOS enunciados:
-          · P1  transferencia a la familia compatible     el condicionamiento cuadrático
-                                                          DE ENTRADA (B1 disuelve el de
-                                                          adentro). Vía viva: expandir el
-                                                          indicador conservando el producto
-                                                          sobre u∈F ⟹ capa q/Ψ-q.
-                                                          Medido: el objeto exacto agregado
-                                                          da 0.567–0.759 vs vara 0.947, 7/7
+          · P1-frac  cota sobre el PROMEDIO              la cadena nunca pidió el máximo: los
+                                                          términos son ≥ 0 y hace falta cota
+                                                          INFERIOR ⟹ basta una fracción
+                                                          m^{−o(1)} de plantillas. Markov lo
+                                                          deduce de E[s²] ≤ κ₁ < 0.646, que
+                                                          es una ENERGÍA (En-K, C1-E-c).
+                                                          Medido: 99.2–100 % de plantillas
+                                                          pasan; E[s²] = 0.081–0.134,
+                                                          margen 5×; control en 49–58 %
           · (EB-cond)  Plancherel conjunto en el árbol    el Lema EB-L² está probado para
                                                           host fijo; la recursión lo aplica
                                                           a poblaciones condicionadas

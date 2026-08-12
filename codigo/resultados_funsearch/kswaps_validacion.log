@@ -1,0 +1,6 @@
+validacion del port: 5 hosts, 225 filas
+  phi_sumas vs phi_directo (200k casos): 0 fallas
+  conteo exhaustivo, filas exactas: 210, MISMATCH: 0
+  filas donde Python submuestreo: 15, peor desvio relativo: 1.9 %  (Julia es exacto ahi)
+
+  ==> PORT VALIDADO: 0 mismatch en 210 filas exactas.

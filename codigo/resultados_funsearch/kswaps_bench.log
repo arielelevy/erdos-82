@@ -1,0 +1,20 @@
+julia 1.12.6, threads=1
+
+== Bench A: conteo exhaustivo de k-swaps (mismo host, mismo S) ==
+host             y  k       pares      obs     py_s     jl_s   jl_pares/s  speedup  igual
+cert m=32       10  1         220        3      0.0      0.0     22222222     16.3     si
+cert m=32       10  2       10395       46    0.005      0.0     93902439     48.7     si
+cert m=32       10  3      184800      817    0.105    0.001    206642066    117.6     si
+G(40,1/2)        8  3      277760     2553    0.166    0.001    227765478    135.9     si
+G(40,1/2)       10  3      487200     1852    0.288    0.002    201872876    119.5     si
+G(64,1/2)        6  3      617120   116663    0.382    0.003    233024959    144.1     si
+G(64,1/2)       10  3     2976480    16947    1.897    0.013    227486587    145.0     si
+
+TOTAL conteo: 4553975 pares  python 2.843 s  julia 0.02 s  => speedup 139.5x  (223449851 pares/s)
+
+== Bench B: throughput de la dinamica (candidatos phi / segundo) ==
+python: 4000 movimientos muestreados por paso. julia: EXHAUSTIVO.
+host             y  k  movs/paso    py_ev/s    jl_ev/s  speedup  jl_exh_s
+G(40,1/2)       10  1        300      84254   14234957    169.0       0.0
+G(40,1/2)       10  3     487200      75493   60342724    799.3      0.01
+G(40,1/2)       10  4    5755050      78208   54869079    701.6      0.02

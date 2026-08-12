@@ -1,0 +1,160 @@
+julia 1.12.6   6 instancias, 64 consultas
+instancias: m=20 F=10 d*=3  m=20 F=11 d*=2  m=24 F=12 d*=4  m=24 F=12 d*=4  m=28 F=14 d*=5  m=28 F=14 d*=5
+
+================================================================================================
+HiGHS  (JuMP 1.31.1)   time_limit=120.0s
+================================================================================================
+  i   m   tipo   d   k |       cpsat      seg |       HiGHS      seg   armado | veredicto
+  1  20    SAT   3  10 |     testigo    0.025 |     testigo    0.011    0.001 | ok
+  1  20  UNSAT   0  11 |  infactible    0.002 |  infactible    0.009    0.001 | ok
+  1  20  UNSAT   1  11 |  infactible    0.044 |  infactible    0.004    0.001 | ok
+  1  20  UNSAT   2  11 |  infactible    0.054 |  infactible    0.036    0.002 | ok
+  1  20  UNSAT   3  11 |  infactible    0.046 |  infactible    0.144    0.001 | ok
+  1  20  UNSAT   4  11 |  infactible    0.054 |  infactible    0.223    0.002 | ok
+  1  20  UNSAT   5  11 |  infactible    0.056 |  infactible    0.005    0.001 | ok
+  1  20  UNSAT   6  11 |  infactible    0.001 |  infactible    0.002    0.001 | ok
+  1  20  UNSAT   7  11 |  infactible    0.000 |  infactible    0.002    0.007 | ok
+  2  20    SAT   2  11 |     testigo    0.012 |     testigo    0.010    0.001 | ok
+  2  20  UNSAT   0  12 |  infactible    0.001 |  infactible    0.002    0.001 | ok
+  2  20  UNSAT   1  12 |  infactible    0.046 |  infactible    0.007    0.001 | ok
+  2  20  UNSAT   2  12 |  infactible    0.055 |  infactible    0.073    0.001 | ok
+  2  20  UNSAT   3  12 |  infactible    0.046 |  infactible    0.050    0.001 | ok
+  2  20  UNSAT   4  12 |  infactible    0.001 |  infactible    0.002    0.001 | ok
+  2  20  UNSAT   5  12 |  infactible    0.000 |  infactible    0.000    0.000 | ok
+  3  24    SAT   4  12 |     testigo    0.045 |     testigo    0.185    0.001 | ok
+  3  24  UNSAT   0  13 |  infactible    0.001 |  infactible    0.007    0.001 | ok
+  3  24  UNSAT   1  13 |  infactible    0.049 |  infactible    0.007    0.001 | ok
+  3  24  UNSAT   2  13 |  infactible    0.047 |  infactible    0.009    0.001 | ok
+  3  24  UNSAT   3  13 |  infactible    0.065 |  infactible    0.104    0.001 | ok
+  3  24  UNSAT   4  13 |  infactible    0.066 |  infactible    0.360    0.002 | ok
+  3  24  UNSAT   5  13 |  infactible    0.059 |  infactible    0.401    0.001 | ok
+  3  24  UNSAT   6  13 |  infactible    0.046 |  infactible    0.182    0.002 | ok
+  3  24  UNSAT   7  13 |  infactible    0.047 |  infactible    0.079    0.001 | ok
+  3  24  UNSAT   8  13 |  infactible    0.001 |  infactible    0.003    0.002 | ok
+  3  24  UNSAT   9  13 |  infactible    0.000 |  infactible    0.002    0.001 | ok
+  4  24    SAT   4  12 |     testigo    0.044 |     testigo    0.009    0.001 | ok
+  4  24  UNSAT   0  13 |  infactible    0.001 |  infactible    0.006    0.001 | ok
+  4  24  UNSAT   1  13 |  infactible    0.042 |  infactible    0.006    0.002 | ok
+  4  24  UNSAT   2  13 |  infactible    0.045 |  infactible    0.013    0.002 | ok
+  4  24  UNSAT   3  13 |  infactible    0.046 |  infactible    0.081    0.001 | ok
+  4  24  UNSAT   4  13 |  infactible    0.069 |  infactible    0.339    0.001 | ok
+  4  24  UNSAT   5  13 |  infactible    0.040 |  infactible    0.409    0.001 | ok
+  4  24  UNSAT   6  13 |  infactible    0.046 |  infactible    0.248    0.001 | ok
+  4  24  UNSAT   7  13 |  infactible    0.046 |  infactible    0.171    0.002 | ok
+  4  24  UNSAT   8  13 |  infactible    0.004 |  infactible    0.006    0.002 | ok
+  4  24  UNSAT   9  13 |  infactible    0.000 |  infactible    0.006    0.002 | ok
+  5  28    SAT   5  14 |     testigo    0.043 |     testigo    0.085    0.003 | ok
+  5  28  UNSAT   0  15 |  infactible    0.001 |  infactible    0.013    0.002 | ok
+  5  28  UNSAT   1  15 |  infactible    0.053 |  infactible    0.011    0.002 | ok
+  5  28  UNSAT   2  15 |  infactible    0.045 |  infactible    0.011    0.002 | ok
+  5  28  UNSAT   3  15 |  infactible    0.149 |  infactible    0.162    0.002 | ok
+  5  28  UNSAT   4  15 |  infactible    0.320 |  infactible    0.585    0.002 | ok
+  5  28  UNSAT   5  15 |  infactible    0.223 |  infactible    2.138    0.002 | ok
+  5  28  UNSAT   6  15 |  infactible    0.108 |  infactible    1.303    0.001 | ok
+  5  28  UNSAT   7  15 |  infactible    0.050 |  infactible    0.430    0.002 | ok
+  5  28  UNSAT   8  15 |  infactible    0.040 |  infactible    0.181    0.002 | ok
+  5  28  UNSAT   9  15 |  infactible    0.041 |  infactible    0.081    0.002 | ok
+  5  28  UNSAT  10  15 |  infactible    0.001 |  infactible    0.004    0.002 | ok
+  5  28  UNSAT  11  15 |  infactible    0.000 |  infactible    0.000    0.000 | ok
+  6  28    SAT   5  14 |     testigo    0.036 |     testigo    1.440    0.002 | ok
+  6  28  UNSAT   0  15 |  infactible    0.001 |  infactible    0.008    0.002 | ok
+  6  28  UNSAT   1  15 |  infactible    0.044 |  infactible    0.012    0.002 | ok
+  6  28  UNSAT   2  15 |  infactible    0.045 |  infactible    0.014    0.002 | ok
+  6  28  UNSAT   3  15 |  infactible    0.139 |  infactible    0.335    0.002 | ok
+  6  28  UNSAT   4  15 |  infactible    0.343 |  infactible    0.439    0.002 | ok
+  6  28  UNSAT   5  15 |  infactible    0.170 |  infactible    1.508    0.002 | ok
+  6  28  UNSAT   6  15 |  infactible    0.062 |  infactible    1.411    0.002 | ok
+  6  28  UNSAT   7  15 |  infactible    0.051 |  infactible    0.586    0.003 | ok
+  6  28  UNSAT   8  15 |  infactible    0.052 |  infactible    0.213    0.002 | ok
+  6  28  UNSAT   9  15 |  infactible    0.050 |  infactible    0.106    0.002 | ok
+  6  28  UNSAT  10  15 |  infactible    0.001 |  infactible    0.004    0.002 | ok
+  6  28  UNSAT  11  15 |  infactible    0.000 |  infactible    0.000    0.000 | ok
+------------------------------------------------------------------------------------------------
+SAT     cpsat     0.20s   HiGHS      1.74s   ratio    8.54x
+UNSAT   cpsat     3.12s   HiGHS     12.55s   ratio    4.03x  <- la direccion CARA
+TOTAL   cpsat     3.32s   HiGHS     14.29s   ratio    4.30x
+peor consulta HiGHS: 2.14s   indecisos (timeout): 0/64   discrepancias: 0
+
+================================================================================================
+SCIP  (JuMP 1.31.1)   time_limit=120.0s
+================================================================================================
+  i   m   tipo   d   k |       cpsat      seg |        SCIP      seg   armado | veredicto
+  1  20    SAT   3  10 |     testigo    0.025 |     testigo    0.071    0.003 | ok
+  1  20  UNSAT   0  11 |  infactible    0.002 |  infactible    0.008    0.004 | ok
+  1  20  UNSAT   1  11 |  infactible    0.044 |  infactible    0.007    0.004 | ok
+  1  20  UNSAT   2  11 |  infactible    0.054 |  infactible    0.096    0.004 | ok
+  1  20  UNSAT   3  11 |  infactible    0.046 |  infactible    0.362    0.004 | ok
+  1  20  UNSAT   4  11 |  infactible    0.054 |  infactible    0.096    0.004 | ok
+  1  20  UNSAT   5  11 |  infactible    0.056 |  infactible    0.017    0.004 | ok
+  1  20  UNSAT   6  11 |  infactible    0.001 |  infactible    0.005    0.004 | ok
+  1  20  UNSAT   7  11 |  infactible    0.000 |  infactible    0.072    0.138 | ok
+  2  20    SAT   2  11 |     testigo    0.012 |     testigo    0.021    0.004 | ok
+  2  20  UNSAT   0  12 |  infactible    0.001 |  infactible    0.005    0.003 | ok
+  2  20  UNSAT   1  12 |  infactible    0.046 |  infactible    0.006    0.004 | ok
+  2  20  UNSAT   2  12 |  infactible    0.055 |  infactible    0.024    0.004 | ok
+  2  20  UNSAT   3  12 |  infactible    0.046 |  infactible    0.019    0.003 | ok
+  2  20  UNSAT   4  12 |  infactible    0.001 |  infactible    0.005    0.004 | ok
+  2  20  UNSAT   5  12 |  infactible    0.000 |  infactible    0.000    0.000 | ok
+  3  24    SAT   4  12 |     testigo    0.045 |     testigo    0.037    0.006 | ok
+  3  24  UNSAT   0  13 |  infactible    0.001 |  infactible    0.006    0.006 | ok
+  3  24  UNSAT   1  13 |  infactible    0.049 |  infactible    0.010    0.008 | ok
+  3  24  UNSAT   2  13 |  infactible    0.047 |  infactible    0.043    0.009 | ok
+  3  24  UNSAT   3  13 |  infactible    0.065 |  infactible    0.236    0.006 | ok
+  3  24  UNSAT   4  13 |  infactible    0.066 |  infactible    0.734    0.004 | ok
+  3  24  UNSAT   5  13 |  infactible    0.059 |  infactible    0.608    0.132 | ok
+  3  24  UNSAT   6  13 |  infactible    0.046 |  infactible    0.192    0.003 | ok
+  3  24  UNSAT   7  13 |  infactible    0.047 |  infactible    0.019    0.003 | ok
+  3  24  UNSAT   8  13 |  infactible    0.001 |  infactible    0.004    0.004 | ok
+  3  24  UNSAT   9  13 |  infactible    0.000 |  infactible    0.004    0.004 | ok
+  4  24    SAT   4  12 |     testigo    0.044 |     testigo    0.069    0.004 | ok
+  4  24  UNSAT   0  13 |  infactible    0.001 |  infactible    0.004    0.004 | ok
+  4  24  UNSAT   1  13 |  infactible    0.042 |  infactible    0.004    0.003 | ok
+  4  24  UNSAT   2  13 |  infactible    0.045 |  infactible    0.024    0.003 | ok
+  4  24  UNSAT   3  13 |  infactible    0.046 |  infactible    0.129    0.004 | ok
+  4  24  UNSAT   4  13 |  infactible    0.069 |  infactible    0.544    0.004 | ok
+  4  24  UNSAT   5  13 |  infactible    0.040 |  infactible    0.519    0.002 | ok
+  4  24  UNSAT   6  13 |  infactible    0.046 |  infactible    0.276    0.003 | ok
+  4  24  UNSAT   7  13 |  infactible    0.046 |  infactible    0.019    0.002 | ok
+  4  24  UNSAT   8  13 |  infactible    0.004 |  infactible    0.004    0.002 | ok
+  4  24  UNSAT   9  13 |  infactible    0.000 |  infactible    0.003    0.004 | ok
+  5  28    SAT   5  14 |     testigo    0.043 |     testigo    4.742    0.004 | ok
+  5  28  UNSAT   0  15 |  infactible    0.001 |  infactible    0.003    0.003 | ok
+  5  28  UNSAT   1  15 |  infactible    0.053 |  infactible    0.006    0.004 | ok
+  5  28  UNSAT   2  15 |  infactible    0.045 |  infactible    0.039    0.004 | ok
+  5  28  UNSAT   3  15 |  infactible    0.149 |  infactible    0.185    0.004 | ok
+  5  28  UNSAT   4  15 |  infactible    0.320 |  infactible    0.709    0.003 | ok
+  5  28  UNSAT   5  15 |  infactible    0.223 |  infactible    5.540    0.004 | ok
+  5  28  UNSAT   6  15 |  infactible    0.108 |  infactible    2.305    0.004 | ok
+  5  28  UNSAT   7  15 |  infactible    0.050 |  infactible    0.454    0.004 | ok
+  5  28  UNSAT   8  15 |  infactible    0.040 |  infactible    0.082    0.003 | ok
+  5  28  UNSAT   9  15 |  infactible    0.041 |  infactible    0.020    0.004 | ok
+  5  28  UNSAT  10  15 |  infactible    0.001 |  infactible    0.003    0.003 | ok
+  5  28  UNSAT  11  15 |  infactible    0.000 |  infactible    0.000    0.000 | ok
+  6  28    SAT   5  14 |     testigo    0.036 |     testigo    3.094    0.004 | ok
+  6  28  UNSAT   0  15 |  infactible    0.001 |  infactible    0.005    0.004 | ok
+  6  28  UNSAT   1  15 |  infactible    0.044 |  infactible    0.007    0.004 | ok
+  6  28  UNSAT   2  15 |  infactible    0.045 |  infactible    0.025    0.004 | ok
+  6  28  UNSAT   3  15 |  infactible    0.139 |  infactible    0.156    0.003 | ok
+  6  28  UNSAT   4  15 |  infactible    0.343 |  infactible    0.889    0.004 | ok
+  6  28  UNSAT   5  15 |  infactible    0.170 |  infactible    3.262    0.006 | ok
+  6  28  UNSAT   6  15 |  infactible    0.062 |  infactible    1.971    0.003 | ok
+  6  28  UNSAT   7  15 |  infactible    0.051 |  infactible    0.456    0.004 | ok
+  6  28  UNSAT   8  15 |  infactible    0.052 |  infactible    0.021    0.002 | ok
+  6  28  UNSAT   9  15 |  infactible    0.050 |  infactible    0.015    0.003 | ok
+  6  28  UNSAT  10  15 |  infactible    0.001 |  infactible    0.003    0.003 | ok
+  6  28  UNSAT  11  15 |  infactible    0.000 |  infactible    0.000    0.000 | ok
+------------------------------------------------------------------------------------------------
+SAT     cpsat     0.20s   SCIP       8.03s   ratio   39.43x
+UNSAT   cpsat     3.12s   SCIP      20.26s   ratio    6.50x  <- la direccion CARA
+TOTAL   cpsat     3.32s   SCIP      28.29s   ratio    8.52x
+peor consulta SCIP: 5.54s   indecisos (timeout): 0/64   discrepancias: 0
+
+================================================================================================
+RESUMEN — la pregunta que importa: quien prueba INFACTIBILIDAD mas rapido
+================================================================================================
+backend       UNSAT_s     vs_cpsat  indecisos      TOTAL_s     vs_cpsat
+CP-SAT           3.12        1.00x          0         3.32        1.00x
+HiGHS           12.55        4.03x          0        14.29        4.30x
+SCIP            20.26        6.50x          0        28.29        8.52x
+
+discrepancias de veredicto totales: 0  (los backends coinciden donde ambos deciden)

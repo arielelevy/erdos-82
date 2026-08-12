@@ -1,0 +1,75 @@
+Chuffed (lazy clause generation) vs CP-SAT — reificacion nativa en ambos
+6 instancias, 64 consultas, time_limit=120.0s
+
+  i   m   tipo   d   k |       cpsat      seg |     chuffed      seg | veredicto
+  1  20    SAT   3  10 |     testigo    0.025 |     testigo    0.022 | ok
+  1  20  UNSAT   0  11 |  infactible    0.002 |  infactible    0.015 | ok
+  1  20  UNSAT   1  11 |  infactible    0.044 |  infactible    0.011 | ok
+  1  20  UNSAT   2  11 |  infactible    0.054 |  infactible    0.013 | ok
+  1  20  UNSAT   3  11 |  infactible    0.046 |  infactible    0.016 | ok
+  1  20  UNSAT   4  11 |  infactible    0.054 |  infactible    0.013 | ok
+  1  20  UNSAT   5  11 |  infactible    0.056 |  infactible    0.012 | ok
+  1  20  UNSAT   6  11 |  infactible    0.001 |  infactible    0.010 | ok
+  1  20  UNSAT   7  11 |  infactible    0.000 |  infactible    0.011 | ok
+  2  20    SAT   2  11 |     testigo    0.012 |     testigo    0.009 | ok
+  2  20  UNSAT   0  12 |  infactible    0.001 |  infactible    0.010 | ok
+  2  20  UNSAT   1  12 |  infactible    0.046 |  infactible    0.011 | ok
+  2  20  UNSAT   2  12 |  infactible    0.055 |  infactible    0.012 | ok
+  2  20  UNSAT   3  12 |  infactible    0.046 |  infactible    0.014 | ok
+  2  20  UNSAT   4  12 |  infactible    0.001 |  infactible    0.011 | ok
+  2  20  UNSAT   5  12 |  infactible    0.000 |  infactible    0.000 | ok
+  3  24    SAT   4  12 |     testigo    0.045 |     testigo    0.012 | ok
+  3  24  UNSAT   0  13 |  infactible    0.001 |  infactible    0.011 | ok
+  3  24  UNSAT   1  13 |  infactible    0.049 |  infactible    0.013 | ok
+  3  24  UNSAT   2  13 |  infactible    0.047 |  infactible    0.019 | ok
+  3  24  UNSAT   3  13 |  infactible    0.065 |  infactible    0.051 | ok
+  3  24  UNSAT   4  13 |  infactible    0.066 |  infactible    0.059 | ok
+  3  24  UNSAT   5  13 |  infactible    0.059 |  infactible    0.033 | ok
+  3  24  UNSAT   6  13 |  infactible    0.046 |  infactible    0.020 | ok
+  3  24  UNSAT   7  13 |  infactible    0.047 |  infactible    0.012 | ok
+  3  24  UNSAT   8  13 |  infactible    0.001 |  infactible    0.011 | ok
+  3  24  UNSAT   9  13 |  infactible    0.000 |  infactible    0.010 | ok
+  4  24    SAT   4  12 |     testigo    0.044 |     testigo    0.013 | ok
+  4  24  UNSAT   0  13 |  infactible    0.001 |  infactible    0.010 | ok
+  4  24  UNSAT   1  13 |  infactible    0.042 |  infactible    0.010 | ok
+  4  24  UNSAT   2  13 |  infactible    0.045 |  infactible    0.013 | ok
+  4  24  UNSAT   3  13 |  infactible    0.046 |  infactible    0.029 | ok
+  4  24  UNSAT   4  13 |  infactible    0.069 |  infactible    0.050 | ok
+  4  24  UNSAT   5  13 |  infactible    0.040 |  infactible    0.033 | ok
+  4  24  UNSAT   6  13 |  infactible    0.046 |  infactible    0.014 | ok
+  4  24  UNSAT   7  13 |  infactible    0.046 |  infactible    0.010 | ok
+  4  24  UNSAT   8  13 |  infactible    0.004 |  infactible    0.009 | ok
+  4  24  UNSAT   9  13 |  infactible    0.000 |  infactible    0.009 | ok
+  5  28    SAT   5  14 |     testigo    0.043 |     testigo    0.073 | ok
+  5  28  UNSAT   0  15 |  infactible    0.001 |  infactible    0.013 | ok
+  5  28  UNSAT   1  15 |  infactible    0.053 |  infactible    0.013 | ok
+  5  28  UNSAT   2  15 |  infactible    0.045 |  infactible    0.028 | ok
+  5  28  UNSAT   3  15 |  infactible    0.149 |  infactible    0.073 | ok
+  5  28  UNSAT   4  15 |  infactible    0.320 |  infactible    0.246 | ok
+  5  28  UNSAT   5  15 |  infactible    0.223 |  infactible    0.226 | ok
+  5  28  UNSAT   6  15 |  infactible    0.108 |  infactible    0.110 | ok
+  5  28  UNSAT   7  15 |  infactible    0.050 |  infactible    0.037 | ok
+  5  28  UNSAT   8  15 |  infactible    0.040 |  infactible    0.016 | ok
+  5  28  UNSAT   9  15 |  infactible    0.041 |  infactible    0.011 | ok
+  5  28  UNSAT  10  15 |  infactible    0.001 |  infactible    0.011 | ok
+  5  28  UNSAT  11  15 |  infactible    0.000 |  infactible    0.000 | ok
+  6  28    SAT   5  14 |     testigo    0.036 |     testigo    0.065 | ok
+  6  28  UNSAT   0  15 |  infactible    0.001 |  infactible    0.009 | ok
+  6  28  UNSAT   1  15 |  infactible    0.044 |  infactible    0.011 | ok
+  6  28  UNSAT   2  15 |  infactible    0.045 |  infactible    0.021 | ok
+  6  28  UNSAT   3  15 |  infactible    0.139 |  infactible    0.058 | ok
+  6  28  UNSAT   4  15 |  infactible    0.343 |  infactible    0.130 | ok
+  6  28  UNSAT   5  15 |  infactible    0.170 |  infactible    0.120 | ok
+  6  28  UNSAT   6  15 |  infactible    0.062 |  infactible    0.071 | ok
+  6  28  UNSAT   7  15 |  infactible    0.051 |  infactible    0.019 | ok
+  6  28  UNSAT   8  15 |  infactible    0.052 |  infactible    0.012 | ok
+  6  28  UNSAT   9  15 |  infactible    0.050 |  infactible    0.009 | ok
+  6  28  UNSAT  10  15 |  infactible    0.001 |  infactible    0.010 | ok
+  6  28  UNSAT  11  15 |  infactible    0.000 |  infactible    0.000 | ok
+----------------------------------------------------------------------------------------
+SAT     cpsat     0.20s   chuffed     0.20s   ratio    0.96x
+UNSAT   cpsat     3.12s   chuffed     1.84s   ratio    0.59x  <- la direccion CARA
+TOTAL   cpsat     3.32s   chuffed     2.03s   ratio    0.61x
+peor consulta chuffed: 0.25s   indecisos: 0/64   discrepancias: 0
+
+(los dos backends coinciden en las 64 consultas donde ambos deciden)

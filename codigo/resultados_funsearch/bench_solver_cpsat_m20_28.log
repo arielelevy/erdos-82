@@ -1,0 +1,77 @@
+m=20 idx=0: F=10 certificado, testigo en d=3, dmax=7 -> 9 consultas
+m=20 idx=1: F=11 certificado, testigo en d=2, dmax=5 -> 7 consultas
+m=24 idx=0: F=12 certificado, testigo en d=4, dmax=9 -> 11 consultas
+m=24 idx=1: F=12 certificado, testigo en d=4, dmax=9 -> 11 consultas
+m=28 idx=0: F=14 certificado, testigo en d=5, dmax=11 -> 13 consultas
+m=28 idx=1: F=14 certificado, testigo en d=5, dmax=11 -> 13 consultas
+
+6 instancias, 64 consultas. CP-SAT workers=2, time=120.0s
+
+  i   m   tipo   d   k   veredicto      seg   esperado
+  0  20    SAT   3  10     testigo    0.025    testigo
+  0  20  UNSAT   0  11  infactible    0.002 infactible
+  0  20  UNSAT   1  11  infactible    0.044 infactible
+  0  20  UNSAT   2  11  infactible    0.054 infactible
+  0  20  UNSAT   3  11  infactible    0.046 infactible
+  0  20  UNSAT   4  11  infactible    0.054 infactible
+  0  20  UNSAT   5  11  infactible    0.056 infactible
+  0  20  UNSAT   6  11  infactible    0.001 infactible
+  0  20  UNSAT   7  11  infactible    0.000 infactible
+  1  20    SAT   2  11     testigo    0.012    testigo
+  1  20  UNSAT   0  12  infactible    0.001 infactible
+  1  20  UNSAT   1  12  infactible    0.046 infactible
+  1  20  UNSAT   2  12  infactible    0.055 infactible
+  1  20  UNSAT   3  12  infactible    0.046 infactible
+  1  20  UNSAT   4  12  infactible    0.001 infactible
+  1  20  UNSAT   5  12  infactible    0.000 infactible
+  2  24    SAT   4  12     testigo    0.045    testigo
+  2  24  UNSAT   0  13  infactible    0.001 infactible
+  2  24  UNSAT   1  13  infactible    0.049 infactible
+  2  24  UNSAT   2  13  infactible    0.047 infactible
+  2  24  UNSAT   3  13  infactible    0.065 infactible
+  2  24  UNSAT   4  13  infactible    0.066 infactible
+  2  24  UNSAT   5  13  infactible    0.059 infactible
+  2  24  UNSAT   6  13  infactible    0.046 infactible
+  2  24  UNSAT   7  13  infactible    0.047 infactible
+  2  24  UNSAT   8  13  infactible    0.001 infactible
+  2  24  UNSAT   9  13  infactible    0.000 infactible
+  3  24    SAT   4  12     testigo    0.044    testigo
+  3  24  UNSAT   0  13  infactible    0.001 infactible
+  3  24  UNSAT   1  13  infactible    0.042 infactible
+  3  24  UNSAT   2  13  infactible    0.045 infactible
+  3  24  UNSAT   3  13  infactible    0.046 infactible
+  3  24  UNSAT   4  13  infactible    0.069 infactible
+  3  24  UNSAT   5  13  infactible    0.040 infactible
+  3  24  UNSAT   6  13  infactible    0.046 infactible
+  3  24  UNSAT   7  13  infactible    0.046 infactible
+  3  24  UNSAT   8  13  infactible    0.004 infactible
+  3  24  UNSAT   9  13  infactible    0.000 infactible
+  4  28    SAT   5  14     testigo    0.043    testigo
+  4  28  UNSAT   0  15  infactible    0.001 infactible
+  4  28  UNSAT   1  15  infactible    0.053 infactible
+  4  28  UNSAT   2  15  infactible    0.045 infactible
+  4  28  UNSAT   3  15  infactible    0.149 infactible
+  4  28  UNSAT   4  15  infactible    0.320 infactible
+  4  28  UNSAT   5  15  infactible    0.223 infactible
+  4  28  UNSAT   6  15  infactible    0.108 infactible
+  4  28  UNSAT   7  15  infactible    0.050 infactible
+  4  28  UNSAT   8  15  infactible    0.040 infactible
+  4  28  UNSAT   9  15  infactible    0.041 infactible
+  4  28  UNSAT  10  15  infactible    0.001 infactible
+  4  28  UNSAT  11  15  infactible    0.000 infactible
+  5  28    SAT   5  14     testigo    0.036    testigo
+  5  28  UNSAT   0  15  infactible    0.001 infactible
+  5  28  UNSAT   1  15  infactible    0.044 infactible
+  5  28  UNSAT   2  15  infactible    0.045 infactible
+  5  28  UNSAT   3  15  infactible    0.139 infactible
+  5  28  UNSAT   4  15  infactible    0.343 infactible
+  5  28  UNSAT   5  15  infactible    0.170 infactible
+  5  28  UNSAT   6  15  infactible    0.062 infactible
+  5  28  UNSAT   7  15  infactible    0.051 infactible
+  5  28  UNSAT   8  15  infactible    0.052 infactible
+  5  28  UNSAT   9  15  infactible    0.050 infactible
+  5  28  UNSAT  10  15  infactible    0.001 infactible
+  5  28  UNSAT  11  15  infactible    0.000 infactible
+
+errores de veredicto CP-SAT: 0
+CP-SAT total: SAT 0.20s  UNSAT (la direccion cara) 3.12s  peor 0.34s

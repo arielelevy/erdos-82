@@ -39,9 +39,17 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 - **Línea `k`-swaps**: viva pero de **prioridad baja**. `c*_k < c_k → ∞` derivado (clausura
   acotada por disponibilidad), falsificador C2 **sin activar**; cae por el **hueco de
   `log m`** en la única rama estructural disponible a escala `ω(log m)` (`kswaps_B2_A1A2`).
-- **★ El margen que nadie está usando** (`kswaps_B2_A1A2` §4): la cancelación medida
-  (`Σ^{1/k} ≈ 1,62–1,69`) soporta `c ≈ 0,69` y el sistema corre en `c = 0,525`. El que ata
-  no es (TD) ni la clausura: **es la conjunta (boost vs cake)**, con ~30 % de margen.
+- **★ El margen que nadie está usando** (`kswaps_B2_A1A2` §4). La vara es
+  `Σ^{1/k} ≤ 2^{1−δ/c}` con `δ = c−½`, o sea `c = ½/log₂Σ^{1/k}`. Con lo **medido**:
+
+  | `Σ^{1/k}` | `δ` que soporta | vs `δ* = 0,0249` | vs vara GNNW 0,0192 |
+  |---|---|---|---|
+  | 1,787 (**peor** host duro) | 0,097 | **3,9×** | 5,1× |
+  | 1,678 (mejor host) | 0,170 | 6,8× | 8,8× |
+  | 1,846 (control elevado) | 0,065 | 2,6× | 3,4× |
+
+  **La cancelación no es la restricción activa: le sobra un factor 4–8× en `δ`.**
+  El que ata no es (TD) ni la clausura: **es la conjunta (boost vs cake)**.
 - Grilla: **104/108 certificados** (faltan 4, todos `m=48`).
 
 ## Reglas de trabajo

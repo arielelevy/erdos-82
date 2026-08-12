@@ -716,9 +716,11 @@ Acá va sólo el estado actual.
 - **(TD) no admite abaratamiento por re-derivación** (2026-08-11, tres rutas
   independientes). `δ` y la cancelación son la misma moneda: **el teorema *es* la
   cancelación**.
-- **★ El número que ata y NO está trabado es la conjunta (boost vs cake)**: la cancelación
-  medida (`Σ^{1/k} ≈ 1,62–1,69`) soporta `c ≈ 0,69` y el sistema corre en `c = 0,525`.
-  ~30 % de margen sin explotar. **Es por donde se sigue.**
+- **★ El número que ata y NO está trabado es la conjunta (boost vs cake).** La vara de
+  (TD) se invierte exacto (`c = ½/log₂Σ^{1/k}`): la cancelación **medida** soporta
+  `δ = 0,097` en el **peor** host duro y `0,170` en el mejor, contra el `δ* = 0,0249` que
+  el sistema entrega — **le sobra 3,9–6,8× en `δ`**. La cancelación no es la restricción
+  activa. **Es por donde se sigue.**
 - **Línea `k`-swaps**: viva, prioridad baja. `c*_k < c_k → ∞` derivado, falsificador C2 sin
   activar; cae por un hueco de `log m` en la única rama estructural disponible a escala
   `ω(log m)`.

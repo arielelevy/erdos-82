@@ -444,10 +444,12 @@ Lo de §4decies vale entero; lo que cambió es **el orden de trabajo**:
   cancelación son la misma moneda: el teorema *es* la cancelación.** Atacarlo por
   re-derivación queda descartado con evidencia — los dos eslabones siguen abiertos, pero
   no por esa vía.
-- **★ El orden se invierte: primero la CONJUNTA (boost vs cake).** La cancelación medida
-  (`Σ^{1/k} ≈ 1,62–1,69`) soporta `c ≈ 0,69` y el sistema corre en `c = 0,525`: **~30 % de
-  margen sin explotar, y es el único número que ata que NO está trabado**
-  (`kswaps_B2_A1A2` §4).
+- **★ El orden se invierte: primero la CONJUNTA (boost vs cake).** Invirtiendo la vara
+  (`c = ½/log₂Σ^{1/k}`, controles ✓), la cancelación medida soporta `δ = 0,097` **en el
+  peor host duro** y `0,170` en el mejor, contra el `δ* = 0,0249` que el sistema entrega:
+  **le sobra un factor 3,9–6,8× en `δ`**. ⟹ **(TD) no es la restricción activa; lo es la
+  conjunta**, y es el único número que ata que NO está trabado (`kswaps_B2_A1A2` §4,
+  cuantificado el 12/08).
 - **Línea `k`-swaps: viva, prioridad BAJA.** `c*_k < c_k → ∞` derivado (clausura acotada
   por disponibilidad), `k/log₂3` refutado, Lema P no transfiere a `k ≥ 2`, falsificador C2
   **sin activar**. Cae por el **hueco de `log m`** en la única rama estructural disponible

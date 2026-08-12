@@ -533,6 +533,231 @@ function modo_k3sweep(ms::Vector{Int}, ys::Vector{Int}, ks::Vector{Int}, ensayos
     end
 end
 
+"""
+Barrido fino sobre UN host cualquiera. Devuelve (nombre, m, Dict k -> c*_k) y cuenta
+celdas salteadas por el cap. Extraido para poder correr el mismo barrido sobre hosts
+importados (minimizadores certificados, contraejemplo) y no solo sobre G(m,1/2), que era
+la debilidad registrada en la seccion 7ter.3 punto 3 de la nota.
+"""
+function barrido_host(nombre::String, adj::Vector{Mask}, m::Int, ks::Vector{Int},
+                      ensayos::Int, cap::Float64)
+    L = log2(m)
+    println("### $nombre   m=$m   log2(m) = ", round(L, digits = 3))
+    println(rpad("y", 4), lpad("c", 7), lpad("k", 3), lpad("c_k", 7),
+            lpad("movs/paso", 14), lpad("exito", 8), lpad("locmin", 8),
+            lpad("pasos_med", 10))
+    curva = Dict{Int,Vector{Tuple{Int,Float64}}}()
+    for k in ks
+        curva[k] = Tuple{Int,Float64}[]
+    end
+    salt = 0
+    ymax = floor(Int, 0.60 * m)
+    for y in 2:ymax
+        for k in ks
+            y - k - 1 < 0 && continue
+            m - y < 2k && continue
+            movs = binom(y, k) * binom(m - y, k)
+            if movs > cap
+                println(rpad(y, 4), lpad(round(y / L, digits = 3), 7), lpad(k, 3),
+                        lpad(round(c_umbral(k), digits = 3), 7),
+                        lpad(round(Int, movs), 14), lpad("SALTEADA", 8),
+                        lpad("-", 8), lpad("-", 10))
+                salt += 1
+                continue
+            end
+            res = Vector{Tuple{Bool,Int,Int,Bool}}(undef, ensayos)
+            Threads.@threads for t in 1:ensayos
+                res[t] = greedy_k_exhaustivo(adj, m, y, k,
+                                             Xoshiro(hash((nombre, m, y, k, t)) % 10^9))
+            end
+            ok = count(r -> r[1], res)
+            ex = 100 * ok / ensayos
+            pasos = sort([r[2] for r in res if r[1]])
+            med = isempty(pasos) ? -1 : pasos[div(length(pasos), 2)+1]
+            push!(curva[k], (y, ex))
+            println(rpad(y, 4), lpad(round(y / L, digits = 3), 7), lpad(k, 3),
+                    lpad(round(c_umbral(k), digits = 3), 7),
+                    lpad(round(Int, movs), 14),
+                    lpad(string(round(ex, digits = 1), "%"), 8),
+                    lpad(count(r -> r[4], res), 8), lpad(med, 10))
+            flush(stdout)
+        end
+    end
+
+    println("\n  --- cruce c*_k = y*/log2($m) al 50 % — $nombre ---")
+    println("  ", rpad("k", 3), lpad("c_k", 8), lpad("y*", 8), lpad("c*_k", 8),
+            lpad("c*_k/c_k", 10), lpad("incremento", 12))
+    estrellas = Dict{Int,Float64}()
+    prev = NaN
+    for k in sort(collect(keys(curva)))
+        pts = curva[k]
+        length(pts) < 2 && continue
+        ystar = NaN
+        for i in 2:length(pts)
+            y0, e0 = pts[i-1]
+            y1, e1 = pts[i]
+            if e0 >= 50 && e1 < 50
+                ystar = y0 + (y1 - y0) * (e0 - 50) / (e0 - e1)
+                break
+            end
+        end
+        if isnan(ystar)
+            todas = all(e >= 50 for (_, e) in pts)
+            println("  ", rpad(k, 3), lpad(round(c_umbral(k), digits = 3), 8),
+                    lpad(todas ? ">rango" : "<rango", 8), lpad("-", 8),
+                    lpad("-", 10), lpad("-", 12))
+            continue
+        end
+        cs = ystar / L
+        estrellas[k] = cs
+        inc = isnan(prev) ? NaN : cs - prev
+        println("  ", rpad(k, 3), lpad(round(c_umbral(k), digits = 3), 8),
+                lpad(round(ystar, digits = 2), 8), lpad(round(cs, digits = 3), 8),
+                lpad(round(cs / c_umbral(k), digits = 3), 10),
+                lpad(isnan(inc) ? "-" : string(round(inc, digits = 3)), 12))
+        prev = cs
+    end
+    println()
+    (nombre, m, estrellas, salt)
+end
+
+"Barrido fino sobre hosts IMPORTADOS (certificados) mas varias semillas de G(m,1/2)."
+function modo_k3hosts(ks::Vector{Int}, ensayos::Int, cap::Float64, semillas::Int)
+    hosts, _ = leer_inputs("resultados_funsearch/kswaps_inputs.txt")
+    println("== Barrido FINO sobre HOSTS DUROS vs G(m,1/2) — exhaustivo ==")
+    println("ensayos=$ensayos, cap=", round(cap / 1e6, digits = 1),
+            "M movs/paso, $semillas semillas de G por m\n")
+    todos = []
+    salt = 0
+    for h in hosts
+        startswith(h.nombre, "cert") || continue
+        h.m > 40 && continue
+        r = barrido_host(h.nombre, h.adj, h.m, ks, ensayos, cap)
+        push!(todos, r); salt += r[4]
+    end
+    for m in (32, 40), s in 1:semillas
+        r = barrido_host("G($m,1/2)#$s", gnp_jl(m, Xoshiro(1000s + m)), m, ks,
+                         ensayos, cap)
+        push!(todos, r); salt += r[4]
+    end
+
+    println("="^80)
+    println("COMPARATIVA c*_k: hosts certificados vs G(m,1/2)")
+    println("="^80)
+    kk = sort(ks)
+    print(rpad("host", 18), lpad("m", 4))
+    for k in kk; print(lpad("k=$k", 8)); end
+    println()
+    for (nombre, m, est, _) in todos
+        print(rpad(nombre, 18), lpad(m, 4))
+        for k in kk
+            print(lpad(haskey(est, k) ? string(round(est[k], digits = 3)) : "-", 8))
+        end
+        println()
+    end
+    println("\nceldas SALTEADAS por el cap: $salt (declaradas arriba, no truncadas)")
+end
+
+"""
+Barrido FINO para decidir saturacion vs divergencia (seccion 7ter.2 de la nota).
+
+DISENO. A k=5,6 el espacio de movimientos explota (m=64,y=16,k=6 son ~1e11 por paso), y
+muestrear reintroduciria justo el sesgo que el bloque exhaustivo elimino. La salida es que
+c* resulto ESTABLE en m (k=2 dio 1.920/1.930/1.933 en m=32/48/64), asi que la comparacion
+valida es a m FIJO a traves de k — y a m chico k=5,6 vuelve a ser exhaustivo.
+
+Grilla de y de paso 1 (la de paso 2 daba incertidumbre ~0.3 en c*). Tope explicito de
+movimientos por paso: las celdas que lo superan se SALTEAN y se IMPRIMEN como salteadas,
+nunca se truncan en silencio. Cruce c*_k por interpolacion lineal al 50 %, calculado aca.
+"""
+function modo_k3fine(ms::Vector{Int}, ks::Vector{Int}, ensayos::Int, cap::Float64)
+    println("== Barrido FINO: saturacion vs divergencia — exhaustivo, grilla de y paso 1 ==")
+    println("ensayos=$ensayos, tope_pasos=40, cap=", round(cap / 1e6, digits = 1),
+            "M movs/paso, hosts G(m,1/2) semilla 82+m")
+    println("c_k = k/log2(1/p_k). Celdas sobre el cap se declaran SALTEADAS.\n")
+    salteadas = 0
+    for m in ms
+        adj = gnp_jl(m, Xoshiro(82 + m))
+        L = log2(m)
+        println("### G($m,1/2)   log2(m) = ", round(L, digits = 3))
+        println(rpad("y", 4), lpad("c", 7), lpad("k", 3), lpad("c_k", 7),
+                lpad("movs/paso", 14), lpad("exito", 8), lpad("locmin", 8),
+                lpad("pasos_med", 10))
+        curva = Dict{Int,Vector{Tuple{Int,Float64}}}()   # k -> [(y, exito%)]
+        for k in ks
+            curva[k] = Tuple{Int,Float64}[]
+        end
+        ymax = floor(Int, 0.60 * m)
+        for y in 2:ymax
+            for k in ks
+                y - k - 1 < 0 && continue
+                m - y < 2k && continue          # el espacio de movimientos debe tener sentido
+                movs = binom(y, k) * binom(m - y, k)
+                if movs > cap
+                    println(rpad(y, 4), lpad(round(y / L, digits = 3), 7), lpad(k, 3),
+                            lpad(round(c_umbral(k), digits = 3), 7),
+                            lpad(round(Int, movs), 14), lpad("SALTEADA", 8),
+                            lpad("-", 8), lpad("-", 10))
+                    salteadas += 1
+                    continue
+                end
+                res = Vector{Tuple{Bool,Int,Int,Bool}}(undef, ensayos)
+                Threads.@threads for t in 1:ensayos
+                    res[t] = greedy_k_exhaustivo(adj, m, y, k,
+                                                 Xoshiro(7_000_000 + 100_000 * m +
+                                                         1_000 * y + 10 * k + t))
+                end
+                ok = count(r -> r[1], res)
+                ex = 100 * ok / ensayos
+                pasos = sort([r[2] for r in res if r[1]])
+                med = isempty(pasos) ? -1 : pasos[div(length(pasos), 2)+1]
+                push!(curva[k], (y, ex))
+                println(rpad(y, 4), lpad(round(y / L, digits = 3), 7), lpad(k, 3),
+                        lpad(round(c_umbral(k), digits = 3), 7),
+                        lpad(round(Int, movs), 14),
+                        lpad(string(round(ex, digits = 1), "%"), 8),
+                        lpad(count(r -> r[4], res), 8), lpad(med, 10))
+                flush(stdout)
+            end
+        end
+
+        # cruce al 50 % por interpolacion lineal, y los incrementos que deciden
+        println("\n  --- cruce c*_k = y*/log2($m) al 50 % de exito ---")
+        println("  ", rpad("k", 3), lpad("c_k", 8), lpad("y*", 8), lpad("c*_k", 8),
+                lpad("c*_k/c_k", 10), lpad("incremento", 12))
+        prev = NaN
+        for k in sort(collect(keys(curva)))
+            pts = curva[k]
+            length(pts) < 2 && continue
+            ystar = NaN
+            for i in 2:length(pts)
+                y0, e0 = pts[i-1]
+                y1, e1 = pts[i]
+                if e0 >= 50 && e1 < 50
+                    ystar = y0 + (y1 - y0) * (e0 - 50) / (e0 - e1)
+                    break
+                end
+            end
+            if isnan(ystar)
+                todas = all(e >= 50 for (_, e) in pts)
+                println("  ", rpad(k, 3), lpad(round(c_umbral(k), digits = 3), 8),
+                        lpad(todas ? ">rango" : "<rango", 8), lpad("-", 8),
+                        lpad("-", 10), lpad("-", 12))
+                continue
+            end
+            cs = ystar / L
+            inc = isnan(prev) ? NaN : cs - prev
+            println("  ", rpad(k, 3), lpad(round(c_umbral(k), digits = 3), 8),
+                    lpad(round(ystar, digits = 2), 8), lpad(round(cs, digits = 3), 8),
+                    lpad(round(cs / c_umbral(k), digits = 3), 10),
+                    lpad(isnan(inc) ? "-" : string(round(inc, digits = 3)), 12))
+            prev = cs
+        end
+        println()
+    end
+    println("celdas SALTEADAS por el cap: $salteadas (declaradas arriba, no truncadas)")
+end
+
 function modo_bench()
     hosts, puntos = leer_inputs("resultados_funsearch/kswaps_inputs.txt")
 
@@ -622,6 +847,7 @@ function modo_bench()
 end
 
 function main()
+    pl = s -> [parse(Int, x) for x in split(s, ",")]
     modo = length(ARGS) >= 1 ? ARGS[1] : "validar"
     if modo == "validar"
         exit(modo_validar() ? 0 : 1)
@@ -634,12 +860,23 @@ function main()
     elseif modo == "bench"
         modo_bench()
     elseif modo == "k3sweep"
-        pl(s) = [parse(Int, x) for x in split(s, ",")]
         ms = length(ARGS) >= 2 ? pl(ARGS[2]) : [48, 64]
         ys = length(ARGS) >= 3 ? pl(ARGS[3]) : [6, 8, 10, 12, 14]
         ks = length(ARGS) >= 4 ? pl(ARGS[4]) : [1, 2, 3, 4]
         e = length(ARGS) >= 5 ? parse(Int, ARGS[5]) : 40
         modo_k3sweep(ms, ys, ks, e)
+    elseif modo == "k3fine"
+        ms = length(ARGS) >= 2 ? pl(ARGS[2]) : [24, 32]
+        ks = length(ARGS) >= 3 ? pl(ARGS[3]) : [1, 2, 3, 4, 5, 6]
+        e = length(ARGS) >= 4 ? parse(Int, ARGS[4]) : 40
+        cap = length(ARGS) >= 5 ? parse(Float64, ARGS[5]) : 2.0e8
+        modo_k3fine(ms, ks, e, cap)
+    elseif modo == "k3hosts"
+        ks = length(ARGS) >= 2 ? pl(ARGS[2]) : [1, 2, 3, 4, 5, 6]
+        e = length(ARGS) >= 3 ? parse(Int, ARGS[3]) : 24
+        cap = length(ARGS) >= 4 ? parse(Float64, ARGS[4]) : 2.0e8
+        sem = length(ARGS) >= 5 ? parse(Int, ARGS[5]) : 2
+        modo_k3hosts(ks, e, cap, sem)
     else
         println("modos: validar | k1 [R] | k3 [ensayos]")
     end

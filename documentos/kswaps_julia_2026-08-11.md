@@ -361,7 +361,7 @@ hosts `G(m,½)` con semilla `82+m`. Cruce = interpolación lineal al 50 % de éx
   con **1/40** mínimos locales certificados. `y=14 > 2·log₂64 = 12`, o sea
   `F(G(64,½)) ≥ 14 = 2,33·log₂m`, con `φ=0` verificado a mano.
 
-### 7ter.2 Lo negativo, y hay que decirlo
+### 7ter.2 Lo negativo — ⚠ REFUTADO por §7quater, se deja por trazabilidad
 
 **Los incrementos de `c*_k` decaen geométricamente**, factor ≈ 0,6:
 
@@ -392,25 +392,166 @@ acelerada (1,40 → 1,36 → 1,27 → 1,15; saltos −0,04, −0,10, −0,12).
 4. Es una **cota inferior** del alcance: el greedy es steepest descent con `tope_pasos=40`,
    no búsqueda óptima.
 
-⟹ Etiqueta correcta: **la escalera de `k` está medida monótona y por encima de `c_k`, con
-la conjetura `0,63` refutada; y la divergencia `c*_k → ∞` queda SIN respaldo medido y con
-evidencia de saturación.** Para decidirlo hace falta `k ≥ 5,6` y grilla de `y` fina, que
-ahora es barato.
+⟹ Etiqueta que se puso acá: *"divergencia SIN respaldo, con evidencia de saturación"*.
+**⚠ Esa lectura quedó REFUTADA por el barrido fino — ver §7quater.** El error fue
+extrapolar una serie geométrica sobre 4 puntos con grilla de `y` de paso 2.
+
+## 7quater. ★★ Barrido FINO `k = 1…8`: la saturación era artefacto de la grilla
+
+**Diseño, y por qué no hay muestreo.** A `k=5,6` el espacio de movimientos explota
+(`m=64, y=16, k=6` son `~10¹¹` por paso) y muestrear reintroduciría el sesgo que todo este
+bloque eliminó. La salida la dio un dato del barrido grueso que había pasado inadvertido:
+**`c*` resultó estable en `m`** (`k=2` dio 1,920 / 1,930 / 1,933 en `m=32/48/64`, tres
+decimales). Si `c*` no depende de `m` en este rango, **no hace falta `m` grande: hace falta
+el mismo `m` a través de `k`** — y a `m=32` el espacio se estrecha por los dos lados, así
+que `k=8` vuelve a ser exhaustivo (`C(16,8)² = 1,66·10⁸`).
+
+`modo_k3fine`: `m=32`, `k = 1…8`, **grilla de `y` de paso 1**, 24 ensayos, exhaustivo, tope
+declarado de `2·10⁸` movimientos/paso, celdas sobre el tope **impresas como SALTEADAS**
+(nunca truncadas en silencio). Cruce por interpolación al 50 %, calculado por el código.
+
+| `k` | `c_k` | **`c*_k`** | `c*_k / c_k` | incremento |
+|---|---|---|---|---|
+| 1 | 1,000 | 1,371 | 1,371 | — |
+| 2 | 1,413 | 1,920 | 1,358 | +0,549 |
+| 3 | 1,788 | 2,167 | 1,212 | +0,247 |
+| 4 | 2,138 | 2,286 | 1,069 | +0,119 |
+| 5 | 2,472 | 2,512 | 1,016 | +0,227 |
+| 6 | 2,793 | 2,667 | 0,955 | +0,154 |
+| 7 | 3,104 | 2,738 | 0,882 | +0,072 |
+| 8 | 3,407 | **2,815** | 0,826 | +0,077 |
+
+### 7quater.1 La saturación en 2,73 queda refutada
+
+`c*` **pasa 2,73 en `k=6` (2,667 → 2,738 → 2,815) y sigue subiendo en `k=8`, sin
+plateau**. Los incrementos no son geométricos: +0,55, +0,25, +0,12, **+0,23**, +0,15,
++0,07, +0,08 — el salto en `k=5` rompe la monotonía sobre la que se apoyaba la
+extrapolación de §7ter.2. Lección registrada: **extrapolar una geométrica sobre 4 puntos de
+una grilla gruesa no es una medición** (novena vez en el proyecto que una lectura sobre
+grilla insuficiente da un falso negativo).
+
+### 7quater.2 Pero la tesis fuerte tampoco queda respaldada — y ahora se ve por qué
+
+**`c*_k / c_k` cruza 1 en `k ≈ 5` y sigue cayendo** (1,371 → 0,826). O sea `c*_k` crece,
+pero **cada vez más lento que `c_k`**. Y eso da vuelta la observación de §7ter.1: el
+"el greedy llega más allá del umbral de conteo" **se invierte a partir de `k=6`**, donde el
+greedy ya **no** alcanza la disponibilidad.
+
+Ese hueco que se abre entre disponibilidad (`c_k`, conteo, K1 45/45 ✓) y constructibilidad
+(`c*_k`, este descenso) **es exactamente donde vive la clausura para `k`-testigos**, que
+sigue abierta (precio (a) de `tecnicas_exportables`). El barrido no lo cierra: lo
+**localiza y lo cuantifica** por primera vez.
+
+**Divergencia vs saturación sigue ABIERTA.** Desde `k=7` los incrementos se estabilizan
+en ≈ 0,075 y eso se lee para los dos lados: lineal lento en `k` (divergente) o cola
+geométrica de razón ≈ 0,9 (convergente a ≈ 3,5). Con 8 puntos no se decide.
+
+### 7quater.3 Lo que sí queda firme
+
+**`c*_3 = 2,167 > 2`**, medido con enumeración exhaustiva y grilla de paso 1. El techo de
+**toda** ruta Ramsey es `2log₂n`, y `k=3` ya lo pasa. Con `c*_8 = 2,815` el margen sobre
+ese techo es del **41 %**. Sigue siendo alcance de un descenso sobre `G(m,½)`, no un
+teorema — pero es el número que hay que superar o explicar.
+
+## 7quinquies. ★★ Hosts duros y segunda semilla: el punto 2 cerrado, §7quater recalibrada
+
+**Diseño.** `modo_k3hosts` corre el barrido fino de §7quater sobre **hosts importados**, no
+sólo `G(m,½)`: los dos minimizadores **certificados** que vienen de Python en
+`kswaps_inputs.txt`, más `G(32,½)` y `G(40,½)` con **semilla nueva** (`Xoshiro(1000s+m)`,
+distinta de la `82+m` de §7quater). `k = 1…8`, 24 ensayos, exhaustivo, tope 2·10⁸,
+**102 celdas declaradas SALTEADAS** (ninguna truncada en silencio). ⚠ Las semillas de
+ensayo son `hash((nombre,m,y,k,t))` ⟹ la comparación entre hosts **no es apareada**.
+
+| host | `m` | `k=1` | `k=2` | `k=3` | `k=4` | `k=5` | `k=6` | `k=7` | `k=8` |
+|---|---|---|---|---|---|---|---|---|---|
+| **cert** `m=32` | 32 | 1,380 | 1,900 | 2,133 | 2,371 | 2,543 | **2,683** | **2,782** | **2,829** |
+| **cert** `m=40` | 40 | 1,281 | 1,848 | 2,192 | 2,523 | 2,648 | >rango | >rango | >rango |
+| `G(32,½)` sem. 1032 | 32 | 1,371 | 1,729 | 2,073 | 2,200 | 2,415 | 2,467 | 2,496 | **2,480** |
+| `G(40,½)` sem. 1040 | 40 | 1,409 | 1,837 | 2,255 | 2,385 | 2,688 | >rango | >rango | >rango |
+
+Los `>rango` de `m=40` son la **pinza del tope**, no falta de señal: a `m=40` el costo por
+celda pasa 2·10⁸ exactamente donde vive el cruce (§8 punto 1).
+
+### 7quinquies.1 El punto 2 de §8 queda cerrado, y a favor
+
+**`c*_k` NO se cae en los hosts duros.** El minimizador certificado `m=32` es el **más
+alto** de los tres hosts a `m=32` en todo `k ≥ 6`, y `cert m=40` le gana a su `G` en `k=4`
+(2,523 vs 2,385). Y sobre todo: **`c*_3 > 2` en los cuatro hosts** (2,073 / 2,133 / 2,192 /
+2,255) ⟹ la afirmación de §7quater.3 —`k=3` ya pasa el techo `2log₂n` de toda ruta
+Ramsey— sobrevive **sobre los minimizadores certificados**, que era exactamente la
+debilidad registrada en §7ter.3 punto 3.
+
+### 7quinquies.2 ⚠ Pero la lectura "sin plateau" de §7quater no resiste el ruido de host
+
+Los tres hosts a `m = 32`, y sus incrementos:
+
+| host | `c*_8` | incrementos `k=2…8` |
+|---|---|---|
+| cert `m=32` | 2,829 | +0,520 +0,233 +0,238 +0,172 +0,140 +0,099 **+0,047** |
+| `G(32,½)` sem. 114 (§7quater) | 2,815 | +0,549 +0,247 +0,119 +0,226 +0,155 +0,071 **+0,077** |
+| `G(32,½)` sem. 1032 | **2,480** | +0,358 +0,344 +0,127 +0,215 +0,052 +0,029 **−0,016** |
+
+**Dispersión host-a-host en `c*_8` = 0,349. Incremento típico en `k ≥ 5` = 0,076. Ratio
+4,6×.** O sea: la cantidad que §7quater midió para decidir "sube sin plateau" es **cuatro
+veces y media más chica que la variación entre hosts del mismo `m`**. Y en la semilla 1032
+el incremento a `k=8` es **negativo** (2,496 → 2,480): ese host **sí** se lee saturado
+en ≈ 2,5.
+
+⟹ Etiqueta correcta, en dos partes: **§7quater refutó bien a §7ter** (la grilla de paso 2
+era insuficiente, eso queda), pero **su propia conclusión "`c*` pasa 2,73 y sigue subiendo"
+es una lectura de UNA semilla**. Dos de los tres hosts a `m=32` pasan 2,73 en `k=7`; el
+tercero se queda en 2,50. Lección registrada (décima vez en el proyecto, y la primera
+aplicada a `c*` y no a `F`): **la regla de "mínimo sobre hosts, nunca una muestra
+favorable" vale también para los parámetros de la dinámica.**
+
+### 7quinquies.3 Lo que sobrevive a las dos pasadas
+
+1. **`c*_3 > 2`** — cuatro hosts, incluidos los dos certificados. Es el resultado firme, y
+   es el que importa: `k=3` pasa el techo de toda ruta Ramsey.
+2. **Monotonía `k = 1 → 6`**: los incrementos son positivos en los cuatro hosts sin
+   excepción. Lo que está en duda es la **cola** (`k ≥ 7`), no la subida.
+3. **`c*_k / c_k` decreciente, cruzando 1 en `k = 5–6` en los cuatro hosts**
+   (1,371 → 0,728 / 1,380 → 0,830 / 1,409 → 1,088). El hueco entre disponibilidad (`c_k`,
+   conteo, K1 45/45 ✓) y constructibilidad (`c*_k`) de §7quater.2 **es robusto a host y a
+   semilla** — y sigue siendo donde vive la clausura para `k`-testigos.
 
 ## 8. Lo que sigue
 
-Los dos frentes que estaban acá quedaron **hechos** (§7bis y §7ter). Lo que abren:
+§7ter y §7quater quedaron hechos, y §7quinquies cerró el frente de hosts duros. Lo que
+abren:
 
-1. **★ Decidir saturación vs divergencia: `k = 5, 6` con grilla de `y` de paso 1.** Es la
-   pregunta que §7ter.2 dejó abierta y la que decide si la línea `k`-swaps sigue siendo la
-   ruta principal a #82 o baja a "mejor constante que Ramsey". Con `c*_5, c*_6` medidos, el
-   patrón de incrementos (+0,53 / +0,33 / +0,19) se confirma o se rompe. Costo: la celda
-   peor (`m=64, y=16, k=6`) es `C(16,6)·C(48,6) ≈ 1,0·10^11` movimientos por paso —
-   **fuera de alcance exhaustivo**, hay que volver a muestreo *acotado y declarado* arriba
-   de `k=4`, o bajar `m`. Diseñar antes de correr.
-2. **Repetir §7ter sobre hosts duros**, no `G(m,½)`: minimizadores certificados y el
-   contraejemplo. Si `c*_k` cae ahí, la lectura cambia.
-3. **Chuffed como backend de la grilla** — 1,47× en UNSAT, pero **3,16× peor en SAT**
+1. **★★ Semillas múltiples por `m` — y es lo MÁS urgente, más que más `k`.** Con la
+   dispersión de §7quinquies.2 (0,349 en `c*_8` contra incrementos de 0,076), **una
+   semilla por `m` no alcanza para leer nada de la cola**: agregar `k` sobre una sola
+   semilla no agrega información, sólo más puntos con la misma barra de error. Hacen falta
+   `≥ 5` semillas por `m` y leer **media ± dispersión**, con el criterio fijado antes:
+   *divergencia* = la media crece con incrementos que exceden la dispersión;
+   *saturación* = los incrementos caen dentro de ella. Barato: el costo por semilla es el
+   ya medido (~13 min a 6 hilos para `m=32`, `k ≤ 8`).
+2. **★ La escalera exhaustiva NO está agotada en `k=8` — el tope no es el costo, es un
+   guard elegido.** `greedy_k_exhaustivo` genera `combs(y,k) × combs(m−y,k)` y sólo
+   necesita `m − y ≥ k`; el caller pide `m − y ≥ 2k`. A `m = 32`:
+
+   | guard | escalera alcanzable | costo máx. en la ventana |
+   |---|---|---|
+   | `m−y ≥ 2k` (actual) | `k ≤ 8` (`k=9,10` con `y*` fuera de ventana; `k ≥ 11` vacía) | 1,66·10⁸ |
+   | `m−y ≥ k` (necesario) | **`k ≤ 14`**, con `y*` dentro de ventana en todos | **1,4·10⁴** |
+
+   Cuatro órdenes **debajo** del tope vigente, y **compatible hacia atrás**: el cambio sólo
+   habilita celdas en `k=7` (`y=19`) y `k=8` (`y=17,18,19`), todas **arriba** de
+   `y* = 14,08` y con éxito ya 0 % ⟹ los ocho puntos de §7quater no se mueven.
+   ⚠ **Pero el guard `2k` no era gratuito**: a `k` cerca de `m−y` el espacio de movimientos
+   se adelgaza (`k=14, y=15` son 10 200 movimientos) y una falla ahí puede ser espacio ralo
+   en vez del umbral de conteo. Control obligatorio y declarado: reportar `|movs|` al lado
+   de `c*` y marcar desde qué `k` empieza a morder la ventana.
+3. **Los puntos 1 y 2 son UN solo diseño, no dos corridas**: guard relajado + 5 semillas
+   por `m` + columna de `|movs|`, con el criterio de divergencia/saturación fijado antes de
+   apretar enter. Correrlo separado repite el error de leer una muestra.
+4. **`m=40` se abre con el guard relajado.** Los `>rango` de `k=6,7` en los dos hosts de
+   `m=40` son celdas salteadas por el tope justo en el cruce; con la ventana ancha entran.
+   Eso da la comparación en `m` que §7quater asumió (estabilidad de `c*` en `m`) y que
+   todavía **no está medida sobre el mismo host a dos `m`**.
+5. **Chuffed como backend de la grilla** — 1,47× en UNSAT, pero **3,16× peor en SAT**
    (§7bis). Habría que medir `certified_F` completo, no consultas aisladas, antes de
    cambiar nada. Y los 8 certificados que faltan son `m=48`, arriba de lo medido.
 
@@ -423,7 +564,9 @@ cara, el costo/beneficio de armar `CpModelProto` a mano se cayó.
 
 | archivo | qué |
 |---|---|
-| `codigo/medir_kswaps.jl` | port; modos `validar` / `k1 [R]` / `k3 [ensayos]` / `bench` |
+| `codigo/medir_kswaps.jl` | port; modos `validar` / `k1 [R]` / `k3` / `bench` / `k3sweep` / `k3fine` / `k3hosts` |
+| `codigo/resultados_funsearch/kswaps_K3_fine.log` | §7quater: barrido fino `k=1…8`, `G(32,½)` sem. 114 |
+| `codigo/resultados_funsearch/kswaps_K3_hosts.log` | §7quinquies: 4 hosts (2 certificados + 2 `G` con semilla nueva) |
 | `codigo/exportar_hosts_kswaps.py` | vuelca hosts y `S` exactos de Python para validar |
 | `codigo/bench_kswaps_py.py` | lado Python del benchmark |
 | `codigo/resultados_funsearch/kswaps_inputs.{json,txt}` | las 225 entradas de validación |

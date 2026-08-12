@@ -8,3 +8,5 @@ G0 nucleo - G1 Lambda<=1 - G2 Krawtchouk - G3 vs TD_curva2 | S1 SIGMA - S2 resol
           SIG^1/k=1.7200 (pt 1.709) [lo 1.626, hi 1.801] curva=1.7487 | 2^(1-L/k)=1.322 | S4=1.301 | Q_limpio^1/k=1.396 | Lam1=0.0605 (curva 0.0738) | noresu(w:pl/npl)={1: '1/10'} | 199s 1693k draws topes=9
   m=2^16 k=5 npl= 8 x=0.464 z=2 | Lam_w: 0.28 0.01 0.01 0.14 0.63 1.00
           SIG^1/k=1.8926 (pt 1.615) [lo 1.530, hi 1.920] curva=1.8611 | 2^(1-L/k)=1.370 | S4=1.381 | Q_limpio^1/k=1.492 | Lam1=0.0144 (curva 0.0371) | noresu(w:pl/npl)={1: '7/8', 2: '8/8'} | 992s 3495k draws topes=1
+  m=2^18 k=6 npl= 8 x=0.478 z=3 | Lam_w: 0.28 0.02 0.02 0.06 0.23 0.73 1.00
+          SIG^1/k=1.8502 (pt 1.675) [lo 1.587, hi 1.886] curva=1.8203 | 2^(1-L/k)=1.372 | S4=1.348 | Q_limpio^1/k=1.458 | Lam1=0.0180 (curva 0.0548) | noresu(w:pl/npl)={1: '8/8', 2: '6/8', 3: '1/8', 5: '1/8'} | 10396s 37235k draws topes=4

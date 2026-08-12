@@ -515,6 +515,28 @@ favorable" vale también para los parámetros de la dinámica.**
    conteo, K1 45/45 ✓) y constructibilidad (`c*_k`) de §7quater.2 **es robusto a host y a
    semilla** — y sigue siendo donde vive la clausura para `k`-testigos.
 
+## 7sexies. Criterio PREFIJADO para el barrido de semillas (escrito antes de correr)
+
+Diseño único de §8.1–8.3, con la barra puesta **antes** de ver el resultado. `modo_k3sem`:
+`m = 32`, **guard relajado a `m − y ≥ k`**, `k = 1…14`, grilla de `y` de paso 1, 24 ensayos,
+exhaustivo, tope 2·10⁸, **`S = 6` semillas** de `G(32,½)` más el minimizador certificado.
+
+Notación: `μ_k` = media de `c*_k` sobre las 6 semillas; `disp` = media sobre `k = 8…14` del
+rango (`máx − mín`) entre semillas — la barra de error medida **en esta misma corrida**, no
+importada.
+
+- **DIVERGENCIA** si `μ₁₄ − μ₈ > disp` **y** los tres incrementos medios finales
+  (`k = 12, 13, 14`) son todos `> 0`.
+- **SATURACIÓN** si `μ₁₄ − μ₈ < 0,5·disp` **o** algún incremento medio en `k = 12…14` es `< 0`.
+- **INDECISO** en cualquier otro caso — y en ese caso la lectura publicable es
+  §7quinquies.3 (lo que sobrevive), nada más.
+
+**Control de espacio ralo** (lo que el guard `2k` compraba, ahora explícito): la tabla de
+cruce reporta `|movs|` **en el cruce** para cada `k`, y marca con `†` los `k` donde el
+extremo alto de la ventana lo fija el guard (`y ≤ m − k`) y no `0,60m`. A `m = 32` eso
+ocurre **sólo en `k = 14`** (`m − k = 18 < 19`): `k ≤ 13` corre con la ventana idéntica a
+la de §7quater, así que el guard **no interviene** en el rango que decide.
+
 ## 8. Lo que sigue
 
 §7ter y §7quater quedaron hechos, y §7quinquies cerró el frente de hosts duros. Lo que

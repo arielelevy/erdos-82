@@ -540,22 +540,23 @@ importados (minimizadores certificados, contraejemplo) y no solo sobre G(m,1/2),
 la debilidad registrada en la seccion 7ter.3 punto 3 de la nota.
 """
 function barrido_host(nombre::String, adj::Vector{Mask}, m::Int, ks::Vector{Int},
-                      ensayos::Int, cap::Float64)
+                      ensayos::Int, cap::Float64; guard::Int = 2)
     L = log2(m)
-    println("### $nombre   m=$m   log2(m) = ", round(L, digits = 3))
+    println("### $nombre   m=$m   log2(m) = ", round(L, digits = 3),
+            "   guard: m-y >= ", guard, "k")
     println(rpad("y", 4), lpad("c", 7), lpad("k", 3), lpad("c_k", 7),
             lpad("movs/paso", 14), lpad("exito", 8), lpad("locmin", 8),
             lpad("pasos_med", 10))
-    curva = Dict{Int,Vector{Tuple{Int,Float64}}}()
+    curva = Dict{Int,Vector{Tuple{Int,Float64,Float64}}}()
     for k in ks
-        curva[k] = Tuple{Int,Float64}[]
+        curva[k] = Tuple{Int,Float64,Float64}[]
     end
     salt = 0
     ymax = floor(Int, 0.60 * m)
     for y in 2:ymax
         for k in ks
             y - k - 1 < 0 && continue
-            m - y < 2k && continue
+            m - y < guard * k && continue
             movs = binom(y, k) * binom(m - y, k)
             if movs > cap
                 println(rpad(y, 4), lpad(round(y / L, digits = 3), 7), lpad(k, 3),
@@ -574,7 +575,7 @@ function barrido_host(nombre::String, adj::Vector{Mask}, m::Int, ks::Vector{Int}
             ex = 100 * ok / ensayos
             pasos = sort([r[2] for r in res if r[1]])
             med = isempty(pasos) ? -1 : pasos[div(length(pasos), 2)+1]
-            push!(curva[k], (y, ex))
+            push!(curva[k], (y, ex, movs))
             println(rpad(y, 4), lpad(round(y / L, digits = 3), 7), lpad(k, 3),
                     lpad(round(c_umbral(k), digits = 3), 7),
                     lpad(round(Int, movs), 14),
@@ -586,26 +587,33 @@ function barrido_host(nombre::String, adj::Vector{Mask}, m::Int, ks::Vector{Int}
 
     println("\n  --- cruce c*_k = y*/log2($m) al 50 % — $nombre ---")
     println("  ", rpad("k", 3), lpad("c_k", 8), lpad("y*", 8), lpad("c*_k", 8),
-            lpad("c*_k/c_k", 10), lpad("incremento", 12))
+            lpad("c*_k/c_k", 10), lpad("incremento", 12), lpad("movs_cruce", 13),
+            "  ventana")
     estrellas = Dict{Int,Float64}()
     prev = NaN
     for k in sort(collect(keys(curva)))
         pts = curva[k]
         length(pts) < 2 && continue
+        # marca si el extremo alto de la ventana lo fija el guard y no 0.60m
+        tope_guard = (m - guard * k) < ymax
+        vent = string(tope_guard ? "†guard y<=" : " 0.60m y<=",
+                      min(m - guard * k, ymax))
         ystar = NaN
+        movs_cruce = NaN
         for i in 2:length(pts)
-            y0, e0 = pts[i-1]
-            y1, e1 = pts[i]
+            y0, e0, v0 = pts[i-1]
+            y1, e1, v1 = pts[i]
             if e0 >= 50 && e1 < 50
                 ystar = y0 + (y1 - y0) * (e0 - 50) / (e0 - e1)
+                movs_cruce = max(v0, v1)
                 break
             end
         end
         if isnan(ystar)
-            todas = all(e >= 50 for (_, e) in pts)
+            todas = all(e >= 50 for (_, e, _) in pts)
             println("  ", rpad(k, 3), lpad(round(c_umbral(k), digits = 3), 8),
                     lpad(todas ? ">rango" : "<rango", 8), lpad("-", 8),
-                    lpad("-", 10), lpad("-", 12))
+                    lpad("-", 10), lpad("-", 12), lpad("-", 13), "  ", vent)
             continue
         end
         cs = ystar / L
@@ -614,11 +622,116 @@ function barrido_host(nombre::String, adj::Vector{Mask}, m::Int, ks::Vector{Int}
         println("  ", rpad(k, 3), lpad(round(c_umbral(k), digits = 3), 8),
                 lpad(round(ystar, digits = 2), 8), lpad(round(cs, digits = 3), 8),
                 lpad(round(cs / c_umbral(k), digits = 3), 10),
-                lpad(isnan(inc) ? "-" : string(round(inc, digits = 3)), 12))
+                lpad(isnan(inc) ? "-" : string(round(inc, digits = 3)), 12),
+                lpad(round(Int, movs_cruce), 13), "  ", vent)
         prev = cs
     end
     println()
     (nombre, m, estrellas, salt)
+end
+
+"""
+Barrido de SEMILLAS a m fijo con el guard relajado (seccion 7sexies de la nota).
+
+Motivo: la dispersion host-a-host medida en c*_8 fue 0.349 contra incrementos de 0.076
+(4.6x), asi que una sola semilla no resuelve la cola. Aca se corren S semillas y se
+reporta media +- rango, y el CRITERIO PREFIJADO lo evalua el codigo:
+
+  disp = media sobre k=8..14 del rango (max-min) entre semillas
+  DIVERGENCIA  si mu_14 - mu_8 >  disp      Y los incrementos medios k=12,13,14 son > 0
+  SATURACION   si mu_14 - mu_8 <  0.5*disp  O algun incremento medio en k=12..14 es < 0
+  INDECISO     en cualquier otro caso
+
+El guard va relajado a m-y >= k (el necesario: greedy_k_exhaustivo genera
+combs(y,k) x combs(m-y,k)). A m=32 el guard solo fija la ventana en k=14, asi que
+k<=13 corre con la ventana identica a la de 7quater y el cambio no interviene en el
+rango que decide. El control del espacio ralo va en la columna movs_cruce.
+"""
+function modo_k3sem(m::Int, ks::Vector{Int}, ensayos::Int, cap::Float64,
+                    semillas::Int, guard::Int)
+    println("== Barrido de SEMILLAS a m=$m — guard m-y >= ", guard, "k, exhaustivo ==")
+    println("ensayos=$ensayos, cap=", round(cap / 1e6, digits = 1),
+            "M movs/paso, S=$semillas semillas de G($m,1/2) + certificado si existe")
+    println("criterio PREFIJADO (7sexies): DIVERGENCIA si mu_max-mu_8 > disp y los 3 ",
+            "incrementos finales > 0;")
+    println("                              SATURACION si < 0.5*disp o algun incremento ",
+            "final < 0; INDECISO si no.\n")
+    todos = []
+    salt = 0
+    for s in 1:semillas
+        r = barrido_host("G($m,1/2)sem$s", gnp_jl(m, Xoshiro(50_000 + 97s + m)), m, ks,
+                         ensayos, cap; guard = guard)
+        push!(todos, r); salt += r[4]
+    end
+    # el certificado del mismo m, como host duro de referencia (no entra en la media)
+    cert = nothing
+    try
+        hosts, _ = leer_inputs("resultados_funsearch/kswaps_inputs.txt")
+        for h in hosts
+            if startswith(h.nombre, "cert") && h.m == m
+                cert = barrido_host(h.nombre, h.adj, h.m, ks, ensayos, cap; guard = guard)
+                salt += cert[4]
+                break
+            end
+        end
+    catch e
+        println("(sin certificado para m=$m: $e)")
+    end
+
+    kk = sort(ks)
+    println("="^96)
+    println("AGREGADO sobre $semillas semillas de G($m,1/2)  —  media +- rango")
+    println("="^96)
+    println(rpad("k", 4), lpad("c_k", 8), lpad("n_sem", 7), lpad("media", 9),
+            lpad("min", 9), lpad("max", 9), lpad("rango", 8), lpad("inc_medio", 11),
+            lpad("cert", 9))
+    mu = Dict{Int,Float64}()
+    rango = Dict{Int,Float64}()
+    prev = NaN
+    for k in kk
+        vals = [t[3][k] for t in todos if haskey(t[3], k)]
+        isempty(vals) && continue
+        mu[k] = sum(vals) / length(vals)
+        rango[k] = maximum(vals) - minimum(vals)
+        inc = isnan(prev) ? NaN : mu[k] - prev
+        cv = (cert !== nothing && haskey(cert[3], k)) ? string(round(cert[3][k], digits = 3)) : "-"
+        println(rpad(k, 4), lpad(round(c_umbral(k), digits = 3), 8), lpad(length(vals), 7),
+                lpad(round(mu[k], digits = 3), 9), lpad(round(minimum(vals), digits = 3), 9),
+                lpad(round(maximum(vals), digits = 3), 9),
+                lpad(round(rango[k], digits = 3), 8),
+                lpad(isnan(inc) ? "-" : string(round(inc, digits = 3)), 11), lpad(cv, 9))
+        prev = mu[k]
+    end
+
+    # veredicto mecanico
+    println("\n", "="^96)
+    kd = sort([k for k in kk if haskey(mu, k) && k >= 8])
+    if length(kd) < 3
+        println("VEREDICTO: INDECISO — menos de 3 puntos con k>=8 (", length(kd),
+                "). No hay cola para leer.")
+    else
+        disp = sum(rango[k] for k in kd) / length(kd)
+        k8, kmax = first(kd), last(kd)
+        salto = mu[kmax] - mu[k8]
+        ult = [mu[kd[i]] - mu[kd[i-1]] for i in max(2, length(kd)-2):length(kd)]
+        todos_pos = all(x -> x > 0, ult)
+        alguno_neg = any(x -> x < 0, ult)
+        println("disp (media del rango en k=$k8..$kmax) = ", round(disp, digits = 3))
+        println("mu_$kmax - mu_$k8 = ", round(salto, digits = 3),
+                "   incrementos finales: ", join([string(round(x, digits = 3)) for x in ult], ", "))
+        ver = if salto > disp && todos_pos
+            "DIVERGENCIA"
+        elseif salto < 0.5 * disp || alguno_neg
+            "SATURACION"
+        else
+            "INDECISO"
+        end
+        println("VEREDICTO (criterio prefijado 7sexies): ", ver)
+        if ver == "INDECISO"
+            println("  => la lectura publicable sigue siendo 7quinquies.3, nada mas.")
+        end
+    end
+    println("\nceldas SALTEADAS por el cap: $salt (declaradas arriba, no truncadas)")
 end
 
 "Barrido fino sobre hosts IMPORTADOS (certificados) mas varias semillas de G(m,1/2)."
@@ -871,6 +984,14 @@ function main()
         e = length(ARGS) >= 4 ? parse(Int, ARGS[4]) : 40
         cap = length(ARGS) >= 5 ? parse(Float64, ARGS[5]) : 2.0e8
         modo_k3fine(ms, ks, e, cap)
+    elseif modo == "k3sem"
+        m = length(ARGS) >= 2 ? parse(Int, ARGS[2]) : 32
+        ks = length(ARGS) >= 3 ? pl(ARGS[3]) : collect(1:14)
+        e = length(ARGS) >= 4 ? parse(Int, ARGS[4]) : 24
+        cap = length(ARGS) >= 5 ? parse(Float64, ARGS[5]) : 2.0e8
+        S = length(ARGS) >= 6 ? parse(Int, ARGS[6]) : 6
+        g = length(ARGS) >= 7 ? parse(Int, ARGS[7]) : 1
+        modo_k3sem(m, ks, e, cap, S, g)
     elseif modo == "k3hosts"
         ks = length(ARGS) >= 2 ? pl(ARGS[2]) : [1, 2, 3, 4, 5, 6]
         e = length(ARGS) >= 3 ? parse(Int, ARGS[3]) : 24

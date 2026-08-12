@@ -149,6 +149,11 @@ y ahí el éxito es 100 % en los cuatro hosts. La parte del criterio que decide,
 - El precio identificado en `tecnicas_exportables` sigue entero: (a) re-derivar la
   clausura para `k`-testigos, (b) la rama estructural a escala `ω(log)` debe ir por
   A1/A2, no por books.
+  > ⚠ **Desactualizado (escrito el 11 a la tarde).** Las dos mitades se pagaron esa misma
+  > noche: (a) cerró **mejor** de lo esperado —`c*_k < c_k` derivado, `k/log₂3` refutado,
+  > falsificador C2 sin activar (`kswaps_B1_clausura`)— pero (b) quedó **REFUTADA**: A2 da
+  > `O(1)` contra `Θ(log m)` del boost, hueco de `log m` (`kswaps_B2_A1A2`). Y sobre el
+  > `c*_k` de la primera línea: ver **§7octies** — el medido en esta nota no es ese objeto.
 - Esta nota no toca (TD), (EB-Ψ), ni la ventana `δ`.
 
 ## 7. El otro lado: ¿y el solver? CP-SAT gana, medido
@@ -609,6 +614,48 @@ grande. Y a `m` grande la enumeración exhaustiva de `k`-swaps explota (§8.2: a
 costo ya pasa el tope justo en el cruce). Las dos condiciones son incompatibles con el
 método actual. **Ése es el problema a resolver, y es de diseño de medición, no de `k`.**
 
+## 7octies. ⚠⚠ Los dos `c*_k` son **objetos distintos con el mismo nombre**
+
+Esto ordena todo lo anterior y hay que dejarlo escrito antes que nada.
+
+| | **`c*_k` teórico** (`kswaps_B1_clausura` §1, §3) | **`c*_k` medido** (esta nota) |
+|---|---|---|
+| qué es | umbral de **clausura**: hasta qué `c` el argumento de flujo/testigos cierra | cruce al 50 % del **éxito del greedy** |
+| de dónde sale | break-even `m^k(1−x)^y > 1` ⟹ `x*_k = 1−2^{−k/c*_k}`, más Lemas P/E | `y*` interpolado en el barrido, `/log₂m` |
+| naturaleza | **condición suficiente para una técnica de prueba** | **alcance de una heurística** |
+| valor en `k=1` | `0,63093` (`= 1/log₂3`, probado) | `1,371` (medido) |
+| cota derivada | `c*_k < c_k` (Bloque 1 §3) ⟹ `→ ∞` | `≤ F/log₂m` (§7septies) ⟹ **acotado por el host** |
+
+**Consecuencia dura: ninguna medición de esta nota tocó nunca al `c*_k` teórico.** Y en
+particular el "`0,63·c_k` refutado" de §7ter.2 **no era una medición mala: era un error de
+categoría.** Comparaba `1,371` (lo que alcanza el greedy) contra `0,63` (lo que una técnica
+de prueba puede certificar). Que una heurística supere lo que la prueba certifica es
+**esperable**, no una contradicción — y no refuta la conjetura `c*_k ≈ 0,63·c_k`, que sigue
+donde la dejó el Bloque 1: **forma correcta, constante sin origen** (venía del Lema P, que
+no transfiere a `k ≥ 2`).
+
+Además §7septies acota **desde cuándo** la medición ni siquiera mide al greedy:
+
+| `k` | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| holgura `F − y*(k)` | 6,60 | 4,00 | 2,75 | 1,45 | 0,81 | 0,34 | 0,07 | −0,08 |
+| ¿mide el greedy? | ✓ | ✓ | ✓ | ✓ | borde | ✗ | ✗ | ✗ |
+
+⟹ **`c*_1…c*_4` medidos son legítimos** (el greedy está lejos del techo); **`c*_6` en
+adelante es `F/log₂m`**. Las cuatro secciones §7ter–§7sexies discutieron la cola `k ≥ 6`,
+que es justamente la parte sin contenido.
+
+**Lo que esta nota sí puede aportar a la línea**, y es nuevo: la **holgura** `F − y*(k)` y
+su umbral **`k*(m)`** = el `k` más chico con holgura ≈ 0 (medido: `k*(32) ≈ 7`). Si `k*(m)`
+crece con `m`, hace falta granularidad creciente — la historia `k = ω(1)`; si está acotado,
+`k`-swaps de tamaño fijo alcanzan. Es el observable correcto y es **barato**: no necesita la
+curva de `y`, sólo el greedy en `y = F` con `F` ya conocido exacto.
+
+⚠ **Nada de hoy toca el estado de la línea `k`-swaps**, que lo fijan los Bloques 1/1b/2 del
+2026-08-11: clausura acotada por disponibilidad (`c*_k < c_k → ∞`, falsificador C2 **sin
+activar**), y prioridad **baja** por el hueco de `log m` en la rama estructural
+(`kswaps_B2_A1A2` §3). Estado global: `documentos/estado_2026-08-09.md`.
+
 ## 8. Lo que sigue
 
 §7ter, §7quater, §7quinquies y §7sexies quedaron **hechos**, y §7septies mostró que los
@@ -642,7 +689,7 @@ cuatro medían la misma cosa: `F` del host. Lo que abre:
    `F` no sirve (hace falta infactibilidad certificada), así que no reemplaza a CP-SAT.
 5. **Chuffed como backend de la grilla** — 1,47× en UNSAT, pero **3,16× peor en SAT**
    (§7bis). Habría que medir `certified_F` completo, no consultas aisladas, antes de
-   cambiar nada. Y los 8 certificados que faltan son `m=48`, arriba de lo medido.
+   cambiar nada. Y los 4 certificados que faltan son `m=48`, arriba de lo medido.
 
 No hacer: perseguir `ORTools.jl` (§7.2). Con Chuffed ganándole a CP-SAT en la dirección
 cara, el costo/beneficio de armar `CpModelProto` a mano se cayó.

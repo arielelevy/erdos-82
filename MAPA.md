@@ -1,12 +1,17 @@
 # Mapa del proyecto Erdős #82
 
 **Documento VIGENTE — leerlo al empezar cada sesión.** No es archivo histórico: es el mapa de
-decisión. Actualizado **2026-08-08** (consolidado: 1169 → 603 líneas; §4bis–4septies archivadas
-en `historia/mapa_secciones_4bis_4septies.md`, nada perdido).
+decisión. Actualizado **2026-08-12** (§4bis–4septies archivadas en
+`historia/mapa_secciones_4bis_4septies.md`, nada perdido).
 
-**Orden de lectura**: §4novies (estado actual, en diez líneas) → **`documentos/sintesis_RAM_2026-08-08.md`**
-(la línea de trabajo actual con todas las demostraciones) → §5 (plan) si hace falta contexto
-histórico. §1–§4 y §4octies son el registro de cómo se llegó acá, con lo vigente marcado.
+**Orden de lectura**: **[`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md)
+manda** (su §0 tiene la actualización del 2026-08-12) → §4undecies acá (estado vigente en
+seis líneas) → `documentos/sintesis_RAM_2026-08-08.md` (las demostraciones) → §5 (plan) si
+hace falta contexto. §1–§4, §4octies, §4decies y §4novies son el registro de cómo se llegó
+acá, con lo vigente marcado.
+
+⚠ Las secciones `## 4*` van en orden **descendente de fecha**: 4undecies (12/08) es la más
+nueva, después 4decies (09/08), 4novies (07–08/08), 4octies (07/08).
 
 ---
 
@@ -429,7 +434,32 @@ fija la constante `√(2e)`. Teoremas A y B quedan como están.
 
 ---
 
-## 4decies. ★ ESTADO VIGENTE — 2026-08-09 (lo de abajo es histórico)
+## 4undecies. ★★ ESTADO VIGENTE — 2026-08-12 (lo de abajo es histórico)
+
+**El documento que manda sigue siendo
+[`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md), §0 actualizado hoy.**
+Lo de §4decies vale entero; lo que cambió es **el orden de trabajo**:
+
+- **(TD) no admite abaratamiento** (2026-08-11, tres rutas independientes). **`δ` y la
+  cancelación son la misma moneda: el teorema *es* la cancelación.** Atacarlo por
+  re-derivación queda descartado con evidencia — los dos eslabones siguen abiertos, pero
+  no por esa vía.
+- **★ El orden se invierte: primero la CONJUNTA (boost vs cake).** La cancelación medida
+  (`Σ^{1/k} ≈ 1,62–1,69`) soporta `c ≈ 0,69` y el sistema corre en `c = 0,525`: **~30 % de
+  margen sin explotar, y es el único número que ata que NO está trabado**
+  (`kswaps_B2_A1A2` §4).
+- **Línea `k`-swaps: viva, prioridad BAJA.** `c*_k < c_k → ∞` derivado (clausura acotada
+  por disponibilidad), `k/log₂3` refutado, Lema P no transfiere a `k ≥ 2`, falsificador C2
+  **sin activar**. Cae por el **hueco de `log m`** en la única rama estructural disponible
+  a escala `ω(log m)` (A2 da `O(1)` contra `Θ(log m)` del boost).
+- ⚠ **Corrección al bullet "umbral móvil" de §4decies**: `c_k → ∞` (disponibilidad, ley
+  medida 45/45) **sigue valiendo**. Lo que NO se puede afirmar es que la escalera *medida*
+  lo respalde: el `c*_k` medido y el teórico son **objetos distintos**, y el medido resultó
+  ser `F/log₂m` desde `k ≥ 6` (`F` exacto, 7/7 certificados). Observable correcto: la
+  holgura `F − y*(k)` y `k*(m)`.
+- Medición: **104/108 certificados** (faltan 4, todos `m=48`; en repesca al 2026-08-12).
+
+## 4decies. ★ ESTADO — 2026-08-09 (superado en el orden por 4undecies)
 
 **El documento que manda es [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md).**
 En diez líneas:
@@ -449,7 +479,7 @@ En diez líneas:
   Halász/KSSS (tres auditorías); "matar la dinámica".
 - **Fuera de (RAM)**: el **umbral de movimientos es móvil** (`c_k → ∞`, ley medida 45/45)
   ⟹ `k = ω(1)` es ruta a #82; y 7 técnicas exportables (README §15.4quater).
-- Medición: **100/108 certificados**.
+- Medición: **100/108 certificados** *(al 2026-08-09; hoy 104/108 — ver §4undecies)*.
 
 ## 4novies. Sesiones 2026-08-07 (tarde) y 2026-08-08 — resumen; el detalle está en la síntesis
 

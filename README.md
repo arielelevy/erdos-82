@@ -702,10 +702,28 @@ Plan detallado y reglas de evidencia:
 
 </details>
 
-### 15. Estado y plan vigente — 2026-08-10
+### 15. Estado y plan vigente — 2026-08-12
 
-Detalle operativo día a día: `MAPA.md` (§4septies para la sesión 2026-08-06/07) y el
-"Retomar acá" de `CLAUDE.md`. Acá va sólo el estado actual.
+**El documento que manda es [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md)**
+(su §0 tiene la actualización del 2026-08-12). Detalle día a día: `MAPA.md` §4undecies.
+Acá va sólo el estado actual.
+
+#### 15.0 Lo vigente en seis líneas
+
+- **(RAM) `f(n) ≥ (½+δ)log₂n` no está probada.** Arquitectura completa, ventana
+  `δ ∈ (0,02, ~0,03)` sobre el piso heredado **0,5192** (GNNW 2024). Abiertos: **(TD)** y
+  **(EB-Ψ)**.
+- **(TD) no admite abaratamiento por re-derivación** (2026-08-11, tres rutas
+  independientes). `δ` y la cancelación son la misma moneda: **el teorema *es* la
+  cancelación**.
+- **★ El número que ata y NO está trabado es la conjunta (boost vs cake)**: la cancelación
+  medida (`Σ^{1/k} ≈ 1,62–1,69`) soporta `c ≈ 0,69` y el sistema corre en `c = 0,525`.
+  ~30 % de margen sin explotar. **Es por donde se sigue.**
+- **Línea `k`-swaps**: viva, prioridad baja. `c*_k < c_k → ∞` derivado, falsificador C2 sin
+  activar; cae por un hueco de `log m` en la única rama estructural disponible a escala
+  `ω(log m)`.
+- **Medición: 104/108 certificados** (faltan 4, todos `m = 48`).
+- **Infraestructura nueva**: el núcleo de medición está **portado a Julia** (§15.4quinquies).
 
 #### 15.1 Contribución pública
 
@@ -1170,7 +1188,7 @@ UMBRAL:  c_k = k/log₂(1/p_k) ≈ 2k/log₂(πk) → ∞
 ```
 
 `k = 1` reproduce **exacto** el teorema ya probado. **Medido con criterio prefijado**
-(`codigo/medir_kswaps.py`): la ley de conteo acierta **45/45 puntos**, `obs/pred ∈
+(`codigo/medir_kswaps.py`; portado a Julia en `medir_kswaps.jl`, §15.4quinquies): la ley de conteo acierta **45/45 puntos**, `obs/pred ∈
 [0.65, 1.38]` (criterio `[0.4, 2.5]`), `k = 1,2,3`, sobre minimizadores certificados y
 `G(m,½)`; y la disponibilidad crece con `k` como predice (a `m=40, y=10`: 5.8 → 109 →
 1435 movimientos). Los `k` recién llegados no heredan grado, lo que cuesta `y^{−k/2}` =
@@ -1183,6 +1201,29 @@ UMBRAL:  c_k = k/log₂(1/p_k) ≈ 2k/log₂(πk) → ∞
 > arbitrariamente lento ⟹ `f/log n → ∞` = #82**. Precio identificado y finito: re-derivar
 > la clausura para `k`-testigos, y sustituir la rama de books por A1/A2 en el lado
 > estructural (GNNW topa en `2log₂n`; A1/A2 no).
+
+> ⚠ **ACTUALIZACIÓN 2026-08-11/12 — las dos mitades del "precio" se pagaron, y una salió
+> mal.** Detalle: `kswaps_B1_clausura`, `kswaps_B2_A1A2`, `kswaps_julia` §7septies–octies.
+>
+> - **La clausura (mitad 1): se derivó, y mejor de lo esperado.** `x*_k = 1−2^{−k/c*_k}`
+>   (reproduce exacto `k=1`), y **`c*_k < c_k`**: la clausura está acotada por la
+>   disponibilidad. El candidato `c*_k = k/log₂3` queda **REFUTADO** (viola esa cota desde
+>   `k=4`). El falsificador de la línea **no se activa**: `c_k → ∞`.
+>   ⚠ Pero el **Lema P no transfiere** a `k ≥ 2` (no hay involución complemento; medido
+>   `diam/(1−x*) = 2,44/2,62 > 2` contra el `≤ 2` que daría el lema). ⟹ la conjetura
+>   `c*_k ≈ 0,63·c_k` conserva la **forma** correcta pero **perdió el origen de su
+>   constante**. No hay hoy un `c*_k` con valor.
+> - **La rama estructural (mitad 2): REFUTADA.** A escala `y = ω(log m)` sólo queda A2
+>   (el eslabón «gemelos-entre-clases ⟹ A1» ya estaba refutado con certificado), y A2 da
+>   `Ω(2/(1−t)) = O(1)` contra los `Θ(log m)` del boost. **El hueco es `log m`, no una
+>   constante**, y está en la única rama disponible en el régimen objetivo.
+> - ⟹ **La línea sigue abierta pero baja a prioridad baja.** Lo que cae es la prioridad,
+>   no la línea.
+>
+> ⚠ **Y una advertencia sobre la medición**: el `c*_k` **medido** (cruce de éxito del
+> greedy, `medir_kswaps`) **no es** el `c*_k` **teórico** (umbral de clausura). Son objetos
+> distintos con el mismo nombre; el medido resultó ser `F/log₂m` desde `k ≥ 6` (§15.4sexies).
+> Ninguna medición publicada acá tocó nunca al teórico.
 
 **¿Sirve para (RAM) mismo?** No para el número: (RAM) vive en `c = ½+δ < 1`, donde los
 1-swaps ya abundan (`m^{½−δ}` por conjunto), y lo que ata `δ` es la conjunta de la
@@ -1211,6 +1252,51 @@ daría `f = Ω(n^{2/3−o(1)})`); *Halász para C1* (los pesos `m^{−w_J}` son 
 1/w!`, contabilidad; el rol de la función característica lo cumple W1/En-K); *KSSS a
 escala log* (su Thm 1.5 pide `|U|` **lineal**, y a escala log hay `m^c` frecuencias que
 dejan la unión en el borde: la escala log **encarece**, no abarata).
+
+#### 15.4quinquies Julia: el núcleo de medición portado, y qué habilitó (2026-08-11/12)
+
+`codigo/medir_kswaps.jl` porta a Julia el núcleo de conteo y dinámica de `k`-swaps. No
+necesita paquetes; se corre con
+`C:\Users\ArielLevy\AppData\Local\Programs\Julia-1.12.6\bin\julia.exe --threads=N`.
+Validado **exacto** contra Python sobre las 225 entradas de `kswaps_inputs.txt`.
+
+| | Python | Julia | speedup |
+|---|---|---|---|
+| conteo exhaustivo (4,55 M pares, 1 hilo) | 2,843 s | 0,020 s | **139,5×** |
+| dinámica, `k=3` | 75 k ev/s | 60,3 M ev/s | **799×** |
+
+**Lo importante no es el tiempo: es qué se puede medir.** Python muestreaba 4000
+movimientos por paso; Julia **enumera exhaustivo**. Eso eliminó el sesgo de muestreo que
+había producido la lectura de K3′.
+
+Modos: `validar` / `k1` / `k3` / `bench` / `k3sweep` / `k3fine` / `k3hosts` / `k3sem` /
+`exportar_sem`. El barrido de semillas (`k3sem`) evalúa el criterio prefijado por código y
+emite el veredicto, en vez de dejarlo a lectura.
+
+⚠ **No perseguir `ORTools.jl`**: el problema no es la plataforma sino el wrapper y el JLL
+mingw. Con Chuffed ganándole a CP-SAT en UNSAT (1,47×) pero perdiendo en SAT (3,16×), el
+costo/beneficio de armar `CpModelProto` a mano no cierra.
+
+#### 15.4sexies ⚠ La lección de 2026-08-12: un barrido saturado por el techo no mide nada
+
+Cuatro secciones consecutivas de `kswaps_julia_2026-08-11.md` (§7ter → §7sexies) midieron
+`c*_k` —el cruce de éxito del greedy— y sacaron **dos conclusiones opuestas** sobre si la
+escalera diverge. `F` exacto sobre los mismos siete hosts (**7/7 certificados**,
+`F ∈ {12,13,14}`) mostró que ninguna de las dos tenía contenido:
+
+> **`media(c_F) = 2,686` contra `μ₈ = 2,681`.** El greedy no estaba cerca del óptimo del
+> host: estaba **en** el óptimo. Desde `k ≥ 6`, `c*_k` medido **es** `F/log₂m`.
+
+Y la "dispersión entre semillas" que se había leído como ruido era el techo de cada host:
+`F` varía 2 vértices ⟹ rango en `c` de **0,400**, contra el **0,396** medido.
+
+Dos reglas que quedan:
+1. **Medir `F` exacto antes de leer un barrido**, y correr sólo donde quede holgura
+   (`≥ 3` vértices). El observable no saturado es la **holgura `F − y*(k)`**, no `c*_k`.
+2. **Un objeto medido y uno teórico con el mismo nombre no son el mismo objeto.** El
+   `c*_k` teórico es un *umbral de clausura* (condición suficiente para una técnica de
+   prueba); el medido es *el alcance de una heurística*. Compararlos hizo aparecer un
+   "refutado" que era un error de categoría.
 
 #### 15.5 Blancos públicos abiertos donde este repo ya tiene máquina
 
@@ -1385,6 +1471,20 @@ python validar_cpsat.py                     # CP-SAT contra HiGHS, índice por �
 python un_punto.py --m 64 --d 29 --seed 505 --ilp-time 600 --presupuesto 9000
 python anatomia_testigos.py --ms 24,28,32 --por-m 3      # ★ los testigos son genéricos
 python abundancia_det.py --m 20 --ys 4,5,6,7,8 --muestras 2   # ★ conteo por determinante
+```
+
+```bash
+# Julia: nucleo de k-swaps (sin paquetes). JL = ...\Julia-1.12.6\bin\julia.exe
+cd codigo
+$JL --threads=6 medir_kswaps.jl validar          # 225 entradas contra Python, exacto
+$JL --threads=6 medir_kswaps.jl bench            # speedup contra Python (139x / 799x)
+$JL --threads=12 medir_kswaps.jl k3sem 32 1,2,3,4,5,6,7,8 24 2e8 6 1
+                                                 # barrido de semillas + veredicto por codigo
+$JL --threads=1 medir_kswaps.jl exportar_sem 32 6 resultados_funsearch/hosts_k3sem.txt
+
+# y el control que hay que correr ANTES de leer cualquier barrido (2026-08-12):
+python F_exacto_k3sem.py resultados_funsearch/hosts_F_exacto.txt 60 300 8
+                                                 # F exacto certificado + holgura F - y*(k)
 ```
 
 ⚠ Las corridas de minimización son largas: lanzarlas **desacopladas** con logs y guardado

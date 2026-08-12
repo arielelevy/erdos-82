@@ -237,12 +237,39 @@ aparecen publicados. Los números de §7 son propios.
     `Model(ORTools.CPSATOptimizer)` muere con `copy_to is not supported`, y
     `direct_model(...)` muere con `MethodError: no method matching
     iterate(::MOI.VariableIndex)` — **en un modelo de 3 variables booleanas**. Es v0.1.1.
-  - ⟹ **ORTools.jl no es usable vía JuMP todavía.** No es una restricción de plataforma
-    (el JLL sí instala para Windows; la doc de MiniZinc.jl que dice "requires Linux" está
-    desactualizada): es madurez del wrapper. Queda abierta la ruta de armar `CpModelProto`
-    a mano contra `libortools`/`sat_runner`, salteando MOI — pero eso es un proyecto, y
-    §7.3 le quita casi toda la motivación.
+  - ⟹ **ORTools.jl no es usable vía JuMP todavía.** No es una restricción de plataforma:
+    es madurez del wrapper. Queda abierta la ruta de armar `CpModelProto` a mano contra
+    `libortools`/`sat_runner`, salteando MOI — pero eso es un proyecto, y §7.3 le quita
+    casi toda la motivación.
   - ⟹ **CP-SAT sólo es alcanzable por Python en esta máquina.**
+
+**Plataforma — desmentido con evidencia.** El `Artifacts.toml` local de `ORTools_jll`
+v9.15.0 declara **16 plataformas, incluida `x86_64-w64-mingw32-cxx11`** (el artifact
+`040ab5b3…` que efectivamente se bajó). La afirmación "ORTools_jll requires Linux" que
+circula en la doc de MiniZinc.jl **está desactualizada**. El registro también muestra que
+`ORTools`, `ORToolsBinaries` y `ORToolsGenerated` apuntan todos a
+`github.com/google/or-tools` — el wrapper Julia vive en el monorepo, así que los issues
+van ahí, no a un repo aparte.
+
+**Y el fallo de DLL no es un archivo faltante.** Se parsearon las tablas de imports PE:
+`libprotobuf.dll` referencia 26 DLLs y `fzn-cp-sat.exe` 18, y **todos los nombres
+resuelven** en el artifact, el `bin` de Julia o System32. Los dos únicos que no están en el
+artifact son el runtime de mingw (`libgcc_s_seh-1.dll`, `libstdc++-6.dll`) — que el JLL
+debería aportar vía `CompilerSupportLibraries_jll` y no declara. Pero **copiar los 104
+archivos + el runtime mingw a un solo directorio y correr desde ahí falla igual**
+(`0xC0000135`). ⟹ no es search-path ni archivo ausente: es fallo de inicialización / ABI
+dentro del build mingw. No se encontró issue upstream para ninguno de los dos síntomas.
+
+**Versiones (importa para la validez del benchmark)**:
+
+| proveedor | or-tools |
+|---|---|
+| `ORTools_jll` (mingw Windows, no carga) | 9.15.0 |
+| `ORToolsBinaries` (carga) | 9.14.6206 |
+| `ortools` de Python — **el que produjo los números de §7** | **9.15.6755** |
+
+Chuffed es un solver distinto, así que la comparación de §7.3 no queda contaminada por
+diferencia de versiones de or-tools.
 
 ### 7.3 Chuffed vs CP-SAT: el resultado que da vuelta la conclusión
 

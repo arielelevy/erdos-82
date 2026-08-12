@@ -537,47 +537,109 @@ extremo alto de la ventana lo fija el guard (`y ≤ m − k`) y no `0,60m`. A `m
 ocurre **sólo en `k = 14`** (`m − k = 18 < 19`): `k ≤ 13` corre con la ventana idéntica a
 la de §7quater, así que el guard **no interviene** en el rango que decide.
 
+## 7septies. ★★★ `F` exacto: **`c*_k` estaba midiendo el techo del host, no la granularidad**
+
+**Por qué se midió.** El barrido de semillas (§7sexies) dio **SATURACIÓN**, con `y*`
+saturando en ≈ 13,5. Antes de escribir nada sobre `k` había que descartar la lectura
+alternativa: que el greedy estuviera contra la **pared del host** y no contra el límite del
+movimiento. Criterio prefijado, en vértices: `brecha = media(F) − y*_pico` (13,51);
+**TECHO** si `≤ 1`, **HUECO** si `≥ 3`.
+
+`F` exacto por CP-SAT sobre **los mismos siete hosts**, con el conjunto reverificado a mano
+(`codigo/F_exacto_k3sem.py`; los hosts se vuelcan desde Julia con `exportar_sem`, mismas
+semillas exactas). **7/7 certificados** — no hay timeouts colados como si fueran óptimos.
+
+| host | `F` | `d` | `c_F = F/log₂m` | `y*(k=8)` | `y* − F` |
+|---|---|---|---|---|---|
+| sem1 | 14 | 7 | 2,800 | 12,92 | −1,08 |
+| sem2 | 13 | 6 | 2,600 | 13,00 | 0,00 |
+| sem3 | 12 | 6 | 2,400 | 12,50 | +0,50 |
+| sem4 | 13 | 6 | 2,600 | 13,45 | +0,45 |
+| sem5 | 14 | 7 | 2,800 | 14,08 | +0,08 |
+| sem6 | 14 | 6 | 2,800 | 14,48 | +0,48 |
+| **cert** `m=32` | 14 | 6 | 2,800 | 14,14 | +0,14 |
+
+**VEREDICTO (prefijado): TECHO.** `media(F) = 13,43` contra `y*_pico = 13,51`:
+**brecha `−0,08` vértices**. El greedy no está cerca del óptimo — **está en el óptimo**.
+
+### 7septies.1 Las tres coincidencias que lo cierran
+
+1. **`media(c_F) = 2,686` vs `μ₈ = 2,681`** — el techo del host y el pico del greedy
+   coinciden en **tres decimales**.
+2. **La "dispersión de host" de §7quinquies era el techo de cada host.** `F` varía 2
+   vértices entre semillas ⟹ rango en `c` de **0,400**; el rango medido de `c*_8` fue
+   **0,396**. No era ruido: era `F`.
+3. **`y* ≈ F` punto a punto** (desviación absoluta media 0,39 vértices, correlación 0,74).
+   Y explica el `c*_8 = 2,829 > c_F = 2,800` del certificado, que parecía imposible: `y*`
+   es un cruce **interpolado** entre `y = F` (éxito ≥ 50 %) e `y = F+1` (éxito 0), así que
+   cae en `(F, F+1]` por construcción una vez que el greedy es exacto.
+
+### 7septies.2 Qué le hace esto a las secciones anteriores
+
+- **§7sexies (SATURACIÓN): no habla de `k`.** A `m = 32` con `F ≤ 14`, `c*` **no podía**
+  pasar de ≈ 2,8 ni con `k = 100`. La escalera queda **SIN MEDIR, no refutada** — que es
+  distinto, y menos malo.
+- **§7quater ("pasa 2,73 y sigue subiendo"): era el greedy acercándose al techo**, no una
+  escalera divergiendo. Su refutación de §7ter sigue valiendo (la grilla de paso 2 era
+  insuficiente); su conclusión propia, no.
+- **§7quinquies.2 (ruido de semilla): la causa ya no es desconocida** — es `F` por host.
+  El diagnóstico "falta muestra" era correcto pero incompleto: faltaba **`m`**.
+- **§7quinquies.1 (hosts duros) se refuerza**: el certificado tiene `F = 14`, el máximo de
+  los siete, y `c*` acompaña. Que el certificado diera los `c*` más altos no era anomalía.
+- **Lo que NO toca: el umbral de conteo `c_k`.** K1 (45/45 ✓) se mide **contando
+  `k`-swaps disponibles**, no por éxito del greedy. Esa rama queda intacta.
+
+### 7septies.3 Lo que sobrevive, y la pared real
+
+**Sobrevive `c*_3 = 2,135`** con techo 2,686: en `k = 3` el greedy está **lejos** de la
+pared, así que esa medición es limpia. Pero hay que decir qué significa de verdad a este
+tamaño: `F/log₂m = 2,686 > 2` es un hecho de **`m = 32`**, con `log₂m = 5` y `F ≈ 13`.
+Son números chicos donde los efectos de tamaño finito dominan; **no es un enunciado
+asintótico** y no debe presentarse como "supera el techo de toda ruta Ramsey" sin ese
+calificador.
+
+**Y aparece un resultado colateral útil**: el greedy con `k`-swaps **encuentra `F` exacto**
+a `m = 32` (0,39 vértices de desviación media, en milisegundos contra 12–43 s de CP-SAT).
+Como oráculo de **cota inferior** con testigo —nunca de optimalidad— es material para el
+pipeline de la grilla.
+
+⚠ **La pared real del programa de medición, y no se corre con más `k`:** para decir algo
+de la escalera hace falta un régimen donde el greedy **no** esté en el óptimo, es decir `m`
+grande. Y a `m` grande la enumeración exhaustiva de `k`-swaps explota (§8.2: a `m = 40` el
+costo ya pasa el tope justo en el cruce). Las dos condiciones son incompatibles con el
+método actual. **Ése es el problema a resolver, y es de diseño de medición, no de `k`.**
+
 ## 8. Lo que sigue
 
-§7ter y §7quater quedaron hechos, y §7quinquies cerró el frente de hosts duros. Lo que
-abren:
+§7ter, §7quater, §7quinquies y §7sexies quedaron **hechos**, y §7septies mostró que los
+cuatro medían la misma cosa: `F` del host. Lo que abre:
 
-1. **★★ Semillas múltiples por `m` — y es lo MÁS urgente, más que más `k`.** Con la
-   dispersión de §7quinquies.2 (0,349 en `c*_8` contra incrementos de 0,076), **una
-   semilla por `m` no alcanza para leer nada de la cola**: agregar `k` sobre una sola
-   semilla no agrega información, sólo más puntos con la misma barra de error. Hacen falta
-   `≥ 5` semillas por `m` y leer **media ± dispersión**, con el criterio fijado antes:
-   *divergencia* = la media crece con incrementos que exceden la dispersión;
-   *saturación* = los incrementos caen dentro de ella. Barato: el costo por semilla es el
-   ya medido (~13 min a 6 hilos para `m=32`, `k ≤ 8`).
-2. **★ La escalera exhaustiva NO está agotada en `k=8` — el tope no es el costo, es un
-   guard elegido.** `greedy_k_exhaustivo` genera `combs(y,k) × combs(m−y,k)` y sólo
-   necesita `m − y ≥ k`; el caller pide `m − y ≥ 2k`. A `m = 32`:
-
-   | guard | escalera alcanzable | costo máx. en la ventana |
-   |---|---|---|
-   | `m−y ≥ 2k` (actual) | `k ≤ 8` (`k=9,10` con `y*` fuera de ventana; `k ≥ 11` vacía) | 1,66·10⁸ |
-   | `m−y ≥ k` (necesario) | **`k ≤ 14`**, con `y*` dentro de ventana en todos | **1,4·10⁴** |
-
-   Cuatro órdenes **debajo** del tope vigente, y **compatible hacia atrás**: el cambio sólo
-   habilita celdas en `k=7` (`y=19`) y `k=8` (`y=17,18,19`), todas **arriba** de
-   `y* = 14,08` y con éxito ya 0 % ⟹ los ocho puntos de §7quater no se mueven.
-   ⚠ **Pero el guard `2k` no era gratuito**: a `k` cerca de `m−y` el espacio de movimientos
-   se adelgaza (`k=14, y=15` son 10 200 movimientos) y una falla ahí puede ser espacio ralo
-   en vez del umbral de conteo. Control obligatorio y declarado: reportar `|movs|` al lado
-   de `c*` y marcar desde qué `k` empieza a morder la ventana.
-3. **Los puntos 1 y 2 son UN solo diseño, no dos corridas**: guard relajado + 5 semillas
-   por `m` + columna de `|movs|`, con el criterio de divergencia/saturación fijado antes de
-   apretar enter. Correrlo separado repite el error de leer una muestra.
-4. **`m=40` NO se abre con el guard: ahí el que muerde es el tope.** A `m=40` el guard
-   nunca es la restricción activa (`y ≤ m−2k` da 28 en `k=6`, pero `ymax = 0,60m = 24` es
-   más chico), así que relajarlo no cambia nada. Los `>rango` de `k=6,7` son puro tope: a
-   `k=6` sólo **4 celdas** caen bajo 2·10⁸ (`y = 7…10`) y **todas están debajo** del cruce
-   `y* ≈ 14`; a `k=8` queda **una**. Para abrirlo hay que subir el tope (las celdas en el
-   cruce cuestan ≈ 9·10⁸, o sea ~5× el tope actual) o volver a muestreo declarado.
-   ⟹ La **estabilidad de `c*` en `m`** —que §7quater asumió como premisa para justificar
-   medir a `m` fijo— sigue **sin estar medida sobre el mismo host a dos `m`** arriba de
-   `k=5`. Es una premisa abierta, no un dato.
+1. **★★★ El problema es el régimen de medición, no `k`.** Cualquier corrida futura de la
+   escalera tiene que satisfacer **las dos** condiciones a la vez, y hoy son incompatibles:
+   (a) `m` suficientemente grande para que el greedy **no** esté en el óptimo — o se vuelve
+   a medir `F`; (b) enumeración exhaustiva de `k`-swaps **asequible** — y el costo va como
+   `C(y,k)·C(m−y,k)`. A `m = 32` falla (a); a `m ≥ 40` falla (b). **Antes de correr nada
+   más hay que resolver esto**, y las salidas candidatas son de diseño, no de fuerza bruta:
+   - **Test de holgura previo**: medir `F` exacto primero y correr la escalera **sólo** en
+     hosts donde el greedy quede `≥ 3` vértices por debajo. Barato, y convierte (a) en un
+     filtro en vez de una apuesta.
+   - **Muestreo acotado y declarado** arriba de `k = 4`, con la cobertura impresa (que es
+     lo que K3′ ya sabe hacer, §7ter.3) — se pierde exhaustividad, pero (b) deja de morder.
+   - **Cambiar el observable**: `c*_k` está saturado por `F`; el que no lo está es la
+     **holgura** `F − y*(k)`, que a `m = 32` es 0,39 ± y mide directamente lo que interesa
+     (cuánto del óptimo alcanza el movimiento). Es el candidato más limpio.
+2. **★ Hasta que 1 se resuelva, no correr más escalera.** Está registrado el costo de no
+   hacerlo: cuatro secciones (§7ter → §7sexies) leyendo `F` y creyendo leer `k`, con dos
+   conclusiones opuestas publicadas la misma jornada.
+3. **`m=40` está bloqueado por el tope, no por el guard.** A `m=40` el guard nunca es la
+   restricción activa (`y ≤ m−2k` da 28 en `k=6`, pero `ymax = 0,60m = 24` es más chico).
+   Los `>rango` de `k=6,7` son puro tope: a `k=6` sólo **4 celdas** caen bajo 2·10⁸
+   (`y = 7…10`) y **todas están debajo** del cruce; a `k=8` queda **una**. Con `F(m=40)`
+   medido primero, se sabría de antemano si vale la pena subir el tope.
+4. **Colateral que sí conviene levantar**: el greedy `k`-swaps como **oráculo de cota
+   inferior con testigo** para `F` (§7septies.3) — 0,39 vértices de desviación a `m=32`, en
+   milisegundos. Para la grilla sirve en la dirección *encontrar testigo*; para **minimizar**
+   `F` no sirve (hace falta infactibilidad certificada), así que no reemplaza a CP-SAT.
 5. **Chuffed como backend de la grilla** — 1,47× en UNSAT, pero **3,16× peor en SAT**
    (§7bis). Habría que medir `certified_F` completo, no consultas aisladas, antes de
    cambiar nada. Y los 8 certificados que faltan son `m=48`, arriba de lo medido.

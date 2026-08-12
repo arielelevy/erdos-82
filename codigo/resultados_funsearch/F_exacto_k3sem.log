@@ -1,0 +1,24 @@
+== F exacto sobre los hosts de k3sem (CP-SAT) ==
+time_limit=60.0s por consulta, presupuesto=300.0s por host, workers=3
+y* medido por el greedy a m=32: ~13.5 (media sobre k), pico c*=2.681 en k=8
+
+criterio PREFIJADO: brecha = media(F) - y*_pico (13.51); TECHO si <=1, HUECO si >=3
+
+host                 m     F   cert    d  c_F=F/log2m     seg   lectura
+G(32,1/2)sem1       32    14   True    7        2.800    18.3   TECHO (greedy a <=1 vertice)
+G(32,1/2)sem2       32    13   True    6        2.600    14.3   TECHO (greedy a <=1 vertice)
+G(32,1/2)sem3       32    12   True    6        2.400    12.4   TECHO (greedy a <=1 vertice)
+G(32,1/2)sem4       32    13   True    6        2.600    42.8   TECHO (greedy a <=1 vertice)
+G(32,1/2)sem5       32    14   True    7        2.800    14.9   TECHO (greedy a <=1 vertice)
+G(32,1/2)sem6       32    14   True    6        2.800    23.7   TECHO (greedy a <=1 vertice)
+cert m=32           32    14   True    6        2.800    27.4   TECHO (greedy a <=1 vertice)
+
+F: min=12 max=14 media=13.43   certificados: 7/7
+c_F = F/log2(m): media=2.686
+c* del greedy (pico, k=8)      : 2.681
+y*_pico (vertices)             : 13.51
+BRECHA media(F) - y*_pico      : -0.08 vertices
+
+VEREDICTO (prefijado): TECHO — el greedy llega a <=1 vertice del optimo.
+  La SATURACION medida es artefacto de m=32, NO un enunciado sobre k.
+  La escalera queda SIN MEDIR, no refutada.

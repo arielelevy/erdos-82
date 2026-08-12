@@ -984,6 +984,20 @@ function main()
         e = length(ARGS) >= 4 ? parse(Int, ARGS[4]) : 40
         cap = length(ARGS) >= 5 ? parse(Float64, ARGS[5]) : 2.0e8
         modo_k3fine(ms, ks, e, cap)
+    elseif modo == "exportar_sem"
+        # vuelca los hosts de k3sem al formato de kswaps_inputs.txt para que Python
+        # pueda correrles certified_F exacto. MISMAS semillas que modo_k3sem.
+        m = length(ARGS) >= 2 ? parse(Int, ARGS[2]) : 32
+        S = length(ARGS) >= 3 ? parse(Int, ARGS[3]) : 6
+        ruta = length(ARGS) >= 4 ? ARGS[4] : "resultados_funsearch/hosts_k3sem.txt"
+        open(ruta, "w") do io
+            println(io, "HOSTS $S")
+            for s in 1:S
+                adj = gnp_jl(m, Xoshiro(50_000 + 97s + m))
+                println(io, "H G($m,1/2)sem$s $m ", join(string.(adj), " "))
+            end
+        end
+        println("escritos $S hosts de m=$m en $ruta")
     elseif modo == "k3sem"
         m = length(ARGS) >= 2 ? parse(Int, ARGS[2]) : 32
         ks = length(ARGS) >= 3 ? pl(ARGS[3]) : collect(1:14)

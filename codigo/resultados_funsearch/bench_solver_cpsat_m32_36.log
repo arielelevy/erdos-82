@@ -1,0 +1,30 @@
+m=32 idx=0: F=17 certificado, testigo en d=4, dmax=8 -> 10 consultas
+m=36 idx=0: F=20 certificado, testigo en d=5, dmax=9 -> 11 consultas
+
+2 instancias, 21 consultas. CP-SAT workers=2, time=60.0s
+
+  i   m   tipo   d   k   veredicto      seg   esperado
+  0  32    SAT   4  17     testigo    0.069    testigo
+  0  32  UNSAT   0  18  infactible    0.004 infactible
+  0  32  UNSAT   1  18  infactible    0.054 infactible
+  0  32  UNSAT   2  18  infactible    0.126 infactible
+  0  32  UNSAT   3  18  infactible    0.419 infactible
+  0  32  UNSAT   4  18  infactible    0.183 infactible
+  0  32  UNSAT   5  18  infactible    0.062 infactible
+  0  32  UNSAT   6  18  infactible    0.053 infactible
+  0  32  UNSAT   7  18  infactible    0.001 infactible
+  0  32  UNSAT   8  18  infactible    0.000 infactible
+  1  36    SAT   5  20     testigo    0.092    testigo
+  1  36  UNSAT   0  21  infactible    0.001 infactible
+  1  36  UNSAT   1  21  infactible    0.042 infactible
+  1  36  UNSAT   2  21  infactible    0.140 infactible
+  1  36  UNSAT   3  21  infactible    1.201 infactible
+  1  36  UNSAT   4  21  infactible    1.137 infactible
+  1  36  UNSAT   5  21  infactible    0.426 infactible
+  1  36  UNSAT   6  21  infactible    0.058 infactible
+  1  36  UNSAT   7  21  infactible    0.045 infactible
+  1  36  UNSAT   8  21  infactible    0.001 infactible
+  1  36  UNSAT   9  21  infactible    0.000 infactible
+
+errores de veredicto CP-SAT: 0
+CP-SAT total: SAT 0.16s  UNSAT (la direccion cara) 3.95s  peor 1.20s

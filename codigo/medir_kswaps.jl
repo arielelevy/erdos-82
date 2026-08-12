@@ -470,6 +470,69 @@ function modo_k3(ensayos::Int)
     end
 end
 
+"G(m,1/2) generado en Julia con semilla fija (reproducible por semilla, no por host importado)."
+function gnp_jl(m::Int, rng)
+    adj = zeros(Mask, m)
+    for i in 1:m, j in (i + 1):m
+        if rand(rng) < 0.5
+            adj[i] |= bitof(j)
+            adj[j] |= bitof(i)
+        end
+    end
+    adj
+end
+
+"""
+Barrido de y a m fijo para LOCALIZAR el cruce (seccion 5.3.2 de la nota del 2026-08-11).
+
+A y fijo, subir m BAJA c = y/log2(m), asi que m=48/64 con y=10 es MAS FACIL que m=40.
+Lo que resuelve la ubicacion del umbral es barrer y a cada m y ver donde cada k pasa de
+exito ~100 % a ~0 %. Eso da c*_k = y*/log2(m) medido, contra dos predicciones:
+    c_k        = k/log2(1/p_k)        (umbral de disponibilidad, conjetura medida)
+    0.63 * c_k                        (c*_k, la conjetura del constructivo)
+"""
+function modo_k3sweep(ms::Vector{Int}, ys::Vector{Int}, ks::Vector{Int}, ensayos::Int)
+    println("== Barrido de y para localizar el cruce — enumeracion EXHAUSTIVA ==")
+    println("ensayos=$ensayos por celda, tope_pasos=40, hosts G(m,1/2) semilla 82+m")
+    println("c_k = k/log2(1/p_k); c*_k conjeturado = 0.63*c_k\n")
+    for m in ms
+        adj = gnp_jl(m, Xoshiro(82 + m))
+        println("### G($m,1/2)   log2(m) = ", round(log2(m), digits = 3))
+        println(rpad("y", 4), lpad("c", 7), lpad("k", 3), lpad("c_k", 7),
+                lpad("0.63c_k", 9), lpad("movs/paso", 13), lpad("exito", 8),
+                lpad("locmin", 8), lpad("pasos_med", 10), lpad("pred", 7))
+        for y in ys
+            y >= div(m, 2) && continue
+            c = y / log2(m)
+            for k in ks
+                y - k - 1 < 0 && continue
+                movs = binom(y, k) * binom(m - y, k)
+                res = Vector{Tuple{Bool,Int,Int,Bool}}(undef, ensayos)
+                Threads.@threads for t in 1:ensayos
+                    res[t] = greedy_k_exhaustivo(adj, m, y, k,
+                                                 Xoshiro(9_000_000 + 100_000 * m +
+                                                         1_000 * y + 10 * k + t))
+                end
+                ok = count(r -> r[1], res)
+                pasos = sort([r[2] for r in res if r[1]])
+                med = isempty(pasos) ? -1 : pasos[div(length(pasos), 2)+1]
+                loc = count(r -> r[4], res)
+                # prediccion: disponible si c < c_k
+                pred = c < c_umbral(k) ? "vive" : "muere"
+                println(rpad(y, 4), lpad(round(c, digits = 3), 7), lpad(k, 3),
+                        lpad(round(c_umbral(k), digits = 3), 7),
+                        lpad(round(0.63 * c_umbral(k), digits = 3), 9),
+                        lpad(round(Int, movs), 13),
+                        lpad(string(round(100 * ok / ensayos, digits = 1), "%"), 8),
+                        lpad(loc, 8), lpad(med, 10), lpad(pred, 7))
+                flush(stdout)
+            end
+        end
+        # cruce medido por k: el mayor y con exito >= 50 %
+        println()
+    end
+end
+
 function modo_bench()
     hosts, puntos = leer_inputs("resultados_funsearch/kswaps_inputs.txt")
 
@@ -570,6 +633,13 @@ function main()
         modo_k3(e)
     elseif modo == "bench"
         modo_bench()
+    elseif modo == "k3sweep"
+        pl(s) = [parse(Int, x) for x in split(s, ",")]
+        ms = length(ARGS) >= 2 ? pl(ARGS[2]) : [48, 64]
+        ys = length(ARGS) >= 3 ? pl(ARGS[3]) : [6, 8, 10, 12, 14]
+        ks = length(ARGS) >= 4 ? pl(ARGS[4]) : [1, 2, 3, 4]
+        e = length(ARGS) >= 5 ? parse(Int, ARGS[5]) : 40
+        modo_k3sweep(ms, ys, ks, e)
     else
         println("modos: validar | k1 [R] | k3 [ensayos]")
     end

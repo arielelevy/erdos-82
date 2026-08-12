@@ -1,0 +1,74 @@
+julia 1.12.6   2 instancias, 21 consultas
+instancias: m=32 F=17 d*=4  m=36 F=20 d*=5
+
+================================================================================================
+HiGHS  (JuMP 1.31.1)   time_limit=60.0s
+================================================================================================
+  i   m   tipo   d   k |       cpsat      seg |       HiGHS      seg   armado | veredicto
+  1  32    SAT   4  17 |     testigo    0.069 |     testigo    1.124    0.001 | ok
+  1  32  UNSAT   0  18 |  infactible    0.004 |  infactible    0.003    0.001 | ok
+  1  32  UNSAT   1  18 |  infactible    0.054 |  infactible    0.011    0.002 | ok
+  1  32  UNSAT   2  18 |  infactible    0.126 |  infactible    0.014    0.002 | ok
+  1  32  UNSAT   3  18 |  infactible    0.419 |  infactible    0.275    0.002 | ok
+  1  32  UNSAT   4  18 |  infactible    0.183 |  infactible    1.178    0.001 | ok
+  1  32  UNSAT   5  18 |  infactible    0.062 |  infactible    0.544    0.002 | ok
+  1  32  UNSAT   6  18 |  infactible    0.053 |  infactible    0.148    0.001 | ok
+  1  32  UNSAT   7  18 |  infactible    0.001 |  infactible    0.004    0.001 | ok
+  1  32  UNSAT   8  18 |  infactible    0.000 |  infactible    0.003    0.007 | ok
+  2  36    SAT   5  20 |     testigo    0.092 |     testigo    3.214    0.002 | ok
+  2  36  UNSAT   0  21 |  infactible    0.001 |  infactible    0.008    0.002 | ok
+  2  36  UNSAT   1  21 |  infactible    0.042 |  infactible    0.009    0.002 | ok
+  2  36  UNSAT   2  21 |  infactible    0.140 |  infactible    0.008    0.002 | ok
+  2  36  UNSAT   3  21 |  infactible    1.201 |  infactible    0.065    0.002 | ok
+  2  36  UNSAT   4  21 |  infactible    1.137 |  infactible    0.547    0.002 | ok
+  2  36  UNSAT   5  21 |  infactible    0.426 |  infactible    4.491    0.002 | ok
+  2  36  UNSAT   6  21 |  infactible    0.058 |  infactible    0.908    0.001 | ok
+  2  36  UNSAT   7  21 |  infactible    0.045 |  infactible    0.201    0.001 | ok
+  2  36  UNSAT   8  21 |  infactible    0.001 |  infactible    0.004    0.002 | ok
+  2  36  UNSAT   9  21 |  infactible    0.000 |  infactible    0.002    0.001 | ok
+------------------------------------------------------------------------------------------------
+SAT     cpsat     0.16s   HiGHS      4.34s   ratio   26.95x
+UNSAT   cpsat     3.95s   HiGHS      8.42s   ratio    2.13x  <- la direccion CARA
+TOTAL   cpsat     4.11s   HiGHS     12.76s   ratio    3.10x
+peor consulta HiGHS: 4.49s   indecisos (timeout): 0/21   discrepancias: 0
+
+================================================================================================
+SCIP  (JuMP 1.31.1)   time_limit=60.0s
+================================================================================================
+  i   m   tipo   d   k |       cpsat      seg |        SCIP      seg   armado | veredicto
+  1  32    SAT   4  17 |     testigo    0.069 |     testigo    0.241    0.002 | ok
+  1  32  UNSAT   0  18 |  infactible    0.004 |  infactible    0.019    0.002 | ok
+  1  32  UNSAT   1  18 |  infactible    0.054 |  infactible    0.006    0.003 | ok
+  1  32  UNSAT   2  18 |  infactible    0.126 |  infactible    0.024    0.002 | ok
+  1  32  UNSAT   3  18 |  infactible    0.419 |  infactible    0.516    0.002 | ok
+  1  32  UNSAT   4  18 |  infactible    0.183 |  infactible    3.203    0.002 | ok
+  1  32  UNSAT   5  18 |  infactible    0.062 |  infactible    0.670    0.002 | ok
+  1  32  UNSAT   6  18 |  infactible    0.053 |  infactible    0.023    0.002 | ok
+  1  32  UNSAT   7  18 |  infactible    0.001 |  infactible    0.003    0.002 | ok
+  1  32  UNSAT   8  18 |  infactible    0.000 |  infactible    0.037    0.078 | ok
+  2  36    SAT   5  20 |     testigo    0.092 |     testigo    8.267    0.003 | ok
+  2  36  UNSAT   0  21 |  infactible    0.001 |  infactible    0.003    0.003 | ok
+  2  36  UNSAT   1  21 |  infactible    0.042 |  infactible    0.005    0.002 | ok
+  2  36  UNSAT   2  21 |  infactible    0.140 |  infactible    0.005    0.003 | ok
+  2  36  UNSAT   3  21 |  infactible    1.201 |  infactible    0.069    0.003 | ok
+  2  36  UNSAT   4  21 |  infactible    1.137 |  infactible    1.635    0.003 | ok
+  2  36  UNSAT   5  21 |  infactible    0.426 |  infactible    6.063    0.003 | ok
+  2  36  UNSAT   6  21 |  infactible    0.058 |  infactible    1.411    0.003 | ok
+  2  36  UNSAT   7  21 |  infactible    0.045 |  infactible    0.081    0.003 | ok
+  2  36  UNSAT   8  21 |  infactible    0.001 |  infactible    0.003    0.003 | ok
+  2  36  UNSAT   9  21 |  infactible    0.000 |  infactible    0.002    0.003 | ok
+------------------------------------------------------------------------------------------------
+SAT     cpsat     0.16s   SCIP       8.51s   ratio   52.86x
+UNSAT   cpsat     3.95s   SCIP      13.78s   ratio    3.48x  <- la direccion CARA
+TOTAL   cpsat     4.11s   SCIP      22.29s   ratio    5.42x
+peor consulta SCIP: 8.27s   indecisos (timeout): 0/21   discrepancias: 0
+
+================================================================================================
+RESUMEN — la pregunta que importa: quien prueba INFACTIBILIDAD mas rapido
+================================================================================================
+backend       UNSAT_s     vs_cpsat  indecisos      TOTAL_s     vs_cpsat
+CP-SAT           3.95        1.00x          0         4.11        1.00x
+HiGHS            8.42        2.13x          0        12.76        3.10x
+SCIP            13.78        3.48x          0        22.29        5.42x
+
+discrepancias de veredicto totales: 0  (los backends coinciden donde ambos deciden)

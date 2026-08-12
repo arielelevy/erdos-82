@@ -309,21 +309,113 @@ régimen operativo es `m = 48/64`. La escalación a `m = 32, 36` queda pendiente
 único que podría cambiar la conclusión — aunque cambiaría de "4–8×" a otro número, no de
 ganador, salvo sorpresa.
 
+## 7bis. Escalación del solver a `m = 32, 36`: Chuffed aguanta en UNSAT, pierde en SAT
+
+Instancias con `F` certificado (`m=32`, `F=17`, `d*=4`; `m=36`, `F=20`, `d*=5`), 21
+consultas, `time_limit = 60 s`. **0 discrepancias y 0 indecisos en los cuatro backends.**
+
+| backend | UNSAT | vs CP-SAT | SAT | vs CP-SAT | TOTAL | vs CP-SAT |
+|---|---|---|---|---|---|---|
+| CP-SAT (2 workers) | 3,95 s | 1,00× | 0,16 s | 1,00× | 4,11 s | 1,00× |
+| **Chuffed (LCG)** | **2,68 s** | **0,68×** | 0,51 s | **3,16×** | **3,19 s** | **0,77×** |
+| HiGHS (MIP) | 8,42 s | 2,13× | 4,34 s | 26,9× | 12,76 s | 3,10× |
+| SCIP (MIP) | 13,78 s | 3,48× | 8,51 s | 52,9× | 22,29 s | 5,42× |
+
+Tres lecturas:
+
+1. **La ventaja de Chuffed en UNSAT sobrevive**: 0,59× → 0,68× (de 1,7× a 1,47× más
+   rápido). Es la dirección cara del proyecto, así que la conclusión de §7.3 se sostiene.
+2. **Chuffed es peor buscando testigos**: 0,96× → **3,16×**. No se veía a `m ≤ 28`. En
+   `certified_F` el costo está repartido entre las dos direcciones, así que esto es un
+   costo real, no cosmético.
+3. **La brecha de los MIP se cierra con `m`** (HiGHS 4,03× → 2,13×; SCIP 6,50× → 3,48×).
+   Siguen perdiendo, pero la tendencia va en contra de leer los números de `m ≤ 28` como
+   definitivos en cualquiera de los dos sentidos.
+
+## 7ter. ★ Barrido de `y`: el cruce localizado, y una mala noticia para la escalera
+
+⚠ **Corrección de diseño**: el plan original ("K3′ a `m=48/64`") estaba mal. A `y` fijo,
+subir `m` **baja** `c = y/log₂m`, así que `m=64, y=10` (`c=1,67`) es **más fácil** que
+`m=40, y=10` (`c=1,88`). Lo que localiza el umbral es **barrer `y` a cada `m`**.
+
+`modo_k3sweep`: `m ∈ {32,48,64}`, `y ∈ {4,…,14}`, `k ∈ {1,…,4}`, 40 ensayos por celda,
+enumeración exhaustiva (hasta **230 M movimientos por paso** en `m=64, y=14, k=4`),
+hosts `G(m,½)` con semilla `82+m`. Cruce = interpolación lineal al 50 % de éxito.
+
+| `k` | `c_k` predicho | `0,63·c_k` conjeturado | `c*` en `m=32` | `m=48` | `m=64` | **`c*_k` medio** | **`c*_k / c_k`** |
+|---|---|---|---|---|---|---|---|
+| 1 | 1,000 | 0,63 | 1,467 | 1,405 | 1,333 | **1,402** | **1,40** |
+| 2 | 1,413 | 0,89 | 1,920 | 1,930 | 1,933 | **1,928** | **1,36** |
+| 3 | 1,788 | 1,13 | 2,213 | 2,241 | 2,333 | **2,262** | **1,27** |
+| 4 | 2,138 | 1,35 | 2,421 | 2,474 | > 2,33 | **2,448** | **1,15** |
+
+### 7ter.1 Lo positivo, y es fuerte
+
+- **`c*_k ≈ 0,63·c_k` queda REFUTADO.** El ratio medido es **1,15–1,40**, no 0,63: la
+  conjetura del proyecto era pesimista por más de **2×**.
+- **`c*_k > c_k` para los cuatro `k` y los tres `m`.** El greedy llega **más allá** del
+  umbral de conteo. No es contradicción: `c_k` es la densidad de movimientos disponibles
+  **desde un `S` aleatorio**, y el greedy no está en un punto aleatorio después del primer
+  paso — no necesita que los movimientos abunden, sólo que exista un camino.
+- **Testigo concreto por encima del techo de Ramsey**: a `m=64, k=4, y=14`, éxito 97,5 %
+  con **1/40** mínimos locales certificados. `y=14 > 2·log₂64 = 12`, o sea
+  `F(G(64,½)) ≥ 14 = 2,33·log₂m`, con `φ=0` verificado a mano.
+
+### 7ter.2 Lo negativo, y hay que decirlo
+
+**Los incrementos de `c*_k` decaen geométricamente**, factor ≈ 0,6:
+
+```
+c*_k :  1,402   1,928   2,262   2,448
+        +0,526  +0,334  +0,186         (razón 0,635 ; 0,557)
+```
+
+Sumar la cola geométrica da **`c*_∞ ≈ 2,73`**. Y el ratio `c*_k/c_k` cae de forma
+acelerada (1,40 → 1,36 → 1,27 → 1,15; saltos −0,04, −0,10, −0,12).
+
+⟹ **Lo medido es SATURACIÓN cerca de `c* ≈ 2,7`, no divergencia.** La tesis fuerte de
+`tecnicas_exportables` — `k = ω(1)` creciendo arbitrariamente lento ⟹ `f/log n → ∞` = #82
+— **necesita `c*_k → ∞`, y el barrido no la respalda**. Con estos números `k=3` ya pasaría
+`2log₂n` (lo que sería enorme), pero la escalera parece topar, no subir sin límite.
+
+### 7ter.3 Qué NO refuta esto (los límites de la medición)
+
+1. **Alcance del greedy ≠ disponibilidad.** `c*_k` mide hasta dónde llega *este descenso*;
+   `c_k` es un enunciado de conteo (K1, 45/45 ✓). La saturación del greedy no toca la
+   disponibilidad — y el hueco entre las dos **es exactamente donde vive la clausura**,
+   que sigue abierta.
+2. **`m ≤ 64` con `c` en escala log.** `y ≤ 14` y la grilla de `y` tiene paso 2: cada
+   `c*` tiene incertidumbre ≈ `2/log₂m` ≈ 0,3. Los ratios de incrementos (0,635 / 0,557)
+   están dentro de ese ruido de una extrapolación distinta.
+3. **Sólo `G(m,½)`**, un host por `m`. Ni minimizadores ni adversariales, y sin repetición
+   sobre hosts.
+4. Es una **cota inferior** del alcance: el greedy es steepest descent con `tope_pasos=40`,
+   no búsqueda óptima.
+
+⟹ Etiqueta correcta: **la escalera de `k` está medida monótona y por encima de `c_k`, con
+la conjetura `0,63` refutada; y la divergencia `c*_k → ∞` queda SIN respaldo medido y con
+evidencia de saturación.** Para decidirlo hace falta `k ≥ 5,6` y grilla de `y` fina, que
+ahora es barato.
+
 ## 8. Lo que sigue
 
-Dos frentes abiertos, en orden de valor para #82:
+Los dos frentes que estaban acá quedaron **hechos** (§7bis y §7ter). Lo que abren:
 
-1. **K3′ a `m = 48` y `m = 64`** — lo único que puede resolver §5.3.2 (dónde cae el
-   cruce). A `m=64, y=10, k=4` son `C(10,4)·C(54,4) = 66,4 M` movimientos por paso:
-   inviable en Python (≈ 850 s/paso), ≈ 1,3 s/paso en Julia. **Esta es la que toca la
-   matemática.**
-2. **Escalar el benchmark de solver a `m = 32, 36`** — decide si el 1,7× de Chuffed
-   sobrevive al régimen duro o era artefacto de instancias chicas (§7.3). Si sobrevive,
-   Chuffed entra como backend de la grilla, que es donde vive el costo real del proyecto
-   (faltan 8 certificados, todos `m=48`).
+1. **★ Decidir saturación vs divergencia: `k = 5, 6` con grilla de `y` de paso 1.** Es la
+   pregunta que §7ter.2 dejó abierta y la que decide si la línea `k`-swaps sigue siendo la
+   ruta principal a #82 o baja a "mejor constante que Ramsey". Con `c*_5, c*_6` medidos, el
+   patrón de incrementos (+0,53 / +0,33 / +0,19) se confirma o se rompe. Costo: la celda
+   peor (`m=64, y=16, k=6`) es `C(16,6)·C(48,6) ≈ 1,0·10^11` movimientos por paso —
+   **fuera de alcance exhaustivo**, hay que volver a muestreo *acotado y declarado* arriba
+   de `k=4`, o bajar `m`. Diseñar antes de correr.
+2. **Repetir §7ter sobre hosts duros**, no `G(m,½)`: minimizadores certificados y el
+   contraejemplo. Si `c*_k` cae ahí, la lectura cambia.
+3. **Chuffed como backend de la grilla** — 1,47× en UNSAT, pero **3,16× peor en SAT**
+   (§7bis). Habría que medir `certified_F` completo, no consultas aisladas, antes de
+   cambiar nada. Y los 8 certificados que faltan son `m=48`, arriba de lo medido.
 
-No hacer: perseguir `ORTools.jl` (§7.2). Con Chuffed ganándole a CP-SAT, el costo/beneficio
-de armar `CpModelProto` a mano se cayó.
+No hacer: perseguir `ORTools.jl` (§7.2). Con Chuffed ganándole a CP-SAT en la dirección
+cara, el costo/beneficio de armar `CpModelProto` a mano se cayó.
 
 ---
 

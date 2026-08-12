@@ -547,10 +547,15 @@ abren:
 3. **Los puntos 1 y 2 son UN solo diseño, no dos corridas**: guard relajado + 5 semillas
    por `m` + columna de `|movs|`, con el criterio de divergencia/saturación fijado antes de
    apretar enter. Correrlo separado repite el error de leer una muestra.
-4. **`m=40` se abre con el guard relajado.** Los `>rango` de `k=6,7` en los dos hosts de
-   `m=40` son celdas salteadas por el tope justo en el cruce; con la ventana ancha entran.
-   Eso da la comparación en `m` que §7quater asumió (estabilidad de `c*` en `m`) y que
-   todavía **no está medida sobre el mismo host a dos `m`**.
+4. **`m=40` NO se abre con el guard: ahí el que muerde es el tope.** A `m=40` el guard
+   nunca es la restricción activa (`y ≤ m−2k` da 28 en `k=6`, pero `ymax = 0,60m = 24` es
+   más chico), así que relajarlo no cambia nada. Los `>rango` de `k=6,7` son puro tope: a
+   `k=6` sólo **4 celdas** caen bajo 2·10⁸ (`y = 7…10`) y **todas están debajo** del cruce
+   `y* ≈ 14`; a `k=8` queda **una**. Para abrirlo hay que subir el tope (las celdas en el
+   cruce cuestan ≈ 9·10⁸, o sea ~5× el tope actual) o volver a muestreo declarado.
+   ⟹ La **estabilidad de `c*` en `m`** —que §7quater asumió como premisa para justificar
+   medir a `m` fijo— sigue **sin estar medida sobre el mismo host a dos `m`** arriba de
+   `k=5`. Es una premisa abierta, no un dato.
 5. **Chuffed como backend de la grilla** — 1,47× en UNSAT, pero **3,16× peor en SAT**
    (§7bis). Habría que medir `certified_F` completo, no consultas aisladas, antes de
    cambiar nada. Y los 8 certificados que faltan son `m=48`, arriba de lo medido.

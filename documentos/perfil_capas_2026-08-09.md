@@ -96,3 +96,17 @@ conjunta:  γ=0.02 → δ* = 0.014 ✗ | γ=0.01 → δ* = 0.025 ✓ | γ=0.005 
 > **`δ ∈ (0.02, ~0.03)`**. Caveats declarados: región `ℛ` por aproximación interior
 > (sólo puede mejorar), pérdidas `o(k)` de GNNW y `ℓ ≥ L₀` van al `−O(1)` del
 > enunciado, y el binding `t = 0.63` deja margen si `K(p)` se afina.
+
+> ⚠ **Precisión al caveat de `ℛ`, y su verificación (2026-08-12, `codigo/K_p_refinar.py`).**
+> El "aproximación interior ⟹ sólo puede mejorar" es **impreciso**: `K(p)` tiene dos
+> discretizaciones con signo **opuesto**. La de `μ` es un máximo (grilla gruesa subestima
+> `K`: conservador, y ahí el caveat vale). La de `λ` es un **mínimo** —
+> `ymax(x) = min_λ (h(λ)/x)^{1/λ}` — así que grilla gruesa **sobre**estima `ymax` y con él
+> `K`: **optimista**, y ahí el caveat **no** vale. Como `δ*` sale de `K(p)`, esto podía
+> mover el número central.
+>
+> **Medido, y pasa**: refinando `λ` de 0,05 a 0,0005 (con el rango de 10 a 30) y `μ` de
+> 0,01 a 0,0002 —hasta 100×, cuatro niveles— `K(p)` se mueve **≤ +0,00004** y **siempre
+> hacia arriba**; los cuatro niveles coinciden en cinco decimales y el cruce con la vara da
+> `p ≈ 0,5313` contra el `~0,531` declarado. El mínimo en `λ` se alcanza en la zona suave,
+> que la grilla de 0,05 ya resolvía. ⟹ **`δ* = 0,025–0,030` no es artefacto de grilla.**

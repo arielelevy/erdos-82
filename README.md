@@ -724,6 +724,11 @@ Acá va sólo el estado actual.
 - **Línea `k`-swaps**: viva, prioridad baja. `c*_k < c_k → ∞` derivado, falsificador C2 sin
   activar; cae por un hueco de `log m` en la única rama estructural disponible a escala
   `ω(log m)`.
+- **El número central resiste el control de grilla** (2026-08-12): `K(p)` refinado hasta
+  **100×** se mueve `≤ +0,00004` y siempre del lado conservador, con el cruce en
+  `p ≈ 0,5313` contra el 0,531 declarado ⟹ **`δ* = 0,025–0,030` no es artefacto de
+  discretización**. Importaba porque `K(p)` discretiza un máximo (en `μ`) y un **mínimo**
+  (en `λ`), y el segundo sesga hacia arriba.
 - **Medición: 104/108 certificados** (faltan 4, todos `m = 48`).
 - **Infraestructura nueva**: el núcleo de medición está **portado a Julia** (§15.4quinquies).
 

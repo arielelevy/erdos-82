@@ -7,6 +7,16 @@
 # => t_boost = 0.0626 a la vara, 0.0871 a delta*=0.0249, 0.1102 a delta*=0.0302.
 # (Los valores viejos "cruce en p ~ 0.567, K(0.625)=0.5448" son PRE-FIX: muertos.)
 # Uso en calco_GNNW_2026-08-09.md secc. 3-4 (dicotomia por capas de (RAM) incondicional).
+#
+# ROBUSTEZ DE GRILLA — VERIFICADA 2026-08-12 (K_p_refinar.py).
+# Las dos grillas de aca empujan en direcciones OPUESTAS y conviene tenerlo escrito:
+#   - la de mu es un MAXIMO   -> grilla gruesa SUBESTIMA K (conservador)
+#   - la de lambda es un MINIMO (ymax = min_lam ...) -> grilla gruesa SOBREestima K
+# O sea que "aproximacion interior, solo puede mejorar" (perfil_capas §5) vale para mu
+# y NO para lambda. Medido: refinando hasta 100x (lambda 0.05->0.0005 y rango 10->30,
+# mu 0.01->0.0002), K(p) se mueve <= +0.00004 y SIEMPRE hacia arriba; los cuatro niveles
+# coinciden en 5 decimales y el cruce con la vara da p ~ 0.5313 (declarado ~0.531).
+# ⟹ delta* = 0.025-0.030 NO depende de la grilla. La reserva queda cerrada.
 import math
 
 def G(l):

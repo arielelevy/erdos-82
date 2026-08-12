@@ -459,6 +459,11 @@ Lo de §4decies vale entero; lo que cambió es **el orden de trabajo**:
   lo respalde: el `c*_k` medido y el teórico son **objetos distintos**, y el medido resultó
   ser `F/log₂m` desde `k ≥ 6` (`F` exacto, 7/7 certificados). Observable correcto: la
   holgura `F − y*(k)` y `k*(m)`.
+- **Control nuevo que PASA: `δ* = 0,025–0,030` no es artefacto de grilla** (12/08,
+  `K_p_refinar.py`). `K_p_gnnw.py` discretiza `μ` (un máximo ⟹ conservador) y `λ` (un
+  **mínimo** ⟹ *optimista*), así que el "sólo puede mejorar" de `perfil_capas` §5 no valía
+  para `λ`. Refinado hasta **100×**: `K(p)` se mueve **≤ +0,00004** y siempre hacia arriba;
+  cruce en `p ≈ 0,5313` contra el 0,531 declarado. Reserva cerrada.
 - Medición: **104/108 certificados** (faltan 4, todos `m=48`; en repesca al 2026-08-12).
 
 ## 4decies. ★ ESTADO — 2026-08-09 (superado en el orden por 4undecies)

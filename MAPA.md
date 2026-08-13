@@ -444,7 +444,8 @@ Lo de §4decies vale entero; lo que cambió es **el orden de trabajo**:
   cancelación son la misma moneda: el teorema *es* la cancelación.** Atacarlo por
   re-derivación queda descartado con evidencia — los dos eslabones siguen abiertos, pero
   no por esa vía.
-- **★ El orden se invierte: primero la CONJUNTA (boost vs cake).** Invirtiendo la vara
+- **★ La conjunta `(w,t)` quedó HECHA (12/08) y CONFIRMA `δ* = 0,0249–0,0302`**, con `s = ½` derivado como peor caso (peso binomial máximo y nivel de cake mínimo pican juntos). Nunca se había implementado. ⚠ Muere la ruta "subir `ℓ/y`". **El margen debe salir de `K(p)` en `p` alto o del lado azul del candidato.**
+- **El orden sigue: primero la CONJUNTA (boost vs cake).** Invirtiendo la vara
   (`c = ½/log₂Σ^{1/k}`, controles ✓), la cancelación medida soporta `δ = 0,097` **en el
   peor host duro** y `0,170` en el mejor, contra el `δ* = 0,0249` que el sistema entrega:
   **le sobra un factor 3,9–6,8× en `δ`**. ⟹ **(TD) no es la restricción activa; lo es la

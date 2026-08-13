@@ -724,6 +724,12 @@ Acá va sólo el estado actual.
 - **Línea `k`-swaps**: viva, prioridad baja. `c*_k < c_k → ∞` derivado, falsificador C2 sin
   activar; cae por un hueco de `log m` en la única rama estructural disponible a escala
   `ω(log m)`.
+- **★ La optimización conjunta `(w,t)` quedó hecha (2026-08-12) y confirma `δ*`.** Hasta
+  hoy nunca se había implementado — los dos scripts barrían `ℓ/y` como parámetro libre.
+  Con el peso binomial `C(y,w) = m^{c·H(s)}` y el nivel de side-swap `ℓ/y = max(s, 1−s)`:
+  `δ* = 0,02489 / 0,03024` con el **peor punto en `s = ½` exacto** ⟹ `s = ½` pasa de
+  supuesto a **derivado** (ahí el peso es máximo y el nivel mínimo, y pican juntos).
+  ⚠ Con eso **muere la ruta "subir `ℓ/y`"**: `ℓ/y = 1` sólo existe donde `H(s) → 0`.
 - **El número central resiste el control de grilla** (2026-08-12): `K(p)` refinado hasta
   **100×** se mueve `≤ +0,00004` y siempre del lado conservador, con el cruce en
   `p ≈ 0,5313` contra el 0,531 declarado ⟹ **`δ* = 0,025–0,030` no es artefacto de

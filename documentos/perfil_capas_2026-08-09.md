@@ -35,6 +35,19 @@ término `w` es `y−w`, y los `w` chicos — los de peso binomial dominante —
 `ℓ ≈ y`): zona libre `t ≤ ½` para los `w` chicos; el mínimo se corre a `t ≈ 0.8–1` y
 da **`δ* ≈ 0.03`** — encima de la vara, con margen.
 
+> ⚠ **DOS CORRECCIONES a este párrafo (2026-08-12, `codigo/conjunta_ws.py`).**
+>
+> **(1) El nivel no es `ℓ = y−w`, es `ℓ = w* = max(w, y−w)`.** El **side-swap** de
+> `Hcola_layercake` §2(i) condiciona en el **lado grande**, de modo que `ℓ ≥ y/2`
+> **siempre**. Con `ℓ = y−w` el rincón `w → y` no tiene potencia de cake y la cobertura
+> muere (verificado: `δ* = 0` con el peor punto en `s → 1, t → 0`). Con el side-swap, no.
+> La intuición del párrafo era correcta —los `w` chicos tienen `ℓ ≈ y`— pero por
+> `max(w, y−w)`, no por `y−w`.
+>
+> **(2) "Los `w` chicos son los de peso binomial dominante" es falso**: `C(y,w)` es máximo
+> en `w = y/2`. Lo que salva la cuenta no es que los `w` chicos dominen, sino que peso y
+> nivel **pican en el mismo `s`**.
+
 **La cola `t → 1`** (casi-gemelos): el Lema 11 es **lossy** ahí (`K(1) = 0.70` por mi
 región, contra el `1.0` del extremo-completo — pero el mecanismo suma-de-cliques sólo
 alcanza para `1−t ≲ 1/log m` por erosión, y A2 sólo para `1−t ≤ m^{−C}`): el tramo
@@ -68,6 +81,28 @@ Curvas C(t) punto a punto          CUENTA      corrigen el "sin gap" de anoche
 δ* bajo ℓ = y−w (estructura real)  ≈ 0.03      ✓ encima; a confirmar con la conjunta
 La conjunta (w,t)                  PENDIENTE   30 líneas + pesos de Ψ; decide δ*
 ```
+
+> **★ La conjunta `(w,t)` quedó HECHA el 2026-08-12** (`codigo/conjunta_ws.py`) — hasta
+> entonces **nunca se había implementado**: ni `conjunta_centrada.py` ni
+> `integrar_constantes.py` contienen `w`; las dos barren `ℓ/y` como parámetro **libre**
+> sobre `{0.5, 0.75, 1.0}`, y el `δ*` que circula es el escenario `ℓ/y = ½`.
+>
+> Con `s = w/y`, peso `C(y,w) = m^{c·H(s)}` y nivel de side-swap `ℓ/y = max(s, 1−s)`:
+> ```
+> C_boost(t) >= c*[ H(s) - max(s,1-s)*log2(1/t) ] + 4*gamma        (para todo s, t)
+> control: en s = 1/2 coincide con el C_cake viejo a cero maquina (4 valores de t)
+> ```
+> **Resultado: `δ* = 0.02489` (γ=0.01) / `0.03024` (γ=0.005), con el peor punto en
+> `s = 0.500` exacto** — idéntico al escenario `ℓ/y = ½`.
+>
+> ⟹ **`s = ½` es el maximizador, y ahora está DERIVADO, no supuesto.** El motivo es
+> estructural: ahí el peso binomial es **máximo** (`H = 1`) y el nivel del cake es
+> **mínimo** (`max(s,1−s) = ½`), y alejándose de ½ los dos mejoran a la vez.
+>
+> ⚠ **Y con eso muere la ruta "subir `ℓ/y`"**: `ℓ/y = 1` sólo existe en `s → 0, 1`, donde
+> `H(s) → 0`. El `δ* = 0.0353/0.0408` del escenario `lratio = 1` **no es alcanzable** —
+> usa peso máximo con nivel máximo a la vez, que no corresponde a ningún `w`. El campo
+> `D1_lratio1` del JSON **no debe leerse como una mejora disponible**.
 
 **La foto**: la arquitectura incondicional sigue completa y sin hipótesis con nombre,
 pero el `δ*` es una carrera de constantes genuina cuyo resultado depende de la potencia

@@ -97,3 +97,36 @@ de `prediccion_sigma`, que caen justo en esas celdas.
 > **Consecuencia para el port**: no es para decidir si (TD) muere. Es para **convertir
 > "no resuelto" en "resuelto"** — llevar las plantillas de `w=1,2` a resolución y ver si el
 > conservador baja hacia el puntual (que es lo que predice el modelo Krawtchouk) o no.
+
+---
+
+## 7. ★ Idea lateral con material ya construido: Chuffed para los 4 `m=48`
+
+**2026-08-13, propuesta de Ariel.** Los 4 puntos sin certificar de la grilla
+(`idx 95/96/98/99`, `F_previo = 18,18,18,17`) requieren **probar infactibilidad** de
+`k = F+1` sobre todo `d`: es **UNSAT puro**. Y el benchmark del 11
+(`bench_solver_chuffed_m32_36.log`) dice:
+
+```
+SAT     cpsat 0.16s   chuffed 0.51s   ratio 3.16x   (chuffed pierde)
+UNSAT   cpsat 3.95s   chuffed 2.68s   ratio 0.68x   <- LA DIRECCION CARA
+peor consulta chuffed: 1.10s    indecisos: 0/21    discrepancias: 0
+```
+
+⟹ **la única dirección donde Chuffed gana es exactamente la que estos 4 puntos
+necesitan.** Y CP-SAT lleva **20 h por punto sin decidir** (los 4 que sí cayeron el 11
+tardaron entre 3.745 s y 40.026 s, o sea que éstos ya están 1,7× más allá del peor éxito).
+
+**La pieza ya existe**: `at_least_chuffed` en `codigo/bench_solver_cp.jl`, atacando
+**FlatZinc directo** (`fzn-chuffed.exe`) porque MiniZinc.jl no encuentra `libminizinc` en
+esta máquina. Validada: **0 discrepancias** contra CP-SAT en las 21 consultas donde ambos
+deciden.
+
+**Lo que falta** (chico): envolver `at_least_chuffed` en el bucle de `certified_F` —
+recorrer `d` y exigir infactibilidad en `k = F+1` para todos— y alimentarlo con los 4
+grafos de `transicion_heterogeneidad.json`.
+
+⚠ **Reserva honesta**: el 1,47× de UNSAT se midió en `m = 32,36`; estos son `m = 48` y el
+bloqueo puede ser una sola consulta `(d,k)` dura, donde un factor 1,5× no alcanza. Pero el
+costo de probarlo es bajo y la dirección es la correcta — y si Chuffed decide alguna, la
+grilla pasa a 105+/108.

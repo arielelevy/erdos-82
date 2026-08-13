@@ -1,0 +1,41 @@
+== CONTROLES OBLIGATORIOS (nada se lee antes de que pasen) ==
+  K(0.614) = 0.557317 (numpy 0.557317) OK | mu* = 0.43 lambda* = 3.65
+  gamma=0.01 -> delta* = 0.02487 (publicado 0.02489) OK
+  gamma=0.005 -> delta* = 0.03022 (publicado 0.03024) OK
+
+== delta*(gamma), grilla FINA, con el lambda del binding VERDADERO ==
+gamma        delta*  peor s   peor t  p=1/2+t/2  lambda*  1/h(lam*)  w3~c/gam  vs vara
+0.02       0.014172     0.5   0.6225     0.8112     2.56     7.1061        26    0.73x
+0.01       0.024884     0.5   0.6225     0.8112     2.56     7.1061        52    1.29x
+0.005       0.03024     0.5   0.6225     0.8112     2.56     7.1061       106    1.57x
+0.002      0.033454     0.5   0.6225     0.8112     2.56     7.1061       267    1.73x
+0.001      0.034525     0.5   0.6225     0.8112     2.56     7.1061       535    1.79x
+0.0005     0.035061     0.5   0.6225     0.8112     2.56     7.1061      1070    1.82x
+0.0002     0.035382     0.5   0.6225     0.8112     2.56     7.1061      2677    1.83x
+0.0001     0.035489     0.5   0.6225     0.8112     2.56     7.1061      5355    1.84x
+0.0        0.035596     0.5   0.6225     0.8112     2.56     7.1061       inf    1.85x
+
+== control de grilla en los extremos del barrido ==
+  gamma=0.01     ns/nt 400/2000: 0.024884   800/4000: 0.024884   1200/6000: 0.024884   spread = 0.0
+  gamma=0.001    ns/nt 400/2000: 0.034525   800/4000: 0.034525   1200/6000: 0.034525   spread = 0.0
+  gamma=0.0      ns/nt 400/2000: 0.035596   800/4000: 0.035596   1200/6000: 0.035596   spread = 0.0
+
+== holgura por lambda en el binding VERDADERO vs el borde de la zona libre ==
+  binding (t=0.624)   p=0.8121  mu*=0.532
+     lambda=1.0    holgura =    17.928 %
+     lambda=1.5    holgura =     4.418 %
+     lambda=2.0    holgura =     0.816 %
+     lambda=2.5    holgura =      0.01 %
+     lambda=3.0    holgura =     0.245 %
+     lambda=3.6    holgura =     1.071 %
+     lambda=4.0    holgura =     1.758 %
+     lambda=5.0    holgura =     3.587 %
+  borde zona libre (t=0.225)   p=0.6125  mu*=0.428
+     lambda=1.0    holgura =    35.945 %
+     lambda=1.5    holgura =    12.172 %
+     lambda=2.0    holgura =      4.55 %
+     lambda=2.5    holgura =     1.542 %
+     lambda=3.0    holgura =     0.355 %
+     lambda=3.6    holgura =       0.0 %
+     lambda=4.0    holgura =     0.089 %
+     lambda=5.0    holgura =     0.816 %

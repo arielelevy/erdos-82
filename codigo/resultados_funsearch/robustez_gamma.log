@@ -1,0 +1,7 @@
+== CONTROL: gam = 0.010 debe dar eta_crit = 0.662, B = 3.6719 ==
+  eta_crit = 0.662  B = 3.6719  OK
+
+== BREAK-EVEN vs gamma  (delta* sube al bajar gamma => el break-even se corre) ==
+gamma      delta*(eta=0)  eta_crit    B diag  margen s/ 3.7992
+0.01            0.024884     0.662    3.6719           -3.35 %
+0.005            0.03024     1.239    3.5643           -6.18 %

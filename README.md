@@ -29,7 +29,7 @@ Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de est
 > | 📄 | **Teorema A: `f(n) ≤ (√(2e)+o(1))·√n = 2.3316·√n`** — mejora la cota superior de Dyson–McKay (4.257; 2.424 en su v2) | ✅ **publicado**: [arXiv:2608.08169](https://arxiv.org/abs/2608.08169) (anunciado 2026-08-10), endorsement de McKay, anunciado en el foro |
 > | 🎯 | **`F(G)` es UNA ecuación**: `G[S]` regular ⟺ `‖S‖·Σdeg² − (Σdeg)² = 0` — Cauchy–Schwarz apretado ⟹ `F` = mayor submatriz principal con `𝟙` de autovector | ✅ **probado** + 53.580 subconjuntos, 0 fallas |
 > | 🧩 | **`F = M_{q*}` es identidad, no cota** — reformula #82 en lenguaje modular | ✅ **probado** + 34.584 grafos, 0 fallas |
-> | 🏗️ | **Arquitectura (RAM)**: dicotomía completa para `f ≥ (½+δ)log₂n` con **mecanismo no-Ramsey**, `δ* = 0.0249–0.0302` sobre la vara GNNW `0.0193` | 🟡 **arquitectura cerrada; `δ*` cuelga de UNA cota de Ramsey off-diagonal** (2026-08-13: `R(k, 3.6k) ≤ 9.304^k`, palanca `dδ*/dK = 0.66` ⟹ cuello **externo**). (TD): **`Σ^{1/k}` medida sobre la curva y totalmente resuelta** (2026-08-13) — ver abajo |
+> | 🏗️ | **Arquitectura (RAM)**: dicotomía completa para `f ≥ (½+δ)log₂n` con **mecanismo no-Ramsey**, `δ* = 0.0356` (sup en `γ`) sobre la vara GNNW `0.0193` | 🟡 **arquitectura cerrada; `δ*` cuelga de una ENVOLVENTE de Ramsey off-diagonal en `λ ∈ [2,3]`** (2026-08-13: el pedido es `R(k, 2.56k) ≤ 7.106^k`, **no** `R(k,3.6k) ≤ 9.304^k` — eso era el *techo*, no el binding; la diagonal tiene **+17.9 %** de holgura ⟹ no la abre). **`δ* = 0.0356`**, no 0.0249–0.0302: es una **curva en `γ`** y sólo se habían evaluado 3 puntos. (TD): **`Σ^{1/k}` medida sobre la curva y totalmente resuelta** — ver abajo |
 > | 🔓 | **El umbral de movimientos es MÓVIL**: `c_k = k/log₂(1/p_k) → ∞`. La barrera «no hay constructivo arriba de `log₂m`» es del **movimiento**, no del problema — `k = ω(1)` ⟹ #82 | ✅ ley medida **45/45**, criterio prefijado |
 > | 🧰 | **10 técnicas exportables** con ancestro clásico (§15.4quater) — la mejor: *cocientes en vez de absolutos* = pro-concentración por switching, donde la literatura sólo tiene la dirección contraria; las tres últimas son de 2026-08-10 (TD-MOD, G1-q, ancla de orden 2) | ✅ inventariadas |
 > | 🔬 | **Máquina de medición**: `F` exacto **certificado** (CP-SAT, infactibilidad probada), grilla de minimizadores | 🟡 **105/108 certificados** (2026-08-13: cayó `idx 95`). Los 4 pendientes estuvieron **22,5 h cada uno sin decidir** por correr **en paralelo** (1,8 threads efectivos) y **sin tope por consulta**; **concentrando** un punto con 10 workers se certificó en **69 min**. Sólo 5 de las 32 consultas son duras (`d ∈ [8,13]`); 21 salen en 0,0 s |
@@ -120,7 +120,24 @@ todo lo de abajo sí (o está medido con criterio prefijado):
                                                           1.5907, no ≈1. Falta la versión
                                                           con host bajo el perfil.
 ════════════════════ LO DEMOSTRADO LLEGA HASTA ACÁ ════════════════════════════
-        Dicotomía perfil ↔ boost, incondicional           δ* = 0.0249 (γ=.01) / 0.0302
+        Dicotomía perfil ↔ boost, incondicional           ⚠ CORREGIDO 13/08: δ*(γ) es una
+                                                          CURVA y solo se habian evaluado 3
+                                                          puntos. layercake §3 autoriza
+                                                          γ→0 pagando w3=O(c/γ) constante:
+                                                            γ     .01   .005  .001   →0
+                                                            δ*  .0249 .0302 .0345 .0356
+                                                          ⇒ sup δ* = 0.0356 = 1.85x la vara
+                                                          (no 1.29-1.57x). Binding s=1/2,
+                                                          t=0.6225, p=0.8112, λ*=2.56, base
+                                                          7.106 — NO λ=3.6/9.304, que es el
+                                                          TECHO (borde de la zona libre).
+                                                          Diagonal: +17.9 % de holgura, no
+                                                          abre nada; y el minimo es PLANO
+                                                          ⇒ ENVOLVENTE sobre λ∈[2,3], no
+                                                          una cota puntual.
+                                                          delta_star_gamma_2026-08-13.md
+                                                          [version vieja, abajo]
+                                                          δ* = 0.0249 (γ=.01) / 0.0302
                                                           (γ=.005) > vara GNNW 0.0193;
                                                           binding t = 0.624; δ*(q) no
                                                           decreciente ⟹ q = ½ es peor caso
@@ -745,7 +762,7 @@ Acá va sólo el estado actual.
 #### 15.0 Lo vigente
 
 **(RAM) `f(n) ≥ (½+δ)log₂n` no está probada.** Arquitectura completa, ventana
-`δ ∈ (0,02, ~0,03)` sobre el piso heredado **0,5192** (GNNW 2024). Abiertos: **(TD)** y
+`δ ∈ (0,02, ~0,0356)` sobre el piso heredado **0,5192** (GNNW 2024). Abiertos: **(TD)** y
 **(EB-Ψ)**.
 
 **★★★ El resultado del 2026-08-13: `δ*` está atado a UNA cota de Ramsey off-diagonal.**
@@ -755,6 +772,9 @@ El binding de la dicotomía queda **clavado en el borde de la zona libre** (`t_f
 
 ```
 R(k, 3.6k) <= 9.304^k      (Erdos-Szekeres da 11.12; CGMS/GNNW la bajo -16 %)
+  [CORREGIDO 2026-08-13: eso es el TECHO (borde de la zona libre, p=0.6125). El binding
+   REAL esta en p=0.8112 y pide R(k, 2.56k) <= 7.106^k, y es una ENVOLVENTE sobre
+   lambda en [2,3], no una cota puntual. Ver delta_star_gamma_2026-08-13.md]
 ```
 
 con palanca `dδ*/dK = 0,66`. Para `δ* = 0,05` haría falta `6,35^k` — otro **−32 %**, más que
@@ -766,7 +786,7 @@ bookkeeping interno, y la conjunta queda cerrada sin margen.**
 | ruta | veredicto |
 |---|---|
 | subir `ℓ/y` | **no existe**: `ℓ/y = 1` sólo donde el peso binomial `H(s) → 0` |
-| mejorar `K(p)` | **acotada**: es exactamente mejorar `R(k, 3,6k)`, o sea un problema abierto |
+| mejorar `K(p)` | **acotada**: es exactamente mejorar `R(k, 3,6k)`, o sea un problema abierto  ⚠ 2026-08-13: el pedido correcto es `R(k, 2,56k) ≤ 7,106^k`, y es una **envolvente** sobre `λ ∈ [2,3]` |
 | lado azul del candidato | **no es margen**: el Lema 11 ya es bicolor (es molienda) |
 
 ⚠ **Registro de una autocorrección**: un primer estudio dio "la ruta `K(p)` satura en +26 %",

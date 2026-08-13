@@ -1,2 +1,10 @@
 idx=96 m=48 h=0.12 s=0 F_previo=18 workers=10 tope_por_consulta=sin tope
 dmax=31  arranca en lb0=18 => primera k=19
+  [1/32] d=10 k=19 -> infactible  2002.0s
+  [2/32] d=11 k=20 -> infactible  743.9s
+  [3/32] d=9 k=20 -> infactible  500.3s
+  [4/32] d=12 k=19 -> infactible  300.4s
+  [5/32] d=8 k=19 -> infactible  374.7s
+  [6/32] d=13 k=20 -> infactible  171.3s
+  [7/32] d=7 k=20 -> infactible  22.9s
+  [8/32] d=14 k=19 -> infactible  17.0s

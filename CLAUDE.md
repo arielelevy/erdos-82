@@ -33,7 +33,8 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 
 ## Estado en cinco líneas — el detalle en `estado_2026-08-09.md`
 
-- **(RAM) `f(n) ≥ (½+δ)log₂n` NO está probada.** Arquitectura completa, `δ ∈ (0,02, ~0,03)`.
+- **(RAM) `f(n) ≥ (½+δ)log₂n` NO está probada.** Arquitectura completa, `δ ∈ (0,02, ~0,0356)`
+  (el `~0,03` de antes era `γ = 0,005`; el supremo en `γ` es **0,0356**, ver abajo).
   Piso heredado a batir: **0,5192** (GNNW 2024), no ½. Abiertos: **(TD)** —cancelación— y
   **(EB-Ψ)**.
 - **(TD) no admite abaratamiento** (2026-08-11, tres rutas independientes: `TD_leyk` §6,
@@ -42,11 +43,23 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 - **Línea `k`-swaps**: viva pero de **prioridad baja**. `c*_k < c_k → ∞` derivado (clausura
   acotada por disponibilidad), falsificador C2 **sin activar**; cae por el **hueco de
   `log m`** en la única rama estructural disponible a escala `ω(log m)` (`kswaps_B2_A1A2`).
-- **★★★ `δ*` está atado a UNA cota de Ramsey off-diagonal** (2026-08-13). El binding queda
-  clavado en el borde de la zona libre (`p = 0,6125`) y ahí el `λ` que ata la región `ℛ` es
-  **3,60** ⟹ todo cuelga de **`R(k, 3,6k) ≤ 9,304^k`** (Erdős–Szekeres 11,12, mejorado
-  −16 % por CGMS/GNNW). Palanca `dδ*/dK = 0,66`; `δ* = 0,05` pediría `6,35^k`, otro −32 %.
-  ⟹ **la conjunta está CERRADA sin margen; el cuello es externo, no bookkeeping.**
+- **★★★ `δ*` está atado a una ENVOLVENTE de Ramsey off-diagonal en `λ ∈ [2,3]`, y vale
+  0,0356 — no 0,0249/0,0302** (2026-08-13 noche, `delta_star_gamma_2026-08-13.md`).
+  Dos correcciones a lo que decía acá:
+  - **`δ*` es una CURVA en `γ`** y el repo sólo evaluó `γ ∈ {0,02, 0,01, 0,005}`.
+    `Hcola_layercake` §3 autoriza `γ → 0` pagando `w₃ = O(c/γ)` **constante**:
+    `δ*(γ) = 0,0249 → 0,0302 → 0,0345 (γ=0,001) → 0,0356 (lím)`. **Margen sobre el piso
+    GNNW: 1,85×**, no 1,29–1,57×. Binding invariante (`s=0,5, t=0,6225`), spread de
+    grilla **0,0**, dos implementaciones independientes, controles del módulo OK.
+    ⚠ En `δ = min(2γ₀,…)` de layercake §2(v), **`γ₀` es el gap de gemelos, NO esta `γ`**.
+  - **El `λ` que ata es 2,56 (base 7,106), no 3,60/9,304.** El binding está en
+    `p = 0,8112`; `p = 0,6125` con `λ=3,60` es el **borde de la zona libre**, donde
+    **satura la mejora** (estudio de techo) — otro objeto. ⟹ el pedido externo es
+    `R(k, 2,56k) ≤ 7,106^k`.
+  - **La diagonal no abre nada**: `λ=1` tiene **+17,9 %** de holgura y `λ_bind` nunca baja
+    de ~2,16. Y el mínimo es **plano** (`λ=2,5` y `3,0` a 0,01 % y 0,25 %) ⟹ es una
+    **envolvente**, no una cota puntual: mejorar un `λ` solo no compra nada.
+  ⟹ **la conjunta sigue CERRADA sin margen interno; el cuello es externo.**
 - **★★★ (TD): la medición que decidía ESTÁ HECHA (2026-08-13) y cae del lado Krawtchouk.**
   `Σ^{1/k}` completa sobre la curva, subiendo presupuesto hasta `noresu = {}`:
   `k=4,5,6 → 1,6878 / 1,6140 / 1,6549` (vara 1,947; trivial 2; piso firmado 1,41),
@@ -62,6 +75,9 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 - **Robustez: break-even `B = 3,6719`** (conjunto, no `3,70–3,745`). El piso sube **1,7×
   más rápido** que `δ*` ⟹ hay carrera incluso dentro del interfaz de books. Margen sobre el
   estado del arte: **3,4 %**; el salto CGMS→GNNW fue 4,8 %. **El teorema tiene vida útil.**
+  ⚠ **Ese `3,6719` se calculó con `γ = 0,01`, o sea con el `δ*` MÁS BAJO (0,0249)**; con el
+  supremo `0,0356` el break-even se corre hacia afuera ⟹ **más** vida útil
+  (`robustez_gamma.jl`).
 - **Manuscrito**: subió de prioridad (§7) — ventana 3,4 %, break-even medido.
 - Grilla: **105/108 certificados** (2026-08-13 cayó `idx 95`; 96/98/99 corriendo).
   ⚠ **Certificar `F` se corre CONCENTRADO, no en paralelo**: los 4 puntos a la vez daban

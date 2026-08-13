@@ -474,6 +474,36 @@ vale entero salvo los dos puntos corregidos abajo. Lo que cambió hoy:
   120 s, y `d=10` sin cerrar en 53 min cuando CP-SAT-10 la probó en 26. Sirvió de
   **reconocimiento** —mapeó la franja dura exacta— y nada más.
 
+- **★★★ `δ*` estaba SUBVALUADO 18 %, y el `λ` que ata NO es 3,6**
+  (`delta_star_gamma_2026-08-13.md`). Salió de preguntar *"¿se abre con herramienta
+  diagonal?"*, que obligó a mirar dónde ata realmente la región `ℛ`:
+  - **`δ*` es una CURVA en `γ`**. `Hcola_layercake` §3 autoriza `γ → 0` pagando
+    `w₃ = O(c/γ)` **constante**, pero el repo sólo evaluó `γ ∈ {0,02, 0,01, 0,005}`:
+    ```
+    gamma   0,02     0,01     0,005    0,001    0 (lím)
+    delta*  0,01417  0,02488  0,03024  0,03453  0,035596      vs vara GNNW: 1,85x
+    ```
+    **`sup_γ δ* = 0,0356`**, +18 % sobre 0,03024 y +43 % sobre el 0,02489 que usa el
+    break-even. Controles: `K(0,614)` exacto, los dos `δ*` publicados reproducidos, **dos
+    implementaciones independientes**, **spread de grilla 0,0**, y el binding **invariante**
+    (`s=0,5`, `t=0,6225`) en las nueve filas.
+    ⚠ Trampa: en `δ = min(2γ₀,…)` de layercake §2(v), **`γ₀` es el gap de gemelos**, no
+    esta `γ`. Leerlo mal hace creer que `δ ≤ 2γ`.
+  - **El `λ` que ata es 2,56 (base 7,106), no 3,60/9,304.** El binding de la conjunta está
+    en `p = 0,8112` (`t = 0,6225`, que ya figuraba en `perfil_capas` §5 y `teorema_RAM`);
+    `p = 0,6125` con `λ = 3,60` es el **borde de la zona libre**, donde **satura** la
+    mejora — es el estudio de **techo**, otro objeto. ⟹ el pedido externo correcto es
+    **`R(k, 2,56k) ≤ 7,106^k`**, más cerca de la diagonal.
+  - **La diagonal no abre nada, con número**: `λ=1` tiene **+17,9 %** de holgura en el
+    binding y `λ_bind(p)` **nunca baja de ~2,16** para ningún punto de operación. Y mejorar
+    la diagonal **sube el piso heredado**: juega en contra.
+  - **El mínimo es PLANO** (`λ=2,5`: +0,01 %; `λ=3,0`: +0,25 %) ⟹ la restricción es una
+    **ENVOLVENTE sobre `λ ∈ [2,3]`**, no una cota puntual: mejorar un solo `λ` no compra
+    nada. **Esto ENDURECE el cierre** — "cuelga de UNA cota" era optimista.
+  - ✗ **Ruta propia descartada con criterio prefijado**: cubrir la franja de `t` chico con
+    otro mecanismo **no compra nada** (`δ*` idéntico para todo `t₀ ≤ 0,6`). El binding está
+    arriba, no abajo.
+
 ### Correcciones a §4undecies
 
 - ⚠ El bullet **"REFUTADO — `TD_lambda_deriva` §5"** queda **explicado, no vigente**:
@@ -493,7 +523,8 @@ Lo de §4decies vale entero; lo que cambió es **el orden de trabajo**:
   cancelación son la misma moneda: el teorema *es* la cancelación.** Atacarlo por
   re-derivación queda descartado con evidencia — los dos eslabones siguen abiertos, pero
   no por esa vía.
-- **★ La conjunta `(w,t)` quedó HECHA (12/08) y CONFIRMA `δ* = 0,0249–0,0302`**, con
+- **★ La conjunta `(w,t)` quedó HECHA (12/08) y CONFIRMA `δ* = 0,0249–0,0302`** ⚠ *(esos
+  dos valores son `γ = 0,01/0,005`; el supremo en `γ` es **0,0356** — ver §4duodecies)*, con
   `s = ½` derivado como peor caso (peso binomial máximo y nivel de cake mínimo pican
   juntos). Nunca se había implementado. ⚠ Muere la ruta "subir `ℓ/y`".
 - **★★★ TODA (RAM) CUELGA DE UNA SOLA COTA DE RAMSEY OFF-DIAGONAL:

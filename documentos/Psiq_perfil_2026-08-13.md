@@ -116,13 +116,46 @@ diseño**, y **no se toca (C1) retroactivamente**.
 > lo de siempre y no lo toca ninguna medición: **(P1-EQ) con constante explícita**, o sea
 > el CLT local en dimensión constante.
 
-⚠ **Reserva declarada.** `spread` deviene `0,053–0,069` en `y = 8,9,10` —tres a cuatro
-sigmas, o sea **desviación real, no ruido**— antes de colapsar a `0,004`. Eso **no** es una
-falla (la vara es el nivel en `y_max`, y `G(y,½)` mismo tiene `0,104` en `y=8`), pero sí
-deja una pregunta con respuesta calculable: para `spread` el valor exacto también es
-computable por caracteres **condicionando en el split entre las dos mitades**, porque el
-inducido es un modelo de dos bloques con probabilidades `{0,30, 0,50, 0,70}`. Con eso, la
-desviación de `y = 8,9,10` tendría predicción exacta en vez de quedar como residuo.
+### ★★ La reserva quedó CERRADA — y de paso valida la cadena por tercera vez
+
+La reserva era: `spread` se desvía `0,053–0,069` en `y = 8,9,10` (3–4 sigmas, o sea real)
+antes de colapsar a `0,004`, y eso quedaba como **residuo**. Tiene respuesta exacta, y se
+calculó (`codigo/psi_q_spread_exacto.jl`).
+
+En `spread` la probabilidad de arista es `(p_u+p_v)/2` con `p ∈ {0,30, 0,70}` según la
+mitad ⟹ un `y`-subconjunto induce un **modelo de dos bloques** con
+`p_LL = 0,30`, `p_LH = 0,50`, `p_HH = 0,70`, y el único aleatorio extra es el **split**
+(Hipergeométrica → Binomial(y, ½) a estos `m`). Por caracteres sobre `(Z_q)^y`,
+condicionando en el split: **exacto, y tampoco depende de `m`**.
+
+```
+CONTROL: con p_LL = p_LH = p_HH = 1/2 debe dar el Psi_q de G(y,1/2)
+   y= 6  1.913269  (exacto 1.913269) OK      y=10  0.961785  (exacto 0.961785) OK
+   y= 8  1.103760  (exacto 1.103760) OK      y=12  1.006016  (exacto 1.006016) OK
+
+  y     Psi_3(spread) EXACTO   |Psi-1|     MC medido       z
+  6          1.56709           0.5671      1.5747       +0.31
+  7          1.03902           0.0390      1.0525       +0.82
+  8          0.95670           0.0433      0.9470       -0.64
+  9          1.05813           0.0581      1.0622       +0.24
+ 10          1.06824           0.0682      1.0686       +0.02
+ 11          1.02096           0.0210      1.0101       -0.67
+ 12          0.99159           0.0084      1.0040       +0.79
+```
+
+> **El MC clava el exacto en los siete `y`, con `|z| ≤ 0,82`.** Eso es **más fuerte que
+> (V)**, que sólo validaba `gnp` (el host donde el inducido es trivialmente `G(y,½)`):
+> ahora la cadena está validada también sobre un host **con estructura**, contra un cálculo
+> exacto e independiente.
+
+Dos consecuencias:
+
+1. **El residuo no era residuo**: `0,043 / 0,058 / 0,068` en `y = 8,9,10` es el **valor
+   verdadero** de `spread`, predicho exacto. No hay nada sin explicar.
+2. **(C1) queda hundido por tercera vez**: la secuencia **exacta** de `spread`
+   (`0,0390 → 0,0433 → 0,0581 → 0,0682 → 0,0210 → 0,0084`) **también sube** en `y = 8,9,10`.
+   O sea que (C1) lo falla la verdad de `gnp`, la verdad de `spread`, y el MC — las tres.
+   Confirmado: mide monotonía, no convergencia.
 
 ## 4. Límite declarado por adelantado
 

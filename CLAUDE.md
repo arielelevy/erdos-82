@@ -79,6 +79,12 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   Ψ-q está probado, también falla (C1) (sube en `y=9→10` y `12→13`). Registrado como
   defecto de diseño; **no se toca retroactivamente**. Queda abierto lo de siempre:
   **(P1-EQ) con constante explícita** (CLT local en dimensión constante).
+  ★★ Y la reserva sobre `spread` quedó CERRADA con el exacto de dos bloques
+  (`psi_q_spread_exacto.jl`, control a 6 decimales): **el MC clava el exacto en los siete
+  `y` con `|z| ≤ 0,82`** — validación más fuerte que (V), porque es sobre un host CON
+  estructura. El `0,043–0,068` de `y=8,9,10` era el valor VERDADERO, no residuo. Y la
+  secuencia exacta de `spread` **también sube** ahí ⇒ (C1) lo falla la verdad de `gnp`, la
+  de `spread` y el MC: mide monotonía, no convergencia.
 - **Robustez: la vida útil es 2,4× MAYOR de lo declarado** (2026-08-13, `robustez_gamma.jl`;
   control `η_crit = 0,662`, `B = 3,6719` reproducido exacto). El `3,6719` salía de `γ = 0,01`,
   o sea del `δ*` **más bajo**. Reparametrizado en `γ`:

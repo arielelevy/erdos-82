@@ -1,2 +1,57 @@
 idx=95 m=48 F_previo=18 tlim=120.0s por consulta
       d=10 k=19 -> indeciso  120.1s
+      d=11 k=19 -> indeciso  120.1s
+      d=9 k=19 -> indeciso  120.1s
+      d=12 k=19 -> indeciso  120.4s
+      d=8 k=19 -> indeciso  120.1s
+      d=13 k=19 -> indeciso  120.2s
+      d=7 k=19 -> indeciso  120.1s
+      d=14 k=19 -> indeciso  120.1s
+      d=6 k=19 -> indeciso  120.1s
+      d=15 k=19 -> infactible  48.9s
+      d=5 k=19 -> indeciso  120.1s
+      d=16 k=19 -> infactible  1.4s
+      d=4 k=19 -> infactible  79.1s
+      d=3 k=19 -> infactible  5.2s
+idx=95: F=18 sin certificar (1339.1s) -> D:\Apps\Teorema\codigo\resultados_funsearch\repesca_chuffed_95.json
+idx=96 m=48 F_previo=18 tlim=120.0s por consulta
+      d=10 k=19 -> indeciso  120.1s
+      d=11 k=19 -> indeciso  120.1s
+      d=9 k=19 -> indeciso  120.1s
+      d=12 k=19 -> indeciso  120.1s
+      d=8 k=19 -> indeciso  120.1s
+      d=13 k=19 -> indeciso  120.1s
+      d=7 k=19 -> indeciso  120.1s
+      d=14 k=19 -> indeciso  40.6s
+      d=6 k=19 -> indeciso  120.1s
+      d=15 k=19 -> infactible  20.5s
+      d=5 k=19 -> indeciso  120.1s
+      d=16 k=19 -> infactible  1.4s
+      d=4 k=19 -> infactible  89.8s
+      d=3 k=19 -> infactible  6.0s
+idx=96: F=18 sin certificar (1240.2s) -> D:\Apps\Teorema\codigo\resultados_funsearch\repesca_chuffed_96.json
+idx=98 m=48 F_previo=18 tlim=120.0s por consulta
+      d=10 k=19 -> indeciso  120.4s
+      d=11 k=19 -> indeciso  120.1s
+      d=9 k=19 -> indeciso  120.1s
+      d=12 k=19 -> indeciso  120.4s
+      d=8 k=19 -> indeciso  120.1s
+      d=13 k=19 -> indeciso  120.1s
+      d=7 k=19 -> indeciso  120.1s
+      d=14 k=19 -> infactible  106.2s
+      d=6 k=19 -> indeciso  120.1s
+      d=15 k=19 -> infactible  52.2s
+      d=5 k=19 -> indeciso  120.1s
+      d=4 k=19 -> infactible  80.6s
+      d=3 k=19 -> infactible  4.4s
+idx=98: F=18 sin certificar (1320.4s) -> D:\Apps\Teorema\codigo\resultados_funsearch\repesca_chuffed_98.json
+idx=99 m=48 F_previo=17 tlim=120.0s por consulta
+      d=11 k=18 -> indeciso  120.1s
+      d=10 k=18 -> indeciso  120.1s
+      d=12 k=18 -> indeciso  120.1s
+      d=9 k=18 -> indeciso  120.1s
+      d=13 k=18 -> indeciso  120.0s
+      d=8 k=18 -> indeciso  120.1s
+      d=14 k=18 -> indeciso  120.1s
+      d=7 k=18 -> indeciso  741.2s
+      d=15 k=18 -> infactible  73.1s

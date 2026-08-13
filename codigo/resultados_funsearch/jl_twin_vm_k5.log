@@ -1,0 +1,23 @@
+[JULIA] host=twin modo=vm | SIGMA^(1/k) COMPLETA sobre la curva k = 0.52*log2(m) - 3
+vara S1/S2 = 1.94739 | vara S4/S5b = 1.37701
+RNG: MT19937 de CPython replicado (val_pyrandom 20/20) => stream identico al de Python
+
+  m=2^16 k=5 npl=16 x=0.511 z=3 | Lam_w: 0.58 0.34 0.5 0.74 0.99 1.0
+          SIG^1/k=1.9054 (pt 1.905) [lo 1.871, hi 1.929] curva=1.9133 | 2^(1-L/k)=1.401 | S4=1.36 | Lam1=0.3411 (curva 0.3897) | noresu={4: 1/16} | 2004s 159654k draws topes=28
+
+=== IDENTIDADES (tolerancia 0) ===
+  G0 nucleo perfiles_core == perfiles_local : 0 fallas / 2000 cores   OK
+  G2 identidad de Krawtchouk (fuerza bruta) : 0 fallas / 45 perfiles   OK
+  G2 cota sum_w|K_w| <= 2^(k-L)             : 0 fallas   OK
+  G1 Lambda_w <= 1 (mediana por celda)      : 0 celdas por encima   OK
+
+=== MEDICION ===
+  S1 SIGMA^(1/k) <= 1.94739 : k=5:1.905  -> 1/1  CUMPLE
+     (puntual, sin reemplazo conservador): k=5:1.905
+  S2 cota superior (hi)   : k=5:1.929  -> 1/1  RESUELTO
+  S4 ventana 2.7%         : SIGMA^1/k / 2^(1-L/k) = k=5:1.36  (vara 1.377)  CUMPLE
+  S5 RMS/media limpio^1/k : k=5:1.331  (vara 1.377)  CUMPLE
+     S5c factor de contaminacion: k=5:1.78   OK (>=1, triangular)
+  S7 piso                 : k=5:{4: 1/16}
+
+-> D:\Apps\Teorema\codigo\resultados_funsearch\TD_sigma_curva_twin_vm_m16.jl.json

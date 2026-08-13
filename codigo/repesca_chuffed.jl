@@ -21,9 +21,12 @@ function certified_F_chuffed(adj::Vector{Mask}, n::Int, tlim::Float64, lb0::Int)
         mejora = false; indeciso = false
         orden = sort(collect(0:dmax), by = d -> abs(d - dmax / 3), alg = MergeSort)
         for d in orden
-            r, S, dt = at_least_chuffed(adj, n, d, k; time_limit = tlim)
+            # PARIDAD (exacta, gratis): un grafo d-regular con d IMPAR tiene una cantidad
+            # PAR de vertices. Con k impar, "tamano >= k" para d impar equivale a >= k+1.
+            kk = (isodd(d) && isodd(k)) ? k + 1 : k
+            r, S, dt = at_least_chuffed(adj, n, d, kk; time_limit = tlim)
             if dt > 1.0
-                println("      d=$d k=$k -> $r  $(round(dt,digits=1))s"); flush(stdout)
+                println("      d=$d k=$kk -> $r  $(round(dt,digits=1))s"); flush(stdout)
             end
             if r == "testigo"
                 lb = length(S); dbest = d; mejora = true

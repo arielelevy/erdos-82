@@ -75,3 +75,46 @@ RNG: MT19937 de CPython replicado (val_pyrandom 20/20) => stream identico al de 
 vara S1/S2 = 1.94739 | vara S4/S5b = 1.37701
 RNG: MT19937 de CPython replicado (val_pyrandom 20/20) => stream identico al de Python
 
+  m=2^18 k=6 npl=8 x=0.498 z=2 | Lam_w: 0.8 0.55 0.55 0.62 0.58 nan 1.0
+          SIG^1/k=1.9377 (pt 1.937) [lo 1.769, hi 1.98] curva=1.9407 | 2^(1-L/k)=1.579 | S4=1.227 | Lam1=0.5483 (curva 0.6303) | noresu={4: 5/8, 5: 8/8} | 728s 92426k draws topes=81
+
+=== IDENTIDADES (tolerancia 0) ===
+  G0 nucleo perfiles_core == perfiles_local : 0 fallas / 2000 cores   OK
+  G2 identidad de Krawtchouk (fuerza bruta) : 0 fallas / 0 perfiles   OK
+  G2 cota sum_w|K_w| <= 2^(k-L)             : 0 fallas   OK
+  G1 Lambda_w <= 1 (mediana por celda)      : 0 celdas por encima   OK
+
+=== MEDICION ===
+  S1 SIGMA^(1/k) <= 1.94739 : k=6:1.938  -> 1/1  CUMPLE
+     (puntual, sin reemplazo conservador): k=6:1.937
+  S2 cota superior (hi)   : k=6:1.98  -> 0/1  NO RESUELTO
+  S4 ventana 2.7%         : SIGMA^1/k / 2^(1-L/k) = k=6:1.227  (vara 1.377)  CUMPLE
+  S5 RMS/media limpio^1/k : k=6:1.299  (vara 1.377)  CUMPLE
+     S5c factor de contaminacion: k=6:1.25   OK (>=1, triangular)
+  S7 piso                 : k=6:{4: 5/8, 5: 8/8}
+
+-> D:\Apps\Teorema\codigo\resultados_funsearch\TD_sigma_curva_twin_rapido_m18.jl.json
+=== celda 20 ===
+[JULIA] host=twin modo=rapido | SIGMA^(1/k) COMPLETA sobre la curva k = 0.52*log2(m) - 3
+vara S1/S2 = 1.94739 | vara S4/S5b = 1.37701
+RNG: MT19937 de CPython replicado (val_pyrandom 20/20) => stream identico al de Python
+
+  m=2^20 k=7 npl=6 x=0.624 z=3 | Lam_w: 0.64 0.19 0.44 0.52 0.76 0.88 nan 1.0
+          SIG^1/k=1.9336 (pt 1.933) [lo 1.838, hi 1.972] curva=1.938 | 2^(1-L/k)=1.44 | S4=1.343 | Lam1=0.1858 (curva 0.2783) | noresu={5: 2/6, 6: 6/6} | 2621s 57243k draws topes=5
+
+=== IDENTIDADES (tolerancia 0) ===
+  G0 nucleo perfiles_core == perfiles_local : 0 fallas / 2000 cores   OK
+  G2 identidad de Krawtchouk (fuerza bruta) : 0 fallas / 4 perfiles   OK
+  G2 cota sum_w|K_w| <= 2^(k-L)             : 0 fallas   OK
+  G1 Lambda_w <= 1 (mediana por celda)      : 0 celdas por encima   OK
+
+=== MEDICION ===
+  S1 SIGMA^(1/k) <= 1.94739 : k=7:1.934  -> 1/1  CUMPLE
+     (puntual, sin reemplazo conservador): k=7:1.933
+  S2 cota superior (hi)   : k=7:1.972  -> 0/1  NO RESUELTO
+  S4 ventana 2.7%         : SIGMA^1/k / 2^(1-L/k) = k=7:1.343  (vara 1.377)  CUMPLE
+  S5 RMS/media limpio^1/k : k=7:1.219  (vara 1.377)  CUMPLE
+     S5c factor de contaminacion: k=7:1.82   OK (>=1, triangular)
+  S7 piso                 : k=7:{5: 2/6, 6: 6/6}
+
+-> D:\Apps\Teorema\codigo\resultados_funsearch\TD_sigma_curva_twin_rapido_m20.jl.json

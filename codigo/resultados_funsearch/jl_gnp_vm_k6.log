@@ -1,0 +1,23 @@
+[JULIA] host=gnp modo=vm | SIGMA^(1/k) COMPLETA sobre la curva k = 0.52*log2(m) - 3
+vara S1/S2 = 1.94739 | vara S4/S5b = 1.37701
+RNG: MT19937 de CPython replicado (val_pyrandom 20/20) => stream identico al de Python
+
+  m=2^18 k=6 npl=12 x=0.5 z=3 | Lam_w: 0.26 0.02 0.02 0.05 0.23 0.66 1.0
+          SIG^1/k=1.6549 (pt 1.655) [lo 1.61, hi 1.695] curva=1.6132 | 2^(1-L/k)=1.37 | S4=1.208 | Lam1=0.0205 (curva 0.0407) | noresu={} | 3471s 249908k draws topes=2
+
+=== IDENTIDADES (tolerancia 0) ===
+  G0 nucleo perfiles_core == perfiles_local : 0 fallas / 2000 cores   OK
+  G2 identidad de Krawtchouk (fuerza bruta) : 0 fallas / 13 perfiles   OK
+  G2 cota sum_w|K_w| <= 2^(k-L)             : 0 fallas   OK
+  G1 Lambda_w <= 1 (mediana por celda)      : 0 celdas por encima   OK
+
+=== MEDICION ===
+  S1 SIGMA^(1/k) <= 1.94739 : k=6:1.655  -> 1/1  CUMPLE
+     (puntual, sin reemplazo conservador): k=6:1.655
+  S2 cota superior (hi)   : k=6:1.695  -> 1/1  RESUELTO
+  S4 ventana 2.7%         : SIGMA^1/k / 2^(1-L/k) = k=6:1.208  (vara 1.377)  CUMPLE
+  S5 RMS/media limpio^1/k : k=6:1.326  (vara 1.377)  CUMPLE
+     S5c factor de contaminacion: k=6:1.08   OK (>=1, triangular)
+  S7 piso                 : ninguna
+
+-> D:\Apps\Teorema\codigo\resultados_funsearch\TD_sigma_curva_gnp_vm_m18.jl.json

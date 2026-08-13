@@ -730,6 +730,11 @@ Acá va sólo el estado actual.
   `δ* = 0,02489 / 0,03024` con el **peor punto en `s = ½` exacto** ⟹ `s = ½` pasa de
   supuesto a **derivado** (ahí el peso es máximo y el nivel mínimo, y pican juntos).
   ⚠ Con eso **muere la ruta "subir `ℓ/y`"**: `ℓ/y = 1` sólo existe donde `H(s) → 0`.
+- **Y el techo de la otra ruta quedó medido, y no alcanza**: cerrar la brecha entera
+  entre nuestro `K(p)` y el extremo-completo da `δ* = 0,0314` (**+26 %**) y **satura en
+  `θ = 0,25`** — el binding migra fuera de la zona mejorada y se pega al borde `p = 0,70`.
+  ⟹ los 3,9–6,8× de la cancelación **no** son accesibles ajustando la conjunta; queda el
+  **lado azul del candidato**, y hay que levantar `C_boost` en toda la ventana a la vez.
 - **El número central resiste el control de grilla** (2026-08-12): `K(p)` refinado hasta
   **100×** se mueve `≤ +0,00004` y siempre del lado conservador, con el cruce en
   `p ≈ 0,5313` contra el 0,531 declarado ⟹ **`δ* = 0,025–0,030` no es artefacto de

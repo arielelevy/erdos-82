@@ -444,7 +444,7 @@ Lo de §4decies vale entero; lo que cambió es **el orden de trabajo**:
   cancelación son la misma moneda: el teorema *es* la cancelación.** Atacarlo por
   re-derivación queda descartado con evidencia — los dos eslabones siguen abiertos, pero
   no por esa vía.
-- **★ La conjunta `(w,t)` quedó HECHA (12/08) y CONFIRMA `δ* = 0,0249–0,0302`**, con `s = ½` derivado como peor caso (peso binomial máximo y nivel de cake mínimo pican juntos). Nunca se había implementado. ⚠ Muere la ruta "subir `ℓ/y`". **El margen debe salir de `K(p)` en `p` alto o del lado azul del candidato.**
+- **★ La conjunta `(w,t)` quedó HECHA (12/08) y CONFIRMA `δ* = 0,0249–0,0302`**, con `s = ½` derivado como peor caso (peso binomial máximo y nivel de cake mínimo pican juntos). Nunca se había implementado. ⚠ Muere la ruta "subir `ℓ/y`". **El margen NO sale de `K(p)`**: medido su techo (`techo_Kp.py`), la ruta satura en `δ* = 0,0314` (+26 %) porque el binding **migra fuera de la zona mejorada** y se pega al borde. Queda **un solo candidato: el lado azul del candidato**, y hay que levantar `C_boost` en toda la ventana `t ∈ [0,4, 0,8]` a la vez, no en un punto.
 - **El orden sigue: primero la CONJUNTA (boost vs cake).** Invirtiendo la vara
   (`c = ½/log₂Σ^{1/k}`, controles ✓), la cancelación medida soporta `δ = 0,097` **en el
   peor host duro** y `0,170` en el mejor, contra el `δ* = 0,0249` que el sistema entrega:

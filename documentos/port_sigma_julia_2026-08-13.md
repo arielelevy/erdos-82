@@ -100,6 +100,61 @@ de `prediccion_sigma`, que caen justo en esas celdas.
 
 ---
 
+## 8. ►► EL PORT, HECHO Y ACEPTADO — **13/13 celdas con tolerancia 0**
+
+**2026-08-13.** El port está terminado (`sigma_core.jl` + `sigma_celda.jl`) y **pasó la
+regla de aceptación de §2 en las 13 celdas, con tolerancia 0 en vez de la ±0,01 que esta
+misma nota pedía.** El cambio de estándar viene de una decisión de diseño:
+
+> **`pyrandom.jl`: el Mersenne Twister de CPython replicado en Julia** — `seed(int)` vía
+> `init_by_array`, `getrandbits`, `_randbelow` y `sample`. Con el stream de sorteos
+> idéntico, **todos los acumuladores enteros** (`SA, SB, T, Q, TpA, TpB, nA, nB, …`) salen
+> **bit a bit iguales**, y la aceptación deja de ser un acuerdo estadístico para ser una
+> identidad. Validado: `val_pyrandom` 20/20 bloques, incluido el `randrange` **posterior**
+> al `sample` — que es el que detecta un desfasaje de una sola palabra.
+>
+> Lo único que difiere en los últimos bits es `lgamma` (Lanczos g=607/128, ~1e-15
+> relativo), y entra sólo como peso `W`.
+
+| host | `k` | `Σ^{1/k}` | `pt` | `A` | `S4` | `Λ₁` | sin resolver | Python | Julia | ×    |
+|---|---|---|---|---|---|---|---|---|---|---|
+| gnp | 3 | 1,6357 | 1,626 | 1,267 | 1,291 | 0,0255 | `w1: 4/12` | 3 s | 0 s | — |
+| gnp | 4 | 1,6878 | 1,689 | 1,310 | 1,288 | 0,0438 | — | 131 s | 3 s | 44× |
+| gnp | 5 | 1,8883 | 1,621 | 1,343 | 1,406 | 0,0180 | `w1 7/8, w2 8/8` | 536 s | 7 s | **77×** |
+| gnp | 6 | 1,8448 | 1,665 | 1,375 | 1,341 | 0,0201 | `w1 7/8, w2 8/8, w3 1/8` | 7.913 s | 110 s | **72×** |
+| twin | 3 | 1,8731 | 1,874 | 1,195 | 1,568 | 0,4719 | ninguna | 15 s | 0 s | — |
+| twin | 4 | 1,9157 | 1,915 | 1,311 | 1,461 | 0,4058 | ninguna | 578 s | 6 s | **96×** |
+| twin | 5 | 1,9177 | 1,918 | 1,432 | 1,339 | 0,3035 | ninguna | 5.086 s | 41 s | **124×** |
+| spread | 3–6 | 1,8779 / 1,7200 / 1,8926 / 1,8502 | ✓ | | ✓ | | ✓ | | 151 s (k=6) | |
+
+Vector completo `Λ_w` de gnp `k=3`: `0.26 0.03 0.59 1.00` — reproducido entero.
+Controles internos (§3): `G0` 0 fallas, `G2` identidad 0, `G2` cota 0, `G1` 0 — con los
+**mismos conteos** que el Python.
+
+### 8.1 ★★ Lo que el port compró, y es lo que esta nota fue a buscar
+
+`gnp k=5` con presupuesto `vm` (nJ0 12→40, ncomp 80→300, npl 8→16), **329 s en Julia**
+contra las ~10 h que costaba en Python:
+
+| | `Σ^{1/k}` conservador | `Σ_pt` | `Λ₁` | sin resolver |
+|---|---|---|---|---|
+| `rapido` | 1,8883 | 1,621 | 0,0180 | `w1: 7/8`, `w2: 8/8` |
+| **`vm`** | **1,8114** | 1,598 | 0,0152 | **`w2: 11/16`** (`w=1` resuelto entero) |
+
+> **El conservador BAJÓ al resolver: 1,8883 → 1,8114.** Es exactamente lo que §6 dejó
+> anotado como predicción del modelo Krawtchouk —"ver si el conservador baja hacia el
+> puntual"— y ahora está **medido**, no argumentado. La subida a 1,89 era artefacto de
+> resolución: confirmado por experimento, no por lectura de la regla.
+
+### 8.2 Celda nueva: `k=7` (`m=2²⁰`), que Python nunca alcanzó
+
+`Σ^{1/k}=1,9703` conservador con `Σ_pt=1,577` y `noresu` masivo (`w1..w3` 6/6, `w4` 4/6):
+por la regla prefijada de §6, **NO RESUELTO**. Y el puntual sobre la curva ya es
+`1,626 · 1,689 · 1,621 · 1,665 · 1,577` para `k=3..7` — **plano y bajando**, 19 % debajo
+de la vara 1,947.
+
+---
+
 ## 7. ★ Idea lateral con material ya construido: Chuffed para los 4 `m=48`
 
 **2026-08-13, propuesta de Ariel.** Los 4 puntos sin certificar de la grilla

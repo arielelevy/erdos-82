@@ -325,6 +325,10 @@ const CFG = Dict(
     "rapido" => Cfg(12, 80, 12, 4000, Dict(3=>12, 4=>10, 5=>8, 6=>8, 7=>6)),
     "normal" => Cfg(20, 150, 12, 4000, Dict(3=>16, 4=>12, 5=>10, 6=>8, 7=>8)),
     "vm"     => Cfg(40, 300, 16, 8000, Dict(3=>24, 4=>20, 5=>16, 6=>12, 7=>12)),
+    # NUEVO (2026-08-13): presupuestos que solo existen porque Julia da ~100x. El cuello
+    # de w=1,2 es el PISO (var/nT), asi que lo que hay que subir es ncomp, no npl.
+    "bestia" => Cfg(60, 2000, 32, 8000, Dict(3=>16, 4=>16, 5=>16, 6=>12, 7=>10)),
+    "titan"  => Cfg(80, 8000, 64, 8000, Dict(3=>12, 4=>12, 5=>12, 6=>10, 7=>8)),
 )
 
 function main()

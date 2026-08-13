@@ -171,4 +171,7 @@ function main()
                             " consultas donde ambos deciden)")
 end
 
-main()
+# guardado (2026-08-13) para poder incluir este archivo desde repesca_chuffed.jl
+if abspath(PROGRAM_FILE) == @__FILE__
+    main()
+end

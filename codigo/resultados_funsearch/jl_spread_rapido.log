@@ -1,0 +1,120 @@
+=== celda 12 ===
+[JULIA] host=spread modo=rapido | SIGMA^(1/k) COMPLETA sobre la curva k = 0.52*log2(m) - 3
+vara S1/S2 = 1.94739 | vara S4/S5b = 1.37701
+RNG: MT19937 de CPython replicado (val_pyrandom 20/20) => stream identico al de Python
+
+  m=2^12 k=3 npl=12 x=0.492 z=1 | Lam_w: 0.27 0.03 0.69 1.0
+          SIG^1/k=1.8779 (pt 1.655) [lo 1.595, hi 1.889] curva=1.8671 | 2^(1-L/k)=1.276 | S4=1.471 | Lam1=0.033 (curva 0.0824) | noresu={1: 6/12} | 0s 258k draws topes=0
+
+=== IDENTIDADES (tolerancia 0) ===
+  G0 nucleo perfiles_core == perfiles_local : 0 fallas / 2000 cores   OK
+  G2 identidad de Krawtchouk (fuerza bruta) : 0 fallas / 261 perfiles   OK
+  G2 cota sum_w|K_w| <= 2^(k-L)             : 0 fallas   OK
+  G1 Lambda_w <= 1 (mediana por celda)      : 0 celdas por encima   OK
+
+=== MEDICION ===
+  S1 SIGMA^(1/k) <= 1.94739 : k=3:1.878  -> 1/1  CUMPLE
+     (puntual, sin reemplazo conservador): k=3:1.655
+  S2 cota superior (hi)   : k=3:1.889  -> 1/1  RESUELTO
+  S4 ventana 2.7%         : SIGMA^1/k / 2^(1-L/k) = k=3:1.471  (vara 1.377)  FALLA
+  S5 RMS/media limpio^1/k : k=3:1.473  (vara 1.377)  FALLA
+     S5c factor de contaminacion: k=3:1.1   OK (>=1, triangular)
+  S7 piso                 : k=3:{1: 6/12}
+
+-> D:\Apps\Teorema\codigo\resultados_funsearch\TD_sigma_curva_spread_rapido_m12.jl.json
+=== celda 14 ===
+[JULIA] host=spread modo=rapido | SIGMA^(1/k) COMPLETA sobre la curva k = 0.52*log2(m) - 3
+vara S1/S2 = 1.94739 | vara S4/S5b = 1.37701
+RNG: MT19937 de CPython replicado (val_pyrandom 20/20) => stream identico al de Python
+
+  m=2^14 k=4 npl=10 x=0.492 z=2 | Lam_w: 0.27 0.06 0.25 0.65 1.0
+          SIG^1/k=1.72 (pt 1.709) [lo 1.626, hi 1.801] curva=1.7487 | 2^(1-L/k)=1.322 | S4=1.301 | Lam1=0.0605 (curva 0.0738) | noresu={1: 1/10} | 3s 1693k draws topes=9
+
+=== IDENTIDADES (tolerancia 0) ===
+  G0 nucleo perfiles_core == perfiles_local : 0 fallas / 2000 cores   OK
+  G2 identidad de Krawtchouk (fuerza bruta) : 0 fallas / 39 perfiles   OK
+  G2 cota sum_w|K_w| <= 2^(k-L)             : 0 fallas   OK
+  G1 Lambda_w <= 1 (mediana por celda)      : 0 celdas por encima   OK
+
+=== MEDICION ===
+  S1 SIGMA^(1/k) <= 1.94739 : k=4:1.72  -> 1/1  CUMPLE
+     (puntual, sin reemplazo conservador): k=4:1.709
+  S2 cota superior (hi)   : k=4:1.801  -> 1/1  RESUELTO
+  S4 ventana 2.7%         : SIGMA^1/k / 2^(1-L/k) = k=4:1.301  (vara 1.377)  CUMPLE
+  S5 RMS/media limpio^1/k : k=4:1.396  (vara 1.377)  FALLA
+     S5c factor de contaminacion: k=4:1.3   OK (>=1, triangular)
+  S7 piso                 : k=4:{1: 1/10}
+
+-> D:\Apps\Teorema\codigo\resultados_funsearch\TD_sigma_curva_spread_rapido_m14.jl.json
+=== celda 16 ===
+[JULIA] host=spread modo=rapido | SIGMA^(1/k) COMPLETA sobre la curva k = 0.52*log2(m) - 3
+vara S1/S2 = 1.94739 | vara S4/S5b = 1.37701
+RNG: MT19937 de CPython replicado (val_pyrandom 20/20) => stream identico al de Python
+
+  m=2^16 k=5 npl=8 x=0.464 z=2 | Lam_w: 0.28 0.01 0.01 0.14 0.63 1.0
+          SIG^1/k=1.8926 (pt 1.615) [lo 1.53, hi 1.92] curva=1.8611 | 2^(1-L/k)=1.37 | S4=1.381 | Lam1=0.0144 (curva 0.0371) | noresu={1: 7/8, 2: 8/8} | 12s 3495k draws topes=1
+
+=== IDENTIDADES (tolerancia 0) ===
+  G0 nucleo perfiles_core == perfiles_local : 0 fallas / 2000 cores   OK
+  G2 identidad de Krawtchouk (fuerza bruta) : 0 fallas / 32 perfiles   OK
+  G2 cota sum_w|K_w| <= 2^(k-L)             : 0 fallas   OK
+  G1 Lambda_w <= 1 (mediana por celda)      : 0 celdas por encima   OK
+
+=== MEDICION ===
+  S1 SIGMA^(1/k) <= 1.94739 : k=5:1.893  -> 1/1  CUMPLE
+     (puntual, sin reemplazo conservador): k=5:1.615
+  S2 cota superior (hi)   : k=5:1.92  -> 1/1  RESUELTO
+  S4 ventana 2.7%         : SIGMA^1/k / 2^(1-L/k) = k=5:1.381  (vara 1.377)  FALLA
+  S5 RMS/media limpio^1/k : k=5:1.492  (vara 1.377)  FALLA
+     S5c factor de contaminacion: k=5:1.41   OK (>=1, triangular)
+  S7 piso                 : k=5:{1: 7/8, 2: 8/8}
+
+-> D:\Apps\Teorema\codigo\resultados_funsearch\TD_sigma_curva_spread_rapido_m16.jl.json
+=== celda 18 ===
+[JULIA] host=spread modo=rapido | SIGMA^(1/k) COMPLETA sobre la curva k = 0.52*log2(m) - 3
+vara S1/S2 = 1.94739 | vara S4/S5b = 1.37701
+RNG: MT19937 de CPython replicado (val_pyrandom 20/20) => stream identico al de Python
+
+  m=2^18 k=6 npl=8 x=0.478 z=3 | Lam_w: 0.28 0.02 0.02 0.06 0.23 0.73 1.0
+          SIG^1/k=1.8502 (pt 1.675) [lo 1.587, hi 1.886] curva=1.8203 | 2^(1-L/k)=1.372 | S4=1.348 | Lam1=0.018 (curva 0.0548) | noresu={1: 8/8, 2: 6/8, 3: 1/8, 5: 1/8} | 151s 37235k draws topes=4
+
+=== IDENTIDADES (tolerancia 0) ===
+  G0 nucleo perfiles_core == perfiles_local : 0 fallas / 2000 cores   OK
+  G2 identidad de Krawtchouk (fuerza bruta) : 0 fallas / 3 perfiles   OK
+  G2 cota sum_w|K_w| <= 2^(k-L)             : 0 fallas   OK
+  G1 Lambda_w <= 1 (mediana por celda)      : 0 celdas por encima   OK
+
+=== MEDICION ===
+  S1 SIGMA^(1/k) <= 1.94739 : k=6:1.85  -> 1/1  CUMPLE
+     (puntual, sin reemplazo conservador): k=6:1.675
+  S2 cota superior (hi)   : k=6:1.886  -> 1/1  RESUELTO
+  S4 ventana 2.7%         : SIGMA^1/k / 2^(1-L/k) = k=6:1.348  (vara 1.377)  CUMPLE
+  S5 RMS/media limpio^1/k : k=6:1.458  (vara 1.377)  FALLA
+     S5c factor de contaminacion: k=6:1.35   OK (>=1, triangular)
+  S7 piso                 : k=6:{1: 8/8, 2: 6/8, 3: 1/8, 5: 1/8}
+
+-> D:\Apps\Teorema\codigo\resultados_funsearch\TD_sigma_curva_spread_rapido_m18.jl.json
+=== celda 20 ===
+[JULIA] host=spread modo=rapido | SIGMA^(1/k) COMPLETA sobre la curva k = 0.52*log2(m) - 3
+vara S1/S2 = 1.94739 | vara S4/S5b = 1.37701
+RNG: MT19937 de CPython replicado (val_pyrandom 20/20) => stream identico al de Python
+
+  m=2^20 k=7 npl=6 x=0.476 z=3 | Lam_w: 0.27 0.01 0.0 0.01 0.11 0.21 0.59 1.0
+          SIG^1/k=1.9626 (pt 1.619) [lo 1.488, hi 1.97] curva=1.9573 | 2^(1-L/k)=1.376 | S4=1.426 | Lam1=0.0145 (curva 0.0373) | noresu={1: 6/6, 2: 6/6, 3: 6/6, 4: 3/6, 6: 2/6} | 552s 137833k draws topes=12
+
+=== IDENTIDADES (tolerancia 0) ===
+  G0 nucleo perfiles_core == perfiles_local : 0 fallas / 2000 cores   OK
+  G2 identidad de Krawtchouk (fuerza bruta) : 0 fallas / 5 perfiles   OK
+  G2 cota sum_w|K_w| <= 2^(k-L)             : 0 fallas   OK
+  G1 Lambda_w <= 1 (mediana por celda)      : 0 celdas por encima   OK
+
+=== MEDICION ===
+  S1 SIGMA^(1/k) <= 1.94739 : k=7:1.963  -> 0/1  NO RESUELTO (falta presupuesto: el puntual cumple)
+     (puntual, sin reemplazo conservador): k=7:1.619
+  S2 cota superior (hi)   : k=7:1.97  -> 0/1  NO RESUELTO
+  S4 ventana 2.7%         : SIGMA^1/k / 2^(1-L/k) = k=7:1.426  (vara 1.377)  FALLA
+  S5 RMS/media limpio^1/k : k=7:1.44  (vara 1.377)  FALLA
+     S5c factor de contaminacion: k=7:1.81   OK (>=1, triangular)
+  S7 piso                 : k=7:{1: 6/6, 2: 6/6, 3: 6/6, 4: 3/6, 6: 2/6}
+
+-> D:\Apps\Teorema\codigo\resultados_funsearch\TD_sigma_curva_spread_rapido_m20.jl.json

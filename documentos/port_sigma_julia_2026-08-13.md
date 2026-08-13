@@ -74,3 +74,26 @@ Corriendo con el Python validado: `gnp --vm --celda=16` (`k=5`, el que decide), 
 33× el de `rapido` (`nJ0` 12→40, `ncomp` 80→300, `npl` 8→16). Log:
 `resultados_funsearch/sigma_vm_gnp_k5.log`. Si esa celda resuelve `w=1,2`, decide sin port;
 si no, el port es el camino.
+
+## 6. ★ La regla prefijada del propio script, y qué dice hoy
+
+`verificar_TD_sigma_curva.py` trae su criterio en el docstring (líneas 101–103), o sea
+**fijado antes**, no interpretado después:
+
+> *"si S1 se pasa de la vara se mira `SIGMA_pt` (estimador puntual en todo `w`, sin
+> reemplazo): **`SIGMA_pt ≤ VARA` ⟹ NO RESUELTO (falta presupuesto, no violación);
+> `SIGMA_pt > VARA` ⟹ FALLA de verdad**."*
+
+Medido en `gnp` sobre la curva:
+
+| `k` | 3 | 4 | 5 | 6 | vara |
+|---|---|---|---|---|---|
+| `Σ_pt^{1/k}` | 1,626 | 1,689 | 1,621 | 1,665 | **1,947** |
+
+**Los cuatro están 14–17 % debajo de la vara, y planos.** ⟹ por la regla prefijada, las
+celdas `k=5,6` son **NO RESUELTO**, **no** fallas — y lo mismo vale para las fallas de P1/P4
+de `prediccion_sigma`, que caen justo en esas celdas.
+
+> **Consecuencia para el port**: no es para decidir si (TD) muere. Es para **convertir
+> "no resuelto" en "resuelto"** — llevar las plantillas de `w=1,2` a resolución y ver si el
+> conservador baja hacia el puntual (que es lo que predice el modelo Krawtchouk) o no.

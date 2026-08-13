@@ -153,3 +153,11 @@ function muestrea_J0(H::Host, a::Int, b::Int, c::Int, k::Int, z::Int,
     (SA=SA, SB=SB, T=T, Q=Q, TpA=TpA, TpB=TpB, nA=nA, nB=nB,
      ncomp=ncomp, ndraw=ndraw, w_in=w_in, s_alpha=s_alpha, s_pb=s_pb, s_npi=s_npi)
 end
+
+# ---- replay RNG: consume una secuencia de sorteos grabada de Python (validacion) ----
+mutable struct Replay
+    v::Vector{Int}
+    i::Int
+end
+Replay(v) = Replay(v, 0)
+Base.rand(r::Replay, ::UnitRange{Int}) = (r.i += 1; r.v[r.i])

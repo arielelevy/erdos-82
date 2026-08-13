@@ -122,9 +122,52 @@ de Ariel).** La vara `0.0192` no es constante de la naturaleza: es `1/log₂B �
 >
 > El salto CGMS→GNNW fue **4.8 %**: con la ventana de 3.4 % el teorema **no** sobrevivía a
 > otro salto igual; con **8.2 %** sí. ⟹ **la vida útil es 2.4× mayor de lo declarado**, y
-> la razón de urgencia que `estado` §7.4(i) daba para el manuscrito se cae. La razón (ii)
-> —enunciarlo paramétrico en las dos constantes— sigue en pie y ahora es **más** urgente:
-> hay que escribirlo con `δ*(γ)` y con `λ = 2.56`, no con los números de este bloque.
+> la razón de urgencia que `estado` §7.4(i) daba para el manuscrito se cae.
+
+### 0.16bis. ►► EL ENUNCIADO PARAMÉTRICO, REESCRITO (2026-08-13)
+
+El de §0.16 tiene **tres** defectos, no uno: parametriza por **una sola** constante (la
+diagonal), fija `δ*` cuando `δ*` es una **curva** en `γ`, y nombra la constante
+off-diagonal equivocada. Así queda:
+
+> **Teorema (vara paramétrica, v2).** Sean, como entradas externas:
+> - `B` con `R(k,k) ≤ B^{k+o(k)}`  — **diagonal**, la que fija el piso heredado;
+> - `A(·)` con `R(k, λk) ≤ A(λ)^{k+o(k)}` **para todo `λ` en un entorno de `[2, 3]`**
+>   — **off-diagonal**, la que fija `δ*`. ⚠ Es una **familia**, no un punto: la región
+>   `ℛ` toma `ymax(x) = min_λ (A(λ)^{-1}/x)^{1/λ}`, o sea la **envolvente**.
+>
+> Entonces, **para todo `γ > 0`**:
+> ```
+> f(n) ≥ max( 1/log₂B ,  ½ + δ*(γ; A) ) · log₂n − O_γ(1)
+> ```
+> donde `δ*(γ; A)` es el óptimo de la conjunta `(w,t)` y el `O_γ(1)` absorbe el
+> `w₃ = O(c/γ)` del layer-cake (`Hcola_layercake` §3). `δ*(·; A)` es **decreciente en `γ`**,
+> así que vale también con `sup_{γ>0} δ*(γ; A)`.
+
+**Instanciado en el estado del arte** (`B = 3.7992` y `A` = la `h` de GNNW, que da
+`A(2.56) = 7.106`):
+
+```
+gamma      0.02     0.01     0.005    0.002    0.001    -> 0
+delta*    0.01417  0.02488  0.03024  0.03345  0.03453   0.035596      sup = 0.0356
+```
+
+- **Restricción activa**: `s = ½`, `t = 0.6225`, `p = 0.8112`, **`λ* = 2.56`**,
+  `A(2.56) = 7.106`. El mínimo sobre `λ` es **plano** (`λ = 2.5` a 0.01 %, `λ = 3.0` a
+  0.25 %) ⟹ **mejorar `A` en un solo `λ` no mueve nada**: hay que mejorar la envolvente.
+- **La diagonal no entra en `δ*`**: `λ = 1` tiene **+17.9 %** de holgura, y `λ_bind(p)`
+  nunca baja de `~2.16` para ningún punto de operación. `B` entra **sólo** por el piso.
+- **Break-even.** Ingenuo (con `δ*` fijo): `B_0 = 2^{1/(½+δ*)}`, que a `δ* = 0.03453` da
+  **3.657**. Conjunto (moviendo `B` y `δ*` juntos por `G → (1+η)G`, que es lo correcto
+  porque **salen de la misma `G`**): **`B = 3.4873`** a `γ = 0.001`, o sea **8.2 %** de
+  margen sobre el `3.7992` vigente — contra el 3.4 % que declaraba §0.16.
+
+> **Cómo enunciarlo en el manuscrito**: `δ*` **no** es un número del teorema, es el valor
+> de un programa de optimización explícito con `A` como entrada y `γ` como parámetro libre.
+> Escribirlo así (i) lo hace inmune a que Ramsey mejore —el enunciado no caduca, sólo se
+> re-evalúa—, (ii) evita repetir el error de citar `0.025–0.030` como si fuera intrínseco,
+> y (iii) deja explícito que el pedido a la literatura es sobre la **envolvente
+> off-diagonal en `λ ∈ [2,3]`**, no sobre `R(k,k)` ni sobre un `λ` puntual.
 
 Las dos ramas se comportan distinto frente a `B`, y eso VA ESCRITO:
 

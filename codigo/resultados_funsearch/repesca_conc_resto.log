@@ -36,3 +36,5 @@ dmax=31  arranca en lb0=18 => primera k=19
 idx=96: F=18 CERTIFICADO (4154.5s) -> resultados_funsearch\repesca_punto_96.json
 idx=98 m=48 h=0.12 s=2 F_previo=18 workers=10 tope_por_consulta=sin tope
 dmax=31  arranca en lb0=18 => primera k=19
+  [1/32] d=10 k=19 -> infactible  747.9s
+  [2/32] d=11 k=20 -> infactible  244.5s

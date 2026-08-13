@@ -146,6 +146,39 @@ contra las ~10 h que costaba en Python:
 > puntual"— y ahora está **medido**, no argumentado. La subida a 1,89 era artefacto de
 > resolución: confirmado por experimento, no por lectura de la regla.
 
+### 8.1bis ★★★ LA MEDICIÓN, COMPLETA — tres celdas consecutivas **totalmente resueltas**
+
+Subiendo presupuesto hasta que `noresu` queda vacío (lo que Julia hace posible y Python no):
+
+| host | `k` | presupuesto | `Σ^{1/k}` | `Σ_pt` | `S4` | sin resolver | seg |
+|---|---|---|---|---|---|---|---|
+| gnp | 5 | `rapido` | 1,8883 | 1,621 | 1,406 | `w1 7/8, w2 8/8` | 7 |
+| gnp | 5 | `vm` | 1,8114 | 1,598 | 1,348 | `w2 11/16` | 329 |
+| **gnp** | **5** | **`bestia`** | **1,6140** | 1,614 | **1,200** | **ninguna** | 6.180 |
+| gnp | 6 | `rapido` | 1,8448 | 1,665 | 1,341 | `w1 7/8, w2 8/8, w3 1/8` | 110 |
+| **gnp** | **6** | **`vm`** | **1,6549** | 1,655 | **1,208** | **ninguna** | 3.471 |
+| gnp | 4 | `rapido` | **1,6878** | 1,689 | 1,288 | **ninguna** | 3 |
+
+> **Las tres celdas consecutivas de la curva con `noresu = {}`:**
+> ```
+> k          4        5        6         vara    trivial   piso firmado
+> Σ^(1/k)  1,6878   1,6140   1,6549     1,947       2          1,41
+> S4          —      1,200    1,208     1,377
+> ```
+> Conservador y puntual **coinciden** en las tres (no queda relleno), la pendiente en `k`
+> es **−0,016**, y `S4` cumple con holgura. El criterio prefijado de `CLAUDE.md` era
+> binario: `Λ_w ≍ (C/k)² ∀w ⟹ Σ^{1/k} → 2` y **(TD) muere**; perfil Krawtchouk `⟹ → 1,41`
+> y **cierra**. Lo medido son 1,61–1,69 sin tendencia a subir: **es el lado Krawtchouk**.
+>
+> **Control S6**: `twin` a `k=5` da **1,9054** (`pt` 1,905) pegado a la vara mientras gnp
+> da 1,614 ⟹ margen **0,29** contra el 0,10 que S6 exige. (Corriendo `twin --bestia` para
+> que el par quede a presupuesto idéntico.)
+>
+> ⚠ **Etiqueta: Medido, no Probado.** Lo que cambia es el estado del ítem: (TD) pasa de
+> *"criterio fallado / nunca medido sobre la curva"* a *"medido con el observable correcto
+> y cae del lado donde (TD) sobrevive"*. Sigue en pie que `δ` y la cancelación son la
+> misma moneda y que ninguna técnica la regala.
+
 ### 8.2 Celda nueva: `k=7` (`m=2²⁰`), que Python nunca alcanzó
 
 `Σ^{1/k}=1,9703` conservador con `Σ_pt=1,577` y `noresu` masivo (`w1..w3` 6/6, `w4` 4/6):

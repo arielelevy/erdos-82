@@ -74,12 +74,39 @@ de Ariel).** La vara `0.0192` no es constante de la naturaleza: es `1/log₂B �
 > `B > 2^{1/(½+δ*)}`: **break-even `B ≈ 3.745`** (δ*=0.025) **/ `3.698`** (δ*=0.030),
 > contra el `3.8` vigente — margen 1.4–2.7 %; el paso CGMS→GNNW fue 4.8 %.
 
+> ★★ **ACTUALIZACIÓN 2026-08-13 — el break-even correcto es CONJUNTO, y es más
+> favorable: `B = 3.6719`** (`codigo/robustez_conjunta.jl`). El cálculo de arriba fija
+> `δ*` mientras mueve `B`, y eso es incorrecto: **las dos constantes salen de la misma
+> `G` de GNNW.** La restricción activa de nuestro lado es `R(k, 3.6k)` —off-diagonal,
+> `λ* = 3.60` en el borde de la zona libre `p = 0.6125`— y la vara es la diagonal.
+> Parametrizando una mejora del método (`G → (1+η)G`) y midiendo las dos a la vez:
+>
+> | `η` | `B` | vara `= 1/log₂B − ½` | `δ*` | |
+> |---|---|---|---|---|
+> | 0 | 3.7992 | 0.01929 | 0.02488 | vive, 1.29× |
+> | 0.50 | 3.7026 | 0.02951 | 0.03094 | vive, 1.05× |
+> | 1.00 | 3.6085 | 0.04013 | 0.03699 | **muerto** |
+>
+> **`η_crit = 0.662` ⟹ `B = 3.6719`**, con `δ* ≈ 0.0328` ahí (control de consistencia:
+> `2^{1/(½+0.03284)} = 3.6724`, coincide a 4 decimales). **Margen sobre el estado del
+> arte: 3.4 %**, no 2.7 %.
+
 Las dos ramas se comportan distinto frente a `B`, y eso VA ESCRITO:
 
-1. **La rama de sesgo compone.** Está construida con el interfaz de books de GNNW
-   (Lema 11 local + `K(p)` con su región): toda mejora de `B` obtenida *por ese
-   interfaz* mejora `K_B(p)` en simultáneo y la conjunta se re-optimiza hacia arriba.
-   En esa rama no hay carrera: piso y boost se mueven juntos.
+1. **La rama de sesgo compone — pero NO al mismo ritmo: hay carrera y la perdemos.**
+   ⚠ *Corrección 2026-08-13 a este ítem.* Es cierto que está construida con el interfaz
+   de books de GNNW (Lema 11 local + `K(p)` con su región) y que toda mejora de `B`
+   obtenida *por ese interfaz* mejora `K_B(p)` en simultáneo, re-optimizando la conjunta
+   hacia arriba. Lo que **no** es cierto es que "no haya carrera": medidas las dos
+   pendientes,
+   ```
+   d(vara)/d(eta)   = 0.0202 ... 0.0212      (crece)
+   d(delta*)/d(eta) = 0.0121                 (constante)
+   cociente         = 1.67x ... 1.76x
+   ```
+   **el piso sube ~1.7× más rápido que `δ*`.** Por eso existe break-even incluso dentro
+   del interfaz. Lo que la composición compra es correrlo de `3.698` a `3.672`: el
+   progreso en Ramsey nos ayuda, pero menos de lo que nos exige.
 2. **La rama de conteo es ciega a `B` — y es estructural, no redaccional.** El `½` es
    el exponente de paridad del umbral de swaps (`#swaps ≈ y²m^{1−c}`); `B` no aparece
    en la maquinaria. Dos obstrucciones a "enunciar δ como ganancia sobre `1/log₂B`":
@@ -89,12 +116,31 @@ Las dos ramas se comportan distinto frente a `B`, y eso VA ESCRITO:
    perfil, y bajo perfil plano la maquinaria no ve `B`. La versión relativa
    (`F ≥ (1+γ)·max(ω,α)` bajo perfil) es un teorema NUEVO, no una re-enunciación.
 
-**Exposición residual, sin vueltas**: sólo las mejoras de `B` *ajenas al interfaz de
-books* comen la ventana; el break-even está a <3 % del estado del arte. Consecuencia:
-(i) la contribución primaria es el mecanismo (§0.15) — los mecanismos sobreviven a
-las carreras de constantes, los números no; (ii) el paper de maquinaria (split del
-veredicto adversarial) es inmune a `B` por completo; (iii) velocidad: C1 y manuscrito
-antes que cualquier pulido opcional.
+**Exposición residual, sin vueltas** *(reescrito 2026-08-13 con el conjunto medido)*:
+~~sólo las mejoras de `B` ajenas al interfaz de books comen la ventana~~ — **toda** mejora
+del método come ventana, porque el piso sube 1.7× más rápido que `δ*`; las ajenas al
+interfaz simplemente la comen más rápido (ahí `δ*` no se mueve en absoluto y el break-even
+vuelve a `3.698`). El número honesto:
+
+```
+break-even, mejora AJENA al interfaz (delta* fijo)   B = 3.698    margen 2.7 %
+break-even, mejora POR el interfaz  (conjunto)       B = 3.672    margen 3.4 %
+estado del arte hoy                                  B = 3.7992
+el salto CGMS -> GNNW fue                                         4.8 %
+```
+
+⟹ **`(RAM)` sobrevive a un progreso del tamaño del salto CGNS→GNNW sólo si viene por el
+interfaz de books, y a ninguno mayor.** El teorema tiene vida útil finita y medida.
+
+Consecuencias, en orden: **(i) publicar rápido** — la ventana es de 3 %, y el resultado
+compite contra un área activa; **(ii) enunciarlo paramétrico en las DOS constantes**
+(diagonal para la vara, `λ = 3.6` off-diagonal para `δ*`), con las pendientes medidas,
+de modo que el lector pueda recalcular el break-even cuando Ramsey se mueva — es lo que
+hace que el enunciado envejezca con gracia en vez de quedar obsoleto en silencio;
+**(iii) la contribución primaria es el mecanismo** (§0.15): los mecanismos sobreviven a
+las carreras de constantes, los números no; **(iv) el paper de maquinaria** (split del
+veredicto adversarial) es **inmune a `B`** por completo, y ese blindaje sube de valor
+justamente porque la ventana numérica es angosta.
 
 **§0.17 C1 resuelta (misma jornada, `C1_energia_TD_2026-08-09.md`).** La costura
 (TD)×perfil del adversarial quedó cerrada como fue enunciada: la cadena `ε` de (TD)

@@ -85,6 +85,15 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   estructura. El `0,043–0,068` de `y=8,9,10` era el valor VERDADERO, no residuo. Y la
   secuencia exacta de `spread` **también sube** ahí ⇒ (C1) lo falla la verdad de `gnp`, la
   de `spread` y el MC: mide monotonía, no convergencia.
+- **★★ (EB-Ψ): el único criterio fallado, (E2), quedó RESUELTO** (2026-08-13,
+  `EB_cola_2026-08-13.md`). Fallaba porque medía la **media** (3,0× a `ω=32`, vara 5×) y el
+  enunciado es sobre la **cola** (*"todos salvo m^-δ"*) — diagnóstico escrito el 10/08, no
+  ahora. Con `T := P[R > 2]` (y el 2 es la propia cota `ε₂ ≤ 2·2^ℓ/m`, no una vara nueva):
+  sanos `T = 0` en `m = 256..2048` (`max R ≈ 1,30`), contraejemplo `T = 1,00 / 0,88 / 0,61 /
+  0,36` en `ω = 8/16/32/64`. **Causa aislada**: en la configuración EXACTA donde falló
+  (`m=512, ω=32`) la media da 3,61 y sin embargo **el 59 % de los cores viola la cota**
+  contra 0 % en sanos ⇒ era la media, no `m` ni `ω`. ⚠ **NO prueba (EB-cond)**, que sigue
+  siendo obligación de demostración (Plancherel conjunto en el árbol).
 - **Robustez: la vida útil es 2,4× MAYOR de lo declarado** (2026-08-13, `robustez_gamma.jl`;
   control `η_crit = 0,662`, `B = 3,6719` reproducido exacto). El `3,6719` salía de `γ = 0,01`,
   o sea del `δ*` **más bajo**. Reparametrizado en `γ`:

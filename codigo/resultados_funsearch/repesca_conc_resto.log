@@ -73,3 +73,5 @@ idx=98: F=18 CERTIFICADO (2552.9s) -> resultados_funsearch\repesca_punto_98.json
 idx=99 m=48 h=0.2 s=0 F_previo=17 workers=10 tope_por_consulta=sin tope
 dmax=33  arranca en lb0=17 => primera k=18
   [1/34] d=11 k=18 -> infactible  565.2s
+  [2/34] d=10 k=18 -> infactible  4765.4s
+  [3/34] d=12 k=18 -> infactible  137.5s

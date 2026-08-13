@@ -1,0 +1,14 @@
+ERROR: ParseError:
+# Error @ none:9:28
+println()
+println("  (C1) decreciente
+#                          └ ── unterminated string literal
+Stacktrace:
+ [1] top-level scope
+   @ none:1
+ [2] eval(m::Module, e::Any)
+   @ Core .\boot.jl:489
+ [3] exec_options(opts::Base.JLOptions)
+   @ Base .\client.jl:283
+ [4] _start()
+   @ Base .\client.jl:550

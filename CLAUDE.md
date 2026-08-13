@@ -70,8 +70,15 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 - **★★ Ψ-q resuelto exacto en el host puro** (`Psiq_resuelto_2026-08-13`): en `G(m,½)` los
   grados internos de `S` son los de `G(y,½)` ⟹ `Ψ_q` **no depende de `m`**; por caracteres,
   `r₃ → 1` a 6 decimales desde `y=13`, `r₅ → 1`, `r₄ → 2` exacto (paridad del handshake).
-  **La falla del 08 era `y=6`**: ahí el valor verdadero es **1,5907**, no ≈1. Falta el host
-  bajo el perfil.
+  **La falla del 08 era `y=6`**: ahí el valor verdadero es **1,5907**, no ≈1.
+- **★★ Ψ-q RESPALDADO también bajo el perfil** (`Psiq_perfil_2026-08-13`, prefijado):
+  (V) `gnp` clava el exacto en los 7 valores de `y` (`|z| ≤ 2,09`); (C2) `|Ψ₃(spread,12)−1|`
+  = **0,004** contra vara 0,10 — por **debajo** de un sigma de cero; (C3) `twin` discrimina
+  por **4 órdenes** (82,0). ⚠ (C1) falló, pero es **criterio defectuoso**: pedí monotonía
+  estricta y la convergencia de `Ψ_q` **no es monótona** — el **host puro exacto**, donde
+  Ψ-q está probado, también falla (C1) (sube en `y=9→10` y `12→13`). Registrado como
+  defecto de diseño; **no se toca retroactivamente**. Queda abierto lo de siempre:
+  **(P1-EQ) con constante explícita** (CLT local en dimensión constante).
 - **Robustez: la vida útil es 2,4× MAYOR de lo declarado** (2026-08-13, `robustez_gamma.jl`;
   control `η_crit = 0,662`, `B = 3,6719` reproducido exacto). El `3,6719` salía de `γ = 0,01`,
   o sea del `δ*` **más bajo**. Reparametrizado en `γ`:

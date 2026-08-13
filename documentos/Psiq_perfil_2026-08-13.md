@@ -65,6 +65,65 @@ la cumple y `twin` no, es evidencia extra; si no, no cuenta en contra.
 > (V) pasando**, ése es el resultado: sería la primera vez que el mecanismo, y no la
 > calibración ni la variable, queda en duda.
 
+## 3bis. ►► RESULTADO (corrido el 2026-08-13, `codigo/psi_q_perfil.jl`, 4000 aciertos/celda)
+
+```
+q = 3, sobre la curva y = 0.52*log2(m), m = 2^12 ... 2^24
+  y:            6      7      8      9     10     11     12
+  gnp    Psi_3: 1.8745 1.1054 1.1015 0.9695 0.9543 0.9972 1.0404
+  exacto      : 1.9133 1.0971 1.1038 0.9707 0.9618 0.9898 1.0060
+  |diferencia|: 0.0388 0.0083 0.0023 0.0012 0.0075 0.0074 0.0343   <- (V)
+  spread |Psi-1|: 0.575  0.053  0.053  0.062  0.069  0.010  0.004
+  twin   |Psi-1|:  6.26  18.86  25.64  86.71  26.41  43.60  82.01
+```
+
+| criterio | resultado | |
+|---|---|---|
+| **(V)** `gnp` reproduce el exacto | **PASA** — `|z| ≤ 2,09` en los siete `y`, y también en `q=4` | ✓ |
+| **(C1)** `|Ψ₃(spread)−1|` decreciente en `y ≥ 8` | **FALLA** — `0,053 → 0,062 → 0,069 → 0,010 → 0,004` | ✗ |
+| **(C2)** `|Ψ₃(spread, y=12)−1| ≤ 0,10` | **CUMPLE** — **0,004**, o sea 25× mejor que la vara | ✓✓ |
+| **(C3)** `twin` no converge, `≥ 3×` spread | **CUMPLE** — `82,0` contra `3×0,004` | ✓✓ |
+| **(C4)** `q=4` descriptivo | `gnp = 4,095` contra su exacto `3,953` ✓; `twin = 157` | — |
+
+### ★ (C1) es un criterio DEFECTUOSO, y se demuestra sin mirar los datos
+
+Apliqué (C1) al **host puro**, donde Ψ-q está **probado** y los valores son **exactos, sin
+ruido de MC**:
+
+```
+y:              8      9     10     11     12     13     14
+|Psi_3 - 1|: 0.1038 0.0293 0.0382 0.0102 0.0060 0.0064 0.0017
+                    +-- SUBE --+         +- SUBE -+
+```
+
+> **La verdad misma falla (C1)**: sube en `y = 9 → 10` y en `y = 12 → 13`.
+
+Pedí monotonía **estricta** cuando lo que se quería testear era **convergencia**, y la
+convergencia de `Ψ_q` no es monótona — oscila, como se ve en la tabla exacta de
+`Psiq_resuelto` §3. ⟹ **(C1) no discrimina nada**: no es que el resultado no alcance la
+vara, es que la vara no la pasa **ni el caso probado**. Queda registrado como **defecto de
+diseño**, y **no se toca (C1) retroactivamente**.
+
+### Veredicto
+
+> **Ψ-q queda RESPALDADO bajo el perfil.** (V) pasa duro —y es la validación fuerte, porque
+> la referencia es un número **exacto conocido**, no un ajuste—; (C2) pasa por **25×** con
+> `|Ψ₃−1| = 0,004`, que está **por debajo de un sigma de cero** (error MC a 4000 aciertos:
+> `±0,016`); y (C3) discrimina por **cuatro órdenes de magnitud**. El único criterio que
+> falla es el que la propia verdad no pasa.
+>
+> ⟹ el ítem 1 de `estado` §7 queda cerrado **en su parte medible**. Lo que sigue abierto es
+> lo de siempre y no lo toca ninguna medición: **(P1-EQ) con constante explícita**, o sea
+> el CLT local en dimensión constante.
+
+⚠ **Reserva declarada.** `spread` deviene `0,053–0,069` en `y = 8,9,10` —tres a cuatro
+sigmas, o sea **desviación real, no ruido**— antes de colapsar a `0,004`. Eso **no** es una
+falla (la vara es el nivel en `y_max`, y `G(y,½)` mismo tiene `0,104` en `y=8`), pero sí
+deja una pregunta con respuesta calculable: para `spread` el valor exacto también es
+computable por caracteres **condicionando en el split entre las dos mitades**, porque el
+inducido es un modelo de dos bloques con probabilidades `{0,30, 0,50, 0,70}`. Con eso, la
+desviación de `y = 8,9,10` tendría predicción exacta en vez de quedar como residuo.
+
 ## 4. Límite declarado por adelantado
 
 Los **minimizadores certificados** de la grilla viven en `m ≤ 48`, donde la curva da

@@ -90,6 +90,29 @@ que cuelga el valor actual.
 `R(k, 3,6k) ≤ 9,304^k`. Es un `λ` **más cerca de la diagonal**, que es donde el book
 algorithm de CGMS/GNNW es más fuerte.
 
+> **★ La mitad "es el techo" quedó VERIFICADA, no deducida** (`conjunta.jl techo`,
+> `resultados_funsearch/conjunta_techo.log`). Permitiendo que `K(p)` mejore sólo desde `p₀`
+> (con `θ = 1`, o sea empujándola hasta 1):
+>
+> ```
+> p0     d*(theta=1)   binding p
+> 0.70     0.03141       0.70      <- sigue al BORDE ARTIFICIAL p0
+> 0.65     0.04199       0.65         idem
+> 0.62     0.05345       0.62         idem
+> 0.60     0.07199       0.6135    <- SE DESPEGA y se clava
+> 0.58     0.09298       0.614
+> 0.55     0.12072       0.6143
+> ```
+>
+> Mientras `p₀ ≥ 0,62` el binding **sigue a `p₀`** — que es exactamente el artefacto
+> registrado como autocorrección (el "+26 % de saturación" del primer estudio, con
+> `p₀ = 0,70` fijo). Apenas `p₀` baja de ~0,61, **se despega y se clava en
+> `p ≈ 0,6135–0,6143`**. Y ese valor no es casual: el borde de la zona libre es
+> `t_free = 2^{−2−8γ/c}`, que con `γ = 0,01` y `c = ½ + 0,072` da **`p = 0,6134`** — clava.
+>
+> ⟹ **`p = 0,6125` con `λ = 3,60` es, medido, el punto donde SATURA la mejora**, y por eso
+> `R(k, 3,6k) ≤ 9,304^k` es el **techo** y no la restricción activa de hoy.
+
 ## 3. La diagonal NO abre esto — **Calculado, cerrado**
 
 Holgura de cada `λ` sobre el mínimo, en los dos puntos:

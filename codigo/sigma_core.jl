@@ -30,6 +30,10 @@ end
     h = mix((UInt64(a) * K1) ⊻ (UInt64(b) * K2) ⊻ (H.seed * 0x9E3779B1))
     if H.tipo === :gnp
         Int(h & 1)
+    elseif H.tipo === :spread
+        pu = a < H.m ÷ 2 ? 0.30 : 0.70
+        pv = b < H.m ÷ 2 ? 0.30 : 0.70
+        ((h >> 11) / 9007199254740992.0 < (pu + pv) / 2) ? 1 : 0
     else
         cu, cv = a % H.ncl, b % H.ncl
         if cu == cv
@@ -84,9 +88,77 @@ function perfiles_core(H::Host, J0::Vector{Int}, degJ::Vector{Int},
     out
 end
 
-"Calco de muestrea_J0. Devuelve nothing si no junta cores."
+"Perfiles del core F sin mascaras (calco de perfiles_local). Solo para el control G0."
+function perfiles_local(H::Host, F::Vector{Int}, a::Int, b::Int)
+    k = length(F)
+    degF = zeros(Int, k)
+    @inbounds for i in 1:k, j in (i+1):k
+        if adj(H, F[i], F[j]) == 1; degF[i] += 1; degF[j] += 1; end
+    end
+    ua = [adj(H, u, a) for u in F]
+    ub = [adj(H, u, b) for u in F]
+    alpha = sum(ua); beta = sum(ub)
+    out = Tuple{Vector{Int},Int,Int,Int}[]
+    for pa in 0:1, pb in 0:1
+        q = alpha + pa
+        beta + pb != q && continue
+        pis = Int[]; ok = true
+        for i in 1:k
+            t = q + 1 - (degF[i] + ua[i] + ub[i])
+            if t != 0 && t != 1; ok = false; break; end
+            push!(pis, t)
+        end
+        (!ok || sum(pis) + pa + pb != q + 1) && continue
+        push!(out, (pis, pa, pb, q))
+    end
+    out
+end
+
+"[t^w] (1+t)^{k-L}(1-t)^L. Entero exacto."
+function kraw(w::Int, L::Int, k::Int)
+    s = 0
+    for i in 0:min(w, L)
+        (0 <= w - i <= k - L) || continue
+        s += (isodd(i) ? -1 : 1) * binomial(L, i) * binomial(k - L, w - i)
+    end
+    s
+end
+
+"G0 (nucleo equivalente) y G2 (Krawtchouk), tolerancia CERO. NO consume RNG."
+function control_G0_G2!(H::Host, J0::Vector{Int}, R::Vector{Int}, a::Int, b::Int, k::Int,
+                        Pi::Vector{Tuple{Vector{Int},Int,Int,Int}}, chk::Vector{Int})
+    chk[1] += 1
+    F = vcat(J0, R)
+    Pl = perfiles_local(H, F, a, b)
+    A = sort([(p[1], p[2], p[3]) for p in Pi])
+    B = sort([(p[1], p[2], p[3]) for p in Pl])
+    A != B && (chk[3] += 1)
+    for (pis, pa, pb, alpha) in Pi
+        L = sum(pis)
+        acc = zeros(Int, k + 1)
+        for sub in 0:((1 << k) - 1)
+            par = 0; ww = 0
+            for i in 1:k
+                if (sub >> (i - 1)) & 1 == 1
+                    ww += 1; par ⊻= pis[i]
+                end
+            end
+            acc[ww+1] += par != 0 ? -1 : 1
+        end
+        for ww in 0:k
+            acc[ww+1] != kraw(ww, L, k) && (chk[4] += 1)
+        end
+        if k >= 2 * L
+            sum(abs(kraw(ww, L, k)) for ww in 0:k) > 2.0^(k - L) && (chk[5] += 1)
+        end
+        chk[6] += 1
+    end
+end
+
+"Calco de muestrea_J0. Devuelve nothing si no junta cores. chk: [tests,tope,G0,G2id,G2cota,perfiles]."
 function muestrea_J0(H::Host, a::Int, b::Int, c::Int, k::Int, z::Int,
-                     J0::Vector{Int}, rng, n_comp::Int, max_draws::Int)
+                     J0::Vector{Int}, rng, n_comp::Int, max_draws::Int,
+                     chk::Union{Nothing,Vector{Int}} = nothing)
     w = length(J0)
     degJ = zeros(Int, w)
     @inbounds for i in 1:w, j in (i+1):w
@@ -125,6 +197,9 @@ function muestrea_J0(H::Host, a::Int, b::Int, c::Int, k::Int, z::Int,
         end
         ok || continue
         Pi = perfiles_core(H, J0, degJ, ua0, ub0, R, a, b)
+        if chk !== nothing && chk[1] < chk[2]
+            control_G0_G2!(H, J0, R, a, b, k, Pi, chk)
+        end
         isempty(Pi) && continue
         ncomp += 1
         s = zeros(Int,4)

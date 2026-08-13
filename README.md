@@ -32,7 +32,7 @@ Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de est
 > | 🏗️ | **Arquitectura (RAM)**: dicotomía completa para `f ≥ (½+δ)log₂n` con **mecanismo no-Ramsey**, `δ* = 0.0356` (sup en `γ`) sobre la vara GNNW `0.0193` | 🟡 **arquitectura cerrada; `δ*` cuelga de una ENVOLVENTE de Ramsey off-diagonal en `λ ∈ [2,3]`** (2026-08-13: el pedido es `R(k, 2.56k) ≤ 7.106^k`, **no** `R(k,3.6k) ≤ 9.304^k` — eso era el *techo*, no el binding; la diagonal tiene **+17.9 %** de holgura ⟹ no la abre). **`δ* = 0.0356`**, no 0.0249–0.0302: es una **curva en `γ`** y sólo se habían evaluado 3 puntos. (TD): **`Σ^{1/k}` medida sobre la curva y totalmente resuelta** — ver abajo |
 > | 🔓 | **El umbral de movimientos es MÓVIL**: `c_k = k/log₂(1/p_k) → ∞`. La barrera «no hay constructivo arriba de `log₂m`» es del **movimiento**, no del problema — `k = ω(1)` ⟹ #82 | ✅ ley medida **45/45**, criterio prefijado |
 > | 🧰 | **10 técnicas exportables** con ancestro clásico (§15.4quater) — la mejor: *cocientes en vez de absolutos* = pro-concentración por switching, donde la literatura sólo tiene la dirección contraria; las tres últimas son de 2026-08-10 (TD-MOD, G1-q, ancla de orden 2) | ✅ inventariadas |
-> | 🔬 | **Máquina de medición**: `F` exacto **certificado** (CP-SAT, infactibilidad probada), grilla de minimizadores | 🟡 **106/108 certificados** (2026-08-13: cayeron `idx 95` y `96`, 69 min cada uno). Los 4 pendientes estuvieron **22,5 h cada uno sin decidir** por correr **en paralelo** (1,8 threads efectivos) y **sin tope por consulta**; **concentrando** un punto con 10 workers se certificó en **69 min**. Sólo 5 de las 32 consultas son duras (`d ∈ [8,13]`); 21 salen en 0,0 s |
+> | 🔬 | **Máquina de medición**: `F` exacto **certificado** (CP-SAT, infactibilidad probada), grilla de minimizadores | 🟡 **107/108 certificados** (2026-08-13: cayeron `idx 95`, `96` y `98`). Los 4 pendientes estuvieron **22,5 h cada uno sin decidir** por correr **en paralelo** (1,8 threads efectivos) y **sin tope por consulta**; **concentrando** un punto con 10 workers se certificó en **69 min**. Sólo 5 de las 32 consultas son duras (`d ∈ [8,13]`); 21 salen en 0,0 s |
 >
 > **Estado autoritativo**: [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md).
 > **(RAM) no está probada.**
@@ -80,69 +80,76 @@ todo lo de abajo sí (o está medido con criterio prefijado):
         T2 (paso de contracción, spread > 1)              ABIERTO (≈ tamaño de #82)
         T1-débil (F ≥ ω(log) en spread ≤ 1)               ABIERTO (M2-min es su caso base)
 
-        (RAM) f ≥ (½+δ)log₂n — faltan DOS enunciados:
-          · P1-frac ⟹ E[s²], y E[s²] = Λ₁               ⚠⚠ 2026-08-13: la medición que
-                                                          decidía ESTÁ HECHA. Σ^{1/k}
-                                                          completa (todos los w) sobre la
-                                                          curva k = c·log₂m − 3, subiendo
-                                                          presupuesto hasta noresu = {}:
-                                                            k          4      5      6
-                                                            Σ^(1/k) 1.6878 1.6140 1.6549
-                                                            S4         —    1.200  1.208
-                                                          vara 1.947 (S4: 1.377); trivial 2;
-                                                          piso firmado 1.41. Pendiente en k
-                                                          = −0.016. Conservador = puntual en
-                                                          las tres ⟹ NO queda relleno.
-                                                          Criterio prefijado: Λ_w ≍ (C/k)²
-                                                          ⟹ → 2 y (TD) MUERE; Krawtchouk
-                                                          ⟹ → 1.41 y CIERRA. Medido: el
-                                                          lado Krawtchouk. S6 (twin, mismo
-                                                          k) = 1.9054 ⟹ margen 0.29 sobre
-                                                          el 0.10 exigido. MEDIDO, no
-                                                          probado.
-                                                          ⚠ La deriva de ϱ_typ (+0.046/k)
-                                                          NO está pendiente: TD_leyk muestra
-                                                          que ϱ_typ → 1 es la firma de
-                                                          CUALQUIER ley 1/k ⟹ no discrimina.
-                                                          Los datos valen; la lectura no.
+        (RAM) f ≥ (½+δ)log₂n — falta UN enunciado (P1) más (EB-cond):
+          · P1  — el ÚNICO eslabón sin probar de (TD).   ⚠⚠ 2026-08-13: LOS DOS COSTADOS
+            Se ataca por dos costados, y los dos            DE P1 SE MOVIERON.
+            se movieron el 2026-08-13:
+              (i) condición NUMÉRICA:                    (i) Σ^{1/k} completa (todos los w)
+                  P1-frac ⟹ E[s²] = Λ₁ ⟹ Σ^{1/k}            sobre la curva k = c·log₂m − 3,
+                                                            subiendo presupuesto hasta
+                                                            noresu = {}:
+                                                              k          4      5      6
+                                                              Σ^(1/k) 1.6878 1.6140 1.6549
+                                                              S4         —    1.200  1.208
+                                                            vara 1.947 (S4: 1.377); trivial
+                                                            2; piso firmado 1.41. Pendiente
+                                                            en k = −0.016. Conservador =
+                                                            puntual en las tres ⟹ NO queda
+                                                            relleno. Criterio prefijado:
+                                                            Λ_w ≍ (C/k)² ⟹ → 2 y (TD) MUERE;
+                                                            Krawtchouk ⟹ → 1.41 y CIERRA.
+                                                            Medido: el lado Krawtchouk.
+                                                            S6 (twin, mismo k) = 1.9054 ⟹
+                                                            margen 0.29 sobre el 0.10
+                                                            exigido. MEDIDO, no probado.
+              (ii) contenido ESTRUCTURAL:                (ii) Ψ-q es la instancia mod q de
+                  P1 ⟸ (P1-EQ) = equidistribución             (P1-EQ), y quedó RESUELTA
+                  de los grados internos de w = O(1)          EXACTA en el host puro: Ψ_q no
+                  vértices (P1_histograma §4).                depende de m (los grados
+                  Falta: CLT local en dimensión               internos de S son los de
+                  CONSTANTE, con constante explícita.         G(y,½)), r₃ → 1 a 6 decimales
+                                                              desde y = 13, r₅ → 1, r₄ → 2
+                                                              exacto (paridad del handshake).
+                                                              La falla del 08 era y = 6: ahí
+                                                              el valor VERDADERO es 1.5907,
+                                                              no ≈1 — la vara estaba mal
+                                                              puesta, no el mecanismo. Falta
+                                                              el host bajo el perfil.
+                                                          ⚠ La deriva de ϱ_typ (+0.046/k) NO
+                                                            está pendiente: TD_leyk muestra
+                                                            que ϱ_typ → 1 es la firma de
+                                                            CUALQUIER ley 1/k ⟹ no
+                                                            discrimina. Los datos valen; la
+                                                            lectura no.
           · (EB-cond)  Plancherel conjunto en el árbol    el Lema EB-L² está probado para
                                                           host fijo; la recursión lo aplica
                                                           a poblaciones condicionadas
-                                                          ⚠ 2026-08-13: Ψ-q, en el que se
-                                                          reducía el resto de (TD), quedó
-                                                          RESUELTO EXACTO en el host puro:
-                                                          Ψ_q no depende de m (los grados
-                                                          internos de S son los de G(y,½)),
-                                                          r₃ → 1 a 6 decimales desde y = 13,
-                                                          r₅ → 1, r₄ → 2 exacto (paridad del
-                                                          handshake). La falla del 08 era
-                                                          y = 6: ahí el valor VERDADERO es
-                                                          1.5907, no ≈1. Falta la versión
-                                                          con host bajo el perfil.
 ════════════════════ LO DEMOSTRADO LLEGA HASTA ACÁ ════════════════════════════
-        Dicotomía perfil ↔ boost, incondicional           ⚠ CORREGIDO 13/08: δ*(γ) es una
-                                                          CURVA y solo se habian evaluado 3
-                                                          puntos. layercake §3 autoriza
-                                                          γ→0 pagando w3=O(c/γ) constante:
+        Dicotomía perfil ↔ boost, incondicional           δ*(γ) es una CURVA, no un número:
                                                             γ     .01   .005  .001   →0
                                                             δ*  .0249 .0302 .0345 .0356
+                                                          (layercake §3 autoriza γ→0 pagando
+                                                          w₃ = O(c/γ) constante; el repo sólo
+                                                          había evaluado 3 puntos)
                                                           ⇒ sup δ* = 0.0356 = 1.85x la vara
-                                                          (no 1.29-1.57x). Binding s=1/2,
-                                                          t=0.6225, p=0.8112, λ*=2.56, base
-                                                          7.106 — NO λ=3.6/9.304, que es el
-                                                          TECHO (borde de la zona libre).
-                                                          Diagonal: +17.9 % de holgura, no
-                                                          abre nada; y el minimo es PLANO
-                                                          ⇒ ENVOLVENTE sobre λ∈[2,3], no
-                                                          una cota puntual.
+                                                          GNNW 0.0193 (no 1.29–1.57x).
+                                                          Binding: s = ½ (DERIVADO, no
+                                                          supuesto), t = 0.6225, p = 0.8112,
+                                                          λ* = 2.56, base pedida 7.106.
+                                                          ⚠ NO es λ = 3.6 / 9.304: eso es el
+                                                          TECHO (borde de la zona libre,
+                                                          p = 0.6125), otro objeto.
+                                                          ⚠ La diagonal tiene +17.9 % de
+                                                          holgura y λ_bind nunca baja de
+                                                          ~2.16 ⟹ no la abre. Y el mínimo
+                                                          sobre λ es PLANO ⟹ es una
+                                                          ENVOLVENTE sobre λ ∈ [2,3], no una
+                                                          cota puntual: mejorar un λ solo no
+                                                          compra nada.
+                                                          δ*(q) no decreciente ⟹ q = ½ es
+                                                          peor caso PROBADO. Lema 11 de GNNW
+                                                          blindado contra el PDF v1.
                                                           delta_star_gamma_2026-08-13.md
-                                                          [version vieja, abajo]
-                                                          δ* = 0.0249 (γ=.01) / 0.0302
-                                                          (γ=.005) > vara GNNW 0.0193;
-                                                          binding t = 0.624; δ*(q) no
-                                                          decreciente ⟹ q = ½ es peor caso
-                                                          PROBADO. Lema 11 de GNNW blindado
-                                                          contra el PDF v1
         Base centrada (q-sesgada)                         μ₂ = Θ(1/m) a toda densidad; UN
                                                           parámetro density-free B̂_σ;
                                                           WLOG q ≥ ½ ⟹ la cuatricotomía de
@@ -753,10 +760,10 @@ Plan detallado y reglas de evidencia:
 
 </details>
 
-### 15. Estado y plan vigente — 2026-08-12
+### 15. Estado y plan vigente — 2026-08-13
 
 **El documento que manda es [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md)**
-(su §0 tiene la actualización del 2026-08-12). Detalle día a día: `MAPA.md` §4undecies.
+(su **§0bis** tiene la actualización del 2026-08-13). Detalle día a día: `MAPA.md` §4duodecies.
 Acá va sólo el estado actual.
 
 #### 15.0 Lo vigente
@@ -765,93 +772,154 @@ Acá va sólo el estado actual.
 `δ ∈ (0,02, ~0,0356)` sobre el piso heredado **0,5192** (GNNW 2024). Abiertos: **(TD)** y
 **(EB-Ψ)**.
 
-**★★★ El resultado del 2026-08-13: `δ*` está atado a UNA cota de Ramsey off-diagonal.**
-El binding de la dicotomía queda **clavado en el borde de la zona libre** (`t_free = 0,2249`
-⟹ `p = 0,6125`; debajo de ahí el cake no exige nada), y ahí el `λ` que ata la región `ℛ` es
-**3,60**. O sea que todo `δ*` cuelga de
+##### ★★★ (TD): la medición que decidía vida o muerte ESTÁ HECHA (2026-08-13)
+
+Durante meses el ítem fue *"medir `Σ^{1/k}` completa sobre la curva"*, declarado barato y
+nunca hecho — el cuello era Python. El **port a Julia** (aceptado **13/13 celdas con
+tolerancia 0**, no ±0,01 estadístico, replicando el **MT19937 de CPython**) dio 44–124× y
+permitió subir presupuesto **hasta que no queda ninguna plantilla sin resolver**:
 
 ```
-R(k, 3.6k) <= 9.304^k      (Erdos-Szekeres da 11.12; CGMS/GNNW la bajo -16 %)
-  [CORREGIDO 2026-08-13: eso es el TECHO (borde de la zona libre, p=0.6125). El binding
-   REAL esta en p=0.8112 y pide R(k, 2.56k) <= 7.106^k, y es una ENVOLVENTE sobre
-   lambda en [2,3], no una cota puntual. Ver delta_star_gamma_2026-08-13.md]
+gnp, curva k = c*log2(m) - 3, celdas con noresu = {} (conservador = puntual):
+   k            4        5        6      vara 1.947 | trivial 2 | piso firmado 1.41
+   Sigma^(1/k) 1.6878   1.6140   1.6549  pendiente en k = -0.016
+   S4            -      1.200    1.208   vara 1.377
+control S6 (twin, mismo k): 1.9054 (pt 1.905)  =>  margen 0.29 sobre el 0.10 exigido
 ```
 
-con palanca `dδ*/dK = 0,66`. Para `δ* = 0,05` haría falta `6,35^k` — otro **−32 %**, más que
-el breakthrough entero. ⟹ **`δ* ≈ 0,025–0,030` está atado a una constante externa dura, no a
-bookkeeping interno, y la conjunta queda cerrada sin margen.**
+El criterio estaba **prefijado y era binario**: `Λ_w ≈ (C/k)² ∀w ⟹ Σ^{1/k} → 2` y **(TD)
+muere**; perfil Krawtchouk `⟹ → 1,41` y **cierra**. Lo medido son **1,61–1,69**, planas y
+con pendiente negativa: **el lado Krawtchouk**. ⚠ Etiqueta **Medido, no Probado**.
+Detalle: `port_sigma_julia_2026-08-13.md` §8.
 
-**Cómo se llegó ahí — tres rutas de margen, cerradas o acotadas:**
+⚠ **La alarma de deriva de `ϱ_typ` NO está pendiente**: `TD_leyk` (11/08 18:50, posterior a
+`TD_lambda_deriva`) muestra que **`ϱ_typ → 1` es la firma de *cualquier* ley `1/k`** ⟹ la
+subida `+0,046/k` no discrimina nada. Los datos de `E[s²]` valen; su lectura no.
+
+##### ★★ Ψ-q resuelto EXACTO en el host puro (2026-08-13)
+
+En `G(m,½)` los grados internos de un `S` de tamaño `y` dependen **sólo de las `C(y,2)`
+monedas de adentro de `S`** ⟹ la ley conjunta es la de `G(y,½)` y **`Ψ_q` no depende de
+`m`**. Por caracteres sobre `(Z_q)^y`, exacto y `O(y^{q−1})`:
+
+```
+q=3   y:   4     5     6     7     8      9      13    17    20
+     Psi3: 8.00  1.97  1.591 0.884 1.037  1.0055 1.000 1.000 1.000
+q=5:  Psi5 -> 1 (mas lento)        q=4:  Psi4 -> 2 EXACTO (paridad del handshake)
+```
+
+⟹ **Ψ-q vale para `q` impar**, y **la falla del 2026-08-08 era `y = 6` y nada más**: ahí el
+valor **verdadero** es **1,5907**, contra una banda que se había puesto en `[0,85, 1,15]`.
+El `Ψ₃ = 1,883` medido entonces cae sobre el exacto del ensemble (1,9133). **El mecanismo
+nunca estuvo en duda; la vara estaba mal puesta.** Para `q` par la desviación es la
+constante exacta `1/P[suma par] = 2`, no falta de equidistribución. Y el test diseñado esa
+misma mañana (convergencia en `m`) medía **la variable equivocada**: `r_q` es constante en
+`m`. Detalle: `Psiq_resuelto_2026-08-13.md`. Falta el host **bajo el perfil**
+(`Psiq_perfil_2026-08-13.md`, criterio prefijado, corriendo).
+
+##### ★★★ `δ*` valía 0,0356, no 0,0249–0,0302 — y el `λ` que ata no es 3,6
+
+Dos correcciones a lo que este README declaraba (`delta_star_gamma_2026-08-13.md`):
+
+**(a) `δ*` es una CURVA en `γ`.** `Hcola_layercake` §3 autoriza `γ → 0` pagando
+`w₃ = O(c/γ)` **constante**, pero sólo se habían evaluado `γ ∈ {0,02, 0,01, 0,005}`:
+
+```
+gamma    0.02     0.01     0.005    0.002    0.001    -> 0
+delta*   0.01417  0.02488  0.03024  0.03345  0.03453  0.035596     sup = 0.0356
+vs vara   0.73x    1.29x    1.57x    1.73x    1.79x    1.85x
+```
+
+Controles: `K(0,614) = 0,557317` exacto contra numpy, los dos `δ*` publicados reproducidos,
+**dos implementaciones independientes** a 6 decimales, **spread de grilla = 0,0**, y el
+binding **invariante** (`s = 0,500`, `t = 0,6225`) en las nueve filas.
+⚠ Trampa de símbolos: en `δ = min(2γ₀, ½, C−c−½, w₃/16−c, 3/2−c)` de layercake §2(v),
+**`γ₀ = cκ̃/4` es el gap de gemelos**, no esta `γ`. Leerlo mal hace creer que `δ ≤ 2γ`.
+
+**(b) El `λ` que ata es 2,56 (base 7,106), no 3,60 (9,304).** El binding de la conjunta está
+en `p = 0,8112` / `t = 0,6225` — el mismo `t ≈ 0,624` que ya escribían `perfil_capas` §5 y
+`teorema_RAM`. El `p = 0,6125` con `λ = 3,60` es el **borde de la zona libre**, donde
+**satura la mejora**: es el estudio de **techo**, otro objeto.
+
+| | `p` | `t` | `λ*` | base pedida |
+|---|---|---|---|---|
+| **binding de la conjunta** (fija `δ*` HOY) | **0,8112** | **0,6225** | **2,56** | **7,106** |
+| borde de la zona libre (donde SATURA la mejora) | 0,6125 | 0,225 | 3,60 | 9,43 |
+
+**(c) La diagonal NO abre esto, con número.** Holgura de cada `λ` sobre el mínimo, en el
+binding: `λ=1` **+17,9 %**, `λ=1,5` +4,4 %, `λ=2` +0,8 %, **`λ=2,5` +0,01 %**, `λ=3` +0,25 %,
+`λ=3,6` +1,07 %. Y `λ_bind(p)` **nunca baja de ~2,16** (`p` de 0,505 a 0,97 ⟹ 4,58 a 2,16):
+la arquitectura vive **estructuralmente off-diagonal**. Además mejorar la diagonal **sube el
+piso heredado** `1/log₂B` ⟹ juega en contra.
+
+**(d) Y el mínimo es PLANO ⟹ es una ENVOLVENTE, no una cota puntual.** Mejorar sólo
+`λ = 2,56` no compra nada porque `λ = 2,5` está a 0,01 %. Para ganar 1 % en `ymax` hace falta
+mejorar `h(λ)` ~2,6 % en **toda** la banda `λ ∈ [2,3]`. **Esto ENDURECE el cierre**: "cuelga
+de UNA cota" era optimista.
+
+✗ **Ruta propia descartada con criterio prefijado**: cubrir la franja de `t` chico con otro
+mecanismo **no compra nada** (`δ*` idéntico para todo `t₀ ≤ 0,6`). El binding está arriba.
+
+**Las tres rutas de margen internas, todas con veredicto:**
 
 | ruta | veredicto |
 |---|---|
 | subir `ℓ/y` | **no existe**: `ℓ/y = 1` sólo donde el peso binomial `H(s) → 0` |
-| mejorar `K(p)` | **acotada**: es exactamente mejorar `R(k, 3,6k)`, o sea un problema abierto  ⚠ 2026-08-13: el pedido correcto es `R(k, 2,56k) ≤ 7,106^k`, y es una **envolvente** sobre `λ ∈ [2,3]` |
+| mejorar `K(p)` | **externa**: es mejorar la envolvente `R(k, λk)` en `λ ∈ [2,3]`, problema abierto |
 | lado azul del candidato | **no es margen**: el Lema 11 ya es bicolor (es molienda) |
 
-⚠ **Registro de una autocorrección**: un primer estudio dio "la ruta `K(p)` satura en +26 %",
-pero eso era artefacto de fijar el punto desde el cual se permitía mejorar (`p₀ = 0,70`), y
-la saturación ocurría al llegar el binding a **ese borde artificial**. Con `p₀` variable no
-satura. Ídem una palanca de `7,4` que era artefacto de la forma de la rampa: la real es
-**0,66**, y la cruzan dos mediciones independientes.
+⚠ **Registro de dos autocorrecciones**: un primer estudio dio "la ruta `K(p)` satura en
++26 %", artefacto de fijar `p₀ = 0,70` (el binding llegaba a **ese borde artificial**). E
+ídem una palanca `dδ*/dK = 7,4`, artefacto de la forma de la rampa: la real es **0,66**, y
+la cruzan dos mediciones independientes.
 
-**★★ Robustez: el teorema tiene vida útil medida.** La vara (Ramsey **diagonal**) y `δ*`
-(off-diagonal en `λ = 3,6`) salen de la **misma** `G` de GNNW y juegan al revés. Medido:
+##### ★★ Robustez: la vida útil es 2,4× mayor de lo que este README decía
+
+La vara (Ramsey **diagonal**) y `δ*` (**off-diagonal**) salen de la **misma** `G` de GNNW y
+juegan al revés: el piso sube **1,7× más rápido** que `δ*`, y por eso hay break-even incluso
+dentro del interfaz de books. Pero el `B = 3,6719` se calculó con `γ = 0,01`, o sea con el
+`δ*` **más bajo**. Reparametrizado (`robustez_gamma.jl`; control `η_crit = 0,662` y
+`B = 3,6719` reproducidos exacto):
 
 ```
-d(vara)/d(eta) = 0.0202..0.0212     d(delta*)/d(eta) = 0.0121     cociente 1.67x..1.76x
-break-even CONJUNTO: B = 3.6719  (margen 3.4 % sobre el 3.7992 vigente)
-  [CORREGIDO 2026-08-13: ese 3.6719 usa gamma = 0.01, o sea el delta* MAS BAJO.
-   Reparametrizado en gamma:  g=.005 -> B=3.5643 (-6.18 %),  g=.001 -> B=3.4873 (-8.21 %).
-   El salto CGMS->GNNW fue 4.8 %: con 3.4 % el teorema NO sobrevivia a otro igual; con
-   8.2 % SI. robustez_gamma.jl]
-break-even con delta* fijo:  B = 3.698  (margen 2.7 %)   <- lo que decia teorema_RAM §0.16
-el salto CGMS -> GNNW fue 4.8 %
-```
+gamma    0.01     0.005    0.002    0.001
+delta*   0.02488  0.03024  0.03345  0.03453
+B diag   3.6719   3.5643   3.5058   3.4873
+margen  -3.35 %  -6.18 %  -7.72 %  -8.21 %   <- cuanto puede MEJORAR el 3.7992 vigente
+```                                              antes de que el piso nos alcance
 
-⟹ el piso sube **1,7× más rápido** que `δ*`: hay carrera **incluso dentro** del interfaz de
-books, y la perdemos — pero despacio. **(RAM) sobrevive a un progreso del tamaño del salto
-CGMS→GNNW sólo si viene por el interfaz, y a ninguno mayor.** Consecuencia operativa:
-publicar rápido y enunciar **paramétrico en las dos constantes** (`teorema_RAM` §0.16,
-reescrita).
+El salto CGMS→GNNW fue **4,8 %**: con la ventana declarada de 3,4 % el teorema **no**
+sobrevivía a otro salto igual; con **8,2 %** sí. ⟹ **se cae la razón de urgencia** que
+`estado` §7.4(i) daba para el manuscrito. Lo que **sube** es la razón de contenido: el
+enunciado paramétrico hay que escribirlo con `δ*(γ)` y con `λ = 2,56`
+(**`teorema_RAM` §0.16bis, reescrita**), donde `δ*` deja de ser un número del teorema y pasa
+a ser el valor de un programa de optimización con `A(·)` de entrada ⟹ **el enunciado no
+caduca cuando Ramsey mejore**.
 
 **Lo que quedó validado en el camino:**
 
 - **La optimización conjunta `(w,t)` quedó hecha** — nunca se había implementado; los dos
   scripts barrían `ℓ/y` como parámetro libre. Con peso `C(y,w) = m^{c·H(s)}` y nivel de
-  side-swap `ℓ/y = max(s, 1−s)`: `δ* = 0,02489 / 0,03024`, **peor punto en `s = ½` exacto**
-  ⟹ `s = ½` pasa de supuesto a **derivado** (ahí el peso es máximo y el nivel mínimo, y
-  pican juntos).
+  side-swap `ℓ/y = max(s, 1−s)`: **peor punto en `s = ½` exacto** ⟹ `s = ½` pasa de
+  supuesto a **derivado** (ahí el peso es máximo y el nivel mínimo, y pican juntos).
 - **`δ*` no es artefacto de discretización**: `K(p)` refinado **100×** se mueve `≤ +0,00004`
-  y siempre del lado conservador; la conjunta entera, `δ*` idéntico a 5 decimales sobre 91
-  campos. Importaba porque `K(p)` discretiza un máximo (`μ`) y un **mínimo** (`λ`), y el
-  segundo sesga hacia arriba.
-- **★★ (TD): la verdad al 2026-08-11 noche, y la medición que lo decide.** Hubo una cadena
-  de reemplazos que ningún resumen registró (detalle en `estado` §3): "cotar `b`" murió con
-  la retractación de TD-S (`b = 1` medido, 40/40); la "caminata sobre la firma" murió con
-  TD-DFT; TD-DFT dejaba Ψ-q; `TD_lambda_deriva` (11/08 15:55) abrió una alarma de deriva de
-  `ϱ_typ`; y **`TD_leyk` (11/08 18:50, el más nuevo) la EXPLICA**: `ϱ_typ → 1` es la firma
-  de cualquier ley `1/k`, predicha a dos decimales sin ajustar nada.
+  y siempre del lado conservador. Importaba porque `K(p)` discretiza un máximo (`μ`) y un
+  **mínimo** (`λ`), y el segundo sesga hacia arriba.
 
-  **Lo que queda es UNA medición, y decide entre vida y muerte:**
+**Otras líneas:**
 
-  ```
-  Sigma^{1/k} esta entre 1.41 (firmado) y 2 (trivial); vara 1.947.
-  Lo medido (1.678-1.787) es FUERA de la curva (m <= 40). Como k = 0.52 log2 n -> oo,
-  todo se juega en el limite:
-     si Lambda_w ~ Lambda_1 ~ (C/k)^2 para todo w  =>  Sigma^{1/k} -> 2     (TD) MUERE
-     si Lambda_w sigue el perfil Krawtchouk        =>  Sigma^{1/k} -> 1.41  (TD) CIERRA
-  ```
-
-  ⟹ **medir `Σ^{1/k}` COMPLETA (todos los `w`) sobre la curva operativa con el host
-  perezoso, más el cociente RMS/media plantilla por plantilla.** Nunca se hizo sobre la
-  curva, y está declarada **barata**. Es el próximo paso de (TD), y no hay ambigüedad.
 - **Línea `k`-swaps**: viva, prioridad baja. `c*_k < c_k → ∞` derivado, falsificador C2 sin
   activar; cae por un hueco de `log m` en la única rama estructural disponible a escala
   `ω(log m)`.
-- **Medición: 106/108 certificados** (2026-08-13: cayeron `idx 95` y `96` con la receta
-  **concentrada** — un punto, 10 workers, `lb0 = F_previo`, paridad; 69 min cada uno.
-  98/99 corriendo).
+- **Medición: 107/108 certificados** (2026-08-13: cayeron `idx 95`, `96` y `98`; 69, 69 y
+  43 min). ⚠ La receta
+  importa: los 4 pendientes estuvieron **22,5 h cada uno sin decidir** por correr **en
+  paralelo** (1,8 threads efectivos) y con `--ilp-time` en `1e8`, o sea **sin tope por
+  consulta** ⟹ los cuatro adentro de la **primera** consulta dura. **Concentrado** — un
+  punto, 10 workers, `lb0 = F_previo`, paridad exacta (`d` impar ⟹ tamaño par) —: **69 min**
+  cada uno. Sólo **5 de 32** consultas son duras (`d ∈ [8,13]`); 21 salen en 0,0 s.
+  **Chuffed para esto: idea cerrada en negativo** — su 1,47× en UNSAT no sobrevive a que
+  CP-SAT paralelice; sirvió de reconocimiento del rango duro.
 - **Infraestructura**: núcleo de medición portado a **Julia** (§15.4quinquies).
 
 #### 15.1 Contribución pública
@@ -875,9 +943,9 @@ El timestamp del envío asegura la prioridad. McKay cargó él mismo el endorsem
 **Dataset de los 106 certificados**: grilla regenerada **completa** (108 puntos,
 `transicion_heterogeneidad.py --seed 82`, ahora guarda cada grafo en el JSON, campo
 `grafo_hex`; lectura: `F/pred ≈ constante` en toda la grilla, consistente con el Teorema B);
-repesca de certificación de los 25 puntos no certificados **en curso** (2026-08-08 noche).
-Al terminar se publica como gist con README, verificador independiente (`verificar_106.py`)
-y el solver. Paquete: `paper/gist_106/`.
+repesca de certificación **107/108 al 2026-08-13** (`idx 99` corriendo con la receta
+concentrada; ver §15.0). Al cerrar se publica como gist con README, verificador
+independiente (`verificar_106.py`) y el solver. Paquete: `paper/gist_106/`.
 
 **Comentario publicado en [erdosproblems.com/82](https://www.erdosproblems.com/82)**
 (07-ago-2026), respondiendo el pedido de Brendan McKay de un test rápido de extensión por
@@ -1406,9 +1474,41 @@ Modos: `validar` / `k1` / `k3` / `bench` / `k3sweep` / `k3fine` / `k3hosts` / `k
 `exportar_sem`. El barrido de semillas (`k3sem`) evalúa el criterio prefijado por código y
 emite el veredicto, en vez de dejarlo a lectura.
 
+##### ★★ 2026-08-13: el medidor de `Σ` portado, y la aceptación con **tolerancia 0**
+
+`sigma_core.jl` + `sigma_celda.jl` portan el medidor de (TD). La decisión de diseño que lo
+volvió concluyente: en vez de aceptar el port con acuerdo **estadístico** (±0,01, que era lo
+que pedía la spec), se replicó el **Mersenne Twister de CPython** (`pyrandom.jl`:
+`seed(int)` vía `init_by_array`, `getrandbits`, `_randbelow`, `sample`; validado **20/20**,
+incluido el `randrange` **posterior** al `sample`, que es el que detecta un desfasaje de una
+sola palabra). Con el stream de sorteos idéntico, **todos los acumuladores enteros salen bit
+a bit iguales** y la aceptación pasa a ser una identidad:
+
+| host | `k` | Python | Julia | × |
+|---|---|---|---|---|
+| gnp | 4 | 131 s | 3 s | 44× |
+| gnp | 5 | 536 s | 7 s | **77×** |
+| gnp | 6 | 7.913 s | 110 s | **72×** |
+| twin | 4 | 578 s | 6 s | **96×** |
+| twin | 5 | 5.086 s | 41 s | **124×** |
+
+**13/13 celdas** de la tabla de aceptación reproducidas exactas, más los controles internos
+`G0`/`G1`/`G2` con los **mismos conteos de fallas** (0). Eso es lo que permitió subir el
+presupuesto hasta `noresu = {}` y cerrar la medición de (TD) (§15.0).
+
+⚠ **Sin paquetes**: `SpecialFunctions` **no** está instalado. Escribir `lgamma` propio
+(Lanczos, en `sigma_celda.jl`) o usar binomios exactos en `BigInt`.
+
+⚠ **Trampas de sintaxis ya pagadas**: `cond && f()` con `@__FILE__` al top level no parsea
+(usar `if … end`); y `x = …` dentro de un `for` al top level cae en soft scope (envolver en
+función).
+
 ⚠ **No perseguir `ORTools.jl`**: el problema no es la plataforma sino el wrapper y el JLL
-mingw. Con Chuffed ganándole a CP-SAT en UNSAT (1,47×) pero perdiendo en SAT (3,16×), el
-costo/beneficio de armar `CpModelProto` a mano no cierra.
+mingw. **Y Chuffed quedó cerrado en negativo (2026-08-13)**: su 1,47× en UNSAT —la única
+dirección donde ganaba— **no sobrevive a que CP-SAT paralelice**. Sobre los `m = 48` sin
+certificar dejó seis consultas seguidas indecisas a 120 s y no cerró `d=10` en 53 min,
+mientras CP-SAT con 10 workers la probó infactible en 26. Sirvió de **reconocimiento** —
+mapeó la franja dura `d ∈ [8,13]` — y nada más.
 
 #### 15.4sexies ⚠ La lección de 2026-08-12: un barrido saturado por el techo no mide nada
 
@@ -1564,6 +1664,25 @@ codigo/
   abundancia_det.py          ★ el conteo por DETERMINANTE de codegrees + paridad;
                                reduce la sd del desvío 3,2× y elimina la deriva
 
+  ── 2026-08-13: el medidor de (TD) en Julia, y la conjunta ──
+  sigma_core.jl              núcleo portado (host perezoso + perfiles_core + muestrea_J0)
+                               + los controles G0/G2. Validado bit a bit contra Python
+  sigma_celda.jl             driver de celda (estima_x, analiza_plantilla, celda, JSON) y
+                               los modos rapido / normal / vm / bestia / titan
+  pyrandom.jl                ★ MT19937 de CPython replicado (seed/getrandbits/_randbelow/
+                               sample). Es lo que vuelve la aceptación TOLERANCIA 0
+  val_pyrandom.jl, val_adj.jl, val_perfiles.jl, val_muestrea.jl   los cuatro niveles de
+                               validación del port (20/20, 800/800, 3/3)
+  conjunta.jl                ★ la conjunta (w,t): K(p), δ*, binding y λ*. Modos
+                               validar / precio / techo / gamma / lambda
+  robustez_gamma.jl          break-even reparametrizado en γ (la vida útil del teorema)
+  psi_q_exacto.jl            ★ Ψ_q EXACTO de G(y,½) por caracteres sobre (Z_q)^y, O(y^{q−1})
+  psi_q_perfil.jl            Ψ_q bajo el perfil, sobre la curva, con host perezoso
+  repesca_concentrada.py     ★ certificar F CONCENTRADO: un punto, todos los workers,
+                               lb0 = F_previo, paridad exacta y log por consulta (d,k)
+  repesca_chuffed.jl         Chuffed por FlatZinc — idea CERRADA en negativo, se deja
+                               por el mapa de la franja dura
+
   resultados_funsearch/      Todos los datos (JSON + logs), incluidos boot64_*.json
 ```
 
@@ -1614,6 +1733,23 @@ $JL --threads=6 medir_kswaps.jl bench            # speedup contra Python (139x /
 $JL --threads=12 medir_kswaps.jl k3sem 32 1,2,3,4,5,6,7,8 24 2e8 6 1
                                                  # barrido de semillas + veredicto por codigo
 $JL --threads=1 medir_kswaps.jl exportar_sem 32 6 resultados_funsearch/hosts_k3sem.txt
+
+# Julia: el medidor de (TD) — la aceptacion es con TOLERANCIA 0 (MT19937 de CPython)
+$JL val_pyrandom.jl                              # el RNG replicado, 20/20 bloques
+$JL sigma_celda.jl twin --rapido --celda=12      # celda de aceptacion (1.8731 / 1.874)
+$JL --threads=4 sigma_celda.jl gnp --vm --celda=18   # la que resolvio (TD): noresu = {}
+
+# Julia: la conjunta y Psi-q
+$JL --threads=4 conjunta.jl validar              # K(0.614)=0.557317 + los dos delta*
+$JL --threads=4 conjunta.jl gamma                # ★ delta*(gamma): sup = 0.0356
+$JL --threads=4 conjunta.jl lambda               # el lambda que ata, por p
+$JL --threads=4 robustez_gamma.jl                # break-even vs gamma (vida util)
+$JL psi_q_exacto.jl                              # Psi_q EXACTO de G(y,1/2), sin MC
+$JL --threads=4 psi_q_perfil.jl 4000             # Psi-q bajo el perfil, sobre la curva
+
+# certificar F: CONCENTRADO, nunca 4 puntos en paralelo (2026-08-13)
+python repesca_concentrada.py resultados_funsearch/transicion_heterogeneidad.json \
+       --idx 95 --workers 10                     # 69 min; en paralelo eran 22,5 h sin decidir
 
 # y el control que hay que correr ANTES de leer cualquier barrido (2026-08-12):
 python F_exacto_k3sem.py resultados_funsearch/hosts_F_exacto.txt 60 300 8
@@ -1676,6 +1812,13 @@ incremental, nunca en una llamada interactiva.
   branch-and-bound da un factor constante, no cambia el régimen). Lo que sí mueve la aguja es
   cambiar de solver — HiGHS (libre, `pip install highspy`) o Gurobi. `bench_solvers.py` mide el
   head-to-head en el MIP concreto.
+  > ⚠ **Matiz medido el 2026-08-13, y va contra la intuición de arriba.** Eso vale para
+  > *branch-and-bound* clásico. **CP-SAT no paraleliza así**: corre un **portfolio** de
+  > estrategias distintas con cláusulas compartidas, y en **UNSAT** eso no da "un factor
+  > constante" en la práctica. Medido sobre los `m = 48` de la grilla: la misma consulta
+  > (`d = 10`, `k = 19`) estuvo **22,5 h sin decidir** con ~1,8 threads efectivos y se probó
+  > **infactible en 26 min** con 10 workers. ⟹ para certificar `F`, **concentrar** un punto
+  > con todos los workers, no repartir puntos en paralelo. `repesca_concentrada.py`.
 
 ## Referencias
 

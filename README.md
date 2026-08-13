@@ -724,6 +724,12 @@ Acá va sólo el estado actual.
 - **Línea `k`-swaps**: viva, prioridad baja. `c*_k < c_k → ∞` derivado, falsificador C2 sin
   activar; cae por un hueco de `log m` en la única rama estructural disponible a escala
   `ω(log m)`.
+- **★★★ La restricción activa de (RAM) es UNA cota de Ramsey off-diagonal** (2026-08-13):
+  el binding queda clavado en el borde de la zona libre (`p = 0,6125`), y ahí el `λ` que
+  ata la región `ℛ` es **3,60**. O sea: todo `δ*` cuelga de `R(k, 3,6k) ≤ 9,304^k`
+  (Erdős–Szekeres da 11,12; CGMS/GNNW la bajó a 9,30). Palanca `dδ*/dK = 0,66`.
+  Para `δ* = 0,05` haría falta `6,35^k` — otro −32 %, más que el breakthrough entero.
+  ⟹ **`δ* ≈ 0,025–0,030` está atado a una constante externa dura, no a bookkeeping.**
 - **★ La optimización conjunta `(w,t)` quedó hecha (2026-08-12) y confirma `δ*`.** Hasta
   hoy nunca se había implementado — los dos scripts barrían `ℓ/y` como parámetro libre.
   Con el peso binomial `C(y,w) = m^{c·H(s)}` y el nivel de side-swap `ℓ/y = max(s, 1−s)`:

@@ -768,11 +768,26 @@ reescrita).
   y siempre del lado conservador; la conjunta entera, `δ*` idéntico a 5 decimales sobre 91
   campos. Importaba porque `K(p)` discretiza un máximo (`μ`) y un **mínimo** (`λ`), y el
   segundo sesga hacia arriba.
-- **La cancelación tiene 3,9–6,8× de holgura en `δ` y es incobrable** (peor host duro
-  `Σ^{1/k} = 1,787 ⟹ δ = 0,097`). ⟹ **(TD) no es la restricción activa y su condición
-  numérica es cómoda: lo que le falta es estructural**, no una constante.
-- **(TD) es UN ítem, no dos**: acotar `b` = fracción de clases de tipo χ-monocromáticas (su
-  negación ⟹ XOR-módulo lineal ⟹ boost con margen 8×), más escribir (TD-η) con constante.
+- **★★ (TD): la verdad al 2026-08-11 noche, y la medición que lo decide.** Hubo una cadena
+  de reemplazos que ningún resumen registró (detalle en `estado` §3): "cotar `b`" murió con
+  la retractación de TD-S (`b = 1` medido, 40/40); la "caminata sobre la firma" murió con
+  TD-DFT; TD-DFT dejaba Ψ-q; `TD_lambda_deriva` (11/08 15:55) abrió una alarma de deriva de
+  `ϱ_typ`; y **`TD_leyk` (11/08 18:50, el más nuevo) la EXPLICA**: `ϱ_typ → 1` es la firma
+  de cualquier ley `1/k`, predicha a dos decimales sin ajustar nada.
+
+  **Lo que queda es UNA medición, y decide entre vida y muerte:**
+
+  ```
+  Sigma^{1/k} esta entre 1.41 (firmado) y 2 (trivial); vara 1.947.
+  Lo medido (1.678-1.787) es FUERA de la curva (m <= 40). Como k = 0.52 log2 n -> oo,
+  todo se juega en el limite:
+     si Lambda_w ~ Lambda_1 ~ (C/k)^2 para todo w  =>  Sigma^{1/k} -> 2     (TD) MUERE
+     si Lambda_w sigue el perfil Krawtchouk        =>  Sigma^{1/k} -> 1.41  (TD) CIERRA
+  ```
+
+  ⟹ **medir `Σ^{1/k}` COMPLETA (todos los `w`) sobre la curva operativa con el host
+  perezoso, más el cociente RMS/media plantilla por plantilla.** Nunca se hizo sobre la
+  curva, y está declarada **barata**. Es el próximo paso de (TD), y no hay ambigüedad.
 - **Línea `k`-swaps**: viva, prioridad baja. `c*_k < c_k → ∞` derivado, falsificador C2 sin
   activar; cae por un hueco de `log m` en la única rama estructural disponible a escala
   `ω(log m)`.

@@ -461,13 +461,9 @@ Lo de §4decies vale entero; lo que cambió es **el orden de trabajo**:
   ⟹ hay carrera **incluso dentro** del interfaz de books, y la perdemos — pero el
   break-even se corre de `3,698` a **`3,6719`** (margen **3,4 %**, no 2,7 %). §0.16
   reescrita.
-- **La cancelación tiene 3,9–6,8× de holgura en `δ`, y es INCOBRABLE.** Invirtiendo la
-  vara (`c = ½/log₂Σ^{1/k}`, controles ✓), lo medido soporta `δ = 0,097` en el **peor**
-  host duro y `0,170` en el mejor, contra el `δ* = 0,0249` que el sistema entrega. ⟹ **(TD)
-  no es la restricción activa.** ⚠ Pero **tampoco lo es la conjunta en el sentido de
-  "destrabale"**: el 13/08 quedó cerrada sin margen y el cuello pasó a ser externo
-  (`R(k,3,6k)`). Lo que esta holgura dice es que **la condición numérica de (TD) es cómoda;
-  lo que falta en (TD) es estructural** (§3: acotar `b`, y escribir (TD-η) con constante).
+- **La cancelación mostraba 3,9–6,8× de holgura en `δ`** a `k` chico (`c = ½/log₂Σ^{1/k}`,
+  controles ✓: `Σ^{1/k}=1,787 ⟹ δ = 0,097` contra `δ* = 0,0249`). ⚠⚠ **REFUTADO — `TD_lambda_deriva_2026-08-11` §5.** El margen 4–6× es **una foto a `k` chico de una cantidad que deriva**: `E[s²]` NO decae con `k` (sube), `ϱ_typ` deriva **+0,034…+0,055 por unidad de `k`** (S1 falla en los tres hosts) y **no es artefacto** de `k/log₂m` (S2 falla en spread y twin). Cruces proyectados en `k ≈ 9` y `k ≈ 23`, ambos **debajo** del `k` operativo ≈ 30. ⟹ **el margen de (TD) NO está establecido**, y decidirlo pide `k ≥ 8` (`m ≥ 2^22`) con 200 plantillas por celda.
+  ⚠ Y ese margen tampoco se cobraría por la conjunta: cerrada el 13/08, cuello externo.
 - **Línea `k`-swaps: viva, prioridad BAJA.** `c*_k < c_k → ∞` derivado (clausura acotada
   por disponibilidad), `k/log₂3` refutado, Lema P no transfiere a `k ≥ 2`, falsificador C2
   **sin activar**. Cae por el **hueco de `log m`** en la única rama estructural disponible

@@ -44,15 +44,17 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   **3,60** ⟹ todo cuelga de **`R(k, 3,6k) ≤ 9,304^k`** (Erdős–Szekeres 11,12, mejorado
   −16 % por CGMS/GNNW). Palanca `dδ*/dK = 0,66`; `δ* = 0,05` pediría `6,35^k`, otro −32 %.
   ⟹ **la conjunta está CERRADA sin margen; el cuello es externo, no bookkeeping.**
-- **La cancelación tiene 3,9–6,8× de holgura en `δ` y es INCOBRABLE** (`c = ½/log₂Σ^{1/k}`
-  invertido; peor host duro `Σ^{1/k}=1,787 ⟹ δ = 0,097` contra `δ* = 0,0249`). Lo que eso
-  dice: **la condición numérica de (TD) es cómoda; lo que falta en (TD) es estructural.**
+- **★★ (TD): lo que queda es UNA medición que decide vida o muerte** (`TD_leyk`, 11/08
+  18:50, el doc más nuevo — explica la alarma de deriva de `TD_lambda_deriva`: `ϱ_typ → 1`
+  es la firma de cualquier ley `1/k`). `Σ^{1/k}` está entre **1,41** (firmado) y **2**
+  (trivial), vara **1,947**, y lo medido (1,678–1,787) es **fuera de la curva** (`m ≤ 40`):
+  `Λ_w ≍ (C/k)² ∀w ⟹ → 2` **(TD) muere**; perfil Krawtchouk `⟹ → 1,41` **cierra**.
+  ⟹ **medir `Σ^{1/k}` completa (todos los `w`) sobre la curva operativa con host perezoso**,
+  más RMS/media plantilla por plantilla. Declarada **barata**, nunca hecha sobre la curva.
 - **Robustez: break-even `B = 3,6719`** (conjunto, no `3,70–3,745`). El piso sube **1,7×
   más rápido** que `δ*` ⟹ hay carrera incluso dentro del interfaz de books. Margen sobre el
   estado del arte: **3,4 %**; el salto CGMS→GNNW fue 4,8 %. **El teorema tiene vida útil.**
-- **(TD) es UN ítem, no dos** (§3 al 10/08): (a) acotar `b` = fracción de clases de tipo
-  χ-monocromáticas (su negación ⟹ XOR-módulo lineal ⟹ boost, margen 8×); (b) escribir
-  (TD-η) con constante. **Y el manuscrito subió de prioridad** (§7).
+- **Manuscrito**: subió de prioridad (§7) — ventana 3,4 %, break-even medido.
 - Grilla: **104/108 certificados** (faltan 4, todos `m=48`).
 
 ## Reglas de trabajo

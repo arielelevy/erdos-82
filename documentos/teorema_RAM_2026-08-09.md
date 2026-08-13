@@ -90,6 +90,41 @@ de Ariel).** La vara `0.0192` no es constante de la naturaleza: es `1/log₂B �
 > **`η_crit = 0.662` ⟹ `B = 3.6719`**, con `δ* ≈ 0.0328` ahí (control de consistencia:
 > `2^{1/(½+0.03284)} = 3.6724`, coincide a 4 decimales). **Margen sobre el estado del
 > arte: 3.4 %**, no 2.7 %.
+>
+> ★★★ **CORRECCIÓN 2026-08-13 (noche) — este bloque usa `γ = 0.01`, y con eso subvalúa
+> las DOS cosas** (`delta_star_gamma_2026-08-13.md`, `codigo/robustez_gamma.jl`):
+>
+> **(a) `δ*` es una CURVA en `γ`, no un número.** `Hcola_layercake` §3 autoriza `γ → 0`
+> pagando `w₃ = O(c/γ)` constante, pero sólo se evaluaron `γ ∈ {0.02, 0.01, 0.005}`:
+> `δ*(γ) = 0.02488 / 0.03024 / 0.03345 / 0.03453 / 0.035596` para
+> `γ = 0.01 / 0.005 / 0.002 / 0.001 / 0`. ⟹ **`δ* ∈ [0.025, 0.030]` del enunciado debe
+> decir `δ* ≤ 0.0356`**, y el margen sobre la vara pasa de 1.29–1.57× a **1.85×**.
+> (Controles: `K(0.614)` exacto, los dos `δ*` publicados reproducidos, dos
+> implementaciones independientes, spread de grilla 0.0, binding invariante.)
+>
+> **(b) La restricción activa NO es `R(k, 3.6k)`.** El binding de la conjunta está en
+> `p = 0.8112` / `t = 0.6225` —el mismo `t ≈ 0.624` que este documento ya escribía— y ahí
+> **`λ* = 2.56`, base `7.106`**. El `p = 0.6125` con `λ* = 3.60` es el **borde de la zona
+> libre**, donde **satura** la mejora: es el estudio de **techo**, no la cota de la que
+> cuelga el valor de hoy. ⟹ el enunciado paramétrico debe pedir **`R(k, 2.56k) ≤ 7.106^k`**.
+> Y el mínimo sobre `λ` es **plano** (`λ=2.5` a 0.01 %, `λ=3.0` a 0.25 %) ⟹ es una
+> **envolvente sobre `λ ∈ [2,3]`**, no una cota puntual. La diagonal tiene **+17.9 %** de
+> holgura y `λ_bind` nunca baja de ~2.16: **ninguna mejora de `R(k,k)` toca `δ*`**.
+>
+> **(c) Y entonces el break-even también.** Reparametrizado en `γ`:
+>
+> | `γ` | `δ*(η=0)` | `η_crit` | `B` | margen sobre 3.7992 |
+> |---|---|---|---|---|
+> | 0.01 | 0.02488 | 0.662 | 3.6719 | **−3.35 %** ← lo de arriba |
+> | 0.005 | 0.03024 | 1.239 | 3.5643 | −6.18 % |
+> | 0.002 | 0.03345 | 1.560 | 3.5058 | −7.72 % |
+> | 0.001 | 0.03453 | 1.664 | 3.4873 | **−8.21 %** |
+>
+> El salto CGMS→GNNW fue **4.8 %**: con la ventana de 3.4 % el teorema **no** sobrevivía a
+> otro salto igual; con **8.2 %** sí. ⟹ **la vida útil es 2.4× mayor de lo declarado**, y
+> la razón de urgencia que `estado` §7.4(i) daba para el manuscrito se cae. La razón (ii)
+> —enunciarlo paramétrico en las dos constantes— sigue en pie y ahora es **más** urgente:
+> hay que escribirlo con `δ*(γ)` y con `λ = 2.56`, no con los números de este bloque.
 
 Las dos ramas se comportan distinto frente a `B`, y eso VA ESCRITO:
 

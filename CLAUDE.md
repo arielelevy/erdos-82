@@ -72,14 +72,22 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   `r₃ → 1` a 6 decimales desde `y=13`, `r₅ → 1`, `r₄ → 2` exacto (paridad del handshake).
   **La falla del 08 era `y=6`**: ahí el valor verdadero es **1,5907**, no ≈1. Falta el host
   bajo el perfil.
-- **Robustez: break-even `B = 3,6719`** (conjunto, no `3,70–3,745`). El piso sube **1,7×
-  más rápido** que `δ*` ⟹ hay carrera incluso dentro del interfaz de books. Margen sobre el
-  estado del arte: **3,4 %**; el salto CGMS→GNNW fue 4,8 %. **El teorema tiene vida útil.**
-  ⚠ **Ese `3,6719` se calculó con `γ = 0,01`, o sea con el `δ*` MÁS BAJO (0,0249)**; con el
-  supremo `0,0356` el break-even se corre hacia afuera ⟹ **más** vida útil
-  (`robustez_gamma.jl`).
-- **Manuscrito**: subió de prioridad (§7) — ventana 3,4 %, break-even medido.
-- Grilla: **105/108 certificados** (2026-08-13 cayó `idx 95`; 96/98/99 corriendo).
+- **Robustez: la vida útil es 2,4× MAYOR de lo declarado** (2026-08-13, `robustez_gamma.jl`;
+  control `η_crit = 0,662`, `B = 3,6719` reproducido exacto). El `3,6719` salía de `γ = 0,01`,
+  o sea del `δ*` **más bajo**. Reparametrizado en `γ`:
+  ```
+  gamma    0,01     0,005    0,002    0,001
+  delta*   0,02488  0,03024  0,03345  0,03453
+  B diag   3,6719   3,5643   3,5058   3,4873
+  margen   -3,35 %  -6,18 %  -7,72 %  -8,21 %   ← cuanto puede mejorar 3,7992 antes de
+  ```                                             que el piso heredado nos alcance
+  El salto CGMS→GNNW fue **4,8 %**: con la ventana declarada de 3,4 % el teorema **no**
+  sobrevivía a otro salto igual; con **8,2 %** sí. ⟹ **la urgencia del manuscrito (§7) baja**
+  — el piso sigue subiendo 1,7× más rápido que `δ*`, pero la carrera es más larga.
+- **Manuscrito**: §7 lo subió de prioridad por la ventana de 3,4 %. ⚠ **Esa razón se cayó**:
+  la ventana real es **8,2 %** ⟹ vale por sí mismo, no por urgencia.
+- Grilla: **106/108 certificados** (2026-08-13 cayeron `idx 95` y `96`, ~69 min cada uno;
+  98/99 corriendo).
   ⚠ **Certificar `F` se corre CONCENTRADO, no en paralelo**: los 4 puntos a la vez daban
   1,8 threads efectivos cada uno y `--ilp-time` en `1e8` (sin tope por consulta) ⟹ 22,5 h
   adentro de la **primera** consulta dura. Un punto con 10 workers + `lb0 = F_previo` +

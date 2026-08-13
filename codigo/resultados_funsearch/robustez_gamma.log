@@ -5,3 +5,11 @@
 gamma      delta*(eta=0)  eta_crit    B diag  margen s/ 3.7992
 0.01            0.024884     0.662    3.6719           -3.35 %
 0.005            0.03024     1.239    3.5643           -6.18 %
+0.002           0.033454      1.56    3.5058           -7.72 %
+0.001           0.034525     1.664    3.4873           -8.21 %
+0.0             0.035596     1.765    3.4691           -8.69 %
+
+  (margen = cuanto puede MEJORAR la constante diagonal 3.7992 antes de que el
+   piso heredado alcance a delta* y (RAM) quede subsumido. teorema_RAM §0.16
+   declara 3.70-3.745 con delta* fijo; robustez_conjunta.jl da 3.6719 a gam=0.01.)
+  ⚠ ojo con el signo: B menor = mejor cota de Ramsey. El margen es hacia ABAJO.

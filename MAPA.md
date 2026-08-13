@@ -464,7 +464,7 @@ vale entero salvo los dos puntos corregidos abajo. Lo que cambió hoy:
   ahí el valor verdadero es **1,5907**, contra una banda puesta en `[0,85, 1,15]`.
   ⚠ Y el test que se diseñó esa misma mañana (convergencia en `m`) medía **la variable
   equivocada**: `r_q` es constante en `m`. Falta la versión con host bajo el perfil.
-- **★ Grilla 105/108** — cayó `idx 95`. Autopsia: los 4 puntos estuvieron **22,5 h cada uno
+- **★ Grilla 106/108** — cayeron `idx 95` y `96`. Autopsia: los 4 puntos estuvieron **22,5 h cada uno
   sin decidir** por correr **en paralelo** (1,8 threads efectivos) y con `--ilp-time` en
   `1e8`, o sea **sin tope por consulta** ⟹ los cuatro adentro de la **primera** consulta
   dura. **Concentrando** un punto con 10 workers + `lb0 = F_previo` + paridad exacta:
@@ -504,13 +504,29 @@ vale entero salvo los dos puntos corregidos abajo. Lo que cambió hoy:
     otro mecanismo **no compra nada** (`δ*` idéntico para todo `t₀ ≤ 0,6`). El binding está
     arriba, no abajo.
 
+- **★★ La VIDA ÚTIL es 2,4× mayor de lo declarado.** `robustez_conjunta.jl` calcula el
+  break-even con `γ = 0,01`, o sea con el `δ*` **más bajo**. Reparametrizado
+  (`robustez_gamma.jl`, control `η_crit = 0,662` / `B = 3,6719` reproducido exacto):
+  ```
+  gamma    0,01     0,005    0,002    0,001
+  delta*   0,02488  0,03024  0,03345  0,03453
+  B diag   3,6719   3,5643   3,5058   3,4873
+  margen   -3,35 %  -6,18 %  -7,72 %  -8,21 %
+  ```
+  El salto CGMS→GNNW fue **4,8 %**: con la ventana declarada de 3,4 % el teorema **no**
+  sobrevivía a otro salto igual; con **8,2 %** sí. ⟹ **la urgencia del manuscrito baja**
+  (§7 lo había subido justamente por el 3,4 %). El piso sigue subiendo 1,7× más rápido
+  que `δ*`, pero la carrera es más larga.
+- **★ Grilla 106/108** — cayeron `idx 95` y `96`, ~69 min cada uno con la receta
+  concentrada. 98/99 corriendo.
+
 ### Correcciones a §4undecies
 
 - ⚠ El bullet **"REFUTADO — `TD_lambda_deriva` §5"** queda **explicado, no vigente**:
   `TD_leyk` (11/08 18:50, posterior) muestra que **`ϱ_typ → 1` es la firma de *cualquier*
   ley `1/k`** ⟹ la deriva `+0,034…+0,055/k` **no discrimina nada**, y por eso el observable
   decisivo pasó a `Σ^{1/k}`. Los datos de `E[s²]` siguen valiendo; la lectura no.
-- ⚠ "**104/108** (en repesca al 2026-08-12)" ⟹ **105/108**, y 96/98/99 corriendo con la
+- ⚠ "**104/108** (en repesca al 2026-08-12)" ⟹ **106/108**, y 98/99 corriendo con la
   receta concentrada.
 
 ## 4undecies. ★★ ESTADO — 2026-08-12 (superado en el orden por 4duodecies)
@@ -539,7 +555,8 @@ Lo de §4decies vale entero; lo que cambió es **el orden de trabajo**:
   parametrizaba sólo por la constante **diagonal** y con `δ*` **fijo**; las dos salen de la
   misma `G` de GNNW y juegan al revés. Medido: el piso sube **1,7× más rápido** que `δ*`
   ⟹ hay carrera **incluso dentro** del interfaz de books, y la perdemos — pero el
-  break-even se corre de `3,698` a **`3,6719`** (margen **3,4 %**, no 2,7 %). §0.16
+  break-even se corre de `3,698` a **`3,6719`** (margen **3,4 %**, no 2,7 %) ⚠ *(eso es con
+  `γ = 0,01`; con `γ = 0,001` da `B = 3,4873`, margen **8,2 %** — §4duodecies)*. §0.16
   reescrita.
 - **La cancelación mostraba 3,9–6,8× de holgura en `δ`** a `k` chico (`c = ½/log₂Σ^{1/k}`,
   controles ✓: `Σ^{1/k}=1,787 ⟹ δ = 0,097` contra `δ* = 0,0249`). ⚠⚠ **REFUTADO — `TD_lambda_deriva_2026-08-11` §5.** El margen 4–6× es **una foto a `k` chico de una cantidad que deriva**: `E[s²]` NO decae con `k` (sube), `ϱ_typ` deriva **+0,034…+0,055 por unidad de `k`** (S1 falla en los tres hosts) y **no es artefacto** de `k/log₂m` (S2 falla en spread y twin). Cruces proyectados en `k ≈ 9` y `k ≈ 23`, ambos **debajo** del `k` operativo ≈ 30. ⟹ **el margen de (TD) NO está establecido**, y decidirlo pide `k ≥ 8` (`m ≥ 2^22`) con 200 plantillas por celda.
@@ -558,7 +575,8 @@ Lo de §4decies vale entero; lo que cambió es **el orden de trabajo**:
   **mínimo** ⟹ *optimista*), así que el "sólo puede mejorar" de `perfil_capas` §5 no valía
   para `λ`. Refinado hasta **100×**: `K(p)` se mueve **≤ +0,00004** y siempre hacia arriba;
   cruce en `p ≈ 0,5313` contra el 0,531 declarado. Reserva cerrada.
-- Medición: **104/108 certificados** (faltan 4, todos `m=48`; en repesca al 2026-08-12).
+- Medición: **104/108 certificados** (faltan 4, todos `m=48`; en repesca al 2026-08-12)
+  ⚠ *(hoy **106/108** — §4duodecies)*.
 
 ## 4decies. ★ ESTADO — 2026-08-09 (superado en el orden por 4undecies)
 

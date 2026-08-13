@@ -32,7 +32,7 @@ Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de est
 > | 🏗️ | **Arquitectura (RAM)**: dicotomía completa para `f ≥ (½+δ)log₂n` con **mecanismo no-Ramsey**, `δ* = 0.0356` (sup en `γ`) sobre la vara GNNW `0.0193` | 🟡 **arquitectura cerrada; `δ*` cuelga de una ENVOLVENTE de Ramsey off-diagonal en `λ ∈ [2,3]`** (2026-08-13: el pedido es `R(k, 2.56k) ≤ 7.106^k`, **no** `R(k,3.6k) ≤ 9.304^k` — eso era el *techo*, no el binding; la diagonal tiene **+17.9 %** de holgura ⟹ no la abre). **`δ* = 0.0356`**, no 0.0249–0.0302: es una **curva en `γ`** y sólo se habían evaluado 3 puntos. (TD): **`Σ^{1/k}` medida sobre la curva y totalmente resuelta** — ver abajo |
 > | 🔓 | **El umbral de movimientos es MÓVIL**: `c_k = k/log₂(1/p_k) → ∞`. La barrera «no hay constructivo arriba de `log₂m`» es del **movimiento**, no del problema — `k = ω(1)` ⟹ #82 | ✅ ley medida **45/45**, criterio prefijado |
 > | 🧰 | **10 técnicas exportables** con ancestro clásico (§15.4quater) — la mejor: *cocientes en vez de absolutos* = pro-concentración por switching, donde la literatura sólo tiene la dirección contraria; las tres últimas son de 2026-08-10 (TD-MOD, G1-q, ancla de orden 2) | ✅ inventariadas |
-> | 🔬 | **Máquina de medición**: `F` exacto **certificado** (CP-SAT, infactibilidad probada), grilla de minimizadores | 🟡 **105/108 certificados** (2026-08-13: cayó `idx 95`). Los 4 pendientes estuvieron **22,5 h cada uno sin decidir** por correr **en paralelo** (1,8 threads efectivos) y **sin tope por consulta**; **concentrando** un punto con 10 workers se certificó en **69 min**. Sólo 5 de las 32 consultas son duras (`d ∈ [8,13]`); 21 salen en 0,0 s |
+> | 🔬 | **Máquina de medición**: `F` exacto **certificado** (CP-SAT, infactibilidad probada), grilla de minimizadores | 🟡 **106/108 certificados** (2026-08-13: cayeron `idx 95` y `96`, 69 min cada uno). Los 4 pendientes estuvieron **22,5 h cada uno sin decidir** por correr **en paralelo** (1,8 threads efectivos) y **sin tope por consulta**; **concentrando** un punto con 10 workers se certificó en **69 min**. Sólo 5 de las 32 consultas son duras (`d ∈ [8,13]`); 21 salen en 0,0 s |
 >
 > **Estado autoritativo**: [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md).
 > **(RAM) no está probada.**
@@ -801,6 +801,10 @@ satura. Ídem una palanca de `7,4` que era artefacto de la forma de la rampa: la
 ```
 d(vara)/d(eta) = 0.0202..0.0212     d(delta*)/d(eta) = 0.0121     cociente 1.67x..1.76x
 break-even CONJUNTO: B = 3.6719  (margen 3.4 % sobre el 3.7992 vigente)
+  [CORREGIDO 2026-08-13: ese 3.6719 usa gamma = 0.01, o sea el delta* MAS BAJO.
+   Reparametrizado en gamma:  g=.005 -> B=3.5643 (-6.18 %),  g=.001 -> B=3.4873 (-8.21 %).
+   El salto CGMS->GNNW fue 4.8 %: con 3.4 % el teorema NO sobrevivia a otro igual; con
+   8.2 % SI. robustez_gamma.jl]
 break-even con delta* fijo:  B = 3.698  (margen 2.7 %)   <- lo que decia teorema_RAM §0.16
 el salto CGMS -> GNNW fue 4.8 %
 ```
@@ -845,7 +849,9 @@ reescrita).
 - **Línea `k`-swaps**: viva, prioridad baja. `c*_k < c_k → ∞` derivado, falsificador C2 sin
   activar; cae por un hueco de `log m` en la única rama estructural disponible a escala
   `ω(log m)`.
-- **Medición: 104/108 certificados** (faltan 4, todos `m = 48`).
+- **Medición: 106/108 certificados** (2026-08-13: cayeron `idx 95` y `96` con la receta
+  **concentrada** — un punto, 10 workers, `lb0 = F_previo`, paridad; 69 min cada uno.
+  98/99 corriendo).
 - **Infraestructura**: núcleo de medición portado a **Julia** (§15.4quinquies).
 
 #### 15.1 Contribución pública
@@ -1102,7 +1108,8 @@ inducidos regulares). La ventana de `δ`: superar el piso heredado `0.5192·log�
 > (`residuo_bloques_2026-08-09.md`): no queda ningún asterisco de idea, sólo molienda.
 > ⚠ **Vara paramétrica** (`teorema_RAM` §0.16, **reescrita 2026-08-13**): la vara `0.0192`
 > es `1/log₂B − ½` con `B = 3.8`. El break-even correcto es **conjunto** —las dos
-> constantes salen de la misma `G` de GNNW— y vale **`B = 3.6719`** (margen **3.4 %**), no
+> constantes salen de la misma `G` de GNNW— y vale **`B = 3.6719`** (margen **3.4 %** — ⚠ con
+> `γ = 0,01`; con `γ = 0,001` es `B = 3.4873`, margen **8,2 %**), no
 > `3.70–3.745` (que fijaba `δ*` mientras movía `B`). La rama de sesgo **compone** con
 > mejoras de `B` vía el interfaz de books, **pero no al mismo ritmo**: el piso sube
 > **1.7× más rápido** que `δ*`, así que hay carrera incluso ahí y la perdemos — despacio.

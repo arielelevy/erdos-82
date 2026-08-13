@@ -8,3 +8,31 @@ dmax=31  arranca en lb0=18 => primera k=19
   [6/32] d=13 k=20 -> infactible  171.3s
   [7/32] d=7 k=20 -> infactible  22.9s
   [8/32] d=14 k=19 -> infactible  17.0s
+  [9/32] d=6 k=19 -> infactible  15.8s
+  [10/32] d=15 k=20 -> infactible  2.9s
+  [11/32] d=5 k=20 -> infactible  0.9s
+  [12/32] d=16 k=19 -> infactible  0.6s
+  [13/32] d=4 k=19 -> infactible  0.8s
+  [14/32] d=17 k=20 -> infactible  0.1s
+  [15/32] d=3 k=20 -> infactible  0.2s
+  [16/32] d=18 k=19 -> infactible  0.0s
+  [17/32] d=2 k=19 -> infactible  0.2s
+  [18/32] d=19 k=20 -> infactible  0.0s
+  [19/32] d=1 k=20 -> infactible  0.2s
+  [20/32] d=20 k=19 -> infactible  0.0s
+  [21/32] d=0 k=19 -> infactible  0.0s
+  [22/32] d=21 k=20 -> infactible  0.0s
+  [23/32] d=22 k=19 -> infactible  0.0s
+  [24/32] d=23 k=20 -> infactible  0.0s
+  [25/32] d=24 k=19 -> infactible  0.0s
+  [26/32] d=25 k=20 -> infactible  0.0s
+  [27/32] d=26 k=19 -> infactible  0.0s
+  [28/32] d=27 k=20 -> infactible  0.0s
+  [29/32] d=28 k=19 -> infactible  0.0s
+  [30/32] d=29 k=20 -> infactible  0.0s
+  [31/32] d=30 k=19 -> infactible  0.0s
+  [32/32] d=31 k=20 -> infactible  0.0s
+  k=19: infactible en TODOS los d -> F=18 CERTIFICADO
+idx=96: F=18 CERTIFICADO (4154.5s) -> resultados_funsearch\repesca_punto_96.json
+idx=98 m=48 h=0.12 s=2 F_previo=18 workers=10 tope_por_consulta=sin tope
+dmax=31  arranca en lb0=18 => primera k=19

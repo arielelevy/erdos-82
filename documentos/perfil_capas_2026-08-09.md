@@ -72,6 +72,16 @@ La cuenta es finita, computable (30 líneas sobre `K_p_gnnw.py` + los pesos de �
 `K(p)` en `p` alto — el tramo donde el Lema 11 pierde contra el óptimo verdadero — o
 el lado azul/complemento del candidato, aún sin usar).
 
+> ⚠ **Los dos candidatos ya tienen veredicto (2026-08-13).** (i) **Mejorar `K(p)`**: el
+> binding no vive en `p` alto sino en el **borde de la zona libre** `p = 0,6125`, y ahí el
+> `λ` que ata `ℛ` es **3,60** ⟹ mejorar `K` **es** mejorar `R(k, 3,6k) ≤ 9,304^k`, o sea un
+> problema abierto de la literatura, no molienda; la palanca es `dδ*/dK = 0,66`, así que
+> `δ* = 0,05` pediría `6,35^k` (otro −32 % sobre lo que logró CGMS/GNNW).
+> (ii) **El lado azul NO es margen**: el Lema 11 **ya es bicolor**
+> (`GNNW_lema11_blindaje` H10 concluye rojo en `X∪Y`, azul en `X` y azul en `Y`, y toma el
+> máximo), y `teorema_RAM` §0.2 lo lista entre la **molienda declarada** — cubre el sesgo
+> anticorrelado, no gana `δ`. ⟹ **la conjunta queda cerrada sin margen interno.**
+
 ## 4. Estado
 
 ```

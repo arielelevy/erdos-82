@@ -708,46 +708,76 @@ Plan detallado y reglas de evidencia:
 (su §0 tiene la actualización del 2026-08-12). Detalle día a día: `MAPA.md` §4undecies.
 Acá va sólo el estado actual.
 
-#### 15.0 Lo vigente en seis líneas
+#### 15.0 Lo vigente
 
-- **(RAM) `f(n) ≥ (½+δ)log₂n` no está probada.** Arquitectura completa, ventana
-  `δ ∈ (0,02, ~0,03)` sobre el piso heredado **0,5192** (GNNW 2024). Abiertos: **(TD)** y
-  **(EB-Ψ)**.
-- **(TD) no admite abaratamiento por re-derivación** (2026-08-11, tres rutas
-  independientes). `δ` y la cancelación son la misma moneda: **el teorema *es* la
-  cancelación**.
-- **★ El número que ata y NO está trabado es la conjunta (boost vs cake).** La vara de
-  (TD) se invierte exacto (`c = ½/log₂Σ^{1/k}`): la cancelación **medida** soporta
-  `δ = 0,097` en el **peor** host duro y `0,170` en el mejor, contra el `δ* = 0,0249` que
-  el sistema entrega — **le sobra 3,9–6,8× en `δ`**. La cancelación no es la restricción
-  activa. **Es por donde se sigue.**
+**(RAM) `f(n) ≥ (½+δ)log₂n` no está probada.** Arquitectura completa, ventana
+`δ ∈ (0,02, ~0,03)` sobre el piso heredado **0,5192** (GNNW 2024). Abiertos: **(TD)** y
+**(EB-Ψ)**.
+
+**★★★ El resultado del 2026-08-13: `δ*` está atado a UNA cota de Ramsey off-diagonal.**
+El binding de la dicotomía queda **clavado en el borde de la zona libre** (`t_free = 0,2249`
+⟹ `p = 0,6125`; debajo de ahí el cake no exige nada), y ahí el `λ` que ata la región `ℛ` es
+**3,60**. O sea que todo `δ*` cuelga de
+
+```
+R(k, 3.6k) <= 9.304^k      (Erdos-Szekeres da 11.12; CGMS/GNNW la bajo -16 %)
+```
+
+con palanca `dδ*/dK = 0,66`. Para `δ* = 0,05` haría falta `6,35^k` — otro **−32 %**, más que
+el breakthrough entero. ⟹ **`δ* ≈ 0,025–0,030` está atado a una constante externa dura, no a
+bookkeeping interno, y la conjunta queda cerrada sin margen.**
+
+**Cómo se llegó ahí — tres rutas de margen, cerradas o acotadas:**
+
+| ruta | veredicto |
+|---|---|
+| subir `ℓ/y` | **no existe**: `ℓ/y = 1` sólo donde el peso binomial `H(s) → 0` |
+| mejorar `K(p)` | **acotada**: es exactamente mejorar `R(k, 3,6k)`, o sea un problema abierto |
+| lado azul del candidato | **no es margen**: el Lema 11 ya es bicolor (es molienda) |
+
+⚠ **Registro de una autocorrección**: un primer estudio dio "la ruta `K(p)` satura en +26 %",
+pero eso era artefacto de fijar el punto desde el cual se permitía mejorar (`p₀ = 0,70`), y
+la saturación ocurría al llegar el binding a **ese borde artificial**. Con `p₀` variable no
+satura. Ídem una palanca de `7,4` que era artefacto de la forma de la rampa: la real es
+**0,66**, y la cruzan dos mediciones independientes.
+
+**★★ Robustez: el teorema tiene vida útil medida.** La vara (Ramsey **diagonal**) y `δ*`
+(off-diagonal en `λ = 3,6`) salen de la **misma** `G` de GNNW y juegan al revés. Medido:
+
+```
+d(vara)/d(eta) = 0.0202..0.0212     d(delta*)/d(eta) = 0.0121     cociente 1.67x..1.76x
+break-even CONJUNTO: B = 3.6719  (margen 3.4 % sobre el 3.7992 vigente)
+break-even con delta* fijo:  B = 3.698  (margen 2.7 %)   <- lo que decia teorema_RAM §0.16
+el salto CGMS -> GNNW fue 4.8 %
+```
+
+⟹ el piso sube **1,7× más rápido** que `δ*`: hay carrera **incluso dentro** del interfaz de
+books, y la perdemos — pero despacio. **(RAM) sobrevive a un progreso del tamaño del salto
+CGMS→GNNW sólo si viene por el interfaz, y a ninguno mayor.** Consecuencia operativa:
+publicar rápido y enunciar **paramétrico en las dos constantes** (`teorema_RAM` §0.16,
+reescrita).
+
+**Lo que quedó validado en el camino:**
+
+- **La optimización conjunta `(w,t)` quedó hecha** — nunca se había implementado; los dos
+  scripts barrían `ℓ/y` como parámetro libre. Con peso `C(y,w) = m^{c·H(s)}` y nivel de
+  side-swap `ℓ/y = max(s, 1−s)`: `δ* = 0,02489 / 0,03024`, **peor punto en `s = ½` exacto**
+  ⟹ `s = ½` pasa de supuesto a **derivado** (ahí el peso es máximo y el nivel mínimo, y
+  pican juntos).
+- **`δ*` no es artefacto de discretización**: `K(p)` refinado **100×** se mueve `≤ +0,00004`
+  y siempre del lado conservador; la conjunta entera, `δ*` idéntico a 5 decimales sobre 91
+  campos. Importaba porque `K(p)` discretiza un máximo (`μ`) y un **mínimo** (`λ`), y el
+  segundo sesga hacia arriba.
+- **La cancelación tiene 3,9–6,8× de holgura en `δ` y es incobrable** (peor host duro
+  `Σ^{1/k} = 1,787 ⟹ δ = 0,097`). ⟹ **(TD) no es la restricción activa y su condición
+  numérica es cómoda: lo que le falta es estructural**, no una constante.
+- **(TD) es UN ítem, no dos**: acotar `b` = fracción de clases de tipo χ-monocromáticas (su
+  negación ⟹ XOR-módulo lineal ⟹ boost con margen 8×), más escribir (TD-η) con constante.
 - **Línea `k`-swaps**: viva, prioridad baja. `c*_k < c_k → ∞` derivado, falsificador C2 sin
   activar; cae por un hueco de `log m` en la única rama estructural disponible a escala
   `ω(log m)`.
-- **★★★ La restricción activa de (RAM) es UNA cota de Ramsey off-diagonal** (2026-08-13):
-  el binding queda clavado en el borde de la zona libre (`p = 0,6125`), y ahí el `λ` que
-  ata la región `ℛ` es **3,60**. O sea: todo `δ*` cuelga de `R(k, 3,6k) ≤ 9,304^k`
-  (Erdős–Szekeres da 11,12; CGMS/GNNW la bajó a 9,30). Palanca `dδ*/dK = 0,66`.
-  Para `δ* = 0,05` haría falta `6,35^k` — otro −32 %, más que el breakthrough entero.
-  ⟹ **`δ* ≈ 0,025–0,030` está atado a una constante externa dura, no a bookkeeping.**
-- **★ La optimización conjunta `(w,t)` quedó hecha (2026-08-12) y confirma `δ*`.** Hasta
-  hoy nunca se había implementado — los dos scripts barrían `ℓ/y` como parámetro libre.
-  Con el peso binomial `C(y,w) = m^{c·H(s)}` y el nivel de side-swap `ℓ/y = max(s, 1−s)`:
-  `δ* = 0,02489 / 0,03024` con el **peor punto en `s = ½` exacto** ⟹ `s = ½` pasa de
-  supuesto a **derivado** (ahí el peso es máximo y el nivel mínimo, y pican juntos).
-  ⚠ Con eso **muere la ruta "subir `ℓ/y`"**: `ℓ/y = 1` sólo existe donde `H(s) → 0`.
-- **Y el techo de la otra ruta quedó medido, y no alcanza**: cerrar la brecha entera
-  entre nuestro `K(p)` y el extremo-completo da `δ* = 0,0314` (**+26 %**) y **satura en
-  `θ = 0,25`** — el binding migra fuera de la zona mejorada y se pega al borde `p = 0,70`.
-  ⟹ los 3,9–6,8× de la cancelación **no** son accesibles ajustando la conjunta; queda el
-  **lado azul del candidato**, y hay que levantar `C_boost` en toda la ventana a la vez.
-- **El número central resiste el control de grilla** (2026-08-12): `K(p)` refinado hasta
-  **100×** se mueve `≤ +0,00004` y siempre del lado conservador, con el cruce en
-  `p ≈ 0,5313` contra el 0,531 declarado ⟹ **`δ* = 0,025–0,030` no es artefacto de
-  discretización**. Importaba porque `K(p)` discretiza un máximo (en `μ`) y un **mínimo**
-  (en `λ`), y el segundo sesga hacia arriba.
 - **Medición: 104/108 certificados** (faltan 4, todos `m = 48`).
-- **Infraestructura nueva**: el núcleo de medición está **portado a Julia** (§15.4quinquies).
+- **Infraestructura**: núcleo de medición portado a **Julia** (§15.4quinquies).
 
 #### 15.1 Contribución pública
 
@@ -1001,10 +1031,13 @@ inducidos regulares). La ventana de `δ`: superar el piso heredado `0.5192·log�
 > `δ ∈ (0.02, ~0.03)` — el techo real lo fija la dicotomía conjunta, no `1/log₂3`.
 > **C1 resuelta** (`C1_energia_TD_2026-08-09.md`) y **residuo cerrado** por el Lema RES
 > (`residuo_bloques_2026-08-09.md`): no queda ningún asterisco de idea, sólo molienda.
-> ⚠ **Vara paramétrica** (`teorema_RAM` §0.16): la vara `0.0192` es `1/log₂B − ½` con
-> `B = 3.8`; el break-even está en `B ≈ 3.70–3.745` (margen 1.4–2.7 % contra el estado
-> del arte). La rama de sesgo **compone** con mejoras de `B` vía el interfaz de books; la
-> de conteo es ciega a `B` — y eso es estructural, no redaccional (unión-de-cliques
+> ⚠ **Vara paramétrica** (`teorema_RAM` §0.16, **reescrita 2026-08-13**): la vara `0.0192`
+> es `1/log₂B − ½` con `B = 3.8`. El break-even correcto es **conjunto** —las dos
+> constantes salen de la misma `G` de GNNW— y vale **`B = 3.6719`** (margen **3.4 %**), no
+> `3.70–3.745` (que fijaba `δ*` mientras movía `B`). La rama de sesgo **compone** con
+> mejoras de `B` vía el interfaz de books, **pero no al mismo ritmo**: el piso sube
+> **1.7× más rápido** que `δ*`, así que hay carrera incluso ahí y la perdemos — despacio.
+> La de conteo es ciega a `B`, y eso es estructural, no redaccional (unión-de-cliques
 > refuta "piso + δ′" host-free). Por eso la contribución primaria es el **mecanismo**.
 
 **La brecha de #82 — lo probado en ~46 años, en un gráfico** (escala log-log:

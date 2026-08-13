@@ -444,13 +444,30 @@ Lo de §4decies vale entero; lo que cambió es **el orden de trabajo**:
   cancelación son la misma moneda: el teorema *es* la cancelación.** Atacarlo por
   re-derivación queda descartado con evidencia — los dos eslabones siguen abiertos, pero
   no por esa vía.
-- **★ La conjunta `(w,t)` quedó HECHA (12/08) y CONFIRMA `δ* = 0,0249–0,0302`**, con `s = ½` derivado como peor caso (peso binomial máximo y nivel de cake mínimo pican juntos). Nunca se había implementado. ⚠ Muere la ruta "subir `ℓ/y`". **★★★ TODA (RAM) CUELGA DE UNA SOLA COTA DE RAMSEY OFF-DIAGONAL: `R(k, 3,6k) ≤ 9,304^k`.** El binding queda clavado en el borde de la zona libre (`p = 0,6125`) y ahí el `λ` que ata la región `ℛ` es **3,60** — no la diagonal. Palanca real `dδ*/dK = 0,66` (el `7,4` que reporté antes era artefacto de la rampa; dos mediciones independientes la cruzan). Traducido: `δ* = 0,03` pide `R(k,3,6k) ≤ 8,70^k`; `δ* = 0,05` pide `6,35^k`. Erdős–Szekeres da 11,12 y todo CGMS/GNNW la bajó a 9,30 (−16 %). ⟹ **`δ* ≈ 0,025–0,030` está atado a una constante EXTERNA dura, no a bookkeeping.** ⚠ Y §0.16 de `teorema_RAM` parametriza por la constante **diagonal**, que juega al revés: hay que rehacer la robustez **conjunta**.
-- **El orden sigue: primero la CONJUNTA (boost vs cake).** Invirtiendo la vara
-  (`c = ½/log₂Σ^{1/k}`, controles ✓), la cancelación medida soporta `δ = 0,097` **en el
-  peor host duro** y `0,170` en el mejor, contra el `δ* = 0,0249` que el sistema entrega:
-  **le sobra un factor 3,9–6,8× en `δ`**. ⟹ **(TD) no es la restricción activa; lo es la
-  conjunta**, y es el único número que ata que NO está trabado (`kswaps_B2_A1A2` §4,
-  cuantificado el 12/08).
+- **★ La conjunta `(w,t)` quedó HECHA (12/08) y CONFIRMA `δ* = 0,0249–0,0302`**, con
+  `s = ½` derivado como peor caso (peso binomial máximo y nivel de cake mínimo pican
+  juntos). Nunca se había implementado. ⚠ Muere la ruta "subir `ℓ/y`".
+- **★★★ TODA (RAM) CUELGA DE UNA SOLA COTA DE RAMSEY OFF-DIAGONAL:
+  `R(k, 3,6k) ≤ 9,304^k`** (13/08). El binding queda clavado en el borde de la zona libre
+  (`p = 0,6125`) y ahí el `λ` que ata la región `ℛ` es **3,60** — no la diagonal. Palanca
+  real `dδ*/dK = 0,66` (el `7,4` que reporté primero era artefacto de la rampa; dos
+  mediciones independientes la cruzan). Traducido: `δ* = 0,03` pide `R(k,3,6k) ≤ 8,70^k`;
+  `δ* = 0,05` pide `6,35^k`. Erdős–Szekeres da 11,12 y todo CGMS/GNNW la bajó a 9,30
+  (−16 %). ⟹ **`δ* ≈ 0,025–0,030` está atado a una constante EXTERNA dura, no a
+  bookkeeping**, y la conjunta queda **cerrada sin margen**.
+- **★★ Robustez conjunta HECHA (13/08): break-even `B = 3,6719`.** `teorema_RAM` §0.16
+  parametrizaba sólo por la constante **diagonal** y con `δ*` **fijo**; las dos salen de la
+  misma `G` de GNNW y juegan al revés. Medido: el piso sube **1,7× más rápido** que `δ*`
+  ⟹ hay carrera **incluso dentro** del interfaz de books, y la perdemos — pero el
+  break-even se corre de `3,698` a **`3,6719`** (margen **3,4 %**, no 2,7 %). §0.16
+  reescrita.
+- **La cancelación tiene 3,9–6,8× de holgura en `δ`, y es INCOBRABLE.** Invirtiendo la
+  vara (`c = ½/log₂Σ^{1/k}`, controles ✓), lo medido soporta `δ = 0,097` en el **peor**
+  host duro y `0,170` en el mejor, contra el `δ* = 0,0249` que el sistema entrega. ⟹ **(TD)
+  no es la restricción activa.** ⚠ Pero **tampoco lo es la conjunta en el sentido de
+  "destrabale"**: el 13/08 quedó cerrada sin margen y el cuello pasó a ser externo
+  (`R(k,3,6k)`). Lo que esta holgura dice es que **la condición numérica de (TD) es cómoda;
+  lo que falta en (TD) es estructural** (§3: acotar `b`, y escribir (TD-η) con constante).
 - **Línea `k`-swaps: viva, prioridad BAJA.** `c*_k < c_k → ∞` derivado (clausura acotada
   por disponibilidad), `k/log₂3` refutado, Lema P no transfiere a `k ≥ 2`, falsificador C2
   **sin activar**. Cae por el **hueco de `log m`** en la única rama estructural disponible
@@ -480,7 +497,8 @@ En diez líneas:
   (ii) conectividad de 2-swaps entre clases de tipo (**herramienta existente**) ⟹ la
   negación fuerza XOR-módulo lineal (sesgo `t ≈ 0.89` vs `t_boost ≤ 0.11`, margen 8×).
 - **Ventana**: `δ* = 0.0249–0.0302` sobre la vara GNNW `0.0193`; `q = ½` es **peor caso
-  probado**; break-even paramétrico `B ≈ 3.70–3.745` contra `3.8`.
+  probado**; break-even paramétrico `B ≈ 3.70–3.745` contra `3.8` *(⚠ superado: el
+  break-even CONJUNTO medido el 13/08 es `B = 3,6719` — ver §4undecies)*.
 - **La cuatricotomía de host COLAPSA**: WLOG `q ≥ ½` (Lema COMP) deja vacías las tres
   ramas ralas; rango operativo `q ∈ [0.500, 0.544]`.
 - **Rutas muertas registradas hoy**: I2/I3 gemelos generalizados; CV de `molienda_TD`;

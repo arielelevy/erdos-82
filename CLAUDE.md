@@ -39,17 +39,20 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 - **Línea `k`-swaps**: viva pero de **prioridad baja**. `c*_k < c_k → ∞` derivado (clausura
   acotada por disponibilidad), falsificador C2 **sin activar**; cae por el **hueco de
   `log m`** en la única rama estructural disponible a escala `ω(log m)` (`kswaps_B2_A1A2`).
-- **★ El margen que nadie está usando** (`kswaps_B2_A1A2` §4). La vara es
-  `Σ^{1/k} ≤ 2^{1−δ/c}` con `δ = c−½`, o sea `c = ½/log₂Σ^{1/k}`. Con lo **medido**:
-
-  | `Σ^{1/k}` | `δ` que soporta | vs `δ* = 0,0249` | vs vara GNNW 0,0192 |
-  |---|---|---|---|
-  | 1,787 (**peor** host duro) | 0,097 | **3,9×** | 5,1× |
-  | 1,678 (mejor host) | 0,170 | 6,8× | 8,8× |
-  | 1,846 (control elevado) | 0,065 | 2,6× | 3,4× |
-
-  **La cancelación no es la restricción activa: le sobra un factor 4–8× en `δ`.**
-  El que ata no es (TD) ni la clausura: **es la conjunta (boost vs cake)**.
+- **★★★ `δ*` está atado a UNA cota de Ramsey off-diagonal** (2026-08-13). El binding queda
+  clavado en el borde de la zona libre (`p = 0,6125`) y ahí el `λ` que ata la región `ℛ` es
+  **3,60** ⟹ todo cuelga de **`R(k, 3,6k) ≤ 9,304^k`** (Erdős–Szekeres 11,12, mejorado
+  −16 % por CGMS/GNNW). Palanca `dδ*/dK = 0,66`; `δ* = 0,05` pediría `6,35^k`, otro −32 %.
+  ⟹ **la conjunta está CERRADA sin margen; el cuello es externo, no bookkeeping.**
+- **La cancelación tiene 3,9–6,8× de holgura en `δ` y es INCOBRABLE** (`c = ½/log₂Σ^{1/k}`
+  invertido; peor host duro `Σ^{1/k}=1,787 ⟹ δ = 0,097` contra `δ* = 0,0249`). Lo que eso
+  dice: **la condición numérica de (TD) es cómoda; lo que falta en (TD) es estructural.**
+- **Robustez: break-even `B = 3,6719`** (conjunto, no `3,70–3,745`). El piso sube **1,7×
+  más rápido** que `δ*` ⟹ hay carrera incluso dentro del interfaz de books. Margen sobre el
+  estado del arte: **3,4 %**; el salto CGMS→GNNW fue 4,8 %. **El teorema tiene vida útil.**
+- **(TD) es UN ítem, no dos** (§3 al 10/08): (a) acotar `b` = fracción de clases de tipo
+  χ-monocromáticas (su negación ⟹ XOR-módulo lineal ⟹ boost, margen 8×); (b) escribir
+  (TD-η) con constante. **Y el manuscrito subió de prioridad** (§7).
 - Grilla: **104/108 certificados** (faltan 4, todos `m=48`).
 
 ## Reglas de trabajo

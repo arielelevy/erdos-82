@@ -434,7 +434,56 @@ fija la constante `√(2e)`. Teoremas A y B quedan como están.
 
 ---
 
-## 4undecies. ★★ ESTADO VIGENTE — 2026-08-12 (lo de abajo es histórico)
+## 4duodecies. ★★★ ESTADO VIGENTE — 2026-08-13 (lo de abajo pasa a histórico)
+
+**El documento que manda sigue siendo
+[`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md).** Lo de §4undecies
+vale entero salvo los dos puntos corregidos abajo. Lo que cambió hoy:
+
+- **★★★ (TD): LA MEDICIÓN QUE DECIDÍA ESTÁ HECHA, y cae del lado Krawtchouk.**
+  `Σ^{1/k}` completa (todos los `w`) **sobre la curva**, subiendo presupuesto hasta que
+  **no queda ninguna plantilla sin resolver**:
+  ```
+  k            4        5        6      vara 1,947 · trivial 2 · piso firmado 1,41
+  Σ^(1/k)    1,6878   1,6140   1,6549   pendiente en k = −0,016
+  S4            —      1,200    1,208   vara 1,377
+  ```
+  Conservador y puntual **coinciden** en las tres ⟹ no queda relleno conservador que
+  interpretar. Criterio prefijado: `Λ_w ≍ (C/k)² ∀w ⟹ → 2` y **(TD) muere**; Krawtchouk
+  `⟹ → 1,41` y **cierra**. Control S6 (`twin`, mismo `k`) = **1,9054**, pegado a la vara
+  ⟹ margen **0,29** sobre el 0,10 exigido. **Etiqueta: Medido, no Probado.**
+  `port_sigma_julia_2026-08-13` §8.
+- **★★ Lo habilitó el port a Julia**, aceptado **13/13 celdas con tolerancia 0** — no ±0,01
+  estadístico — porque se replicó el **MT19937 de CPython** (`pyrandom.jl`) y el stream de
+  sorteos es idéntico. 44–124× sobre Python.
+- **★★ Ψ-q RESUELTO EXACTO en el host puro** (`Psiq_resuelto_2026-08-13.md`). En `G(m,½)`
+  los grados internos de un `S` de tamaño `y` dependen **sólo de las `C(y,2)` monedas de
+  adentro** ⟹ `Ψ_q` **no depende de `m`** y sale exacto por caracteres:
+  `r₃ → 1` a **seis decimales desde `y = 13`**, `r₅ → 1`, y `r₄ → 2` **exacto** (la paridad
+  del handshake, constante conocida). **La falla del 2026-08-08 era `y = 6` y nada más**:
+  ahí el valor verdadero es **1,5907**, contra una banda puesta en `[0,85, 1,15]`.
+  ⚠ Y el test que se diseñó esa misma mañana (convergencia en `m`) medía **la variable
+  equivocada**: `r_q` es constante en `m`. Falta la versión con host bajo el perfil.
+- **★ Grilla 105/108** — cayó `idx 95`. Autopsia: los 4 puntos estuvieron **22,5 h cada uno
+  sin decidir** por correr **en paralelo** (1,8 threads efectivos) y con `--ilp-time` en
+  `1e8`, o sea **sin tope por consulta** ⟹ los cuatro adentro de la **primera** consulta
+  dura. **Concentrando** un punto con 10 workers + `lb0 = F_previo` + paridad exacta:
+  **69 min**. Sólo **5 de 32** consultas son duras (`d ∈ [8,13]`); 21 salen en 0,0 s.
+- **Chuffed para la repesca: IDEA CERRADA, negativa.** Su 1,47× en UNSAT (medido a
+  `m=32,36`) **no sobrevive a que CP-SAT paralelice**: seis consultas seguidas indecisas a
+  120 s, y `d=10` sin cerrar en 53 min cuando CP-SAT-10 la probó en 26. Sirvió de
+  **reconocimiento** —mapeó la franja dura exacta— y nada más.
+
+### Correcciones a §4undecies
+
+- ⚠ El bullet **"REFUTADO — `TD_lambda_deriva` §5"** queda **explicado, no vigente**:
+  `TD_leyk` (11/08 18:50, posterior) muestra que **`ϱ_typ → 1` es la firma de *cualquier*
+  ley `1/k`** ⟹ la deriva `+0,034…+0,055/k` **no discrimina nada**, y por eso el observable
+  decisivo pasó a `Σ^{1/k}`. Los datos de `E[s²]` siguen valiendo; la lectura no.
+- ⚠ "**104/108** (en repesca al 2026-08-12)" ⟹ **105/108**, y 96/98/99 corriendo con la
+  receta concentrada.
+
+## 4undecies. ★★ ESTADO — 2026-08-12 (superado en el orden por 4duodecies)
 
 **El documento que manda sigue siendo
 [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md), §0 actualizado hoy.**

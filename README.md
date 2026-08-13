@@ -29,27 +29,48 @@ Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de est
 > | 📄 | **Teorema A: `f(n) ≤ (√(2e)+o(1))·√n = 2.3316·√n`** — mejora la cota superior de Dyson–McKay (4.257; 2.424 en su v2) | ✅ **publicado**: [arXiv:2608.08169](https://arxiv.org/abs/2608.08169) (anunciado 2026-08-10), endorsement de McKay, anunciado en el foro |
 > | 🎯 | **`F(G)` es UNA ecuación**: `G[S]` regular ⟺ `‖S‖·Σdeg² − (Σdeg)² = 0` — Cauchy–Schwarz apretado ⟹ `F` = mayor submatriz principal con `𝟙` de autovector | ✅ **probado** + 53.580 subconjuntos, 0 fallas |
 > | 🧩 | **`F = M_{q*}` es identidad, no cota** — reformula #82 en lenguaje modular | ✅ **probado** + 34.584 grafos, 0 fallas |
-> | 🏗️ | **Arquitectura (RAM)**: dicotomía completa para `f ≥ (½+δ)log₂n` con **mecanismo no-Ramsey**, `δ* = 0.0249–0.0302` sobre la vara GNNW `0.0193` | 🟠 **arquitectura cerrada, pero el margen de (TD) NO está establecido** (2026-08-11): `E[s²] = Λ₁` no decae con `k` sobre la curva operativa — ver abajo |
+> | 🏗️ | **Arquitectura (RAM)**: dicotomía completa para `f ≥ (½+δ)log₂n` con **mecanismo no-Ramsey**, `δ* = 0.0249–0.0302` sobre la vara GNNW `0.0193` | 🟡 **arquitectura cerrada; `δ*` cuelga de UNA cota de Ramsey off-diagonal** (2026-08-13: `R(k, 3.6k) ≤ 9.304^k`, palanca `dδ*/dK = 0.66` ⟹ cuello **externo**). (TD): **`Σ^{1/k}` medida sobre la curva y totalmente resuelta** (2026-08-13) — ver abajo |
 > | 🔓 | **El umbral de movimientos es MÓVIL**: `c_k = k/log₂(1/p_k) → ∞`. La barrera «no hay constructivo arriba de `log₂m`» es del **movimiento**, no del problema — `k = ω(1)` ⟹ #82 | ✅ ley medida **45/45**, criterio prefijado |
 > | 🧰 | **10 técnicas exportables** con ancestro clásico (§15.4quater) — la mejor: *cocientes en vez de absolutos* = pro-concentración por switching, donde la literatura sólo tiene la dirección contraria; las tres últimas son de 2026-08-10 (TD-MOD, G1-q, ancla de orden 2) | ✅ inventariadas |
-> | 🔬 | **Máquina de medición**: `F` exacto **certificado** (CP-SAT, infactibilidad probada), grilla de minimizadores | ✅ **104/108 certificados** (faltan 4, todos `m=48`; corriendo en paralelo por sidecar) |
+> | 🔬 | **Máquina de medición**: `F` exacto **certificado** (CP-SAT, infactibilidad probada), grilla de minimizadores | 🟡 **105/108 certificados** (2026-08-13: cayó `idx 95`). Los 4 pendientes estuvieron **22,5 h cada uno sin decidir** por correr **en paralelo** (1,8 threads efectivos) y **sin tope por consulta**; **concentrando** un punto con 10 workers se certificó en **69 min**. Sólo 5 de las 32 consultas son duras (`d ∈ [8,13]`); 21 salen en 0,0 s |
 >
 > **Estado autoritativo**: [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md).
-> **(RAM) no está probada.** ⚠ Y el **2026-08-11** se midió por primera vez (TD) **en su
-> régimen**: `E[s²]`, la cantidad que P1 mide, **es `Λ₁`** — la que cierra (TD),
-> `Σ^{1/k} ≈ 1 + ϱ_typ` — y se midió **sobre la curva operativa** `k = c·log₂m − 3` con
-> `m = 2^12…2^20` (muestreo + host perezoso por hash; medias cruzadas confirman señal, no
-> ruido, ratio 1.00). Resultado en dos partes: **(TD) se cumple con margen 8–30× en todos
-> los `k` medibles** (`E[s²] = 0.094 → 0.017` contra vara `0.804 → 0.520`, `k = 3…7`), pero
-> `E[s²]` **no decae exponencialmente** y `ϱ_typ` sube `+0.046/k` (`0.554 → 0.712`) contra
-> la vara `0.947`: si la planitud persiste, el cruce cae en `k ≈ 35`, o sea `m ≈ 2^73`.
-> ⟹ **el «margen 4–6×» que este README citaba era una foto a `k = 5–8`**, y el margen
-> asintótico sigue sin establecerse. Detalle:
-> [`documentos/TD_lambda_deriva_2026-08-11.md`](documentos/TD_lambda_deriva_2026-08-11.md).
+> **(RAM) no está probada.**
+>
+> ⚠ **2026-08-13 — (TD) medida y resuelta sobre la curva.** El port a Julia del medidor
+> (`sigma_core.jl` + `sigma_celda.jl`, MT19937 de CPython replicado ⟹ aceptación **13/13
+> celdas con tolerancia 0**, 44–124× más rápido) permitió subir el presupuesto hasta que
+> **no queda ninguna plantilla sin resolver**, que es lo que Python nunca pudo:
+> ```
+> gnp, curva k = c·log₂m − 3, celdas con noresu = {} :
+>    k            4        5        6        vara 1,947 · trivial 2 · piso firmado 1,41
+>    Σ^(1/k)    1,6878   1,6140   1,6549    pendiente en k = −0,016
+>    S4            —      1,200    1,208    vara 1,377
+> control S6 (twin, mismo k):  1,9054 — pegado a la vara ⟹ margen 0,29 sobre el 0,10 exigido
+> ```
+> Conservador y puntual **coinciden** en las tres (no queda relleno conservador). El
+> criterio prefijado era binario: `Λ_w ≍ (C/k)² ∀w ⟹ Σ^{1/k} → 2` y **(TD) muere**; perfil
+> Krawtchouk `⟹ → 1,41` y **cierra**. Lo medido es 1,61–1,69 sin tendencia a subir: **el
+> lado Krawtchouk**. Etiqueta **Medido**, no Probado.
+> Detalle: [`documentos/port_sigma_julia_2026-08-13.md`](documentos/port_sigma_julia_2026-08-13.md) §8.
+>
+> ⚠ **La alarma de deriva de `ϱ_typ` queda explicada, no pendiente.** `TD_leyk` (11/08
+> 18:50, posterior a `TD_lambda_deriva`) muestra que **`ϱ_typ → 1` es la firma de
+> *cualquier* ley `1/k`** ⟹ la subida `+0.046/k` no discrimina nada, y por eso el
+> observable decisivo pasó a ser `Σ^{1/k}`. Los datos de `E[s²]` siguen siendo válidos; lo
+> que se corrige es su lectura.
+>
+> ⚠ **2026-08-13 — Ψ-q resuelto exacto en el host puro.** En `G(m,½)` los grados internos
+> de un `S` de tamaño `y` dependen **sólo de las `C(y,2)` monedas de adentro** ⟹ `Ψ_q`
+> **no depende de `m`**, y sale exacto por caracteres: `r₃ → 1` con seis decimales desde
+> `y = 13`, `r₅ → 1`, y `r₄ → 2` **exactamente** (la paridad del handshake, constante
+> conocida, no falta de equidistribución). **La falla del 2026-08-08 era `y = 6` y nada
+> más**: ahí el valor verdadero es **1,5907**, contra una banda puesta en `[0,85, 1,15]`.
+> Detalle: [`documentos/Psiq_resuelto_2026-08-13.md`](documentos/Psiq_resuelto_2026-08-13.md).
 
 ---
 
-**La línea de flotación** (al 2026-08-11) — todo lo de arriba **no** está demostrado;
+**La línea de flotación** (al 2026-08-13) — todo lo de arriba **no** está demostrado;
 todo lo de abajo sí (o está medido con criterio prefijado):
 
 ```
@@ -60,31 +81,44 @@ todo lo de abajo sí (o está medido con criterio prefijado):
         T1-débil (F ≥ ω(log) en spread ≤ 1)               ABIERTO (M2-min es su caso base)
 
         (RAM) f ≥ (½+δ)log₂n — faltan DOS enunciados:
-          · P1-frac ⟹ E[s²], y E[s²] = Λ₁               ⚠ 2026-08-11: E[s²] no es una
-                                                          reducción codiciosa de P1 — ES la
-                                                          cantidad que cierra (TD)
-                                                          (Σ^{1/k} ≈ 1 + ϱ_typ, control de
-                                                          consistencia ✓). Medida SOBRE la
-                                                          curva operativa k = c·log₂m − 3,
-                                                          m = 2^12…2^20 (muestreo + host
-                                                          perezoso por hash; medias cruzadas
-                                                          ⟹ señal real, ratio 1.00):
-                                                            E[s²] 0.094 0.032 0.029 0.032 0.017
-                                                            vara  0.804 0.721 0.647 0.580 0.520
-                                                            ϱ_typ 0.554 0.564 0.641 0.709 0.712
-                                                          ⟹ CUMPLE con margen 8–30× en todo
-                                                          k medible, pero E[s²] NO decae
-                                                          exponencialmente y ϱ_typ sube
-                                                          +0.046/k contra la vara 0.947:
-                                                          si la planitud persiste el cruce
-                                                          cae en k ≈ 35 (m ≈ 2^73). El
-                                                          «margen 5×» que figuraba acá era la
-                                                          vara floja de k = 5. Toca el
-                                                          eslabón 1 de (TD): casi-regularidad
-                                                          interna ⊥ paridad
+          · P1-frac ⟹ E[s²], y E[s²] = Λ₁               ⚠⚠ 2026-08-13: la medición que
+                                                          decidía ESTÁ HECHA. Σ^{1/k}
+                                                          completa (todos los w) sobre la
+                                                          curva k = c·log₂m − 3, subiendo
+                                                          presupuesto hasta noresu = {}:
+                                                            k          4      5      6
+                                                            Σ^(1/k) 1.6878 1.6140 1.6549
+                                                            S4         —    1.200  1.208
+                                                          vara 1.947 (S4: 1.377); trivial 2;
+                                                          piso firmado 1.41. Pendiente en k
+                                                          = −0.016. Conservador = puntual en
+                                                          las tres ⟹ NO queda relleno.
+                                                          Criterio prefijado: Λ_w ≍ (C/k)²
+                                                          ⟹ → 2 y (TD) MUERE; Krawtchouk
+                                                          ⟹ → 1.41 y CIERRA. Medido: el
+                                                          lado Krawtchouk. S6 (twin, mismo
+                                                          k) = 1.9054 ⟹ margen 0.29 sobre
+                                                          el 0.10 exigido. MEDIDO, no
+                                                          probado.
+                                                          ⚠ La deriva de ϱ_typ (+0.046/k)
+                                                          NO está pendiente: TD_leyk muestra
+                                                          que ϱ_typ → 1 es la firma de
+                                                          CUALQUIER ley 1/k ⟹ no discrimina.
+                                                          Los datos valen; la lectura no.
           · (EB-cond)  Plancherel conjunto en el árbol    el Lema EB-L² está probado para
                                                           host fijo; la recursión lo aplica
                                                           a poblaciones condicionadas
+                                                          ⚠ 2026-08-13: Ψ-q, en el que se
+                                                          reducía el resto de (TD), quedó
+                                                          RESUELTO EXACTO en el host puro:
+                                                          Ψ_q no depende de m (los grados
+                                                          internos de S son los de G(y,½)),
+                                                          r₃ → 1 a 6 decimales desde y = 13,
+                                                          r₅ → 1, r₄ → 2 exacto (paridad del
+                                                          handshake). La falla del 08 era
+                                                          y = 6: ahí el valor VERDADERO es
+                                                          1.5907, no ≈1. Falta la versión
+                                                          con host bajo el perfil.
 ════════════════════ LO DEMOSTRADO LLEGA HASTA ACÁ ════════════════════════════
         Dicotomía perfil ↔ boost, incondicional           δ* = 0.0249 (γ=.01) / 0.0302
                                                           (γ=.005) > vara GNNW 0.0193;

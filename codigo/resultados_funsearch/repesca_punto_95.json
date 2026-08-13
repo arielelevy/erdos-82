@@ -1,0 +1,12 @@
+{
+ "idx": 95,
+ "m": 48,
+ "h": 0.05,
+ "muestra": 2,
+ "F": 18,
+ "certificado": true,
+ "grado_testigo": 0,
+ "segundos_extra": 4140.9,
+ "F_previo": 18,
+ "modo": "concentrada"
+}

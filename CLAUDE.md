@@ -9,6 +9,9 @@
 > - **`MAPA.md`** — mapa de decisión: logrado / vigente / cerrado / retomable.
 > - **`documentos/consolidacion_RAM_2026-08-08.md`** — la cadena (RAM) completa con
 >   cuantificadores. Pruebas en detalle: `sintesis_RAM_2026-08-08.md`.
+> - **(TD) medida**: `port_sigma_julia_2026-08-13.md` §8 (el port, la aceptación 13/13 y
+>   `Σ^{1/k}` resuelta). **Ψ-q**: `Psiq_resuelto_2026-08-13.md` (exacto; corrige
+>   `Psiq_test_2026-08-13.md`, que medía la variable equivocada).
 > - **Línea `k`-swaps**: `kswaps_plan_2026-08-11.md` (plan y criterios prefijados) →
 >   `kswaps_B1_clausura`, `kswaps_B2_A1A2`, `kswaps_julia_2026-08-11.md` (medición).
 > - Paper: **enviado a arXiv el 2026-08-08** (`submit/7926821`; endorsement de McKay).
@@ -44,18 +47,28 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   **3,60** ⟹ todo cuelga de **`R(k, 3,6k) ≤ 9,304^k`** (Erdős–Szekeres 11,12, mejorado
   −16 % por CGMS/GNNW). Palanca `dδ*/dK = 0,66`; `δ* = 0,05` pediría `6,35^k`, otro −32 %.
   ⟹ **la conjunta está CERRADA sin margen; el cuello es externo, no bookkeeping.**
-- **★★ (TD): lo que queda es UNA medición que decide vida o muerte** (`TD_leyk`, 11/08
-  18:50, el doc más nuevo — explica la alarma de deriva de `TD_lambda_deriva`: `ϱ_typ → 1`
-  es la firma de cualquier ley `1/k`). `Σ^{1/k}` está entre **1,41** (firmado) y **2**
-  (trivial), vara **1,947**, y lo medido (1,678–1,787) es **fuera de la curva** (`m ≤ 40`):
-  `Λ_w ≍ (C/k)² ∀w ⟹ → 2` **(TD) muere**; perfil Krawtchouk `⟹ → 1,41` **cierra**.
-  ⟹ **medir `Σ^{1/k}` completa (todos los `w`) sobre la curva operativa con host perezoso**,
-  más RMS/media plantilla por plantilla. Declarada **barata**, nunca hecha sobre la curva.
+- **★★★ (TD): la medición que decidía ESTÁ HECHA (2026-08-13) y cae del lado Krawtchouk.**
+  `Σ^{1/k}` completa sobre la curva, subiendo presupuesto hasta `noresu = {}`:
+  `k=4,5,6 → 1,6878 / 1,6140 / 1,6549` (vara 1,947; trivial 2; piso firmado 1,41),
+  pendiente **−0,016**, `S4 = 1,20` contra 1,377. Conservador **=** puntual ⟹ sin relleno.
+  Control S6 (`twin`) **1,9054** ⟹ margen 0,29 sobre el 0,10 exigido. **Medido, no Probado.**
+  ⚠ La deriva de `ϱ_typ` **no** está pendiente: `TD_leyk` muestra que `ϱ_typ → 1` es la
+  firma de *cualquier* ley `1/k`. `port_sigma_julia_2026-08-13` §8.
+- **★★ Ψ-q resuelto exacto en el host puro** (`Psiq_resuelto_2026-08-13`): en `G(m,½)` los
+  grados internos de `S` son los de `G(y,½)` ⟹ `Ψ_q` **no depende de `m`**; por caracteres,
+  `r₃ → 1` a 6 decimales desde `y=13`, `r₅ → 1`, `r₄ → 2` exacto (paridad del handshake).
+  **La falla del 08 era `y=6`**: ahí el valor verdadero es **1,5907**, no ≈1. Falta el host
+  bajo el perfil.
 - **Robustez: break-even `B = 3,6719`** (conjunto, no `3,70–3,745`). El piso sube **1,7×
   más rápido** que `δ*` ⟹ hay carrera incluso dentro del interfaz de books. Margen sobre el
   estado del arte: **3,4 %**; el salto CGMS→GNNW fue 4,8 %. **El teorema tiene vida útil.**
 - **Manuscrito**: subió de prioridad (§7) — ventana 3,4 %, break-even medido.
-- Grilla: **104/108 certificados** (faltan 4, todos `m=48`).
+- Grilla: **105/108 certificados** (2026-08-13 cayó `idx 95`; 96/98/99 corriendo).
+  ⚠ **Certificar `F` se corre CONCENTRADO, no en paralelo**: los 4 puntos a la vez daban
+  1,8 threads efectivos cada uno y `--ilp-time` en `1e8` (sin tope por consulta) ⟹ 22,5 h
+  adentro de la **primera** consulta dura. Un punto con 10 workers + `lb0 = F_previo` +
+  paridad: **69 min**. Sólo 5 de 32 consultas son duras (`d ∈ [8,13]`).
+  `repesca_concentrada.py`.
 
 ## Reglas de trabajo
 
@@ -96,9 +109,17 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 - El `python3.13` del PATH de Git Bash **no tiene numpy**: usar la ruta completa
   `C:\Users\ArielLevy\AppData\Local\Microsoft\WindowsApps\python3.13.exe`.
 - **Julia**: `C:\Users\ArielLevy\AppData\Local\Programs\Julia-1.12.6\bin\julia.exe`.
-  `medir_kswaps.jl` no necesita paquetes. Es **139×** más rápido que Python en conteo
-  exhaustivo y 700–800× en la dinámica ⟹ habilita enumeración exhaustiva donde Python
-  muestreaba. No perseguir `ORTools.jl` (el wrapper y el JLL mingw están rotos).
+  **No hay paquetes instalados** (`SpecialFunctions` NO está): escribir `lgamma` propio
+  (Lanczos, en `sigma_celda.jl`) o usar binomios exactos en `BigInt`. **139×** en conteo
+  exhaustivo, 700–800× en dinámica, **44–124×** en el medidor de `Σ`. No perseguir
+  `ORTools.jl` (wrapper y JLL mingw rotos).
+- ⚠ **Julia no admite `cond && f()` con `@__FILE__` al top level** ni `x = ...` en soft
+  scope dentro de `for` al top level: envolver en `if ... end` y en funciones.
+- **★ Para validar un port contra Python con tolerancia 0, replicar el RNG** (`pyrandom.jl`:
+  MT19937 de CPython, `seed`/`getrandbits`/`_randbelow`/`sample`, 20/20 validado). Con el
+  stream idéntico, **todos los acumuladores enteros coinciden bit a bit** y la aceptación
+  deja de ser estadística. Alternativa más barata: grabar los sorteos de Python y
+  consumirlos desde Julia (`Replay` en `sigma_core.jl`).
 - **`pkill` no existe** en este Git Bash: usar `Stop-Process -Id <pid> -Force` (PowerShell).
   Y si se usa `pkill -f` en la VM, **poner el patrón entre corchetes** (`certify[_]boot64`) o
   el comando se mata a sí mismo.

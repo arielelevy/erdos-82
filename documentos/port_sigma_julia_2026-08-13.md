@@ -1,0 +1,76 @@
+# Port de `verificar_TD_sigma_curva.py` a Julia — spec y **objetivos de validación celda por celda**
+
+**2026-08-13.** La medición que decide (TD) —`Σ^{1/k}` completa sobre la curva operativa—
+está limitada por cómputo: a `k ≥ 5` quedan **7/8 y 8/8 plantillas sin resolver** en `w=1,2`
+y el modo conservador rellena con el máximo, así que la subida a 1,89 es **artefacto de
+resolución, no señal** (los puntuales quedan planos en 1,62–1,69). El cuello es Python.
+
+## 1. Por qué Julia acá
+
+El loop caliente es `muestrea_J0` + `perfiles_core`: muestreo de `J₀` y conteo de perfiles
+con **operaciones de bits sobre máscaras**. Es el mismo perfil que `medir_kswaps.jl`, donde
+Julia rindió **139×** en conteo exhaustivo y **799×** en dinámica. A `k=6` la celda tardó
+**7.913 s con 15,3 M draws** y aun así no resolvió: con 100× el presupuesto entra en
+minutos y `w=1,2` se resuelven.
+
+⚠ Criterio del proyecto (`CLAUDE.md`): Julia paga donde hay loops escalares sobre máscaras,
+**no** en grillas numéricas densas (ahí numpy ya llega a velocidad C). Éste es el primer
+caso.
+
+## 2. REGLA DE ACEPTACIÓN — celda por celda, antes de leer ningún número nuevo
+
+El port **no se usa** hasta reproducir, con el **mismo modo `rapido` y las mismas semillas**
+(`seed = 4000 + log₂m`), estas celdas ya medidas. Tolerancia: `Σ^{1/k}` y `pt` a **±0,01**;
+`A = 2^{1−L/k}` y `Λ₁` a **±0,002** (son deterministas dado el muestreo); `S4` a **±0,02**.
+
+### gnp (`sigma_curva_gnp.log`)
+
+| `m` | `k` | `npl` | `Σ^{1/k}` | `pt` | `A` | `S4` | `Λ₁` | sin resolver |
+|---|---|---|---|---|---|---|---|---|
+| 2¹² | 3 | 12 | 1,6357 | 1,626 | 1,267 | 1,291 | 0,0255 | `w1: 4/12` |
+| 2¹⁴ | 4 | 10 | 1,6878 | 1,689 | 1,310 | 1,288 | 0,0438 | — |
+| 2¹⁶ | 5 | 8 | 1,8883 | 1,621 | 1,343 | 1,406 | 0,0180 | `w1: 7/8, w2: 8/8` |
+| 2¹⁸ | 6 | 8 | 1,8448 | 1,665 | 1,375 | 1,341 | 0,0201 | `w1: 7/8, w2: 8/8, w3: 1/8` |
+
+`Λ_w` a `k=3`: `0.26 0.03 0.59 1.00` — reproducir el vector completo.
+
+### twin (control; **totalmente resuelto**, por eso es el mejor test)
+
+| `m` | `k` | `Σ^{1/k}` | `pt` | `A` | `S4` | `Λ₁` | sin resolver |
+|---|---|---|---|---|---|---|---|
+| 2¹² | 3 | 1,8731 | 1,874 | 1,195 | 1,568 | 0,4719 | **ninguna** |
+| 2¹⁴ | 4 | 1,9157 | 1,915 | 1,311 | 1,461 | 0,4058 | **ninguna** |
+| 2¹⁶ | 5 | 1,9177 | 1,918 | 1,432 | 1,339 | 0,3035 | **ninguna** |
+
+> **Empezar por twin.** Es el único host con 0 plantillas sin resolver en las tres celdas,
+> así que `Σ^{1/k}` y `pt` coinciden (1,873/1,874) y no hay modo conservador que enmascare
+> una diferencia. Si el port no clava twin, está mal y no hay que mirar gnp.
+
+### spread
+
+| `m` | `k` | `Σ^{1/k}` | `pt` | `S4` | sin resolver |
+|---|---|---|---|---|---|
+| 2¹² | 3 | 1,8779 | 1,655 | 1,471 | `w1: 6/12` |
+| 2¹⁴ | 4 | 1,7200 | 1,709 | 1,301 | `w1: 1/10` |
+| 2¹⁶ | 5 | 1,8926 | 1,615 | 1,381 | `w1: 7/8, w2: 8/8` |
+| 2¹⁸ | 6 | 1,8502 | 1,675 | 1,348 | `w1: 8/8, w2: 6/8, …` |
+
+## 3. Además de los números: los controles internos
+
+El script trae `G0` (núcleo), `G1` (`Λ ≤ 1`), `G2` (Krawtchouk), `G3` (vs `TD_curva2`) con
+**tolerancia 0** en las identidades. El port debe pasarlos **con los mismos conteos de
+fallas** que el Python (hoy: 0). No alcanza con que `Σ^{1/k}` coincida.
+
+## 4. Qué NO hay que portar
+
+Todo el análisis posterior (S1–S7, tendencias, jackknife, tabla final) puede quedarse en
+Python leyendo un JSON que emita Julia. **Sólo el muestreo y el conteo de perfiles** son el
+cuello. Eso reduce el port a `perfiles_core`, `muestrea_J0`, `estima_x` y `analiza_plantilla`
+— unas 200 de las 842 líneas.
+
+## 5. Estado al abrir esta nota
+
+Corriendo con el Python validado: `gnp --vm --celda=16` (`k=5`, el que decide), presupuesto
+33× el de `rapido` (`nJ0` 12→40, `ncomp` 80→300, `npl` 8→16). Log:
+`resultados_funsearch/sigma_vm_gnp_k5.log`. Si esa celda resuelve `w=1,2`, decide sin port;
+si no, el port es el camino.

@@ -40,10 +40,11 @@ surely, so that $\sqrt{2e}$ is the optimal constant obtainable from the family, 
 prove the corresponding statement at exponent level --- $F(G)\ge n^{1/2-\epsilon}$ ---
 conditionally on two explicitly stated hypotheses: a local limit lower bound for
 inhomogeneous degree sequences, and a correlation estimate at sublinear overlaps. The
-complementary overlap range, including full overlap, is handled unconditionally. We
-further record the exact-curvature first-moment computation that independently identifies
-the constant $\sqrt{2e}$, including a uniform trace bound on its determinant correction,
-and certified exact computations at orders up to $56$ consistent with the predicted
+complementary overlap range, including full overlap, requires no correlation hypothesis.
+We further record the exact-curvature first-moment computation that independently
+identifies the constant $\sqrt{2e}$, including a uniform trace bound on its determinant
+correction, and certified exact computations at orders up to $48$ consistent with the
+predicted
 crossover $F\asymp\min(n^{2/3},\sqrt{n/L})$. This version supersedes v1, whose main claims
 were incorrectly stated as theorems; see the note at the end of Section~\ref{sec:intro}.
 \end{abstract}
@@ -60,7 +61,7 @@ Staton \cite{Erdos93,FMRS95} asks whether
 \[
   f(n)/\log n\longrightarrow\infty .
 \]
-On the lower-bound side, the constant $\frac12$ stood for ninety years until the
+On the lower-bound side, the constant $\frac12$ stood for almost ninety years until the
 exponential improvement $R(k,k)\le(4-\eta)^k$ of Campos, Griffiths, Morris and
 Sahasrabudhe \cite{CGMS23}, sharpened to $R(k,k)\le3.8^{\,k+o(k)}$ by Gupta, Ndiaye, Norin
 and Wei \cite{GNNW24}, which yields $f(n)\ge(0.519\ldots)\log_2 n$; the growth remains
@@ -75,8 +76,9 @@ that every graph of order $N$ has a regular induced subgraph of order at least $
 $N_{\ge k}\ge\bigl(\tfrac1{2e}-o(1)\bigr)k^2$.
 \end{theorem}
 
-The constructions behind all of these improvements can be cast, after suitable
-reparametrization, in the following framework.
+The constructions behind all of these improvements are type-based; those of \cite{AKS08}
+and the uniform model of \cite{DM26} fit the following framework after reparametrization,
+as does the truncated logistic variant of \cite{DM26}.
 
 \begin{definition}[Type-based model $\mathcal G(n,W)$]\label{def:model}
 Let $W:[0,1]^2\to[p_0,1-p_0]$ be symmetric and Lipschitz, $0<p_0<1/2$, and let $L$ denote
@@ -125,9 +127,10 @@ $y=\lceil n^{1/2-\epsilon}\rceil$. Then a.a.s.\ $F(G)\ge n^{1/2-\epsilon}$.
 The point of Theorem~\ref{thm:cond} is the exact division of labour it certifies: given a
 local limit input of the same nature as the enumeration results that power the
 upper-bound side, the entire second-moment argument reduces to a correlation estimate at
-\emph{sublinear} overlaps, because we prove the complementary range --- including full
-overlap, where no uniform correlation estimate can hold --- unconditionally
-(Lemma~\ref{lem:bigoverlap}).
+\emph{sublinear} overlaps: the complementary range --- including full overlap, where no
+uniform correlation estimate can hold --- needs no correlation input at all
+(Lemma~\ref{lem:bigoverlap} is unconditional; only the local limit hypothesis enters that
+range, through the normalisation of the weights).
 
 \subsection*{What this paper contains}
 \begin{enumerate}
@@ -147,7 +150,7 @@ conditional first moment (Proposition~\ref{prop:first}), the unconditional large
 estimate via anticoncentration (Lemma~\ref{lem:bigoverlap}), and the proof of
 Theorem~\ref{thm:cond} by a \emph{weighted} second moment, which also removes the
 weighting gap of the v1 argument.
-\item Certified exact computations at orders up to $56$ consistent with the predicted
+\item Certified exact computations at orders up to $48$ consistent with the predicted
 crossover $F\asymp\min(n^{2/3},\sqrt{n/L})$ (Section~\ref{sec:num}), presented as
 illustration, not validation.
 \end{enumerate}
@@ -199,7 +202,8 @@ $H\in\HH(k,d)$,
 \end{equation}
 
 \begin{lemma}[Pairwise form]\label{lem:pairwise}
-Let $g(x):=\log(1+x)-x\le0$ on $(-1,\infty)$. For $H\in\HH(k,d)$ and any types,
+Let $g(x):=\log(1+x)-x\le0$ on $(-1,\infty)$. For $H\in\HH(k,d)$ and any types in
+$[\alpha,1-\alpha]^k$,
 \[
   \PP(G[S]=H\mid a)=\abar^{\,m}(1-\abar)^{K-m}
   \exp\Bigl(\sum_{ij\in E(H)}g\bigl(\tfrac{w_{ij}}{\abar}\bigr)
@@ -209,10 +213,10 @@ and every summand in the exponent is nonpositive.
 \end{lemma}
 
 \begin{proof}
-Since $H$ is $d$-regular, $\sum_{ij\in E(H)}w_{ij}=\frac d2\sum_iy_i=0$, and hence also
-$\sum_{ij\notin E(H)}w_{ij}=\frac{k-1-d}2\sum_iy_i-\ldots=0$; more directly,
-$\sum_{i<j}w_{ij}=\frac{k-1}2\sum_iy_i=0$. Thus subtracting the linear parts term by term
-changes nothing in \eqref{eq:basic}. Nonpositivity is $\log(1+x)\le x$.
+Since $H$ is $d$-regular, $\sum_{ij\in E(H)}w_{ij}=\frac d2\sum_iy_i=0$; and
+$\sum_{i<j}w_{ij}=\frac{k-1}2\sum_iy_i=0$, so the sum over non-edges vanishes as well.
+Thus subtracting the linear parts term by term changes nothing in \eqref{eq:basic}.
+Nonpositivity is $\log(1+x)\le x$.
 \end{proof}
 
 The linear terms vanish \emph{separately} on edges and on non-edges; this is what allows
@@ -270,7 +274,7 @@ Section~\ref{sec:lower}.
 
 The quadratic form. Summing the quadratic terms of Lemma~\ref{lem:quadgain} over all
 pairs and using $\sum_{ij\in E(H)}w_{ij}^2=\frac14(ds^2+y^{\mathsf T}A_Hy)$ and
-$\sum_{i<j}w_{ij}^2=\frac14(k-2)s^2$ (both identities use $\sum_iy_i=0$),
+$\sum_{i<j}w_{ij}^2=\frac14(k-2)s^2$ (the second identity uses $\sum_iy_i=0$),
 \begin{equation}\label{eq:Q}
   y^{\mathsf T}Q_Hy:=\sum_{ij\in E(H)}\frac{w_{ij}^2}{2\abar^2}
   +\sum_{ij\notin E(H)}\frac{w_{ij}^2}{2(1-\abar)^2},
@@ -336,8 +340,9 @@ range $\lambda\le1/2$: for $2K_{r,r}$ ($\lambda\to1/4$) the true correction tend
 $3\sqrt{3/5}\,e^{2/3}=4.526\ldots$, exceeding the asserted bound $3$. Both counterexamples
 are from the Dyson--McKay critique. The correct statement is
 Proposition~\ref{prop:trace}: the correction is uniformly $e^{O(1)}$ for $\lambda$
-bounded away from $0$, which is all the mechanism needs, but the specific closed form
-claimed in v1 is withdrawn.
+bounded away from $0$ --- which is what the mechanism needs on the bulk densities, the
+rest being removed at the outset by the large-deviation estimate of \cite{DM26} --- but
+the specific closed form claimed in v1 is withdrawn.
 \end{remark}
 
 We now bound the determinant correction correctly. Fix $H\in\HH(k,d)$ with
@@ -350,16 +355,16 @@ let
 so that $\det(Q_H|_{\perp\mathbf1})^{-1/2}=I^{-(k-1)/2}F_{\mathrm{spec}}(H)$.
 
 \begin{lemma}\label{lem:elem}
-Let $-1<x_0\le0$. For all $x\ge x_0$,
-$\;-\log(1+x)\le-x+\dfrac{x^2}{2(1+x_0)^2}$.
+Let $-1<\tau_0\le0$. For all $\tau\ge\tau_0$,
+$\;-\log(1+\tau)\le-\tau+\dfrac{\tau^2}{2(1+\tau_0)^2}$.
 \end{lemma}
 
 \begin{proof}
-Let $g(x):=\frac{x^2}{2(1+x_0)^2}-x+\log(1+x)$; then $g(0)=0$ and
-$g'(x)=\frac{x\,[(1+x)-(1+x_0)^2]}{(1+x_0)^2(1+x)}$. For $x\ge0$ we have
-$1+x\ge1\ge(1+x_0)^2$, so $g'\ge0$; for $x_0\le x<0$ we have
-$1+x\ge1+x_0\ge(1+x_0)^2$, so the bracket is $\ge0$ and $g'\le0$. Hence $g$ attains its
-minimum $0$ at $x=0$.
+Let $\varphi(\tau):=\frac{\tau^2}{2(1+\tau_0)^2}-\tau+\log(1+\tau)$; then $\varphi(0)=0$
+and $\varphi'(\tau)=\frac{\tau\,[(1+\tau)-(1+\tau_0)^2]}{(1+\tau_0)^2(1+\tau)}$. For
+$\tau\ge0$ we have $1+\tau\ge1\ge(1+\tau_0)^2$, so $\varphi'\ge0$; for $\tau_0\le\tau<0$
+we have $1+\tau\ge1+\tau_0\ge(1+\tau_0)^2$, so the bracket is $\ge0$ and $\varphi'\le0$.
+Hence $\varphi$ attains its minimum $0$ at $\tau=0$.
 \end{proof}
 
 \begin{proposition}[Uniform determinant correction]\label{prop:trace}
@@ -374,46 +379,48 @@ is bounded by a constant depending only on $\lambda_0$, uniformly in $H$ and $k$
 \end{proposition}
 
 \begin{proof}
-Write $q_i/I=1+x_i$. From \eqref{eq:qi} with $d=\lambda(k-1)$ one computes exactly
+Write $q_i/I=1+\tau_i$. From \eqref{eq:qi} with $d=\lambda(k-1)$ one computes exactly
 \[
-  x_i=-\frac{1}{(1-\lambda)k}+\frac{(1-2\lambda)\,\mu_i}{\lambda(1-\lambda)k}
+  \tau_i=-\frac{1}{(1-\lambda)k}+\frac{(1-2\lambda)\,\mu_i}{\lambda(1-\lambda)k}
   \qquad(i=2,\dots,k).
 \]
 Using $\sum_{i\ge2}\mu_i=-d$ and $\sum_{i\ge2}\mu_i^2=\operatorname{tr}A_H^2-d^2=
 kd-d^2=d(k-d)$:
 \[
-  \sum_{i\ge2}x_i=-\frac{k-1}{(1-\lambda)k}\bigl[1+(1-2\lambda)\bigr]
+  \sum_{i\ge2}\tau_i=-\frac{k-1}{(1-\lambda)k}\bigl[1+(1-2\lambda)\bigr]
   =-\frac{2(k-1)}{k},
 \]
-a quantity independent of $\lambda$, and, expanding $x_i^2$ and bounding the three sums
-as above,
+a quantity independent of $\lambda$, and, expanding $\tau_i^2$ and bounding the three
+sums as above,
 \[
-  \sum_{i\ge2}x_i^2\;\le\;\frac{(1-2\lambda)^2}{\lambda(1-\lambda)}
+  \sum_{i\ge2}\tau_i^2\;\le\;\frac{(1-2\lambda)^2}{\lambda(1-\lambda)}
   +\frac{4}{(1-\lambda)^2k}.
 \]
 By Lemma~\ref{lem:floor} at $\abar=\lambda\le1/2$,
-$1+x_i=q_i/I\ge\frac{\lambda(k-2)}{(1-\lambda)k}\ge\frac{\lambda}{1-\lambda}
-\bigl(1-\tfrac2k\bigr)=:1+x_0$, and $x_0\le0$ since $\lambda\le1/2$. By
+$1+\tau_i=q_i/I\ge\frac{\lambda(k-2)}{(1-\lambda)k}=\frac{\lambda}{1-\lambda}
+\bigl(1-\tfrac2k\bigr)=:1+\tau_0$, and $\tau_0\le0$ since $\lambda\le1/2$. By
 Lemma~\ref{lem:elem},
 \[
-  2\log F_{\mathrm{spec}}(H)=-\sum_{i\ge2}\log(1+x_i)
-  \le-\sum_{i\ge2}x_i+\frac{1}{2(1+x_0)^2}\sum_{i\ge2}x_i^2
+  2\log F_{\mathrm{spec}}(H)=-\sum_{i\ge2}\log(1+\tau_i)
+  \le-\sum_{i\ge2}\tau_i+\frac{1}{2(1+\tau_0)^2}\sum_{i\ge2}\tau_i^2
   \le2+\frac12\Bigl(\frac{1-\lambda}{\lambda}\Bigr)^2\Bigl(1+\frac3k\Bigr)^2
   \Bigl[\frac{(1-2\lambda)^2}{\lambda(1-\lambda)}+\frac{4}{(1-\lambda)^2k}\Bigr],
 \]
 which is the stated bound after collecting the $O(1/k)$ terms. For the lower bound, by
 concavity of $\log$,
-$\sum_{i\ge2}\log(1+x_i)\le(k-1)\log\bigl(1+\frac{1}{k-1}\sum x_i\bigr)
+$\sum_{i\ge2}\log(1+\tau_i)\le(k-1)\log\bigl(1+\frac{1}{k-1}\sum\tau_i\bigr)
 =(k-1)\log(1-\tfrac2k)<0$, so $F_{\mathrm{spec}}>1$: the correction is always a loss,
 but never more than a constant.
 \end{proof}
 
 \begin{remark}[Sharpness and sanity checks]
-At $\lambda=1/2$ all $q_i$ are equal and $F_{\mathrm{spec}}=(k/(k-2))^{(k-1)/2}\to e$,
-matching the bound $e^{1}$ exactly. For the family $2K_{r,r}$ at $\lambda\to1/4$ the true
+At $\lambda=1/2$ all $q_i$ are equal and $F_{\mathrm{spec}}=(k/(k-2))^{(k-1)/2}$, which
+approaches the bound $e$ from above as $k\to\infty$; at finite $k$ the excess is covered
+by the $C/(\lambda^3k)$ term. For the family $2K_{r,r}$ at $\lambda\to1/4$ the true
 limit is $4.526\ldots$ and the bound evaluates to $e^{4}\approx54.6$: comfortable, not
 tight. Numerically, for random $d$-regular $H$ the geometric mean of $q_i/I$ is
-$0.962,0.977,0.984,0.988,0.992$ at $k=60,100,140,200,300$ --- a consistency check for
+$0.962,0.977,0.984,0.988,0.992$ at $k=60,100,140,200,300$ (the generating script is in
+the repository; see Code availability) --- a consistency check for
 Proposition~\ref{prop:trace}, not a proof of anything.
 \end{remark}
 
@@ -425,7 +432,8 @@ $k$-set, $\binom nk\le(Cek)^k$ for $n\le Ck^2$; (ii) $|\HH(k,d)|\lambda^m(1-\lam
 $(1+O(1/k))(2\pi\lambda(1-\lambda))^{-1/2}k^{-1/2}$; (iii) the Gaussian integral over the
 $k-1$ centred coordinates, $\pi^{(k-1)/2}I^{-(k-1)/2}F_{\mathrm{spec}}$ against the
 uniform type density $(1-2\alpha)^{-(k-1)}$, with $F_{\mathrm{spec}}=e^{O(1)}$ by
-Proposition~\ref{prop:trace}. The $k$-th root of the product is
+Proposition~\ref{prop:trace} (valid on the bulk $\lambda\ge\lambda_0$; densities outside
+the bulk are removed by the large-deviation estimate of \cite{DM26}). The $k$-th root of the product is
 \[
   Cek\cdot\frac{k^{-1/2}}{\sqrt{2\pi\lambda(1-\lambda)}}\cdot
   \frac{1}{1-2\alpha}\sqrt{\frac{8\pi\lambda(1-\lambda)}{k}}
@@ -453,7 +461,8 @@ A first-moment bound at a single order $k$ bounds nothing: a regular induced sub
 order $\ell>k$ need not contain one of order $k$. The fix is free but must be said: if
 $n\le Ck^2$ then $n\le C\ell^2$ for every $\ell\ge k$, so the computation of
 Remark~\ref{rem:missing} applies at every order $\ell\ge k$ with the same base
-$2eC/(1-2\alpha)<1$, and $\sum_{\ell\ge k}\sum_d\E X_{\ell,d}\le
+$2eC/(1-2\alpha)<1$ (for bulk densities; the rest is removed by the large-deviation
+estimate at every order), and $\sum_{\ell\ge k}\sum_d\E X_{\ell,d}\le
 \sum_{\ell\ge k}\mathrm{poly}(\ell)\,\mathrm{base}^\ell\to0$. (v1 omitted this
 summation.)
 \end{remark}
@@ -475,21 +484,22 @@ refers to the type randomness. Fix $c_0\in[0,1-w]$ and let
 \[
   B:=\{i:x_i\in[c_0,c_0+w]\},\qquad M:=|B|,
 \]
-the \emph{window}. By Chernoff, a.a.s.\ $M=wn(1+o(1))$ whenever $wn\ge n^{c}$ for some
-$c>0$. For $S\subseteq B$ with $|S|=y$ write $A_S$ for the event that $G[S]$ is regular,
+the \emph{window}. By Chernoff, a.a.s.\ $M=wn(1+o(1))$ whenever $wn\ge n^{1/10}$, say. For $S\subseteq B$ with $|S|=y$ write $A_S$ for the event that $G[S]$ is regular,
 $\mu_v(S):=\sum_{u\in S\setminus\{v\}}W(x_u,x_v)$ and
 $\bar\mu_S:=y^{-1}\sum_{v\in S}\mu_v(S)$. All edge probabilities lie in $[p_0,1-p_0]$,
 and within the window
 \begin{equation}\label{eq:drift}
-  |\mu_u(S)-\mu_v(S)|\;\le\;(y-1)Lw+1\;\le\;2yLw\qquad(u,v\in S,\ yLw\ge1),
+  |\mu_u(S)-\mu_v(S)|\;\le\;(y-2)Lw\;\le\;yLw\qquad(u,v\in S),
 \end{equation}
-since $|W(x_u,z)-W(x_v,z)|\le L|x_u-x_v|\le Lw$ for every $z$.
+since $|W(x_u,z)-W(x_v,z)|\le L|x_u-x_v|\le Lw$ for every $z$, and the two
+self-exclusion terms cancel exactly by the symmetry of $W$.
 
 \subsection{The two hypotheses}
 
 \begin{hypothesis}[Local limit lower bound, $\mathrm{LLT}(w,y)$]\label{hyp:llt}
 There exist $c,C>0$ depending only on $p_0$ such that a.a.s.\ over types, for every
-$S\subseteq B$ with $|S|=y$ and $t:=\lceil\bar\mu_S\rceil$,
+$S\subseteq B$ with $|S|=y$ and $t$ the least integer $\ge\bar\mu_S$ with $ty$ even (so
+that $|t-\bar\mu_S|\le2$; no $t$-regular graph of order $y$ exists when $ty$ is odd),
 \[
   \PP\bigl(G[S]\text{ is $t$-regular}\mid x\bigr)\;\ge\;
   \Bigl(\frac{c}{\sqrt y}\Bigr)^{y-1}
@@ -498,8 +508,10 @@ $S\subseteq B$ with $|S|=y$ and $t:=\lceil\bar\mu_S\rceil$,
 \end{hypothesis}
 
 \begin{remark}[Status of Hypothesis~\ref{hyp:llt}]\label{rem:lltstatus}
-For constant $W\equiv p$ the drift term vanishes and the statement follows from the
-enumeration of regular graphs \cite{MW90}. What is required in general is a
+For constant $W\equiv p$ the drift term is $O(1)$ and the statement follows from the
+enumeration of regular graphs \cite{MW90}; the parity constraint on $t$ is what makes a
+positive lower bound possible at all --- a first draft of this version stated the
+hypothesis with $t=\lceil\bar\mu_S\rceil$, which is unsatisfiable whenever $ty$ is odd. What is required in general is a
 \emph{local limit lower bound for the joint degree vector of an inhomogeneous random
 graph, in growing dimension $y-1$, uniform over the sets $S$}. No such theorem is in the
 literature, and v1 of this paper erred in treating it as an available input; it is the
@@ -520,9 +532,10 @@ $|S|=|S'|=y$ and $\kappa:=|S\cap S'|\in[2,\,y/\sqrt{\log n}\,]$,
 \begin{remark}[Status of Hypothesis~\ref{hyp:cor}]\label{rem:corstatus}
 For $\kappa\le1$ the two events involve disjoint edge sets and the inequality holds with
 equality and constant $1$. At the other extreme no such bound can hold: at $\kappa=y$ the
-left side over the right is $1/\PP(A_S)=e^{\Theta(y\log y)}$, which is why the hypothesis
-stops at sublinear overlaps and the complementary range is handled unconditionally by
-Lemma~\ref{lem:bigoverlap} below. Two natural attempts fall short: the crude conditioning
+left side over the right is $1/\PP(A_S)\ge e^{cy\log y}$ \emph{unconditionally} (apply
+the argument of Lemma~\ref{lem:bigoverlap} below to a half-split of $S$), which is why
+the hypothesis stops at sublinear overlaps and the complementary range is handled by
+Lemma~\ref{lem:bigoverlap}, with no correlation input. Two natural attempts fall short: the crude conditioning
 bound $\PP(A_{S'}\mid E_T)\le\PP(A_{S'})/\min_e\PP(E_T=e)\le
 \PP(A_{S'})\,e^{\kappa^2\log(1/p_0)}$ misses the factor $1/y$ in the exponent and is
 useless at the typical overlap $\kappa\asymp y^2/M\to\infty$; and the argument of v1 ---
@@ -547,9 +560,9 @@ Hypothesis~\ref{hyp:llt} at these scales. Then a.a.s.\ over types,
 
 \begin{proof}
 On the a.a.s.\ type event, $M=n^{3/4}(1+o(1))$. By \eqref{eq:drift} and
-$t=\lceil\bar\mu_S\rceil$, for every $v\in S$ we have $|t-\mu_v(S)|\le1+2yLw\le3Lyw$, so
-the drift exponent in Hypothesis~\ref{hyp:llt} is at most $9CL^2y^2w^2=
-9CL^2\,n^{1/2-2\epsilon}=o(y)$. Hence, using $A_S\supseteq\{G[S]\ t\text{-regular}\}$,
+$|t-\bar\mu_S|\le2$, for every $v\in S$ we have $|t-\mu_v(S)|\le2+yLw\le2yLw$ for $n$
+large, so the drift exponent in Hypothesis~\ref{hyp:llt} is at most $4CL^2y^2w^2=
+4CL^2\,n^{1/2-2\epsilon}=o(y)$. Hence, using $A_S\supseteq\{G[S]\ t\text{-regular}\}$,
 \[
   \log\E[X\mid x]\ \ge\ \log\binom My+\log\min_S\PP(A_S\mid x)
   \ \ge\ y\log\frac My-\frac y2\log y-O(y)
@@ -666,16 +679,18 @@ $\bar\rho(\kappa)$ for the maximum of $\rho$ at overlap $\kappa$,
 $\E[\widetilde X^2\mid x]\le N^2\sum_{\kappa=0}^{y}h(\kappa)\bar\rho(\kappa)$
 with $h$ as in Lemma~\ref{lem:hyp}. We bound the sum in three ranges.
 
-\emph{Range $\kappa\le1$.} The events involve disjoint edge sets, so $\rho=1$ and the
-contribution is at most $1$.
+\emph{Range $\kappa\le\kappa_3$.} For $\kappa\le1$ the events involve disjoint edge
+sets, so $\rho=1$. For $2\le\kappa\le\kappa_3$, Hypothesis~\ref{hyp:cor} together with
+$\kappa^2/y\le\kappa_3^2/y=O(n^{-3\epsilon}\log^2n)\to0$ gives
+$\bar\rho(\kappa)\le1+o(1)$ uniformly. Hence the whole range contributes
+$\sum_{\kappa\le\kappa_3}h(\kappa)\bar\rho(\kappa)\le(1+o(1))\sum_\kappa h(\kappa)
+=1+o(1)$.
 
-\emph{Range $2\le\kappa\le\kappa_2$.} By Hypothesis~\ref{hyp:cor},
-$\bar\rho(\kappa)\le(1+o(1))e^{C\kappa^2/y}$. For $\kappa\le\kappa_3$ we have
-$\kappa^2/y\le\kappa_3^2/y=O(n^{-3\epsilon}\log^2n)\to0$, so this part contributes at
-most $(1+o(1))\sum_\kappa h(\kappa)\le1+o(1)$. For $\kappa_3<\kappa\le\kappa_2$,
-Lemma~\ref{lem:hyp} gives $h(\kappa)\le e^{-\kappa(\log(\kappa/\tilde\mu)-1)}\le
-e^{-\kappa(\log\log n-1)}$, while $e^{C\kappa^2/y}\le e^{C\kappa/\sqrt{\log n}}$; the
-product is at most $e^{-\kappa}$ for large $n$ and the contribution is
+\emph{Range $\kappa_3<\kappa\le\kappa_2$.} By Hypothesis~\ref{hyp:cor} and
+Lemma~\ref{lem:hyp}, using $\log(\kappa/\tilde\mu)\ge\log\log n$ on this range and
+$e^{C\kappa^2/y}\le e^{C\kappa/\sqrt{\log n}}$,
+$h(\kappa)\bar\rho(\kappa)\le e^{-\kappa(\log\log n-1)}\cdot(1+o(1))\,
+e^{C\kappa/\sqrt{\log n}}\le e^{-\kappa}$ for large $n$; the contribution is
 $\sum_{\kappa>\kappa_3}e^{-\kappa}=o(1)$.
 
 \emph{Range $\kappa_2<\kappa\le y$.} By Lemma~\ref{lem:bigoverlap} and
@@ -699,11 +714,13 @@ $\kappa/\tilde\mu\ge\kappa_2/\tilde\mu=n^{1/4+\epsilon-o(1)}$. Since
 $\tfrac\kappa2\log y=\kappa\bigl(\tfrac14-\tfrac\epsilon2\bigr)\log n\,(1+o(1))$,
 \[
   \log\bigl[h(\kappa)\bar\rho(\kappa)\bigr]\;\le\;
-  -\tfrac32\epsilon\,\kappa\log n\,(1-o(1))+\tfrac y4\log\log n+o(y)
+  -\tfrac32\epsilon\,\kappa\log n\,(1-o(1))+\tfrac y4\log\log n+O(y)
   \;\le\;-\epsilon\,y\sqrt{\log n}
 \]
 for large $n$, using $\kappa\ge\kappa_2=y/\sqrt{\log n}$, so that
-$\kappa\log n\ge y\sqrt{\log n}\gg y\log\log n$. Summing over the at most $y$ values of
+$\kappa\log n\ge y\sqrt{\log n}\gg y\log\log n$; the $O(y)$ term collects
+$(y-\kappa)\log C_1$, $(y-1)\log(1/c)$, $\log y$ and the $o(y)$ drift, and is absorbed
+the same way, since $y=o(\kappa\log n)$ uniformly on this range. Summing over the at most $y$ values of
 $\kappa$ in this range gives $o(1)$.
 
 Altogether $\E[\widetilde X^2\mid x]\le(1+o(1))N^2$, and by Cauchy--Schwarz
@@ -715,6 +732,13 @@ Altogether $\E[\widetilde X^2\mid x]\le(1+o(1))N^2$, and by Cauchy--Schwarz
 Since the conditioning event has probability $1-o(1)$ over the types, the theorem
 follows.
 \end{proof}
+
+\begin{remark}[Asymptotic character]
+Theorem~\ref{thm:cond} is purely asymptotic: in the large-overlap range the $o(1)$'s
+decay like powers of $1/\sqrt{\log n}$, so the estimates above acquire numerical content
+only at very large $n$. We flag this because the paper is otherwise careful to separate
+finite-$n$ computation from asymptotic assertion.
+\end{remark}
 
 \begin{remark}[Consistency of scales]
 The window width $w=n^{-1/4}$ and size $y\approx n^{1/2}$ found by the optimisation of
@@ -740,25 +764,29 @@ also the correct form of a statement garbled in v1, which asserted
 written; $L$ must moreover be read as the \emph{least} Lipschitz constant, since every
 graphon is $L$-Lipschitz for every larger $L$.)
 
-We computed $F$ exactly, certified by a constraint solver, at $106$ points of a grid
-$n\in\{28,\dots,56\}$, $h\in[0,0.40]$ (the figure legend denotes the order by $m$).
+We computed $F$ exactly, certified by a constraint solver, at $108$ points of the
+complete grid $n\in\{28,32,36,40,44,48\}$, $h\in\{0,0.05,0.12,0.20,0.30,0.40\}$, three
+certified instances per cell (the figure legend denotes the order by $m$).
 Figure~\ref{fig:trans} and Table~\ref{tab:trans} report the outcome: the ratio
-$F/\min(n^{2/3},\sqrt{n/h})$ has mean $1.296$ and stays inside $[1.15,1.54]$ throughout,
-\emph{including across the change of branch}. At $n=48$, for instance, the prediction
-switches from $n^{2/3}=13.2$ at $h=0.20$ to $\sqrt{n/h}=11.0$ at $h=0.40$, and the
-measured $F$ falls correspondingly from $16$ to $14$. Comparing instead with the
-conjectured constant, $F\approx\sqrt{2en}$, the measured values at $h\ge0.25$ give ratios
-between $0.86$ and $1.14$ for $32\le n\le56$.
+$F/\min(n^{2/3},\sqrt{n/h})$ has mean $1.295$; per-instance values lie in $[1.08,1.65]$
+and per-cell means in $[1.19,1.43]$, \emph{including across the change of branch}. At
+$n=48$, for instance, the prediction switches from $n^{2/3}=13.2$ at $h=0.20$ to
+$\sqrt{n/h}=11.0$ at $h=0.40$, and the measured $F$ falls correspondingly from $16$ to
+$14$. Comparing instead with the conjectured constant, $F\approx\sqrt{2en}$, the measured
+values at $h\ge0.25$ give ratios between $0.76$ and $1.10$ for $32\le n\le48$.
 
-Two cautions, which we owe to the referees of v1. First, computations at orders
-$n\le56$ can illustrate a predicted crossover but cannot validate
+Three cautions, which we owe to the critique of v1. First, computations at orders
+$n\le48$ can illustrate a predicted crossover but cannot validate
 Hypotheses~\ref{hyp:llt}--\ref{hyp:cor}, the conjectured constant, or any asymptotic
 statement. Second, the superimposed curve in Figure~\ref{fig:trans} is scaled by a global
 factor $\approx1.3$ which is \emph{fitted}, not predicted; what is parameter-free is the
 shape, in particular the location of the crossover and the flatness of the ratio across
-it. Only certified instances are reported: a witness is verified by hand, an
-\textsc{infeasible} verdict is a proof, and a timeout is recorded as undecided and never
-read as non-existence.
+it. Third, selection effects: averages over certified instances could in principle be
+biased by which instances time out; here the issue does not arise because the grid is
+complete --- all $108$ instances certified, none timed out --- with every witness
+verified by hand and an \textsc{infeasible} verdict counting as proof. (The v1 text cited
+a stale count of $106$ points on a grid extending to order $56$; the numbers, table and
+figure here are regenerated directly from the certified dataset.)
 
 \begin{figure}[ht]
 \centering
@@ -766,7 +794,7 @@ read as non-existence.
 \caption{Left: exact $F$ against the heterogeneity $h$ for several orders, with the
 prediction $\min(n^{2/3},\sqrt{n/h})$ superimposed, scaled by a fitted global factor
 $1.3$; the kink is the crossover between the entropy-limited and the drift-limited
-branch. Right: the ratio $F/\min(n^{2/3},\sqrt{n/h})$ for all $106$ certified
+branch. Right: the ratio $F/\min(n^{2/3},\sqrt{n/h})$ for all $108$ certified
 measurements, with the median per value of $h$ and the observed range; it stays flat
 across the crossover, which is what a correct parameter-free \emph{shape} should do.}
 \label{fig:trans}
@@ -777,16 +805,15 @@ across the crossover, which is what a correct parameter-free \emph{shape} should
 \begin{tabular}{rcccccc}
 \hline
 $n$ & $h=0$ & $h=0.05$ & $h=0.12$ & $h=0.20$ & $h=0.30$ & $h=0.40$\\ \hline
-$28$ & $1.30$ & $1.41$ & $1.36$ & $1.25$ & $1.19$ & $1.31$\\
-$32$ & $1.54$ & $1.39$ & $1.24$ & $1.29$ & $1.19$ & $1.34$\\
-$36$ & $1.24$ & $1.38$ & $1.33$ & $1.15$ & $1.15$ & $1.16$\\
-$40$ & $1.37$ & $1.33$ & $1.37$ & $1.37$ & $1.30$ & $1.40$\\
-$44$ & $1.28$ & -- & $1.28$ & -- & $1.20$ & $1.38$\\
-$48$ & -- & -- & -- & $1.21$ & $1.19$ & $1.28$\\
-$52$ & -- & -- & -- & -- & -- & $1.32$\\
+$28$ & $1.34$ & $1.30$ & $1.26$ & $1.26$ & $1.23$ & $1.35$\\
+$32$ & $1.29$ & $1.32$ & $1.26$ & $1.19$ & $1.29$ & $1.23$\\
+$36$ & $1.28$ & $1.38$ & $1.22$ & $1.28$ & $1.22$ & $1.30$\\
+$40$ & $1.40$ & $1.34$ & $1.31$ & $1.23$ & $1.24$ & $1.27$\\
+$44$ & $1.34$ & $1.31$ & $1.34$ & $1.23$ & $1.24$ & $1.43$\\
+$48$ & $1.36$ & $1.41$ & $1.34$ & $1.26$ & $1.21$ & $1.34$\\
 \hline
 \end{tabular}
-\caption{$F/\min(n^{2/3},\sqrt{n/h})$, averaged over samples; certified values only.
+\caption{$F/\min(n^{2/3},\sqrt{n/h})$, mean over the three certified instances per cell.
 Entries are stable across a change of the binding branch of the prediction.}
 \label{tab:trans}
 \end{table}
@@ -816,14 +843,14 @@ coordinates lying in $S$.
 
 A small experiment locates the difficulty. Counting exhaustively, for graphs on $20$
 vertices, the number $N_y$ of $y$-subsets inducing a regular subgraph and comparing it
-with the generic first-moment prediction $\binom {20}y(2\pi\sigma^2)^{-(y-1)/2}$, one
-finds: for $G(20,1/2)$ the prediction is accurate to within a factor $e^{\pm0.7}$ for
+with the generic first-moment prediction $\binom {20}y(2\pi\sigma^2)^{-(y-1)/2}$ (with
+$\sigma^2$ the variance of a degree, here $\approx y/4$), one finds: for $G(20,1/2)$ the prediction is accurate to within a factor $e^{\pm0.7}$ for
 every $y\le8$; forcing all degrees to be even changes nothing; but for a disjoint union
 of cliques of sizes $2,\dots,6$ there are \emph{exactly zero} regular $7$-subsets --- a
 regular induced subgraph there is a disjoint union of equal cliques, and $7=j(d+1)$
 forces $d+1\in\{1,7\}$, neither of which is available --- while $y=8=4\cdot2=2\cdot4$
-admits $4595$. The generic count is correct precisely when no arithmetic obstruction is
-present.
+admits $4595$. In these experiments the generic count is correct exactly when no arithmetic obstruction
+is present.
 
 It is worth recording that the relevant technology exists in a neighbouring problem.
 Kwan, Sah, Sauermann and Sawhney \cite{KSSS23} control the distribution of $e(G[U])$ for

@@ -209,8 +209,9 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 - ⚠ **Al validar contra resultados guardados**: `refute_half` se detiene en la primera
   instancia que refuta, así que su índice no es el 0. Comparar **índice por índice**.
 - **Nunca editar un script bash mientras bash lo ejecuta** (lee por offset). Matar y relanzar.
-- **VM Azure `erdos2`** (80 cores) vive en **`ERDOS_WUS2`**, no en `ERDOS_GROUP`. `erdos`
-  (16 cores) sí en `ERDOS_GROUP`. Chequear con
+- **VM Azure**: la vigente (2026-08-14) es `erdos` (16 cores, 31 GB) en **`ERDOSGROUP`**
+  (sin guion — VM nueva; la clave del repo se inyecto por `az vm run-command`). Historicas:
+  `erdos2` (80 cores) en `ERDOS_WUS2`, `erdos` vieja en `ERDOS_GROUP`. Chequear con
   `az vm list -d --query "[].{n:name,g:resourceGroup,estado:powerState}" -o table`.
   Clave en `secretos/erdos_key.pem`, usuario `azureuser`, setup en `~/erdos` (venv, ortools,
   gurobipy). Resultados al blob `erdosres5121/resultados` (credenciales en `secretos/`).

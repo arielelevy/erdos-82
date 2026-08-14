@@ -165,3 +165,25 @@ Checklist de aceptación (las 20 objeciones de la crítica → respuesta en v2):
 (+) Gate NUEVO pre-envío: pasada adversarial propia (checklist enunciado-por-enunciado
     contra el estado del repo + crítica LLM independiente) y OFRECER el borrador a
     Dyson–McKay antes de reemplazar en arXiv. La v1 salió sin este gate; no se repite.
+
+## Gate adversarial EJECUTADO — 2026-08-14
+
+Tres revisores independientes (árbitro §2–3 con enumeración exhaustiva k=6,7 + ataque
+hill-climbing + stress de la traza en 214 grafos; árbitro §4 con re-derivación completa +
+chequeo numérico de rangos; auditor de las 20 objeciones). Resultado:
+- **§2–3: todo CONFIRMADO, cero FATAL, cero GAP.** El atacante numérico rompe la
+  desigualdad de v1 al instante y no puede tocar la de v2 (excedente 3.6e−15).
+- **§4: 1 GAP real cazado y CORREGIDO — el defecto de PARIDAD en (LLT)**: con
+  `t = ⌈μ̄⌉`, si `ty` es impar no hay grafo t-regular y la hipótesis era insatisfacible
+  para infinitos n (verificado R(7,3)=R(11,5)=0 por DP exacto). Fix: `t` = menor entero
+  ≥ μ̄ con `ty` par. También corregido: absorción explícita de los términos Θ(y) en el
+  rango grande; "+1" espurio del drift (los self-terms cancelan por simetría de W).
+- **Auditor: 19/20 ADDRESSED**; 5 GAPs aplicados: merge de rangos en la prueba del
+  Thm 1.4 (las cotas sumaban 2+o(1)); "unconditionally"→"no correlation input";
+  restricción al bulk de la traza en 3 remarks; **datos reales**: el dataset certificado
+  es 108/108 en grilla COMPLETA m∈{28..48} (v1 decía 106 y m≤56 — números viejos);
+  tabla/figura/texto regenerados desde `transicion_heterogeneidad.json` (media 1.295,
+  por-instancia [1.08,1.65], √(2em)∈[0.76,1.10]; la anécdota m=48: 16→14 SÍ se sostiene);
+  caveat de censura resuelto de raíz (grilla completa, cero timeouts).
+- Recompilada: 13 págs, cero errores. Falta: OK de Ariel + (ofrecida) lectura de D–M →
+  reemplazo v2 en arXiv → commit+push (incluye gist_108 ya commiteado antes).

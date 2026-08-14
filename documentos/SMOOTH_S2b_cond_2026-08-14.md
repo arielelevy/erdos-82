@@ -30,6 +30,13 @@ de `F₀`. ∎
 
 ## 2. La expansión — **Esquema (fuerte)**, con las tres piezas nombradas
 
+> ⚠ **ENSAMBLADO el 2026-08-14 (noche): `SMOOTH_S2b_cond_ensamble_2026-08-14.md`** — con
+> una corrección: la base de la expansión NO puede ser `p = ½` (diverge bajo el perfil,
+> sesgo `0,09` por coordenada); es la **producto sesgada** por tipo de slot, donde la
+> identidad es exacta (SC1: 1,8e−15) y la masa de ventana **se cancela algebraicamente**.
+> Queda UN paso cuantitativo: **Lema E.2** (`corr_T`, un BK-K con inserción `φ_T`),
+> Esquema con plantilla. Lo de abajo se lee con esa corrección.
+
 Promediando sobre `F₀` (uniforme en `(k−1)`-subconjuntos) y expandiendo `1_adm(F₀)` en
 las variables centradas de SUS coordenadas (las internas):
 
@@ -46,6 +53,12 @@ E  =  Σ_{S≠∅} λ_S · corr_S(host)
   cómputo explícito, no hipótesis. ⚠ **BK-W (bookkeeping nombrado)**: escribir esa cota
   central con constante — y el aparato para verificarla exacta **ya existe**:
   `p1_puro_seq`/`ngraf` computan exactamente estos conteos-coeficientes hasta `k = 25`.
+
+  **BK-W PROBADO (2026-08-14 noche, `SMOOTH_BKW_2026-08-14.md`)**: la redacción encontró
+  que el decaimiento central **no hace falta** — la cota trivial `|λ_S| ≤ λ_∅` (una
+  línea) ya da `E ≤ (1+√β₂)^{n_c} − 1 = O(log²m·m^{−1/4}) = o(1)`. El decaimiento
+  Krawtchouk queda como **margen Medido** (relajaría `n_c²β₂ = o(1)` a `n_cβ₂ = o(1)`),
+  y las paridades determinadas están cocientadas exactas (`Γ = ⟨χ_{Σa}, χ_{Σb}⟩`).
 
   **BK-W VERIFICADO (2026-08-14, `smooth_bkw_test.jl`, Walsh–Hadamard completa sobre
   `2^{n_c}`, criterio prefijado BW1)**: `k=5` (`n_c = 20`, 3 combos de masa máxima):

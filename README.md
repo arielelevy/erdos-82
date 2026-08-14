@@ -80,7 +80,22 @@ todo lo de abajo sí (o está medido con criterio prefijado):
         T2 (paso de contracción, spread > 1)              ABIERTO (≈ tamaño de #82)
         T1-débil (F ≥ ω(log) en spread ≤ 1)               ABIERTO (M2-min es su caso base)
 
-        (RAM) f ≥ (½+δ)log₂n — falta UN enunciado (P1) más (EB-cond):
+        (RAM) f ≥ (½+δ)log₂n — ★★★ 13/08 madrugada: falta UN SOLO
+        enunciado, (TRANS), que UNIFICA los dos de abajo    (RAM) ⟸ (TRANS) + stack probado
+                                                            — reduccion ESCRITA. (TRANS) =
+                                                            las cotas (H_w) valen (1+o(1)) en
+                                                            las subpoblaciones condicionadas
+                                                            que las recursiones visitan
+                                                            (rebanado por trazas; familia
+                                                            compatible del Lema Pi).
+                                                            Y (TRANS) ⟸ (H_w) a orden corrido
+                                                            + bookkeeping, por EXPANSION del
+                                                            indicador: perdida
+                                                            (1+β₂^{1/2})^L = 1+o(1).
+                                                            3 items de bookkeeping listados,
+                                                            ninguno conceptual.
+                                                            TRANS_2026-08-13.md
+        Los dos costados que (TRANS) unifica — P1 y (EB-cond):
           · P1  — el ÚNICO eslabón sin probar de (TD).   ⚠⚠ 2026-08-13: LOS DOS COSTADOS
             Se ataca por dos costados, y los dos            DE P1 SE MOVIERON.
             se movieron el 2026-08-13:
@@ -153,7 +168,17 @@ todo lo de abajo sí (o está medido con criterio prefijado):
                                                             exacta (m=512, w=32): media 3.61 pero
                                                             59 % de los cores viola la cota,
                                                             contra 0 % en sanos.
-                                                            EB_cond / EB_cola_2026-08-13.md
+                                                            ★ 13/08 madrugada: (EB-cond) ⟸
+                                                            (H_w-cond), UNA condicion nombrada
+                                                            con AUTO-SIMILARIDAD (punto fijo);
+                                                            (F1) PROBADO para gnp; (K1)/(K2)
+                                                            CUMPLEN con 1000 cores/celda (gnp
+                                                            PLANO en L_j, cola 0 — el control
+                                                            duro de la disjuncion, verificado)
+                                                            y (K3): el rebanado REGULARIZA a
+                                                            spread (1.75 -> 1.03, cola 0.08 -> 0)
+                                                            => el rebanado es ALIADO.
+                                                            EB_cond / EB_cola / EB_cond_condicionesd
 ════════════════════ LO DEMOSTRADO LLEGA HASTA ACÁ ════════════════════════════
         Dicotomía perfil ↔ boost, incondicional           δ*(γ) es una CURVA, no un número:
                                                             γ     .01   .005  .001   →0

@@ -128,3 +128,25 @@ de JT-3** — no se da por sentado acá.
 ⟹  (EB-Ψ): CERRADO condicional sólo al stack.
 (RAM)  ⟸  (TRANS)  =  [rebanado ✔ acá]  +  [compatible — JT-2]
 ```
+
+## 5. ►► El chequeo de orden del colapso (la tarea que JT-3 pedía) — HECHO
+
+`Hw_cuantificada` §1 prueba el colapso **en media** con fórmula explícita y **sin tope de
+orden**:
+
+```
+E[beta_w] <= (1+o(1)) * [ m^{-1/2} + poly(w)*(1-2*eps_0)^{w/2} ]
+```
+
+— dos líneas, sólo normalización + gap de gemelos, válida para todo `w` (el Lema W1 es una
+cola binomial, sin restricción a `w = O(1)`). La degradación con el orden es
+`poly(w)·geométrico`, así que a órdenes corridos `w + L ≤ 2y = O(log m)` el término
+geométrico sigue siendo `≪ m^{−1/2}` para `w ≥ C·log log m`, y el piso `m^{−1/2}` domina.
+⟹ **no hay tope de orden escondido en la forma en media.**
+
+⚠ Distinción que el manuscrito debe mantener: este lema usa la forma **por instancia**
+(`β_c ≤ β₂^{|c|/2}` sobre el host dado), que hereda del perfil graduado; la §1 prueba la
+forma **en media**. El pase media → instancia es el mismo que el stack ya hace en
+`EB_Psi` §4 (etiqueta "Probado por nivel") vía la cola de §2 — que sigue en **Esquema**.
+La cadena de condicionalidad completa y exacta queda: rebanado ⟸ colapso-instancia ⟸
+[media (probada, sin tope) + cola (Esquema §2)].

@@ -1,5 +1,55 @@
 # Envío a arXiv — checklist y metadatos
 
+---
+
+## ⚠ v2 (2026-08-14) — REEMPLAZO tras la crítica de Dyson–McKay
+
+La v1 se anunció con los dos teoremas mal etiquetados; la crítica (12/08) los desarmó y
+su v3 (arXiv:2604.08215v3, 13/08) probó la cota superior con `√(2e)`. La v2 reposiciona:
+plan y checklist de aceptación en `documentos/plan_v2_typebased_2026-08-13.md`.
+**Gate obligatorio antes de subir: pasada adversarial + (ofrecido) lectura de D–M.**
+
+**Title (v2 — cambia):**
+
+```
+The lower-bound problem for regular induced subgraphs of type-based random graphs
+```
+
+**Abstract (v2, texto plano):**
+
+```
+For a graph G let F(G) denote the largest order of a regular induced subgraph of G, and
+let f(n) = min{F(G) : |V(G)| = n}. A problem of Erdos, Fajtlowicz and Staton asks whether
+f(n)/log n -> infinity. Dyson and McKay have recently proved f(n) <= (sqrt(2e)+o(1))
+sqrt(n) via a type-based random model (arXiv:2604.08215). This paper concerns the
+opposite direction within the type-based family. We conjecture that every model of the
+family satisfies F(G) >= (sqrt(2e)-o(1)) sqrt(n) asymptotically almost surely, so that
+sqrt(2e) is the optimal constant obtainable from the family, and we prove the
+corresponding statement at exponent level -- F(G) >= n^{1/2-eps} -- conditionally on two
+explicitly stated hypotheses: a local limit lower bound for inhomogeneous degree
+sequences, and a correlation estimate at sublinear overlaps. The complementary overlap
+range, including full overlap, is handled unconditionally. We further record the
+exact-curvature first-moment computation that independently identifies sqrt(2e),
+including a uniform trace bound on its determinant correction, and certified exact
+computations at orders up to 56 consistent with the predicted crossover
+F ~ min(n^{2/3}, sqrt(n/L)). This version supersedes v1, whose main claims were
+incorrectly stated as theorems.
+```
+
+**Comments (campo del formulario):**
+
+```
+12 pages, 1 figure. v2: substantially revised. The theorems claimed in v1 are withdrawn:
+the upper bound is now due to Dyson and McKay (arXiv:2604.08215, v3); the lower bound is
+restated as a conjecture with conditional partial results, following a detailed critique
+by P. W. Dyson and B. D. McKay.
+```
+
+Pendientes atados a la v2: commitear los JSON de los 106 certificados (regla del repo) y
+avisar en el foro SÓLO después de que la v2 esté arriba.
+
+---
+
 Paquete listo: **`erdos82_arxiv.tar.gz`** (42 KB) — contiene sólo
 `regular_induced_typebased.tex` + `figura_transicion.pdf`. Compilado en carpeta vacía con
 `pdflatex` ×2: **cero errores, cero referencias o citas indefinidas**, 9 páginas.

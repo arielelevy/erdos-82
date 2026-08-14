@@ -10,6 +10,9 @@ ni una cota de Ramsey perfecta resuelve #82 — hace falta un mecanismo no-Ramse
 superior es `f(n) ≤ (√(2e)+o(1))·√n = 2.3316√n` — **Teorema A propio (Levy 2026,
 [arXiv:2608.08169](https://arxiv.org/abs/2608.08169))**, que mejora la de Dyson–McKay
 (4.257, y 2.424 en su v2 anunciada).
+⚠ **2026-08-14: la prueba de v1 fue refutada por la crítica de Dyson–McKay (la cota `√(2e)`
+es ahora teorema de ellos, su v3); la v2 propia reetiqueta todo (conjetura + teorema
+condicional) — ver `documentos/correspondencia_DM_2026-08.md`.**
 **Toda la dificultad está en la cota inferior.**
 
 **¿Querés entender la técnica sin entrar en el detalle?** →

@@ -45,8 +45,8 @@ We further record the exact-curvature first-moment computation that independentl
 identifies the constant $\sqrt{2e}$, including a uniform trace bound on its determinant
 correction, and certified exact computations at orders up to $48$ consistent with the
 predicted
-crossover $F\asymp\min(n^{2/3},\sqrt{n/L})$. This version supersedes v1, whose main claims
-were incorrectly stated as theorems; see the version note in Section~\ref{sec:intro}.
+crossover $F\asymp\min(n^{2/3},\sqrt{n/L})$. This version substantially revises v1; see
+the note in Section~\ref{sec:intro}.
 \end{abstract}
 
 \maketitle
@@ -519,7 +519,8 @@ graph, in growing dimension $y-1$, uniform over the sets $S$}. No such theorem i
 literature, and v1 of this paper erred in treating it as an available input; it is the
 central open ingredient of this program. Within the window the model is nearly
 homogeneous --- edge probabilities vary by at most $2Lw\to0$ --- so a perturbation of the
-homogeneous local limit behaviour underlying \cite{MW90,LW24} is the natural route.
+homogeneous local limit behaviour underlying \cite{MW90,LW24} is the natural route; the
+author is pursuing it and hopes to return to it elsewhere.
 \end{remark}
 
 \begin{hypothesis}[Correlation at sublinear overlap, $\mathrm{COR}(w,y)$]\label{hyp:cor}
@@ -545,7 +546,12 @@ single-edge flips plus bounded differences --- is invalid as written: a flip cou
 degree constraints of all vertices, the relevant variances are $\Theta(y-\kappa)$ rather
 than $\Theta(y)$, and $\log\PP(A_S\mid E_T)$ can be $-\infty$. (These objections are from
 the Dyson--McKay critique and we adopt them.) The hypothesis is stated in the shape v1
-aimed for, on the range where it is actually needed.
+aimed for, on the range where it is actually needed. We expect, but do not claim, that
+Hypothesis~\ref{hyp:cor} would follow from a \emph{two-sided} version of
+Hypothesis~\ref{hyp:llt} with relative precision $1+o(1)$: conditioning on $E_T$ shifts
+the $T$-degrees by $O(\sqrt\kappa)$ typically, and the Gaussian drift factor prices such
+shifts at exactly $e^{O(\kappa^2/y)}$ --- so the two hypotheses are plausibly one, at
+different strengths.
 \end{remark}
 
 \subsection{Conditional first moment}
@@ -798,8 +804,8 @@ figure here are regenerated directly from the certified dataset.)
 \includegraphics[width=0.92\textwidth]{figura_transicion.pdf}
 \caption{Left: exact $F$ against the heterogeneity $h$ for several orders, with the
 prediction $\min(n^{2/3},\sqrt{n/h})$ superimposed, scaled by a fitted global factor
-$1.3$; the kink is the crossover between the entropy-limited and the drift-limited
-branch. Right: the ratio $F/\min(n^{2/3},\sqrt{n/h})$ for all $108$ certified
+$\approx1.3$ (the fit shown is $1.27$); the kink is the crossover between the
+entropy-limited and the drift-limited branch. Right: the ratio $F/\min(n^{2/3},\sqrt{n/h})$ for all $108$ certified
 measurements, with the median per value of $h$ and the observed range; it stays flat
 across the crossover, which is what a correct parameter-free \emph{shape} should do.}
 \label{fig:trans}

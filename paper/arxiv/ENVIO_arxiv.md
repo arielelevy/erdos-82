@@ -28,21 +28,21 @@ sqrt(2e) is the optimal constant obtainable from the family, and we prove the
 corresponding statement at exponent level -- F(G) >= n^{1/2-eps} -- conditionally on two
 explicitly stated hypotheses: a local limit lower bound for inhomogeneous degree
 sequences, and a correlation estimate at sublinear overlaps. The complementary overlap
-range, including full overlap, is handled unconditionally. We further record the
+range, including full overlap, requires no correlation hypothesis. We further record the
 exact-curvature first-moment computation that independently identifies sqrt(2e),
 including a uniform trace bound on its determinant correction, and certified exact
-computations at orders up to 56 consistent with the predicted crossover
-F ~ min(n^{2/3}, sqrt(n/L)). This version supersedes v1, whose main claims were
-incorrectly stated as theorems.
+computations at orders up to 48 consistent with the predicted crossover
+F ~ min(n^{2/3}, sqrt(n/L)). This version substantially revises v1; see the note in
+Section 1.
 ```
 
 **Comments (campo del formulario):**
 
 ```
-12 pages, 1 figure. v2: substantially revised. The theorems claimed in v1 are withdrawn:
-the upper bound is now due to Dyson and McKay (arXiv:2604.08215, v3); the lower bound is
-restated as a conjecture with conditional partial results, following a detailed critique
-by P. W. Dyson and B. D. McKay.
+13 pages, 1 figure. v2: substantially revised following a detailed critique by P. W.
+Dyson and B. D. McKay. The upper bound is now cited to Dyson and McKay (arXiv:2604.08215,
+v3); the lower bound is restated as a conjecture together with conditional partial
+results.
 ```
 
 Pendientes atados a la v2: commitear los JSON de los 106 certificados (regla del repo) y

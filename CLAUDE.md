@@ -16,6 +16,8 @@
 >   `kswaps_B1_clausura`, `kswaps_B2_A1A2`, `kswaps_julia_2026-08-11.md` (medición).
 > - Paper: **enviado a arXiv el 2026-08-08** (`submit/7926821`; endorsement de McKay).
 >   `paper/arxiv/`, checklist en `ENVIO_arxiv.md`.
+>   ⚠ **v1 refutada por crítica Dyson–McKay (12/08); v2 reetiquetada y gateada lista para
+>   replace** — correspondencia y pendientes: `documentos/correspondencia_DM_2026-08.md`.
 > - Herramientas descartadas (13+2): `nota_structural_intractability_draft_v0.md`,
 >   `sintesis_RAM` §7. **No reabrir.**
 > - **Histórico**: `historia/` — incluye `claude_jornada_2026-08-08_09.md`, que es el

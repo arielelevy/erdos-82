@@ -64,7 +64,8 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   `Σ^{1/k}` completa sobre la curva, subiendo presupuesto hasta `noresu = {}`:
   `k=4,5,6 → 1,6878 / 1,6140 / 1,6549` (vara 1,947; trivial 2; piso firmado 1,41),
   pendiente **−0,016**, `S4 = 1,20` contra 1,377. Conservador **=** puntual ⟹ sin relleno.
-  Control S6 (`twin`) **1,9054** ⟹ margen 0,29 sobre el 0,10 exigido. **Medido, no Probado.**
+  Control S6 (`twin`) a presupuesto IDÉNTICO y noresu={} en ambos: `k=5` **1,9152 vs
+  1,6140** y `k=6` **1,9351 vs 1,6549** ⟹ margen ≈ 0,30, 3× el exigido. **Medido, no Probado.**
   ⚠ La deriva de `ϱ_typ` **no** está pendiente: `TD_leyk` muestra que `ϱ_typ → 1` es la
   firma de *cualquier* ley `1/k`. `port_sigma_julia_2026-08-13` §8.
 - **★★★ P1 en el host puro: RESUELTO EXACTO hasta k=8** (`P1_puro_2026-08-13`,

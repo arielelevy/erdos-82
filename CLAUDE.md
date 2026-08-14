@@ -132,6 +132,15 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 **Matemática**
 - **Rigor antes que envión.** Toda idea se testea con código antes de creerla.
 - Etiquetar todo: **Probado / Reducción / Abierto / Condicional**. No mezclar.
+- ⚠ **Nada sale del repo con etiqueta superior a su estado interno** (lección 2026-08-14:
+  la v1 del paper type-based enunció como Teoremas lo que el mapa tenía Abierto —
+  (P1-EQ)/(TRANS) — y la crítica de Dyson–McKay lo desarmó punto por punto). Antes de
+  CUALQUIER envío: checklist enunciado-por-enunciado contra `MAPA.md`/estado (Theorem ⟺
+  Probado acá; Medido ⟹ evidencia; Abierto ⟹ hipótesis o conjetura) + pasada adversarial
+  independiente (crítica LLM hostil + los tests exactos de rigor) ANTES de que salga.
+- **No especular con lo que "la comunidad sabe/espera"**: no estamos en la comunidad y no
+  es un dato nuestro. Claims se calibran por estado de prueba; juicios de recepción, sólo
+  con señales directas de adentro (p.ej. lo que McKay escriba textualmente).
 - **Dirección del solver**: un ILP con timeout entrega una cota, nunca optimalidad. Para
   **maximizar** `F` un testigo alcanza; para **minimizar** `F` hace falta infactibilidad
   certificada, y un timeout debe **descartar** el candidato.

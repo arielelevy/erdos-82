@@ -1,0 +1,13 @@
+== control DFT vs m1 (deben coincidir; despues k grande) ==
+ k=8  m1=0.044985  dft=0.044985
+ k=12  m1=0.047131  dft=0.047131
+ k=16  m1=0.042166  dft=0.042166
+
+== (R2): tasa del modelo a k grande ==
+ k=24  ratio=0.0327006  tasa=0.8618   (0.4 s)
+ k=28  ratio=0.0291491  tasa=0.8773   (0.8 s)
+ k=32  ratio=0.0262377  tasa=0.8892   (1.4 s)
+ k=40  ratio=0.0218061  tasa=0.9066   (3.2 s)
+ k=48  ratio=0.0186223  tasa=0.9187   (6.6 s)
+ k=60  ratio=0.0152564  tasa=0.9316   (16.1 s)
+ k=80  ratio=0.0117095  tasa=0.9453   (61.7 s)

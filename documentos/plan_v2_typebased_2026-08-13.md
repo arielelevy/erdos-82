@@ -81,12 +81,24 @@ Lo que la comunidad ya sabe manda la moderación (mail de Brendan, dicho dos vec
     ⚠ Es MÁS fuerte que el (P1-EQ) del repo (dimensión constante). No mezclar etiquetas.
     Ruta candidata (Abierto): en la ventana el modelo es casi homogéneo (variación
     `≤ Lw → 0`) ⟹ perturbar la LCLT homogénea de McKay–Wormald / Liebenau–Wormald.
-13. **Teorema B′ (condicional a LCLT)**: `F ≥ m^{1/2−ε}` a.a.s. Segundo momento: NO
-    reparar los Steps 2–3 rotos (flip de arista §4.4, diferencias acotadas §4.5) —
-    **reemplazarlos**: segundo momento débil `E[X²] ≤ e^{o(y)}(E[X])²` (split en 3 rangos
-    de `κ`; el full-overlap cierra solo: exponente por vértice `−(3/2)ε·log m`) +
-    boosting por concentración (`F` es 1-Lipschitz y certificable por `y` vértices ⟹
-    Talagrand), al estilo KSW11.
+13. **Teorema B′ (condicional a (LLT)+(COR))**: `F ≥ n^{1/2−ε}` a.a.s. Segundo momento:
+    NO reparar los Steps 2–3 rotos (flip de arista §4.4, diferencias acotadas §4.5) —
+    **reemplazarlos** por el **segundo momento PONDERADO** `X̃ = Σ_S 1_{A_S}/P(A_S)`
+    (mata de paso la objeción de pesos de §4.6): `E X̃ = C(M,y)` exacto y
+    `E X̃² ≤ (1+o(1))(E X̃)²` con split verificado aritméticamente (14/08):
+    - `κ ≤ 1`: independencia exacta, ratio = 1.
+    - `2 ≤ κ ≤ y/√(log n)`: hipótesis (COR) `ratio ≤ (1+o(1))e^{Cκ²/y}`; en el rango
+      típico `κ ≲ μ·polylog` (`μ = y²/M = n^{1/4−2ε}`) es `κ²/y ≤ n^{−3ε}polylog → 0`;
+      la cola hipergeométrica `(eμ/κ)^κ` domina el resto.
+    - `κ > y/√(log n)` **INCONDICIONAL** (lema nuevo): anticoncentración de Fourier
+      (`sup_t P(ΣBer=t) ≤ C/√(κ p₀(1−p₀))`, 4 líneas) aplicada a las aristas T↔(S'∖T),
+      independientes entre vértices ⟹ `P(A∩A') ≤ P(A_S)·y·(C₁/√κ)^{y−κ}`; balance neto
+      `−(3ε/2)κ·log n < 0` en TODO el rango, **full overlap incluido** ⟹ el §4.5 de la
+      crítica queda resuelto, no esquivado.
+    ⟹ Paley–Zygmund da `P(X>0) → 1` directo.
+    ⚠ REVISIÓN 14/08: la ruta "Talagrand estilo KSW11" del plan original queda TACHADA:
+    `F` NO es edge-Lipschitz con constante O(1), y Azuma por vértices da fluctuación
+    `±√n ≫ y`. El ponderado la vuelve innecesaria.
 14. **Conjetura (constante)**: `√(2e)` se alcanza y es óptima en la familia de la
     Def. 1.1. Evidencia declarada como evidencia: (a) dos derivaciones independientes dan
     la misma constante (logística de DM v3 + primer momento propio); (b) 106 puntos
@@ -107,3 +119,49 @@ Lo que la comunidad ya sabe manda la moderación (mail de Brendan, dicho dos vec
 
 Nada del programa (RAM)/`log n` (P1-puro, Ψ-q, (TD)): otro objeto, otro paper. Sólo la
 Remark de que la LCLT que falta acá es pariente (más fuerte) del mismo cuello (P1-EQ).
+
+## Revisión completa del plan — 2026-08-14 (pedida: "10 veces, todas las fases")
+
+Hallazgos que CAMBIAN el plan (ya incorporados arriba):
+1. Ítem 13: Talagrand eliminado (F no es edge-Lipschitz O(1)); reemplazo = ponderado.
+2. El lema de traza quedó con constantes EXACTAS: `Σx_i = −2(k−1)/k` (¡libre de λ!),
+   `Σx_i² → (1−2λ)²/(λ(1−λ))`, `1+x_min ≥ (λ/(1−λ))(1−2/k)` ⟹
+   `F_spec ≤ exp(1 + (1−λ)(1−2λ)²/(4λ³))·(1+o(1))`, AJUSTADO en λ=1/2 (da exactamente e).
+3. La reparación de §2.1 es más limpia que "core/outliers": forma por pares
+   `g(x) = log(1+x)−x ≤ 0` con los términos lineales anulándose POR SEPARADO en E y E^c
+   (`Σ_E w = (d/2)Σy = 0`); los pares malos se DESCARTAN gratis (g ≤ 0), los buenos dan
+   la cuadrática con factor (1−δ). El hueco que queda para una prueba alternativa
+   completa de Thm A es sólo: (a) localización de ā reteniendo el prefactor,
+   (b) la integral de outliers. Gate del ítem 11 se mantiene.
+4. La cota trivial `ratio ≤ p₀^{−C(κ,2)}` es INÚTIL en el rango típico (κ ~ μ → ∞):
+   (COR) tiene que cubrir el overlap típico; queda claro por qué es hipótesis.
+5. Aun con (LLT)+(COR), la CONSTANTE `√(2e)` no sale: vive en los términos de orden y
+   (§4.3 de la crítica tiene razón hasta el final). En v2: conjetura, sin ambigüedad.
+6. Matiz de la conjetura: la constante por modelo es `c(W)` (p.ej. `√(2e/(1−2α))` en la
+   subfamilia DM con α fijo, por la densidad `1/(1−2α)` de tipos en la ventana — el
+   mismo factor que en la cota superior); el ínfimo sobre la familia es `√(2e)` (α→0).
+   Enunciar la conjetura como `F ≥ (√(2e)−o(1))√n` para todo W + remark del refinamiento.
+
+Checklist de aceptación (las 20 objeciones de la crítica → respuesta en v2):
+§2.1 falsa desigualdad puntual → forma por pares (ítem 3 arriba) + remark del C₅.
+§2.2 matriz variable → declarado "lo que falta" (a); no se reclama teorema.
+§2.3 piso falso → piso probado sólo para ā ≤ 1/2 + lema de complemento.
+§2.4 determinante → Prop de traza (uniforme, correcta); la fórmula vieja retirada.
+§2.5 outliers → declarado "lo que falta" (b).
+§2.6 exactamente-k → remark con la suma geométrica sobre ℓ ≥ k (completa).
+§2.7 estado Thm 1.2 → citado a [DM26 v3]; mecanismo como sección sin claim.
+§3 (1/(2e) no refutado) → conjetura con evidencia, alineado.
+§4.1 LLT faltante → Hipótesis (LLT) explícita + remark de qué se sabe ([MW90] homogéneo).
+§4.2 p indefinido / c doble / 1-24 → notación nueva, drift como desigualdad.
+§4.3 constante no derivada → dicho textualmente; optimización re-enunciada bien.
+§4.4 flip inválido → retirado; (COR) como hipótesis con la explicación de por qué.
+§4.5 var no uniforme / log Z = −∞ / full overlap → lema incondicional de overlap grande.
+§4.6 (3.3) falsa + pesos → split correcto en 3 rangos + conteo ponderado.
+§5 frase L^{−1/2} → forma min(n^{2/3},√(n/L)) con L = cte de Lipschitz MÍNIMA.
+§6.1 alcance → corolario condicional restringido a la Def. 1.1 literal.
+§6.2 1935 → CGMS (arXiv:2303.09521) + GNNW (arXiv:2407.19026, 3.8^k) citados.
+§6.3 numérica no valida → frase de alcance añadida; factor 1.3 declarado como fiteado.
+§6.4 notación m/M/c → n ambiente, ventana [c₀,c₀+w], m sólo = kd/2 en §2–3.
+(+) Gate NUEVO pre-envío: pasada adversarial propia (checklist enunciado-por-enunciado
+    contra el estado del repo + crítica LLM independiente) y OFRECER el borrador a
+    Dyson–McKay antes de reemplazar en arXiv. La v1 salió sin este gate; no se repite.

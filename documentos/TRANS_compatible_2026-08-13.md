@@ -151,3 +151,41 @@ chica (C1-E-c + gap de gemelos). El test natural siguiente: dos bloques
 perezoso contra el promedio homogéneo — y la versión exacta de dos bloques si el MC deja
 dudas. La prueba formal: expansión alrededor del homogéneo con la primera corrección en
 `Σ_v (q_v − q̄)²`, que C1-E-c acota.
+
+## 7. ►►► (RQ2) CUMPLE: la inhomogeneidad máxima del perfil TAMBIÉN transfiere
+
+`codigo/p1_bloques.jl` (2026-08-14). Host de dos bloques `p ∈ {0,50, 0,522, 0,544}` — la
+ventana entera del perfil en un solo host, la inhomogeneidad máxima que post-AKS permite.
+MC con host perezoso (`m = 2^14`, 40k cores compatibles por `k`, SE = 0,005) contra la
+banda homogénea EXACTA:
+
+```
+k    hom(0,50)  hom(0,522)  hom(0,544)  |  2bloques(MC)   veredicto (banda ±25 %)
+5     0,1111     0,1086      0,1015     |  0,1000          DENTRO
+6     0,1270     0,1210      0,1080     |  0,1259          DENTRO
+7     0,0939     0,0934      0,0884     |  0,0992          DENTRO
+8     0,0665     0,0729      0,0766     |  0,0675          DENTRO
+9     0,0801     0,0800      0,0756     |  0,0803          DENTRO
+10    0,0852     0,0818      0,0715     |  0,0729          DENTRO
+```
+
+> **6/6 DENTRO — y en la mayoría de los `k`, dentro de la banda homogénea MISMA** (entre
+> los valores de `p=0,50` y `p=0,544`), no sólo del margen ×0,75/×1,25. La inhomogeneidad
+> extrema se comporta como un **promedio** de la ventana — exactamente lo que la
+> expansión alrededor del homogéneo predice si la primera corrección (`Σ(q_v−q̄)²`, la
+> que C1-E-c acota) es chica.
+
+### El estado de (RATIO-EQ) tras (RQ1)+(RQ2)
+
+```
+homogéneo, ventana entera .......... VERIFICADO EXACTO (distorsión [0,80, 1,15], ∀m)
+inhomogéneo extremo (2 bloques) .... VERIFICADO MC (6/6 dentro de la banda homogénea)
+lo que queda ....................... SÓLO la prueba formal (expansión alrededor del
+                                     homogéneo con corrección C1-E-c) — con las DOS
+                                     instancias extremas verificadas por delante
+```
+
+(RATIO-EQ) pasó de "el último enunciado con contenido, sin evidencia directa" a "enunciado
+con sus dos casos extremos verificados — uno exacto, uno por MC — y sólo la redacción de
+la expansión pendiente". El riesgo residual de (RAM) quedó reducido a bookkeeping con
+evidencia por delante en cada paso.

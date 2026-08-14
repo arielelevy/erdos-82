@@ -46,7 +46,7 @@ identifies the constant $\sqrt{2e}$, including a uniform trace bound on its dete
 correction, and certified exact computations at orders up to $48$ consistent with the
 predicted
 crossover $F\asymp\min(n^{2/3},\sqrt{n/L})$. This version supersedes v1, whose main claims
-were incorrectly stated as theorems; see the note at the end of Section~\ref{sec:intro}.
+were incorrectly stated as theorems; see the version note in Section~\ref{sec:intro}.
 \end{abstract}
 
 \maketitle
@@ -272,8 +272,8 @@ for recording the mechanism is that it is the computation which, read in the opp
 direction, motivates Conjecture~\ref{conj:main} and fixes the scales used in
 Section~\ref{sec:lower}.
 
-The quadratic form. Summing the quadratic terms of Lemma~\ref{lem:quadgain} over all
-pairs and using $\sum_{ij\in E(H)}w_{ij}^2=\frac14(ds^2+y^{\mathsf T}A_Hy)$ and
+The quadratic form. Collecting the quadratic weights of
+Proposition~\ref{prop:pointwise} over all pairs and using $\sum_{ij\in E(H)}w_{ij}^2=\frac14(ds^2+y^{\mathsf T}A_Hy)$ and
 $\sum_{i<j}w_{ij}^2=\frac14(k-2)s^2$ (the second identity uses $\sum_iy_i=0$),
 \begin{equation}\label{eq:Q}
   y^{\mathsf T}Q_Hy:=\sum_{ij\in E(H)}\frac{w_{ij}^2}{2\abar^2}
@@ -390,16 +390,19 @@ kd-d^2=d(k-d)$:
   \sum_{i\ge2}\tau_i=-\frac{k-1}{(1-\lambda)k}\bigl[1+(1-2\lambda)\bigr]
   =-\frac{2(k-1)}{k},
 \]
-a quantity independent of $\lambda$, and, expanding $\tau_i^2$ and bounding the three
-sums as above,
+a quantity independent of $\lambda$, and, expanding
+$\tau_i^2=A^2-2AB\mu_i+B^2\mu_i^2$ with $A=\frac1{(1-\lambda)k}$,
+$B=\frac{1-2\lambda}{\lambda(1-\lambda)k}$ and bounding the three resulting sums,
 \[
   \sum_{i\ge2}\tau_i^2\;\le\;\frac{(1-2\lambda)^2}{\lambda(1-\lambda)}
   +\frac{4}{(1-\lambda)^2k}.
 \]
 By Lemma~\ref{lem:floor} at $\abar=\lambda\le1/2$,
 $1+\tau_i=q_i/I\ge\frac{\lambda(k-2)}{(1-\lambda)k}=\frac{\lambda}{1-\lambda}
-\bigl(1-\tfrac2k\bigr)=:1+\tau_0$, and $\tau_0\le0$ since $\lambda\le1/2$. By
-Lemma~\ref{lem:elem},
+\bigl(1-\tfrac2k\bigr)=:1+\tau_0$, and $\tau_0\le0$ since $\lambda\le1/2$. Since
+$(1+\tau_0)^{-2}=\bigl(\tfrac{1-\lambda}{\lambda}\bigr)^2\bigl(\tfrac k{k-2}\bigr)^2
+\le\bigl(\tfrac{1-\lambda}{\lambda}\bigr)^2\bigl(1+\tfrac3k\bigr)^2$ for $k\ge6$,
+Lemma~\ref{lem:elem} gives
 \[
   2\log F_{\mathrm{spec}}(H)=-\sum_{i\ge2}\log(1+\tau_i)
   \le-\sum_{i\ge2}\tau_i+\frac{1}{2(1+\tau_0)^2}\sum_{i\ge2}\tau_i^2
@@ -510,8 +513,7 @@ that $|t-\bar\mu_S|\le2$; no $t$-regular graph of order $y$ exists when $ty$ is 
 \begin{remark}[Status of Hypothesis~\ref{hyp:llt}]\label{rem:lltstatus}
 For constant $W\equiv p$ the drift term is $O(1)$ and the statement follows from the
 enumeration of regular graphs \cite{MW90}; the parity constraint on $t$ is what makes a
-positive lower bound possible at all --- a first draft of this version stated the
-hypothesis with $t=\lceil\bar\mu_S\rceil$, which is unsatisfiable whenever $ty$ is odd. What is required in general is a
+positive lower bound possible at all. What is required in general is a
 \emph{local limit lower bound for the joint degree vector of an inhomogeneous random
 graph, in growing dimension $y-1$, uniform over the sets $S$}. No such theorem is in the
 literature, and v1 of this paper erred in treating it as an available input; it is the
@@ -648,8 +650,11 @@ $\tilde\mu:=y^2/(M-2y)$.
 \end{lemma}
 
 \begin{proof}
-$h(\kappa)\le\binom y\kappa\prod_{i=0}^{\kappa-1}\frac{y-i}{M-y-i}
-\le\Bigl(\frac{ey}{\kappa}\Bigr)^\kappa\Bigl(\frac{y}{M-2y}\Bigr)^\kappa$.
+By the union bound, $h(\kappa)\le\PP(|S\cap S'|\ge\kappa)\le
+\binom y\kappa\max_{|A|=\kappa}\PP(A\subseteq S')$, and for a fixed $\kappa$-set $A$,
+$\PP(A\subseteq S')=\prod_{i=0}^{\kappa-1}\frac{y-i}{M-i}\le
+\bigl(\frac{y}{M-2y}\bigr)^\kappa$; with $\binom y\kappa\le(ey/\kappa)^\kappa$ the claim
+follows.
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:cond}}
@@ -727,7 +732,7 @@ Altogether $\E[\widetilde X^2\mid x]\le(1+o(1))N^2$, and by Cauchy--Schwarz
 (Paley--Zygmund at zero),
 \[
   \PP\bigl(F(G)\ge y\mid x\bigr)\ \ge\ \PP(\widetilde X>0\mid x)\ \ge\
-  \frac{(\E[\widetilde X\mid x])^2}{\E[\widetilde X^2\mid x]}\ =\ 1-o(1).
+  \frac{(\E[\widetilde X\mid x])^2}{\E[\widetilde X^2\mid x]}\ \ge\ 1-o(1).
 \]
 Since the conditioning event has probability $1-o(1)$ over the types, the theorem
 follows.
@@ -773,7 +778,7 @@ and per-cell means in $[1.19,1.43]$, \emph{including across the change of branch
 $n=48$, for instance, the prediction switches from $n^{2/3}=13.2$ at $h=0.20$ to
 $\sqrt{n/h}=11.0$ at $h=0.40$, and the measured $F$ falls correspondingly from $16$ to
 $14$. Comparing instead with the conjectured constant, $F\approx\sqrt{2en}$, the measured
-values at $h\ge0.25$ give ratios between $0.76$ and $1.10$ for $32\le n\le48$.
+values at $h\ge0.25$ give ratios between $0.75$ and $1.10$ for $32\le n\le48$.
 
 Three cautions, which we owe to the critique of v1. First, computations at orders
 $n\le48$ can illustrate a predicted crossover but cannot validate
@@ -866,7 +871,7 @@ imposes $|S|$ simultaneous conditions on the degree vector.
 
 \subsection*{Code availability}
 The numerical checks reported here --- the determinant consistency check of
-Section~\ref{sec:mech} and the certified computation of the $106$ values of $F$ behind
+Section~\ref{sec:mech} and the certified computation of the $108$ values of $F$ behind
 Figure~\ref{fig:trans} and Table~\ref{tab:trans} --- together with the raw data, are
 available at
 \url{https://gist.github.com/arielelevy/c9cf5b142951db0c7d179a3656098835}.

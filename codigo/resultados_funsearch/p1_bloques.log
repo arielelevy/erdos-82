@@ -1,0 +1,10 @@
+== (RQ2): dos bloques {0.50, 0.522, 0.544} (inhomogeneidad maxima del perfil) ==
+   MC con host perezoso m=2^14, 40000 cores compatibles por k | banda homogenea EXACTA
+
+ k    hom(0.50)   hom(0.522)  hom(0.544)  | 2bloques(MC)  SE_MC     banda [0.75min,1.25max]  veredicto
+ 5   0.11111    0.10855    0.10148     | 0.1         0.005     [0.0761, 0.1389]   DENTRO
+ 6   0.12704    0.12099    0.10796     | 0.1259      0.005     [0.081, 0.1588]   DENTRO
+ 7   0.09393    0.09338    0.08841     | 0.09915     0.005     [0.0663, 0.1174]   DENTRO
+ 8   0.06646    0.07286    0.0766      | 0.0675      0.005     [0.0498, 0.0958]   DENTRO
+ 9   0.08011    0.08003    0.07557     | 0.08025     0.005     [0.0567, 0.1001]   DENTRO
+ 10  0.08518    0.08183    0.07146     | 0.0729      0.005     [0.0536, 0.1065]   DENTRO

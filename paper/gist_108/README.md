@@ -1,34 +1,40 @@
 # Certified values of `F` for type-based random graphs, and the parameter-free prediction
 
-Companion data and code for *Sharp asymptotics for regular induced subgraphs of type-based
-random graphs* (A. E. Levy, [arXiv:2608.08169](https://arxiv.org/abs/2608.08169), math.CO /
-math.PR). Everything here is **self-contained and independently
-re-verifiable**: the graphs are stored explicitly, so nothing depends on reproducing a
-random-number stream.
+Companion data and code for *The lower-bound problem for regular induced subgraphs of
+type-based random graphs* (A. E. Levy,
+[arXiv:2608.08169](https://arxiv.org/abs/2608.08169), v2, math.CO / math.PR).
+Everything here is **self-contained and independently re-verifiable**: the graphs are
+stored explicitly, so nothing depends on reproducing a random-number stream.
 
 ## Background: the problem of Erdős, Fajtlowicz and Staton
 
 For a graph `G`, `F(G)` is the largest order of a regular **induced** subgraph, and
 `f(n) = min{F(G) : |V(G)| = n}`. Erdős–Fajtlowicz–Staton (~1980) asked whether
 `f(n)/log n → ∞` — [problem #82 at erdosproblems.com](https://www.erdosproblems.com/82).
-Ramsey gives `f(n) ≥ (½+o(1))log₂ n`; every improvement of the **upper** bound has come from
-a type-based random model: Bollobás `O(√(n log n))`, Alon–Krivelevich–Sudakov
-`O(√n log^{3/4} n)` ([arXiv:0710.2106](https://arxiv.org/abs/0710.2106)), and Dyson–McKay
-`√(163n/9) = 4.2557√n` ([arXiv:2604.08215](https://arxiv.org/abs/2604.08215)).
+Ramsey-type lower bounds are logarithmic (currently `f(n) ≥ 0.519…·log₂ n` via
+Campos–Griffiths–Morris–Sahasrabudhe and Gupta–Ndiaye–Norin–Wei); every improvement of the
+**upper** bound has come from a type-based random model: Bollobás `n^{1/2+o(1)}`,
+Alon–Krivelevich–Sudakov `O(√n log^{3/4} n)`
+([arXiv:0710.2106](https://arxiv.org/abs/0710.2106)), and Dyson–McKay
+([arXiv:2604.08215](https://arxiv.org/abs/2604.08215)), whose v3 proves
+`f(n) ≤ (√(2e)+o(1))·√n`.
 
-## What the paper proves
+## What the paper states (v2 — labels matter)
 
-| | statement |
-|---|---|
-| **Theorem A** | `f(n) ≤ (√(2e)+o(1))·√n = 2.3316…√n` — a 45 % improvement over Dyson–McKay |
-| **Theorem B** | **every** type-based model satisfies `F(G) ≥ (√(2e)−o(1))·√n` a.a.s. |
-| **Corollary C** | `√(2e)` is **optimal for the entire type-based family**: any further improvement on the upper bound for `f` — in particular any counterexample to the conjecture — must come from a construction that is not type-based |
+| | statement | status |
+|---|---|---|
+| Upper bound | `f(n) ≤ (√(2e)+o(1))·√n` | **theorem of Dyson–McKay** (arXiv:2604.08215, v3), cited |
+| Conjecture | **every** model of the family satisfies `F(G) ≥ (√(2e)−o(1))·√n` a.a.s. — so `√(2e)` is optimal for the family | conjecture |
+| Conditional theorem | `F(G) ≥ n^{1/2−ε}` a.a.s. | proved **conditionally** on two explicit hypotheses: an inhomogeneous local-limit lower bound (LLT) and a correlation estimate at sublinear overlaps (COR); the complementary overlap range is handled with no correlation input |
+
+(v1 of the paper claimed the first two rows as its own theorems; a detailed critique by
+Dyson and McKay showed the proofs were not valid, and v2 relabels everything accordingly.)
 
 The mechanism: at the scale that dominates the integral (`s² = Θ(1)`) the relevant curvature
 is the **local** one, `1/(2λ(1−λ))`, not the uniform one; it enters through the exact
-quadratic form integrated by determinant. Theorems A and B reach the same constant by
-independent derivations — that agreement is the paper's internal control, and this dataset is
-its experimental one.
+quadratic form integrated by determinant. That first-moment computation and the logistic
+model of Dyson–McKay v3 identify the **same constant by independent routes** — that
+agreement motivates the conjecture, and this dataset is its experimental control.
 
 ## What is being tested
 
@@ -55,6 +61,9 @@ one need not.
 | `transicion_heterogeneidad.py` | generator: builds the grid and decides `F` with CP-SAT |
 | `verificar_108.py` | **independent verifier**: rebuilds each graph from `grafo_hex` and re-decides `F` in both directions |
 | `exact_F_cpsat.py` | the exact-`F` routine (OR-Tools CP-SAT), validated 10/10 against Gurobi and HiGHS |
+| `verificar_determinante.py` | the determinant consistency check of the paper's Section 3 (geometric means of `q_i/I` for random regular graphs) |
+| `figura_transicion.py` | regenerates the paper's figure and LaTeX table from the JSON |
+| `datos_grilla.json` | **superseded** (v1 of the paper): 155 measured points of which 106 certified, on a wider grid; kept for provenance. The current, complete dataset is `transicion_heterogeneidad.json` (108/108 certified) |
 
 ## Dataset status — 2026-08-13: **ALL 108 points certified**
 

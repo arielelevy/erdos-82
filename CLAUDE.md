@@ -82,8 +82,11 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   S1.1: 947 keys 0 fallas; Parseval S2.1: 134k `F₀` 0 fallas) y **(S2b-media) PROBADO**
   con constante `B_spec` (Schur/Hadamard, uniforme en `w`). ⚠ Quinta aparición de la
   moneda en (S2b): positividad cruda exige `c<½`; la salida es **condicionar con el
-  rebanado ya probado** ⟹ queda: (S2b-cond) (calco adversarial), (S3) (Paley–Zygmund),
-  cola `Hw` §2, redacción. Docs: `RATIO_EQ`, `SMOOTH*_2026-08-14.md`.
+  rebanado ya probado** ⟹ (S2b-cond) reducido vía Lema D y (S3) probado condicional;
+  **BK-K PROBADO como lema** (`SMOOTH_BKK`: recurrencia + Gram/Schur + clase; constante
+  `4·B_spec`, spike de densidad real matado por centrado `ξ⊥1`) ⟹ (S2b-media) sin
+  módulos. Queda redacción: **BK-W, (S3b)**, cola `Hw` §2. Docs: `RATIO_EQ`,
+  `SMOOTH*_2026-08-14.md`, `SMOOTH_BKK_2026-08-14.md`.
 - **★★ (EB-cond) ⟸ (H_w-cond)**, una sola condición nombrada con auto-similaridad
   (`EB_cond_condiciones`); (F1) probado para gnp; (K1)/(K2) CUMPLEN (gnp PLANO en L_j,
   cola 0) y **el rebanado REGULARIZA a spread** (1,75→1,03) ⇒ el rebanado es aliado.

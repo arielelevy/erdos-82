@@ -77,6 +77,13 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   `k≈38` refutado por cómputo exacto. En curva (minado): tasa ≤ 0,82 sin deriva, twin
   0,995. Queda: la TRANSFERENCIA puro → perfil — la misma que (EB-cond) ⇒ los dos
   abiertos de (RAM) son UNO ((TRANS), `plan_5it`).
+- **★★★ La cadena (RAM) quedó SIN mecanismos por descubrir (2026-08-14)**: (TRANS)-rebanado
+  PROBADO; compatible ⟸ (RATIO-EQ) ⟸ (SMOOTH) con **(S1) y (S2) RESUELTOS exactos** (Lema
+  S1.1: 947 keys 0 fallas; Parseval S2.1: 134k `F₀` 0 fallas) y **(S2b-media) PROBADO**
+  con constante `B_spec` (Schur/Hadamard, uniforme en `w`). ⚠ Quinta aparición de la
+  moneda en (S2b): positividad cruda exige `c<½`; la salida es **condicionar con el
+  rebanado ya probado** ⟹ queda: (S2b-cond) (calco adversarial), (S3) (Paley–Zygmund),
+  cola `Hw` §2, redacción. Docs: `RATIO_EQ`, `SMOOTH*_2026-08-14.md`.
 - **★★ (EB-cond) ⟸ (H_w-cond)**, una sola condición nombrada con auto-similaridad
   (`EB_cond_condiciones`); (F1) probado para gnp; (K1)/(K2) CUMPLEN (gnp PLANO en L_j,
   cola 0) y **el rebanado REGULARIZA a spread** (1,75→1,03) ⇒ el rebanado es aliado.

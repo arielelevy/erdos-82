@@ -818,17 +818,34 @@ Plan detallado y reglas de evidencia:
 
 </details>
 
-### 15. Estado y plan vigente — 2026-08-13
+### 15. Estado y plan vigente — 2026-08-14
 
 **El documento que manda es [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md)**
-(su **§0bis** tiene la actualización del 2026-08-13). Detalle día a día: `MAPA.md` §4duodecies.
-Acá va sólo el estado actual.
+(su **§0quinquies** tiene la actualización del 2026-08-14). Detalle día a día: `MAPA.md`
+§4quaterdecies. Acá va sólo el estado actual.
 
 #### 15.0 Lo vigente
 
 **(RAM) `f(n) ≥ (½+δ)log₂n` no está probada.** Arquitectura completa, ventana
-`δ ∈ (0,02, ~0,0356)` sobre el piso heredado **0,5192** (GNNW 2024). Abiertos: **(TD)** y
-**(EB-Ψ)**.
+`δ ∈ (0,02, ~0,0356)` sobre el piso heredado **0,5192** (GNNW 2024). Los dos abiertos
+históricos ((TD) y (EB-Ψ)) quedaron **unificados en (TRANS)** y reducidos:
+
+##### ★★★ 2026-08-14: la cadena (RAM) quedó SIN mecanismos por descubrir
+
+```
+(RAM) ⟸ (TRANS) + stack probado
+  (TRANS)-rebanado ......... PROBADO
+  (TRANS)-compatible ⟸ (RATIO-EQ) ⟸ (SMOOTH)      [reducción a dimensión 1]
+  (SMOOTH): (S1) RESUELTO (Lema S1.1 exacto, 947 keys) + (S2) RESUELTO (Parseval,
+            134k F₀ exactos) + (S2b-media) PROBADO (constante B_spec) +
+            pendientes: (S2b-cond) (calco del rebanado probado), (S3) (Paley–Zygmund),
+            cola Hw §2, redacción
+```
+
+Todo lo que falta es álgebra nombrada con precedente en el repo; **ningún eslabón
+requiere una idea que hoy no exista** — con la reserva de siempre: el bookkeeping ya
+escondió paredes (la moneda apareció 5 veces; la 5ª, en (S2b), ya tiene salida probada).
+Docs: `RATIO_EQ_2026-08-14.md`, `SMOOTH*_2026-08-14.md`.
 
 ##### ★★★ (TD): la medición que decidía vida o muerte ESTÁ HECHA (2026-08-13)
 

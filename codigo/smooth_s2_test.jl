@@ -166,7 +166,31 @@ function con_plantilla(gen::Function, s0::Int)
 end
 
 function main()
+    m = length(ARGS) >= 1 ? parse(Int, ARGS[1]) : 96
+    ks = length(ARGS) >= 2 ? [parse(Int, x) for x in split(ARGS[2], ",")] : [3, 4]
+    t = length(ARGS) >= 3 ? parse(Int, ARGS[3]) : 4
     println("== (S2): Parseval de perfiles + admisibilidad + control de gemelos ==")
+    println("   m=$m ks=$ks t=$t")
+    As = con_plantilla(s -> host_sano(m, s), 41)
+    Ab = con_plantilla(s -> host_bloques(m, t, s), 43)
+    rs = Tuple{Int,Int,Float64}[]
+    for k in ks
+        r1 = correr(As, m, k, "sano   ")
+        r2 = correr(Ab, m, k, "bloq t=$t")
+        (r1 === nothing || r2 === nothing) && continue
+        push!(rs, (r1[1] + r2[1], r1[2] + r2[2], r2[3] / r1[3]))
+        println("    k=$k: R_bloq/R_sano = ", round(r2[3] / r1[3], digits = 2),
+                "  (esperado ~t=$t)")
+        flush(stdout)
+    end
+    if all(x -> x[1] == 0 && x[2] == 0, rs)
+        println("\n(SQ1)(SQ2) EXACTAS en todos los casos.")
+    else
+        println("\nFALLAS: revisar el lema.")
+    end
+end
+
+function main_viejo()
     m = 96; t = 4
     As = con_plantilla(s -> host_sano(m, s), 41)
     Ab = con_plantilla(s -> host_bloques(m, t, s), 43)

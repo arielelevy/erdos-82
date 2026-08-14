@@ -440,7 +440,31 @@ fija la constante `√(2e)`. Teoremas A y B quedan como están.
 
 ---
 
-## 4terdecies. ★★★ ESTADO VIGENTE — 2026-08-14: v2 type-based ENVIADA; nace la línea (LLT)
+## 4quaterdecies. ★★★ ESTADO VIGENTE — 2026-08-14 (noche): (RAM) SIN mecanismos por descubrir
+
+**El documento que manda sigue siendo `documentos/estado_2026-08-09.md`** (§0quinquies es
+esta entrada en largo). Lo de §4terdecies vale entero; lo nuevo de la noche:
+
+```
+(RAM) ⟸ (TRANS) + stack probado
+  (TRANS)-rebanado ......... PROBADO
+  (TRANS)-compatible ⟸ (RATIO-EQ) ⟸ (SMOOTH)      [dimensión 1: 8 estados de u₀]
+  (SMOOTH): identidad switching PROBADA sin (TD)  +  anti-concentración ⟸ (H_w) EN MEDIA
+    (S1) RESUELTO   ley de conservación L = k(q+1)−α−β−2e(F); Lema S1.1 exacto
+                    (947 keys, 0 fallas; reproducido en Linux)
+    (S2) RESUELTO   Parseval en Z₂^k (134k F₀ exacto); admisibilidad gratis por
+                    positividad; control bloques-gemelos clava t
+    (S2b) PROBADO   media ensamblada con B_spec (Schur/Hadamard, uniforme en w),
+                    módulo BK-K ⚠ 5ª moneda: positividad cruda pide c<½; salida =
+                    condicionar con el rebanado PROBADO ⟹ (S2b-cond), Reducción
+    (S3) nombrado   Paley–Zygmund + no-degeneración X̄,Ȳ
+```
+
+Retomable inmediato: **(S2b-cond)** (calco adversarial de `TRANS_rebanado` sobre el
+indicador de ventana) → (S3) → cola `Hw` §2 → redacción. Docs: `RATIO_EQ_2026-08-14.md`,
+`SMOOTH_2026-08-14.md`, `SMOOTH_S1/S2/S2b_2026-08-14.md`.
+
+## 4terdecies. ★★★ ESTADO — 2026-08-14: v2 type-based ENVIADA; nace la línea (LLT)
 
 **El documento que manda sigue siendo `documentos/estado_2026-08-09.md`** (§0quater es
 esta entrada en largo). Lo de §4duodecies vale entero; lo que cambió hoy:

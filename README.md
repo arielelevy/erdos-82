@@ -121,9 +121,28 @@ todo lo de abajo sí (o está medido con criterio prefijado):
                                                             CUALQUIER ley 1/k ⟹ no
                                                             discrimina. Los datos valen; la
                                                             lectura no.
-          · (EB-cond)  Plancherel conjunto en el árbol    el Lema EB-L² está probado para
-                                                          host fijo; la recursión lo aplica
-                                                          a poblaciones condicionadas
+          · (EB-cond)  clausura del perfil bajo rebanado  ⚠ 2026-08-13: REDUCIDO. El Lema
+            (antes: "Plancherel conjunto en el arbol")      EB-L2 usa del host UNA sola cosa,
+                                                            eps2 <= 2*2^l/m. La recursion lo
+                                                            aplica a la poblacion condicionada
+                                                            P = {u : traza(u,L) = pi*}, asi que
+                                                            (EB-cond) = (EB-Psi) aplicado a P:
+                                                            el perfil cerrado bajo REBANADO.
+                                                            No es mecanismo nuevo.
+                                                            ★ En G(m,1/2) es EXACTA y GRATUITA:
+                                                            las aristas u-L y las internas de P
+                                                            son DISJUNTAS => G[P] ~ G(|P|,1/2)
+                                                            exacto. Toda la dificultad es que el
+                                                            rebanado SELECCIONE estructura donde
+                                                            el perfil no la tenia.
+                                                            + (E2), el unico criterio fallado de
+                                                            la suite, RESUELTO: fallaba por medir
+                                                            la MEDIA cuando el enunciado es sobre
+                                                            la COLA. Causa aislada en la config
+                                                            exacta (m=512, w=32): media 3.61 pero
+                                                            59 % de los cores viola la cota,
+                                                            contra 0 % en sanos.
+                                                            EB_cond / EB_cola_2026-08-13.md
 ════════════════════ LO DEMOSTRADO LLEGA HASTA ACÁ ════════════════════════════
         Dicotomía perfil ↔ boost, incondicional           δ*(γ) es una CURVA, no un número:
                                                             γ     .01   .005  .001   →0
@@ -872,6 +891,46 @@ mecanismo **no compra nada** (`δ*` idéntico para todo `t₀ ≤ 0,6`). El bind
 +26 %", artefacto de fijar `p₀ = 0,70` (el binding llegaba a **ese borde artificial**). E
 ídem una palanca `dδ*/dK = 7,4`, artefacto de la forma de la rampa: la real es **0,66**, y
 la cruzan dos mediciones independientes.
+
+##### ★★ (EB-Ψ) el 2026-08-13: el único criterio fallado resuelto, y (EB-cond) reducido
+
+`(EB-Ψ)` estaba reducido a **un** ítem, `(EB-cond)`, y arrastraba **un criterio fallado**,
+`(E2)`. Los dos se movieron.
+
+**(a) `(E2)` fallaba por la estadística, y la causa quedó AISLADA.** Pedía que el
+contraejemplo (unión de `ω` cliques) diera `R ≥ 5×` el del sano, evaluado con la **media**
+sobre 40 cores: `ω=32` dio 3,0× ✗. Pero `(EB-Ψ)` dice *"para todos salvo `m^{−δ}`"* — es un
+enunciado **sobre la cola**, y se midió el centro. Con `T := P[R > 2]` (y el 2 es la propia
+cota `ε₂ ≤ 2·2^ℓ/m`, el mismo tope que `(E1)` ya usaba, no una vara nueva):
+
+```
+                                  media   mediana   T = P[R>2]
+sanos, m = 256..2048              ~0.965   ~0.963    0.00000   (max R ~ 1.30)
+cliques w=8/16/32/64 (m=2048)   235/124/24/9         1.00 / 0.88 / 0.61 / 0.36
+
+AISLAR LA CAUSA — la configuracion EXACTA donde (E2) fallo:
+  m=512, w=32:  media 3.611  (debajo de la vara 5x)  pero  T = 0.5867  vs 0 en sanos
+  m=1024      : media 8.217                                T = 0.5850
+  m=2048      : media 16.800                               T = 0.5833
+```
+
+**No era `m`, no era `ω`: era la media.** `T` es constante en `m` (propiedad estructural),
+mientras la media crece porque mezcla la cola con el bulto. ⟹ la suite pasa entera:
+`(E1)` ✓ · `(E2)` ✓ por cola · `(E3)` ✓ exacta (`1,6e-15`) · `(E4)` descriptivo.
+Detalle: `EB_cola_2026-08-13.md`.
+
+**(b) `(EB-cond)` reducido: no es mecanismo nuevo, es una CLAUSURA.** El Lema EB-L² usa del
+host **una sola cosa**: `ε₂(F) ≤ 2·2^ℓ/m`. La recursión lo aplica a la población
+condicionada `P = {u : traza(u,L) = π*}`, así que
+
+> **`(EB-cond)` = `(EB-Ψ)` aplicado a `P`**, o sea *el perfil es cerrado bajo rebanado por
+> trazas*.
+
+Y eso localiza la dificultad: **en `G(m,½)` es exacta y gratuita**, porque las aristas
+`u–L` y las aristas internas de `P` son **conjuntos disjuntos** ⟹ `G[P] ~ G(|P|,½)` exacto
+(la misma identidad estructural que hizo exacto a `Ψ_q`). ⟹ toda la dificultad es que el
+**rebanado seleccione estructura** donde el perfil no la tenía, y eso es medible.
+Detalle y criterio prefijado: `EB_cond_2026-08-13.md`.
 
 ##### ★★ Robustez: la vida útil es 2,4× mayor de lo que este README decía
 

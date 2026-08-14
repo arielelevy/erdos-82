@@ -170,6 +170,9 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 - No mencionar errores ya arreglados como advertencias; arreglar y seguir.
 - **Nunca correr un solver o experimento largo en una llamada interactiva.** Siempre en
   segundo plano, con logs, guardado incremental y PID verificado vivo.
+- **No ejecutar código en local en lo posible: el cómputo va a la VM** (`erdos`, ver
+  Infraestructura). Local sólo para chequeos de segundos cuando la VM esté ocupada o
+  apagada, y para editar/commitear.
 - **No commitear en cada cambio.** Commit cuando yo lo pida o al cerrar algo — y
   **después de cada commit, push**.
 - Al publicar: declaración explícita de uso de IA en agradecimientos (estilo Alexeev–Mixon).

@@ -32,7 +32,7 @@ Mapa de decisión vigente: **[`MAPA.md`](MAPA.md)**. Plan detallado: §15 de est
 > | 🏗️ | **Arquitectura (RAM)**: dicotomía completa para `f ≥ (½+δ)log₂n` con **mecanismo no-Ramsey**, `δ* = 0.0356` (sup en `γ`) sobre la vara GNNW `0.0193` | 🟡 **arquitectura cerrada; `δ*` cuelga de una ENVOLVENTE de Ramsey off-diagonal en `λ ∈ [2,3]`** (2026-08-13: el pedido es `R(k, 2.56k) ≤ 7.106^k`, **no** `R(k,3.6k) ≤ 9.304^k` — eso era el *techo*, no el binding; la diagonal tiene **+17.9 %** de holgura ⟹ no la abre). **`δ* = 0.0356`**, no 0.0249–0.0302: es una **curva en `γ`** y sólo se habían evaluado 3 puntos. (TD): **`Σ^{1/k}` medida sobre la curva y totalmente resuelta** — ver abajo |
 > | 🔓 | **El umbral de movimientos es MÓVIL**: `c_k = k/log₂(1/p_k) → ∞`. La barrera «no hay constructivo arriba de `log₂m`» es del **movimiento**, no del problema — `k = ω(1)` ⟹ #82 | ✅ ley medida **45/45**, criterio prefijado |
 > | 🧰 | **10 técnicas exportables** con ancestro clásico (§15.4quater) — la mejor: *cocientes en vez de absolutos* = pro-concentración por switching, donde la literatura sólo tiene la dirección contraria; las tres últimas son de 2026-08-10 (TD-MOD, G1-q, ancla de orden 2) | ✅ inventariadas |
-> | 🔬 | **Máquina de medición**: `F` exacto **certificado** (CP-SAT, infactibilidad probada), grilla de minimizadores | 🟡 **107/108 certificados** (2026-08-13: cayeron `idx 95`, `96` y `98`). Los 4 pendientes estuvieron **22,5 h cada uno sin decidir** por correr **en paralelo** (1,8 threads efectivos) y **sin tope por consulta**; **concentrando** un punto con 10 workers se certificó en **69 min**. Sólo 5 de las 32 consultas son duras (`d ∈ [8,13]`); 21 salen en 0,0 s |
+> | 🔬 | **Máquina de medición**: `F` exacto **certificado** (CP-SAT, infactibilidad probada), grilla de minimizadores | ✅ **★ 108/108 CERTIFICADOS — GRILLA COMPLETA** (2026-08-13: los 4 pendientes cayeron en un dia con la receta concentrada). Los 4 pendientes estuvieron **22,5 h cada uno sin decidir** por correr **en paralelo** (1,8 threads efectivos) y **sin tope por consulta**; **concentrando** un punto con 10 workers se certificó en **69 min**. Sólo 5 de las 32 consultas son duras (`d ∈ [8,13]`); 21 salen en 0,0 s |
 >
 > **Estado autoritativo**: [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md).
 > **(RAM) no está probada.**
@@ -970,8 +970,8 @@ caduca cuando Ramsey mejore**.
 - **Línea `k`-swaps**: viva, prioridad baja. `c*_k < c_k → ∞` derivado, falsificador C2 sin
   activar; cae por un hueco de `log m` en la única rama estructural disponible a escala
   `ω(log m)`.
-- **Medición: 107/108 certificados** (2026-08-13: cayeron `idx 95`, `96` y `98`; 69, 69 y
-  43 min). ⚠ La receta
+- **Medición: ★ 108/108 CERTIFICADOS — COMPLETA** (2026-08-13: 95/96/98 en 69/69/43 min y
+  `idx 99` — F=17, 34 grados — en 2,5 h). ⚠ La receta
   importa: los 4 pendientes estuvieron **22,5 h cada uno sin decidir** por correr **en
   paralelo** (1,8 threads efectivos) y con `--ilp-time` en `1e8`, o sea **sin tope por
   consulta** ⟹ los cuatro adentro de la **primera** consulta dura. **Concentrado** — un
@@ -1002,7 +1002,7 @@ El timestamp del envío asegura la prioridad. McKay cargó él mismo el endorsem
 **Dataset de los 106 certificados**: grilla regenerada **completa** (108 puntos,
 `transicion_heterogeneidad.py --seed 82`, ahora guarda cada grafo en el JSON, campo
 `grafo_hex`; lectura: `F/pred ≈ constante` en toda la grilla, consistente con el Teorema B);
-repesca de certificación **107/108 al 2026-08-13** (`idx 99` corriendo con la receta
+repesca de certificación **COMPLETA: 108/108 al 2026-08-13** (`idx 99` corriendo con la receta
 concentrada; ver §15.0). Al cerrar se publica como gist con README, verificador
 independiente (`verificar_106.py`) y el solver. Paquete: `paper/gist_106/`.
 

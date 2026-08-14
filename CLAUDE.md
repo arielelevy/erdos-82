@@ -108,8 +108,8 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   — el piso sigue subiendo 1,7× más rápido que `δ*`, pero la carrera es más larga.
 - **Manuscrito**: §7 lo subió de prioridad por la ventana de 3,4 %. ⚠ **Esa razón se cayó**:
   la ventana real es **8,2 %** ⟹ vale por sí mismo, no por urgencia.
-- Grilla: **107/108 certificados** (2026-08-13 cayeron `idx 95`, `96` y `98`; 69/69/43 min).
-  Falta `idx 99`, corriendo (F_previo = 17, dmax = 33: ataca k=18 y barre 2 grados mas).
+- Grilla: **★ 108/108 CERTIFICADOS — COMPLETA** (2026-08-13: los 4 pendientes cayeron en un
+  dia con la receta concentrada; `idx 99` fue el mas caro, F=17 con 34 grados en 2,5 h).
   ⚠ **Certificar `F` se corre CONCENTRADO, no en paralelo**: los 4 puntos a la vez daban
   1,8 threads efectivos cada uno y `--ilp-time` en `1e8` (sin tope por consulta) ⟹ 22,5 h
   adentro de la **primera** consulta dura. Un punto con 10 workers + `lb0 = F_previo` +

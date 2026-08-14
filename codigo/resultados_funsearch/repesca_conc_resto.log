@@ -77,3 +77,34 @@ dmax=33  arranca en lb0=17 => primera k=18
   [3/34] d=12 k=18 -> infactible  137.5s
   [4/34] d=9 k=18 -> infactible  2127.8s
   [5/34] d=13 k=18 -> infactible  34.5s
+  [6/34] d=8 k=18 -> infactible  1034.7s
+  [7/34] d=14 k=18 -> infactible  7.6s
+  [8/34] d=7 k=18 -> infactible  143.6s
+  [9/34] d=15 k=18 -> infactible  1.5s
+  [10/34] d=6 k=18 -> infactible  12.6s
+  [11/34] d=16 k=18 -> infactible  0.4s
+  [12/34] d=5 k=18 -> infactible  2.9s
+  [13/34] d=17 k=18 -> infactible  0.1s
+  [14/34] d=4 k=18 -> infactible  0.3s
+  [15/34] d=18 k=18 -> infactible  0.1s
+  [16/34] d=3 k=18 -> infactible  0.1s
+  [17/34] d=19 k=18 -> infactible  0.0s
+  [18/34] d=2 k=18 -> infactible  0.1s
+  [19/34] d=20 k=18 -> infactible  0.0s
+  [20/34] d=1 k=18 -> infactible  0.1s
+  [21/34] d=21 k=18 -> infactible  0.0s
+  [22/34] d=0 k=18 -> infactible  0.0s
+  [23/34] d=22 k=18 -> infactible  0.0s
+  [24/34] d=23 k=18 -> infactible  0.0s
+  [25/34] d=24 k=18 -> infactible  0.0s
+  [26/34] d=25 k=18 -> infactible  0.0s
+  [27/34] d=26 k=18 -> infactible  0.0s
+  [28/34] d=27 k=18 -> infactible  0.0s
+  [29/34] d=28 k=18 -> infactible  0.0s
+  [30/34] d=29 k=18 -> infactible  0.0s
+  [31/34] d=30 k=18 -> infactible  0.0s
+  [32/34] d=31 k=18 -> infactible  0.0s
+  [33/34] d=32 k=18 -> infactible  0.0s
+  [34/34] d=33 k=18 -> infactible  0.0s
+  k=18: infactible en TODOS los d -> F=17 CERTIFICADO
+idx=99: F=17 CERTIFICADO (8834.6s) -> resultados_funsearch\repesca_punto_99.json

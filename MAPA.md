@@ -464,7 +464,7 @@ vale entero salvo los dos puntos corregidos abajo. Lo que cambió hoy:
   ahí el valor verdadero es **1,5907**, contra una banda puesta en `[0,85, 1,15]`.
   ⚠ Y el test que se diseñó esa misma mañana (convergencia en `m`) medía **la variable
   equivocada**: `r_q` es constante en `m`. Falta la versión con host bajo el perfil.
-- **★ Grilla 107/108** — cayeron `idx 95`, `96` y `98`. Autopsia: los 4 puntos estuvieron **22,5 h cada uno
+- **★ Grilla 108/108** — ver §4duodecies. Autopsia: los 4 puntos estuvieron **22,5 h cada uno
   sin decidir** por correr **en paralelo** (1,8 threads efectivos) y con `--ilp-time` en
   `1e8`, o sea **sin tope por consulta** ⟹ los cuatro adentro de la **primera** consulta
   dura. **Concentrando** un punto con 10 workers + `lb0 = F_previo` + paridad exacta:

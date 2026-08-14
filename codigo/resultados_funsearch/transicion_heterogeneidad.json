@@ -1429,7 +1429,7 @@
   "h": 0.05,
   "muestra": 2,
   "F": 18,
-  "certificado": false,
+  "certificado": true,
   "grado_testigo": 9,
   "grafo_hex": "0x154595330fa38c705a6758a12a2fb6ba79cc0c0dee9c3ab5efca458a735ac4a695d2d5390c5ad9593140be6a4832e43f3625409d617b779b2ba3041390ebc624bf70fded3e87b7cb70279768adf3f7a4364bc8c0d182df10d784b531b590ed16ec3608ad7a9bba14bd7bed69e9c73bc84669b2d207b3fbae49463758f36e85b64018a2042c3cb08aa85b2a696b",
   "m23": 13.21,
@@ -1437,14 +1437,14 @@
   "prediccion": 13.21,
   "F_sobre_pred": 1.363,
   "spread_grados": 16,
-  "segundos": 4849.3
+  "segundos": 8990.2
  },
  {
   "m": 48,
   "h": 0.12,
   "muestra": 0,
   "F": 18,
-  "certificado": false,
+  "certificado": true,
   "grado_testigo": 9,
   "grafo_hex": "0x38e34ae74ceb8e6b56af4367d19d966103dd0f45db40be7df9ad09fbc8d35a2f144cc824fbf12796c182e609cb3c1061c55e668b498283944156056f1846a3bd8d26c9b56cb2c166f63dabbed011f34559e39d286869ad7c7d478957f6ebc2e922db1d658901c86236c143c5e69b04160b2ec14777a83ba75c502fd87249a3dc0528de63c857c266fcdbb072ad",
   "m23": 13.21,
@@ -1452,7 +1452,7 @@
   "prediccion": 13.21,
   "F_sobre_pred": 1.363,
   "spread_grados": 14,
-  "segundos": 4310.599999999999
+  "segundos": 8465.099999999999
  },
  {
   "m": 48,
@@ -1474,7 +1474,7 @@
   "h": 0.12,
   "muestra": 2,
   "F": 18,
-  "certificado": false,
+  "certificado": true,
   "grado_testigo": 8,
   "grafo_hex": "0x181fbfc8f80ad378cae693b7971ca34d06ea3ad676d105ef5257d1fe931c8c52f3d148a46f80d86c3572bf8e6c9f06990024b641e03a00665f4eaf42f13bdf64a09833dc5cd671886cb1d7f19de788463d344a26b5e0a8e53650595c304360e01ede44e8a3d002e758b8c78d772426b4ee651d7b92fa17014fb78c802c72ad4f2acaa57f9da43dcb56bf421835",
   "m23": 13.21,
@@ -1482,14 +1482,14 @@
   "prediccion": 13.21,
   "F_sobre_pred": 1.363,
   "spread_grados": 14,
-  "segundos": 4332.9
+  "segundos": 6885.799999999999
  },
  {
   "m": 48,
   "h": 0.2,
   "muestra": 0,
   "F": 17,
-  "certificado": false,
+  "certificado": true,
   "grado_testigo": 8,
   "grafo_hex": "0x135d1a564b6c1c377a28a3b8aac77b4efd749daadd174f79f995fd5ba5c1d1a20ec8bb8e39799c0447d7a78d4bc60f30f117771b7bfdf433618dcd357b9d52b3d648e09aa669cb4c1d386bdf2a97dbdccf48afe73f5ef08f9f2c38e622362b5190bb26d2f28541bef51875c92b66a403f82024f573083ce374791936b9b7b1403239b4a19ec50a8655ed2d010b",
   "m23": 13.21,
@@ -1497,7 +1497,7 @@
   "prediccion": 13.21,
   "F_sobre_pred": 1.287,
   "spread_grados": 15,
-  "segundos": 4532.7
+  "segundos": 13367.3
  },
  {
   "m": 48,

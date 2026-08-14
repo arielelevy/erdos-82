@@ -46,6 +46,17 @@ E  =  Σ_{S≠∅} λ_S · corr_S(host)
   cómputo explícito, no hipótesis. ⚠ **BK-W (bookkeeping nombrado)**: escribir esa cota
   central con constante — y el aparato para verificarla exacta **ya existe**:
   `p1_puro_seq`/`ngraf` computan exactamente estos conteos-coeficientes hasta `k = 25`.
+
+  **BK-W VERIFICADO (2026-08-14, `smooth_bkw_test.jl`, Walsh–Hadamard completa sobre
+  `2^{n_c}`, criterio prefijado BW1)**: `k=5` (`n_c = 20`, 3 combos de masa máxima):
+  `C_s(rms) = 0.8–1.3` **plano** en `s = 1..8` ⟹ la serie converge con `C ≈ 1.3`; y
+  `C_s(max)` NO crece (4.0 en `s=5`, luego 1.9, 1.76): **CUMPLE**. Hallazgo estructural:
+  los máximos son las **direcciones de paridad determinadas** — `|λ_S| = λ_∅` EXACTO para
+  el carácter `(−1)^{Σa}` (el combo fija `Σa = α`; ídem `Σb` y el handshake). No son
+  fallas del decaimiento: son las duales de las sumas fijadas, **enumerables exactas**, y
+  sus términos de correlación son XOR de fila completa (orden `≥ k`) ⟹ `β₂^{k/2}`,
+  despreciables. En la redacción de BK-W se cocientan primero (trabajar en el sublático
+  con las sumas fijas) y el decaimiento central rige para el resto.
 - **`corr_S` — correlaciones centradas del host, entre adentro y afuera**: por el Lema D
   los índices de `S` (internos) y los de `dev²` (externos) son disjuntos ⟹ son
   **correlaciones centradas genuinas, sin diagonales** — la frase textual de

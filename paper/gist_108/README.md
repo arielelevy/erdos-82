@@ -53,8 +53,17 @@ one need not.
 |---|---|
 | `transicion_heterogeneidad.json` | one record per measurement: `m`, `h`, sample index, `F`, whether `F` is **certified**, the witness degree, the prediction, the ratio, the induced-degree spread, seconds, and **`grafo_hex`** — the graph itself (bit `k` of the integer is the `k`-th pair `(i<j)` in row-major order) |
 | `transicion_heterogeneidad.py` | generator: builds the grid and decides `F` with CP-SAT |
-| `verificar_106.py` | **independent verifier**: rebuilds each graph from `grafo_hex` and re-decides `F` in both directions |
+| `verificar_108.py` | **independent verifier**: rebuilds each graph from `grafo_hex` and re-decides `F` in both directions |
 | `exact_F_cpsat.py` | the exact-`F` routine (OR-Tools CP-SAT), validated 10/10 against Gurobi and HiGHS |
+
+## Dataset status — 2026-08-13: **ALL 108 points certified**
+
+Every one of the 108 records now has `certificado: true`: existence of the witness at
+`k = F` (hand-checked by popcount) **and** proved infeasibility at `k = F+1` for **every**
+degree `d`. The last four points (all `m = 48`, near-regular — the ILP worst case) required
+a change of recipe: running them **one at a time with all CP-SAT workers** (portfolio
+search shares clauses; UNSAT parallelizes far better than folklore suggests). Each fell in
+43–150 minutes after having resisted 22.5 h under the naive 4-in-parallel configuration.
 
 ## How `F` is decided, and what "certified" means
 
@@ -78,7 +87,7 @@ saturated search imitates a decay. (In this project that artefact was diagnosed 
 pip install ortools
 
 # verify the published values from the stored graphs (recommended)
-python verificar_106.py transicion_heterogeneidad.json --ilp-time 120
+python verificar_108.py transicion_heterogeneidad.json --ilp-time 120
 
 # or regenerate the grid from scratch (deterministic given the seed)
 python transicion_heterogeneidad.py --ms 28,32,36,40,44,48 \

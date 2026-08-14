@@ -96,3 +96,31 @@ pared que cualquier ruta alternativa va a chocar calculada con exponente exacto.
 rutas alternativas al compatible: CERRADAS con exponente (la expansión libre diverge
              como la moneda m^{c−½}, cuarta verificación)
 ```
+
+## 5. ►► RE-LECTURA tras el veredicto polinomial (14/08): la exigencia de (RATIO-EQ) BAJÓ a O(1)
+
+El veredicto de `P1_puro` §10 (cola polinomial, `E[s²] ~ k^{−1,8}`) cambia lo que
+(RATIO-EQ) tiene que entregar. La formulación operativa de P1 es **P1-frac**: Markov sobre
+`E[s²]` contra la barra **constante** `κ₁ = 0,646`. Con el valor puro yendo a cero
+polinomialmente:
+
+> **(RATIO-EQ), forma suficiente**: existe `C(k) = O(poly(k))` tal que, en hosts bajo el
+> perfil, `E_compat^H[s²] ≤ C(k) · E_compat^{puro}[s²]`.
+>
+> Alcanza **distorsión multiplicativa polinomial** — no `(1+o(1))`, ni siquiera `O(1)`:
+> `poly(k)·k^{−1,8}` sigue siendo `≪ 0,646` para todo `k` si el grado del polinomio es
+> `< 1,8`… y para grado mayor, alcanza que el cruce quede fuera del rango operativo, que
+> es exactamente lo que la medición sobre la curva ya garantiza hasta `k=6` con celdas
+> resueltas (`Λ₁ ≤ 0,02`, margen 30× sobre la barra).
+
+**Líneas de ataque, en orden de preferencia:**
+1. **Positividad + comparación de medidas**: `s²·1_compat ≤ 16·1_compat` y la comparación
+   de `P_compat^H / P_compat^{puro}` por la MISMA expansión truncada a patrones de tamaño
+   `O(1)` (que converge) — el error de truncado entra multiplicativo si la cola de
+   patrones grandes se maneja por positividad, no por valor absoluto.
+2. **La vía del histograma (P1-H)**: el cociente ya viene autonormalizado; la primera
+   corrección es el determinante de codegrees (validado). Escribir el Edgeworth del
+   cociente a un término.
+3. Si 1 y 2 fallan: la medición directa ya cubre el rango operativo — (RAM) quedaría
+   condicional a (RATIO-EQ) con evidencia de margen 30×, que es publicable como
+   arquitectura + evidencia (el formato del manuscrito ya lo contempla).

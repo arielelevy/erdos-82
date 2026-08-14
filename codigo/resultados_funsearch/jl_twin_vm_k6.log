@@ -2,3 +2,22 @@
 vara S1/S2 = 1.94739 | vara S4/S5b = 1.37701
 RNG: MT19937 de CPython replicado (val_pyrandom 20/20) => stream identico al de Python
 
+  m=2^18 k=6 npl=12 x=0.376 z=2 | Lam_w: 0.49 0.42 0.57 0.67 0.87 0.91 1.0
+          SIG^1/k=1.9351 (pt 1.935) [lo 1.886, hi 1.96] curva=1.9557 | 2^(1-L/k)=1.459 | S4=1.327 | Lam1=0.4228 (curva 0.5197) | noresu={5: 8/12} | 16594s 1350336k draws topes=186
+
+=== IDENTIDADES (tolerancia 0) ===
+  G0 nucleo perfiles_core == perfiles_local : 0 fallas / 2000 cores   OK
+  G2 identidad de Krawtchouk (fuerza bruta) : 0 fallas / 0 perfiles   OK
+  G2 cota sum_w|K_w| <= 2^(k-L)             : 0 fallas   OK
+  G1 Lambda_w <= 1 (mediana por celda)      : 0 celdas por encima   OK
+
+=== MEDICION ===
+  S1 SIGMA^(1/k) <= 1.94739 : k=6:1.935  -> 1/1  CUMPLE
+     (puntual, sin reemplazo conservador): k=6:1.935
+  S2 cota superior (hi)   : k=6:1.96  -> 0/1  NO RESUELTO
+  S4 ventana 2.7%         : SIGMA^1/k / 2^(1-L/k) = k=6:1.327  (vara 1.377)  CUMPLE
+  S5 RMS/media limpio^1/k : k=6:1.328  (vara 1.377)  CUMPLE
+     S5c factor de contaminacion: k=6:1.17   OK (>=1, triangular)
+  S7 piso                 : k=6:{5: 8/12}
+
+-> D:\Apps\Teorema\codigo\resultados_funsearch\TD_sigma_curva_twin_vm_m18.jl.json

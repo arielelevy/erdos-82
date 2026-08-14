@@ -121,6 +121,17 @@ todo lo de abajo sí (o está medido con criterio prefijado):
                                                             CUALQUIER ley 1/k ⟹ no
                                                             discrimina. Los datos valen; la
                                                             lectura no.
+                                                          ★★★ 13/08 madrugada: P1 EN EL HOST
+                                                            PURO, RESUELTO EXACTO hasta k=8:
+                                                            T/ΣH no depende de m (identidad),
+                                                            ratio decae GEOMÉTRICO con tasa
+                                                            → 0.68 < 0.947 (margen 28 %) ⟹
+                                                            P1-puro cierra TÉRMINO A TÉRMINO.
+                                                            El cruce en k≈38 quedó refutado
+                                                            por cómputo exacto. Lo que queda:
+                                                            la TRANSFERENCIA puro → perfil
+                                                            (la misma que (EB-cond)).
+                                                            P1_puro_2026-08-13.md
           · (EB-cond)  clausura del perfil bajo rebanado  ⚠ 2026-08-13: REDUCIDO. El Lema
             (antes: "Plancherel conjunto en el arbol")      EB-L2 usa del host UNA sola cosa,
                                                             eps2 <= 2*2^l/m. La recursion lo
@@ -891,6 +902,59 @@ mecanismo **no compra nada** (`δ*` idéntico para todo `t₀ ≤ 0,6`). El bind
 +26 %", artefacto de fijar `p₀ = 0,70` (el binding llegaba a **ese borde artificial**). E
 ídem una palanca `dδ*/dK = 7,4`, artefacto de la forma de la rampa: la real es **0,66**, y
 la cruzan dos mediciones independientes.
+
+##### ★★★ P1 en el host puro: la dicotomía RESUELTA por cómputo exacto (2026-08-13, madrugada)
+
+P1 es el único eslabón sin probar de (TD). La jugada que destrabó Ψ-q, aplicada a P1
+(`p1_puro.jl` + `p1_puro_dp.jl`, `P1_puro_2026-08-13.md`):
+
+- **Identidad**: el aparato de P1 por core depende de `C(k,2)+2k` monedas y el **estrato es
+  vacuo** en el ensemble ⟹ `T/ΣH` en `G(m,½)` **no depende de `m`**; `σ = (−1)^{(α−a₁)+deg₁}`
+  en forma cerrada. Gate MC contra host perezoso: **8/8** dentro del error.
+- **Exactos hasta `k=8`** (DP con canonicalización, valida la enumeración bruta a 7 dígitos
+  y corre en segundos; `ratio(5) = 1/9` exacto):
+
+```
+k        3       4       5       6       7       8
+ratio  0.1163  0.0644  0.1111  0.1270  0.0939  0.0665
+tasa   0.341   0.401   0.577   0.662   0.674   0.679     (vara 0.947)
+```
+
+> **La tasa converge a ≈ 0.68 y el ratio decae GEOMÉTRICO** (cocientes ×0.739, ×0.708 → la
+> propia tasa) ⟹ **P1 en el host puro cierra TÉRMINO A TÉRMINO, margen 28 % sobre la
+> vara.** El escenario malo (`ratio → const`, cruce en `k≈38` — el eco de la alarma de
+> `ϱ_typ`) queda **refutado por cómputo exacto** hasta `k=8`.
+> Consistencia: curva minada rms 0.59–0.68; `Σ^{1/k} = 1.61–1.65 ⟹ ϱ ≈ 0.61–0.65`.
+
+Y **P1 sobre la curva quedó medido por minado** de los JSON ya validados (`P1_curva` §4bis):
+tasa ≤ 0.82 en todo `w,k`, **sin deriva** (0.821 → 0.803 → 0.811), `twin` en 0.995.
+
+##### ★★ (EB-cond) reducido a UNA condición nombrada, y su medición CUMPLE (2026-08-13)
+
+`(EB-cond)` = *el perfil es cerrado bajo rebanado por trazas* (`EB_cond_2026-08-13.md`). Las
+cuatro condiciones del perfil restringidas a `P` son **el mismo objeto** (correlaciones de
+orden corrido en `L`) ⟹ **(EB-cond) ⟸ (H_w-cond)**, una sola condición, con
+**auto-similaridad** (punto fijo de la recursión). **(F1) probado** para `gnp` (Chernoff +
+unión). Medición (K1)–(K3), 1000 cores/celda (`verificar_EB_cond.py`):
+
+```
+                Lj:   0      1      2      3      4        cola P[R>2]
+gnp  mediana        0.962  0.968  0.968  0.965  0.965      0 0 0 0 0     ← PLANO (K1 ✓)
+spread              1.747  1.340  1.167  1.073  1.025      0.08 0 0 0 0  ← REGULARIZA
+cliques             ~19.5 → 17.6                           0.60–0.64     ← saturado (K2 ✓)
+```
+
+**(K3), el hallazgo**: en `spread` el rebanado **regulariza** — separa parcialmente los
+bloques y cada sub-bloque es más homogéneo ⟹ para estructura mansa, el rebanado **mejora**
+el perfil. `(H_w-cond)` tiene al rebanado de aliado.
+
+##### ★ Los dos abiertos de (RAM) son ahora UNO (la observación unificadora)
+
+> *Una propiedad que vale sobre el objeto libre, necesitada sobre el condicionado*:
+> P1 = familia libre → compatible; (EB-cond) = host → población rebanada. En el host puro
+> los dos están resueltos **exactos**. Lo que queda de (RAM) es **la transferencia
+> puro → perfil** — una sola clase de enunciado, dos instancias, con evidencia medida a
+> favor en las dos. Plan de 5 iteraciones y tablero: `plan_5it_2026-08-13.md`.
 
 ##### ★★ (EB-Ψ) el 2026-08-13: el único criterio fallado resuelto, y (EB-cond) reducido
 

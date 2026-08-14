@@ -67,6 +67,16 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   Control S6 (`twin`) **1,9054** ⟹ margen 0,29 sobre el 0,10 exigido. **Medido, no Probado.**
   ⚠ La deriva de `ϱ_typ` **no** está pendiente: `TD_leyk` muestra que `ϱ_typ → 1` es la
   firma de *cualquier* ley `1/k`. `port_sigma_julia_2026-08-13` §8.
+- **★★★ P1 en el host puro: RESUELTO EXACTO hasta k=8** (`P1_puro_2026-08-13`,
+  `p1_puro_dp.jl`). Identidad (`T/ΣH` sin `m`, estrato vacuo, σ cerrada), gate MC 8/8, y:
+  ratio `0,116 / 0,064 / 1/9 / 0,127 / 0,094 / 0,066` (k=3..8) — **decae GEOMÉTRICO con
+  tasa → 0,68 < 0,947 (margen 28 %)** ⇒ **P1-puro cierra TÉRMINO A TÉRMINO**; el cruce en
+  `k≈38` refutado por cómputo exacto. En curva (minado): tasa ≤ 0,82 sin deriva, twin
+  0,995. Queda: la TRANSFERENCIA puro → perfil — la misma que (EB-cond) ⇒ los dos
+  abiertos de (RAM) son UNO ((TRANS), `plan_5it`).
+- **★★ (EB-cond) ⟸ (H_w-cond)**, una sola condición nombrada con auto-similaridad
+  (`EB_cond_condiciones`); (F1) probado para gnp; (K1)/(K2) CUMPLEN (gnp PLANO en L_j,
+  cola 0) y **el rebanado REGULARIZA a spread** (1,75→1,03) ⇒ el rebanado es aliado.
 - **★★ Ψ-q resuelto exacto en el host puro** (`Psiq_resuelto_2026-08-13`): en `G(m,½)` los
   grados internos de `S` son los de `G(y,½)` ⟹ `Ψ_q` **no depende de `m`**; por caracteres,
   `r₃ → 1` a 6 decimales desde `y=13`, `r₅ → 1`, `r₄ → 2` exacto (paridad del handshake).

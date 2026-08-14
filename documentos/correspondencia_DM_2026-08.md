@@ -58,3 +58,12 @@ esperándolos**; si mandan comentarios después, salen en una v3 menor.
    contribuyen una pieza clave (p.ej. la envolvente off-diagonal `R(k,2.56k) ≤ 7.106^k`,
    donde McKay es la autoridad natural). Nunca "que lo saquen ellos".
 3. Mantener el tono de esta correspondencia: corto, cálido, cero reclamo.
+
+## 2026-08-14 — Comment del foro (#82) EDITADO
+
+El comment del 11/08 en `erdosproblems.com/forum/thread/82` (que anunciaba los dos
+teoremas de v1) fue reemplazado el 14/08 por la versión corregida: cota superior
+acreditada a D–M v3, la dirección inversa como conjetura ("If true..."), lo probado
+etiquetado como condicional a las dos hipótesis, link al gist 108/108, agradecimiento a
+D–M por los comments, y disclosure de IA. Texto final: en el thread mismo (timestamp del
+edit es el registro).

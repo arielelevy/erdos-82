@@ -125,6 +125,11 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   **maximizar** `F` un testigo alcanza; para **minimizar** `F` hace falta infactibilidad
   certificada, y un timeout debe **descartar** el candidato.
 - Verificar a mano la propiedad del conjunto que devuelve el solver, siempre.
+- **Todo criterio nuevo se corre PRIMERO sobre el caso exacto/probado: si la verdad no lo
+  pasa, el criterio esta mal** (2026-08-13: (C1) lo fallaba la verdad exacta de gnp Y la de
+  spread; (T1) pasaba degenerado 0>=0). Y la estadistica debe calzar con el cuantificador
+  del enunciado: cola para "todos salvo m^-delta" ((E2)), nivel para convergencia no
+  monotona ((C1)), la variable del regimen asintotico (curva, no m chico).
 - **Fijar el criterio de corte ANTES de medir.** Es lo que salvó la lectura de `m=64` (tres
   veces: 16 → 20 → 24, siempre era saturación de búsqueda, no decaimiento).
 - **Nunca inferir `f(n)` exacto desde un `F(G)`**: un `F(G)` chico es sólo testigo de cota

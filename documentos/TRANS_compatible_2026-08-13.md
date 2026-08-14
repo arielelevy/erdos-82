@@ -1,0 +1,98 @@
+# El lado COMPATIBLE de (TRANS): la expansión libre choca EXACTAMENTE contra la pared conocida — y la salida es la dimensión O(1) de P1-H
+
+**2026-08-13, madrugada (plan v2, JT-2 refinada / el lema restante).** Intento del análogo
+del Lema de rebanado para la familia compatible. Resultado: la ruta "gratis" **no cierra, y
+falla por el exponente exacto que el proyecto ya conoce** — lo cual localiza la última
+pared de (RAM) con precisión de exponente. Etiquetas: **Cuenta / Reducción / Nombrado**.
+Estado global: `estado_2026-08-09.md`.
+
+## 1. La ruta libre, y su pared — **Cuenta**
+
+Plantilla del rebanado: expandir `1_compat` (y `g·σ`, `|g|`) en la base de caracteres
+centrados de los **datos locales** de `F` (aristas internas + `F→a,b`: `≈ k²/2 + 2k` bits),
+y acotar cada corrección con las cotas graduadas del perfil (`β`-scale por vértice
+`θ = β₂^{1/2} ≈ m^{−1/4}`).
+
+**La cuenta de convergencia.** Los patrones con `v` vértices aportan
+`≤ C(k,v)·2^{C(v,2)+2v}·β₂^{v/2}`; el término en `v` se comporta como
+
+```
+exp( v·ln k + (v²/2)·ln 2 − (v/4)·ln m )
+```
+
+que crece cuando `v > (ln m)/(2 ln 2) · ½ ⟹ v ≳ 0,72·log₂m`… pero los patrones llegan a
+`v = k = 0,52·log₂m`, y en `v = k` el exponente vale
+
+```
+k·[ (k/2)·ln2 − (ln m)/4 ] · (1+o(1))  =  k·ln m·( c/2 − 1/4 )  =  k·ln m·(c−½)/2 .
+```
+
+> **Para `c > ½` — que es el punto entero del teorema (`δ = c−½ > 0`) — la suma de
+> correcciones diverge como `m^{(c−½)/2·k}`-ish; para `c < ½` convergería.** La
+> transferencia gratis funciona exactamente hasta `c = ½` y ni un pelo más.
+
+**Y ese pelo es la moneda conocida.** `estado` §0(a): *"(TD) no admite abaratamiento —
+tres rutas independientes aterrizan todas en `m^{c−½}`"*. La expansión libre del lado
+compatible es **la cuarta ruta que aterriza en el mismo exponente** (a media potencia,
+`(c−½)/2`, porque acá se paga en `√`). No es un accidente: la familia compatible tiene
+masa `≈ 2^{−y} = m^{−c}`, y transferir un evento de esa masa con errores aditivos de
+escala `m^{−¼}` por vértice pierde exactamente cuando `c/2 > ¼`. **`δ` y la cancelación
+son la misma moneda, cuarta verificación.**
+
+⟹ **el lado compatible de (TRANS) NO es un lema tipo rebanado.** El rebanado transfería un
+evento de masa `2^{−L}` con `L ≤ y` pero contra correcciones por MONEDA (no por vértice
+del core), y por eso cerraba. Acá el condicionamiento y el observable viven en el mismo
+objeto — que es la definición de la cancelación.
+
+## 2. La salida que el proyecto ya construyó: la dimensión `O(1)` — **Reducción**
+
+`P1_histograma` §4 hizo exactamente el movimiento que esta pared exige: **bajar la
+dimensión de `y` a `w = O(1)`** (el Lema P1-H normaliza el histograma **por su propia
+masa**, y la reducción a (P1-EQ) deja el enunciado sobre los grados internos de `w = O(1)`
+vértices). En dimensión acotada, la expansión libre **sí** converge:
+
+```
+patrones con v = O(1) vértices:  error total ≤ k^{O(1)}·β₂^{1/2} = polylog(m)·m^{−1/4} → 0 ✓
+```
+
+⟹ lo que la pared prohíbe es transferir **eventos de dimensión `k`**; lo que permite es
+transferir **leyes marginales de dimensión `O(1)`** — que es lo único que (P1-EQ) pide.
+
+## 3. El núcleo restante, NOMBRADO — **(RATIO-EQ)**
+
+Lo que queda no es la expansión (converge en dimensión `O(1)`): es que (P1-EQ) habla de la
+ley de los grados internos **condicionada a compatibilidad**, o sea de un **cociente**
+`E[Φ_w·1_compat]/E[1_compat]` donde el numerador y el denominador, por separado, chocan
+contra la pared de §1 — pero **su cociente** puede transferirse si los errores se
+correlacionan (la normalización por masa propia de P1-H está diseñada para eso).
+
+> **(RATIO-EQ)**: *el cociente autonormalizado del histograma de P1-H — la ley de los
+> grados internos de `w = O(1)` vértices sobre la familia compatible — se transfiere del
+> host puro al perfil con error `(1+o(1))`.*
+>
+> Es **el último enunciado con contenido de (RAM)**: (TRANS)-rebanado está probado,
+> (TRANS)-compatible ⟸ (RATIO-EQ), y todo lo demás es stack o bookkeeping.
+
+**Por qué es creíble** (todo medido hoy, nada en contra): P1-puro exacto con decaimiento
+geométrico a `0,68`; la tasa sobre la curva **en hosts bajo el perfil** ≤ 0,82 sin deriva
+(minado, celdas resueltas); la desviación de intercambiabilidad chica en sanos y grande en
+el control; y la falla del gate MW apunta al **determinante de codegrees**, que es
+precisamente el primer término no trivial de (RATIO-EQ) — o sea, el objeto ya tiene su
+primera corrección identificada y validada empíricamente (`abundancia_det.py`).
+
+**Por qué no está probado**: correlacionar los errores del numerador y del denominador
+exige trabajar con la medida condicionada — el mismo tipo de análisis que (P1-EQ) siempre
+pidió ("CLT local en dimensión constante **sobre la familia compatible**"). La novedad de
+hoy es que quedó **aislado como cociente, con su primera corrección nombrada, y con la
+pared que cualquier ruta alternativa va a chocar calculada con exponente exacto.**
+
+## 4. Consecuencia para el tablero
+
+```
+(RAM) ⟸ (TRANS) + stack
+(TRANS) = [rebanado: PROBADO (TRANS_rebanado)] + [compatible ⟸ (RATIO-EQ)]
+(RATIO-EQ) = el último enunciado con contenido — dimensión O(1), cociente autonormalizado,
+             primera corrección = determinante de codegrees (ya validado empíricamente)
+rutas alternativas al compatible: CERRADAS con exponente (la expansión libre diverge
+             como la moneda m^{c−½}, cuarta verificación)
+```

@@ -368,3 +368,57 @@ no-Ramsey y éste es el primero. La versión condicional es publicable por sí m
 (H̄-final) se enuncia como conjetura con su evidencia de escalamiento (el patrón
 Alexeev–Mixon de declaración de IA aplica). El núcleo (M2-min/(TD)) es el caso base de
 T1-débil: el mismo teorema, fortalecido, es el camino a #82.
+
+---
+
+## §0.18 ►► EL TEOREMA, FORMA FINAL CONDICIONAL — 2026-08-14 (capstone de la campaña)
+
+Tras la campaña del 13–14/08 (port a Julia con tolerancia 0; `Σ^{1/k}` resuelta sobre la
+curva; Ψ-q exacto; `δ*(γ)` barrida; (TRANS) formulada y su lado rebanado probado;
+P1-puro exacto hasta `k=24` con ley polinomial hasta `k=300` por modelo; (RATIO-EQ) con
+sus dos extremos verificados), el teorema queda así:
+
+> **Teorema (RAM), forma final.** Sea `A(·)` una familia con `R(k,λk) ≤ A(λ)^{k+o(k)}`
+> en un entorno de `λ ∈ [2,3]`. Condicional a **(RATIO-EQ)** y al **bookkeeping declarado**
+> (lista abajo), para todo `γ > 0`:
+> ```
+> f(n) ≥ (½ + δ*(γ; A))·log₂n − O_γ(1) ,      sup_γ δ*(γ; h_GNNW) = 0,0356 .
+> ```
+
+**El único enunciado con contenido pendiente:**
+
+> **(RATIO-EQ)** — *el cociente autonormalizado de P1-H (la ley de los grados internos de
+> `w = O(1)` vértices sobre la familia compatible) se transfiere del host puro a los hosts
+> bajo el perfil con distorsión `O(poly(k))`.*
+>
+> Estado de evidencia (14/08): **verificado EXACTO** en toda la ventana homogénea
+> (`p ∈ [0,50, 0,544]`, distorsión en `[0,80, 1,15]`, ∀m); **verificado MC 6/6** en la
+> inhomogeneidad máxima de dos bloques; y la exigencia es débil porque la formulación
+> operativa es P1-frac con barra CONSTANTE (`E[s²] ~ k^{−1,8} ≪ 0,646`). La prueba formal:
+> expansión alrededor del homogéneo con primera corrección en `Σ(q_v−q̄)²` (C1-E-c).
+
+**El bookkeeping declarado** (nada de esto es mecanismo nuevo; cada ítem tiene su nota):
+
+1. La cola de `Hw_cuantificada` §2 (momentos `2k`): **Esquema con constantes pendientes** —
+   el pase media→instancia del colapso pasa por acá. (La media está probada sin tope de
+   orden: `TRANS_rebanado` §5.)
+2. El Lema (H_w-cond, rebanado): **probado** (`TRANS_rebanado`), condicional al colapso.
+3. `(EB-Ψ)`: Lema EB-L² probado + recursión + (EB-cond) ⟸ rebanado ⟹ **cerrado
+   condicional al stack**.
+4. Las pérdidas `o(k)` de GNNW, `ℓ ≥ L₀`, masa→sesgo: van al `−O(1)` del enunciado
+   (declarado desde `perfil_capas` §5).
+
+**Lo que la campaña dejó PROBADO o EXACTO (selección):**
+- `δ*(γ)` es una curva con `sup = 0,0356`; binding `s=½, t=0,6225, λ*=2,56` (base 7,106);
+  el `λ=3,6/9,304` es el techo — **verificado por migración** (`conjunta.jl techo`).
+- La vara por término (0,947/vértice) **muere asintóticamente**: la tasa de `w=1` cruza en
+  `k ≈ 85–90` (ley polinomial `~k^{−0,9}`, exacta hasta `k=24`, modelo hasta `k=300`).
+  **P1-frac (barra constante) es la formulación** — la cancelación es agregada.
+- `Σ^{1/k}` sobre la curva: `1,6878 / 1,6140 / 1,6549` (`k=4,5,6`, `noresu={}`) contra
+  vara 1,947, con control S6 a igual `k` y presupuesto (margen ~0,30). **Medido.**
+- Ψ-q: exacto en host puro (`r₃ → 1` a 6 decimales), respaldado bajo el perfil, exacto en
+  dos bloques (MC clava el exacto en 7/7 con `|z| ≤ 0,82`).
+- Grilla **108/108 certificados** (gist listo).
+
+**Vida útil**: ventana **8,2 %** sobre el `3,7992` vigente (a `γ=0,001`), contra el salto
+histórico de 4,8 % — el teorema sobrevive a un salto igual al mayor conocido.

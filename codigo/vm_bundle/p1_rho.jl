@@ -97,8 +97,11 @@ function nivel_k_dft(k::Int)
             (0 <= alpha <= k && 0 <= beta <= k && 0 <= L <= k) || continue
             degof = [q + (lo ? 0 : 1) - a - bb for (a, bb, lo) in est]
             ok_e = [0 <= degof[j] <= k - 1 for j in 1:ne]
-            accN = 0.0 + 0.0im; accD = 0.0 + 0.0im
-            for iu in 1:n1, iv in 1:n1, it in 1:n1, iz in 1:2
+            accNs = zeros(ComplexF64, Threads.maxthreadid())
+            accDs = zeros(ComplexF64, Threads.maxthreadid())
+            Threads.@threads for iu in 1:n1
+              tid = Threads.threadid()
+              for iv in 1:n1, it in 1:n1, iz in 1:2
                 u = wu[iu]; v = wu[iv]; t = wu[it]; z = iz == 1 ? 1.0 : -1.0
                 fD = 0.0 + 0.0im; fN = 0.0 + 0.0im
                 @inbounds for j in 1:ne
@@ -128,9 +131,11 @@ function nivel_k_dft(k::Int)
                             wu[mod(L * (it - 1), n1)+1])
                 # paridad: proyector (1 + zeta)/2 con zeta = +-1 -> promedio con peso 1 (z=+1) y
                 # la paridad global par se selecciona sumando ambos z sin fase extra
-                accD += fase * pD * v1D
-                accN += fase * pN * v1N
+                accDs[tid] += fase * pD * v1D
+                accNs[tid] += fase * pN * v1N
+              end
             end
+            accN = sum(accNs); accD = sum(accDs)
             M = Float64(n1)^3 * 2.0
             NUM += sg_tau0 * real(accN) / M * 2.0        # el *2 de la paridad del modelo
             DEN += real(accD) / M * 2.0

@@ -184,8 +184,9 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 - **Julia**: `C:\Users\ArielLevy\AppData\Local\Programs\Julia-1.12.6\bin\julia.exe`.
   **No hay paquetes instalados** (`SpecialFunctions` NO está): escribir `lgamma` propio
   (Lanczos, en `sigma_celda.jl`) o usar binomios exactos en `BigInt`. **139×** en conteo
-  exhaustivo, 700–800× en dinámica, **44–124×** en el medidor de `Σ`. No perseguir
-  `ORTools.jl` (wrapper y JLL mingw rotos).
+  exhaustivo, 700–800× en dinámica, **44–124×** en el medidor de `Σ`. ⚠ `ORTools.jl` roto SOLO en Windows
+  (JLL mingw); **en Linux `ORTools_jll` instala y carga** (verificado en la VM,
+  2026-08-14) — CP-SAT nativo desde Julia es viable ahi si hiciera falta.
 - ⚠ **Julia no admite `cond && f()` con `@__FILE__` al top level** ni `x = ...` en soft
   scope dentro de `for` al top level: envolver en `if ... end` y en funciones.
 - **★ Para validar un port contra Python con tolerancia 0, replicar el RNG** (`pyrandom.jl`:

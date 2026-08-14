@@ -439,7 +439,38 @@ fija la constante `√(2e)`. Teoremas A y B quedan como están.
 
 ---
 
-## 4duodecies. ★★★ ESTADO VIGENTE — 2026-08-13 (lo de abajo pasa a histórico)
+## 4terdecies. ★★★ ESTADO VIGENTE — 2026-08-14: v2 type-based ENVIADA; nace la línea (LLT)
+
+**El documento que manda sigue siendo `documentos/estado_2026-08-09.md`** (§0quater es
+esta entrada en largo). Lo de §4duodecies vale entero; lo que cambió hoy:
+
+La crítica de Dyson–McKay (12/08, verificada punto por punto: correcta) desarmó las dos
+pruebas de la v1 (arXiv:2608.08169); su v3 (arXiv:2604.08215v3, 13/08) probó la cota
+superior con `√(2e)` por vía logística, **dejando explícitamente la dirección inversa**
+("that nice idea was entirely yours"). La v2 —reposicionada: conjetura de optimalidad +
+Teorema condicional `F ≥ n^{1/2−ε}` bajo (LLT)+(COR) + lemas incondicionales nuevos
+(traza uniforme, overlap grande por anticoncentración, segundo momento ponderado)— pasó
+un **gate adversarial de 3 revisores** (cazó un bug de paridad en (LLT) pre-publicación)
++ dos pasadas a mano, y quedó **submitted como replacement** (`submit/7951719`, 14/08).
+Gist actualizado (108/108). Detalle: `plan_v2_typebased_2026-08-13.md` (checklist +
+gate); correspondencia y pendientes con D–M: `correspondencia_DM_2026-08.md`.
+
+**⚠ HACER — línea nueva (LLT), retomable apenas se anuncie la v2. NO OLVIDAR:**
+1. **Ruta perturbativa de (LLT)**: en la ventana el modelo es casi homogéneo (variación
+   `≤ 2Lw → 0`) ⟹ perturbar la enumeración homogénea McKay–Wormald/Liebenau–Wormald.
+   Anunciada en el paper como trabajo en curso ("the author is pursuing it"). Exploración
+   acotada estilo JT con criterios de corte prefijados. **Es pariente directo de (TRANS)**:
+   la crítica certifica por vía independiente que el cuello de TODO (la v2 y (RAM)) es la
+   familia (LLT)/(P1-EQ)/(TRANS) — misma pared, geometría más blanda en la ventana.
+2. **(COR) no se ataca de frente**: se reduce a una (LLT) bilateral con precisión
+   `1+o(1)` (el condicionamiento corre los grados de T en `~√κ` y el drift gaussiano lo
+   tarifa en `e^{O(κ²/y)}` — la forma exacta de (COR)). Registrado en el paper, Remark 4.4.
+3. Post-anuncio v2: pedido suave a D–M de nota "independently announced" (ver
+   `correspondencia_DM_2026-08.md` §Pendientes, con la evidencia de fechas).
+
+Nada de esta jornada toca la cadena (RAM) de abajo.
+
+## 4duodecies. ★★★ ESTADO — 2026-08-13 (superado en el orden por 4terdecies)
 
 **El documento que manda sigue siendo
 [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md).** Lo de §4undecies

@@ -10,8 +10,9 @@ seis líneas) → `documentos/sintesis_RAM_2026-08-08.md` (las demostraciones) �
 hace falta contexto. §1–§4, §4octies, §4decies y §4novies son el registro de cómo se llegó
 acá, con lo vigente marcado.
 
-⚠ Las secciones `## 4*` van en orden **descendente de fecha**: 4undecies (12/08) es la más
-nueva, después 4decies (09/08), 4novies (07–08/08), 4octies (07/08).
+⚠ Las secciones `## 4*` van en orden **descendente de fecha**: 4terdecies (14/08) es la
+más nueva, después 4duodecies (13/08), 4undecies (12/08), 4decies (09/08), 4novies
+(07–08/08), 4octies (07/08).
 
 ⚠ **2026-08-14**: la v1 del paper type-based (arXiv:2608.08169) fue refutada por la crítica
 de Dyson–McKay y la v2 reetiquetada está lista — correspondencia, evidencia de fechas y

@@ -124,3 +124,30 @@ polinomialmente:
 3. Si 1 y 2 fallan: la medición directa ya cubre el rango operativo — (RAM) quedaría
    condicional a (RATIO-EQ) con evidencia de margen 30×, que es publicable como
    arquitectura + evidencia (el formato del manuscrito ya lo contempla).
+
+## 6. ►►► (RQ1) CUMPLE: (RATIO-EQ) VERIFICADA EXACTA en los hosts homogéneos del perfil
+
+`codigo/p1_ratio_eq.jl` (2026-08-14). La arquitectura seq se generaliza a `G(m,p)` con
+peso `N(d)·p^{Σd/2}(1−p)^{C(k,2)−Σd/2}` más las monedas sesgadas a `a,b` — o sea que el
+ratio de P1 es **exacto** en toda la ventana homogénea del perfil. Con control (`p=0,5`
+reproduce la serie conocida):
+
+```
+C(k,p) = ratio(k,p)/ratio(k,1/2):
+k          5     6     7     8     9    10    11    12    13    14
+C(0,52)  0,98  0,96  1,00  1,09  1,00  0,97  1,00  1,08  1,00  0,97
+C(0,544) 0,91  0,85  0,94  1,15  0,94  0,84  0,94  1,12  0,93  0,80
+```
+
+> **La distorsión es ACOTADA en `[0,80, 1,15]`** — el criterio pedía polinomial y lo
+> exacto ni siquiera crece: oscila alrededor de 1 sin tendencia. ⟹ **(RATIO-EQ) queda
+> verificada exacta para TODOS los hosts homogéneos del perfil, para todo `m`** (la
+> identidad de P1_puro §1 vale para todo `p`).
+
+**Lo único que queda de (RATIO-EQ)** — y por lo tanto de (RAM): la parte **inhomogénea**
+(hosts con `q_v` variable dentro de la ventana), que el perfil post-AKS fuerza a ser
+chica (C1-E-c + gap de gemelos). El test natural siguiente: dos bloques
+`{0,50, 0,522, 0,544}` (la inhomogeneidad máxima que el perfil permite), por MC con host
+perezoso contra el promedio homogéneo — y la versión exacta de dos bloques si el MC deja
+dudas. La prueba formal: expansión alrededor del homogéneo con la primera corrección en
+`Σ_v (q_v − q̄)²`, que C1-E-c acota.

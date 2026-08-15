@@ -35,7 +35,7 @@ function qchi(A, q, Lset::Vector{Int}, m::Int)
 end
 
 function main()
-    m = 1024
+    m = length(ARGS) >= 1 ? parse(Int, ARGS[1]) : 1024
     rng = MersenneTwister(31)
     A = falses(m, m)
     for u in 1:m, v in (u+1):m

@@ -187,10 +187,11 @@ function corrida(nombre::String, h::Host, k::Int)
 end
 
 function main()
-    println("== E.2: corr_T exacto por enumeracion completa, k=4, m=64 ==")
-    r1, m1 = corrida("gnp 1/2", gnp_host(64, 13), 4)
-    r2, m2 = corrida("dos bloques perfil", gnp_host(64, 17; bloques = true), 4)
-    rt, mt = corrida("twin t=4 (informativo)", twin_host(64, 19), 4)
+    m = length(ARGS) >= 1 ? parse(Int, ARGS[1]) : 64
+    println("== E.2: corr_T exacto por enumeracion completa, k=4, m=$m ==")
+    r1, m1 = corrida("gnp 1/2", gnp_host(m, 13), 4)
+    r2, m2 = corrida("dos bloques perfil", gnp_host(m, 17; bloques = true), 4)
+    rt, mt = corrida("twin t=4 (informativo)", twin_host(m, 19), 4)
     ok1 = r1 <= 0.25 && r2 <= 0.25
     ok2 = maximum(m1[2:4]) <= m1[1] * 1.5 && maximum(m2[2:4]) <= m2[1] * 1.5
     println("\nE2T (i) max sanos = $(round(max(r1,r2),digits=4)) <= 0.25 : ", ok1 ? "OK" : "!! FALLA")

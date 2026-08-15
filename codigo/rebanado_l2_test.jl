@@ -15,7 +15,7 @@
 using Random, Statistics
 
 function main()
-    m = 1024
+    m = length(ARGS) >= 1 ? parse(Int, ARGS[1]) : 1024
     rng = MersenneTwister(29)
     A = falses(m, m)
     for u in 1:m, v in (u+1):m

@@ -106,6 +106,9 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   bajo `C_need ≈ 0,54`. **Gap de mecanismo** (composición lado Ramsey), no bookkeeping.
   (H̄-final) sigue Hipótesis, blanco exacto en el doc. ⚠ Escribir `K(p→1) → 2·0,5193`
   (la región da 0,70; el spread `t→1` no cerraría sin la mejora).
+- **(S3b) CERRADO** (`SMOOTH_S3b_2026-08-15.md`: trivial + puro exacto Θ(k) + transferencia
+  vía S1.1/(S2b-cond), sin circularidad) ⟹ **(SMOOTH) sin ítems propios pendientes**.
+  Queda de (RAM): `γ*` por orden, pase en limpio de integración, y (H̄-final).
 - **★★ (EB-cond) ⟸ (H_w-cond)**, una sola condición nombrada con auto-similaridad
   (`EB_cond_condiciones`); (F1) probado para gnp; (K1)/(K2) CUMPLEN (gnp PLANO en L_j,
   cola 0) y **el rebanado REGULARIZA a spread** (1,75→1,03) ⇒ el rebanado es aliado.

@@ -126,8 +126,12 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   (PL3: constante ≈ 1); Markov doble ⟹ R′(i) Probado cond. clase, `c < 0,88`,
   **cuantificador de (E2)**. R′(ii)(iii) Esquema fuerte (calco con ancla). ⚠ Se pierde
   el "sin unión" ⟹ requisito: pivotes oblivious — chequear (EB-Ψ) es el próximo ítem.
-  Cola: R′(ii)(iii), chequeo oblivious, resto del pase en limpio, frente de clase,
-  gatear Rama D.
+- **★★ Árbol de (EB-cond) ESTRUCTURADO, oblivious CERRADA** (`EB_cond_arbol`): tipicidad
+  condicional en vez de oblivious — el χ² corre sobre el host entero y el Frobenius
+  restringido sólo decrece (PL5: celda/uniforme = 0,96, sin sesgo). Lema A.1 +
+  presupuestos del árbol (`c < 0,79`) ⟹ el "Plancherel conjunto" de EB_Psi §4 = A.1 +
+  EB-L² + R′(i) encadenados (Esquema fuerte). Cola: R′(ii)(iii), nota de encadenamiento
+  + momento sin-reemplazo (1 pág.), resto del pase en limpio, frente de clase, Rama D.
 - **★★ (EB-cond) ⟸ (H_w-cond)**, una sola condición nombrada con auto-similaridad
   (`EB_cond_condiciones`); (F1) probado para gnp; (K1)/(K2) CUMPLEN (gnp PLANO en L_j,
   cola 0) y **el rebanado REGULARIZA a spread** (1,75→1,03) ⇒ el rebanado es aliado.

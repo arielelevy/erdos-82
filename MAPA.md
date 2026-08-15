@@ -34,15 +34,14 @@ a su nota, y el estado global manda en `documentos/estado_2026-08-09.md`.
 
 ## 2. En curso AHORA (en orden)
 
-1. **DIC-B1/B2** (Apéndice A, lo único que le falta a T2) — mecanismo gateado
-   (`ramaD_gate_2026-08-15.md`: constantes del Lema 8 ✓, anidamiento ✓, crossover
-   `σ* = 0,0317 ⟹ δ′ = 0,0210` reproducido). Hallazgo al fijar cuantificadores (15/08):
-   post-simplificación el banco sólo tiene que comer **fallas de gemelos** (la banda de
-   pares sesgados la excluye `B_spec`/B.1), que son las más baratas (`t → 1`) ⟹ `δ′`
-   sube de 0,021 hacia `δ*`; la carga real es **casar el máximo (hipótesis) con la masa
-   (Lema 8)**: derivar el umbral de tolerancia de los tres consumidores de gemelos
-   (L2.2-apretado, MX, `γ₀` del cake) — pocos gemelos ⟹ tipicidad/borrado; muchos ⟹
-   masa ⟹ Lema 8 barato.
+1. **Cerrar T2**: la redacción DIC-B1/B2 está HECHA (`DIC_B1B2_2026-08-15.md`: marco
+   sólo-gemelos, tricotomía (a)/(b1) Probados, **Lema DIC-B3.1 probado** — el ½ del
+   crossover por composición off-diagonal — y la cuenta `δ′(δ,t)` con los controles del
+   gate). Quedan DOS pruebas por hacer: **(b2) matching de gemelos** (candidato barato:
+   tolerancia típica de los consumidores — chequear L2.2, MX y `γ₀` del cake) y la
+   **nota de re-entrada de la pila** (costo de re-normalizar por escala; F.4 por-host).
+   El enunciado queda en 0,521; la mejora a 0,534 (marco sólo-gemelos) está GATEADA
+   para después.
 2. **Manuscrito** con el plano fijado (`RAM_simplificacion` §5: cuerpo / Apéndices
    A bancos, B vara, C ruta espectral) → **gate adversarial** (checklist
    enunciado-por-enunciado contra estado + crítica hostil) → envío.

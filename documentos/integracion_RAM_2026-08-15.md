@@ -105,4 +105,37 @@ Todo lo demás de la jornada   SIN CAMBIO (SMOOTH, ensamble, H-cola, B.1/B.2, S3
 3. El frente de clase (AKS/dicotomía ⟹ `B_spec`, gemelos, normalización).
 4. Gatear la cuenta incondicional de la Rama D; menores (DIC-P, `K(p→1)`).
 
+## 6. Segunda pasada (mismo día): la pata COMPATIBLE — auditada, CONSISTENTE, y con una simplificación
+
+Auditoría de `(TRANS)-compatible ⟸ (RATIO-EQ) ⟸ (SMOOTH)` (`TRANS_compatible`,
+`RATIO_EQ`), enunciado por enunciado:
+
+- **La reducción a dimensión 1** (RATIO_EQ §1: singleton + re-condicionamiento de `u₀`):
+  identidades Probadas y verificadas en código ✓. **La circularidad del switching**: ya
+  verificada el 14 ("PROBADA sin (TD) — PASA", commit `a2381e6`) ✓.
+- **⚠ Hallazgo (simplificación, nadie la había escrito)**: de los TRES movimientos
+  elementales de S1 §4 (bit `a`, bit `b`, arista interna), **sólo el movimiento-`a`
+  necesita la anti-concentración** de (S2b-cond)/(S3). Los otros dos son **resueltos por
+  clase**: la pertenencia a `T_π` ya fija la adyacencia de `v` a `b` (`b_v = p_b`) y a
+  todo `u ∈ F₀` (el perfil `S`) ⟹ sus cocientes son comparaciones de **tamaños de celdas
+  hermanas** (a través del bit `p_b` / del slot del perfil) — exactamente lo que
+  **R′(i)** entrega, con el cuantificador de (E2). El "ídem con `b` en el lugar de `a`"
+  de S1 §3 era cierto pero por una razón MÁS barata. Contabilidad final del (SMOOTH):
+  **1 estadística de desviación (ancla `a`) + 2 comparaciones de tamaños de celda.**
+- **La ruta (b) de (RATIO-EQ)** (expansión alrededor del homogéneo, RQ1 exacto + RQ2
+  6/6 y VM `k ≤ 11`): con la ruta (a) —(SMOOTH)— cerrada condicional a la clase, la
+  "prueba formal de la expansión" **deja de ser obligación** y queda como **respaldo
+  verificado** (dos casos extremos, uno exacto).
+- Sin hallazgos en contra: la pared `m^{(c−½)/2}` de TRANS_compatible §1 sigue
+  correctamente esquivada (nunca se transfiere el evento `k`-dimensional; sólo cocientes
+  bajo corrimientos unitarios, y ahora 2 de 3 ni siquiera son cocientes de desviación).
+
+**Con esto, el árbol de (RAM) queda auditado entero**: rebanado (reparado, L²),
+compatible (acá), (SMOOTH) (cerrado), H-cola (inducción escrita), (H̄) (espectral),
+(EB)-árbol (estructurado). Las obligaciones consolidadas de todo el programa:
+(1) redacciones de ~1 página: momento sin-reemplazo acotado (BK-K.1-género), nota de
+encadenamiento del árbol, R′(ii)(iii) con ancla, forma en media a órdenes mixtos (el
+flag de E.2); (2) el frente de clase (AKS/dicotomía ⟹ `B_spec`, gemelos, normalización);
+(3) gatear la Rama D. **Ninguna es un mecanismo por descubrir.**
+
 El estado global vive en `estado_2026-08-09.md`.

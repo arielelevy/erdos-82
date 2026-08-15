@@ -37,9 +37,12 @@ a su nota, y el estado global manda en `documentos/estado_2026-08-09.md`.
 1. **Cerrar T2**: la redacción DIC-B1/B2 está HECHA (`DIC_B1B2_2026-08-15.md`: marco
    sólo-gemelos, tricotomía (a)/(b1) Probados, **Lema DIC-B3.1 probado** — el ½ del
    crossover por composición off-diagonal — y la cuenta `δ′(δ,t)` con los controles del
-   gate). Quedan DOS pruebas por hacer: **(b2) matching de gemelos** (candidato barato:
-   tolerancia típica de los consumidores — chequear L2.2, MX y `γ₀` del cake) y la
-   **nota de re-entrada de la pila** (costo de re-normalizar por escala; F.4 por-host).
+   gate). Quedan DOS pruebas por hacer: **(b2)-MX** — de los tres consumidores, L2.2/ε₂
+   y cake ya TOLERAN el matching (Probado, split §2bis; y B.1 verificado: el matching
+   no infla `B_spec`); falta sólo MX, cuya serie `C(n_c,s)` amplifica el aditivo —
+   salida señalizada: exclusión de socios por dentro de la expansión del ensamble
+   (≤ 1 socio por vértice ⟹ costo `1+O(s²/m)`, género Lema M) — y la **nota de
+   re-entrada de la pila** (costo de re-normalizar por escala; F.4 por-host).
    El enunciado queda en 0,521; la mejora a 0,534 (marco sólo-gemelos) está GATEADA
    para después.
 2. **Manuscrito** con el plano fijado (`RAM_simplificacion` §5: cuerpo / Apéndices

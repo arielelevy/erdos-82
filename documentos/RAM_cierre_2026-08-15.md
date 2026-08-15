@@ -35,8 +35,8 @@ Conjunta δ* = 0,0356          CUENTA ✓ (envolvente)  delta_star_gamma; grilla
 ──────────────────────────────────────────────────────────────────────────────────────
 (F-recentrado):
   rank gratis + corte         PROBADO                F_recentrado + cierre §1/F.4
-  F.2 dicotomía por spike     PROBADO salvo interp.  patas VERIFICADAS (FRV1 17×→cura
-                              (1 pág.)               1,0 a 2^24; FR3 localizado 0,94)
+  F.2 dicotomía por spike     PROBADO (tricotomía)   F2_interpolacion; FRV1 17×→cura
+                                                     1,0 a 2^24; FR3 localizado 0,94
   F.3(a) identidades          REFERENCE-FREE         S1.1 "host arbitrario"; S2.1
   F.3(b) aparato por-par      PROBADO + MEDIDO       L2.1-par, RF2 (2e−16), FR1b/FR2
   F.3(c) cociente modulado    PROBADO                F3c; FC1 exacto (0,021 vs 0,44)
@@ -80,8 +80,8 @@ Bancos (T2)                   GATEADO; Esquema       ramaD_gate; DIC-B1/B2 por e
 
 1. ~~**F.3(c)**~~ **PROBADO el mismo día** (`F3c_2026-08-15.md`: mismo-𝒜 de S1.1 ⟹
    distorsión constante; FC1 exacto 0,021 vs 0,44 — margen 20×).
-2. **F.2-interpolación** — partir cada autovector en soporte/resto (1 página; las dos
-   patas medidas).
+2. ~~**F.2-interpolación**~~ **PROBADA el mismo día** (`F2_interpolacion_2026-08-15.md`:
+   tricotomía por spike — spread/denso/soporte-chico, cruzados resueltos).
 3. **DIC-B1/B2** — sólo para T2 (los bancos por escrito; mecanismo gateado).
 4. **La vara de cancelación** — es la ÚNICA pieza empírica load-bearing: exacta en el
    puro hasta `k = 8`, medida en curva con margen 3× y control twin. Subirla a Probado

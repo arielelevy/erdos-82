@@ -135,9 +135,14 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   el **spike espectral difuso** (`½+ηv_uv_w`) pasa toda la dicotomía sin dar bancos y
   rompe la cadena por `B_spec = Θ(m)` ⟹ δ′ condicional al frente espectral (la MISMA
   condición única de (RAM); D come gemelos y (H̄)). Bancos NO suben δ* (min-max). ⟹
-  **EL FRENTE ESPECTRAL es el único frente externo del programa**; candidato:
-  re-centrado por perfil de densidad (rank bajo) en el lado AKS. Cola: frente espectral,
-  redacciones ~1 pág. (R′(ii)(iii), nota árbol, momento sin-reemplazo, media mixta).
+  **EL FRENTE ESPECTRAL es el único frente externo del programa**.
+- **★★★ Frente espectral DELIMITADO** (`frente_espectral`): los enunciados fallan de
+  verdad en el difuso (cosh, `4η²ℓ`); **Lema F.1 (Probado): el espectro dañino es de
+  rank `≤ ℓ/(4tol²) = O(log³m)`** (Frobenius); bloques MUERTA (`2^r`); ruta viva:
+  **re-centrado por pares** — las identidades del stack son locales y sobreviven
+  (chequeado); carga = referencias por-par (género RQ1/RQ2). **(F-recentrado) ⟹ (RAM)
+  incondicional + companion δ′.** Cola: (F-recentrado) (el trabajo grande), redacciones
+  ~1 pág. (R′(ii)(iii), nota árbol, momento sin-reemplazo, media mixta).
 - **★★ (EB-cond) ⟸ (H_w-cond)**, una sola condición nombrada con auto-similaridad
   (`EB_cond_condiciones`); (F1) probado para gnp; (K1)/(K2) CUMPLEN (gnp PLANO en L_j,
   cola 0) y **el rebanado REGULARIZA a spread** (1,75→1,03) ⇒ el rebanado es aliado.

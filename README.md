@@ -827,46 +827,57 @@ Plan detallado y reglas de evidencia:
 #### 15.0 Lo vigente
 
 **(RAM) `f(n) ≥ (½+δ)log₂n` no está probada**, pero al cierre del 2026-08-15 quedó
-**condicional únicamente a las hipótesis de CLASE de nivel ≤ 2** (`B_spec = O(1)`,
-gap de gemelos, normalización) — las que el stack carga desde el origen. Ventana
-`δ ∈ (0,02, ~0,0356)` sobre el piso heredado **0,5192** (GNNW 2024).
+**condicional a UN solo enunciado externo, (F-recentrado)** (`frente_espectral`), con
+`δ` hasta `δ* = 0,0356` sobre el piso heredado **0,5192** (GNNW 2024) — y con un
+**companion incondicional `f(n) ≥ 0,521·log₂n`** (bancos de books) colgando del MISMO
+enunciado. El árbol quedó **auditado entero** y verificado a escala en la VM.
 
-##### ★★★ 2026-08-14/15: (SMOOTH) cerrado, la inducción de H-cola escrita, y (H̄-final) DESCARGADA
-
-La jornada 14-noche/15 convirtió el "sin mecanismos por descubrir" en hechos, y cuando
-apareció la única idea genuinamente faltante, la encontró:
+##### ★★★ 2026-08-14/15: el cierre — dos jornadas que comprimieron toda la condicionalidad en un enunciado
 
 ```
-(RAM) ⟸ (TRANS) + stack
-  (TRANS)-rebanado ......... PROBADO (⟸ colapso-instancia ⟸ media probada + H-cola)
-  (TRANS)-compatible ⟸ (RATIO-EQ) ⟸ (SMOOTH)      [reducción a dimensión 1]
-  (SMOOTH) ................. SIN ÍTEMS PROPIOS PENDIENTES:
-     S1, S2 exactos; S2b-media PROBADO sin módulos (BK-K como lema: Gram/Schur,
-     constante 4·B_spec); BK-W PROBADO y abaratado (cota trivial |λ_S| ≤ λ_∅ basta);
-     ensamble de (S2b-cond) en base sesgada (identidad exacta 1,8e−15; la masa de
-     ventana SE CANCELA algebraicamente — la moneda excluida por álgebra); Lema E.2
-     PROBADO (dos regímenes, término plano predicho y clavado: 0,052–0,062 vs 2^{−k});
-     (S3) probado condicional; (S3b) cerrado (Θ(k) exacto + transferencia)
-  H-cola ................... LA INDUCCIÓN ESCRITA (Lema W1-central por la recurrencia
-     de BK-K.1; ronda única con constantes; media→instancia con el cuantificador de (E2))
-  (H̄-final) ............... DESCARGADA: Lemas B.1 y B.2 PROBADOS (espectral):
-     tr(X⁴) ≤ λ_max²m² ⟹ pares t-sesgados ≤ m^{−1+o(1)}/t² — (H̄) SE DEDUCE de
-     B_spec = O(1); orden j vía e_j(±1) = Krawtchouk (¡sin gemelos!)
+(RAM) ⟸ (TRANS) + stack ⟸ ... ⟸ (F-recentrado)          [el ÚNICO frente externo]
+  (SMOOTH) ............ CERRADO: S1/S2 exactos; BK-K y BK-W probados como lemas
+     (BK-K: Gram/Schur, constante 4·B_spec; BK-W ABARATADO: la cota trivial basta);
+     ensamble en base sesgada — la masa de ventana SE CANCELA algebraicamente (la
+     moneda, excluida por álgebra; identidad 1,8e−15); Lema E.2 con su término plano
+     PREDICHO y clavado (0,052–0,062 vs 2^{−k} = 0,0625); (S3)/(S3b) cerrados
+  H-cola .............. la inducción ESCRITA (Lema W1-central por la recurrencia de
+     BK-K.1; ronda única; media→instancia con el cuantificador de (E2))
+  (H̄-final) .......... DESCARGADA (4 ramas paralelas): espectral B.1/B.2 —
+     tr(X⁴) ≤ λ_max²m² ⟹ (H̄) SE DEDUCE de B_spec; e_j(±1) = Krawtchouk, sin gemelos
+  rebanado ............ DEGRADADO y REPARADO en L² (pase en limpio: la hipótesis
+     por-instancia era INSATISFACIBLE a orden ≥ 3 — piso CLT plano, medido; el
+     Parseval del sublático ES el χ² de trazas, y el Frobenius de B.2 lo paga)
+  (EB)-árbol .......... estructurado (tipicidad condicional — sin hipótesis oblivious:
+     el χ² corre sobre el host entero y el Frobenius restringido sólo decrece)
+  compatible .......... auditado consistente (sólo el movimiento-`a` necesita
+     anti-concentración; `b` y arista son comparaciones de tamaños de celda = R′(i))
 ```
 
-La descarga de (H̄-final) salió de **cuatro ramas paralelas** (`ramas_Hfinal_2026-08-15.md`)
-tras computar el techo de la dicotomía (`DIC_techo_2026-08-15.md`: el gap `t ∈ [0,1, 0,45]`
-era real para la ruta sesgo→hom; la solución es sesgo→espectro). Quedaron además: una
-ruta de respaldo completa (la dicotomía corregida — el `3^ℓ` de W1-central era sobrecargo),
-dos reservas (bancos de books, que cubriría también los gemelos y cuyo `δ′ ≈ 0,021`
-incondicional está POR GATEAR; y el Lema 11-3I de dos bolsillos), y dos entierros con
-prueba (DRC con adversario explícito; cancelación de signos con lema de mismo signo).
+**Los gates dijeron la verdad**: la Rama D pasó el gate mecánico pero su "δ′
+incondicional" se rebajó — el **spike espectral difuso** pasa toda la dicotomía sin dar
+bancos y rompe la cadena por `B_spec` (y ahí los ENUNCIADOS fallan, no sólo las
+pruebas). El frente quedó delimitado: **Lema F.1 — el espectro dañino es SIEMPRE de rank
+`O(log³m)`** (Frobenius, una línea); la ruta es **re-centrado por pares** (las
+identidades del stack son locales y sobreviven — chequeado). Enterrados con prueba: DRC
+(adversario explícito), cancelación de signos (lema de mismo signo), bloques
+espectrales (`2^r`), pivotes+increment como palanca de techo (inclusión en GNNW —
+**quinta confirmación de que el techo `δ*` es externo**: la envolvente `h(λ)` en
+`λ ∈ [2,3]`, pedido `R(k, 2,56k) ≤ 7,106^k`).
 
-**Lo que queda de (RAM)**: el pase en limpio de integración (enunciado por enunciado,
-incl. la arquitectura de consumo de (H̄) — host arriba, transporte en subhosts — y fijar
-`γ*` por orden), y el frente externo: qué hipótesis de clase entrega la dicotomía AKS y
-cuáles van al enunciado del teorema. Docs: `RATIO_EQ`, `SMOOTH*_2026-08-14.md`,
-`SMOOTH_BKK/BKW/E2/S3b`, `Hcola_induccion`, `Hbar_espectral`, `ramas_Hfinal`.
+**Verificación a escala (VM, 15/08)**: BW2 `k=6` margen 19–23× (crece con `k`);
+rebanado χ² a `m=4096` (`Q·m/2^ℓ = 0,81–0,95`); árbol a `m=2048` (celda/uniforme 1,02);
+E2T exacto a `m=96` (ambos criterios); piso plano 0,66 a `m=8192`. **Cinco cotas nuevas
+con constante medida ≈ 1.** Todo el lado probabilístico descansa en UN parámetro de
+host: `B_spec`.
+
+**Lo que queda**: (F-recentrado) — la modulación de rank polylog re-centrada por pares
+(re-derivación mecánica de las referencias, género RQ1/RQ2) — y redacciones de ~1
+página (R′(ii)(iii), nota del árbol, momento sin-reemplazo, media a órdenes mixtos).
+Docs del cierre: `SMOOTH_BKK/BKW/E2/S3b`, `Hcola_induccion`, `Hbar_espectral`,
+`ramas_Hfinal`, `integracion_RAM`, `TRANS_rebanado_L2`, `EB_cond_arbol`, `ramaD_gate`,
+`frente_espectral`, `pivotes_increment`; narrativa en
+`historia/claude_jornada_2026-08-14_15.md`.
 
 ##### ★★★ (TD): la medición que decidía vida o muerte ESTÁ HECHA (2026-08-13)
 

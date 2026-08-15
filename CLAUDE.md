@@ -100,6 +100,12 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   medida a favor, dueño no-step/P27b). Queda redacción: **(S3b)**, `γ*` por orden, pase
   en limpio. Docs: `RATIO_EQ`, `SMOOTH*_2026-08-14.md`, `SMOOTH_BKK`, `SMOOTH_BKW`,
   `SMOOTH_S2b_cond_ensamble`, `SMOOTH_E2`, `Hcola_induccion`.
+- **★★ (H̄-final) atacada con techo (2026-08-15, `DIC_techo`)**: la hipótesis se achicó
+  (pares gratis a `r ≥ 2`; tope desdoblado a pares torcidos; extremos `t ≤ 0,08` y
+  `t ≥ 0,45` cierran) pero hay **GAP REAL en `t ∈ [0,1, 0,45]`**: pivote+parche+K topan
+  bajo `C_need ≈ 0,54`. **Gap de mecanismo** (composición lado Ramsey), no bookkeeping.
+  (H̄-final) sigue Hipótesis, blanco exacto en el doc. ⚠ Escribir `K(p→1) → 2·0,5193`
+  (la región da 0,70; el spread `t→1` no cerraría sin la mejora).
 - **★★ (EB-cond) ⟸ (H_w-cond)**, una sola condición nombrada con auto-similaridad
   (`EB_cond_condiciones`); (F1) probado para gnp; (K1)/(K2) CUMPLEN (gnp PLANO en L_j,
   cola 0) y **el rebanado REGULARIZA a spread** (1,75→1,03) ⇒ el rebanado es aliado.

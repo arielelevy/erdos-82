@@ -108,7 +108,14 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   (la región da 0,70; el spread `t→1` no cerraría sin la mejora).
 - **(S3b) CERRADO** (`SMOOTH_S3b_2026-08-15.md`: trivial + puro exacto Θ(k) + transferencia
   vía S1.1/(S2b-cond), sin circularidad) ⟹ **(SMOOTH) sin ítems propios pendientes**.
-  Queda de (RAM): `γ*` por orden, pase en limpio de integración, y (H̄-final).
+- **★★★ (H̄-final) DESCARGADA (2026-08-15, 4 ramas — `ramas_Hfinal`, `Hbar_espectral`)**:
+  Lema B.1 (Probado): `tr(X⁴) ≤ λ_max²m²` ⟹ pares `t`-sesgados `≤ m^{−1+o(1)}/t²` —
+  **(H̄) se deduce de `B_spec = O(1)`**; B.2 (orden j) Esquema fuerte. Respaldo: dicotomía
+  DIC corregida (el `3^ℓ` era sobrecargo); reservas: bancos de books (D — cubre gemelos
+  también; su `δ′` incondicional POR GATEAR) y Lema 11-3I (A). ⟹ **(RAM) condicional a
+  la CLASE de nivel ≤ 2**; frente único: descarga de la clase (lado AKS/dicotomía).
+  Queda: B.2 redacción, `γ*` por orden, pase en limpio (incl. arquitectura de consumo
+  de (H̄): host arriba, transporte en subhosts).
 - **★★ (EB-cond) ⟸ (H_w-cond)**, una sola condición nombrada con auto-similaridad
   (`EB_cond_condiciones`); (F1) probado para gnp; (K1)/(K2) CUMPLEN (gnp PLANO en L_j,
   cola 0) y **el rebanado REGULARIZA a spread** (1,75→1,03) ⇒ el rebanado es aliado.

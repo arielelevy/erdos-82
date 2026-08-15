@@ -63,6 +63,15 @@ en el orden constante `j`:
 E_{|J|=j}[|r_ℓ|] ≤ (3·max(m^{−γ′}, √(ℓ/m)))^ℓ + 1·m^{−C}  =: τ_ℓ + m^{−C} ,
 ```
 
+> ⚠ **Corregido (2026-08-15, Rama C de `ramas_Hfinal_2026-08-15.md`)**: en las capas de
+> sesgo `t ≫ √(ℓ/m)` corresponde **BK-K.1** (`|r_ℓ| ≤ t^ℓ + ℓ²/(m−ℓ)`, el término
+> `ℓ²/m` gratis contra colas polinomiales), NO W1-central: el factor `3^ℓ = m^{0,41}`
+> era un sobrecargo puro sobre esas capas. W1-central queda para las capas típicas
+> (`β̃ ≲ √(ℓ/m)`), donde el 3 es inocuo. Consecuencia aguas abajo: la zona gratis de
+> sesgos sube de `t* ≈ 0,08` a `t* = 2^{−2C_q/c} ≈ 0,22` y `C_need(t)` es pendiente,
+> no plateau — con lo que la dicotomía de `DIC_techo` cierra sola en el régimen de la
+> vara (ver la síntesis).
+
 y `τ_ℓ ≤ (3m^{−γ″})^ℓ ≤ m^{−(r+1)}` para `ℓ ≥ ⌈(r+1)/γ″⌉` (la potencia `r`-ésima se
 recupera **por tipicidad**, exactamente como `Hcola_bootstrap` §2 preveía — el peor caso
 `(1−2ε₀)^ℓ` no se usa nunca). Sumando (`m^{j/2−r} ≤ 1`):

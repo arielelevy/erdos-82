@@ -1,5 +1,15 @@
 # JT-1: la clausura por REBANADO, probada — (EB-cond) queda condicional sólo al stack
 
+> ⚠⚠ **CORRECCIÓN DE ETIQUETA (2026-08-15, pase en limpio —
+> `integracion_RAM_2026-08-15.md`)**: la hipótesis §0 (`β_c ≤ β₂^{|c|/2}` para todo `c`)
+> es **insatisfacible a orden ≥ 3** (el piso CLT `m^{−1/2}` no decae con el orden;
+> medido, PL1: la mediana la viola 4×–1400× en órdenes 3–6 hasta en gnp). Las series
+> (i)–(iii) suman valores absolutos y con el piso real **divergen para `c > 0,467`**.
+> Este lema baja a **ESQUEMA FUERTE**: la reparación es Cauchy–Schwarz + Parseval del
+> sublático (la cancelación sobre los `C(L,s)` conjuntos rescata `√C(L,s)`; converge
+> para `c < 0,78`), con instrumentos probados — ver `integracion_RAM` §3. La estructura
+> determinista de §2(iv) se conserva.
+
 **2026-08-13, madrugada (plan v2, JT-1).** Prueba del lado *rebanado por trazas* de
 (TRANS) (`TRANS_2026-08-13.md` §3, ítems (1) y (2) del bookkeeping — que quedan
 **resueltos** acá; el ítem (3), la familia compatible, es JT-2). Etiquetas: **Probado

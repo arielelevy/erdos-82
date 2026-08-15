@@ -115,8 +115,14 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   DIC corregida (el `3^ℓ` era sobrecargo); reservas: bancos de books (D — cubre gemelos
   también; su `δ′` incondicional POR GATEAR) y Lema 11-3I (A). ⟹ **(RAM) condicional a
   la CLASE de nivel ≤ 2**; frente único: descarga de la clase (lado AKS/dicotomía).
-  Queda: B.2 redacción, `γ*` por orden, pase en limpio (incl. arquitectura de consumo
-  de (H̄): host arriba, transporte en subhosts).
+  B.2 ya redactado (Probado, sin gemelos).
+- **⚠⚠ Pase en limpio 1ª pasada (2026-08-15, `integracion_RAM`)**: la hipótesis
+  `β_c ≤ β₂^{|c|/2}` de `TRANS_rebanado` §0 es **insatisfacible a orden ≥ 3** (piso CLT
+  plano, PL1) y sus series divergen para `c > 0,467` ⟹ **rebanado baja a Esquema
+  fuerte**. Reparación con plantilla: C-S + Parseval del sublático (converge `c < 0,78`).
+  NADA de lo nuevo lo consume (ensamble = U-estadísticas; H-cola umbral plano; B.1/B.2).
+  Cola: **reparación L² del rebanado** (ítem #1, adversarial), resto del pase en limpio,
+  frente de clase, gatear Rama D.
 - **★★ (EB-cond) ⟸ (H_w-cond)**, una sola condición nombrada con auto-similaridad
   (`EB_cond_condiciones`); (F1) probado para gnp; (K1)/(K2) CUMPLEN (gnp PLANO en L_j,
   cola 0) y **el rebanado REGULARIZA a spread** (1,75→1,03) ⇒ el rebanado es aliado.

@@ -6,7 +6,8 @@
 > - **`documentos/estado_2026-08-09.md` ← EL ESTADO. Leer PRIMERO, siempre.**
 >   ⚠ Regla adoptada: **ninguna nota declara el estado global**, sólo el suyo, y apunta acá.
 >   (El 2026-08-09 se declararon tres estados incompatibles el mismo día.)
-> - **`MAPA.md`** — mapa de decisión: logrado / vigente / cerrado / retomable.
+> - **`MAPA.md`** — mapa de decisión, SÓLO VIGENTE (se reescribe, no se apila; el MAPA
+  histórico completo quedó verbatim en `historia/mapa_archivo_2026-08-15.md`).
 > - **`documentos/consolidacion_RAM_2026-08-08.md`** — la cadena (RAM) completa con
 >   cuantificadores. Pruebas en detalle: `sintesis_RAM_2026-08-08.md`.
 > - **(TD) medida**: `port_sigma_julia_2026-08-13.md` §8 (el port, la aceptación 13/13 y

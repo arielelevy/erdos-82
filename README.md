@@ -245,7 +245,7 @@ todo lo de abajo sí (o está medido con criterio prefijado):
 
 | resultado | detalle |
 |---|---|
-| **★ la regularidad es UNA ecuación** | `G[S]` regular ⟺ `Q(S) := \|S\|·Σdeg_S² − (Σdeg_S)² = \|S\|²·Var(deg_S) = 0`, o sea **Cauchy–Schwarz apretado**. Luego `F(G)` = mayor submatriz principal de `A` con el vector de unos como autovector. **Verificado: 53.580 subconjuntos, 0 fallas, y `max{\|S\|:Q=0} = F` en 180/180 grafos.** `MAPA.md` §4sexies |
+| **★ la regularidad es UNA ecuación** | `G[S]` regular ⟺ `Q(S) := \|S\|·Σdeg_S² − (Σdeg_S)² = \|S\|²·Var(deg_S) = 0`, o sea **Cauchy–Schwarz apretado**. Luego `F(G)` = mayor submatriz principal de `A` con el vector de unos como autovector. **Verificado: 53.580 subconjuntos, 0 fallas, y `max{\|S\|:Q=0} = F` en 180/180 grafos.** `historia/mapa_secciones_4bis_4septies.md` §4sexies |
 | **spread 1: `F = ⌊m/2⌋` exacto hasta `m=28`, y REFUTADO en 32 y 36** | mínimo certificado `= ⌊m/2⌋` en `m = 20, 24, 28` (75 instancias); refutado con infactibilidad certificada en `m=32` (`F ≤ 15 < 16`) y `m=36` (`F ≤ 17 < 18`). §15.5 |
 | **el mecanismo del testigo** | todos tienen `\|S\| = m/2` y grado `d' = d/2` exacto: cada superviviente conserva **la mitad** de su vecindad. Reformula el objetivo como un problema de **grados prescriptos**, no de regularidad |
 | **`F ≥ ⌊m/2⌋` es falso con 2 clases de grado** | `9¹³19¹³` en `m=26` da `F = 8 < 13`. El parámetro es el **tamaño del hueco**, no el número de clases |
@@ -265,7 +265,8 @@ todo lo de abajo sí (o está medido con criterio prefijado):
 - **Normalización libre**: por Alon–Krivelevich–Sudakov Teor 1.2 más `F(G) = F(Ḡ)`, **WLOG el
   grafo es casi regular y denso**, y la reducción es de tamaño **lineal**, así que **una ganancia
   constante se compone** hasta `f(n) ≥ n^δ`. §15.4
-- **`N_{≥7} ≥ 31` se reduce a SAT sobre 29 variables** — sin ILP por candidato. `MAPA.md` §4quinquies
+- **`N_{≥7} ≥ 31` se reduce a SAT sobre 29 variables** — sin ILP por candidato.
+  `historia/mapa_secciones_4bis_4septies.md` §4quinquies
 - **Lema A1**: una clase de gemelos exactos de tamaño `τ` es clique o independiente ⟹ **todo**
   subconjunto suyo es regular ⟹ `F ≥ τ`. Corolario: **los gemelos no son el enemigo**. §15.4bis
 - **Lema A2**: `τ` vértices con vecindades mutuamente `s`-cercanas en Hamming ⟹
@@ -275,7 +276,8 @@ todo lo de abajo sí (o está medido con criterio prefijado):
   sea la tecnología de Kwan–Sah–Sauermann–Sawhney. §15.4bis
 
 **Ramas evaluadas: 7 abiertas, 11 cerradas** (2026-08-07) — inventario con calidad en
-[`MAPA.md`](MAPA.md) §5, detalle de cada una en §4sexies. ⚠ "Abierta" no es "prometedora": de las
+`historia/mapa_archivo_2026-08-15.md` §5, detalle de cada una en
+`historia/mapa_secciones_4bis_4septies.md` §4sexies. ⚠ "Abierta" no es "prometedora": de las
 siete sólo tres valen inversion real: T1, (BOOT') y la Rama 9.
 
 | rama | veredicto |
@@ -301,7 +303,7 @@ siete sólo tres valen inversion real: T1, (BOOT') y la Rama 9.
 - **Lift de Gallai `Z/2→Z/4`**: libertad `O(1)` contra déficit `≈ n/4`, plano hasta `n=1024`.
 - **Dilución con 20 copias**: la familia de núcleos FK equivale al problema general.
 - **Cambiar la distribución de Dyson–McKay no mejora su constante**: la uniforme minimiza `sup ρ`,
-  que es lo único que entra. `MAPA.md` §4quater
+  que es lo único que entra. `historia/mapa_secciones_4bis_4septies.md` §4quater
 - **13 herramientas clásicas** catalogadas con su razón de falla.
 
 Ramas cerradas con su motivo: §15.6. Estado anterior completo: `historia/`.
@@ -716,7 +718,8 @@ f(n) >= n^{1/(1+log2 C)}
 | 5 | gap del cruce `C*` acotado | **abierto**; su techo es `ρ(n)`, medido `≈ 1` (§15) |
 
 ⚠ **El techo de esta ruta entera es `ρ(n)`** (§15.2): con `β=1` la salida es `≤ A√(ρ·f)`, así que
-`ρ = O(1)` la vuelve un retroceso neto. Por eso la prioridad pasó a la ruta de `MAPA.md` §4.
+`ρ = O(1)` la vuelve un retroceso neto. Por eso la prioridad pasó a la ruta de la
+normalización libre (§15.4; registro completo en `historia/mapa_archivo_2026-08-15.md` §4).
 
 La teoría de suma cero y pair-trace sigue siendo válida para núcleos fijados, pero ya no es el
 frente principal: la dilución y la cola arbitraria muestran que no eliminan la autorreferencia
@@ -821,8 +824,9 @@ Plan detallado y reglas de evidencia:
 ### 15. Estado y plan vigente — 2026-08-15
 
 **El documento que manda es [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md)**
-(su **§0quinquies** tiene las actualizaciones del 2026-08-14/15). Detalle día a día:
-`MAPA.md` §4quaterdecies. Acá va sólo el estado actual.
+(su **§0quinquies** tiene las actualizaciones del 2026-08-14/15). Mapa de decisión (sólo
+vigente): `MAPA.md`. Registro día a día: `historia/mapa_archivo_2026-08-15.md` (§4*) y
+`historia/`. Acá va sólo el estado actual.
 
 #### 15.0 Lo vigente
 
@@ -1256,7 +1260,7 @@ se toca con la cota de DM. Detalle: `documentos/teorema_pendiente_2026-08-07.md`
   `m=64` `≥ 20` vs 18.7 ✓. La comparación `F/√m` es estructuralmente posible desde
   `m ≈ 34`, y certificar el `≥ 20` de `m=64` es un punto en la región viva.
   ⚠ Muestras que cumplen no prueban el ∀ de la clase — sólo dejan de refutar, con margen.
-  Detalle: `MAPA.md` §5.
+  Detalle: `historia/mapa_archivo_2026-08-15.md` §5.
 
   La foto de la carrera — la serie medida (arriba, plana: la escala `m^{2/3}` de KSW)
   contra lo que `(BOOT′ v2)` necesita (abajo, decayendo como `2.34·m^{−1/6}`); los puntos
@@ -1785,8 +1789,8 @@ steering como *trayectoria* (reemplazado por switching estático).
 ## Estructura del repositorio
 
 ```
-MAPA.md                    ★ mapa de decisión VIGENTE: logrado / vigente / cerrado /
-                             retomable / futuro. Leerlo al empezar.
+MAPA.md                    ★ mapa de decisión, SÓLO VIGENTE (se reescribe, no se apila;
+                             el registro previo: historia/mapa_archivo_2026-08-15.md)
 CLAUDE.md                  contexto operativo corto (se lee en cada sesión)
 historia/                  estados anteriores completos; no se cargan en contexto
 
@@ -2008,7 +2012,8 @@ incremental, nunca en una llamada interactiva.
 - **No se resuelve la conjetura.** Por la ruta modular faltan **dos** piezas: acotar el gap del
   cruce `C*` y la densidad modular en **forma de cociente** (de la segunda no hay ataque
   diseñado), y el **techo** de esa ruta es `ρ(n)`, medido `≈ 1` donde hace falta `≫ log n`. Por la
-  ruta de `MAPA.md` §4 falta la ganancia constante `α > 1 + O(1/c)`.
+  ruta de la normalización libre (§15.4; `historia/mapa_archivo_2026-08-15.md` §4) falta la
+ganancia constante `α > 1 + O(1/c)`.
 - **Las cotas inferiores de `C*` de julio no informan**: están saturadas en el piso de Ramsey
   (`F = max(ω,α)` en 21 de 22 testigos).
 - A `n ≤ 64` las escalas `2log₂n`, `n^{2/3}` y `0.3n` coinciden numéricamente: **ninguna búsqueda

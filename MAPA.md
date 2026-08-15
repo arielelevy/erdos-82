@@ -16,7 +16,9 @@ a su nota, y el estado global manda en `documentos/estado_2026-08-09.md`.
 
 ## 1. Dónde está el proyecto (2026-08-15)
 
-**(RAM) CERRADA como línea.** Los dos teoremas, como quedan:
+**(RAM) CERRADA como línea.** *(2026-08-15 noche: la pasada de la ventana refutó el
+apretón de L2.2 y el **Lema L2.2′** lo reparó el mismo día — §2.0; el cuantificador de
+(E2) queda recuperado.)* Los dos teoremas, como quedan:
 
 - **T1**: `F(G) ≥ (½+δ)·log₂n` para todo `δ < δ* = 0,0356` — condicional a **gap de
   gemelos** (única hipótesis de host) + **la vara** (único Medido load-bearing: P1-puro
@@ -34,15 +36,28 @@ a su nota, y el estado global manda en `documentos/estado_2026-08-09.md`.
 
 ## 2. En curso AHORA (en orden)
 
+0. ✔ **RESUELTO (15/08 noche) — el apretón de L2.2 y el cuantificador de R′(iii)/ε₂**
+   (`L22_ventana_2026-08-15.md`): el apretón aplicado a `Q` es **falso** (piso diagonal
+   `2^ℓ/n`, álgebra exacta + medido a todas las cifras), pero el **Lema L2.2′** lo repara:
+   **el piso es DETERMINISTA** (`ε_D = O(ℓη√β₂) = o(1)`, con el orden `|T|=1` anulándose
+   exacto — lo paga el stack, sin Markov) y **Markov va sólo sobre `Δ`** (pares `u≠u′`,
+   donde el gap de gemelos SÍ aplica y el apretón vale) ⟹ `Q ≤ 2·2^ℓ/n` salvo `m^{−δ}`:
+   **el cuantificador de (E2), recuperado**. Verificado en VM (16 cores, 80 celdas,
+   `m ≤ 16384`): CC1–CC4 OK; `C_R` decae 0,88 → 0,032 mientras `C_Q` crece 0,28 → 1,86.
+   **Queda su redacción** (2 hipótesis explícitas: post-re-centrado, stack para `γ_T`).
+   *(También resuelto: `|w̄| ≤ 1−2ε₀` necesita "post-re-centrado" — el orden del
+   manuscrito ya lo entrega.)*
+
 1. **Cerrar T2**: la redacción DIC-B1/B2 está HECHA (`DIC_B1B2_2026-08-15.md`: marco
    sólo-gemelos, tricotomía (a)/(b1) Probados, **Lema DIC-B3.1 probado** — el ½ del
    crossover por composición off-diagonal — y la cuenta `δ′(δ,t)` con los controles del
-   gate). Quedan DOS pruebas por hacer: **(b2)-MX** — de los tres consumidores, L2.2/ε₂
-   y cake ya TOLERAN el matching (Probado, split §2bis; y B.1 verificado: el matching
-   no infla `B_spec`); falta sólo MX, cuya serie `C(n_c,s)` amplifica el aditivo —
-   salida señalizada: exclusión de socios por dentro de la expansión del ensamble
-   (≤ 1 socio por vértice ⟹ costo `1+O(s²/m)`, género Lema M) — y la **nota de
-   re-entrada de la pila** (costo de re-normalizar por escala; F.4 por-host).
+   gate; **Lema DIC-B4 probado + BS1** — bancado directo de pares por both-sides,
+   `δ′ = 0,0252`, mata (b2) en mecánica y deja a MX sin carga). Queda **UNA prueba**:
+   **LA VENTANA ANCHA** (`DIC_B1B2` §2ter) — re-derivar las constantes sensibles a la
+   ventana con `[0,4, 0,6]` y verificar `δ_ancha ≥ 0,021`; con eso caen a la vez el
+   ciclo AKS (el punto duro real: gemelo post-AKS cuesta `C_AKS` por par) y la vieja
+   nota de re-entrada. ⚠ Empezar por el `|w̄| ≤ 1−2ε₀` de L2.2-apretado (sensibilidad
+   de ventana no trivial en los `z` normalizados).
    El enunciado queda en 0,521; la mejora a 0,534 (marco sólo-gemelos) está GATEADA
    para después.
 2. **Manuscrito** con el plano fijado (`RAM_simplificacion` §5: cuerpo / Apéndices

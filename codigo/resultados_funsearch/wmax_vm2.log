@@ -1,0 +1,37 @@
+== WM4: el enunciado |w|<=1-2e0 sobre hosts EN CLASE (densidad uniforme) ==
+  m=2048 e0=0.02: max|w|=0.9215  vara(1-2e0+3/sqrt m)=1.0263  OK
+  m=2048 e0=0.03: max|w|=0.8805  vara(1-2e0+3/sqrt m)=1.0063  OK
+  m=2048 e0=0.045: max|w|=0.8225  vara(1-2e0+3/sqrt m)=0.9763  OK
+  m=2048 e0=0.06: max|w|=0.7609  vara(1-2e0+3/sqrt m)=0.9463  OK
+  m=2048 e0=0.09: max|w|=0.6402  vara(1-2e0+3/sqrt m)=0.8863  OK
+  m=4096 e0=0.02: max|w|=0.9202  vara(1-2e0+3/sqrt m)=1.0069  OK
+  m=4096 e0=0.03: max|w|=0.8801  vara(1-2e0+3/sqrt m)=0.9869  OK
+  m=4096 e0=0.045: max|w|=0.8206  vara(1-2e0+3/sqrt m)=0.9569  OK
+  m=4096 e0=0.06: max|w|=0.7600  vara(1-2e0+3/sqrt m)=0.9269  OK
+  m=4096 e0=0.09: max|w|=0.6402  vara(1-2e0+3/sqrt m)=0.8669  OK
+  m=8192 e0=0.02: max|w|=0.9201  vara(1-2e0+3/sqrt m)=0.9931  OK
+  m=8192 e0=0.03: max|w|=0.8798  vara(1-2e0+3/sqrt m)=0.9731  OK
+  m=8192 e0=0.045: max|w|=0.8202  vara(1-2e0+3/sqrt m)=0.9431  OK
+  m=8192 e0=0.06: max|w|=0.7605  vara(1-2e0+3/sqrt m)=0.9131  OK
+  m=8192 e0=0.09: max|w|=0.6404  vara(1-2e0+3/sqrt m)=0.8531  OK
+  WM4 fallas: 0/30 => OK: el enunciado se RECUPERA en clase
+== WM4b: la ley del exceso en el ancho de banda eta ==
+  eta=0.000: max|w|=0.8204  exceso sobre 1-2e0 = -0.0896   B_spec=4.1
+  eta=0.011: max|w|=0.8214  exceso sobre 1-2e0 = -0.0886   B_spec=4.1
+  eta=0.022: max|w|=0.8222  exceso sobre 1-2e0 = -0.0878   B_spec=5.0
+  eta=0.044: max|w|=0.8236  exceso sobre 1-2e0 = -0.0864   B_spec=12.9
+  eta=0.100: max|w|=0.8320  exceso sobre 1-2e0 = -0.0780   B_spec=62.8
+== WM3': la constante de L2.2 sobre hosts EN CLASE (replica de PL3) ==
+  m=2048 e0=0.045 ell=6: Q=2.781e-02  C=Q*m/(2(1-e0))^l=1.173  [PL3: Q*m/2^l=0.890]  B_spec=4.3
+  m=2048 e0=0.045 ell=8: Q=1.212e-01  C=Q*m/(2(1-e0))^l=1.401  [PL3: Q*m/2^l=0.969]  B_spec=4.3
+  m=2048 e0=0.045 ell=10: Q=5.005e-01  C=Q*m/(2(1-e0))^l=1.586  [PL3: Q*m/2^l=1.001]  B_spec=4.3
+  m=2048 e0=0.09 ell=6: Q=2.793e-02  C=Q*m/(2(1-e0))^l=1.574  [PL3: Q*m/2^l=0.894]  B_spec=4.2
+  m=2048 e0=0.09 ell=8: Q=1.225e-01  C=Q*m/(2(1-e0))^l=2.084  [PL3: Q*m/2^l=0.980]  B_spec=4.2
+  m=2048 e0=0.09 ell=10: Q=5.023e-01  C=Q*m/(2(1-e0))^l=2.580  [PL3: Q*m/2^l=1.005]  B_spec=4.2
+  m=4096 e0=0.045 ell=6: Q=1.409e-02  C=Q*m/(2(1-e0))^l=1.189  [PL3: Q*m/2^l=0.902]  B_spec=4.3
+  m=4096 e0=0.045 ell=8: Q=6.161e-02  C=Q*m/(2(1-e0))^l=1.425  [PL3: Q*m/2^l=0.986]  B_spec=4.3
+  m=4096 e0=0.045 ell=10: Q=2.505e-01  C=Q*m/(2(1-e0))^l=1.588  [PL3: Q*m/2^l=1.002]  B_spec=4.3
+  m=4096 e0=0.09 ell=6: Q=1.403e-02  C=Q*m/(2(1-e0))^l=1.581  [PL3: Q*m/2^l=0.898]  B_spec=4.1
+  m=4096 e0=0.09 ell=8: Q=6.074e-02  C=Q*m/(2(1-e0))^l=2.067  [PL3: Q*m/2^l=0.972]  B_spec=4.1
+  m=4096 e0=0.09 ell=10: Q=2.510e-01  C=Q*m/(2(1-e0))^l=2.578  [PL3: Q*m/2^l=1.004]  B_spec=4.1
+LISTO -> wmax_vm2_resultados.json

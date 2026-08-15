@@ -830,7 +830,20 @@ vigente): `MAPA.md`. Registro día a día: `historia/mapa_archivo_2026-08-15.md`
 
 #### 15.0 Lo vigente
 
-> **⟶ CIERRE FINAL 2026-08-15 (tarde): (RAM) quedó CERRADA como línea.** (F-recentrado)
+> **★★★ 2026-08-15 (noche) — el octavo hueco, abierto y cerrado el mismo día**
+> (`documentos/L22_ventana_2026-08-15.md`, VM `erdos`, 16 cores): la pasada de la ventana
+> **refutó el apretón de L2.2** — `E_L[Q]` tiene un piso **diagonal** `2^ℓ/n` que el gap
+> de gemelos no puede tocar (álgebra exacta; `Q_diag` predicho = medido a todas las
+> cifras) —, y el **Lema L2.2′** lo reparó: **el piso es determinista** (`ε_D = O(ℓη√β₂)`,
+> con el orden 1 anulándose exacto; lo paga el stack, sin Markov) y **Markov se aplica
+> sólo a la fluctuación off-diagonal `Δ`**, donde el gap de gemelos sí aplica y el
+> apretón sí vale. ⟹ el cuantificador de (E2) queda recuperado y **el apretón queda
+> rehabilitado en su lugar correcto** (gobierna `Δ`, no `Q`). Medido: `C_R` decae
+> 0,88 → 0,032 mientras `C_Q` crece 0,28 → 1,86 — la separación exacta que predice la
+> prueba. Se agregan dos hipótesis explícitas al enunciado (post-re-centrado; stack para
+> `γ_T`), ninguna nueva.
+>
+> **⟶ CIERRE 2026-08-15 (tarde): (RAM) quedó CERRADA como línea.** (F-recentrado)
 > se COMPLETÓ (F.2 tricotomía probada, F.3(c) probado vía el mismo-𝒜 de S1.1 — margen
 > 20×, F.4), y el recorrido de simplificación pre-manuscrito (3 ramas paralelas)
 > encontró **`ε₂(F) ≡ Q(F)`** — la energía de (EB-Ψ) ES el χ² de trazas — con lo que

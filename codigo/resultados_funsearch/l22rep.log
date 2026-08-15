@@ -1,0 +1,90 @@
+celdas: 80  procesos: 16
+ m= 2048 gnp      l= 2  Q=4.8762e-04 piso=1.9550e-03  dev_D=0.00002  C_R=   0.880  C_Q=   0.277  cola=0.0040/0.6830  id=3.8e-16
+ m= 2048 gnp      l= 4  Q=5.3691e-03 piso=7.8278e-03  dev_D=0.00004  C_R=   0.453  C_Q=   0.844  cola=0.2335/0.6830  id=4.6e-16
+ m= 2048 gnp      l= 6  Q=2.7773e-02 piso=3.1342e-02  dev_D=0.00006  C_R=   0.228  C_Q=   1.209  cola=0.2517/0.6830  id=4.6e-16
+ m= 2048 gnp      l= 8  Q=1.2102e-01 piso=1.2549e-01  dev_D=0.00008  C_R=   0.117  C_Q=   1.459  cola=0.2422/0.6830  id=5.0e-16
+ m= 2048 gnp      l=10  Q=4.9680e-01 piso=5.0245e-01  dev_D=0.00010  C_R=   0.059  C_Q=   1.659  cola=0.2450/0.6830  id=6.7e-16
+ m= 2048 gnp      l=12  Q=2.0062e+00 piso=2.0118e+00  dev_D=0.00013  C_R=   0.032  C_Q=   1.856  cola=0.2402/0.6830  id=1.1e-15
+ m= 2048 perfil   l= 2  Q=4.8657e-04 piso=1.9550e-03  dev_D=0.00003  C_R=   0.880  C_Q=   0.276  cola=0.0032/0.6830  id=4.2e-16
+ m= 2048 perfil   l= 4  Q=5.3770e-03 piso=7.8278e-03  dev_D=0.00006  C_R=   0.453  C_Q=   0.845  cola=0.2362/0.6830  id=4.5e-16
+ m= 2048 perfil   l= 6  Q=2.7803e-02 piso=3.1342e-02  dev_D=0.00010  C_R=   0.227  C_Q=   1.210  cola=0.2482/0.6830  id=4.4e-16
+ m= 2048 perfil   l= 8  Q=1.2107e-01 piso=1.2549e-01  dev_D=0.00014  C_R=   0.114  C_Q=   1.460  cola=0.2437/0.6830  id=5.0e-16
+ m= 2048 perfil   l=10  Q=4.9682e-01 piso=5.0245e-01  dev_D=0.00018  C_R=   0.059  C_Q=   1.660  cola=0.2440/0.6830  id=5.6e-16
+ m= 2048 perfil   l=12  Q=2.0066e+00 piso=2.0118e+00  dev_D=0.00022  C_R=   0.033  C_Q=   1.857  cola=0.2347/0.6830  id=1.1e-15
+ m= 2048 gemelos  l= 2  Q=5.0305e-04 piso=1.9550e-03  dev_D=0.00002  C_R=   0.874  C_Q=   0.285  cola=0.0045/0.6830  id=4.3e-16
+ m= 2048 gemelos  l= 4  Q=5.4752e-03 piso=7.8278e-03  dev_D=0.00004  C_R=   0.445  C_Q=   0.860  cola=0.2357/0.6830  id=4.2e-16
+ m= 2048 gemelos  l= 6  Q=2.8492e-02 piso=3.1342e-02  dev_D=0.00006  C_R=   0.235  C_Q=   1.240  cola=0.2200/0.6830  id=4.4e-16
+ m= 2048 gemelos  l= 8  Q=1.2312e-01 piso=1.2549e-01  dev_D=0.00008  C_R=   0.121  C_Q=   1.485  cola=0.2160/0.6830  id=5.6e-16
+ m= 2048 gemelos  l=10  Q=5.0200e-01 piso=5.0245e-01  dev_D=0.00010  C_R=   0.058  C_Q=   1.677  cola=0.2410/0.6830  id=5.6e-16
+ m= 2048 gemelos  l=12  Q=2.0242e+00 piso=2.0118e+00  dev_D=0.00013  C_R=   0.035  C_Q=   1.873  cola=0.2290/0.6830  id=1.3e-15
+ m= 4096 gnp      l= 2  Q=2.4989e-04 piso=9.7704e-04  dev_D=0.00001  C_R=   0.873  C_Q=   0.284  cola=0.0030/0.6598  id=4.1e-16
+ m= 4096 gnp      l= 4  Q=2.6808e-03 piso=3.9101e-03  dev_D=0.00001  C_R=   0.464  C_Q=   0.843  cola=0.2067/0.6598  id=4.4e-16
+ m= 4096 gnp      l= 6  Q=1.3943e-02 piso=1.5648e-02  dev_D=0.00002  C_R=   0.224  C_Q=   1.214  cola=0.2275/0.6598  id=4.6e-16
+ m= 4096 gnp      l= 8  Q=6.0421e-02 piso=6.2622e-02  dev_D=0.00003  C_R=   0.115  C_Q=   1.457  cola=0.2253/0.6598  id=4.7e-16
+ m= 4096 gnp      l=10  Q=2.4794e-01 piso=2.5061e-01  dev_D=0.00003  C_R=   0.061  C_Q=   1.656  cola=0.2280/0.6598  id=5.3e-16
+ m= 4096 gnp      l=12  Q=1.0001e+00 piso=1.0029e+00  dev_D=0.00004  C_R=   0.033  C_Q=   1.851  cola=0.2325/0.6598  id=8.9e-16
+ m= 4096 perfil   l= 2  Q=2.4993e-04 piso=9.7704e-04  dev_D=0.00001  C_R=   0.878  C_Q=   0.284  cola=0.0040/0.6598  id=3.9e-16
+ m= 4096 perfil   l= 4  Q=2.6905e-03 piso=3.9101e-03  dev_D=0.00003  C_R=   0.462  C_Q=   0.846  cola=0.2087/0.6598  id=4.3e-16
+ m= 4096 perfil   l= 6  Q=1.3952e-02 piso=1.5648e-02  dev_D=0.00005  C_R=   0.226  C_Q=   1.215  cola=0.2308/0.6598  id=4.7e-16
+ m= 4096 perfil   l= 8  Q=6.0356e-02 piso=6.2622e-02  dev_D=0.00007  C_R=   0.116  C_Q=   1.456  cola=0.2325/0.6598  id=5.0e-16
+ m= 4096 perfil   l=10  Q=2.4808e-01 piso=2.5061e-01  dev_D=0.00009  C_R=   0.060  C_Q=   1.657  cola=0.2305/0.6598  id=5.0e-16
+ m= 4096 perfil   l=12  Q=1.0002e+00 piso=1.0029e+00  dev_D=0.00011  C_R=   0.033  C_Q=   1.851  cola=0.2283/0.6598  id=8.9e-16
+ m= 4096 gemelos  l= 2  Q=2.5484e-04 piso=9.7704e-04  dev_D=0.00001  C_R=   0.871  C_Q=   0.289  cola=0.0037/0.6598  id=4.2e-16
+ m= 4096 gemelos  l= 4  Q=2.7302e-03 piso=3.9101e-03  dev_D=0.00001  C_R=   0.454  C_Q=   0.858  cola=0.2095/0.6598  id=4.4e-16
+ m= 4096 gemelos  l= 6  Q=1.4463e-02 piso=1.5648e-02  dev_D=0.00002  C_R=   0.246  C_Q=   1.259  cola=0.1695/0.6598  id=4.8e-16
+ m= 4096 gemelos  l= 8  Q=6.1336e-02 piso=6.2622e-02  dev_D=0.00003  C_R=   0.114  C_Q=   1.479  cola=0.2080/0.6598  id=5.6e-16
+ m= 4096 gemelos  l=10  Q=2.5098e-01 piso=2.5061e-01  dev_D=0.00004  C_R=   0.064  C_Q=   1.677  cola=0.2065/0.6598  id=4.4e-16
+ m= 4096 gemelos  l=12  Q=1.0088e+00 piso=1.0029e+00  dev_D=0.00004  C_R=   0.035  C_Q=   1.867  cola=0.2233/0.6598  id=8.9e-16
+ m= 8192 gnp      l= 2  Q=1.2371e-04 piso=4.8840e-04  dev_D=0.00000  C_R=   0.879  C_Q=   0.281  cola=0.0025/0.6373  id=3.6e-16
+ m= 8192 gnp      l= 4  Q=1.3361e-03 piso=1.9541e-03  dev_D=0.00000  C_R=   0.461  C_Q=   0.840  cola=0.1780/0.6373  id=4.5e-16
+ m= 8192 gnp      l= 6  Q=6.9520e-03 piso=7.8182e-03  dev_D=0.00001  C_R=   0.221  C_Q=   1.211  cola=0.2120/0.6373  id=4.2e-16
+ m= 8192 gnp      l= 8  Q=3.0234e-02 piso=3.1281e-02  dev_D=0.00001  C_R=   0.114  C_Q=   1.458  cola=0.2105/0.6373  id=4.9e-16
+ m= 8192 gnp      l=10  Q=1.2357e-01 piso=1.2515e-01  dev_D=0.00001  C_R=   0.062  C_Q=   1.651  cola=0.2075/0.6373  id=5.0e-16
+ m= 8192 gnp      l=12  Q=4.9936e-01 piso=5.0073e-01  dev_D=0.00001  C_R=   0.033  C_Q=   1.848  cola=0.2205/0.6373  id=5.6e-16
+ m= 8192 perfil   l= 2  Q=1.2212e-04 piso=4.8840e-04  dev_D=0.00001  C_R=   0.882  C_Q=   0.277  cola=0.0030/0.6373  id=3.4e-16
+ m= 8192 perfil   l= 4  Q=1.3386e-03 piso=1.9541e-03  dev_D=0.00002  C_R=   0.462  C_Q=   0.841  cola=0.1720/0.6373  id=4.0e-16
+ m= 8192 perfil   l= 6  Q=6.9655e-03 piso=7.8182e-03  dev_D=0.00003  C_R=   0.224  C_Q=   1.213  cola=0.2055/0.6373  id=5.6e-16
+ m= 8192 perfil   l= 8  Q=3.0225e-02 piso=3.1281e-02  dev_D=0.00004  C_R=   0.114  C_Q=   1.458  cola=0.2105/0.6373  id=4.2e-16
+ m= 8192 perfil   l=10  Q=1.2356e-01 piso=1.2515e-01  dev_D=0.00005  C_R=   0.062  C_Q=   1.651  cola=0.2105/0.6373  id=5.0e-16
+ m= 8192 perfil   l=12  Q=4.9935e-01 piso=5.0073e-01  dev_D=0.00006  C_R=   0.033  C_Q=   1.848  cola=0.2050/0.6373  id=5.6e-16
+ m= 8192 gemelos  l= 2  Q=1.2451e-04 piso=4.8840e-04  dev_D=0.00000  C_R=   0.874  C_Q=   0.283  cola=0.0020/0.6373  id=3.8e-16
+ m= 8192 gemelos  l= 4  Q=1.3718e-03 piso=1.9541e-03  dev_D=0.00000  C_R=   0.451  C_Q=   0.862  cola=0.1805/0.6373  id=3.9e-16
+ m= 8192 gemelos  l= 6  Q=7.0883e-03 piso=7.8182e-03  dev_D=0.00001  C_R=   0.214  C_Q=   1.234  cola=0.2140/0.6373  id=4.7e-16
+ m= 8192 gemelos  l= 8  Q=3.0901e-02 piso=3.1281e-02  dev_D=0.00001  C_R=   0.126  C_Q=   1.490  cola=0.1515/0.6373  id=4.6e-16
+ m= 8192 gemelos  l=10  Q=1.2481e-01 piso=1.2515e-01  dev_D=0.00001  C_R=   0.059  C_Q=   1.668  cola=0.2035/0.6373  id=4.4e-16
+ m= 8192 gemelos  l=12  Q=5.0372e-01 piso=5.0073e-01  dev_D=0.00001  C_R=   0.034  C_Q=   1.864  cola=0.2070/0.6373  id=5.6e-16
+ m=16384 gnp      l= 2  Q=6.4373e-05 piso=2.4417e-04  dev_D=0.00000  C_R=   0.874  C_Q=   0.292  cola=0.0025/0.6156  id=3.5e-16
+ m=16384 gnp      l= 4  Q=6.6159e-04 piso=9.7680e-04  dev_D=0.00000  C_R=   0.462  C_Q=   0.832  cola=0.1462/0.6156  id=3.8e-16
+ m=16384 gnp      l= 6  Q=3.4486e-03 piso=3.9077e-03  dev_D=0.00000  C_R=   0.230  C_Q=   1.201  cola=0.2013/0.6156  id=4.0e-16
+ m=16384 gnp      l= 8  Q=1.5107e-02 piso=1.5633e-02  dev_D=0.00000  C_R=   0.113  C_Q=   1.457  cola=0.1825/0.6156  id=5.1e-16
+ m=16384 gnp      l=10  Q=6.1837e-02 piso=6.2538e-02  dev_D=0.00000  C_R=   0.061  C_Q=   1.652  cola=0.2025/0.6156  id=4.6e-16
+ m=16384 gnp      l=12  Q=2.4962e-01 piso=2.5018e-01  dev_D=0.00001  C_R=   0.032  C_Q=   1.848  cola=0.2100/0.6156  id=4.4e-16
+ m=16384 perfil   l= 2  Q=6.3723e-05 piso=2.4417e-04  dev_D=0.00000  C_R=   0.888  C_Q=   0.289  cola=0.0037/0.6156  id=3.1e-16
+ m=16384 perfil   l= 4  Q=6.6230e-04 piso=9.7680e-04  dev_D=0.00001  C_R=   0.465  C_Q=   0.833  cola=0.1412/0.6156  id=3.8e-16
+ m=16384 perfil   l= 6  Q=3.4592e-03 piso=3.9077e-03  dev_D=0.00002  C_R=   0.229  C_Q=   1.205  cola=0.1975/0.6156  id=4.1e-16
+ m=16384 perfil   l= 8  Q=1.5138e-02 piso=1.5633e-02  dev_D=0.00002  C_R=   0.113  C_Q=   1.460  cola=0.2100/0.6156  id=4.2e-16
+ m=16384 perfil   l=10  Q=6.1788e-02 piso=6.2538e-02  dev_D=0.00003  C_R=   0.060  C_Q=   1.651  cola=0.1837/0.6156  id=4.0e-16
+ m=16384 perfil   l=12  Q=2.4965e-01 piso=2.5018e-01  dev_D=0.00004  C_R=   0.033  C_Q=   1.848  cola=0.1963/0.6156  id=4.4e-16
+ m=16384 gemelos  l= 2  Q=6.5317e-05 piso=2.4417e-04  dev_D=0.00000  C_R=   0.868  C_Q=   0.296  cola=0.0025/0.6156  id=4.2e-16
+ m=16384 gemelos  l= 4  Q=6.7876e-04 piso=9.7680e-04  dev_D=0.00000  C_R=   0.447  C_Q=   0.853  cola=0.1650/0.6156  id=3.4e-16
+ m=16384 gemelos  l= 6  Q=3.5176e-03 piso=3.9077e-03  dev_D=0.00000  C_R=   0.219  C_Q=   1.225  cola=0.2075/0.6156  id=3.8e-16
+ m=16384 gemelos  l= 8  Q=1.5296e-02 piso=1.5633e-02  dev_D=0.00000  C_R=   0.110  C_Q=   1.476  cola=0.1862/0.6156  id=4.5e-16
+ m=16384 gemelos  l=10  Q=6.2532e-02 piso=6.2538e-02  dev_D=0.00000  C_R=   0.058  C_Q=   1.671  cola=0.1888/0.6156  id=4.4e-16
+ m=16384 gemelos  l=12  Q=2.5173e-01 piso=2.5018e-01  dev_D=0.00001  C_R=   0.034  C_Q=   1.863  cola=0.2000/0.6156  id=5.6e-16
+ m= 2048 twin     l= 4  Q=1.2561e-02 piso=7.8278e-03  dev_D=0.00008  C_R=   1.015  C_Q=   1.974  cola=0.0930/0.6830  id=4.4e-16
+ m= 2048 twin     l= 6  Q=6.1139e-02 piso=3.1342e-02  dev_D=0.00014  C_R=   1.316  C_Q=   2.662  cola=0.0725/0.6830  id=5.3e-16
+ m= 2048 twin     l= 8  Q=2.0944e-01 piso=1.2549e-01  dev_D=0.00019  C_R=   1.013  C_Q=   2.526  cola=0.1395/0.6830  id=5.6e-16
+ m= 2048 twin     l=10  Q=7.8423e-01 piso=5.0245e-01  dev_D=0.00024  C_R=   0.941  C_Q=   2.620  cola=0.1680/0.6830  id=8.9e-16
+ m= 4096 twin     l= 4  Q=6.2972e-03 piso=3.9101e-03  dev_D=0.00003  C_R=   1.013  C_Q=   1.979  cola=0.0860/0.6598  id=4.6e-16
+ m= 4096 twin     l= 6  Q=2.9208e-02 piso=1.5648e-02  dev_D=0.00005  C_R=   1.201  C_Q=   2.543  cola=0.0755/0.6598  id=5.9e-16
+ m= 4096 twin     l= 8  Q=1.0453e-01 piso=6.2622e-02  dev_D=0.00007  C_R=   1.012  C_Q=   2.521  cola=0.1140/0.6598  id=6.7e-16
+ m= 4096 twin     l=10  Q=3.9077e-01 piso=2.5061e-01  dev_D=0.00008  C_R=   0.936  C_Q=   2.611  cola=0.1430/0.6598  id=5.0e-16
+
+=== VEREDICTO (criterios prefijados) ===
+ CC1 identidad Q = D/n^2 + R      : OK
+ CC2a piso det. dev_D <= 0.05     : OK
+ CC2b dev_D decae con m           : OK
+ CC3 apreton gobierna R (C_R<=5)  : OK
+ CC4 Markov sobre R da la cola    : OK
+ CC5 twin (fuera de clase) rompe  : FALLA (no discrimina)
+LISTO -> l22_reparacion_resultados.json (19s)

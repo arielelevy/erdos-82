@@ -85,8 +85,21 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   rebanado ya probado** ⟹ (S2b-cond) reducido vía Lema D y (S3) probado condicional;
   **BK-K PROBADO como lema** (`SMOOTH_BKK`: recurrencia + Gram/Schur + clase; constante
   `4·B_spec`, spike de densidad real matado por centrado `ξ⊥1`) ⟹ (S2b-media) sin
-  módulos. Queda redacción: **BK-W, (S3b)**, cola `Hw` §2. Docs: `RATIO_EQ`,
-  `SMOOTH*_2026-08-14.md`, `SMOOTH_BKK_2026-08-14.md`.
+  módulos. **BK-W PROBADO y ABARATADO** (`SMOOTH_BKW`: la cota trivial `|λ_S| ≤ λ_∅`
+  basta — el decaimiento central pasa a margen Medido 5–8×). **Ensamble de (S2b-cond)
+  REDACTADO** (`SMOOTH_S2b_cond_ensamble`: base sesgada — la `p=½` divergía —, identidad
+  exacta SC1 1,8e−15, la masa se CANCELA algebraicamente; SC2: condicionar es gratis,
+  twin discrimina 16–43×). **Lema E.2 PROBADO** (`SMOOTH_E2`: dos regímenes —
+  `C^s β₂^{s/2}` + término plano `B_spec·2^{−k}` de soporte-par, PREDICHO y medido exacto
+  0,052–0,062 vs 0,0625; kernels bilaterales = Hadamard del Gram ⟹ rebanado-(iii) +
+  BK-K.2, sin instrumento nuevo; condicionalidad = la del rebanado) ⟹ **(S2b-cond) y (S3)
+  Probados condicionales al stack**. **Y LA INDUCCIÓN DE H-COLA ESCRITA**
+  (`Hcola_induccion`: Lema W1-central exacto por la recurrencia de BK-K.1 + ronda única
+  con constantes + media→instancia con el cuantificador de (E2)) ⟹ **toda la
+  condicionalidad de (RAM) colapsa a UNA hipótesis: (H̄-final)** (orden constante,
+  medida a favor, dueño no-step/P27b). Queda redacción: **(S3b)**, `γ*` por orden, pase
+  en limpio. Docs: `RATIO_EQ`, `SMOOTH*_2026-08-14.md`, `SMOOTH_BKK`, `SMOOTH_BKW`,
+  `SMOOTH_S2b_cond_ensamble`, `SMOOTH_E2`, `Hcola_induccion`.
 - **★★ (EB-cond) ⟸ (H_w-cond)**, una sola condición nombrada con auto-similaridad
   (`EB_cond_condiciones`); (F1) probado para gnp; (K1)/(K2) CUMPLEN (gnp PLANO en L_j,
   cola 0) y **el rebanado REGULARIZA a spread** (1,75→1,03) ⇒ el rebanado es aliado.

@@ -121,8 +121,13 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   plano, PL1) y sus series divergen para `c > 0,467` ⟹ **rebanado baja a Esquema
   fuerte**. Reparación con plantilla: C-S + Parseval del sublático (converge `c < 0,78`).
   NADA de lo nuevo lo consume (ensamble = U-estadísticas; H-cola umbral plano; B.1/B.2).
-  Cola: **reparación L² del rebanado** (ítem #1, adversarial), resto del pase en limpio,
-  frente de clase, gatear Rama D.
+- **★★★ Reparación L² HECHA** (`TRANS_rebanado_L2`): el Parseval del sublático **es el
+  χ² de trazas** (identidad exacta, PL2 1e−14); `E_L[Q]` lo paga el Frobenius de B.2
+  (PL3: constante ≈ 1); Markov doble ⟹ R′(i) Probado cond. clase, `c < 0,88`,
+  **cuantificador de (E2)**. R′(ii)(iii) Esquema fuerte (calco con ancla). ⚠ Se pierde
+  el "sin unión" ⟹ requisito: pivotes oblivious — chequear (EB-Ψ) es el próximo ítem.
+  Cola: R′(ii)(iii), chequeo oblivious, resto del pase en limpio, frente de clase,
+  gatear Rama D.
 - **★★ (EB-cond) ⟸ (H_w-cond)**, una sola condición nombrada con auto-similaridad
   (`EB_cond_condiciones`); (F1) probado para gnp; (K1)/(K2) CUMPLEN (gnp PLANO en L_j,
   cola 0) y **el rebanado REGULARIZA a spread** (1,75→1,03) ⇒ el rebanado es aliado.

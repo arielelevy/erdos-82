@@ -92,6 +92,35 @@ function he2(m, seed)
     ok
 end
 
+"HE3: e_j(w) = K_j(b; m) exacto para w en {+-1}^m (la identidad Krawtchouk del Lema B.2)"
+function he3(m, seed)
+    rng = MersenneTwister(seed)
+    ok = true
+    for rep in 1:20
+        w = [rand(rng) < 0.5 ? 1 : -1 for _ in 1:m]
+        b = count(==(-1), w)
+        for j in 1:5
+            # e_j directo (Newton via DP)
+            e = zeros(BigInt, j + 1)
+            e[1] = 1
+            for x in w
+                for i in min(j, 0) + j:-1:1
+                    e[i+1] += e[i] * x
+                end
+            end
+            # K_j(b; m) = sum_s (-1)^s C(b,s) C(m-b, j-s)
+            K = sum((-1)^s * binomial(big(b), big(s)) * binomial(big(m - b), big(j - s))
+                    for s in 0:j)
+            if e[j+1] != K
+                ok = false
+                println("  !! HE3 falla: m=$m rep=$rep j=$j  e_j=$(e[j+1]) K=$K")
+            end
+        end
+    end
+    println("[HE3] e_j(w) = K_j(b;m), 20 vectores x j<=5: ", ok ? "IDENTIDAD EXACTA" : "!! FALLA")
+    ok
+end
+
 function main()
     println("== (H-bar) espectral: HE1 (pares) + HE2 (orden j) ==")
     m = 400
@@ -102,7 +131,8 @@ function main()
             "  y  B $(round(B2,digits=1)) >= 3x$(round(B1,digits=1)): ",
             okmech ? "OK" : "!! FALLA")
     o3 = he2(60, 7)
-    println(o1 && o2 && okmech && o3 ? "== TODO OK ==" : "== HAY FALLAS ==")
+    o4 = he3(60, 11)
+    println(o1 && o2 && okmech && o3 && o4 ? "== TODO OK ==" : "== HAY FALLAS ==")
 end
 
 if abspath(PROGRAM_FILE) == @__FILE__

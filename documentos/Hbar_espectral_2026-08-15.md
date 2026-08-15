@@ -5,10 +5,10 @@
 El gap era un artefacto de dirección: todas las cuentas de techo intentaban convertir la
 masa de pares sesgados en `hom` (aguas abajo); la descarga real es aguas arriba — **una
 masa de pares sesgados infla la norma espectral**, y la cota `B_spec = O(1)` que el
-stack ya carga en todos lados la prohíbe directamente. Etiquetas: **Probado (Lema B.1) /
-Esquema fuerte (Lema B.2; identidad base verificada exacta) / Bookkeeping señalizado
-(arquitectura de consumo)**. Verificación: `hbar_espectral_test.jl` (HE1/HE2, todo OK).
-Estado global: `estado_2026-08-09.md`.
+stack ya carga en todos lados la prohíbe directamente. Etiquetas: **Probado (Lemas B.1
+y B.2 — B.2 redactado el mismo día: `e_j` de ±1 ES Krawtchouk, HE3, y el gap de gemelos
+NO se necesita) / Bookkeeping señalizado (arquitectura de consumo)**. Verificación:
+`hbar_espectral_test.jl` (HE1/HE2/HE3, todo OK). Estado global: `estado_2026-08-09.md`.
 
 ## 1. Lema B.1 (pares) — **Probado**
 
@@ -38,25 +38,44 @@ plantado (40 filas alineadas, flip 0,15): la cota atrapa **exactamente** los
 adversario de la Rama A (clases alineadas de tamaño `m^{1−C}`) es exactamente ese host:
 consistente con normalización y gemelos, pero espectralmente excluido.
 
-## 2. Lema B.2 (orden `j`, el orden tope de H-cola) — **Esquema fuerte**
+## 2. Lema B.2 (orden `j`, el orden tope de H-cola) — **Probado**
 
-> **Lema B.2 (enunciado).** Bajo la clase (nivel ≤ 2: `B_spec` + gap de gemelos +
-> normalización), para todo `j ≤ j₀` constante y `t ≥ m^{−γ′}`:
-> `#{J : |J| = j, β̃_J ≥ t} ≤ O_j(m^{j−1}·polylog/t²)` — fracción `m^{−1+o(1)}/t²`.
+> **Lema B.2.** Bajo `λ_max(X)² ≤ Λ` (la clase: `Λ = O(B_spec·m·polylog)`), para todo
+> `j` constante con `2(j−1)² ≤ m` y todo `t > 0`:
+> ```
+> #{ J : |J| = j, |T_J| ≥ tm }  ≤  C_j·(Λ/m + j²)·m^{j−1}/t²
+> ```
+> con `T_J := Σ_u Π_{v∈J} X_{vu}` (`|T_J − (m−j)·β̃_J^{signed}| ≤ j`, inocuo). En la
+> clase: fracción de `j`-sets `t`-sesgados `≤ m^{−1+o(1)}/t²` — **(H̄-final) completa**,
+> también con umbral polinomial `t = m^{−γ′}` (`C = 1−2γ′−o(1)`).
+> **⚠ El gap de gemelos NO se usa** (la redacción lo abarató: el esquema lo pedía).
 
-**La base, exacta (HE2, verificado en enteros):** con `T_J := Σ_u Π_{v∈J} X_{vu}`
-(`= m·β̃_J` con signo),
+**Prueba.** Tres identidades exactas y dos desigualdades ya probadas:
+
+*(1) Parseval de tuplas (HE2, exacta en enteros):*
+`Σ_{|J|=j} T_J² = Σ_{u,u′} e_j(w^{(u,u′)})` con `w^{(u,u′)}_v := X_{vu}X_{vu′} ∈ {±1}`
+— expandir `T_J²` y sumar sobre `J` da el simétrico elemental.
+
+*(2) `e_j` de un vector ±1 ES una Krawtchouk (HE3, exacta):* si `w` tiene `b`
+coordenadas `−1`, eligiendo `s` de ellas: `e_j(w) = Σ_s (−1)^s C(b,s)C(m−b,j−s)
+= K_j(b; m)`, y `1 − 2b/m = p₁/m` con `p₁ := Σ_v w_v = (X²)_{uu′} = ⟨x_u, x_{u′}⟩`.
+
+*(3) BK-K.1:* `|e_j(w)| ≤ C(m,j)·( |p₁/m|^j + j²/(m−j) )` para `2(j−1)² ≤ m`.
+
+*(4) Ensamblaje.* Diagonal `u = u′`: `w ≡ 1`, aporta `m·C(m,j)`. Off-diagonal, por (3):
 
 ```
-Σ_{|J|=j} T_J²  =  Σ_{u,u′} e_j(w^{(u,u′)}) ,      w^{(u,u′)}_v := X_{vu}·X_{vu′}
+Σ_{u≠u′} |e_j| ≤ C(m,j)·[ m^{−j}·Σ_{u≠u′}|p₁|^j  +  m²·j²/(m−j) ] ,
+Σ_{u≠u′}|p₁|^j ≤ (max|p₁|)^{j−2}·Σ_{u≠u′}p₁² ≤ m^{j−2}·Λ·m²          (|p₁| ≤ m y Lema B.1)
 ```
 
-(identidad de polinomios simétricos elementales; verificada exacta, `j=3, m=60`). El
-término `u = u′` da `O(m^{j+1})`; para `u ≠ u′`, `e_j(w)` se domina por potencias de
-`p₁ = ⟨x_u, x_{u′}⟩` (Newton), y ahí entran **el gap de gemelos** (`|p₁| ≤ (1−2ε₀)m`
-para el factor `j−2`) y **B.1** (`Σ_{u≠u′} p₁² ≤ λ_max²m²`) ⟹
-`Σ_J T_J² = O_j(m^{j+1}·polylog)` ⟹ Markov. Lo que falta escribir: la dominación
-`|e_j| ≤ Σ` términos Newton con multiplicidades (1 página, plantilla) — sin objeto nuevo.
+⟹ `Σ_{|J|=j} T_J² ≤ C(m,j)·[ m + Λ + 2j²m ] ≤ C_j·m^{j}·(Λ/m + j²)·m/j!`-escala.
+Markov con umbral `(tm)²` da el enunciado. ∎
+
+El gap de gemelos habría mejorado `(max|p₁|)^{j−2}` a `((1−2ε₀)m)^{j−2}` — una
+constante `(1−2ε₀)^{j−2}` que no hace falta: **B.2 cuelga de `B_spec` solo** (más la
+normalización para acotar `λ_max`, BK-K.3a). Verificación: HE2 y HE3 exactas en enteros
+(`hbar_espectral_test.jl`); la desigualdad (3) es BKL1 (0 fallas, `SMOOTH_BKK`).
 
 ## 3. ⚠ Arquitectura de consumo — el único punto delicado, señalizado
 
@@ -72,7 +91,9 @@ transporte; si alguno lo hiciera a `|P| < m^{0,70}`, ahí reaparecería un hueco
 
 ```
 ANTES:  (RAM) ⟸ stack (nivel ≤ 2)  +  (H̄-final)   [hipótesis extra, sin dueño probado]
-AHORA:  (RAM) ⟸ stack (nivel ≤ 2)                  [(H̄-final) ⟸ B.1 + B.2, DENTRO de la clase]
+AHORA:  (RAM) ⟸ stack (nivel ≤ 2)                  [(H̄-final) ⟸ B.1 + B.2, PROBADOS
+                                                    dentro de la clase — B.2 sin gemelos:
+                                                    cuelga de B_spec + normalización solas]
 ```
 
 La condicionalidad de (RAM) queda en las **hipótesis de clase de nivel ≤ 2** (`B_spec`,

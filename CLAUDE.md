@@ -110,7 +110,8 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   vía S1.1/(S2b-cond), sin circularidad) ⟹ **(SMOOTH) sin ítems propios pendientes**.
 - **★★★ (H̄-final) DESCARGADA (2026-08-15, 4 ramas — `ramas_Hfinal`, `Hbar_espectral`)**:
   Lema B.1 (Probado): `tr(X⁴) ≤ λ_max²m²` ⟹ pares `t`-sesgados `≤ m^{−1+o(1)}/t²` —
-  **(H̄) se deduce de `B_spec = O(1)`**; B.2 (orden j) Esquema fuerte. Respaldo: dicotomía
+  **(H̄) se deduce de `B_spec = O(1)`**; **B.2 (orden j) PROBADO** (`e_j` de ±1 es
+  Krawtchouk ⟹ BK-K.1 + B.1; sin gemelos). Respaldo: dicotomía
   DIC corregida (el `3^ℓ` era sobrecargo); reservas: bancos de books (D — cubre gemelos
   también; su `δ′` incondicional POR GATEAR) y Lema 11-3I (A). ⟹ **(RAM) condicional a
   la CLASE de nivel ≤ 2**; frente único: descarga de la clase (lado AKS/dicotomía).

@@ -35,165 +35,45 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 
 ## Estado en cinco líneas — el detalle en `estado_2026-08-09.md`
 
-- **(RAM) `f(n) ≥ (½+δ)log₂n` NO está probada.** Arquitectura completa, `δ ∈ (0,02, ~0,0356)`
-  (el `~0,03` de antes era `γ = 0,005`; el supremo en `γ` es **0,0356**, ver abajo).
-  Piso heredado a batir: **0,5192** (GNNW 2024), no ½. Abiertos: **(TD)** —cancelación— y
-  **(EB-Ψ)**.
-- **(TD) no admite abaratamiento** (2026-08-11, tres rutas independientes: `TD_leyk` §6,
-  `CVc_ataque` §6, R1). **`δ` y la cancelación son la misma moneda: el teorema *es* la
-  cancelación.** Ninguna técnica la regala.
-- **Línea `k`-swaps**: viva pero de **prioridad baja**. `c*_k < c_k → ∞` derivado (clausura
-  acotada por disponibilidad), falsificador C2 **sin activar**; cae por el **hueco de
-  `log m`** en la única rama estructural disponible a escala `ω(log m)` (`kswaps_B2_A1A2`).
-- **★★★ `δ*` está atado a una ENVOLVENTE de Ramsey off-diagonal en `λ ∈ [2,3]`, y vale
-  0,0356 — no 0,0249/0,0302** (2026-08-13 noche, `delta_star_gamma_2026-08-13.md`).
-  Dos correcciones a lo que decía acá:
-  - **`δ*` es una CURVA en `γ`** y el repo sólo evaluó `γ ∈ {0,02, 0,01, 0,005}`.
-    `Hcola_layercake` §3 autoriza `γ → 0` pagando `w₃ = O(c/γ)` **constante**:
-    `δ*(γ) = 0,0249 → 0,0302 → 0,0345 (γ=0,001) → 0,0356 (lím)`. **Margen sobre el piso
-    GNNW: 1,85×**, no 1,29–1,57×. Binding invariante (`s=0,5, t=0,6225`), spread de
-    grilla **0,0**, dos implementaciones independientes, controles del módulo OK.
-    ⚠ En `δ = min(2γ₀,…)` de layercake §2(v), **`γ₀` es el gap de gemelos, NO esta `γ`**.
-  - **El `λ` que ata es 2,56 (base 7,106), no 3,60/9,304.** El binding está en
-    `p = 0,8112`; `p = 0,6125` con `λ=3,60` es el **borde de la zona libre**, donde
-    **satura la mejora** (estudio de techo) — otro objeto. ⟹ el pedido externo es
-    `R(k, 2,56k) ≤ 7,106^k`.
-  - **La diagonal no abre nada**: `λ=1` tiene **+17,9 %** de holgura y `λ_bind` nunca baja
-    de ~2,16. Y el mínimo es **plano** (`λ=2,5` y `3,0` a 0,01 % y 0,25 %) ⟹ es una
-    **envolvente**, no una cota puntual: mejorar un `λ` solo no compra nada.
-  ⟹ **la conjunta sigue CERRADA sin margen interno; el cuello es externo.**
-- **★★★ (TD): la medición que decidía ESTÁ HECHA (2026-08-13) y cae del lado Krawtchouk.**
-  `Σ^{1/k}` completa sobre la curva, subiendo presupuesto hasta `noresu = {}`:
-  `k=4,5,6 → 1,6878 / 1,6140 / 1,6549` (vara 1,947; trivial 2; piso firmado 1,41),
-  pendiente **−0,016**, `S4 = 1,20` contra 1,377. Conservador **=** puntual ⟹ sin relleno.
-  Control S6 (`twin`) a presupuesto IDÉNTICO y noresu={} en ambos: `k=5` **1,9152 vs
-  1,6140** y `k=6` **1,9351 vs 1,6549** ⟹ margen ≈ 0,30, 3× el exigido. **Medido, no Probado.**
-  ⚠ La deriva de `ϱ_typ` **no** está pendiente: `TD_leyk` muestra que `ϱ_typ → 1` es la
-  firma de *cualquier* ley `1/k`. `port_sigma_julia_2026-08-13` §8.
-- **★★★ P1 en el host puro: RESUELTO EXACTO hasta k=8** (`P1_puro_2026-08-13`,
-  `p1_puro_dp.jl`). Identidad (`T/ΣH` sin `m`, estrato vacuo, σ cerrada), gate MC 8/8, y:
-  ratio `0,116 / 0,064 / 1/9 / 0,127 / 0,094 / 0,066` (k=3..8) — **decae GEOMÉTRICO con
-  tasa → 0,68 < 0,947 (margen 28 %)** ⇒ **P1-puro cierra TÉRMINO A TÉRMINO**; el cruce en
-  `k≈38` refutado por cómputo exacto. En curva (minado): tasa ≤ 0,82 sin deriva, twin
-  0,995. Queda: la TRANSFERENCIA puro → perfil — la misma que (EB-cond) ⇒ los dos
-  abiertos de (RAM) son UNO ((TRANS), `plan_5it`).
-- **★★★ La cadena (RAM) quedó SIN mecanismos por descubrir (2026-08-14)**: (TRANS)-rebanado
-  PROBADO; compatible ⟸ (RATIO-EQ) ⟸ (SMOOTH) con **(S1) y (S2) RESUELTOS exactos** (Lema
-  S1.1: 947 keys 0 fallas; Parseval S2.1: 134k `F₀` 0 fallas) y **(S2b-media) PROBADO**
-  con constante `B_spec` (Schur/Hadamard, uniforme en `w`). ⚠ Quinta aparición de la
-  moneda en (S2b): positividad cruda exige `c<½`; la salida es **condicionar con el
-  rebanado ya probado** ⟹ (S2b-cond) reducido vía Lema D y (S3) probado condicional;
-  **BK-K PROBADO como lema** (`SMOOTH_BKK`: recurrencia + Gram/Schur + clase; constante
-  `4·B_spec`, spike de densidad real matado por centrado `ξ⊥1`) ⟹ (S2b-media) sin
-  módulos. **BK-W PROBADO y ABARATADO** (`SMOOTH_BKW`: la cota trivial `|λ_S| ≤ λ_∅`
-  basta — el decaimiento central pasa a margen Medido 5–8×). **Ensamble de (S2b-cond)
-  REDACTADO** (`SMOOTH_S2b_cond_ensamble`: base sesgada — la `p=½` divergía —, identidad
-  exacta SC1 1,8e−15, la masa se CANCELA algebraicamente; SC2: condicionar es gratis,
-  twin discrimina 16–43×). **Lema E.2 PROBADO** (`SMOOTH_E2`: dos regímenes —
-  `C^s β₂^{s/2}` + término plano `B_spec·2^{−k}` de soporte-par, PREDICHO y medido exacto
-  0,052–0,062 vs 0,0625; kernels bilaterales = Hadamard del Gram ⟹ rebanado-(iii) +
-  BK-K.2, sin instrumento nuevo; condicionalidad = la del rebanado) ⟹ **(S2b-cond) y (S3)
-  Probados condicionales al stack**. **Y LA INDUCCIÓN DE H-COLA ESCRITA**
-  (`Hcola_induccion`: Lema W1-central exacto por la recurrencia de BK-K.1 + ronda única
-  con constantes + media→instancia con el cuantificador de (E2)) ⟹ **toda la
-  condicionalidad de (RAM) colapsa a UNA hipótesis: (H̄-final)** (orden constante,
-  medida a favor, dueño no-step/P27b). Queda redacción: **(S3b)**, `γ*` por orden, pase
-  en limpio. Docs: `RATIO_EQ`, `SMOOTH*_2026-08-14.md`, `SMOOTH_BKK`, `SMOOTH_BKW`,
-  `SMOOTH_S2b_cond_ensamble`, `SMOOTH_E2`, `Hcola_induccion`.
-- **★★ (H̄-final) atacada con techo (2026-08-15, `DIC_techo`)**: la hipótesis se achicó
-  (pares gratis a `r ≥ 2`; tope desdoblado a pares torcidos; extremos `t ≤ 0,08` y
-  `t ≥ 0,45` cierran) pero hay **GAP REAL en `t ∈ [0,1, 0,45]`**: pivote+parche+K topan
-  bajo `C_need ≈ 0,54`. **Gap de mecanismo** (composición lado Ramsey), no bookkeeping.
-  (H̄-final) sigue Hipótesis, blanco exacto en el doc. ⚠ Escribir `K(p→1) → 2·0,5193`
-  (la región da 0,70; el spread `t→1` no cerraría sin la mejora).
-- **(S3b) CERRADO** (`SMOOTH_S3b_2026-08-15.md`: trivial + puro exacto Θ(k) + transferencia
-  vía S1.1/(S2b-cond), sin circularidad) ⟹ **(SMOOTH) sin ítems propios pendientes**.
-- **★★★ (H̄-final) DESCARGADA (2026-08-15, 4 ramas — `ramas_Hfinal`, `Hbar_espectral`)**:
-  Lema B.1 (Probado): `tr(X⁴) ≤ λ_max²m²` ⟹ pares `t`-sesgados `≤ m^{−1+o(1)}/t²` —
-  **(H̄) se deduce de `B_spec = O(1)`**; **B.2 (orden j) PROBADO** (`e_j` de ±1 es
-  Krawtchouk ⟹ BK-K.1 + B.1; sin gemelos). Respaldo: dicotomía
-  DIC corregida (el `3^ℓ` era sobrecargo); reservas: bancos de books (D — cubre gemelos
-  también; su `δ′` incondicional POR GATEAR) y Lema 11-3I (A). ⟹ **(RAM) condicional a
-  la CLASE de nivel ≤ 2**; frente único: descarga de la clase (lado AKS/dicotomía).
-  B.2 ya redactado (Probado, sin gemelos).
-- **⚠⚠ Pase en limpio 1ª pasada (2026-08-15, `integracion_RAM`)**: la hipótesis
-  `β_c ≤ β₂^{|c|/2}` de `TRANS_rebanado` §0 es **insatisfacible a orden ≥ 3** (piso CLT
-  plano, PL1) y sus series divergen para `c > 0,467` ⟹ **rebanado baja a Esquema
-  fuerte**. Reparación con plantilla: C-S + Parseval del sublático (converge `c < 0,78`).
-  NADA de lo nuevo lo consume (ensamble = U-estadísticas; H-cola umbral plano; B.1/B.2).
-- **★★★ Reparación L² HECHA** (`TRANS_rebanado_L2`): el Parseval del sublático **es el
-  χ² de trazas** (identidad exacta, PL2 1e−14); `E_L[Q]` lo paga el Frobenius de B.2
-  (PL3: constante ≈ 1); Markov doble ⟹ R′(i) Probado cond. clase, `c < 0,88`,
-  **cuantificador de (E2)**. R′(ii)(iii) Esquema fuerte (calco con ancla). ⚠ Se pierde
-  el "sin unión" ⟹ requisito: pivotes oblivious — chequear (EB-Ψ) es el próximo ítem.
-- **★★ Árbol de (EB-cond) ESTRUCTURADO, oblivious CERRADA** (`EB_cond_arbol`): tipicidad
-  condicional en vez de oblivious — el χ² corre sobre el host entero y el Frobenius
-  restringido sólo decrece (PL5: celda/uniforme = 0,96, sin sesgo). Lema A.1 +
-  presupuestos del árbol (`c < 0,79`) ⟹ el "Plancherel conjunto" de EB_Psi §4 = A.1 +
-  EB-L² + R′(i) encadenados (Esquema fuerte).
-- **★★ Rama D GATEADA** (`ramaD_gate`): mecanismo PASA; "δ′ incondicional" REBAJADO —
-  el **spike espectral difuso** (`½+ηv_uv_w`) pasa toda la dicotomía sin dar bancos y
-  rompe la cadena por `B_spec = Θ(m)` ⟹ δ′ condicional al frente espectral (la MISMA
-  condición única de (RAM); D come gemelos y (H̄)). Bancos NO suben δ* (min-max). ⟹
-  **EL FRENTE ESPECTRAL es el único frente externo del programa**.
-- **★★★ Frente espectral DELIMITADO** (`frente_espectral`): los enunciados fallan de
-  verdad en el difuso (cosh, `4η²ℓ`); **Lema F.1 (Probado): el espectro dañino es de
-  rank `≤ ℓ/(4tol²) = O(log³m)`** (Frobenius); bloques MUERTA (`2^r`); ruta viva:
-  **re-centrado por pares** — las identidades del stack son locales y sobreviven
-  (chequeado); carga = referencias por-par (género RQ1/RQ2). **(F-recentrado) ⟹ (RAM)
-  incondicional + companion δ′.** Cola: (F-recentrado) (el trabajo grande), redacciones
-  ~1 pág. (R′(ii)(iii), nota árbol, momento sin-reemplazo, media mixta).
-- **★★ (EB-cond) ⟸ (H_w-cond)**, una sola condición nombrada con auto-similaridad
-  (`EB_cond_condiciones`); (F1) probado para gnp; (K1)/(K2) CUMPLEN (gnp PLANO en L_j,
-  cola 0) y **el rebanado REGULARIZA a spread** (1,75→1,03) ⇒ el rebanado es aliado.
-- **★★ Ψ-q resuelto exacto en el host puro** (`Psiq_resuelto_2026-08-13`): en `G(m,½)` los
-  grados internos de `S` son los de `G(y,½)` ⟹ `Ψ_q` **no depende de `m`**; por caracteres,
-  `r₃ → 1` a 6 decimales desde `y=13`, `r₅ → 1`, `r₄ → 2` exacto (paridad del handshake).
-  **La falla del 08 era `y=6`**: ahí el valor verdadero es **1,5907**, no ≈1.
-- **★★ Ψ-q RESPALDADO también bajo el perfil** (`Psiq_perfil_2026-08-13`, prefijado):
-  (V) `gnp` clava el exacto en los 7 valores de `y` (`|z| ≤ 2,09`); (C2) `|Ψ₃(spread,12)−1|`
-  = **0,004** contra vara 0,10 — por **debajo** de un sigma de cero; (C3) `twin` discrimina
-  por **4 órdenes** (82,0). ⚠ (C1) falló, pero es **criterio defectuoso**: pedí monotonía
-  estricta y la convergencia de `Ψ_q` **no es monótona** — el **host puro exacto**, donde
-  Ψ-q está probado, también falla (C1) (sube en `y=9→10` y `12→13`). Registrado como
-  defecto de diseño; **no se toca retroactivamente**. Queda abierto lo de siempre:
-  **(P1-EQ) con constante explícita** (CLT local en dimensión constante).
-  ★★ Y la reserva sobre `spread` quedó CERRADA con el exacto de dos bloques
-  (`psi_q_spread_exacto.jl`, control a 6 decimales): **el MC clava el exacto en los siete
-  `y` con `|z| ≤ 0,82`** — validación más fuerte que (V), porque es sobre un host CON
-  estructura. El `0,043–0,068` de `y=8,9,10` era el valor VERDADERO, no residuo. Y la
-  secuencia exacta de `spread` **también sube** ahí ⇒ (C1) lo falla la verdad de `gnp`, la
-  de `spread` y el MC: mide monotonía, no convergencia.
-- **★★ (EB-Ψ): el único criterio fallado, (E2), quedó RESUELTO** (2026-08-13,
-  `EB_cola_2026-08-13.md`). Fallaba porque medía la **media** (3,0× a `ω=32`, vara 5×) y el
-  enunciado es sobre la **cola** (*"todos salvo m^-δ"*) — diagnóstico escrito el 10/08, no
-  ahora. Con `T := P[R > 2]` (y el 2 es la propia cota `ε₂ ≤ 2·2^ℓ/m`, no una vara nueva):
-  sanos `T = 0` en `m = 256..2048` (`max R ≈ 1,30`), contraejemplo `T = 1,00 / 0,88 / 0,61 /
-  0,36` en `ω = 8/16/32/64`. **Causa aislada**: en la configuración EXACTA donde falló
-  (`m=512, ω=32`) la media da 3,61 y sin embargo **el 59 % de los cores viola la cota**
-  contra 0 % en sanos ⇒ era la media, no `m` ni `ω`. ⚠ **NO prueba (EB-cond)**, que sigue
-  siendo obligación de demostración (Plancherel conjunto en el árbol).
-- **Robustez: la vida útil es 2,4× MAYOR de lo declarado** (2026-08-13, `robustez_gamma.jl`;
-  control `η_crit = 0,662`, `B = 3,6719` reproducido exacto). El `3,6719` salía de `γ = 0,01`,
-  o sea del `δ*` **más bajo**. Reparametrizado en `γ`:
-  ```
-  gamma    0,01     0,005    0,002    0,001
-  delta*   0,02488  0,03024  0,03345  0,03453
-  B diag   3,6719   3,5643   3,5058   3,4873
-  margen   -3,35 %  -6,18 %  -7,72 %  -8,21 %   ← cuanto puede mejorar 3,7992 antes de
-  ```                                             que el piso heredado nos alcance
-  El salto CGMS→GNNW fue **4,8 %**: con la ventana declarada de 3,4 % el teorema **no**
-  sobrevivía a otro salto igual; con **8,2 %** sí. ⟹ **la urgencia del manuscrito (§7) baja**
-  — el piso sigue subiendo 1,7× más rápido que `δ*`, pero la carrera es más larga.
-- **Manuscrito**: §7 lo subió de prioridad por la ventana de 3,4 %. ⚠ **Esa razón se cayó**:
-  la ventana real es **8,2 %** ⟹ vale por sí mismo, no por urgencia.
-- Grilla: **★ 108/108 CERTIFICADOS — COMPLETA** (2026-08-13: los 4 pendientes cayeron en un
-  dia con la receta concentrada; `idx 99` fue el mas caro, F=17 con 34 grados en 2,5 h).
-  ⚠ **Certificar `F` se corre CONCENTRADO, no en paralelo**: los 4 puntos a la vez daban
-  1,8 threads efectivos cada uno y `--ilp-time` en `1e8` (sin tope por consulta) ⟹ 22,5 h
-  adentro de la **primera** consulta dura. Un punto con 10 workers + `lb0 = F_previo` +
-  paridad: **69 min**. Sólo 5 de 32 consultas son duras (`d ∈ [8,13]`).
-  `repesca_concentrada.py`.
+- **(RAM) `f(n) ≥ (½+δ)log₂n`, `δ` hasta `δ* = 0,0356`: NO probada, pero al 2026-08-15
+  quedó condicional a UN solo enunciado externo, (F-recentrado)** (`frente_espectral`).
+  Todo lo demás: probado, probado-condicional-a-eso, o redacción de ~1 página
+  (R′(ii)(iii) con ancla, nota del árbol, momento sin-reemplazo, media a órdenes mixtos).
+  Piso heredado a batir: **0,5192** (GNNW 2024).
+- **La cadena, auditada entera (pase en limpio 14–15/08)**: (SMOOTH) cerrado (S1/S2
+  exactos; BK-K y BK-W probados como lemas; ensamble en base sesgada con la masa
+  CANCELADA algebraicamente; E.2 con su término plano predicho y medido; S3b);
+  H-cola con la inducción ESCRITA (W1-central por la recurrencia de BK-K.1, ronda única);
+  **(H̄-final) DESCARGADA** (espectral B.1/B.2: `tr(X⁴) ≤ λ²m²` ⟹ (H̄) se deduce de
+  `B_spec`; B.2 sin gemelos); el rebanado DEGRADADO y REPARADO en L² (la hipótesis
+  por-instancia era insatisfacible a orden ≥ 3 — piso CLT plano, medido; el Parseval del
+  sublático ES el χ² de trazas y el Frobenius de B.2 lo paga; cuantificador de (E2));
+  el árbol de (EB-cond) estructurado (tipicidad condicional, sin oblivious); la pata
+  compatible consistente (sólo el movimiento-`a` necesita anti-concentración).
+  **Todo el lado probabilístico descansa en UN parámetro de host (`B_spec`).**
+- **El techo `δ*` es EXTERNO y quedó quintuplemente confirmado**: envolvente de Ramsey
+  off-diagonal en `λ ∈ [2,3]`, mínimo plano; pedido externo `R(k, 2,56k) ≤ 7,106^k`
+  (`delta_star_gamma`). Ni bancos (min-max), ni pivotes+increment (inclusión en GNNW),
+  ni el extremo `K(p→1)` lo mueven. ⚠ `γ₀` en layercake §2(v) es el gap de gemelos, no
+  la `γ` de la curva `δ*(γ)`.
+- **Mecanismos nuevos con dueño** (`ramas_Hfinal`, `ramaD_gate`, `pivotes_increment`):
+  bancos de books (gateado: mecanismo OK; da el companion **`δ′ ≈ 0,021` incondicional
+  módulo (F-recentrado)** — batiría el piso GNNW; come gemelos y (H̄)); Lema 11-3I +
+  auto-cluster `t>½` (cierran el residuo de la ruta de respaldo salvo `t ∈ [0,4, 0,5]`).
+  Enterrados con prueba: DRC, cancelación de signos, bloques espectrales,
+  pivotes+increment como palanca de techo.
+- **(F-recentrado), el único frente**: el espectro dañino es SIEMPRE de rank
+  `O(log³m)` (Lema F.1, Frobenius); la ruta es re-centrado POR PARES (las identidades
+  del stack son locales y sobreviven — chequeado); la carga es re-derivar las
+  referencias de producto por-par (género RQ1/RQ2). Con él: (RAM) incondicional + el
+  companion δ′. **Suite del 14–15 verificada a escala en la VM** (m=2048–8192, k=6):
+  todo pasa, constantes ≈ 1.
+- Histórico aún vigente: **(TD) Medido no Probado** (Σ^{1/k} = 1,61–1,69 lado Krawtchouk,
+  margen 3×; la holgura de la cancelación es 4–8× y NO es la restricción activa);
+  P1-puro exacto hasta k=8 (tasa 0,68); Ψ-q exacto en el puro y respaldado bajo el
+  perfil; robustez: ventana 8,2 % sobre el piso (vida útil 2,4×); línea k-swaps viva de
+  prioridad baja (hueco de `log m` a escala ω(log m) — sin tocar); grilla 108/108;
+  paper type-based v2 submitted (`7951719`, correspondencia D–M en curso).
 
 ## Reglas de trabajo
 

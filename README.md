@@ -826,6 +826,18 @@ Plan detallado y reglas de evidencia:
 
 #### 15.0 Lo vigente
 
+> **⟶ CIERRE FINAL 2026-08-15 (tarde): (RAM) quedó CERRADA como línea.** (F-recentrado)
+> se COMPLETÓ (F.2 tricotomía probada, F.3(c) probado vía el mismo-𝒜 de S1.1 — margen
+> 20×, F.4), y el recorrido de simplificación pre-manuscrito (3 ramas paralelas)
+> encontró **`ε₂(F) ≡ Q(F)`** — la energía de (EB-Ψ) ES el χ² de trazas — con lo que
+> H-cola, el colapso-instancia y la hebra (H̄)/B.2 salen del camino crítico. **La cadena
+> final: 6 lemas maestros + 3 pruebas largas + 1 hipótesis de host (gap de gemelos) +
+> 1 Medido (la vara, margen 3×).** T2 (`f(n) ≥ 0,521·log₂n` incondicional) sólo espera
+> DIC-B1/B2. Checklist maestro: `documentos/RAM_cierre_2026-08-15.md`; plano del
+> manuscrito: `documentos/RAM_simplificacion_2026-08-15.md`. Lo de abajo es el estado
+> de la mañana, vigente como registro.
+
+
 **(RAM) `f(n) ≥ (½+δ)log₂n` no está probada**, pero al cierre del 2026-08-15 quedó
 **condicional a UN solo enunciado externo, (F-recentrado)** (`frente_espectral`), con
 `δ` hasta `δ* = 0,0356` sobre el piso heredado **0,5192** (GNNW 2024) — y con un

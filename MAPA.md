@@ -10,7 +10,7 @@ seis líneas) → `documentos/sintesis_RAM_2026-08-08.md` (las demostraciones) �
 hace falta contexto. §1–§4, §4octies, §4decies y §4novies son el registro de cómo se llegó
 acá, con lo vigente marcado.
 
-⚠ Las secciones `## 4*` van en orden **descendente de fecha**: 4terdecies (14/08) es la
+⚠ Las secciones `## 4*` van en orden **descendente de fecha**: 4quindecies (15/08) es la
 más nueva, después 4duodecies (13/08), 4undecies (12/08), 4decies (09/08), 4novies
 (07–08/08), 4octies (07/08).
 
@@ -439,6 +439,24 @@ cancela. Razón par/impar = 2 exacta; medida **1.043 × log 2**. Control indepen
 fija la constante `√(2e)`. Teoremas A y B quedan como están.
 
 ---
+
+## 4quindecies. ★★★ ESTADO VIGENTE — 2026-08-15: (RAM) CERRADA como línea; la cadena en 6 lemas
+
+**El checklist maestro es `documentos/RAM_cierre_2026-08-15.md`; el plano del manuscrito,
+`documentos/RAM_simplificacion_2026-08-15.md`. Leer esos dos.** En seis líneas:
+
+- **T1**: `F(G) ≥ (½+δ)log₂n`, `δ < 0,0356` — condicional a **gap de gemelos** (única
+  hipótesis de host) + **la vara** (único Medido load-bearing: puro exacto `k≤8`, 3×).
+- **T2**: `f(n) ≥ 0,521·log₂n` **incondicional** (bancos) — falta sólo DIC-B1/B2 escrito.
+- **(F-recentrado) COMPLETO** (rank gratis, tricotomía F.2, F.3(a-c), F.4; FRV1:
+  enfermedad 17× a 2²⁴ y cura por-par plana en 1,0). `B_spec` lo entrega el corte.
+- **`ε₂(F) ≡ Q(F)`** (simplificación mayor): H-cola, colapso-instancia y la hebra
+  (H̄)/B.2 SALEN del camino crítico (a apéndice). La cadena: **6 lemas maestros
+  (LM1 Parseval de trazas, LM2 recurrencia, Lema M, Lema E, LM4, motor Gram) + 3
+  pruebas largas (S1.1, ensamble, E.2)**.
+- El techo `δ*` es EXTERNO (envolvente `h(λ)`, 5 vías); los bancos suben el piso, no el techo.
+- **Siguiente**: DIC-B1/B2 (1-2 págs.) → manuscrito con el plano fijado (cuerpo/apéndices
+  en `RAM_simplificacion` §5) → gate adversarial → envío.
 
 ## 4quaterdecies. ★★★ ESTADO VIGENTE — 2026-08-14 (noche): (RAM) SIN mecanismos por descubrir
 

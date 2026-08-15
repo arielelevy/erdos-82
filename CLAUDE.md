@@ -35,15 +35,14 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 
 ## Estado en cinco líneas — el detalle en `estado_2026-08-09.md`
 
-- **(RAM) `f(n) ≥ (½+δ)log₂n`, `δ` hasta `δ* = 0,0356`: NO probada, pero CERRADA como
-  línea** (2026-08-15, `RAM_cierre_2026-08-15.md` = **el checklist maestro**, leer ése).
-  Dos teoremas: T1 condicional (única hipótesis de host: gap de gemelos) y T2 companion
-  `0,521·log₂n` incondicional (bancos). **LO QUE FALTA, completo y exacto** (`RAM_cierre`
-  §3): F.3(c) cociente modulado (género RQ, extremos verificados), F.2-interpolación
-  (1 pág.), DIC-B1/B2 (sólo T2), y la vara de cancelación (el ÚNICO Medido load-bearing,
-  margen 3×). Las redacciones de 1 página: HECHAS (`RAM_redacciones_finales`: Lema M,
-  MX, identidad anclada exacta, R′(ii)(iii), árbol — con L2.2 APRETADO: `1,13c → c+o(1)`
-  por máximo-por-gemelos). Piso heredado: **0,5192** (GNNW 2024).
+- **(RAM) CERRADA como línea (2026-08-15): T1 condicional a gemelos + la vara; T2
+  `0,521` incondicional módulo DIC-B1/B2.** Leer `RAM_cierre` (checklist maestro) y
+  `RAM_simplificacion` (el plano del manuscrito). Hitos del cierre: **(F-recentrado)
+  COMPLETO** (F.2 tricotomía, F.3(c) por el mismo-𝒜 de S1.1 — FC1 20×, F.4; FRV1:
+  enfermedad 17× a 2²⁴, cura por-par 1,0); **`ε₂(F) ≡ Q(F)`** (1e−15) ⟹ H-cola,
+  colapso-instancia y la hebra (H̄)/B.2 fuera del camino crítico; la cadena = **6 lemas
+  maestros + 3 pruebas largas + 1 hipótesis de host + 1 Medido**. Siguiente: DIC-B1/B2
+  → manuscrito (plano en `RAM_simplificacion` §5) → gate adversarial. Piso heredado: **0,5192** (GNNW 2024).
 - **La cadena, auditada entera (pase en limpio 14–15/08)**: (SMOOTH) cerrado (S1/S2
   exactos; BK-K y BK-W probados como lemas; ensamble en base sesgada con la masa
   CANCELADA algebraicamente; E.2 con su término plano predicho y medido; S3b);

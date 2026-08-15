@@ -818,34 +818,55 @@ Plan detallado y reglas de evidencia:
 
 </details>
 
-### 15. Estado y plan vigente — 2026-08-14
+### 15. Estado y plan vigente — 2026-08-15
 
 **El documento que manda es [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md)**
-(su **§0quinquies** tiene la actualización del 2026-08-14). Detalle día a día: `MAPA.md`
-§4quaterdecies. Acá va sólo el estado actual.
+(su **§0quinquies** tiene las actualizaciones del 2026-08-14/15). Detalle día a día:
+`MAPA.md` §4quaterdecies. Acá va sólo el estado actual.
 
 #### 15.0 Lo vigente
 
-**(RAM) `f(n) ≥ (½+δ)log₂n` no está probada.** Arquitectura completa, ventana
-`δ ∈ (0,02, ~0,0356)` sobre el piso heredado **0,5192** (GNNW 2024). Los dos abiertos
-históricos ((TD) y (EB-Ψ)) quedaron **unificados en (TRANS)** y reducidos:
+**(RAM) `f(n) ≥ (½+δ)log₂n` no está probada**, pero al cierre del 2026-08-15 quedó
+**condicional únicamente a las hipótesis de CLASE de nivel ≤ 2** (`B_spec = O(1)`,
+gap de gemelos, normalización) — las que el stack carga desde el origen. Ventana
+`δ ∈ (0,02, ~0,0356)` sobre el piso heredado **0,5192** (GNNW 2024).
 
-##### ★★★ 2026-08-14: la cadena (RAM) quedó SIN mecanismos por descubrir
+##### ★★★ 2026-08-14/15: (SMOOTH) cerrado, la inducción de H-cola escrita, y (H̄-final) DESCARGADA
+
+La jornada 14-noche/15 convirtió el "sin mecanismos por descubrir" en hechos, y cuando
+apareció la única idea genuinamente faltante, la encontró:
 
 ```
-(RAM) ⟸ (TRANS) + stack probado
-  (TRANS)-rebanado ......... PROBADO
+(RAM) ⟸ (TRANS) + stack
+  (TRANS)-rebanado ......... PROBADO (⟸ colapso-instancia ⟸ media probada + H-cola)
   (TRANS)-compatible ⟸ (RATIO-EQ) ⟸ (SMOOTH)      [reducción a dimensión 1]
-  (SMOOTH): (S1) RESUELTO (Lema S1.1 exacto, 947 keys) + (S2) RESUELTO (Parseval,
-            134k F₀ exactos) + (S2b-media) PROBADO (constante B_spec) +
-            pendientes: (S2b-cond) (calco del rebanado probado), (S3) (Paley–Zygmund),
-            cola Hw §2, redacción
+  (SMOOTH) ................. SIN ÍTEMS PROPIOS PENDIENTES:
+     S1, S2 exactos; S2b-media PROBADO sin módulos (BK-K como lema: Gram/Schur,
+     constante 4·B_spec); BK-W PROBADO y abaratado (cota trivial |λ_S| ≤ λ_∅ basta);
+     ensamble de (S2b-cond) en base sesgada (identidad exacta 1,8e−15; la masa de
+     ventana SE CANCELA algebraicamente — la moneda excluida por álgebra); Lema E.2
+     PROBADO (dos regímenes, término plano predicho y clavado: 0,052–0,062 vs 2^{−k});
+     (S3) probado condicional; (S3b) cerrado (Θ(k) exacto + transferencia)
+  H-cola ................... LA INDUCCIÓN ESCRITA (Lema W1-central por la recurrencia
+     de BK-K.1; ronda única con constantes; media→instancia con el cuantificador de (E2))
+  (H̄-final) ............... DESCARGADA: Lemas B.1 y B.2 PROBADOS (espectral):
+     tr(X⁴) ≤ λ_max²m² ⟹ pares t-sesgados ≤ m^{−1+o(1)}/t² — (H̄) SE DEDUCE de
+     B_spec = O(1); orden j vía e_j(±1) = Krawtchouk (¡sin gemelos!)
 ```
 
-Todo lo que falta es álgebra nombrada con precedente en el repo; **ningún eslabón
-requiere una idea que hoy no exista** — con la reserva de siempre: el bookkeeping ya
-escondió paredes (la moneda apareció 5 veces; la 5ª, en (S2b), ya tiene salida probada).
-Docs: `RATIO_EQ_2026-08-14.md`, `SMOOTH*_2026-08-14.md`.
+La descarga de (H̄-final) salió de **cuatro ramas paralelas** (`ramas_Hfinal_2026-08-15.md`)
+tras computar el techo de la dicotomía (`DIC_techo_2026-08-15.md`: el gap `t ∈ [0,1, 0,45]`
+era real para la ruta sesgo→hom; la solución es sesgo→espectro). Quedaron además: una
+ruta de respaldo completa (la dicotomía corregida — el `3^ℓ` de W1-central era sobrecargo),
+dos reservas (bancos de books, que cubriría también los gemelos y cuyo `δ′ ≈ 0,021`
+incondicional está POR GATEAR; y el Lema 11-3I de dos bolsillos), y dos entierros con
+prueba (DRC con adversario explícito; cancelación de signos con lema de mismo signo).
+
+**Lo que queda de (RAM)**: el pase en limpio de integración (enunciado por enunciado,
+incl. la arquitectura de consumo de (H̄) — host arriba, transporte en subhosts — y fijar
+`γ*` por orden), y el frente externo: qué hipótesis de clase entrega la dicotomía AKS y
+cuáles van al enunciado del teorema. Docs: `RATIO_EQ`, `SMOOTH*_2026-08-14.md`,
+`SMOOTH_BKK/BKW/E2/S3b`, `Hcola_induccion`, `Hbar_espectral`, `ramas_Hfinal`.
 
 ##### ★★★ (TD): la medición que decidía vida o muerte ESTÁ HECHA (2026-08-13)
 

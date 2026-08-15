@@ -81,6 +81,7 @@ Confirmación         enfermedad 17× a 2^24 con η en banda;           MEDIDO (
                      cura por-par plana en 1,0
 ```
 
-**(F-recentrado) queda reducido a DOS bookkeepings**: la interpolación de F.2 (1 página,
-patas verificadas) y el cociente modulado de F.3(c) (género RQ, con sus dos extremos
-verificados — uno exacto). El estado global vive en `estado_2026-08-09.md`.
+**(F-recentrado) queda reducido a UN bookkeeping**: la interpolación de F.2 (1 página,
+patas verificadas). ⚠ F.3(c) fue PROBADO el mismo día (`F3c_2026-08-15.md`: el
+mismo-𝒜 de S1.1 ⟹ distorsión (1+O(η)) por movimiento, sin exposición al k²; FC1
+exacto, margen 20×). El estado global vive en `estado_2026-08-09.md`.

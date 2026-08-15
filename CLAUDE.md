@@ -130,8 +130,14 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   condicional en vez de oblivious — el χ² corre sobre el host entero y el Frobenius
   restringido sólo decrece (PL5: celda/uniforme = 0,96, sin sesgo). Lema A.1 +
   presupuestos del árbol (`c < 0,79`) ⟹ el "Plancherel conjunto" de EB_Psi §4 = A.1 +
-  EB-L² + R′(i) encadenados (Esquema fuerte). Cola: R′(ii)(iii), nota de encadenamiento
-  + momento sin-reemplazo (1 pág.), resto del pase en limpio, frente de clase, Rama D.
+  EB-L² + R′(i) encadenados (Esquema fuerte).
+- **★★ Rama D GATEADA** (`ramaD_gate`): mecanismo PASA; "δ′ incondicional" REBAJADO —
+  el **spike espectral difuso** (`½+ηv_uv_w`) pasa toda la dicotomía sin dar bancos y
+  rompe la cadena por `B_spec = Θ(m)` ⟹ δ′ condicional al frente espectral (la MISMA
+  condición única de (RAM); D come gemelos y (H̄)). Bancos NO suben δ* (min-max). ⟹
+  **EL FRENTE ESPECTRAL es el único frente externo del programa**; candidato:
+  re-centrado por perfil de densidad (rank bajo) en el lado AKS. Cola: frente espectral,
+  redacciones ~1 pág. (R′(ii)(iii), nota árbol, momento sin-reemplazo, media mixta).
 - **★★ (EB-cond) ⟸ (H_w-cond)**, una sola condición nombrada con auto-similaridad
   (`EB_cond_condiciones`); (F1) probado para gnp; (K1)/(K2) CUMPLEN (gnp PLANO en L_j,
   cola 0) y **el rebanado REGULARIZA a spread** (1,75→1,03) ⇒ el rebanado es aliado.

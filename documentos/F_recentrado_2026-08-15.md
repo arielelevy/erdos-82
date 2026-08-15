@@ -55,6 +55,26 @@ FR3  parche denso localizado (21 vértices @ 0,9): Q/esc = 0,94 — inofensivo p
      típico, como la dicotomía predice.
 ```
 
+## 3bis. LA CONFIRMACIÓN ASINTÓTICA (FRV1, VM, mismo día) — enfermedad y cura medidas a escala
+
+Host difuso perezoso (splitmix64 — ⚠ el `hash` de Julia tiene bits bajos correlacionados
+entre claves vecinas, medido joint 0,07 vs 0,25: mezclador real obligatorio, trampa
+nueva de infraestructura), `η = 0,044` = **el borde de la banda del perfil**, χ² por
+celdas (lineal en `m`), criterio prefijado FRV1:
+
+```
+ m        Q_vert/esc (por vértice)   Q_par/esc (por par, oráculo)   predicción cosh
+ 2^16          1,46                        1,04                          1,7
+ 2^20          3,72                        1,03                          5,6
+ 2^24         17,2                         1,02                         27,5
+(i) crece con m OK   (ii) ≥ 5× a 2^24 OK   (iii) el par repara OK  — FRV1 ENTERO
+```
+
+**La enfermedad crece polinomialmente con la ley predicha (constante ~0,6×) y la cura
+por-par es plana en 1,0 a toda escala, con la modulación EN BANDA.** El mecanismo de
+(F-recentrado) queda confirmado de punta a punta: el quiebre es real (no artefacto de
+`m` chico), y el re-centrado lo elimina exactamente.
+
 ## 4. Lo que queda de (F-recentrado), reordenado
 
 ```

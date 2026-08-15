@@ -100,8 +100,21 @@ A.1 se queda, absorbida por el margen 0,07 vs 0,22).
 
 1. FR3 re-corrido en forma borrado (menor, para F.2-borrado).
 2. La tabla Lema-E-vs-originales constante por constante en código (una corrida).
-3. El split-de-gemelos de L2.2 contra el host twin (debe seguir discriminando).
+3. ~~El split-de-gemelos de L2.2 contra el host twin~~ **HECHO (15/08 noche)**: es el
+   control CC5 de `l22_reparacion_vm.py` — el twin discrimina por **28×** en `C_R(ℓ=12)`
+   (plano en ~1 vs decayendo a 0,032) y por `Q/piso` (1,56–1,95 vs <1). ⚠ Con dos
+   correcciones que salieron de ahí: el objeto que hay que mirar es `Δ` (la parte
+   off-diagonal), **no `Q`** (que tiene piso), y el discriminante es la **monotonía en
+   `ℓ`**, no un umbral absoluto. Ver `L22_ventana_2026-08-15.md` §2.
 4. Unificar notación LM1–LM4 antes de escribir (este doc fija los nombres).
+   ⚠ **Nombres nuevos a integrar**: `L2.2′` (piso + fluctuación), `ε_D`/`Δ` (las dos
+   partes de `Q`), `ζ_v := z_v²−1` y `γ_T` (sus correlaciones); Lemas `W-max`,
+   `DIC-B1/B3.1/B4/B5`.
+
+⚠ **Corrección a §2 de este documento (15/08 noche)**: LM3 (el Lema E) subsume "la
+cuenta de L2.2" — pero esa cuenta cambió: ahora L2.2′ tiene **dos** términos y sólo el
+off-diagonal (`Δ`) es del género Lema E; el piso lo paga la expansión `ζ_v` con el
+orden 1 anulándose exacto. Reflejarlo al enunciar LM3.
 
 **La cadena final: 6 lemas maestros + 3 pruebas largas + 1 hipótesis de host + 1
 Medido.** El estado global vive en `estado_2026-08-09.md`.

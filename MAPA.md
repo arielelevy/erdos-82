@@ -48,18 +48,18 @@ apretón de L2.2 y el **Lema L2.2′** lo reparó el mismo día — §2.0; el cu
    *(También resuelto: `|w̄| ≤ 1−2ε₀` necesita "post-re-centrado" — el orden del
    manuscrito ya lo entrega.)*
 
-1. **Cerrar T2**: la redacción DIC-B1/B2 está HECHA (`DIC_B1B2_2026-08-15.md`: marco
-   sólo-gemelos, tricotomía (a)/(b1) Probados, **Lema DIC-B3.1 probado** — el ½ del
-   crossover por composición off-diagonal — y la cuenta `δ′(δ,t)` con los controles del
-   gate; **Lema DIC-B4 probado + BS1** — bancado directo de pares por both-sides,
-   `δ′ = 0,0252`, mata (b2) en mecánica y deja a MX sin carga). Queda **UNA prueba**:
-   **LA VENTANA ANCHA** (`DIC_B1B2` §2ter) — re-derivar las constantes sensibles a la
-   ventana con `[0,4, 0,6]` y verificar `δ_ancha ≥ 0,021`; con eso caen a la vez el
-   ciclo AKS (el punto duro real: gemelo post-AKS cuesta `C_AKS` por par) y la vieja
-   nota de re-entrada. ⚠ Empezar por el `|w̄| ≤ 1−2ε₀` de L2.2-apretado (sensibilidad
-   de ventana no trivial en los `z` normalizados).
-   El enunciado queda en 0,521; la mejora a 0,534 (marco sólo-gemelos) está GATEADA
-   para después.
+1. ✔ **T2 CERRADO EN MECANISMO** (`DIC_B1B2_2026-08-15.md`, 15/08): marco sólo-gemelos;
+   tricotomía (a)/(b1) probadas; **DIC-B3.1** (el ½ del crossover = composición
+   off-diagonal con `ℛ`); **DIC-B4** (both-sides: los DOS lados comunes de un par
+   casi-gemelo son `≥ (q⁻−2ε₀)M` ⟹ bancado a 0,845 bits/vértice; BS1 200/200); y
+   **DIC-B5** — la normalización por escala es **gratis** (dicotomía de ventana: o se
+   borran `< M/log²M` vértices, o `K(0,60) = 0,5509` gana sola con boost máximo) ⟹
+   **el ciclo AKS se disuelve**: AKS se paga UNA vez, no por escala, y la obstrucción
+   `μ > 0,5131` desaparece. Balance verificado: **piso `0,5212 > 0,5193`** (DB1/DB2/DB3).
+   ⚠ Al escribir: **hay DOS ventanas** — la de bancado puede ser ancha `[0,4, 0,6]`
+   (ahí no corre la cadena), la de las escalas buenas es la angosta post-re-centrado que
+   L2.2′ necesita. **Queda sólo redacción**; el enunciado sigue en 0,521 (la mejora a
+   0,534 del marco sólo-gemelos, GATEADA para después).
 2. **Manuscrito** con el plano fijado (`RAM_simplificacion` §5: cuerpo / Apéndices
    A bancos, B vara, C ruta espectral) → **gate adversarial** (checklist
    enunciado-por-enunciado contra estado + crítica hostil) → envío.
@@ -68,7 +68,9 @@ apretón de L2.2 y el **Lema L2.2′** lo reparó el mismo día — §2.0; el cu
    de correr; diseño pendiente. La etiqueta sigue Medido: gemelos NO se decide por
    cómputo (hipótesis sobre hosts arbitrarios).
 4. Pendientes chicos de `RAM_simplificacion` §6: FR3 en forma borrado · tabla
-   Lema-E-vs-originales · split de gemelos de L2.2 contra twin · notación LM1–LM4.
+   Lema-E-vs-originales · ~~split de gemelos de L2.2 contra twin~~ **HECHO** (control CC5,
+   discrimina 28×) · notación LM1–LM4 (integrar los nombres nuevos: L2.2′, `ε_D`/`Δ`,
+   `ζ_v`/`γ_T`, W-max, DIC-B1/B3.1/B4/B5).
 
 ## 3. Otras líneas vivas (fuera de (RAM))
 

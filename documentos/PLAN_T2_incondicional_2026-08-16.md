@@ -121,8 +121,17 @@ costo       ya pagado (VM corriendo); deallocar al terminar
 producto pasa a `fD^{k−2}`, pero **no está escrito si el signo se vuelve
 `(−1)^{α−a₁−a₂+d₁+d₂}` o queda igual** — y eso decide el número.
 
-**Paso 1 (bloqueante)**: sacar la forma de `σ` para `|J₀| = w` **de la derivación**, no del
-código. Fuente: la definición de `η_F` y la "sigma cerrada" de `molienda_TD`.
+**Paso 1 (bloqueante)** — ✔ **RESUELTO el 16/08** (`vara_es_Hw_2026-08-16.md`). Estaba
+escrito: **Corolario TD-F′** (`TD_reparacion` §3, Probado 0/4348).
+```
+J' := J₀        si w es PAR
+J' := J₀∪{a}    si w es IMPAR
+T(J₀,τ) = Σ_{F⊇J₀} η_F · Π_{u∈F∖J₀} χ_{J'}(u) ,   χ_{J'}(u) = (−1)^{|N(u)∩J'|}
+η_F = Σ_{π∈Π(F)}(−1)^{wπ_a+⟨τ,π⟩} ∈ {0,±1,±2}
+```
+⚠ Y la asimetría par/impar es **estructural**: para `w` par el vértice `a` **no entra**, así
+que `w = 2` es **más simple** que `w = 1`, no más complicado. **El paso 2 (matching contra
+el exacto) ya no hace falta**: la derivación fija el signo.
 
 **Paso 2**: si la derivación no lo fija, **determinarlo por matching**: extender la
 enumeración **exacta** a `w=2` (factible hasta `k ≈ 6`) y probar ambos candidatos de signo;
@@ -138,18 +147,33 @@ criterio    PREFIJADO, antes de correr: ϱ_eff(w = k/2) a k = 80 debe quedar ≤
 riesgo      ALTO — es el único punto del plan que puede dar un resultado negativo duro
 ```
 
-### A.3 La prueba
+### A.3 La prueba — ★ **no es matemática nueva: es `(H_w-cond)`**
 
-Con A.1 y A.2 apuntando en la misma dirección, atacar la cota
-`ϱ_eff(w) ≤ 0,91` en la franja media como lo que es: **anti-concentración de una paridad
-bajo condicionamiento por ventana de grados**. Herramientas naturales: CLT local para la
-secuencia de grados, y el hecho de que la paridad `α − a₁ + d₁` **mezcla la marca del
-vértice 1 con el grado**, que es lo que produce la cancelación.
+`TD_reparacion` §3, justo después del corolario, identifica el objeto: *"la 'cancelación de
+signos sobre cores' **no es un objeto nuevo**: es la no-alineación entre la familia de cores
+compatibles y un XOR de `≤ y+1` filas"* — o sea **la familia (H_w)**. Y trae el baseline
+Probado: con la familia **libre**, `T` es un Krawtchouk y
+`|T|/C(|Ω|,k−w) = |1−2N/|Ω||^{k−w}`, exactamente de la forma `ϱ^{k−w}` con `ϱ` el desbalance
+del carácter. La familia real está restringida por la ventana de grados, y **la desviación
+respecto de ese baseline es (H_w)**.
+
+⟹ **la vara y `(H_w-cond)` son el MISMO frente**, y ahí ya hay medio camino:
 
 ```
-esfuerzo    indeterminado — es la única pieza que pide matemática nueva
-riesgo      es el frente
+(H_w) EN MEDIA          PROBADA INCONDICIONAL                    plan_5it §20
+(H_w-cond)              falta sólo la PRUEBA — "la clausura
+                        localizada en UNA condición"             plan_5it §14
+(H_w-cond, rebanado)    PROBADO módulo el colapso β_w ≤ β₂^{w/2} TRANS_rebanado
 ```
+
+```
+esfuerzo    el frente, pero con la versión EN MEDIA ya probada
+riesgo      ALTO — pero cualquier avance en (H_w-cond) ES avance en la vara
+```
+
+⚠ **Y hay que unificarlos en el manuscrito**: hoy figuran como dos pendientes separados —la
+vara en §3.7 y `(H_w-cond)` en el árbol de (EB-cond)—, y **duplicar un pendiente hace
+parecer que falta el doble de lo que falta**.
 
 ---
 

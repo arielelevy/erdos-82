@@ -1,0 +1,33 @@
+HG11 — verificacion de la REPARACION de E.2. threads=16
+ R1 identidad E.2' | R2 Lema D (decae en m) | R3 no crece en k | R4 twin | R5 BK-W.1'
+
+ host      m  k1  nb   R1(err rel)   E_rel      S|.|(lam real)  S|.|(rho^T)   factor
+ gnp      24  3   9   1.213e-01     0.09508        0.335           13.364     39.9x
+ gnp      24  4  14   5.332e-01     0.03031        0.884          140.219    158.7x
+ gnp      30  3   9   1.834e-01     0.04260        0.358           10.056     28.1x
+ gnp      30  4  14   3.529e-01     0.00356        0.613           94.043    153.5x
+ gnp      36  3   9   5.666e-02     0.00216        0.120            7.066     58.7x
+ gnp      36  4  14   1.436e-01     0.00611        0.213           54.442    255.4x
+ gnp      42  3   9   9.839e-02     0.00470        0.163            8.271     50.6x
+ bloques  24  3   9   1.825e-01     0.09580        0.400           13.937     34.8x
+ bloques  24  4  14   5.182e-01     0.02132        0.825          137.480    166.7x
+ bloques  30  3   9   1.891e-01     0.06045        0.369            9.982     27.0x
+ bloques  30  4  14   3.555e-01     0.01024        0.584           92.864    159.0x
+ bloques  36  3   9   8.242e-02     0.00788        0.153            7.138     46.6x
+ bloques  36  4  14   1.602e-01     0.00033        0.241           55.927    232.5x
+ bloques  42  3   9   6.986e-02     0.02652        0.118            6.792     57.6x
+ twin     24  3   9   1.162e+01     0.00443       14.507           79.211      5.5x
+ twin     24  4  14   2.785e+01     0.01111       42.998          865.638     20.1x
+ twin     30  3   9   1.050e+01     0.08083       13.442           82.073      6.1x
+ twin     30  4  14   2.356e+01     0.00392       35.751          826.990     23.1x
+ twin     36  3   9   9.352e+00     0.05671       12.112           77.082      6.4x
+ twin     36  4  14   2.136e+01     0.00253       29.829          572.833     19.2x
+ twin     42  3   9   7.768e+00     0.02295        9.027           44.960      5.0x
+
+ == VEREDICTOS ==
+ R2 gnp      k1=3: E_rel 0.0951 0.0426 0.0022 0.0047  pendiente en m = -6.542  => no decae como 1/m
+ R3 gnp      m=30: E_rel(k1=4)/E_rel(k1=3) = 0.084 => NO crece en k (objeto != cota)
+ R2 bloques  k1=3: E_rel 0.0958 0.0604 0.0079 0.0265  pendiente en m = -3.291  => no decae como 1/m
+ R3 bloques  m=30: E_rel(k1=4)/E_rel(k1=3) = 0.169 => NO crece en k (objeto != cota)
+ R2 twin     k1=3: E_rel 0.0044 0.0808 0.0567 0.0229  pendiente en m = +2.830  => no decae como 1/m
+ R3 twin     m=30: E_rel(k1=4)/E_rel(k1=3) = 0.048 => NO crece en k (objeto != cota)

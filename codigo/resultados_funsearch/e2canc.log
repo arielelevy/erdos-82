@@ -1,0 +1,7 @@
+HG10 — E.2: el objeto REAL (con signo) vs la COTA, en funcion de k
+threads = 16
+criterios prefijados en la cabecera.
+
+ host      m  k1  k   nb   E_rel        R=|sum|/sum|.|   Scota
+ gnp      28  3  4   9   0.04737      0.32015        0.371   [0s]
+ gnp      28  4  5  14   0.01020      0.62378        0.652   [0s]

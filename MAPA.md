@@ -14,11 +14,12 @@ a su nota, y el estado global manda en `documentos/estado_2026-08-09.md`.
 
 ---
 
-## 1. Dónde está el proyecto (2026-08-15)
+## 1. Dónde está el proyecto (2026-08-16)
 
-**(RAM) CERRADA como línea.** *(2026-08-15 noche: la pasada de la ventana refutó el
-apretón de L2.2 y el **Lema L2.2′** lo reparó el mismo día — §2.0; el cuantificador de
-(E2) queda recuperado.)* Los dos teoremas, como quedan:
+**(RAM): la línea está cerrada en mecanismo, con dos hipótesis de host y un Medido.**
+*(2026-08-16: dos gates adversariales rompieron y repararon cinco piezas; la cadena se
+simplificó a 4 lemas maestros y 1 prueba larga, y tres enunciados cambiaron. Ver §2.)*
+Los dos teoremas, como quedan:
 
 - **T1**: `F(G) ≥ (½+δ)·log₂n` para todo `δ < δ* = 0,0356` — condicional a **DOS**
   hipótesis de host (gap de gemelos **y** clase espectral `B_spec`; el gate 16/08 refutó
@@ -26,8 +27,9 @@ apretón de L2.2 y el **Lema L2.2′** lo reparó el mismo día — §2.0; el cu
   exacto `k ≤ 8`, curva `Σ^{1/k}` margen 3×, twin discrimina).
 - **T2**: `f(n) ≥ 0,521·log₂n` — **incondicional en host** (bancos de books comen las
   fallas); comparte la vara con T1; falta sólo **DIC-B1/B2 por escrito**.
-- La cadena: **6 lemas maestros + 3 pruebas largas (S1.1, ensamble, E.2) + 1 hipótesis
-  de host + 1 Medido**. `ε₂(F) ≡ Q(F)` sacó del camino crítico H-cola, el
+- La cadena (16/08): **4 lemas maestros + 1 prueba larga (S1.1) + 2 hipótesis de host +
+  1 Medido**. Bajó de 6 y de 3 respectivamente; ver  y
+  . `ε₂(F) ≡ Q(F)` sacó del camino crítico H-cola, el
   colapso-instancia y la hebra (H̄)/B.2 (van a apéndice).
 - **(F-recentrado) COMPLETO** ⟹ `B_spec` lo entrega el corte (F.4) por construcción.
 - El techo `δ*` es **EXTERNO** (envolvente `h(λ)` en `λ ∈ [2,3]`; pedido
@@ -37,64 +39,39 @@ apretón de L2.2 y el **Lema L2.2′** lo reparó el mismo día — §2.0; el cu
 
 ## 2. En curso AHORA (en orden)
 
-> ✔ **JORNADA DE REPARACIÓN 16/08 (VM `erdos`, Julia, 16 cores)** — de los **5 bloques
-> matemáticos** que dejó el gate, **4 CERRADOS y 1 avanzado**:
-> **(2) orden de centrado** ✔ la incompatibilidad era aparente (`q_v` empírico local es
-> algebraico, vale sobre cualquier host — HG5: 2,4e−12);
-> **(3) clase por escala** ✔ el re-centrado **por pares** con perfil **estimado** cae al
-> nivel gnp (75,78 → 3,99, **19×**), no crece con `m`, y cuesta **0 bits** (HG12);
-> **(4) peel** ✔ reparado por construcción (acumular y cortar en `εM`, salida por (a));
-> **(5) Lema D + T2** ✔ al cuerpo, y T2 con su enunciado y sus condiciones.
-> **(1) MX/E.2/ensamble**: MX′ probado y **dos de sus tres consumidores desaparecieron**;
-> E.2 pasó de "hace falta una idea" a **reducción al Lema D** (el objeto real DECRECE con
-> `k` mientras la cota crecía). Falta la correlación de 2 bloques para hosts de la clase.
-> Más: **el puente del árbol EXISTE y es exacto** (HG7, 2e−15 — hueco 2.3 cerrado).
-> Notas: `huecos_medidos_2026-08-16.md`, `E2_reparacion`, `E2_acople`, `MX_prima`.
+> **CIERRE DE JORNADA 2026-08-16.** Dos gates adversariales (uno sobre la cadena, uno
+> sobre el manuscrito), la reparación de sus hallazgos, y el esqueleto del manuscrito
+> completo. **El estado bajó de "cerrada como línea" a algo más chico y más firme.**
 >
-> ⚠⚠ **GATE ADVERSARIAL 15/08 (12 agentes, 67 veredictos: 55 confirmados)**: el material
-> del 15/08 **no sobrevivió intacto**. **El plan de correcciones manda:
-> [`PLAN_correcciones_gate_2026-08-15.md`](PLAN_correcciones_gate_2026-08-15.md)** — seis
-> bloques ordenados por dependencia. Titulares: seis nodos con etiqueta superior a su
-> estado real (MX, E.2, el ensamble, L2.2′ paso 2, DIC-B5, E2T); **T2 pasa de 0,521 a
-> 0,5224** (con `q⁺ = 0,570`; con la ventana publicada `0,521` era **inalcanzable**);
-> la cadena baja a **5 lemas maestros**; y **el manuscrito NO sale** hasta cerrar los
-> Bloques 0–2.
+> **Lo que se rompió y se reparó**: el Lema MX (refutado con enumeración exacta, y
+> después **eliminado** por quedarse sin consumidores) · el apretón de L2.2 (piso
+> diagonal) · la cota de E.2 (crecía con `k`; reparada al dejar de expandir) · el peel de
+> DIC-B5 · la exención del piso para (SMOOTH).
+> **Lo que se simplificó**: la cadena pasó de 6 lemas maestros a **4**, y de 3 pruebas
+> largas a **1** (S1.1). Tres objetos —`E_den`, MX, el ensamble— se cerraron **por
+> desaparición**: sólo existían dentro de una expansión que no había que hacer.
+> **Lo que se corrigió en los enunciados**: T1 tiene **DOS** hipótesis de host, no una
+> (hay hosts con gap holgado que violan la clase) · `n₀` no es `2^45` sino
+> `log₂n₀ ~ 10⁴–10⁶`, dominado por el layer-cake · T2 se enuncia como `liminf` y en
+> términos de `g + Δ` · el umbral `0,0273` no tenía derivación (el real es `g − ½`).
+> **Lo medido**: la vara en las tres familias, `k = 3..7` — 5/5 en los hosts sanos, el
+> control supera la vara, y el margen real es **3,6 %** (no el "3×" que se citaba).
 
-0. ✔ **RESUELTO (15/08 noche) — el apretón de L2.2 y el cuantificador de R′(iii)/ε₂**
-   (`L22_ventana_2026-08-15.md`): el apretón aplicado a `Q` es **falso** (piso diagonal
-   `2^ℓ/n`, álgebra exacta + medido a todas las cifras), pero el **Lema L2.2′** lo repara:
-   **el piso es DETERMINISTA** (`ε_D = O(ℓη√β₂) = o(1)`, con el orden `|T|=1` anulándose
-   exacto — lo paga el stack, sin Markov) y **Markov va sólo sobre `Δ`** (pares `u≠u′`,
-   donde el gap de gemelos SÍ aplica y el apretón vale) ⟹ `Q ≤ 2·2^ℓ/n` salvo `m^{−δ}`:
-   **el cuantificador de (E2), recuperado**. Verificado en VM (16 cores, 80 celdas,
-   `m ≤ 16384`): CC1–CC4 OK; `C_R` decae 0,88 → 0,032 mientras `C_Q` crece 0,28 → 1,86.
-   **Queda su redacción** (2 hipótesis explícitas: post-re-centrado, stack para `γ_T`).
-   *(También resuelto: `|w̄| ≤ 1−2ε₀` necesita "post-re-centrado" — el orden del
-   manuscrito ya lo entrega.)*
+**Lo siguiente, en orden:**
 
-1. ✔ **T2 CERRADO EN MECANISMO** (`DIC_B1B2_2026-08-15.md`, 15/08): marco sólo-gemelos;
-   tricotomía (a)/(b1) probadas; **DIC-B3.1** (el ½ del crossover = composición
-   off-diagonal con `ℛ`); **DIC-B4** (both-sides: los DOS lados comunes de un par
-   casi-gemelo son `≥ (q⁻−2ε₀)M` ⟹ bancado a 0,845 bits/vértice; BS1 200/200); y
-   **DIC-B5** — la normalización por escala es **gratis** (dicotomía de ventana: o se
-   borran `< M/log²M` vértices, o `K(0,60) = 0,5509` gana sola con boost máximo) ⟹
-   **el ciclo AKS se disuelve**: AKS se paga UNA vez, no por escala, y la obstrucción
-   `μ > 0,5131` desaparece. Balance verificado: **piso `0,5212 > 0,5193`** (DB1/DB2/DB3).
-   ⚠ Al escribir: **hay DOS ventanas** — la de bancado puede ser ancha `[0,4, 0,6]`
-   (ahí no corre la cadena), la de las escalas buenas es la angosta post-re-centrado que
-   L2.2′ necesita. **Queda sólo redacción**; el enunciado sigue en 0,521 (la mejora a
-   0,534 del marco sólo-gemelos, GATEADA para después).
-2. **Manuscrito** con el plano fijado (`RAM_simplificacion` §5: cuerpo / Apéndices
-   A bancos, B vara, C ruta espectral) → **gate adversarial** (checklist
-   enunciado-por-enunciado contra estado + crítica hostil) → envío.
-3. **Campaña VM de la vara** (fortalecer el único Medido: P1-puro a `k ≥ 9`, curva
-   `Σ^{1/k}` a `k = 7`/m grande, más hosts y twin control) — criterios prefijados ANTES
-   de correr; diseño pendiente. La etiqueta sigue Medido: gemelos NO se decide por
-   cómputo (hipótesis sobre hosts arbitrarios).
-4. Pendientes chicos de `RAM_simplificacion` §6: FR3 en forma borrado · tabla
-   Lema-E-vs-originales · ~~split de gemelos de L2.2 contra twin~~ **HECHO** (control CC5,
-   discrimina 28×) · notación LM1–LM4 (integrar los nombres nuevos: L2.2′, `ε_D`/`Δ`,
-   `ζ_v`/`γ_T`, W-max, DIC-B1/B3.1/B4/B5).
+1. **Pasar el esqueleto a LaTeX** (`paper/RAM_esqueleto_2026-08-16.md` está completo en
+   estructura y prosa). Falta: las **demostraciones completas** de los dos lemas centrales
+   (§3.1 y §3.6) y las **referencias formales**.
+2. **Cerrar las 3 celdas `noresu` de 9** en `gnp` y `spread` — sin eso no se puede escribir
+   "con celdas resueltas", que es la objeción que el gate ya hizo una vez.
+3. **Verificar `f_recentrado_test.jl`**: FR1b afirma haber verificado una identidad que el
+   motor dice imposible; lo más probable es que haya medido una tautología de conteo.
+4. **Fijar el exponente** de la fluctuación de muestreo (reserva medible, no bloquea).
+5. **Gate adversarial final** sobre el LaTeX, antes de cualquier envío.
+
+⚠ **Antes de enviar, la regla del repo**: checklist enunciado-por-enunciado contra el
+estado + pasada adversarial. Los dos gates de hoy encontraron, entre otras cosas, dos
+errores que cambiaban enunciados y que **tres revisiones a mano no habían visto**.
 
 ## 3. Otras líneas vivas (fuera de (RAM))
 

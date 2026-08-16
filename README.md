@@ -872,12 +872,22 @@ constante. Además probamos que **esta arquitectura está capeada por construcci
 útil es un adversario explícito que bloquea toda una familia de técnicas **y a la vez
 certifica que nuestra hipótesis espectral es ajustada**.
 
-**De qué depende el resultado, dicho sin vueltas.** La cota incondicional `0,5224` depende
-de la combinatoria (DIC-B1/B3.1/B4/B5) y del piso heredado de Ramsey — de nada más. La
-mejora a `0,5356` depende además de **dos hipótesis sobre el host**, que son independientes
-entre sí: un **gap de gemelos** y una **clase espectral**. Hay hosts que cumplen la primera
-con holgura y violan la segunda, así que no se puede citar "una hipótesis de host": son dos.
-Y hay una pieza con etiqueta **Medido, no Probado** — la vara de cancelación: en las tres
+**De qué depende el resultado, dicho sin vueltas.** ⚠ *(Corregido el 16/08: esta sección
+decía que `0,5224` era incondicional y que dependía de la combinatoria y del piso de Ramsey
+"de nada más". Es falso, y era el error de etiquetado más caro del README.)*
+
+Hay **dos** hipótesis sobre el host, independientes entre sí —un **gap de gemelos** (H1) y
+una **clase espectral** (H2)—, y hay hosts que cumplen la primera con holgura y violan la
+segunda, así que no se puede hablar de "una hipótesis de host". Ahora bien:
+
+- `0,5224` **elimina (H1)**, no (H2). El mecanismo estructural (bancos de books) se come las
+  fallas del gap de gemelos, pero **(H2) queda**, y (H2) es una hipótesis de host. Por eso
+  el enunciado correcto va **sobre la clase `𝒞`** de grafos cuyo host la satisface, y no
+  sobre `f(n)` a secas: `f(n)` es un mínimo sobre *todos* los grafos, y hay grafos que
+  violan (H2).
+- `0,5356` pide **las dos**.
+- Y **las dos cotas comparten la vara**, que es la única pieza con etiqueta **Medido, no
+  Probado** — la vara de cancelación: en las tres
 familias sobre la curva operativa (`k = 3..7`), `Σ^{1/k}` da `1,62–1,88` en los dos hosts
 sanos contra una vara de `1,947`, **5/5**, con **margen certificado 2,8 %**; y el control
 adversarial (`twin`) **supera** la vara (`1,9554`), lo que muestra que el criterio no se

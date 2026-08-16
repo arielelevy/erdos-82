@@ -27,8 +27,11 @@ Los dos teoremas, como quedan:
   Medido load-bearing: P1-puro exacto `k ≤ 8`; curva `Σ^{1/k} = 1,62–1,88` a `k = 3..7`
   contra `1,947`, **margen certificado 2,8 %** por S2; el control `twin` la SUPERA ⟹
   discrimina). Con las dos hipótesis: **`0,5356`**.
-- **T2**: `f(n) ≥ 0,5224·log₂n` — **incondicional en host** (bancos de books comen las
-  fallas); comparte la vara con T1. DIC-B1/B2 **está escrito** (16/08). El excedente sobre
+- **T2**: `f_𝒞(n) ≥ 0,5224·log₂n` — **sin (H1)**, el gap de gemelos (los bancos de books
+  comen esas fallas). ⚠ **NO es "incondicional en host"**, como decía esta línea hasta el
+  16/08: **(H2) queda en los dos teoremas** y es una hipótesis de host, por eso el
+  enunciado va sobre la clase `𝒞`. Y **comparte la vara con T1** — el único *Medido*
+  load-bearing está en los DOS, no sólo en el condicional. DIC-B1/B2 **está escrito** (16/08). El excedente sobre
   el piso heredado `0,5193` (GNNW) es **`+0,0031`**, y lo fija la restricción
   `K(q⁺) ≥ ½+δ` con `q⁺ = 0,570` — **el óptimo no es interior**.
 - La cadena (16/08): **4 lemas maestros + 1 prueba larga (S1.1) + 2 hipótesis de host +

@@ -37,8 +37,10 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 ## Estado en cinco líneas — el detalle en `estado_2026-08-09.md`
 
 - **(RAM) cerrada como línea (estado al 2026-08-16, tras dos gates adversariales).**
-  **T2 = `0,5224·log₂n` incondicional en host** (piso heredado GNNW `0,5193` ⟹ excedente
-  **`+0,0031`**); **T1 = `0,5356`** condicional a **DOS** hipótesis de host —gap de
+  **T2 = `0,5224·log₂n` sin la hipótesis de gemelos (H1)** — ⚠ **NO "incondicional en
+  host"**: (H2) queda en los DOS teoremas, y (H2) es una hipótesis de host, así que T2 se
+  enuncia **sobre la clase `𝒞`**; y comparte **la vara** con T1 (piso heredado GNNW
+  `0,5193` ⟹ excedente **`+0,0031`**); **T1 = `0,5356`** condicional a **DOS** hipótesis de host —gap de
   gemelos **Y** clase espectral, independientes: hay hosts con gap holgado que violan la
   clase— más **la vara** (único *Medido* que carga peso: `Σ^{1/k} = 1,62–1,88` en `gnp` y
   `spread`, `k = 3..7`, contra `1,947`; **margen certificado 2,8 %** por S2; el control

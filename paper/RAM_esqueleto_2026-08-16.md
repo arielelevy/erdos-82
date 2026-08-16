@@ -234,46 +234,134 @@ no lo usamos.*
 
 ---
 
-## 3. El aparato (secciones técnicas)
+## 3. El aparato
 
-**§3.1 Preliminares exactos.** LM1 (§1.1) · Lema M (§1.5) · Lema D (§1.3) · Markov
-masa-típico. *Todos **Probados exactos**, con verificación numérica a precisión de máquina.*
+Esta sección explica cómo se encadenan las piezas. La idea de conjunto es simple de
+enunciar: **queremos contar cuántos subconjuntos de vértices inducen un subgrafo regular,
+y para eso los clasificamos por su patrón de adyacencia hacia un conjunto testigo.** Todo
+lo demás es controlar que esa clasificación se comporte como uno espera.
 
-**§3.2 El input de host.** Una desigualdad de energía (`Σ_{u≠v}⟨x_u,x_v⟩² ≤ λ_max²m²`)
-define el único parámetro de host del que depende todo el lado probabilístico. *Probado.*
+### 3.1 Preliminares exactos
 
-**§3.3 Preparación — la Definición 3.1.** Los cuatro pasos del preprocesamiento:
-normalización de grados (una vez, costo  absorbido en el ), WLOG de
-densidad por complementación, ventana de grados (dicotomía barata con borrado acumulativo),
-y re-centrado por pares con perfil estimado (costo **cero** bits). ⚠ **El paso 4 apunta a
-(H2) pero no la garantiza**: la restablece en los regímenes medidos, sin teorema que lo
-asegure — por eso (H2) es hipótesis y no consecuencia. *Probado + Medido; la definición
-unifica cinco lecturas distintas que circulaban en las notas internas.*
+Fijado un conjunto testigo `L` y una población `U` sobre la que promediamos, cada vértice
+`u ∈ U` tiene una **traza**: el patrón de adyacencias hacia `L`, un vector de `{0,1}^{|L|}`.
+Las trazas parten `U` en `2^{|L|}` celdas. Si el host fuera aleatorio, la celda `τ`
+tendría `|U|·p_τ` vértices; la pregunta de fondo es cuánto se desvía de eso.
 
-**§3.4 El conteo global.** El χ² de trazas tiene un piso diagonal irreducible; lo que
-fluctúa es sólo la parte off-diagonal, y ahí sí actúa la hipótesis de gemelos —**de un
-solo lado**, porque los pares anti-gemelos existen, están en la clase y no son
-explotables. *Corolario de §3.1.*
+El instrumento central (§1.1) traduce esa desviación a un lenguaje distinto. Definiendo
+`z_v(u)` como la indicadora de adyacencia centrada y normalizada por la densidad empírica
+de la columna `v` **sobre `U`**, y `T_S(f) = Σ_u f(u)·Π_{v∈S} z_v(u)`:
 
-**§3.5 La identidad `ε₂ ≡ Q` y el árbol.** La energía de sesgos **es** el χ² de trazas,
-coeficiente a coeficiente. Un puente exacto permite usarla nivel por nivel en la recursión.
-*Probado exacto.*
+```
+Σ_{S⊆L} T_S(f)²  =  Σ_τ (Σ_{u ∈ celda τ} f(u))² / p_τ .
+```
 
-**§3.6 El núcleo analítico — una sola prueba larga.** La ley de conservación de la
-ventana (doble conteo exacto) es la única pieza irreducible. El paso de correlación y el
-ensamble en base sesgada **son el mismo objeto**: sin expandir, los dos son el cociente
-`Avg[w*X] / (Avg[w] * Avg[X])`, y el Lema D lo mata (§1.2–§1.3). La identidad del ensamble
-—la masa de ventana se cancela algebraicamente— se conserva como identidad exacta.
-*Etiquetas: la ley de conservación **Probado exacto**; el cociente **Reducción validada**
-(el control discrimina 6–10x). ⚠ La ruta vieja expandía en una base y partía el objeto en
-numerador y denominador; esa maquinaria — y los objetos que sólo vivían dentro de ella —
-desaparece.*
+La prueba es una cancelación: si `u` y `u′` difieren en la coordenada `v`, el factor
+`1 + z_v(u)·z_v(u′)` se anula **idénticamente**, y sólo sobreviven los pares con la misma
+traza. **Etiqueta: Probado exacto** (verificado a `1e−14`, y a `1e−13` a escala 4096).
 
-**§3.7 La conjunta y `δ*`.** Aquí entra Ramsey off-diagonal, y aquí se agota el margen.
-*Cuenta verificada por cinco vías independientes.*
+⚠ **La cancelación exige que `q_v` sea la misma para todos los `u` de la población.** Es
+una condición real, no un detalle: con un centrado que dependa del par `(u,v)` el residuo
+es `O(1)` y **ninguna versión del lado derecho salva la identidad**. Por eso el
+preprocesamiento (§3.3) y la definición del estadístico operan a niveles distintos.
 
-**§3.8 Apéndice A — la parte estructural (Teorema 2).** Both-sides, composición
-off-diagonal, y una dicotomía de ventana con peel acumulativo.
+A esta identidad se le suman tres piezas cortas: una **transferencia** que convierte
+promedios de productos sobre subconjuntos en potencias del promedio simple, con error
+`O(s²M^s/n)` (**Probado exacto en racionales**); una **disyunción de coordenadas** (§1.3)
+que dice qué aristas lee cada objeto; y **Markov** en su forma de masa típica, que es lo
+que produce el cuantificador *"todos salvo una fracción `m^{−δ}`"* con el que trabaja toda
+la recursión.
+
+### 3.2 El input de host
+
+Todo el lado probabilístico descansa en **un solo parámetro**. Escribiendo `X` para la
+matriz de signos del host, la desigualdad de energía
+
+```
+Σ_{u≠v} ⟨x_u, x_v⟩²  =  tr(X⁴) − m³  ≤  λ_max(X)²·m²
+```
+
+acota la cantidad total de correlación entre pares de filas por el mayor autovalor.
+Llamamos `B_spec := λ_max²/m`. **Etiqueta: Probado** (Frobenius más
+`Σλ⁴ ≤ λ_max²Σλ²`). Su papel es el de un presupuesto: cuántos pares de vértices pueden
+estar fuertemente correlacionados, y cuán fuerte.
+
+### 3.3 Preparación del host
+
+El aparato no corre sobre un grafo arbitrario sino sobre su **host preprocesado**
+(Definición 3.1), que se obtiene en cuatro pasos: normalización de grados —una sola vez,
+con costo constante absorbido en el `o(log n)`—; complementación si hace falta para tener
+densidad `≥ ½`; una ventana de grados que se mantiene con una dicotomía barata (si una
+fracción `≥ 1/log²m` de vértices cae fuera, la rama estructural cierra esa escala; si no,
+se borran, acumulando y cortando); y un **re-centrado por pares** con el perfil estimado
+del propio host.
+
+Ese último paso merece un comentario, porque es donde el aparato se gana el derecho a
+existir: un host con perfil de densidad tiene energía espectral alta y **queda fuera** del
+régimen donde todo lo anterior funciona. Medimos que re-centrar por pares —usando el
+perfil **estimado de los grados**, sin oráculo— baja la energía de `75,8` a `3,99`, el
+nivel de un grafo aleatorio, sin degradar al doblar `m` y **sin costo** en la cota final,
+porque no borra vértices.
+
+⚠ **Pero medir no es probar.** El re-centrado **apunta** a la hipótesis (H2) y no la
+garantiza: no tenemos un teorema que diga que siempre la restablece. Por eso (H2) figura
+como hipótesis del Teorema 1 y no como consecuencia del preprocesamiento.
+
+### 3.4 El conteo global
+
+Aplicando §3.1 con `f ≡ 1` se obtiene el estadístico `Q(L)` que mide la desviación de las
+celdas respecto de lo esperado. **Su estructura tiene dos partes que se comportan de
+manera opuesta**, y separarlas es lo que hace funcionar el argumento:
+
+- una parte **diagonal** (los términos `u = u′`), que vale `2^{|L|}/|U|` y es
+  **irreducible**: no hay hipótesis sobre pares de vértices que la toque, porque no
+  involucra pares;
+- una parte **off-diagonal**, que es donde vive la hipótesis (H1) y la única que fluctúa.
+
+La primera es determinista dado el host, salvo un error que el input de §3.2 controla. La
+segunda se acota con la hipótesis de gemelos y se convierte en el cuantificador de la
+recursión por Markov. **Etiqueta: corolario de §3.1**, y ésa es la simplificación: no es
+un lema propio.
+
+⚠ (H1) se usa **de un solo lado**. Los pares fuertemente **anti**-correlacionados existen,
+están dentro del régimen y no son explotables por el mecanismo estructural; pero para el
+estadístico normalizado el factor correspondiente es no negativo, de modo que el producto
+no se descontrola por abajo y alcanza con acotar de un lado.
+
+### 3.5 La identidad que conecta las dos mitades
+
+La energía de sesgos que aparece en la recursión y el estadístico `Q` de trazas **son el
+mismo objeto**, coeficiente a coeficiente. No es una analogía ni una cota en ambas
+direcciones: es un renombre, y se verifica a `1e−15`.
+
+Esa identidad se usa nivel por nivel en la recursión, y para eso hace falta un **puente**:
+una descomposición exacta de `Q` sobre un conjunto ampliado en términos de las celdas del
+conjunto anterior. Es un corolario de §3.1 y se verifica exacto (`2e−15` en seis
+configuraciones). **Sin él**, el enunciado por nivel se degrada por un factor `m^{0,09}` —
+que el presupuesto tolera, pero deja el resultado más débil de lo enunciado.
+
+### 3.6 El núcleo analítico
+
+Queda **una** prueba larga irreducible: una ley de conservación que relaciona los grados
+internos de una configuración con los parámetros de la ventana, y que se demuestra por un
+doble conteo exacto, sin residuos ni exclusiones. **Etiqueta: Probado exacto.**
+
+El resto del núcleo, que en versiones anteriores eran dos pruebas largas más, colapsa en
+un solo paso gracias a §1.2–§1.3. El objeto es siempre el mismo cociente: **el promedio de
+una desviación condicionado a que la configuración sea admisible, contra el promedio sin
+condicionar**. La admisibilidad lee las aristas internas de la configuración; la desviación
+lee las externas. Son familias disjuntas, así que en un modelo producto el cociente es
+exactamente 1, y en un host fijo la diferencia es una correlación entre dos bloques
+disjuntos —de orden acotado por el tamaño de la configuración, no por el número de
+coordenadas— que el input de §3.2 controla. **Etiqueta: Reducción validada**; el control
+adversarial separa por `6–10×`.
+
+### 3.7 Dónde se agota el margen
+
+La última pieza combina el conteo con la rama estructural, y es donde entra Ramsey
+off-diagonal. El resultado es el `δ*` de los teoremas, y no es una cota puntual sino una
+**envolvente** sobre una banda de razones entre los dos índices de Ramsey. **Etiqueta:
+cuenta verificada por cinco vías independientes**, con grillas que no mueven el valor.
 
 ---
 
@@ -332,6 +420,40 @@ uniforme** sobre una subclase razonable pudiera iterarse, cualquier `α > 1` com
 hasta `n^{Ω(1)}`. No lo logramos, pero el aparato de §1 calcula exactamente ese cociente, y
 las obstrucciones de arriba dicen dónde **no** buscarlo.
 
+## 5. Trabajo relacionado
+
+**Cotas superiores.** La construcción de Alon, Krivelevich y Sudakov da grafos con
+`F = O(√n log^{3/4} n)`, y Dyson y McKay la mejoran a `(√(2e)+o(1))·√n` con un modelo de
+probabilidades por vértice. El régimen superior está, entonces, en `n^{1/2+o(1)}`: muy
+lejos del `log n` donde viven las cotas inferiores, y esa distancia es la que hace difícil
+el problema.
+
+**Cotas inferiores.** Las que conocemos pasan por `F ≥ hom`: todo clique y todo
+independiente induce un subgrafo regular, así que cualquier mejora de Ramsey diagonal se
+traduce mecánicamente en una mejora de `f`. La cota vigente usa `R(k,k) ≤ 3,7992^{k+o(k)}`
+(Gupta–Ndiaye–Norin–Wei), que da `0,5193·log₂n`. **Nuestro aporte es el excedente sobre
+esa constante, y el mecanismo que lo produce no es Ramsey** — aunque, como discutimos en
+§4, el resultado sigue encajado entre dos cotas de Ramsey.
+
+**Grafos aleatorios.** Krivelevich, Sudakov y Wormald muestran que en `G(n,½)` el mayor
+inducido regular tiene tamaño `n^{2/3+o(1)}`. Ese resultado usa independencia de aristas y
+concentración binomial, y **no se transfiere** a grafos pseudoaleatorios: no hay un teorema
+del tipo "jumbled implica `F` grande". Esa ausencia es la que fuerza el camino largo que
+recorremos acá.
+
+**Normalización.** El teorema de extracción casi-regular de Alon–Krivelevich–Sudakov es lo
+que nos permite trabajar sobre hosts con grados controlados sin perder generalidad, y es el
+paso (P1) de nuestra Definición 3.1.
+
+**Herramientas que no se aplican.** Catalogamos y descartamos con razón explícita más de
+una docena de técnicas estándar sobre este problema —contenedores, pseudoaleatoriedad rala,
+métodos aditivos, entropía, graphons, entre otras—. La razón común es que la construcción
+extremal es **estructuralmente heterogénea** en su perfil de probabilidades, no en sus
+grados, y las técnicas mencionadas piden homogeneidad de un tipo u otro.
+
+
+---
+
 ## Checklist de salida
 
 ```
@@ -351,8 +473,18 @@ RESUELTOS en la 4a pasada (por DESAPARICION, no por reparacion):
   [x] si el ensamble es "prueba larga"    ✔ NO lo es — queda UNA sola (S1.1)
   [x] propagar la etiqueta a RAM_cierre   ✔ hecho
 NO BLOQUEA:
-  [ ] la vara: spread y twin con celdas resueltas           (corriendo)
+  [x] la vara: spread y twin                                ✔ HECHO — 5/5 en ambos hosts
+                                                             sanos (k=3..7), twin supera la
+                                                             vara, margen real 3,6 %
+  [ ] cerrar las 3 celdas noresu de 9 en gnp y spread       (para citar "resueltas")
   [ ] el exponente de la fluctuación de muestreo            (reserva medible)
-  [ ] el m₀ del ensamble (≥ 2^45, domina el n₀)             (declararlo en el enunciado)
+  [x] el n₀                                                 ✔ CORREGIDO — lo domina el
+                                                             layer-cake (log₂n₀ ~ 10⁴–10⁶),
+                                                             NO el ensamble (2^45 era falso)
+FALTA ESCRIBIR (lo grueso ya está; queda pasar a LaTeX):
+  [x] §3 técnica en prosa                                   ✔ HECHO
+  [x] §5 trabajo relacionado                                ✔ HECHO
+  [ ] las referencias con sus citas formales
+  [ ] las demostraciones completas de §3.1 y §3.6
 ANTES DE ENVIAR: checklist enunciado-por-enunciado contra el estado + pasada adversarial.
 ```

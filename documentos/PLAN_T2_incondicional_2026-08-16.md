@@ -111,7 +111,15 @@ la tendencia     en los w medios es NEGATIVA (k = 3..7, dos hosts, pendientes qu
                  coinciden a dos cifras)
 ```
 
-### A.1 Terminar la corrida en curso *(corriendo ahora)*
+### A.1 La corrida — ⚠ **RECORTADA el 16/08 al cerrar la línea**
+
+> Con la línea cerrada, esta corrida ya no alimenta ninguna conclusión: entrega margen y
+> robustez sobre notas ya escritas. Se **mataron los nueve procesos ** (los de
+> , el más caro de ~29 h) y quedan **siete ** — en ,
+>  y — con los 16 cores para ellos solos. Dan lo mismo con menos presupuesto
+> y terminan mucho antes. **Deallocar la VM al terminar.**
+
+### A.1 Terminar la corrida en curso *(estado original del plan)*
 
 16 procesos: `k = 5,6,7` en `titan`/`bestia` y **`k = 8,9`** — el rango que nunca se había
 medido porque el diccionario de presupuestos **no tenía entradas por encima de `k=7`**.

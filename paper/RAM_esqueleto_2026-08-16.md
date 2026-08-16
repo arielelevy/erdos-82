@@ -170,8 +170,9 @@ Enunciamos los resultados **en términos de `g`**, porque el aporte es el excede
 el valor absoluto: si `B` mejora, el piso sube y el excedente es lo que sobrevive.
 
 > **Teorema 1.** Sea `δ < δ* = 0,0356`. Existe `n₀(δ)` tal que todo grafo `G` de orden
-> `n ≥ n₀(δ)` **cuyo host tras el preprocesamiento (Definición 3.1) satisface las
-> hipótesis de host (H1) y (H2)** cumple `F(G) ≥ (½+δ)·log₂ n`.
+> `n ≥ n₀(δ)` **cuyo host tras el preprocesamiento (Definición 3.1 —
+> cuatro pasos: normalización de grados, WLOG de densidad, ventana, re-centrado por
+> pares) satisface las hipótesis de host (H1) y (H2)** cumple `F(G) ≥ (½+δ)·log₂ n`.
 >
 > **(H1) gap de gemelos.** Para todo par `u ≠ u′` fuera de `L`:
 > `⟨z_u, z_{u′}⟩ / n ≤ 1 − 2ε₀`, **de un solo lado**, con `z` los centrados normalizados
@@ -233,8 +234,13 @@ masa-típico. *Todos **Probados exactos**, con verificación numérica a precisi
 **§3.2 El input de host.** Una desigualdad de energía (`Σ_{u≠v}⟨x_u,x_v⟩² ≤ λ_max²m²`)
 define el único parámetro de host del que depende todo el lado probabilístico. *Probado.*
 
-**§3.3 Preparación.** Re-centrado por pares (§1.6) y tricotomía con borrado. *Probado +
-Medido.*
+**§3.3 Preparación — la Definición 3.1.** Los cuatro pasos del preprocesamiento:
+normalización de grados (una vez, costo  absorbido en el ), WLOG de
+densidad por complementación, ventana de grados (dicotomía barata con borrado acumulativo),
+y re-centrado por pares con perfil estimado (costo **cero** bits). ⚠ **El paso 4 apunta a
+(H2) pero no la garantiza**: la restablece en los regímenes medidos, sin teorema que lo
+asegure — por eso (H2) es hipótesis y no consecuencia. *Probado + Medido; la definición
+unifica cinco lecturas distintas que circulaban en las notas internas.*
 
 **§3.4 El conteo global.** El χ² de trazas tiene un piso diagonal irreducible; lo que
 fluctúa es sólo la parte off-diagonal, y ahí sí actúa la hipótesis de gemelos —**de un

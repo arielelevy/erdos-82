@@ -1,3 +1,8 @@
+> ★ **SUPERADA EN PARTE (misma noche)**: `vara_enunciado_minimo_2026-08-16.md` muestra que
+> los `w` extremos **se regalan gratis**, y que la tasa→1 del DFT está medida en `w = 1`,
+> o sea **dentro de la franja regalable**. La alarma no toca la vara. Lo que queda es
+> probar `ϱ_eff(w) ≤ 0,91` en la franja media.
+
 # ⚠ Corrección a `vara_probable_2026-08-16.md` §1: la ruta que cité está **retirada por el propio repo**
 
 **2026-08-16 (noche, misma sesión).** Hace unas horas escribí que la vara *"está reducida a

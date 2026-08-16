@@ -184,7 +184,15 @@ el valor absoluto: si `B` mejora, el piso sube y el excedente es lo que sobreviv
 > medido `0,38–0,42` contra el `0,044` exigido), están normalizados, **y violan (H2)** —
 > el adversario de §4(a) es uno. Las dos son independientes y ninguna implica la otra.
 >
-> *Etiqueta: **Condicional** a (H1), (H2) y a la vara de cancelación (**Medido**).*
+> *Etiqueta: **Condicional** a (H1), (H2) y a la vara de cancelación (**Medido**, no
+> Probado). Lo medido, en las tres familias sobre la curva operativa (`k = 3..7`):
+> `Σ^{1/k} = 1,62–1,88` en los dos hosts sanos contra una vara de `1,947` — **5/5 en
+> ambos**, con un margen de **3,6 %** en el peor punto; y el control adversarial
+> **supera** la vara (`1,9554`), así que el criterio no se cumple por vacuidad.
+> ⚠ `Σ^{1/k}` **crece con `k`** (pendiente `+0,044`), pero **la vara crece más rápido**
+> (`+0,055`): el margen relativo no se cierra. **Hay que citar las dos cosas juntas** —
+> con la vara leída como constante, la extrapolación ingenua da un cruce en `k ≈ 9` que
+> no ocurre.*
 
 > **Teorema 2.** `liminf_{n→∞} f(n)/log₂ n ≥ g + Δ`, con **`Δ = 0,0031`**, sin la
 > hipótesis (H1).

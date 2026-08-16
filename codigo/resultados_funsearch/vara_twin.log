@@ -1,0 +1,12 @@
+[JULIA] host=twin modo=vm | SIGMA^(1/k) COMPLETA sobre la curva k = 0.52*log2(m) - 3
+vara S1/S2 = 1.94739 | vara S4/S5b = 1.37701
+RNG: MT19937 de CPython replicado (val_pyrandom 20/20) => stream identico al de Python
+
+  m=2^12 k=3 npl=24 x=0.503 z=1 | Lam_w: 0.42 0.41 0.95 1.0
+          SIG^1/k=1.8575 (pt 1.858) [lo 1.827, hi 1.887] curva=1.8997 | 2^(1-L/k)=1.2 | S4=1.548 | Lam1=0.4143 (curva 0.4401) | noresu={} | 5s 6409k draws topes=14
+  m=2^14 k=4 npl=20 x=0.51 z=2 | Lam_w: 0.57 0.71 0.88 0.98 1.0
+          SIG^1/k=1.9554 (pt 1.955) [lo 1.935, hi 1.976] curva=1.9657 | 2^(1-L/k)=1.292 | S4=1.513 | Lam1=0.7121 (curva 0.7018) | noresu={} | 129s 51362k draws topes=116
+  m=2^16 k=5 npl=16 x=0.511 z=3 | Lam_w: 0.58 0.34 0.5 0.74 0.99 1.0
+          SIG^1/k=1.9054 (pt 1.905) [lo 1.871, hi 1.929] curva=1.9133 | 2^(1-L/k)=1.401 | S4=1.36 | Lam1=0.3411 (curva 0.3897) | noresu={4: 1/16} | 688s 159654k draws topes=28
+  m=2^18 k=6 npl=12 x=0.376 z=2 | Lam_w: 0.49 0.42 0.57 0.67 0.87 0.91 1.0
+          SIG^1/k=1.9351 (pt 1.935) [lo 1.886, hi 1.96] curva=1.9557 | 2^(1-L/k)=1.459 | S4=1.327 | Lam1=0.4228 (curva 0.5197) | noresu={5: 8/12} | 6021s 1350336k draws topes=186

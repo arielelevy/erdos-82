@@ -1,0 +1,57 @@
+[JULIA] host=gnp modo=vm | SIGMA^(1/k) COMPLETA sobre la curva k = 0.52*log2(m) - 3
+vara S1/S2 = 1.94739 | vara S4/S5b = 1.37701
+RNG: MT19937 de CPython replicado (val_pyrandom 20/20) => stream identico al de Python
+
+  m=2^12 k=3 npl=24 x=0.497 z=1 | Lam_w: 0.26 0.03 0.57 1.0
+          SIG^1/k=1.6246 (pt 1.626) [lo 1.596, hi 1.655] curva=1.6585 | 2^(1-L/k)=1.269 | S4=1.28 | Lam1=0.0295 (curva 0.0693) | noresu={} | 1s 4488k draws topes=0
+  m=2^14 k=4 npl=20 x=0.502 z=2 | Lam_w: 0.25 0.05 0.22 0.65 1.0
+          SIG^1/k=1.7004 (pt 1.701) [lo 1.669, hi 1.73] curva=1.6903 | 2^(1-L/k)=1.317 | S4=1.291 | Lam1=0.0461 (curva 0.0538) | noresu={} | 43s 29359k draws topes=21
+  m=2^16 k=5 npl=16 x=0.501 z=3 | Lam_w: 0.26 0.02 0.01 0.12 0.64 1.0
+          SIG^1/k=1.8114 (pt 1.598) [lo 1.558, hi 1.829] curva=1.7886 | 2^(1-L/k)=1.344 | S4=1.348 | Lam1=0.0152 (curva 0.0346) | noresu={2: 11/16} | 121s 50339k draws topes=0
+  m=2^18 k=6 npl=12 x=0.5 z=3 | Lam_w: 0.26 0.02 0.02 0.05 0.23 0.66 1.0
+          SIG^1/k=1.6549 (pt 1.655) [lo 1.61, hi 1.695] curva=1.6132 | 2^(1-L/k)=1.37 | S4=1.208 | Lam1=0.0205 (curva 0.0407) | noresu={} | 1377s 249908k draws topes=2
+  m=2^20 k=7 npl=12 x=0.498 z=3 | Lam_w: 0.26 0.01 0.0 0.0 0.02 0.21 0.67 1.0
+          SIG^1/k=1.8691 (pt 1.584) [lo 1.53, hi 1.885] curva=1.8489 | 2^(1-L/k)=1.372 | S4=1.362 | Lam1=0.0101 (curva 0.0228) | noresu={1: 1/12, 2: 12/12, 3: 12/12, 4: 1/12} | 5862s 729408k draws topes=4
+ERROR: LoadError: SystemError: opening file "/home/azureuser/vm_bundle/resultados_funsearch/TD_sigma_curva_gnp_vm.jl.json": No such file or directory
+Stacktrace:
+  [1] systemerror(p::String, errno::Int32; extrainfo::Nothing)
+    @ Base ./error.jl:186
+  [2] open(fname::String; lock::Bool, read::Nothing, write::Nothing, create::Nothing, truncate::Bool, append::Nothing)
+    @ Base ./iostream.jl:317
+  [3] open
+    @ ./iostream.jl:296 [inlined]
+  [4] open(fname::String, mode::String; lock::Bool)
+    @ Base ./iostream.jl:380
+  [5] open(fname::String, mode::String)
+    @ Base ./iostream.jl:379
+  [6] open(::var"#main##49#main##50"{Vector{Any}, Vector{Int64}}, ::String, ::Vararg{String}; kwargs::@Kwargs{})
+    @ Base ./io.jl:410
+  [7] open
+    @ ./io.jl:409 [inlined]
+  [8] main()
+    @ Main ~/vm_bundle/sigma_celda.jl:420
+  [9] top-level scope
+    @ ~/vm_bundle/sigma_celda.jl:432
+ [10] include(mod::Module, _path::String)
+    @ Base ./Base.jl:306
+ [11] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:317
+ [12] _start()
+    @ Base ./client.jl:550
+in expression starting at /home/azureuser/vm_bundle/sigma_celda.jl:431
+
+=== IDENTIDADES (tolerancia 0) ===
+  G0 nucleo perfiles_core == perfiles_local : 0 fallas / 2000 cores   OK
+  G2 identidad de Krawtchouk (fuerza bruta) : 0 fallas / 311 perfiles   OK
+  G2 cota sum_w|K_w| <= 2^(k-L)             : 0 fallas   OK
+  G1 Lambda_w <= 1 (mediana por celda)      : 0 celdas por encima   OK
+
+=== MEDICION ===
+  S1 SIGMA^(1/k) <= 1.94739 : k=3:1.625 k=4:1.7 k=5:1.811 k=6:1.655 k=7:1.869  -> 5/5  CUMPLE
+     (puntual, sin reemplazo conservador): k=3:1.626 k=4:1.701 k=5:1.598 k=6:1.655 k=7:1.584
+  S2 cota superior (hi)   : k=3:1.655 k=4:1.73 k=5:1.829 k=6:1.695 k=7:1.885  -> 5/5  RESUELTO
+  S3 tendencia            : pend(SIGMA^1/k)=0.0444 pend(1+rho_typ)=0.0545 dif=-0.0101  CUMPLE
+  S4 ventana 2.7%         : SIGMA^1/k / 2^(1-L/k) = k=3:1.28 k=4:1.291 k=5:1.348 k=6:1.208 k=7:1.362  (vara 1.377)  CUMPLE
+  S5 RMS/media limpio^1/k : k=3:1.356 k=4:1.42 k=5:1.472 k=6:1.326 k=7:1.499  (vara 1.377)  FALLA
+     S5c factor de contaminacion: k=3:1.07 k=4:1.03 k=5:1.15 k=6:1.08 k=7:1.22   OK (>=1, triangular)
+  S7 piso                 : k=5:{2: 11/16} k=7:{1: 1/12, 2: 12/12, 3: 12/12, 4: 1/12}

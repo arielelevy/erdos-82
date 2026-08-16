@@ -153,6 +153,20 @@ riesgo      es el frente
 
 ---
 
+## ⚠ ¿Cuánto de esto depende de la VM? — **casi nada, y eso cambia el orden mental**
+
+Medido el 16/08, no estimado:
+
+
+
+⟹ **el camino crítico no está limitado por cómputo: está limitado por entendimiento.** El
+paso bloqueante de todo el Bloque A es **pinchar la semántica de  para **, que
+es leer una derivación, no correr nada. Una vez resuelto eso, la medición que decide si la
+vara es demostrable o falsa **cuesta un minuto en la laptop**.
+
+Y al revés: **la VM no está en el camino crítico**. Lo que hace es valioso —resolver las
+celdas y extender la tendencia empírica— pero si mañana no estuviera, el plan avanza igual.
+
 ## Orden, y por qué
 
 ```

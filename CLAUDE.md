@@ -125,6 +125,22 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   exacto primero y correr sólo donde quede holgura (`≥ 3` vértices).
 - ⚠ **Un objeto medido y uno teórico con el mismo nombre no son el mismo objeto.** Antes de
   comparar, escribir de dónde sale cada uno (`kswaps_julia` §7octies).
+- ⚠ **Una corrección no está hecha hasta que llega a los documentos que se leen PRIMERO.**
+  Regla adoptada el 2026-08-16, después de que el patrón apareciera **cuatro veces en un
+  día**: uno corrige donde está trabajando (el manuscrito, la nota técnica) y `CLAUDE.md`,
+  `MAPA.md` y `estado` se quedan con la versión vieja — que es justamente la que se lee al
+  empezar la sesión siguiente. El caso peor: el gate refutó "T2 incondicional en host" a la
+  tarde, se arregló en el esqueleto, y a la noche `CLAUDE.md` y `MAPA.md` **seguían
+  afirmándolo**. Por lo tanto: **todo checklist de corrección arranca por `CLAUDE.md` y
+  `MAPA.md`, no por el manuscrito**, y se cierra con un `grep` de la afirmación vieja sobre
+  todo el repo vivo. Si el grep devuelve algo fuera de `historia/`, la corrección no está
+  terminada.
+- ⚠ **Antes de entregar: barrido programático de slots vacíos** (`, , ` · `ver  y` · dobles
+  espacios entre palabras). Bash se come los backticks en `python -c "..."` y en heredocs,
+  y el resultado **es invisible al releer** —el texto sigue fluyendo, sólo faltan los
+  nombres—. Pasó dos veces el 16/08, la segunda **mientras se documentaba la regla**. Para
+  escribir contenido con backticks: archivo `.py` con Write y ejecutarlo por ruta, nunca
+  `bash -c`.
 - Si algo se va a mandar bajo mi nombre (mail, post, paper), resumen antes.
 
 **Cómo trabajamos**

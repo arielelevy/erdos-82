@@ -1,0 +1,82 @@
+# ¿Se puede hacer incondicional? — qué está probado que NO, y cuál es la ruta que sí
+
+**2026-08-16.** Pregunta directa: *"¿queda condicional T1? ¿cómo lo hacemos
+incondicional?"*. La respuesta tiene dos mitades y la primera es un **no con prueba**.
+Estado global: `estado_2026-08-09.md`.
+
+---
+
+## 1. T1 a `0,5356` incondicional: **está probado que no se puede** con esta arquitectura
+
+No es una tarea pendiente, es un entierro con prueba (§4(d) del esqueleto). La vía
+estructural —bancos de books— **sí** elimina (H1), el gap de gemelos. Pero **no conserva
+`δ`**:
+
+```
+con (H1) asumida        δ* = 0,0356    ⟹  ½ + δ*  = 0,5356      (Teorema 1)
+eliminando (H1)         δ′ = 0,0224    ⟹  ½ + δ′  = 0,5224      (Teorema 2)
+```
+
+El intercambio **cuesta** `0,0132`, y ese costo es la razón de que los dos teoremas tengan
+valores distintos. Perseguir "T1 incondicional a `0,5356`" es perseguir algo que la propia
+cadena demuestra imposible por esta ruta.
+
+⟹ **La pregunta correcta no es cómo hacer T1 incondicional, sino cómo hacer T2
+incondicional.** Ahí el premio es real: `f(n) ≥ 0,5224·log₂n` **sin hipótesis**, contra el
+piso heredado `0,5193`. Excedente `+0,0031`, chico pero incondicional y **no-Ramsey**.
+
+## 2. Qué le falta a T2 para ser incondicional: tres cosas, y una está casi
+
+Hoy T2 se enuncia sobre la clase `𝒞` y depende de: **(H2)**, **la vara**, y tres ítems
+abiertos del mecanismo. Una por una:
+
+### (a) (H2), la clase espectral — **la más cerca, y hay una tensión que resolver**
+
+`F_recentrado` §1 y F.4 dicen que el residuo cumple `B_spec ≤ m^{b₀}` **por construcción**
+(el corte espectral). Si eso es correcto, **(H2) no es una hipótesis: es una construcción**,
+y T2 pierde su condicionalidad de host.
+
+Lo que lo frena hoy, y es concreto:
+
+1. **La confusión corte / estimador**, que el gate detectó y se separó el 16/08: el
+   **corte** prueba (H2) por construcción pero cobra —hay que absorber el subespacio
+   removido—; el **estimador de perfil** no cobra pero es sólo *Medido*. Se venían tratando
+   como un solo paso "sin costo". **Separados ya**; falta decidir cuál entra en la
+   Definición 3.1.
+2. **El costo del corte ya está pagado**: la absorción exige `δ < κ = b₀/4`, y el bautizo
+   del 16/08 fijó `b₀ = 0,20` ⟹ `κ = 0,05`, **holgado sobre `δ* = 0,0356`** (margen 1,40×) y
+   más aún sobre `δ′ = 0,0224` (margen 2,2×). La banda es no vacía.
+3. **Falta la uniformidad en la escala** — la Reducción abierta del 16/08: que la absorción
+   de F.2(2) valga en cada escala, no sólo en el tope. Con la cota de unión sobre las
+   `O(log m)` escalas debería salir.
+
+⟹ **Ésta es la que hay que atacar.** Si (a) cierra, T2 queda condicional **sólo** a la vara.
+
+### (b) La vara — de *Medido* a *Probado*
+
+Exacta en el caso puro hasta `k = 8`; sobre la curva es *Medido*. El repo ya la tiene
+catalogada: subirla es **cómputo, no idea** —extender el exacto— o aceptarla como *Medido*
+en el enunciado. ⚠ La corrida del 16/08 (17 procesos) **no cambia la etiqueta**: mejora el
+margen de `2,8 %` a un proyectado `10,6 %`, que es robustez, no demostración.
+
+### (c) Los tres ítems del mecanismo
+
+Anti-gemelos (imbancables; el arreglo de gap de un solo lado ya está en (H1) pero hay que
+escribirlo), la hipótesis `|B_R−B_B| ≤ 2g·L_f` de DIC-B3.1 (margen medido `32×`), y la nota
+de re-entrada. Ninguno pide una idea nueva.
+
+## 3. El orden en que conviene atacarlo
+
+```
+1.  (H2) por el corte      ← la única que puede quitar una hipótesis ENTERA
+    · decidir corte vs estimador en la Definición 3.1
+    · probar la uniformidad en escala de F.2(2)
+    ⟹ si sale: T2 pasa a depender SOLO de la vara
+2.  los tres ítems (c)     ← mecánicos, sin ideas nuevas
+3.  la vara                ← cómputo (extender el exacto más allá de k=8)
+    ⟹ si sale: f(n) ≥ 0,5224·log₂n INCONDICIONAL
+```
+
+⚠ **Y lo que no hay que hacer**: perseguir `0,5356` sin hipótesis. Está probado que esta
+arquitectura no lo da, y el techo `δ* = 0,0356` es además **externo** (envolvente de Ramsey
+off-diagonal). El objetivo realista y valioso es el `0,5224` limpio.

@@ -98,6 +98,16 @@ Los dos teoremas, como quedan:
 > reverificada de punta a punta**: los 13 números del esqueleto recalculados desde las
 > constantes, todos OK. Disposición: `paper/GATE3_2026-08-16.md`.
 
+> **LA RUTA A INCONDICIONAL** (`ruta_incondicional_2026-08-16.md`). T1 a `0,5356` sin
+> hipotesis **esta probado que no se puede** por esta arquitectura: §4(d) muestra que sacar
+> (H1) cuesta `delta` (`0,0356 -> 0,0224`). La pregunta correcta es **T2 incondicional**, y
+> ahi el premio es `f(n) >= 0,5224 log2 n` sin hipotesis contra el piso `0,5193`. Le faltan
+> tres cosas, y la primera es la unica que puede quitar una hipotesis entera: **(H2) por el
+> corte espectral**, que `F_recentrado` F.4 afirma `por construccion` — su costo ya esta
+> pagado (`kappa = 0,05` holgado sobre `delta*`), y lo que falta es decidir corte vs
+> estimador en la Definicion 3.1 y probar la uniformidad en escala. Despues: los tres items
+> del mecanismo (mecanicos) y la vara (computo).
+
 **Lo siguiente, en orden:**
 
 1. **Pasar el esqueleto a LaTeX** (`paper/RAM_esqueleto_2026-08-16.md` está completo en

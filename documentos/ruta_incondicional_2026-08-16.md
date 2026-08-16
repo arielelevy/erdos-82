@@ -59,7 +59,18 @@ constante del cociente modulado —medida y **decreciente** en m—, y el **Lema
 banda ancha (Probado + FC2 5/5). ⟹ **(H2) la entrega el corte por construcción, y T2 queda
 condicional sólo a la vara y a los tres ítems mecánicos de (c).**
 
-### (b) La vara — de *Medido* a *Probado*
+### (b) La vara — de *Medido* a *Probado*  ★ **ruta encontrada el 16/08**
+
+> **Reformulación por Parseval** (`vara_ruta_conteo_2026-08-16.md`): fijado `J₀`, `Ĉ_J` es
+> el coeficiente de Fourier del conteo de multiplicidad `f_{J₀}(π) = #{F ⊇ J₀ : π ∈ Π(F)}`,
+> así que **`Λ_w` es una probabilidad de colisión del perfil** — chica sii los `Π(F)` se
+> dispersan. Con `Λ_w ≈ 1/N_w`, la condición suficiente `Λ_w ≤ ε^{2(k−w)}` se vuelve
+> **`N_w ≥ 1,2077^{k−w}`**: un conteo de cores, base `1,21` contra la base `2` del caso
+> genérico (**margen 1,66×**), y en absoluto **cuatro cores a siete slots libres**.
+> El perfil medido lo cumple **8/8**, con holgura `28×`–`∞` en los `w` que llevan el peso.
+> ⟹ el problema cambia de naturaleza: de *probar que una suma con signos cancela* a
+> **probar que hay suficientes cores admisibles**. ⚠ Excepción: `w = 0` no sigue el modelo
+> `1/N_w` (da `N ≈ 4` donde debería ser máximo) — tratar aparte o descartar por peso.
 
 Exacta en el caso puro hasta `k = 8`; sobre la curva es *Medido*. El repo ya la tiene
 catalogada: subirla es **cómputo, no idea** —extender el exacto— o aceptarla como *Medido*

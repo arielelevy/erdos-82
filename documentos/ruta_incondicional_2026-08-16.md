@@ -46,9 +46,12 @@ Lo que lo frena hoy, y es concreto:
 2. **El costo del corte ya está pagado**: la absorción exige `δ < κ = b₀/4`, y el bautizo
    del 16/08 fijó `b₀ = 0,20` ⟹ `κ = 0,05`, **holgado sobre `δ* = 0,0356`** (margen 1,40×) y
    más aún sobre `δ′ = 0,0224` (margen 2,2×). La banda es no vacía.
-3. **Falta la uniformidad en la escala** — la Reducción abierta del 16/08: que la absorción
-   de F.2(2) valga en cada escala, no sólo en el tope. Con la cota de unión sobre las
-   `O(log m)` escalas debería salir.
+3. ~~Falta la uniformidad en la escala~~ ✔ **CERRADO el 16/08 (noche)** —
+   `H2_uniformidad_escala_2026-08-16.md`. El motivo por el que sale: la recursión **no baja
+   a escala chica**, se queda en `m_f = n^{0,968}` (el bancado consume sólo `σ = 0,0318` de
+   `log₂n`), así que `m_i^{−κ}` nunca se degrada y la cota de unión da `o(1)`. La condición
+   se aprieta de `δ < κ` a `δ < (1−σ)κ = 0,04841`, y `δ*` la cumple con margen `1,36×`.
+   **Margen en `σ`: 9,1×** — no es un cierre al filo.
 
 ⟹ **Ésta es la que hay que atacar.** Si (a) cierra, T2 queda condicional **sólo** a la vara.
 

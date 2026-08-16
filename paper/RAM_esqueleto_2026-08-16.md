@@ -229,8 +229,12 @@ el valor absoluto: si `B` mejora, el piso sube y el excedente es lo que sobreviv
 > corte espectral la re-establece en cada escala sin borrar vértices, y lo que se paga es
 > la absorción del subespacio removido (rank medido `1–14`, `O(log³m)` por el Lema F.1;
 > ver `figuras/h2_escala.svg`),
-> vía una cota de unión sobre las `O(log m)` escalas. *Etiqueta de ese último paso:
-> **Reducción** — falta escribir que la absorción de F.2(2) es uniforme en la escala.*
+> vía una cota de unión sobre las `O(log m)` escalas. *Etiqueta: **Probado módulo
+> redacción** (16/08). Lo que lo cierra es que la recursión **no baja a escala chica**: el
+> bancado consume sólo `σ = 0,0318` de `log₂n`, así que la escala terminal es `n^{0,968}`
+> y `m_i^{−κ}` no se degrada. La condición se aprieta de `δ < κ` a `δ < (1−σ)κ = 0,0484`,
+> que `δ*= 0,0356` cumple con margen `1,36×`; y aguanta hasta `σ = 0,288`, o sea **9,1×**
+> el `σ` real.*
 >
 > ⚠ **Son DOS hipótesis de host, no una.** Hay hosts que cumplen (H1) con holgura (gap
 > medido `0,38–0,42` contra el `0,044` exigido), están normalizados, **y violan (H2)** —

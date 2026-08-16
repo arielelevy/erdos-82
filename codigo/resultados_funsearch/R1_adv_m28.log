@@ -1,0 +1,74 @@
+R1/G3 — adversario dentro de la clase.  m=28  y=[6, 7]  pasos=6000
+umbral C-Ramsey: hom <= 12.02
+
+referencia gnp: L = -0.141  (hom_greedy = 6)
+referencia umbral (dientes abajo): L = 1.318  (hom_greedy = 15)
+
+--- CONTROL DE PODER: recocido SIN restriccion ---
+  paso 200/6000  T=0.027  L=-0.396  mejorL=-0.498  hom_greedy=7
+  paso 400/6000  T=0.024  L=-0.377  mejorL=-0.541  hom_greedy=7
+  paso 600/6000  T=0.021  L=-0.416  mejorL=-0.541  hom_greedy=7
+  paso 800/6000  T=0.019  L=-0.343  mejorL=-0.541  hom_greedy=6
+  paso 1200/6000  T=0.015  L=-0.745  mejorL=-0.745  hom_greedy=7
+  paso 1400/6000  T=0.013  L=-0.928  mejorL=-0.928  hom_greedy=6
+  paso 1600/6000  T=0.011  L=-1.024  mejorL=-1.046  hom_greedy=6
+  paso 1800/6000  T=0.01  L=-1.199  mejorL=-1.199  hom_greedy=7
+  paso 2000/6000  T=0.009  L=-1.222  mejorL=-1.271  hom_greedy=7
+  paso 2200/6000  T=0.008  L=-1.4  mejorL=-1.4  hom_greedy=6
+  paso 2400/6000  T=0.007  L=-1.495  mejorL=-1.505  hom_greedy=7
+  paso 2600/6000  T=0.006  L=-1.656  mejorL=-1.656  hom_greedy=7
+  paso 2800/6000  T=0.006  L=-1.716  mejorL=-1.716  hom_greedy=7
+  paso 3000/6000  T=0.005  L=-1.774  mejorL=-1.774  hom_greedy=6
+  paso 3200/6000  T=0.004  L=-1.895  mejorL=-1.905  hom_greedy=6
+  paso 3400/6000  T=0.004  L=-1.968  mejorL=-1.968  hom_greedy=6
+  paso 3600/6000  T=0.003  L=-2.064  mejorL=-2.064  hom_greedy=6
+  paso 3800/6000  T=0.003  L=-2.085  mejorL=-2.085  hom_greedy=6
+  paso 4000/6000  T=0.003  L=-2.092  mejorL=-2.092  hom_greedy=6
+  paso 4200/6000  T=0.002  L=-2.092  mejorL=-2.092  hom_greedy=6
+  paso 4400/6000  T=0.002  L=-2.089  mejorL=-2.092  hom_greedy=6
+  paso 4600/6000  T=0.002  L=-2.092  mejorL=-2.092  hom_greedy=6
+  paso 4800/6000  T=0.002  L=-2.092  mejorL=-2.092  hom_greedy=6
+  paso 5000/6000  T=0.001  L=-2.092  mejorL=-2.092  hom_greedy=6
+  paso 5200/6000  T=0.001  L=-2.092  mejorL=-2.092  hom_greedy=6
+  paso 5600/6000  T=0.001  L=-2.092  mejorL=-2.092  hom_greedy=6
+  paso 5800/6000  T=0.001  L=-2.092  mejorL=-2.092  hom_greedy=6
+  paso 6000/6000  T=0.001  L=-2.092  mejorL=-2.092  hom_greedy=6
+libre: mejor L = -2.092  vs gnp -0.141  => log varrho = -1.95
+  hom_greedy del ganador libre: 6
+  CONTROL: log varrho <= -1.5 -> CUMPLE (la busqueda tiene poder)
+
+--- G3: recocido CON restriccion C-Ramsey ---
+  paso 200/6000  T=0.027  L=-0.376  mejorL=-0.435  hom_greedy=6
+  paso 400/6000  T=0.024  L=-0.34  mejorL=-0.523  hom_greedy=6
+  paso 600/6000  T=0.021  L=-0.403  mejorL=-0.523  hom_greedy=6
+  paso 800/6000  T=0.019  L=-0.628  mejorL=-0.628  hom_greedy=7
+  paso 1000/6000  T=0.016  L=-0.77  mejorL=-0.804  hom_greedy=7
+  paso 1200/6000  T=0.015  L=-0.71  mejorL=-0.825  hom_greedy=7
+  paso 1400/6000  T=0.013  L=-0.554  mejorL=-0.825  hom_greedy=7
+  paso 1600/6000  T=0.011  L=-0.908  mejorL=-0.91  hom_greedy=6
+  paso 1800/6000  T=0.01  L=-1.267  mejorL=-1.267  hom_greedy=6
+  paso 2000/6000  T=0.009  L=-1.575  mejorL=-1.575  hom_greedy=6
+  paso 2200/6000  T=0.008  L=-1.645  mejorL=-1.688  hom_greedy=7
+  paso 2400/6000  T=0.007  L=-1.981  mejorL=-1.981  hom_greedy=7
+  paso 2600/6000  T=0.006  L=-2.115  mejorL=-2.115  hom_greedy=6
+  paso 2800/6000  T=0.006  L=-2.155  mejorL=-2.155  hom_greedy=6
+  paso 3000/6000  T=0.005  L=-2.32  mejorL=-2.32  hom_greedy=6
+  paso 3400/6000  T=0.004  L=-2.376  mejorL=-2.384  hom_greedy=6
+  paso 3600/6000  T=0.003  L=-2.384  mejorL=-2.384  hom_greedy=6
+  paso 3800/6000  T=0.003  L=-2.38  mejorL=-2.384  hom_greedy=6
+  paso 4000/6000  T=0.003  L=-2.386  mejorL=-2.386  hom_greedy=6
+  paso 4200/6000  T=0.002  L=-2.386  mejorL=-2.386  hom_greedy=6
+  paso 4400/6000  T=0.002  L=-2.471  mejorL=-2.471  hom_greedy=6
+  paso 4600/6000  T=0.002  L=-2.573  mejorL=-2.573  hom_greedy=6
+  paso 4800/6000  T=0.002  L=-2.574  mejorL=-2.574  hom_greedy=6
+  paso 5000/6000  T=0.001  L=-2.578  mejorL=-2.578  hom_greedy=6
+  paso 5200/6000  T=0.001  L=-2.578  mejorL=-2.578  hom_greedy=6
+  paso 5400/6000  T=0.001  L=-2.578  mejorL=-2.578  hom_greedy=6
+  paso 5600/6000  T=0.001  L=-2.578  mejorL=-2.578  hom_greedy=6
+  paso 5800/6000  T=0.001  L=-2.578  mejorL=-2.578  hom_greedy=6
+  paso 6000/6000  T=0.001  L=-2.578  mejorL=-2.578  hom_greedy=6
+restringido: mejor L = -2.578  => log varrho = -2.437
+  hom_greedy del ganador: 6  (certificar con CP-SAT)
+
+guardado: resultados_funsearch/R1_adversario_hex.txt
+SIGUIENTE: certificar hom exacto (R1_hom.py) y pasar el ganador por el criterio (P) de pendiente — G3 no decide sola.

@@ -1,0 +1,51 @@
+R1/G3 — adversario dentro de la clase.  m=24  y=[4, 5, 6, 7, 8]  pasos=4000
+umbral C-Ramsey: hom <= 11.46
+
+referencia gnp: L = 0.367  (hom_greedy = 6)
+referencia umbral (dientes abajo): L = 10.395  (hom_greedy = 13)
+
+--- CONTROL DE PODER: recocido SIN restriccion ---
+  paso 400/4000  T=0.021  L=0.329  mejorL=0.316  hom_greedy=5
+  paso 600/4000  T=0.017  L=0.321  mejorL=0.316  hom_greedy=6
+  paso 800/4000  T=0.015  L=0.336  mejorL=0.309  hom_greedy=6
+  paso 1200/4000  T=0.01  L=0.337  mejorL=0.309  hom_greedy=5
+  paso 1400/4000  T=0.008  L=0.298  mejorL=0.286  hom_greedy=5
+  paso 1600/4000  T=0.007  L=0.304  mejorL=0.279  hom_greedy=6
+  paso 1800/4000  T=0.006  L=0.286  mejorL=0.279  hom_greedy=6
+  paso 2000/4000  T=0.005  L=0.286  mejorL=0.27  hom_greedy=5
+  paso 2200/4000  T=0.004  L=0.278  mejorL=0.27  hom_greedy=5
+  paso 2400/4000  T=0.003  L=0.302  mejorL=0.269  hom_greedy=6
+  paso 2600/4000  T=0.003  L=0.265  mejorL=0.254  hom_greedy=5
+  paso 2800/4000  T=0.002  L=0.238  mejorL=0.223  hom_greedy=5
+  paso 3000/4000  T=0.002  L=0.245  mejorL=0.223  hom_greedy=6
+  paso 3200/4000  T=0.002  L=0.25  mejorL=0.223  hom_greedy=5
+  paso 3400/4000  T=0.001  L=0.232  mejorL=0.223  hom_greedy=5
+  paso 4000/4000  T=0.001  L=0.217  mejorL=0.217  hom_greedy=5
+libre: mejor L = 0.217  vs gnp 0.367  => log varrho = -0.15
+  hom_greedy del ganador libre: 5  F_exacto = 12
+  CONTROL: log varrho <= -1.5 -> NO CUMPLE (sin poder: G3 no se lee)
+
+--- G3: recocido CON restriccion C-Ramsey ---
+  paso 200/4000  T=0.025  L=0.374  mejorL=0.295  hom_greedy=6
+  paso 400/4000  T=0.021  L=0.361  mejorL=0.295  hom_greedy=5
+  paso 800/4000  T=0.015  L=0.355  mejorL=0.295  hom_greedy=6
+  paso 1000/4000  T=0.012  L=0.349  mejorL=0.295  hom_greedy=6
+  paso 1200/4000  T=0.01  L=0.308  mejorL=0.295  hom_greedy=5
+  paso 1400/4000  T=0.008  L=0.313  mejorL=0.286  hom_greedy=5
+  paso 1600/4000  T=0.007  L=0.306  mejorL=0.276  hom_greedy=6
+  paso 1800/4000  T=0.006  L=0.296  mejorL=0.276  hom_greedy=6
+  paso 2000/4000  T=0.005  L=0.308  mejorL=0.276  hom_greedy=5
+  paso 2200/4000  T=0.004  L=0.288  mejorL=0.276  hom_greedy=6
+  paso 2400/4000  T=0.003  L=0.27  mejorL=0.26  hom_greedy=5
+  paso 2600/4000  T=0.003  L=0.289  mejorL=0.26  hom_greedy=5
+  paso 2800/4000  T=0.002  L=0.285  mejorL=0.26  hom_greedy=6
+  paso 3200/4000  T=0.002  L=0.24  mejorL=0.236  hom_greedy=5
+  paso 3400/4000  T=0.001  L=0.251  mejorL=0.235  hom_greedy=5
+  paso 3600/4000  T=0.001  L=0.228  mejorL=0.222  hom_greedy=5
+  paso 3800/4000  T=0.001  L=0.212  mejorL=0.212  hom_greedy=5
+  paso 4000/4000  T=0.001  L=0.197  mejorL=0.197  hom_greedy=5
+restringido: mejor L = 0.197  => log varrho = -0.17
+  hom_greedy del ganador: 5  F_exacto = 12  (certificar con CP-SAT)
+
+guardado: resultados_funsearch/R1_adversario_hex.txt
+SIGUIENTE: certificar hom exacto (R1_hom.py) y pasar el ganador por el criterio (P) de pendiente — G3 no decide sola.

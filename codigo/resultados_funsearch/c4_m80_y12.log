@@ -1,0 +1,16 @@
+C4 — k-swaps de granularidad <=1 ENUMERADOS   m=80 y=12 c=1.898
+umbral predicho c_k = k1:1.000  k2:1.413  k3:1.788  k4:2.138
+=> primer k con c_k > c (prediccion: el primero VIVO): k = 4
+3 hosts G(80,1/2), 30 conjuntos S por (host,k)
+
+CONTROL k=1 (greedy enumerado, 100 ensayos, tope 250): exito 2.0%   motivos={'tope': 37, 'atascado': 61, 'ok': 2}   [28.0s]
+  criterio: debe caer en 0-4 %  -> CUMPLE
+
+ k    c_k  frac_bajada  swaps_medios  frac_con_swap     seg
+ 1  1.000        82.2%          4.70         100.0%     0.3
+ 2  1.413       100.0%        113.51         100.0%     3.2
+ 3  1.788       100.0%       4632.61         100.0%    40.8
+ 4  2.138       100.0%     173581.88         100.0%   705.4
+
+guardado: resultados_funsearch/c4_kswaps_m80_y12.json
+LECTURA: C4 pide frac_bajada CRECIENTE en k. El salto debe caer en k = 4 si la ley del umbral movil gobierna la dinamica.

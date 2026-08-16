@@ -1,0 +1,25 @@
+R1/G3 — adversario dentro de la clase.  m=32  y=[6, 7]  pasos=5000
+umbral C-Ramsey: hom <= 12.5
+
+referencia gnp: L = -0.096  (hom_greedy = 6)
+referencia umbral (dientes abajo): L = 1.279  (hom_greedy = 17)
+
+--- CONTROL DE PODER: recocido SIN restriccion ---
+  paso 200/5000  T=0.026  L=-0.172  mejorL=-0.259  hom_greedy=6
+  paso 400/5000  T=0.022  L=-0.15  mejorL=-0.259  hom_greedy=6
+  paso 600/5000  T=0.019  L=-0.236  mejorL=-0.288  hom_greedy=7
+  paso 800/5000  T=0.017  L=-0.171  mejorL=-0.318  hom_greedy=7
+  paso 1000/5000  T=0.015  L=-0.322  mejorL=-0.328  hom_greedy=7
+  paso 1200/5000  T=0.013  L=-0.362  mejorL=-0.42  hom_greedy=7
+  paso 1400/5000  T=0.011  L=-0.316  mejorL=-0.42  hom_greedy=6
+  paso 1600/5000  T=0.009  L=-0.416  mejorL=-0.432  hom_greedy=7
+  paso 1800/5000  T=0.008  L=-0.394  mejorL=-0.481  hom_greedy=7
+  paso 2000/5000  T=0.007  L=-0.444  mejorL=-0.484  hom_greedy=7
+  paso 2200/5000  T=0.006  L=-0.591  mejorL=-0.601  hom_greedy=6
+  paso 2400/5000  T=0.005  L=-0.761  mejorL=-0.767  hom_greedy=7
+  paso 2600/5000  T=0.005  L=-0.908  mejorL=-0.921  hom_greedy=7
+  paso 2800/5000  T=0.004  L=-1.033  mejorL=-1.033  hom_greedy=7
+  paso 3000/5000  T=0.003  L=-1.077  mejorL=-1.08  hom_greedy=7
+  paso 3200/5000  T=0.003  L=-1.132  mejorL=-1.141  hom_greedy=7
+  paso 3400/5000  T=0.003  L=-1.164  mejorL=-1.164  hom_greedy=7
+  paso 3600/5000  T=0.002  L=-1.302  mejorL=-1.302  hom_greedy=8

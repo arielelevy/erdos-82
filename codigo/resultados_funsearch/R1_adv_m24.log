@@ -1,0 +1,19 @@
+R1/G3 — adversario dentro de la clase.  m=24  y=[6, 7, 8]  pasos=8000
+umbral C-Ramsey: hom <= 11.46
+
+referencia gnp: L = 0.048  (hom_greedy = 6)
+referencia umbral (dientes abajo): L = 6.086  (hom_greedy = 13)
+
+--- CONTROL DE PODER: recocido SIN restriccion ---
+  paso 200/8000  T=0.326  L=0.15  mejorL=-0.011  hom_greedy=6
+  paso 600/8000  T=0.282  L=0.148  mejorL=-0.19  hom_greedy=7
+  paso 800/8000  T=0.263  L=0.112  mejorL=-0.19  hom_greedy=6
+  paso 1000/8000  T=0.245  L=0.098  mejorL=-0.19  hom_greedy=6
+  paso 1200/8000  T=0.228  L=0.046  mejorL=-0.19  hom_greedy=6
+  paso 1400/8000  T=0.212  L=0.031  mejorL=-0.19  hom_greedy=6
+  paso 1600/8000  T=0.197  L=0.094  mejorL=-0.19  hom_greedy=6
+  paso 1800/8000  T=0.184  L=0.044  mejorL=-0.19  hom_greedy=6
+  paso 2000/8000  T=0.171  L=0.06  mejorL=-0.19  hom_greedy=7
+  paso 2200/8000  T=0.159  L=0.056  mejorL=-0.19  hom_greedy=6
+  paso 2400/8000  T=0.148  L=-0.011  mejorL=-0.19  hom_greedy=6
+  paso 2600/8000  T=0.138  L=0.262  mejorL=-0.19  hom_greedy=6

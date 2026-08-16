@@ -889,7 +889,10 @@ segunda, así que no se puede hablar de "una hipótesis de host". Ahora bien:
 - Y **las dos cotas comparten la vara**, que es la única pieza con etiqueta **Medido, no
   Probado** — la vara de cancelación: en las tres
 familias sobre la curva operativa (`k = 3..7`), `Σ^{1/k}` da `1,62–1,88` en los dos hosts
-sanos contra una vara de `1,947`, **5/5**, con **margen certificado 2,8 %**; y el control
+sanos, **5/5**. ⚠ **La vara depende de `δ`** y no es `1,947` a secas: T1 (`δ*`) pide
+`1,90995` y T2 (`δ′`) pide `1,94143`, así que los márgenes son **`0,79 %` (T1)** y
+`2,45 %` (T2) en unidades de `Σ`, o `1,18×` y `1,88×` en unidades de `δ` — que es lo que el
+teorema pide, y hay que dar las dos lecturas. Y el control
 adversarial (`twin`) **supera** la vara (`1,9554`), lo que muestra que el criterio no se
 cumple por vacuidad. `Σ^{1/k}` crece con `k`, pero **la vara crece más rápido**, así que el
 margen relativo no se cierra — las dos cosas hay que leerlas juntas.
@@ -925,7 +928,8 @@ están empaquetadas en [`paper/validaciones/`](paper/validaciones/) (y los datos
 > encontró **`ε₂(F) ≡ Q(F)`** — la energía de (EB-Ψ) ES el χ² de trazas — con lo que
 > H-cola, el colapso-instancia y la hebra (H̄)/B.2 salen del camino crítico. **La cadena
 > final: 6 lemas maestros + 3 pruebas largas + 1 hipótesis de host (gap de gemelos) +
-> 1 Medido (la vara, ⚠ **margen certificado 2,8 %** — el "3×" que decía esta línea del
+> 1 Medido (la vara, ⚠ margen **0,79 % (T1) / 2,45 % (T2)**, porque la vara depende de
+> `δ`; el "2,8 %" era contra la de `δ=0,0202` — el "3×" que decía esta línea del
 > 15/08 no era el margen contra la vara; y el 16/08 la cadena bajó a **4 lemas + 1 prueba
 > larga + DOS hipótesis de host**).** T2 (`f(n) ≥ 0,521·log₂n` incondicional) sólo espera
 > DIC-B1/B2. Checklist maestro: `documentos/RAM_cierre_2026-08-15.md`; plano del

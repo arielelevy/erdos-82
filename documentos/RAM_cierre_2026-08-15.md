@@ -191,7 +191,9 @@ T2 es COROLARIO de T1, no teorema independiente: el min-max exige δ > g−½ = 
    la VM). Queda su redacción, con las dos hipótesis explícitas (post-re-centrado y el
    stack para `γ_T`).
 4. **La vara de cancelación** — es la ÚNICA pieza empírica load-bearing: exacta en el
-   puro hasta `k = 8`, medida en curva con **margen certificado 2,8 %** (S2 — el "3×" era
+   puro hasta `k = 8`, medida en curva con margen **0,79 % (T1) / 2,45 % (T2)** en `Σ` y
+   `1,18×` / `1,88×` en `δ` ⚠ (la vara depende de `δ`: T1 pide `1,90995`, no `1,947`; el
+   "2,8 %" era contra la vara de `δ=0,0202` — `vara_probable`. Y el "3×" era
    otro objeto) y control twin, que la SUPERA. Subirla a Probado
    = extender P1-puro/curva (cómputo, no idea) o aceptarla como "Medido" en el enunciado
    (el formato del manuscrito ya lo contempla).

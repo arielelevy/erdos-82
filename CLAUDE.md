@@ -86,10 +86,10 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   companion δ′. **Suite del 14–15 verificada a escala en la VM** (m=2048–8192, k=6):
   todo pasa, constantes ≈ 1.
 - Histórico aún vigente: **(TD) Medido no Probado** (Σ^{1/k} = 1,62–1,88 (k≤7, tres familias) lado Krawtchouk,
-  ⚠ margen **2,8 %** (S2, cota superior conservadora,
-  resuelto 5/5; el puntual S1 da 3,6 % pero a `k=7` descansa en celdas sin resolver) — el
-  "3×" que circulaba NO era el margen contra la vara; la holgura de la cancelación es 4–8× y NO es
-  la restricción activa);
+  ⚠ el margen depende de qué vara: **0,79 % (T1) / 2,45 % (T2)** en unidades de `Σ`, o
+  **1,18× / 1,88×** en unidades de `δ` — las dos lecturas son el mismo hecho y hay que dar
+  las dos (`vara_probable`). El "2,8 %" era contra la vara de `δ=0,0202`, y el "3×" no era
+  margen contra la vara. La cancelación NO es la restricción activa);
   P1-puro exacto hasta k=8 (tasa 0,68); Ψ-q exacto en el puro y respaldado bajo el
   perfil; robustez: ventana 8,2 % sobre el piso (vida útil 2,4×); línea k-swaps viva de
   prioridad baja (hueco de `log m` a escala ω(log m) — sin tocar); grilla 108/108;

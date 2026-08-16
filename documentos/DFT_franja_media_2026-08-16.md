@@ -79,6 +79,29 @@ exactos en `BigInt`"*, `CLAUDE.md`)—, y es un cambio mecánico sobre `dft_w2.j
 *(Nota: la suavidad aparente de la serie hasta `k=60` es engañosa. Que seis puntos formen
 una curva bonita no los vuelve confiables si tres están debajo del epsilon de la máquina.)*
 
+## 3bis. ✔ BigFloat: `k = 24` confirmado, y el rango limpio llega al doble
+
+Re-corrido en `BigFloat` (256 bits) — `codigo/dft_bigfloat.jl`:
+
+```
+control   k = 12, 16   BigFloat vs Float64      err.rel = 0,0   (donde F64 es confiable)
+nuevo     k = 24       ratio = 1,7308e−13       tasa = 0,0864   ← confirmado
+```
+
+**`k = 24` era el punto "al borde" en doble precisión y BigFloat lo confirma dígito por
+dígito.** Así que el rango numéricamente limpio va de `k = 12` a `k = 24`, y ahí:
+
+```
+k:      12       16       24
+tasa: 0,0873   0,0886   0,0864      ← PLANO, sin crecimiento
+```
+
+**Al duplicar `k` la tasa no se mueve**, mientras que `w = 1` sobre ese mismo rango sí
+crece. Es la comparación que importa, y ahora está certificada numéricamente.
+
+*(Costo: `40 s` a `k=12`, `120 s` a `k=16`, `571 s` a `k=24`. Seguir a `k = 32, 48` en
+BigFloat es horas — factible, no inmediato.)*
+
 ## 4. Dónde queda la vara
 
 ```

@@ -129,6 +129,17 @@ Los dos teoremas, como quedan:
 > P1-frac) es el camino, y si ni eso, el manuscrito sale con la vara como Medido — que es
 > lo que hace hoy.
 
+> ★★★ **BLOQUE B CERRADO (16/08, noche) — T2 depende de UNA sola cosa: la vara.**
+> Los tres mecánicos, cerrados: **anti-gemelos** (no violan (H1), que es unilateral ⟹ nada
+> que bancar), **`|B_R−B_B| ≤ 2g·L_f`** (PROBADA sin hipótesis sobre los colores, margen
+> `31,6×` — y el "32× medido" que se citaba **era esta cuenta**), y **la re-entrada**
+> (presupuesto `0,187` b/v; AKS **no** se re-paga por escala). `BLOQUE_B_cerrado`.
+> **Y la vara es `(H_w-cond)`** (`vara_es_Hw`), con la versión **en media probada
+> incondicional**. Medido esta noche en la franja media —la única zona que la prueba
+> necesita— **`ϱ_eff ≈ 0,087`, plano de `k=12` a `k=24`** (BigFloat, certificado), contra la
+> vara `0,910`: **un orden de magnitud**. La patología `ϱ→1` vive en `w = 0,1`, que son
+> **regalables**.
+
 **Lo siguiente, en orden:**
 
 1. **Pasar el esqueleto a LaTeX** (`paper/RAM_esqueleto_2026-08-16.md` está completo en

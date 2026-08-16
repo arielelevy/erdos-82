@@ -27,6 +27,17 @@ en su mejor forma posible aunque A no cierre.
 
 ---
 
+## BLOQUE B — ✔✔ **CERRADO el 16/08** (`BLOQUE_B_cerrado_2026-08-16.md`)
+
+> **B.1** anti-gemelos: **nada que bancar** — no violan (H1), que es unilateral; el chequeo
+> de consumidores pasa y la rama quedó escrita. **B.2** `|B_R−B_B| ≤ 2g·L_f`: **PROBADA sin
+> hipótesis sobre los colores** —vale en el peor reparto posible, margen `31,6×`— y eso
+> identifica el "32× medido" como esta cuenta. **B.3** re-entrada: presupuesto `0,187`
+> bits/vértice, y el peel reparado entra en `o(1)` por vértice; **AKS no se re-paga por
+> escala** (si lo hiciera serían `1,27·10³·log₂n` bits, fatal).
+>
+> ⟹ **T2 queda condicional a UNA sola cosa: la vara.**
+
 ## BLOQUE B — los tres mecánicos (sin ideas nuevas)
 
 ### B.1 Anti-gemelos — *el arreglo ya existe, falta subirlo al enunciado*

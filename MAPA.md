@@ -108,6 +108,15 @@ Los dos teoremas, como quedan:
 > estimador en la Definicion 3.1 y probar la uniformidad en escala. Despues: los tres items
 > del mecanismo (mecanicos) y la vara (computo).
 
+> ★ **EL COMPUTO DE MAYOR VALOR QUE QUEDA** (`vara_caracter_2026-08-16.md`): **extender la
+> DFT de la transferencia a `w >= 2`**. La vara es una suma de caracter —la paridad
+> `(-1)^{alpha - a1 + d1}` sobre un ensemble con ventana de grados— y su decaimiento en
+> `w = 1` esta medido hasta `k = 80`: **polinomial**, `rho_eff -> 1`. Pero `w = 1` es
+> regalable; los `w` que SOSTIENEN la vara solo estan medidos a `k <= 7`. **Nadie midio si
+> ahi tambien crece.** Si crece, la vara falla asintoticamente y (TD) hay que reformularla
+> como se reformulo P1; si se estabiliza, cierra. Es la misma maquinaria que ya llego a
+> `k = 80` (62 s), cambiando el `J0`.
+
 **Lo siguiente, en orden:**
 
 1. **Pasar el esqueleto a LaTeX** (`paper/RAM_esqueleto_2026-08-16.md` está completo en

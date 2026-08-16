@@ -30,12 +30,37 @@ Error relativo de LM1, hosts con perfil por pares, `|L| = 6`:
 
 **(a) Con centrado por columna la identidad es exacta** (`1e−15`–`1e−16`) ⟹ es la
 condición correcta.
-**(b) Con centrado por pares rompe** por 12 órdenes de magnitud ⟹ **`RAM_simplificacion`
+**(b) Con centrado por pares rompe** (⚠ pero ver §2bis: este test estaba mal planteado; la magnitud correcta es O(1), no 1e−3) ⟹ **`RAM_simplificacion`
 §2 tiene razón** y **FR1b verificó otro objeto** (hay que ir a ver cuál antes de citarlo).
 **(c) ⚠ Y la reconciliación que `RAM_simplificacion` §2 propone —"por clases de
 modulación"— TAMPOCO funciona**: con 4 clases el error es del mismo orden que sin
 partición (`2,3e−3`–`9,3e−3`), y no mejora al crecer `m`. Eso es nuevo: la propia salida
 señalizada en la fuente no cierra tal como está escrita.
+
+## 2bis. ⚠ El test de §2 estaba MAL PLANTEADO — el limpio es sobre el MOTOR
+
+El test de §2 compara un lado izquierdo calculado **por pares** contra un lado derecho
+calculado **por columna**: los dos lados no son consistentes, así que su discrepancia no
+refuta la identidad — sólo mide esa inconsistencia. **Registrado como defecto propio.**
+
+El test correcto va directo al **motor** de LM1: la anulación
+`1 + z_v(u)·z_v(u′) = 0` cuando `u` y `u′` **difieren** en la coordenada `v`.
+
+```
+   m     η      COLUMNA (max / mediana)      PARES (max / mediana)
+  256   0,05    0,00e+00 / 0,00e+00          1,94e−01 / 4,91e−02
+  512   0,05    0,00e+00 / 0,00e+00          1,96e−01 / 5,54e−02
+  512   0,15    1,11e−16 / 1,11e−16          5,72e−01 / 1,33e−01
+ 1024   0,15    1,11e−16 / 1,11e−16          5,41e−01 / 1,49e−01
+```
+
+**Con centrado por columna la anulación es exacta a cero de máquina.** Con centrado por
+pares el residuo es **O(1)** — mediana `0,05`–`0,15`, máximo hasta `0,57` ⟹ **el motor no
+cancela**, y por lo tanto **ninguna definición del lado derecho puede salvar la
+identidad**: el problema es estructural, no de bookkeeping. *(Código: `lm1_motor.py`.)*
+
+⟹ La conclusión de §2 se sostiene, **ahora con el test correcto**. Y el residuo `O(1)`
+—no `1e−3`— dice que el efecto es grande, no una perturbación.
 
 ## 3. Por qué esto NO afecta a la cadena — **el orden ya estaba resuelto**
 
@@ -56,8 +81,14 @@ era entre dos documentos, no dentro de la cadena.
 ## 4. Qué corregir
 
 ```
-F_recentrado §3 (FR1b)        ⚠ IR A VER qué verificó exactamente: no puede ser LM1 con
-                              q_uv (medido: rompe por 1e−3). Renombrar o acotar el claim.
+F_recentrado §3 (FR1b)        ⚠ RESUELTO PARCIAL: FR1b afirma DOS cosas —
+                              (i) "Q/esc = 1,00, repara EXACTO" ✓ consistente con HG12;
+                              (ii) "la identidad χ² por-par (L2.1 con q_uv) verificada
+                              exacta (1e−9)" ✗ IMPOSIBLE: el motor no cancela (O(1)).
+                              Lo más probable es que (ii) haya medido una TAUTOLOGÍA de
+                              conteo (calcular Σ N²/p igual de los dos lados da exacto
+                              trivialmente), no LM1. ⚠ Verificar en f_recentrado_test.jl
+                              antes de volver a citar (ii).
 RAM_simplificacion §2         la advertencia es CORRECTA; pero su salida propuesta
                               ("por clases de modulación") NO cierra — medido (c)
 El pipeline (lo que vale)     re-centrado por pares en el HOST → centrado por columna

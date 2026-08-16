@@ -102,8 +102,9 @@ cadena post-reparaciones; plano en `RAM_simplificacion_v2_2026-08-16.md`.
 > |Cov(ω,dev²)| ≤ 2·max_π |E[dev²|π] − E[dev²]|                    (Lema D: ω = ω(π))
 > max_π |·|/E[dev²] ≤ C·C(k₁,2)·β₂ = O(log²m·m^{−1/2}) = o(1)      (Lema E, nivel ≤ 2)
 > ```
-> *Etiqueta: **Reducción** (primer orden hecho; falta el control de órdenes superiores y
-> revalidar con la `ω` real de S1.1). **Medido**: el objeto **decrece** con `k` (6–12×).*
+> *Etiqueta: **Reducción VALIDADA** — ✔ revalidado con la `ω` REAL de S1.1 (HG13): el
+> twin **discrimina 6,1× y 10,0×** (el criterio que había fallado), no crece en `k` y
+> decae en `m`. Falta sólo el control de órdenes superiores (mismo género, más margen).*
 > ⚠ **La ruta vieja (expandir en `T`) está muerta**: crece con `k` (8× de `k=4` a `k=5`) y
 > la cota `ρ^{|T|}` pierde **27–255×** contra los `λ_T` reales.
 > **Paley–Zygmund** (S3) + **S3b**. *Etiquetas: **Probado cond.** / **Cerrado**.*
@@ -140,7 +141,8 @@ falso: la ley es por **vértices corriendo**, no por orden) · la ruta espectral
 
 ```
 BLOQUEA la salida:
-  [ ] revalidar E.2 con la ω real de S1.1        (único ítem que puede mover un enunciado)
+  [x] revalidar E.2 con la ω real de S1.1        ✔ HECHO (HG13: twin discrimina 6-10x,
+                                                  no crece en k, decae en m)
   [ ] órdenes superiores en max_π                (mismo género, más margen)
   [ ] bookkeeping de DIC-B5(b′)                  (1 línea)
   [ ] fijar ε₀ en UN lugar (banda [0,044, 0,068]) y la tabla de notación

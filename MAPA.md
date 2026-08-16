@@ -62,21 +62,29 @@ Los dos teoremas, como quedan:
 > control supera la vara, y el margen **certificado** es **2,8 %** (criterio S2; el puntual
 > S1 da 3,6 % pero a `k=7` se apoya en dos clases de peso sin resolver). No el "3×".
 
-> **GATE 3 (16/08, tarde) — 32 hallazgos sobre las secciones que nadie habia revisado.**
-> Cuatro referees + verificador; el verificador reprodujo diez con codigo propio y le bajo
-> el precio a tres. **Lo peor**: (H2) estaba enunciada sobre la matriz de SIGNOS, donde es
-> falsa en casi toda la clase (spike , medido  a ); va sobre
-> la **re-centrada**, y el sustraendo de la identidad es , no . Ademas T2
-> condicionaba sobre un antecedente que el propio texto declara falso (enunciado vacio),
-> §4(b) tenia **diez slots vacios** (bash se comio los backticks) y afirmaba una
-> cuantificacion inexistente, y **cuatro errores sobre trabajo ajeno**. Todo arreglado;
-> disposicion en .
-> **Los dos bloqueantes del LaTeX, CERRADOS el mismo dia** ():
->  nombraba **dos** objetos —gap de gemelos Y exponente del corte espectral—, y
-> confundirlos daba : **mata los dos teoremas**. Bautizado ****, banda
->  **no vacia**, fijado en . Y (H2) **no es hereditaria por escala**
-> (verificado) pero **no necesita serlo**: el corte la re-establece a costo cero bits;
->  queda como **Reduccion**, con la cota de union sobre  escalas.
+> **GATE 3 (2026-08-16, tarde) — 32 hallazgos sobre las secciones que nadie había
+> revisado** (§2 reescrita, §3 en prosa, §5, §4(b)): cuatro referees + un verificador que
+> reprodujo diez con código propio y **le bajó el precio a tres**.
+> **Lo peor**: (H2) estaba enunciada sobre la matriz de **signos**, donde es falsa en casi
+> toda la clase —spike de rango uno `Θ((2q̄−1)²m)`, medido `41,98` a `q̄ = 0,570` contra
+> `3,97` a `q̄ = ½`—; va sobre la **re-centrada**, y el sustraendo de la identidad es
+> `Σ_u‖x_u‖⁴`, **no `m³`**. Además: T2 condicionaba sobre un antecedente que el propio
+> texto declara falso (**enunciado vacío** — ahora va sobre la clase `𝒞`); §4(b) tenía
+> **diez slots vacíos** (bash se comió los backticks) y afirmaba una cuantificación que no
+> existe en ninguna nota; y **cuatro errores sobre trabajo ajeno** (`3,7992` no está en
+> GNNW, prioridad de Bollobás, AKS **sí** es heterogénea en grados, y falta citar
+> arXiv:2604.23882, que ataca el mismo problema con clases de traza). Todo arreglado;
+> disposición de los 32 en `paper/GATE3_2026-08-16.md`.
+>
+> **Los dos bloqueantes del LaTeX, CERRADOS el mismo día** (`b0_y_H2_escala_2026-08-16.md`):
+> **(a)** `ε₀` nombraba **dos** objetos —el gap de gemelos **y** el exponente del corte
+> espectral—, y confundirlos da `κ = 0,068/4 = 0,0170`, por debajo de `δ*` **y** de
+> `g − ½`: **mata los dos teoremas por una colisión de nombres**. Bautizado **`b₀`**, con
+> banda `(0,1424, 0,45)` **no vacía**, fijado en **`0,20`** (`κ = 0,05`, margen `1,40×`).
+> **(b)** (H2) **no es hereditaria por escala** (verificado: `λ_max` casi invariante
+> mientras `m` encoge) pero **no necesita serlo**: el corte la **re-establece** en cada
+> escala a costo cero bits. `(H2_i)` queda como **Reducción**, con la absorción del
+> subespacio removido (rank medido `1–14`) vía cota de unión sobre `O(log m)` escalas.
 
 **Lo siguiente, en orden:**
 

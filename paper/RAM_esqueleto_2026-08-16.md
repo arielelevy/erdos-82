@@ -565,71 +565,98 @@ adversarial separa por `6–10×`.
 
 ### 3.7 La vara de cancelación — la única pieza *Medido* de la cadena
 
-⚠ **Va acá, en el cuerpo, y no en una etiqueta al pie.** Un borrador previo de §3 no la
-mencionaba en ninguna parte, y es el único ingrediente **no probado** del que dependen los
-dos teoremas: un lector que sólo lea §3 se llevaría la impresión de que todo el aparato
-está cerrado.
+Es el único ingrediente **no probado** del que dependen los dos teoremas, así que va en el
+cuerpo y no en una etiqueta al pie. Hay **dos preguntas distintas** sobre ella —*¿se cumple
+donde medimos?* y *¿se sigue cumpliendo cuando `k → ∞`?*— y conviene no mezclarlas, porque
+la evidencia es de naturaleza distinta y **ninguna de las dos respuestas reemplaza a la
+otra**.
 
-El paso pide que cierta suma de cancelación sobre las celdas quede por debajo de una vara.
-⚠ **Y la vara no es un número fijo: depende de `δ`.** La condición es `Σ^{1/k} ≤ 2^{1−δ/c}`
-con `c = ½+δ`, así que a mayor `δ` la vara es **más exigente**:
+#### (a) La vara no es un número fijo: depende de `δ`
 
-```
-   δ                          vara
-0,0202   (la que se citaba)   1,94689
-0,0224   T2 (δ′)              1,94143
-0,0356   T1 (δ*)              1,90995
-```
-
-**Citar "la vara 1,947" sin decir de qué `δ` es sobreestima el margen de T1 por 3,5×.**
-Lo que hay:
+La condición es `Σ^{1/k} ≤ 2^{1−δ/c}` con `c = ½+δ`, así que a mayor `δ` es **más
+exigente**:
 
 ```
-                k=3     k=4     k=5     k=6     k=7      criterio S1, vara 1,94739
+δ = 0,0202  →  1,94689        δ′ = 0,0224 (T2)  →  1,94143
+                              δ* = 0,0356 (T1)  →  1,90995
+```
+
+Citar *"la vara `1,947`"* sin decir de qué `δ` es **sobreestima el margen de T1 por `3,5×`**.
+
+#### (b) ¿Se cumple donde medimos? — sí, `5/5`, con márgenes chicos en `Σ`
+
+```
+                k=3     k=4     k=5     k=6     k=7
 gnp            1,625   1,700   1,811   1,655   1,869     5/5 CUMPLE
 spread         1,651   1,724   1,827   1,680   1,880     5/5 CUMPLE
 twin (control) 1,8575  1,9554  1,9054  1,9351   —        ⚠ SUPERA en k = 4,5,6
 ```
 
-Tres lecturas, y las tres van juntas o el lector concluye lo contrario de lo que muestran:
+**El control discrimina**: el host adversarial supera la vara en `k = 4,5,6` mientras los
+sanos quedan en `1,62–1,88`, así que el criterio no se cumple por vacuidad. *(En `k=3` el
+control da `1,8575` y no la supera; el enunciado lleva el rango de `k`.)*
 
-1. **El control discrimina.** El host adversarial `twin` **supera** la vara en
-   `k = 4, 5, 6` (`1,9554 / 1,9054 / 1,9351`) mientras los sanos quedan en `1,62–1,88`. El
-   criterio no se cumple por vacuidad. *(En `k = 3` el control da `1,8575` y no la supera;
-   el enunciado tiene que llevar el rango de `k`.)*
-2. **El margen, en las dos unidades, y hay que dar las dos.** Contra la vara que cada
-   teorema necesita, con el `1,895` de S2 (la cota superior conservadora, resuelta 5/5, que
-   cubre las dos clases de peso sin resolver a `k = 7`):
+Con el `1,895` de S2 —la cota superior conservadora, resuelta `5/5`, que cubre las dos
+clases de peso sin resolver a `k=7`—:
 
-   ```
-                     en unidades de Σ    en unidades de δ
-   T1 (δ* = 0,0356)          0,79 %              1,18×
-   T2 (δ′ = 0,0224)          2,45 %              1,88×
-   ```
+```
+                  en unidades de Σ    en unidades de δ
+T1 (δ* = 0,0356)          0,79 %              1,18×
+T2 (δ′ = 0,0224)          2,45 %              1,88×
+```
 
-   `Σ` entra por un **logaritmo**, así que un margen chico en `Σ` es uno grande en `δ` —
-   que es lo que el teorema pide. `0,79 %` suena fatal y `1,18×` suena cómodo, y ninguna
-   de las dos sola es fiel.
-3. **La tendencia — y acá hay que tener cuidado, porque la lectura ingenua está mal en
-   las dos direcciones.** La serie *reportada* crece (`+0,044`) y contra el umbral fijo
-   cruzaría en `k ≈ 8`. ⚠ Pero esa pendiente es **un artefacto**: se calcula sobre los
-   valores con reemplazo `Λ:=1`, y las celdas sin resolver caen **exactamente en `k = 5`
-   y `k = 7`**, los dos puntos que la producen. Sobre las estimaciones puntuales la
-   pendiente es **negativa** (`−0,013` en ambos hosts sanos), o sea que el objeto no
-   crece. ⚠ Y en la otra dirección: el umbral de cierre **sí es fijo** —se deriva de
-   `y·ε = o(1)` con `k = c·log₂m`—, así que defender la tendencia comparándola con
-   `1+ϱ_typ` no vale: eso es la **cota superior** del propio objeto, no el umbral.
-   *(Cinco puntos con `k ≤ 7` no determinan una asintótica; esto quita la alarma, no la
-   reemplaza por una garantía.)*
+`Σ` entra por un **logaritmo**, así que un margen chico en `Σ` es uno grande en `δ`, que es
+lo que el teorema pide. **`0,79 %` suena fatal y `1,18×` suena cómodo, y ninguna sola es
+fiel: se dan las dos.**
 
-![La vara](figuras/vara.svg)
+#### (c) ¿Y cuando `k → ∞`? — el objeto está localizado, y ahí hay un orden de magnitud
 
-*Figura 3: `Σ^{1/k}` sobre la curva operativa. Las bandas son el intervalo entre la
-estimación puntual (S1) y la cota superior conservadora (S2); la línea de trazos es la
-vara. El control `twin` la cruza; los dos hosts sanos no.*
+Ésta es **otra** pregunta, y su respuesta **no mejora los márgenes de (b)**: los explica.
 
-En el puro está **probado exacto hasta `k = 8`**; sobre la curva operativa la etiqueta es
-**Medido**, y así debe figurar en el enunciado de los dos teoremas.
+**Primero, el objeto.** `Σ = Σ_w C(k,w)·√Λ_w`, y pedir `√Λ_w ≤ ε^{k−w}` da, por el binomio,
+`Σ_w C(k,w)ε^{k−w} = (1+ε)^k` **idénticamente** ⟹ la condición es **exactamente
+`ε ≤ VARA−1`**, independiente de `k`. Y como `Λ_w ≤ 1` está probado, los pesos **extremos
+se regalan**: fijar `Λ_w = 1` para `w ≤ 0,1k` y `w ≥ 0,9k` no mueve `ε_max`.
+
+⟹ **sólo hay que controlar la franja media.** Ahí, con la DFT de la transferencia extendida
+a `w ≥ 2` y validada contra enumeración exacta:
+
+```
+zona                     k=12     k=16     k=24     k=80
+w = 1   (regalable)                        0,862    0,945    ← cruza la vara en k≈40
+w = k/2 (la que importa) 0,0873   0,0886   0,0864     —      ← contra un umbral de 0,910
+```
+
+**La patología `ϱ_eff → 1` existe, pero vive en los pesos que la prueba no necesita
+acotar.** En la franja media la tasa es `≈ 0,087` y **plana** al duplicar `k`.
+
+⚠ **Tres reservas, y van con el dato**: la DFT es un **modelo** con discrepancia acotada
+respecto del exacto; el rango numéricamente limpio es `k = 12..24` —a `k ≥ 32` en doble
+precisión el `ratio` cae bajo el epsilon de la máquina y **no se lee**, y `k = 24` se
+confirmó en `BigFloat`—; y la medición es sobre el **host puro**, no sobre la curva
+operativa con perfil.
+
+**Y una corrección que este análisis obliga**: la serie de `Σ^{1/k}` *reportada* crece
+(`+0,044`), lo que sugería un cruce en `k ≈ 8`. **Esa pendiente es un artefacto**: se
+calcula sobre los valores con el reemplazo `Λ:=1`, y las celdas sin resolver caen
+exactamente en los dos puntos que la producen. Sobre las estimaciones puntuales la
+pendiente es **negativa** (`−0,013` en ambos hosts sanos).
+
+#### (d) Cómo leer las dos juntas
+
+```
+(b) responde   "¿se cumple a los k que medimos?"   → sí, 5/5, margen 0,79 % (T1) en Σ
+(c) responde   "¿se rompe al crecer k?"            → no en la franja que importa;
+                                                     la alarma vive en pesos regalables
+```
+
+**No son la misma evidencia y no se suman.** El margen de (b) es el que el enunciado usa, y
+sigue siendo ajustado para T1; lo que (c) aporta es que **el motivo para temer que empeore
+asintóticamente no está donde parecía**. Resolver las celdas `noresu` de `k = 5,7` es lo que
+movería (b) —de `0,79 %` a un proyectado `10,8 %`—, y es cómputo, no idea.
+
+**Etiqueta: Medido.** En el caso puro está **probado exacto hasta `k = 8`**; sobre la curva
+operativa es Medido, y así figura en el enunciado de los dos teoremas.
 
 ### 3.8 Dónde se agota el margen
 

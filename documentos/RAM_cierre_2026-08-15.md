@@ -16,7 +16,7 @@ cada nodo con su etiqueta real, qué consume, y dónde vive su prueba.
 > hasta `k = 8`).
 
 > **T2 (companion, sin hipótesis de host).** Para todo `δ < δ*`,
-> `f(n) ≥ (½ + δ′(δ))·log₂n` con **`sup δ′ = 0,0212`** — los bancos comen las fallas de
+> `f(n) ≥ (½ + δ′(δ))·log₂n` con **`sup δ′ = 0,0224`** (ventana óptima `q⁺ = 0,570`) — los bancos comen las fallas de
 > gemelos y la dicotomía el resto.
 > **Condicional a lo mismo que T1 MÁS** DIC-B4/B5 (§2) y el hueco de clase por escala.
 
@@ -24,12 +24,17 @@ cada nodo con su etiqueta real, qué consume, y dónde vive su prueba.
 > **(i)** *no* `"f(n) ≥ 0,521 log₂n"` a secas — ese número sale de la fila `t = 0,10` que
 > el propio documento llama "EL ENUNCIADO" y con esa contabilidad **es inalcanzable**;
 > citar la ruta DB3. **(ii)** el excedente probado sobre el piso de Ramsey vigente es
-> **`+0,0019·log₂n`**, y el mecanismo **se anula si la constante diagonal baja ~4 %**: no
-> presentar "0,521 vs 0,5193" como margen. **(iii)** T2 **consume el 94 % de `δ*`** ⟹ es
-> condicional a `δ ≥ 0,0336`, o sea **cualquier pérdida de `δ` en el pase en limpio mata
+> **`+0,0031·log₂n`**, y el mecanismo **se anula si la constante diagonal baja ~4 %**: no
+> presentar "0,521 vs 0,5193" como margen. **(iii)** T2 **consume el 77 % de `δ*`** ⟹ es
+> condicional a `δ ≥ 0,0273`, o sea **cualquier pérdida de `δ` en el pase en limpio mata
 > T2 antes que a T1**. **(iv)** T2 es un **corolario de T1** (usa la cadena entera), no un
 > teorema independiente: "sin hipótesis de host" es correcto en hipótesis y engañoso en
 > aparato.
+
+> ⚠ **NÚMEROS ACTUALIZADOS (16/08)**: los de arriba salen del balance corregido
+> (`dicb_balance_corregido.py`) con la ventana **óptima** `q⁺ = 0,570` — que no es una
+> elección libre: la fija la restricción `K(q⁺) ≥ ½+δ` de la rama (a). Con la ventana
+> publicada `[0,40, 0,60]` el piso era `0,52013` y **`0,521` resultaba inalcanzable**.
 
 El techo `δ*` es EXTERNO (envolvente `h(λ)`, `λ ∈ [2,3]`; pedido
 `R(k, 2,56k) ≤ 7,106^k`) — confirmado por cinco vías independientes esta semana.
@@ -107,11 +112,15 @@ Rebanado L²:
   S2 (Parseval S2.1)          PROBADO exacto         134k F₀ (+ 635k VM)
   BK-K                        PROBADO                SMOOTH_BKK; BKL1/BKL2; 4·B_spec
   BK-W                        PROBADO (abaratado)    SMOOTH_BKW; BW2 19–23× a k=6
-  Ensamble (base sesgada)     ⚠ IDENTIDAD ok /       masa CANCELADA; SC1 1,8e−15. Pero
-                              COTAS a rehacer        sus cotas usan MX (falso en orden
-                                                     alto) y la exención del piso PL1
-                                                     (falsa por m³). ⚠ m₀ astronómico
-                                                     (≥ 2^45) y DOMINA el n₀ del teorema
+  Ensamble (base sesgada)     IDENTIDAD Probada /    masa CANCELADA; SC1 1,8e-15.
+                              cotas por la RUTA      ACTUALIZADO 16/08: las cotas viejas
+                              NUEVA (16/08)          usaban MX (refutado) y la exencion
+                                                     del piso (falsa por m^3) - pero con
+                                                     la ruta de E.2 (NO expandir, Lema D)
+                                                     esas cotas DEJAN DE EXISTIR: sin
+                                                     expansion no hay E_den. Falta
+                                                     escribirla como tal. m0 >= 2^45
+                                                     DOMINA el n0
   E.2 — la ruta VIEJA         MUERTA (16/08)         expandir en T y sumar |·| tira la
                                                      independencia exacta: la serie CRECE
                                                      con k (HG9: 8× de k=4 a k=5), y la

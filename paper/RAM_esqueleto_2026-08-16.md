@@ -221,10 +221,15 @@ explotables. *Corolario de §3.1.*
 coeficiente a coeficiente. Un puente exacto permite usarla nivel por nivel en la recursión.
 *Probado exacto.*
 
-**§3.6 El núcleo analítico.** Dos pruebas largas irreducibles (una ley de conservación de
-ventana con doble conteo exacto; un ensamble en base sesgada donde la masa se cancela
-algebraicamente) y un tercer paso que, con §1.2–§1.3, **baja de prueba larga a media
-página**. *Probado / Reducción validada.*
+**§3.6 El núcleo analítico.** Una prueba larga irreducible (la ley de conservación de
+ventana, con doble conteo exacto) y dos pasos que **§1.2–§1.3 acortan drásticamente**: el
+ensamble en base sesgada —donde la masa se cancela algebraicamente— y el paso de
+correlación. Los dos se tratan **sin expandir**: el objeto es un cociente del tipo
+`Avg[w*X] / (Avg[w] * Avg[X])` y el Lema D lo mata.
+*Etiquetas: la ley de conservación **Probado exacto**; el paso de correlación **Reducción
+validada**; el ensamble **Reducción** — su identidad está probada y verificada, pero
+⚠ **la ruta de sus cotas cambió el 16/08** (las viejas dependían del lema refutado y de
+una exención falsa) y **la nueva, por §1.2, está escrita sólo en esbozo**.*
 
 **§3.7 La conjunta y `δ*`.** Aquí entra Ramsey off-diagonal, y aquí se agota el margen.
 *Cuenta verificada por cinco vías independientes.*
@@ -289,6 +294,11 @@ BLOQUEA:
   [x] fijar ε₀ en UN lugar y la tabla de notación           ✔ NOTACION_2026-08-16.md
                                                              (ε₀ ∈ [0,0440, 0,068], y las
                                                              4 colisiones de nombre)
+BLOQUEA (agregado en la 3a revision):
+  [ ] escribir la reparacion del ensamble COMO TAL          (hoy vive como comentario
+                                                             sobre el lema refutado)
+  [ ] decidir si el ensamble sigue siendo "prueba larga"    (con §1.2 deja de serlo)
+  [ ] propagar la etiqueta del ensamble a RAM_cierre §2
 NO BLOQUEA:
   [ ] la vara: spread y twin con celdas resueltas           (corriendo)
   [ ] el exponente de la fluctuación de muestreo            (reserva medible)

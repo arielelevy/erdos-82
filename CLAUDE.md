@@ -58,7 +58,8 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   sublático ES el χ² de trazas y el Frobenius de B.2 lo paga; cuantificador de (E2));
   el árbol de (EB-cond) estructurado (tipicidad condicional, sin oblivious); la pata
   compatible consistente (sólo el movimiento-`a` necesita anti-concentración).
-  **Todo el lado probabilístico descansa en UN parámetro de host (`B_spec`).**
+  **Todo el lado PROBABILÍSTICO descansa en UN parámetro de host (`B_spec`)** — ⚠ pero el
+  teorema tiene **DOS** hipótesis de host: la otra, el gap de gemelos, es combinatoria.
 - **El techo `δ*` es EXTERNO y quedó quintuplemente confirmado**: envolvente de Ramsey
   off-diagonal en `λ ∈ [2,3]`, mínimo plano; pedido externo `R(k, 2,56k) ≤ 7,106^k`
   (`delta_star_gamma`). Ni bancos (min-max), ni pivotes+increment (inclusión en GNNW),

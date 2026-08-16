@@ -994,6 +994,8 @@ control S6 (twin, mismo k): 1.9054 (pt 1.905)  =>  margen 0.29 sobre el 0.10 exi
 El criterio estaba **prefijado y era binario**: `Λ_w ≈ (C/k)² ∀w ⟹ Σ^{1/k} → 2` y **(TD)
 muere**; perfil Krawtchouk `⟹ → 1,41` y **cierra**. Lo medido son **1,61–1,69**, planas y
 con pendiente negativa: **el lado Krawtchouk**. ⚠ Etiqueta **Medido, no Probado**.
+⚠ Y donde este README diga que el lado probabilístico "descansa en un solo parámetro":
+eso vale para **esa rama**, no para el teorema, que tiene **dos** hipótesis de host.
 Detalle: `port_sigma_julia_2026-08-13.md` §8.
 
 ⚠ **La alarma de deriva de `ϱ_typ` NO está pendiente**: `TD_leyk` (11/08 18:50, posterior a

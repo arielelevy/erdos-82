@@ -32,8 +32,8 @@ Los dos teoremas, como quedan:
   el piso heredado `0,5193` (GNNW) es **`+0,0031`**, y lo fija la restricción
   `K(q⁺) ≥ ½+δ` con `q⁺ = 0,570` — **el óptimo no es interior**.
 - La cadena (16/08): **4 lemas maestros + 1 prueba larga (S1.1) + 2 hipótesis de host +
-  1 Medido**. Bajó de 6 y de 3 respectivamente; ver  y
-  . `ε₂(F) ≡ Q(F)` sacó del camino crítico H-cola, el
+  1 Medido**. Bajó de 6 y de 3 respectivamente; ver `RAM_simplificacion_v2_2026-08-16.md`
+  y `ensamble_colapsa_2026-08-16.md`. `ε₂(F) ≡ Q(F)` sacó del camino crítico H-cola, el
   colapso-instancia y la hebra (H̄)/B.2 (van a apéndice).
 - **(F-recentrado) COMPLETO** ⟹ `B_spec` lo entrega el corte (F.4) por construcción.
 - El techo `δ*` es **EXTERNO** (envolvente `h(λ)` en `λ ∈ [2,3]`; pedido

@@ -197,8 +197,16 @@ el valor absoluto: si `B` mejora, el piso sube y el excedente es lo que sobreviv
 > con la vara leída como constante, la extrapolación ingenua da un cruce en `k ≈ 9` que
 > no ocurre.*
 
-> **Teorema 2.** `liminf_{n→∞} f(n)/log₂ n ≥ g + Δ`, con **`Δ = 0,0031`**, sin la
-> hipótesis (H1).
+> **Teorema 2.** Sea `𝒞` la clase de grafos cuyo host preprocesado satisface (H2). Entonces
+> `liminf_{n→∞} f_𝒞(n)/log₂ n ≥ g + Δ`, con **`Δ = 0,0031`** y `f_𝒞` el mínimo **sobre `𝒞`**,
+> sin la hipótesis (H1).
+>
+> ⚠ **El cuantificador va adentro, no en la etiqueta.** `f(n)` es un mínimo sobre *todos*
+> los grafos de orden `n`, y §2 ya dijo que hay hosts que violan (H2); enunciar
+> `f(n) ≥ …` "condicional a (H2)" sería condicionar sobre un antecedente que el propio
+> texto declara falso, y el enunciado quedaría vacío. Con `𝒞` explícita el teorema es
+> verdadero y su alcance es visible: **no** es una cota para el problema de Erdős tal como
+> se plantea, sino para la clase.
 >
 > *Etiqueta: **Condicional** a (H2), a la vara, **y a tres ítems abiertos del mecanismo
 > estructural**: la cota exacta de both-sides, la reparación del peel acumulativo, y el
@@ -277,15 +285,41 @@ la recursión.
 
 ### 3.2 El input de host
 
-Todo el lado probabilístico descansa en **un solo parámetro**. Escribiendo `X` para la
-matriz de signos del host, la desigualdad de energía
+Todo el lado **probabilístico** descansa en un solo parámetro — pero el resultado tiene
+**dos** hipótesis de host, y la otra, (H1), es combinatoria y vive en §3.4. La frase "un
+solo parámetro" se refiere a esta rama, no al teorema.
+
+⚠ **Esta subsección se lee después de §3.3, y el orden importa.** La matriz sobre la que
+se enuncia todo es la **re-centrada por pares** que produce el preprocesamiento, `X̃`, no
+la matriz de signos cruda del host. Sobre la cruda el parámetro **no es** `O(1)`: si el
+host tiene densidad `q̄` con `|2q̄−1|` constante, la matriz de signos tiene un spike de
+rango uno y
 
 ```
-Σ_{u≠v} ⟨x_u, x_v⟩²  =  tr(X⁴) − m³  ≤  λ_max(X)²·m²
+B_spec(signos) = Θ((2q̄−1)²·m)   →  ∞
 ```
 
-acota la cantidad total de correlación entre pares de filas por el mayor autovalor.
-Llamamos `B_spec := λ_max²/m`. **Etiqueta: Probado** (Frobenius más
+*(medido: `q̄ = ½` da `3,90 → 3,97` plano en `m = 256..2048`; `q̄ = 0,570` da
+`6,76 → 41,98` contra la predicción `(2q̄−1)²m = 40,1`).* Como la Definición 3.1 admite
+una **ventana de densidad constante**, enunciar (H2) sobre la matriz de signos la haría
+**falsa en casi toda la clase**. El re-centrado por pares es exactamente lo que mata el
+spike —medido, `B` vuelve a `3,98` sobre el mismo host donde la cruda da `5,7`—, y por eso
+es un paso del preprocesamiento y no una comodidad.
+
+Con `X̃` re-centrada, y escribiendo `λ_max := max_i |λ_i|` (el valor absoluto es necesario:
+la cadena usa `Σλ⁴ ≤ λ_max²·Σλ²`), la desigualdad de energía es
+
+```
+Σ_{u≠v} ⟨x̃_u, x̃_v⟩²  =  tr(X̃⁴) − Σ_u ‖x̃_u‖⁴  ≤  λ_max(X̃)²·m²
+```
+
+⚠ **El sustraendo es `Σ_u‖x̃_u‖⁴`, no `m³`.** Sólo coinciden si todas las filas tienen la
+misma norma, que es precisamente lo que el re-centrado destruye: sobre `X̃` las normas
+varían y usar `m³` da un error relativo medido de `2,4 %` — y **ni siquiera sobre la matriz
+de signos vale `m³`**, porque con diagonal nula `‖x_u‖² = m−1` y el sustraendo exacto es
+`m(m−1)²` (el error, `m(m²−(m−1)²) = m(2m−1)`, se verifica al dígito).
+
+Llamamos `B_spec := λ_max(X̃)²/m`. **Etiqueta: Probado** (Frobenius más
 `Σλ⁴ ≤ λ_max²Σλ²`). Su papel es el de un presupuesto: cuántos pares de vértices pueden
 estar fuertemente correlacionados, y cuán fuerte.
 
@@ -395,15 +429,20 @@ es exactamente el objeto que la cota espectral prohíbe.
 
 **(b) Cosechar cancelación de signos en las colas.** Un lema de mismo signo muestra que,
 **en los niveles pares y dentro de su región de validez**, los términos malos entran todos
-con el mismo signo: ahí no hay cancelación que explotar. ⚠ **El régimen es más chico de lo
-que parecía** (cuantificado en el gate, con Krawtchouk exacto en racionales):
-**(i)** en niveles **impares** con sesgo negativo los coeficientes **sí alternan**
-(, , , , con los pares positivos)
-⟹ **ahí sí hay cancelación disponible**, y el enunciado no la excluye;
-**(ii)** la condición de validez  sólo cubre los primeros niveles:
- a ,  a ,  a  — contra los ,  y
- que la curva pide. ⟹ **el lema cubre el tramo bajo, no todos los niveles.**
-Enunciarlo con esas dos restricciones, o probar la positividad en la región verdadera.
+con el mismo signo: ahí no hay cancelación que explotar.
+
+⚠ **Enunciado exacto de lo que está probado, que es menos de lo que se venía escribiendo.**
+La fuente da una sola cosa: para `ℓ` **par**, `sign(r_ℓ(Δ)) = +` en cuanto
+`t^ℓ > 2ℓ²/(m−ℓ)`, verificado exacto (**0/64 negativos** en la zona dominada). De ahí
+**no** se sigue nada sobre niveles impares, ni fuera de esa condición de validez, y el
+repo **no tiene** una tabla de coeficientes por nivel que lo extienda. Un borrador previo
+de este párrafo afirmaba una cuantificación por nivel *"del gate"* que no existe en
+ninguna nota: queda retirada.
+
+⟹ el entierro es **parcial y hay que enunciarlo así**: la cancelación de signos está
+descartada **en los niveles pares y bajo `t^ℓ > 2ℓ²/(m−ℓ)`**. Los niveles impares y el
+régimen fuera de la condición **quedan Abiertos** — no bloquean, porque la cadena no los
+usa, pero tampoco se pueden presentar como enterrados.
 
 **(c) Pivotes iterados con incremento.** El argumento es de **inclusión**: esos
 movimientos ya están dentro de la maquinaria que define la envolvente, de modo que su
@@ -427,32 +466,56 @@ las obstrucciones de arriba dicen dónde **no** buscarlo.
 
 **Cotas superiores.** La construcción de Alon, Krivelevich y Sudakov da grafos con
 `F = O(√n log^{3/4} n)`, y Dyson y McKay la mejoran a `(√(2e)+o(1))·√n` con un modelo de
-probabilidades por vértice. El régimen superior está, entonces, en `n^{1/2+o(1)}`: muy
-lejos del `log n` donde viven las cotas inferiores, y esa distancia es la que hace difícil
-el problema.
+probabilidades por vértice. La prioridad del lado inferior es de **Bollobás**, que probó
+`N_{≥k} ≥ k^{2−o(1)}` y `f(n,1) ≤ c(ε)·n^{1/2+ε}` — AKS lo describen como una mejora leve
+de esa estimación previa, y hay que citarlo así. El régimen superior está, entonces, en
+`n^{1/2+o(1)}`: muy lejos del `log n` donde viven las cotas inferiores.
 
-**Cotas inferiores.** Las que conocemos pasan por `F ≥ hom`: todo clique y todo
-independiente induce un subgrafo regular, así que cualquier mejora de Ramsey diagonal se
-traduce mecánicamente en una mejora de `f`. La cota vigente usa `R(k,k) ≤ 3,7992^{k+o(k)}`
-(Gupta–Ndiaye–Norin–Wei), que da `0,5193·log₂n`. **Nuestro aporte es el excedente sobre
-esa constante, y el mecanismo que lo produce no es Ramsey** — aunque, como discutimos en
-§4, el resultado sigue encajado entre dos cotas de Ramsey.
+**Cotas inferiores.** La ruta habitual pasa por `F ≥ hom`: todo clique y todo independiente
+induce un subgrafo regular, así que cualquier mejora de Ramsey diagonal se traduce
+mecánicamente en una mejora de `f`. ⚠ **Pero no es la única ruta conocida, y una versión
+previa de esta sección afirmaba que sí.** Prömel y Rödl (JCTA 88 (1999) 379–384) prueban
+que `hom(G) ≤ c₁log n` implica que `G` es `c₂(c₁)log n`-**universal**: contiene *todos* los
+grafos de ese orden como inducidos, en particular ciclos, que son regulares no triviales.
+Eso da una cota inferior para `F` en la rama C-Ramsey **sin pasar por `F ≥ hom`**.
+Corresponde acotar `c₂(c₁)` y decir por qué no alcanza `g + Δ`; mientras eso no esté
+hecho, la comparación queda **pendiente**, no resuelta a nuestro favor.
+
+⚠ **Sobre la constante.** El abstract de Gupta–Ndiaye–Norin–Wei enuncia
+`R(k,k) ≤ 3,8^{k+o(k)}`. El valor más fino `3,7992` **no aparece en su paper**: sale de
+nuestra propia lectura de su Lema 11. Con `3,8` el piso es `g = 0,519211`; con `3,7992`,
+`0,519293`. La diferencia, `8,2·10⁻⁵`, es el **2,6 % de nuestro `Δ`**: no cambia el signo
+del resultado, pero la atribución tiene que ser exacta o un referee la marca.
 
 **Grafos aleatorios.** Krivelevich, Sudakov y Wormald muestran que en `G(n,½)` el mayor
-inducido regular tiene tamaño `n^{2/3+o(1)}`. Ese resultado usa independencia de aristas y
-concentración binomial, y **no se transfiere** a grafos pseudoaleatorios: no hay un teorema
-del tipo "jumbled implica `F` grande". Esa ausencia es la que fuerza el camino largo que
-recorremos acá.
+inducido regular tiene tamaño `n^{2/3+o(1)}`, usando independencia de aristas y
+concentración binomial. ⚠ La afirmación de que *"no hay un teorema del tipo jumbled implica
+`F` grande"* es **falsa** por el mismo Prömel–Rödl del párrafo anterior. Lo que sí es cierto
+—y es lo que fuerza nuestro camino— es que ese teorema vive en la rama C-Ramsey y da una
+constante que nadie ha comparado con `g + Δ`.
 
-**Normalización.** El teorema de extracción casi-regular de Alon–Krivelevich–Sudakov es lo
-que nos permite trabajar sobre hosts con grados controlados sin perder generalidad, y es el
-paso (P1) de nuestra Definición 3.1.
+**Normalización.** El teorema de extracción casi-regular de Alon–Krivelevich–Sudakov es el
+paso (P1) de nuestra Definición 3.1. ⚠ **Su constante depende de la densidad**: el enunciado
+(Teorema 1.2) pide `densidad ≥ p` y entrega `0,5(ε/6)^{144ln(1/p)/ε²}·n`; la versión general
+sin densidad (Teorema 1.3) da sólo `n^{ε²/(250ln(1/ε))}`, que es insuficiente para nosotros.
+Por eso (P1) debe ir **después** de la complementación que garantiza densidad `≥ ½`, no
+antes. Y el costo hay que declararlo: con `p = ½` y `ε = 0,14`, `log₂(1/γ) ≈ 2,8·10⁴` —
+**del mismo orden que el `n₀` que §2 atribuye al layer-cake**, o sea que (P1) es un segundo
+generador del umbral y debe figurar como tal.
 
-**Herramientas que no se aplican.** Catalogamos y descartamos con razón explícita más de
-una docena de técnicas estándar sobre este problema —contenedores, pseudoaleatoriedad rala,
-métodos aditivos, entropía, graphons, entre otras—. La razón común es que la construcción
-extremal es **estructuralmente heterogénea** en su perfil de probabilidades, no en sus
-grados, y las técnicas mencionadas piden homogeneidad de un tipo u otro.
+**Trabajo concurrente.** Ramos, Barros Hulak y de Queiroz (arXiv:2604.23882, abril 2026)
+atacan el mismo problema con un formalismo de **clases de traza**. Un trabajo con ese título
+y esa fecha tiene que estar citado en un paper que se llama *"con identidades de traza"*, y
+corresponde decir explícitamente qué se solapa y qué no. Nuestro propio companion
+type-based (arXiv:2608.08169) también va citado.
+
+**Herramientas que no se aplican.** Catalogamos y descartamos con razón explícita más de una
+docena de técnicas estándar (la lista completa, con la razón de cada una, está en el
+apéndice). ⚠ **La razón común que dábamos era falsa**: decíamos que la construcción extremal
+es heterogénea en su perfil de probabilidades *"y no en sus grados"*, y AKS §3.1 usa
+`p_i = 1/4 + i/(2n)`, de modo que **los grados esperados varían por un factor 3**. Dyson y
+McKay describen ambos resultados como *"proved using a heterogeneous random graph"*. La
+razón correcta es más específica y hay que darla técnica por técnica, no en bloque.
 
 
 ---

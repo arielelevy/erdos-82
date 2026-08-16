@@ -125,9 +125,21 @@ Los dos pisos que encontramos:
   sobre la misma identidad: es determinista por `L`, sin stack, sin Markov. Eso es
   precisamente lo que la reparación gana, y atribuirlo al input espectral la debilita.
 
+![Piso CLT](figuras/piso_clt.svg) ![Piso diagonal](figuras/piso_diagonal.svg)
+
+*Figura 2: izquierda, las correlaciones de orden `s` son planas al nivel `m^{−1/2}` en vez
+de decaer como `β^{s/2}` (trazos). Derecha, el término diagonal del χ² es el 100 % del
+valor total, así que ninguna hipótesis sobre pares puede bajarlo.*
+
 > **Regla operativa.** Antes de celebrar una cota apretada: separar la parte diagonal de la
 > off-diagonal y preguntar cuál domina; y comparar la cota propuesta contra el piso de
 > fluctuación del objeto.
+
+![Objeto vs cota](figuras/no_expandir.svg)
+
+*Figura 4: el mismo par de configuraciones, medido de dos maneras. La cota que se obtiene
+expandiendo en la base de caracteres **crece** de `k=4` a `k=5`; el objeto que acota
+**decrece** en el mismo tramo.*
 
 ### 1.5 Transferencia de momentos sin reemplazo (Lema M)
 
@@ -215,7 +227,8 @@ el valor absoluto: si `B` mejora, el piso sube y el excedente es lo que sobreviv
 > recursión visita, `(H2_i)`, porque **no es hereditaria** —verificado: `λ_max` queda casi
 > invariante mientras `m` encoge, así que `B_spec` infla— pero **no necesita serlo**: el
 > corte espectral la re-establece en cada escala sin borrar vértices, y lo que se paga es
-> la absorción del subespacio removido (rank medido `1–14`, `O(log³m)` por el Lema F.1),
+> la absorción del subespacio removido (rank medido `1–14`, `O(log³m)` por el Lema F.1;
+> ver `figuras/h2_escala.svg`),
 > vía una cota de unión sobre las `O(log m)` escalas. *Etiqueta de ese último paso:
 > **Reducción** — falta escribir que la absorción de F.2(2) es uniforme en la escala.*
 >
@@ -264,6 +277,33 @@ el valor absoluto: si `B` mejora, el piso sube y el excedente es lo que sobreviv
 >
 > *Con la lista corregida la etiqueta sigue siendo estrictamente **más débil** que la del
 > Teorema 1, y así debe presentarse — pero por las razones correctas.*
+
+### 2.1 Las etiquetas de un vistazo
+
+Cada pieza con su estado real. **Ninguna afirmación del paper puede llevar etiqueta
+superior a la de su fila.**
+
+| pieza | rol | etiqueta | evidencia / reserva |
+|---|---|---|---|
+| Parseval para trazas (§1.1) | la identidad central | **Probado** | exacto en racionales; `≤ 6·10⁻¹⁴` a `m = 4096` |
+| Lema M — transferencia de momentos (§1.5) | subsume la recurrencia | **Probado** | exacto |
+| Disyunción de coordenadas (§1.3) | separa admisibilidad de desviación | **Probado** | exacto |
+| Ley de conservación (§3.6) | la única prueba larga | **Probado** | doble conteo, sin residuos |
+| Puente `Q(L∪F)` (§3.5) | usa la identidad nivel por nivel | **Probado** | `2·10⁻¹⁵`, 6 configuraciones · ⚠ *falta escribirlo como lema* |
+| Corte espectral ⟹ (H2) (§3.3 i) | entrega la clase | **Probado** | por construcción · ⚠ *cuesta `δ < b₀/4`* |
+| Núcleo analítico (§3.6) | el cociente condicionado | **Reducción validada** | control separa `6–10×` · ⚠ *exponente de `O(m^{−k₁/2})` sin fijar* |
+| `(H2_i)` por escala (§2) | (H2) en cada escala | **Reducción** | re-establecida por el corte · ⚠ *falta uniformidad en la escala* |
+| Estimador de perfil (§3.3 ii) | re-centrado sin oráculo | **Medido** | `75,8 → 3,99`; estimado = oráculo |
+| **La vara** (§3.7) | cancelación en régimen | **Medido** | 5/5, margen certificado `2,8 %`, control discrimina |
+| (H1) gap de gemelos | hipótesis de host | **Hipótesis** | hay hosts que la violan |
+| (H2) clase espectral | hipótesis de host | **Hipótesis** | independiente de (H1) |
+| Anti-gemelos | imbancables por el banco | **Abierto** | arreglo propuesto: gap de un solo lado |
+| `\|B_R − B_B\| ≤ 2g·L_f` (DIC-B3.1) | hipótesis de composición | **Abierto** | margen medido `32×` |
+
+**Cómo leer la tabla.** Las cuatro primeras filas son el aparato y están cerradas; lo que
+sostiene los números del enunciado *por encima* del piso de Ramsey depende de las filas
+**Medido**, **Hipótesis** y **Abierto** — y la más cargada de todas es **la vara**, porque
+es la única *Medido* de la que dependen los dos teoremas a la vez.
 
 **Por qué `liminf` y no un `sup` alcanzado.** El `Δ` sale de optimizar `δ′(δ)`, que es
 **estrictamente creciente** en `δ` sobre `[0, δ*)`: no hay máximo interior. Y `δ*` es a su
@@ -409,6 +449,11 @@ varían y usar `m³` da un error relativo medido de `2,4 %` — y **ni siquiera 
 de signos vale `m³`**, porque con diagonal nula `‖x_u‖² = m−1` y el sustraendo exacto es
 `m(m−1)²` (el error, `m(m²−(m−1)²) = m(2m−1)`, se verifica al dígito).
 
+![El spike de B_spec](figuras/spike_bspec.svg)
+
+*Figura 1: sobre la matriz de signos, `B_spec` sigue la predicción `(2q̄−1)²m` en cuanto la
+densidad se aparta de `½`; la estrella marca el mismo host tras re-centrar por pares.*
+
 Llamamos `B_spec := λ_max(X̃)²/m`. **Etiqueta: Probado** (Frobenius más
 `Σλ⁴ ≤ λ_max²Σλ²`). Su papel es el de un presupuesto: cuántos pares de vértices pueden
 estar fuertemente correlacionados, y cuán fuerte.
@@ -528,13 +573,15 @@ El paso pide que cierta suma de cancelación sobre las celdas quede por debajo d
                 k=3     k=4     k=5     k=6     k=7      criterio S1, vara 1,94739
 gnp            1,625   1,700   1,811   1,655   1,869     5/5 CUMPLE
 spread         1,651   1,724   1,827   1,680   1,880     5/5 CUMPLE
-twin (control) 1,9554  1,9054  1,9351   —       —        ⚠ SUPERA la vara
+twin (control) 1,8575  1,9554  1,9054  1,9351   —        ⚠ SUPERA en k = 4,5,6
 ```
 
 Tres lecturas, y las tres van juntas o el lector concluye lo contrario de lo que muestran:
 
-1. **El control discrimina.** El host adversarial `twin` **supera** la vara mientras los
-   sanos quedan en `1,62–1,88`. El criterio no se cumple por vacuidad.
+1. **El control discrimina.** El host adversarial `twin` **supera** la vara en
+   `k = 4, 5, 6` (`1,9554 / 1,9054 / 1,9351`) mientras los sanos quedan en `1,62–1,88`. El
+   criterio no se cumple por vacuidad. *(En `k = 3` el control da `1,8575` y no la supera;
+   el enunciado tiene que llevar el rango de `k`.)*
 2. **El margen citable es `2,8 %`**, no el `3,6 %` de la estimación puntual: a `k = 7` hay
    dos clases de peso enteras sin resolver, y es la cota superior conservadora (criterio
    S2, resuelta 5/5, valor `1,895`) la que las cubre.
@@ -542,6 +589,12 @@ Tres lecturas, y las tres van juntas o el lector concluye lo contrario de lo que
    cruzaría en `k ≈ 8,6`. Pero la vara **no es constante**: crece más rápido (`+0,055`),
    así que el margen relativo no se cierra. Citar sólo el punto (1) invita a la
    extrapolación equivocada.
+
+![La vara](figuras/vara.svg)
+
+*Figura 3: `Σ^{1/k}` sobre la curva operativa. Las bandas son el intervalo entre la
+estimación puntual (S1) y la cota superior conservadora (S2); la línea de trazos es la
+vara. El control `twin` la cruza; los dos hosts sanos no.*
 
 En el puro está **probado exacto hasta `k = 8`**; sobre la curva operativa la etiqueta es
 **Medido**, y así debe figurar en el enunciado de los dos teoremas.

@@ -109,11 +109,14 @@ faltantes. `Σ^{1/k}` sobre la curva operativa, en tres familias de host:
                 k=3     k=4     k=5     k=6     k=7      vara S1 = 1,94739
 gnp            1,625   1,700   1,811   1,655   1,869     5/5 CUMPLE
 spread         1,651   1,724   1,827   1,680   1,880     5/5 CUMPLE
-twin (control) 1,9554  1,9054  1,9351   —       —        ⚠ SUPERA la vara
+twin (control) 1,8575  1,9554  1,9054  1,9351   —        ⚠ SUPERA en k = 4,5,6
 ```
 
-**El control supera la vara** (`1,9554 > 1,94739`) mientras los sanos quedan en `1,62–1,88`:
-el estadístico **discrimina**, no cumple por vacuidad. Ése es el punto del `twin`.
+**El control supera la vara en `k = 4, 5, 6`** (`1,9554 / 1,9054 / 1,9351` contra
+`1,94739`) mientras los sanos quedan en `1,62–1,88`: el estadístico **discrimina**, no
+cumple por vacuidad. Ése es el punto del `twin`. ⚠ En `k = 3` da `1,8575` y **no** la
+supera — decir "el control supera la vara" sin el rango de `k` es más de lo que el dato
+sostiene.
 
 **El margen, con la distinción que importa:**
 

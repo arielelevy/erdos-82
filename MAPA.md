@@ -86,6 +86,15 @@ Los dos teoremas, como quedan:
 > escala a costo cero bits. `(H2_i)` queda como **Reducción**, con la absorción del
 > subespacio removido (rank medido `1–14`) vía cota de unión sobre `O(log m)` escalas.
 
+> **★ LOS 32 DEL GATE 3, CERRADOS (16/08, noche).** Siete bloqueantes, cuatro sobre
+> trabajo ajeno, quince de texto, cuatro degradados y dos consolidados. Lo que cambió
+> enunciados: (H2) va sobre la matriz **re-centrada** con sustraendo `Σ‖x‖⁴`; T2 sobre la
+> clase `𝒞`; `b₀ = 0,20` bautizado y separado del `ε₀` de gemelos; `(H2_i)` por escala como
+> Reducción; (P2)=AKS declarado como **segundo generador del `n₀`**; y Prömel–Rödl
+> **enterrado con prueba** (`c₂ ≤ c₁`, sin depender de la constante). **Aritmética
+> reverificada de punta a punta**: los 13 números del esqueleto recalculados desde las
+> constantes, todos OK. Disposición: `paper/GATE3_2026-08-16.md`.
+
 **Lo siguiente, en orden:**
 
 1. **Pasar el esqueleto a LaTeX** (`paper/RAM_esqueleto_2026-08-16.md` está completo en

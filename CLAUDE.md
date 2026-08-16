@@ -49,7 +49,8 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   las demostraciones de los 2 lemas centrales y las referencias— → gate final.
   Validaciones empaquetadas con sus logs: **`paper/validaciones/`**; gate 3 y su
   disposición en **`paper/GATE3_2026-08-16.md`**.
-  ⚠ **`b₀ = 0,20` (exponente de clase espectral) NO es el `ε₀` de gemelos** — compartían
+  **Gate 3 (32 hallazgos) CERRADO el 16/08** — aritmética del esqueleto reverificada
+  entera. ⚠ **`b₀ = 0,20` (exponente de clase espectral) NO es el `ε₀` de gemelos** — compartían
   símbolo hasta el 16/08 y confundirlos mata los dos teoremas (`b0_y_H2_escala`).
 - **La cadena, auditada entera (pase en limpio 14–15/08)**: (SMOOTH) cerrado (S1/S2
   exactos; BK-K y BK-W probados como lemas; ensamble en base sesgada con la masa

@@ -1,5 +1,33 @@
 # La vara como problema de **conteo**: reformulación por Parseval, y el enunciado queda en `N_w ≥ 1,21^{k−w}`
 
+> ⚠⚠ **§2 REFUTADA el mismo día, por cómputo** (`codigo/vara_conteo_refuta.py`). La lectura
+> `Λ_w ≈ 1/N_w` —de la que sale el enunciado `N_w ≥ 1,21^{k−w}`— **es falsa**: el número
+> real de cores admisibles es astronómicamente mayor que `1/Λ` y **la brecha crece con
+> `k`**:
+>
+> ```
+>  k   N real (cores admisibles)   1/Λ implicado   N·Λ
+>  3                    8,60e+01            74,0   1,16
+>  4                    4,66e+02           241,3   1,93
+>  5                    2,30e+04            81,0   2,84e+02
+>  6                    5,42e+05            62,0   8,75e+03
+> ```
+>
+> Si los `Π(F)` se dispersaran, `N·Λ ≈ 1`. Da hasta `10⁴` y creciendo ⟹ **se solapan
+> masivamente**: el número EFECTIVO de contribuciones independientes es de decenas, no de
+> centenas de miles. **El conteo es sobradamente suficiente y aun así `Λ` no baja**, así que
+> "basta contar cores" no prueba nada. Y esto explica la anomalía de `w = 0` que la §4
+> marcaba: no era una excepción de `w=0`, era el modelo `1/N` fallando en todos lados.
+>
+> **Lo que SÍ queda en pie**: la identidad de Parseval de la §1 (`Λ_w` = colisión del
+> perfil) es exacta y sigue siendo la reformulación correcta. El objetivo es acotar la
+> colisión `Σ_π f_{J₀}(π)²`, y eso **exige la estructura real de los `Π(F)`** — el
+> solapamiento ES el objeto, no un detalle.
+>
+> *(Salvedad del cómputo: uso `Λ ≈ ratio²` con el `ratio` de `τ=0`, que es aproximado;
+> pero la brecha es de 3–4 órdenes de magnitud, muy por encima de esa imprecisión.)*
+
+
 **2026-08-16 (noche).** Ruta de prueba propuesta para lo único que quedaba abierto de la
 vara. Etiqueta: **reformulación (álgebra)** + **verificada contra el perfil medido**.
 Script: `codigo/vara_ruta_conteo.py`. Estado global: `estado_2026-08-09.md`.

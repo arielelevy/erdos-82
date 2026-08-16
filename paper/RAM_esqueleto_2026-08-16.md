@@ -100,8 +100,9 @@ espectral. La dependencia en el tamaño del patrón pasa de **exponencial a poli
 ### 1.4 Los pisos de fluctuación (la lección negativa más útil)
 
 **Cuatro veces** en este trabajo una cota resultó **insatisfacible por estar debajo de un
-piso de fluctuación** — y la cuarta estaba escrita *dentro del lema cuyo propósito era
-reparar la tercera*. Las cuatro, con nombre:
+piso de fluctuación** — y **la tercera estaba escrita *dentro del lema cuyo propósito era
+reparar la segunda***. Las cuatro, con nombre (⚠ el emparejamiento importa y una versión
+previa lo tenía corrido un lugar, contradiciendo a su propia lista):
 
 1. una hipótesis por-instancia sobre correlaciones de orden `s`, que suponía decaimiento
    `β^{s/2}` donde el **piso CLT es plano en el orden**;
@@ -115,9 +116,14 @@ Los dos pisos que encontramos:
 
 - **piso CLT**: las correlaciones centradas de orden `s` no decaen como `β^{s/2}`; son
   **planas** en el orden, al nivel `m^{−1/2}`. Verificado en cuatro escalas.
-- **piso diagonal**: el χ² de trazas tiene un piso `2^{ℓ}/n` que viene de los términos
-  `u = u′` y que ninguna hipótesis sobre **pares** puede tocar — medido, es el **100 %**
-  del valor.
+- **piso diagonal**: el χ² de trazas tiene un piso **exactamente `(2^ℓ−1)/n`** que viene
+  de los términos `u = u′` y que ninguna hipótesis sobre **pares** puede tocar — medido, es
+  el **100 %** del valor. ⚠ Dos precisiones que la reparación necesita: el piso **no es
+  constante en `L`** —fluctúa, y la fluctuación escala con la asimetría de densidad: medida
+  a `m = 2048`, la desviación pasa de `4·10⁻⁵` en `q̄ = ½` a `1,4·10⁻³` en `q̄ = 0,544`,
+  un factor `30×`—, y **su control no viene del input espectral** sino de Cauchy–Schwarz
+  sobre la misma identidad: es determinista por `L`, sin stack, sin Markov. Eso es
+  precisamente lo que la reparación gana, y atribuirlo al input espectral la debilita.
 
 > **Regla operativa.** Antes de celebrar una cota apretada: separar la parte diagonal de la
 > off-diagonal y preguntar cuál domina; y comparar la cota propuesta contra el piso de
@@ -169,7 +175,12 @@ Sea `g := 1/log₂ B` la constante que da el piso de Ramsey vigente, con
 Enunciamos los resultados **en términos de `g`**, porque el aporte es el excedente y no
 el valor absoluto: si `B` mejora, el piso sube y el excedente es lo que sobrevive.
 
-> **Teorema 1.** Sea `δ < δ* = 0,0356`. Existe `n₀(δ)` tal que todo grafo `G` de orden
+> **Teorema 1.** Sea `δ < δ* = 0,0356`. ⚠ *(El rango con contenido es más chico que el
+> nominal: para `δ ≤ g − ½ = 0,01929` la conclusión `(½+δ)log₂n` **no supera el piso
+> incondicional** `g·log₂n`, así que el intervalo útil es `(0,01929, 0,0356)`, de ancho
+> `0,0163` — menos de la mitad de `(0, δ*)`. Y en `δ = 0` la hipótesis (H1) es vacía:
+> `ε₀(0) = 0` la vuelve `⟨z_u,z_u′⟩/n ≤ 1`, que vale siempre por Cauchy–Schwarz.)*
+> Existe `n₀(δ)` tal que todo grafo `G` de orden
 > `n ≥ n₀(δ)` **cuyo host tras el preprocesamiento (Definición 3.1 —
 > cuatro pasos: normalización de grados, WLOG de densidad, ventana, re-centrado por
 > pares) satisface las hipótesis de host (H1) y (H2)** cumple `F(G) ≥ (½+δ)·log₂ n`.
@@ -233,6 +244,12 @@ vez un supremo sobre el parámetro `γ` del layer-cake, tampoco alcanzado. **Dob
 no alcanzado** ⟹ el enunciado correcto es un `liminf`, y para cada `δ` fijo hay un `n₀(δ)`
 que **no es uniforme en `δ`**.
 
+**Qué NO responde.** Dyson y McKay plantean dos preguntas: **Q1**, si `f(n)/log n → ∞`,
+y **Q2**, si `f(n) − t(n) → ∞`, donde `t(n) = max{k : n ≥ R(k,k)}` se define con el
+`R(k,k)` **verdadero**. El Teorema 2 mejora la constante frente al mejor *upper bound*
+conocido para `R(k,k)`, no frente a `R(k,k)` mismo; **no toca Q2**, y no debe presentarse
+como un avance hacia ella. Sobre Q1 tampoco: mover una constante no cambia el orden.
+
 **Cómo se relaciona con el Teorema 1.** El Teorema 1 pide (H1); el Teorema 2 no. La
 diferencia la hace el mecanismo estructural, que **se dispara exactamente cuando (H1)
 falla**: si el host la cumple, corre el Teorema 1; si no, el par que la viola se explota
@@ -245,16 +262,40 @@ una línea (`δ′(δ) = g − ½` exactamente ahí, y por debajo la fracción b
 dominio del modelo). ⚠ *En versiones previas circuló un umbral `0,0273` sin derivación;
 no lo usamos.*
 
-> **Observación (sobre cómo leer el número).** `g + Δ = 0,5224` con el `B` vigente. No
-> corresponde presentarlo como "`0,5224` contra `0,5193`" sin decir que **el excedente es
-> `Δ = 0,0031` y que el mecanismo se anula si `B` baja ~4 %**. Escrito como `g + Δ`, el
-> enunciado sobrevive a que mejore Ramsey; escrito como `0,5224`, no.
+> **Observación (sobre cómo leer el número).** `g + Δ = 0,5224` con el `B` vigente, y hay
+> tres maneras de presentarlo mal.
+>
+> **(i) El excedente es `Δ = 0,0031`**, no la diferencia contra el techo. Comparar `δ*`
+> con `δ′` escritos como `0,0356` contra `0,0031` sugiere un factor `11,5×` que no existe:
+> ambos se miden **sobre el piso**, y ahí es `½+δ*−g = 0,01631` contra `Δ = 0,0031`, o sea
+> **`5,26×`** (equivalentemente `δ*/δ′ = 1,59×`). Es la comparación que §4(d) hace bien y
+> que §2 hacía mal.
+>
+> **(ii) La ventana de supervivencia de T2 es chica y hay que decirla.** Si Ramsey diagonal
+> mejora, `g` sube y nuestro enunciado sube con él —esa es la ventaja de escribirlo como
+> `g + Δ`—, pero **deja de aportar** en cuanto `g` sola alcance `0,5224`, es decir cuando
+> `B ≤ 2^{1/0,5224} = 3,7692`: una mejora de **`0,79 %`** sobre el `3,7992` vigente.
+> El último salto histórico (CGMS → GNNW) fue de **`4,8 %`**, seis veces más grande.
+> ⚠ El `8,2 %` que circulaba es la ventana de **T1** (que descansa en `δ*`), no la de T2.
+>
+> **(iii) Escrito como `0,5224` a secas, el enunciado no sobrevive** a que mejore Ramsey;
+> escrito como `g + Δ`, sí — con la reserva de (ii).
 
-> ⚠ **El `n₀` es astronómico, y más de lo que declaramos antes.** No lo domina el ensamble
-> (`2^45`) como decía una versión previa de este esqueleto: lo domina el layer-cake, vía
-> `log₂ n₀ ≳ (w₃/δ)·log log n`. Con los `(γ, δ*, w₃)` de la fuente,
-> **`log₂ n₀` va de `2,5·10⁴` a `3,1·10⁶`** según `γ` — o sea `n₀` del orden de
-> `2^{10⁴}`–`2^{10⁶}`. Hay que declararlo así.
+> ⚠ **El `n₀` es astronómico, y tiene DOS generadores independientes.** No lo domina el
+> ensamble (`2^45`) como decía una versión previa de este esqueleto. Los dos que sí pesan,
+> y que hay que declarar juntos porque son del mismo orden:
+>
+> ```
+> layer-cake     log₂n₀ ≳ (w₃/δ)·log log n            2,5·10⁴  a  3,1·10⁶   según γ
+> (P2) = AKS     log₂n₀ ≳ log₂(1/γ(ε,½))              1,2·10⁴  a  5,9·10⁴   según ε
+>                = 144·ln2/ε² · log₂(6/ε)             (ε = 0,20 / 0,14 / 0,10)
+> ```
+>
+> ⟹ `log₂ n₀ ≳ max` de los dos, o sea `n₀` del orden de `2^{10⁴}`–`2^{10⁶}`. **El segundo
+> no figuraba**: la extracción casi-regular de AKS entrega `γ` constante, pero su constante
+> es `γ(ε,p) = ½(ε/6)^{144ln(1/p)/ε²}`, que a `ε = 0,14` y `p = ½` ya cuesta `2,8·10⁴`
+> bits — del mismo orden que el layer-cake. Y la elección de `ε` **no es libre**: mueve el
+> umbral por un factor `4,8×` entre `0,20` y `0,10`.
 
 ---
 
@@ -338,6 +379,11 @@ estar fuertemente correlacionados, y cuán fuerte.
 
 ### 3.3 Preparación del host
 
+*(Etiqueta: **Probado** para (P1)–(P3) —son extracción, complementación y una dicotomía de
+conteo—; **Medido** para (P4), el re-centrado por pares, cuyo efecto sobre la energía está
+verificado en los regímenes que se reportan pero no tiene teorema que lo garantice
+siempre. Es la razón por la que (H2) figura como hipótesis y no como consecuencia.)*
+
 El aparato no corre sobre un grafo arbitrario sino sobre su **host preprocesado**
 (Definición 3.1), que se obtiene en cuatro pasos: normalización de grados —una sola vez,
 con costo constante absorbido en el `o(log n)`—; complementación si hace falta para tener
@@ -400,18 +446,64 @@ El resto del núcleo, que en versiones anteriores eran dos pruebas largas más, 
 un solo paso gracias a §1.2–§1.3. El objeto es siempre el mismo cociente: **el promedio de
 una desviación condicionado a que la configuración sea admisible, contra el promedio sin
 condicionar**. La admisibilidad lee las aristas internas de la configuración; la desviación
-lee las externas. Son familias disjuntas, así que en un modelo producto el cociente es
-exactamente 1, y en un host fijo la diferencia es una correlación entre dos bloques
-disjuntos —de orden acotado por el tamaño de la configuración, no por el número de
-coordenadas— que el input de §3.2 controla. **Etiqueta: Reducción validada**; el control
+lee las externas. Son familias disjuntas, así que **bajo la esperanza sobre el modelo** el
+cociente es exactamente 1.
+
+⚠ **La exactitud es sobre `E[·]`, no sobre el promedio en un host fijo**, y la diferencia
+es medible: en `gnp` —que es host producto— el error relativo del acople da
+`0,095 / 0,043 / 0,0022 / 0,0047`, no `0`. Lo que hay en un host fijo es una correlación
+entre dos bloques disjuntos, de orden acotado por el tamaño de la configuración y no por el
+número de coordenadas, que el input de §3.2 controla; **el paso de `E[·]` a `Avg` es parte
+de lo que hay que escribir**, no una identidad heredada.
+
+⚠ **Y queda un término con reserva declarada.** El enunciado carga un `O(m^{−k₁/2})` cuyo
+exponente **no está fijado**: la pendiente cruda medida es `−5,4` contra el `−1,5` que la
+forma nominal predice. Es el único ítem del núcleo con reserva abierta y no se puede
+omitir del enunciado. **Etiqueta: Reducción validada** módulo esos dos puntos; el control
 adversarial separa por `6–10×`.
 
-### 3.7 Dónde se agota el margen
+### 3.7 La vara de cancelación — la única pieza *Medido* de la cadena
+
+⚠ **Va acá, en el cuerpo, y no en una etiqueta al pie.** Un borrador previo de §3 no la
+mencionaba en ninguna parte, y es el único ingrediente **no probado** del que dependen los
+dos teoremas: un lector que sólo lea §3 se llevaría la impresión de que todo el aparato
+está cerrado.
+
+El paso pide que cierta suma de cancelación sobre las celdas quede por debajo de una vara,
+`Σ^{1/k} ≤ 1,947`. Lo que hay:
+
+```
+                k=3     k=4     k=5     k=6     k=7      criterio S1, vara 1,94739
+gnp            1,625   1,700   1,811   1,655   1,869     5/5 CUMPLE
+spread         1,651   1,724   1,827   1,680   1,880     5/5 CUMPLE
+twin (control) 1,9554  1,9054  1,9351   —       —        ⚠ SUPERA la vara
+```
+
+Tres lecturas, y las tres van juntas o el lector concluye lo contrario de lo que muestran:
+
+1. **El control discrimina.** El host adversarial `twin` **supera** la vara mientras los
+   sanos quedan en `1,62–1,88`. El criterio no se cumple por vacuidad.
+2. **El margen citable es `2,8 %`**, no el `3,6 %` de la estimación puntual: a `k = 7` hay
+   dos clases de peso enteras sin resolver, y es la cota superior conservadora (criterio
+   S2, resuelta 5/5, valor `1,895`) la que las cubre.
+3. **`Σ^{1/k}` crece con `k`** (pendiente `+0,044`), y contra una vara *constante* la
+   cruzaría en `k ≈ 8,6`. Pero la vara **no es constante**: crece más rápido (`+0,055`),
+   así que el margen relativo no se cierra. Citar sólo el punto (1) invita a la
+   extrapolación equivocada.
+
+En el puro está **probado exacto hasta `k = 8`**; sobre la curva operativa la etiqueta es
+**Medido**, y así debe figurar en el enunciado de los dos teoremas.
+
+### 3.8 Dónde se agota el margen
 
 La última pieza combina el conteo con la rama estructural, y es donde entra Ramsey
 off-diagonal. El resultado es el `δ*` de los teoremas, y no es una cota puntual sino una
 **envolvente** sobre una banda de razones entre los dos índices de Ramsey. **Etiqueta:
 cuenta verificada por cinco vías independientes**, con grillas que no mueven el valor.
+
+⚠ **El layer-cake va en el cuerpo, no en el apéndice.** `δ*` se calcula con su parámetro
+`γ`, y es además uno de los dos generadores del `n₀` (§2). Mandarlo entero al apéndice deja
+el número principal sin su derivación.
 
 ---
 
@@ -427,11 +519,22 @@ mejorar `h(λ)` un `2,6 %` **en toda la banda**. Esto **endurece** el cierre res
 lectura ingenua "el resultado cuelga de una cota de Ramsey".
 
 **Y el progreso en Ramsey diagonal juega en contra.** El piso heredado y nuestro techo
-salen de la misma función y se mueven en direcciones opuestas: medimos que **el piso sube
-`1,7×` más rápido que `δ*`**. La ventana de supervivencia frente a mejoras en la constante
-diagonal es de **`8,2 %`**; el último salto histórico (CGMS → GNNW) fue de `4,8 %`.
+salen de la misma función. ⚠ **No se mueven en direcciones opuestas** —una versión previa
+decía eso y se contradice con la medición—: **las dos pendientes son positivas**
+(`d(vara)/dη ≈ 0,0202–0,0212`, creciente; `d(δ*)/dη = 0,0121`, constante). Lo que pasa es
+que **el piso sube `1,7×` más rápido que el techo**: es una carrera que se pierde despacio,
+no una divergencia. La ventana de supervivencia de **T1** frente a mejoras en la constante
+diagonal es de `8,2 %`; la de **T2** es de `0,79 %` (§2, Observación (ii)); y el último
+salto histórico (CGMS → GNNW) fue de `4,8 %` — **más grande que las dos**.
 
-**(a) Incremento de densidad y regularidad débil.** Hay un adversario explícito
+**(a) Incremento de densidad.** ⚠ *Una versión previa titulaba este entierro
+"…y regularidad débil". Es un error y hay que quitarlo por dos razones: la fuente enumera
+exactamente cuatro herramientas capeadas por este adversario —DRC, incremento de densidad,
+K–S–T y clustering Hamming— y **regularidad débil no está entre ellas**; y además
+**nosotros usamos Frieze–Kannan** del lado positivo, con presupuesto propio
+(`γ_FK < 7,6·10⁻³`). No se puede enterrar una herramienta que la cadena emplea.*
+
+Hay un adversario explícito
 —partición en `m^C` clases, cada una alineada a un patrón propio, con el desacuerdo
 colocado adversarialmente— sobre el que **ningún mecanismo de extracción de un patrón
 supera `m^{1−C}`**. ⚠ **Alcance exacto**: esto vale **en general**, no dentro de nuestra
@@ -463,8 +566,11 @@ techo es esa misma envolvente. ⚠ **Es el más débil de los cuatro**: descansa
 lectura de la prueba de referencia, no en un cálculo propio. Enunciarlo como lo que es —
 una razón para no invertir ahí, no un teorema.
 
-**(d) Quitar la hipótesis de host por la vía estructural.** ⚠ **No es un entierro**: la
-vía **funciona** — es la que produce el Teorema 2 — pero **no conserva `δ`**. El
+**(d) Quitar *una* de las hipótesis de host por la vía estructural.** ⚠ **No es un
+entierro**, y el título tiene que decir *una*: la vía elimina **(H1)**, el gap de gemelos,
+y es la que produce el Teorema 2 — pero **(H2) sigue en pie en los dos teoremas**, y §2 lo
+dice explícitamente. Con esa corrección: la vía **funciona para (H1)** pero **no conserva
+`δ`**. El
 intercambio cuesta, y lo que queda tras pagarlo es `δ′ = 0,0224` contra `δ* = 0,0356`.
 Es decir: *no se puede eliminar la hipótesis conservando la constante*, y esa es la razón
 por la que los dos teoremas tienen valores distintos.
@@ -491,8 +597,23 @@ previa de esta sección afirmaba que sí.** Prömel y Rödl (JCTA 88 (1999) 379�
 que `hom(G) ≤ c₁log n` implica que `G` es `c₂(c₁)log n`-**universal**: contiene *todos* los
 grafos de ese orden como inducidos, en particular ciclos, que son regulares no triviales.
 Eso da una cota inferior para `F` en la rama C-Ramsey **sin pasar por `F ≥ hom`**.
-Corresponde acotar `c₂(c₁)` y decir por qué no alcanza `g + Δ`; mientras eso no esté
-hecho, la comparación queda **pendiente**, no resuelta a nuestro favor.
+
+**Cuánto puede dar esa ruta: nunca más que su propio umbral de activación.** No hace falta
+conocer `c₂(c₁)` para acotarla, y el argumento es de dos renglones. Ser
+`c₂log n`-universal significa contener **todo** grafo de orden `N = c₂log n` como inducido,
+y el grafo completo `K_N` es uno de ellos; luego `ω(G) ≥ N` y por lo tanto
+`hom(G) ≥ c₂log n`. Junto con la hipótesis de la rama, `hom(G) ≤ c₁log n`, queda
+
+```
+c₂(c₁) ≤ c₁     para todo c₁, sin excepción
+```
+
+⟹ la ruta certifica `F ≥ c₂log n`, y `c₂log n ≤ c₁log n` es **exactamente el umbral que
+define la rama**. Aplicada con `c₁ = g + Δ`, no puede producir nada por encima de `g + Δ`.
+Para mejorar haría falta la **igualdad** `c₂(c₁) = c₁`, que por el mismo argumento exige
+que `G` sea universal precisamente al tamaño de su propio número de homogeneidad — y la
+constante de Prömel–Rödl está muy por debajo. **Etiqueta: entierro con prueba**, y la
+prueba no depende de ninguna constante de la literatura.
 
 ⚠ **Sobre la constante.** El abstract de Gupta–Ndiaye–Norin–Wei enuncia
 `R(k,k) ≤ 3,8^{k+o(k)}`. El valor más fino `3,7992` **no aparece en su paper**: sale de
@@ -563,8 +684,9 @@ NO BLOQUEA:
                                                              escribe "celdas resueltas"
                                                              salvo k<=4.
   [ ] el exponente de la fluctuación de muestreo            (reserva medible)
-  [x] el n₀                                                 ✔ CORREGIDO — lo domina el
-                                                             layer-cake (log₂n₀ ~ 10⁴–10⁶),
+  [x] el n₀                                                 ✔ CORREGIDO — DOS generadores
+                                                             del mismo orden: layer-cake y
+                                                             (P2)=AKS (log₂n₀ ~ 10⁴–10⁶),
                                                              NO el ensamble (2^45 era falso)
 FALTA ESCRIBIR (lo grueso ya está; queda pasar a LaTeX):
   [x] §3 técnica en prosa                                   ✔ HECHO

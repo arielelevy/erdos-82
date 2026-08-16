@@ -11,11 +11,26 @@ Estado global: `estado_2026-08-09.md`.
 > **Definición.** Dado `G` de orden `n`, el **host preprocesado** `H = H(G)` es el
 > resultado de aplicar, en este orden:
 >
-> **(P1) Normalización de grados** (Alon–Krivelevich–Sudakov). Se extrae un inducido
-> `(1+ε)`-casi-regular de tamaño `γ·n` con `γ = γ(ε)` constante. **Costo**: `log₂(1/γ)`
-> bits, una sola vez — absorbido en el `o(log n)` del enunciado.
-> **(P2) WLOG de densidad** (Lema COMP). Como `F(G) = F(Ḡ)`, se toma el complemento si
+> **(P1) WLOG de densidad** (Lema COMP). Como `F(G) = F(Ḡ)`, se toma el complemento si
 > hace falta para tener `q̄ ≥ ½`; el rango operativo queda `q̄ ∈ [½, 0,544]`.
+> **(P2) Normalización de grados** (Alon–Krivelevich–Sudakov). Se extrae un inducido
+> `(1+ε)`-casi-regular de tamaño `γ·n`. ⚠ **`γ = γ(ε, p)` depende de la densidad, no sólo
+> de `ε`** — por eso este paso va **después** de (P1) y no antes, que es como estaba
+> escrito hasta el 16/08. El Teorema 1.2 de AKS pide `densidad ≥ p` y entrega
+> `γ = ½(ε/6)^{144ln(1/p)/ε²}`; la versión general sin densidad (su Teorema 1.3) da sólo
+> `n^{ε²/(250ln(1/ε))}`, **insuficiente para nosotros**. Con `p = ½` garantizado por (P1):
+>
+> ```
+>  ε      exponente 144ln2/ε²      log₂(1/γ) = costo en bits
+> 0,20         2 495                1,23·10⁴
+> 0,14         5 093                2,76·10⁴
+> 0,10         9 981                5,90·10⁴
+> ```
+>
+> **Costo**: `log₂(1/γ)` bits, una sola vez — absorbido en el `o(log n)` **asintóticamente**,
+> pero ⚠ **es un segundo generador del `n₀`**, del mismo orden que el layer-cake
+> (`log₂n₀ ~ 2,5·10⁴`), y hay que declararlo como tal: el umbral del enunciado es
+> `log₂n₀ ≳ max(layer-cake, log₂(1/γ))`, no sólo el layer-cake.
 > **(P3) Ventana de grados.** Se mantiene `deg(v)/m ∈ [q⁻, q⁺]` para todo `v` por la
 > dicotomía barata: si una fracción `≥ 1/log²m` cae fuera, la rama estructural cierra la
 > escala; si no, se borran (costo `O(1/log²m)`, acumulativo con corte).
@@ -62,8 +77,9 @@ circular).
 
 ## Lo que falta
 
-- Fijar los valores de `ε` en (P1) y de `[q⁻,q⁺]` en (P3) de forma consistente con la
+- Fijar el valor de `ε` en (P2) y el de `[q⁻,q⁺]` en (P3) de forma consistente con la
   tabla de notación (hoy la ventana de bancado y la operativa son distintas **a
-  propósito**, y eso hay que decirlo en la definición).
+  propósito**, y eso hay que decirlo en la definición). ⚠ La elección de `ε` **no es
+  gratis**: mueve `log₂n₀` por un factor `4,8×` entre `ε = 0,20` y `ε = 0,10`.
 - Verificar que `(P3)` y `(P4)` conmutan, o fijar el orden como parte de la definición
   (hoy está escrito el orden, sin justificarlo).

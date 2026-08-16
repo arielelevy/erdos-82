@@ -184,21 +184,42 @@ Cuatro correcciones, las cuatro con evidencia:
 
 ---
 
-## BLOQUE 4 — Los números de T2 (rehacer, y el enunciado honesto)
+## BLOQUE 4 — Los números de T2 (REHECHOS y verificados: `codigo/dicb_balance_corregido.py`)
 
-- [ ] **4.1 Optimizar la ventana de bancado**: es un **parámetro libre no optimizado**. El
-      óptimo es **`q⁺ ≈ 0,567`**, no `0,60`; `[0,40, 0,60]` deja **~0,0025 de piso sobre la
-      mesa**. La banda factible es `q⁺ ∈ [0,568, 0,609]` ⟹ **"para T2 alcanza `q⁺ = 0,56`"
-      es FALSO** (borrar ese paréntesis de DB1).
-- [ ] **4.2 Recalcular DB3** con 4.1 + la cota exacta de 1.4 + el `ε₀` de 1.5.
+> **★ Los números ya están rehechos** con las tres correcciones (identidad exacta de
+> DIC-B4 + `dis` con `z` normalizado + `ε₀ = 0,0440`). Resultado:
+>
+> ```
+> ventana PUBLICADA [0,40, 0,60]:  both = 0,2824  ⟹  piso = 0,52013   (ε₀ = 0,0842: 0,51943)
+>                                  ⟹ T2 = 0,521 es INALCANZABLE ahí, para todo δ ≤ δ*
+> ventana ÓPTIMA   q⁺ = 0,570:     both = 0,3411  ⟹  piso = 0,52238   margen +0,00309
+> ```
+>
+> **⚠ HALLAZGO AL VERIFICAR (corrige a la síntesis del gate)**: el piso **crece
+> monótonamente al angostar** la ventana (`r → 1 ⟹ dis → 2ε₀ ⟹ both` máximo ⟹ bancado
+> barato), o sea **el óptimo NO es interior**: lo fija la **restricción de la rama (a) de
+> DIC-B5**, que necesita `K(q⁺) ≥ ½+δ`. Luego
+> **`q⁺_óptimo = min{q⁺ : K(q⁺) ≥ ½+δ}` = 0,570** (`K = 0,5371`). La síntesis propuso
+> `0,565`, que **no cumple** la restricción (`K = 0,5348 < 0,5356`) — su `0,52255` es
+> inalcanzable por 2 milésimas de `q⁺`. **El número correcto es `0,5224`.**
+
+- [x] **4.1 Optimizar la ventana** — HECHO: `q⁺ = 0,570`, con la razón estructural
+      (la restricción es `K(q⁺) ≥ ½+δ`, no un óptimo interior). Borrar de DB1 el
+      paréntesis "para T2 alcanza `q⁺ = 0,56`": **es falso** (`K(0,56) = 0,5325`).
+- [x] **4.2 Recalcular DB3** — HECHO (arriba). ⟹ **el enunciado de T2 pasa a `0,5224`**.
+- [ ] **4.2bis El peel sin reparar mata T2**: con el overhead medido por el gate
+      (0,13–0,46 bits/**escala** = 0,065–0,23 por vértice) el piso va de `0,52130` a
+      **tasa negativa** ⟹ **T2 muere en el peor caso**. La reparación de DIC-B5(b)
+      (1.4) **es obligatoria**, no cosmética.
 - [ ] **4.3 La nota de re-entrada deja de ser cualitativa**: tiene un número que cumplir,
       **0,0287 bits de overhead por escala**. Adoptar 4.1 y 1.4 **antes** de escribirla — es
       lo que la vuelve holgada.
-- [ ] **4.4 El enunciado honesto de T2** (tres correcciones que un revisor mira primero):
+- [ ] **4.4 El enunciado honesto de T2** (cuatro correcciones que un revisor mira primero):
       - **`T2 = 0,521` sale de una fila que NO llega**: con la contabilidad `t = 0,10` que
-        el propio doc llama "EL ENUNCIADO", `0,521` es **inalcanzable**. Citar la ruta DB3.
+        el propio doc llama "EL ENUNCIADO", da `0,520946 < 0,521`; y con la ventana
+        publicada el techo es `0,52013`. Citar la ruta DB3 **corregida**.
       - Enunciar como *"para todo `δ < δ*`, `f(n) ≥ (½ + δ′(δ))log₂n` con
-        `sup δ′ = 0,0212`"*, no `"f(n) ≥ 0,521 log₂n"` a secas.
+        **`sup δ′ = 0,0224`**"* (ventana `q⁺ = 0,570`), no `"f(n) ≥ 0,521 log₂n"` a secas.
       - **El margen real sobre el piso de Ramsey es `+0,0019`**, y el mecanismo **se anula
         si la constante diagonal baja ~4 %**. No presentar "0,521 vs 0,5193" como margen.
       - **T2 consume el 94 % de `δ*`** ⟹ es **condicional a `δ ≥ 0,0336`**: cualquier

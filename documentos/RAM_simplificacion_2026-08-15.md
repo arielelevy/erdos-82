@@ -27,7 +27,54 @@ con las convenciones reales** (chequeo (i) ✓). Consecuencias:
   `β_w ≤ β₂^{w/2}` — la insatisfacible de PL1. La ruta `Q` lo re-prueba sin ella.
 - Los frentes de los bancos (T2) quedan sólo: gemelos + `B_spec`.
 
+## 1bis. ⚠⚠ REVISIÓN POR EL GATE ADVERSARIAL (15/08 noche) — leer con §1 y §2
+
+**Lo que se confirma y se refuerza**: `ε₂(F) ≡ Q(F)` es **correcta y más fuerte de lo
+declarado** — no es "álgebra de dos líneas" sino **`β_c = T_c/n` coeficiente a
+coeficiente** (un renombre, `1e−16`).
+
+**Lo que hay que corregir de §1**:
+- ⚠ **"sale en UN paso" es falso**: el cuantificador por-nivel pide **DOS Markov** (sobre
+  `F` y en masa sobre celdas).
+- ⚠ **El enunciado por-nivel está sobre-declarado**: `ε₂ ≤ 2·2^ℓ/m_j` sale limpio **sólo
+  en el nivel 0**; en el árbol la ruta pasa por A.1 y entrega **`m^{0,091}·2^ℓ/m_j`**. El
+  consumidor lo tolera (`0,5356 + 0,0914 < 1`), pero el enunciado publicado es **más
+  fuerte que la ruta**.
+- ⚠ **Falta un puente**: la identidad exacta `Q(L∪F)` por celda que hace usable `ε₂ = Q`
+  en el árbol **no está escrita en ningún documento** (verificada a `0,00e+00`).
+- ⚠ **"repara un hueco heredado" → lo MUEVE, no lo elimina**: el hueco de `EB_Psi` §4 y el
+  de PL1 son **el mismo hueco sobre el mismo objeto**.
+- ⚠ **La derivación del bullet cita el apretón REFUTADO** esa misma noche. Reescribir.
+- ⚠⚠ **Sacar H-cola del camino crítico NO es legítimo como está escrito**: `δ*` se calcula
+  con el `γ` del layer-cake (`conjunta.jl:99` usa `cake(s,t,c,gam) + 4gam`), y `δ*` se
+  mueve **2,5×** entre `γ=0,02` y `γ→0`. El **teorema** H-cola puede irse; el
+  **bookkeeping del layer-cake no** — o va al cuerpo, o `δ*` se re-deriva sin él.
+  ⟹ **borrar "grep sin consumidores residuales ✓"**: falla en tres lugares (Lema D, el
+  layer-cake, y B.1 vía la reparación de E.2).
+
 ## 2. Los lemas maestros (ramas A y C, unificados)
+
+> **★ LA CADENA BAJA DE 6 A 5 LEMAS MAESTROS** (gate 15/08, adoptado):
+> **LM2 (recurrencia de Krawtchouk / BK-K.1) sale**: el **Lema M** (acoplamiento
+> con/sin reemplazo, 3 líneas) **lo subsume**, con **mejor constante** (`s(s−1)M^s/n` vs
+> `2s²M^s/n`) y **sin** la condición `2(w−1)² ≤ n` — 10.320 casos exactos, 0 fallas.
+> Desaparecen la recurrencia de tres términos y **HE3**.
+> **Arquitectura final**: *una identidad graduada (**LM1**) + una transferencia
+> grado-`s` ← grado-1 (**Lema M**) + un input de host (energía de grado 2 = Frobenius =
+> `B_spec`) + Markov (**LM4**)*. HE2 **es** LM1 con ±1, así que el Apéndice C deja de
+> necesitar identidad propia.
+> ⚠ **Límite de la unificación**: **BK-K.2 (Schur/λ_max) NO se toca** — matarlo con la
+> identidad de grado 2 **pierde un factor `√m`** (medido `‖H‖_F/λ_max = √m/3` en cuatro
+> escalas). La unificación cubre identidades y energías `ℓ²`, **nunca** formas cuadráticas
+> dirigidas.
+> **También salen**: `L2.2′` como entrada propia (es LM1 + transferencia sobre `ζ_v/2`),
+> el **Lema W-max** (corolario de `ζ_v = θ_v z_v`), `ζ_v`/`γ_T` como nombres, y
+> **W1-central** (sin consumidor **y** dominado por el **Lema W1** del 08/08 para todo
+> `ℓ ≥ 2`, cociente 0,86 → 0,0012). **Entra**: el Lema W1 de R2 (hoy no está en el
+> checklist), con su condición `Y ≤ M/8`.
+> **Y R′(iii) sale**: es **el mismo enunciado que A.1** y estrictamente **peor** (paga
+> `m^{2δ}`, no `m^{o(1)}` como está escrito) ⟹ el árbol se escribe con A.1 + Markov una
+> sola vez.
 
 - **LM1 — Parseval de trazas ponderado** (la identidad maestra, 4 ropajes):
   `Σ_{S⊆L}T_S(f)² = Σ_τ(Σ_{celda}f)²/p_τ`. Corolarios de una línea: `Q`/ε₂/R′(i)
@@ -116,5 +163,10 @@ cuenta de L2.2" — pero esa cuenta cambió: ahora L2.2′ tiene **dos** términ
 off-diagonal (`Δ`) es del género Lema E; el piso lo paga la expansión `ζ_v` con el
 orden 1 anulándose exacto. Reflejarlo al enunciar LM3.
 
-**La cadena final: 6 lemas maestros + 3 pruebas largas + 1 hipótesis de host + 1
-Medido.** El estado global vive en `estado_2026-08-09.md`.
+**La cadena final: ~~6~~ → 5 lemas maestros + 3 pruebas largas + 1 hipótesis de host + 1
+Medido** *(el gate del 15/08 bajó LM2 al apéndice vía el Lema M; ver §1bis y §2)*.
+⚠ Pero el mismo gate encontró que **dos de las tres "pruebas largas" no están donde el
+checklist las pone**: E.2 y el ensamble bajan a **Esquema** (la composición de E.2 §2(b)
+da `m^{0,855}`, y sus cotas usan MX — falso en orden alto — y la exención del piso PL1,
+falsa por `m³`). El plan de corrección completo:
+`PLAN_correcciones_gate_2026-08-15.md`. El estado global vive en `estado_2026-08-09.md`.

@@ -36,6 +36,15 @@ apretón de L2.2 y el **Lema L2.2′** lo reparó el mismo día — §2.0; el cu
 
 ## 2. En curso AHORA (en orden)
 
+> ⚠⚠ **GATE ADVERSARIAL 15/08 (12 agentes, 67 veredictos: 55 confirmados)**: el material
+> del 15/08 **no sobrevivió intacto**. **El plan de correcciones manda:
+> [`PLAN_correcciones_gate_2026-08-15.md`](PLAN_correcciones_gate_2026-08-15.md)** — seis
+> bloques ordenados por dependencia. Titulares: seis nodos con etiqueta superior a su
+> estado real (MX, E.2, el ensamble, L2.2′ paso 2, DIC-B5, E2T); **T2 pasa de 0,521 a
+> 0,5224** (con `q⁺ = 0,570`; con la ventana publicada `0,521` era **inalcanzable**);
+> la cadena baja a **5 lemas maestros**; y **el manuscrito NO sale** hasta cerrar los
+> Bloques 0–2.
+
 0. ✔ **RESUELTO (15/08 noche) — el apretón de L2.2 y el cuantificador de R′(iii)/ε₂**
    (`L22_ventana_2026-08-15.md`): el apretón aplicado a `Q` es **falso** (piso diagonal
    `2^ℓ/n`, álgebra exacta + medido a todas las cifras), pero el **Lema L2.2′** lo repara:

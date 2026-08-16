@@ -15,10 +15,21 @@ cada nodo con su etiqueta real, qué consume, y dónde vive su prueba.
 > vara de cancelación en régimen asintótico (Medido, margen 3×; exacto en el puro
 > hasta `k = 8`).
 
-> **T2 (companion incondicional).** `f(n) ≥ 0,521·log₂n` — sin hipótesis de host: los
-> bancos de books comen las fallas de gemelos y la dicotomía el resto.
-> **Condicional a lo mismo que T1 MÁS** la redacción DIC-B1/B2 (mecanismo gateado,
-> constantes verificadas).
+> **T2 (companion, sin hipótesis de host).** Para todo `δ < δ*`,
+> `f(n) ≥ (½ + δ′(δ))·log₂n` con **`sup δ′ = 0,0212`** — los bancos comen las fallas de
+> gemelos y la dicotomía el resto.
+> **Condicional a lo mismo que T1 MÁS** DIC-B4/B5 (§2) y el hueco de clase por escala.
+
+> ⚠⚠ **Cómo NO enunciar T2** (gate 15/08, cuatro correcciones que un revisor mira primero):
+> **(i)** *no* `"f(n) ≥ 0,521 log₂n"` a secas — ese número sale de la fila `t = 0,10` que
+> el propio documento llama "EL ENUNCIADO" y con esa contabilidad **es inalcanzable**;
+> citar la ruta DB3. **(ii)** el excedente probado sobre el piso de Ramsey vigente es
+> **`+0,0019·log₂n`**, y el mecanismo **se anula si la constante diagonal baja ~4 %**: no
+> presentar "0,521 vs 0,5193" como margen. **(iii)** T2 **consume el 94 % de `δ*`** ⟹ es
+> condicional a `δ ≥ 0,0336`, o sea **cualquier pérdida de `δ` en el pase en limpio mata
+> T2 antes que a T1**. **(iv)** T2 es un **corolario de T1** (usa la cadena entera), no un
+> teorema independiente: "sin hipótesis de host" es correcto en hipótesis y engañoso en
+> aparato.
 
 El techo `δ*` es EXTERNO (envolvente `h(λ)`, `λ ∈ [2,3]`; pedido
 `R(k, 2,56k) ≤ 7,106^k`) — confirmado por cinco vías independientes esta semana.
@@ -43,46 +54,102 @@ Conjunta δ* = 0,0356          CUENTA ✓ (envolvente)  delta_star_gamma; grilla
   F.4 residual = clase        PROBADO                corte + Σλ⁴ + host-properties
 ──────────────────────────────────────────────────────────────────────────────────────
 (H̄) espectral (B.1, B.2)     PROBADOS               Hbar_espectral; HE1–HE3 exactos
-Lema W1-central               PROBADO exacto         Hcola_induccion; HB0 0 fallas
-Teorema H-cola (ronda única)  PROBADO cond. clase    (H̄ ahora deducida); HB1 gaussiano
-Lema M (sin-reemplazo)        PROBADO exacto         redacciones_finales; RF1 18×
-Lema MX (media mixta)         PROBADO cond. clase    redacciones_finales §3
+Lema W1-central               ✂ FUERA (gate 15/08)   sin consumidor Y dominado por el
+                                                     Lema W1 (08/08) para todo ℓ ≥ 2
+Lema W1 (R2, 08/08)           PROBADO ← ENTRA        entra al checklist (no estaba)
+Teorema H-cola (ronda única)  PROBADO cond. clase    ⚠ VUELVE al camino crítico: δ* se
+                                                     calcula con el γ del layer-cake
+Lema M (sin-reemplazo)        PROBADO exacto         RF1 18×; ★ SUBSUME a BK-K.1 (=LM2)
+Lema MX (media mixta)         ⚠⚠ NO PROBADO          gate 15/08: la cota C^r·β₂^{r/2} es
+                              (reenunciar)           FALSA en orden alto — el decaimiento
+                                                     es por VÉRTICES CORRIENDO, no por
+                                                     orden. Reenunciar β₂^{j(T)}; el
+                                                     resultado MEJORA (domina j=1)
 ──────────────────────────────────────────────────────────────────────────────────────
 Rebanado L²:
   L2.1 (χ² de trazas)         PROBADO exacto         PL2 1e−14; escala 4096 1e−13
   L2.2 (apretón aplicado a Q)  REFUTADO 15/08         piso DIAGONAL 2^ℓ/n; L22_ventana §1
-  ★ L2.2′ (la reparación)      PROBADO cond. clase    piso DETERMINISTA (ε_D = O(ℓη√β₂),
-                                                     |T|=1 se anula exacto) + Markov
-                                                     sobre Δ ⟹ cuantificador (E2) ✓
-                                                     CC1–CC4 OK (80 celdas, m ≤ 16384):
-                                                     C_R 0,88→0,032 vs C_Q 0,28→1,86
-  L2.2 (hipótesis de ventana) ⚠ FALTABA               vale POST-RE-CENTRADO (WM4 0/30);
-                                                     el orden del ms. la entrega
+                                                     ⚠ y NUNCA fue load-bearing: el
+                                                     presupuesto de ε₂ tiene holgura
+                                                     m^{0,44} (EB_Psi §3(b))
+  ★ L2.2′ — ENUNCIADO         PROBADO cond. clase    Q ≤ 2·2^ℓ/n con el cuantif. (E2)
+  ★ L2.2′ — PRUEBA paso (2)   ⚠ ESQUEMA (gate 15/08) tres defectos confirmados: q_v debe
+                              → reparación 1.1 del   ser LOCAL (sobre V∖L; con la global
+                                del PLAN             el orden |T|=1 NO se anula y ES el
+                                                     término líder); γ_T = θ_T·β_T EXACTO
+                                                     ⟹ la cota re-importa la hipótesis
+                                                     insatisfacible de PL1; y el gap debe
+                                                     ser de UN LADO (anti-gemelos).
+                                                     REPARACIÓN VERIFICADA (20/20): C-S
+                                                     |ε_D| ≤ √(Π(1+θ_v²/4)−1)·√Q — LM1
+                                                     misma, sin stack y sin Markov
+  ★ L2.2′ es COROLARIO        SIMPLIFICACIÓN         de "LM1 + Lema M sin tirar la
+                                                     diagonal" (una línea): sale del
+                                                     checklist como entrada propia
+  Lema W-max                  ✂ baja a corolario     es la MISMA identidad ζ_v = θ_v·z_v
+  L2.2 (hipótesis de ventana) ⚠ FALTABA               vale POST-RE-CENTRADO (WM4 0/30)
+                                                     ⚠ pero (1) y (3) piden centrados
+                                                     INCOMPATIBLES: decidir (PLAN 2.5)
   R′(i) tamaños               PROBADO cond. clase    PL3 constante ≈ 1 (2 escalas)
   R′(ii) base                 PROBADO cond. clase    identidad anclada RF2; masa-típico
-  R′(iii) correlaciones       PROBADO cond. clase    vía L2.2′ (el consumidor pide
-                                                     2·2^ℓ/m_j = piso ×2 ✓, y el
-                                                     "salvo m^{−δ}" sale de Markov
-                                                     sobre Δ) — queda REDACCIÓN
+  R′(iii) correlaciones       ✂ = A.1 del árbol      MISMO enunciado, y R′(iii) es
+                                                     estrictamente PEOR (m^{2δ} sobre el
+                                                     piso) ⟹ escribir con A.1; R′(iii)
+                                                     queda redundancia. ⚠ el "m^{o(1)}"
+                                                     de redacciones_finales §4 es m^{2δ}
 Árbol (EB-cond)               PROBADO cond. clase    A.1 (PL5: 1,02) + nota §5 + Lema M
+  ⚠ puente ε₂=Q en el árbol   FALTA (no escrito)     por-nivel da m^{0,091}·2^ℓ/m_j, NO
+                                                     2·2^ℓ/m_j: falta una identidad
+                                                     exacta (corolario de LM1)
 ──────────────────────────────────────────────────────────────────────────────────────
 (SMOOTH) completo:
   S1 (Lema S1.1)              PROBADO exacto         947 keys, 0 fallas (+ VM Linux)
   S2 (Parseval S2.1)          PROBADO exacto         134k F₀ (+ 635k VM)
   BK-K                        PROBADO                SMOOTH_BKK; BKL1/BKL2; 4·B_spec
   BK-W                        PROBADO (abaratado)    SMOOTH_BKW; BW2 19–23× a k=6
-  Ensamble (base sesgada)     PROBADO + VERIFICADO   masa CANCELADA; SC1 1,8e−15
-  E.2                         PROBADO cond. clase    término plano clavado; E2T m=96 ✓✓
+  Ensamble (base sesgada)     ⚠ IDENTIDAD ok /       masa CANCELADA; SC1 1,8e−15. Pero
+                              COTAS a rehacer        sus cotas usan MX (falso en orden
+                                                     alto) y la exención del piso PL1
+                                                     (falsa por m³). ⚠ m₀ astronómico
+                                                     (≥ 2^45) y DOMINA el n₀ del teorema
+  E.2                         ⚠ ESQUEMA c/plantilla  la composición de §2(b) NO está
+                              (era PROBADO)          hecha: sumada da m^{0,855}.
+                                                     ⚠ E2T sobre-declarado: corre s=1..4
+                                                     de 9 — nunca midió donde falla
+  Lema D (disyunción)         ⚠ FALTA en los docs    0 menciones el 15/08 y ES
+                                                     load-bearing en ensamble y E.2
   S3 (Paley–Zygmund)          PROBADO cond.          SMOOTH_S3
   S3b                         CERRADO                Θ(k) exacto + transferencia
 Pata compatible               AUDITADA CONSISTENTE   1 desviación + 2 tamaños de celda
 (RATIO-EQ) reducción dim 1    PROBADO (identidades)  RATIO_EQ §1; circularidad PASA
 ──────────────────────────────────────────────────────────────────────────────────────
+★ EL SÉPTIMO PISO (gate 15/08): la delimitación que eximía a (SMOOTH)/E.2/ensamble del
+  piso de PL1 es FALSA por m³ ⟹ los tres, hoy PROBADO, se apoyan en ella. Reparación del
+  mismo género que MX: contar por VÉRTICES, no por orden. Es el ítem 1.3 del PLAN.
+──────────────────────────────────────────────────────────────────────────────────────
 La cancelación ((TD)-vara):   P1-puro EXACTO k ≤ 8 (tasa 0,68, margen 28 %);
                               en curva MEDIDO (Σ^{1/k} = 1,61–1,69 vs vara 1,947,
                               margen 3×; twin discrimina) — la transferencia es la
                               cadena de arriba. ⚠ El único "Medido" load-bearing.
-Bancos (T2)                   GATEADO; Esquema       ramaD_gate; DIC-B1/B2 por escribir
+Bancos (T2) — DIC-B4          PROBADO (cota exacta   ⚠ regala un factor 2: la identidad
+                              pendiente)             es both = (deg+deg−dis)/2 ⟹
+                                                     (q⁻−ε₀), no (q⁻−2ε₀). Y hay que
+                                                     decir en QUÉ host/normalización se
+                                                     certifica el par (con z normalizado
+                                                     un acuerdo 0,8276 ya rompe |w̃|<1)
+Bancos (T2) — DIC-B5          ⚠ ESQUEMA c/ HUECO     (a) no "cierra sola": garantiza
+                              (era PROBADO)          u_ef = ½+δ en el min-max, y se
+                                                     compara contra la constante
+                                                     equivocada; (b) NO contempla la
+                                                     ITERACIÓN (borrar re-saca de
+                                                     ventana): costo real Θ(1) bits/escala
+Bancos (T2) — DIC-B3.1        PROBADO                el ½ por composición off-diagonal;
+                                                     punto diagonal de ℛ legítimo
+⚠⚠ DIC-B5 NO restablece la CLASE: grados en [0,40,0,60] ⟹ B_spec = Θ(m·η²) ⟹ "AKS se
+   paga una vez" NO se sigue. ⟹ "(b2) CERRADO" y "el ciclo AKS se disuelve" bajan a
+   Esquema con hueco. (Coincide con WM2 del mismo día.) Es el hueco #1 del PLAN (2.1).
+T2 es COROLARIO de T1, no teorema independiente: el min-max exige δ > g−½ = 0,019290
+   en la escala buena, y ahí corre (RAM) entera.
 ──────────────────────────────────────────────────────────────────────────────────────
 ```
 

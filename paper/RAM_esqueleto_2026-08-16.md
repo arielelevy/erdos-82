@@ -239,9 +239,14 @@ exactamente el tipo de cociente que esa pregunta necesita.
 ```
 BLOQUEA:
   [x] revalidar el paso central con la admisibilidad real   ✔ HECHO (discrimina 6–10×)
-  [ ] órdenes superiores en la cota condicional             (mismo género, más margen)
-  [ ] bookkeeping del peel acumulativo                      (1 línea)
-  [ ] fijar ε₀ en UN lugar y la tabla de notación
+  [x] órdenes superiores en la cota condicional             ✔ HECHO por TELESCOPIO arista
+                                                             por arista (no expandir: el
+                                                             mismo principio de §1.2)
+  [x] bookkeeping del peel acumulativo                      ✔ HECHO (deg ≥ q⁺−O(ε) y K
+                                                             Lipschitz)
+  [x] fijar ε₀ en UN lugar y la tabla de notación           ✔ NOTACION_2026-08-16.md
+                                                             (ε₀ ∈ [0,0440, 0,068], y las
+                                                             4 colisiones de nombre)
 NO BLOQUEA:
   [ ] la vara: spread y twin con celdas resueltas           (corriendo)
   [ ] el exponente de la fluctuación de muestreo            (reserva medible)

@@ -610,10 +610,17 @@ Tres lecturas, y las tres van juntas o el lector concluye lo contrario de lo que
    `Σ` entra por un **logaritmo**, así que un margen chico en `Σ` es uno grande en `δ` —
    que es lo que el teorema pide. `0,79 %` suena fatal y `1,18×` suena cómodo, y ninguna
    de las dos sola es fiel.
-3. **`Σ^{1/k}` crece con `k`** (pendiente `+0,044`), y contra una vara *constante* la
-   cruzaría en `k ≈ 8,6`. Pero la vara **no es constante**: crece más rápido (`+0,055`),
-   así que el margen relativo no se cierra. Citar sólo el punto (1) invita a la
-   extrapolación equivocada.
+3. **La tendencia — y acá hay que tener cuidado, porque la lectura ingenua está mal en
+   las dos direcciones.** La serie *reportada* crece (`+0,044`) y contra el umbral fijo
+   cruzaría en `k ≈ 8`. ⚠ Pero esa pendiente es **un artefacto**: se calcula sobre los
+   valores con reemplazo `Λ:=1`, y las celdas sin resolver caen **exactamente en `k = 5`
+   y `k = 7`**, los dos puntos que la producen. Sobre las estimaciones puntuales la
+   pendiente es **negativa** (`−0,013` en ambos hosts sanos), o sea que el objeto no
+   crece. ⚠ Y en la otra dirección: el umbral de cierre **sí es fijo** —se deriva de
+   `y·ε = o(1)` con `k = c·log₂m`—, así que defender la tendencia comparándola con
+   `1+ϱ_typ` no vale: eso es la **cota superior** del propio objeto, no el umbral.
+   *(Cinco puntos con `k ≤ 7` no determinan una asintótica; esto quita la alarma, no la
+   reemplaza por una garantía.)*
 
 ![La vara](figuras/vara.svg)
 

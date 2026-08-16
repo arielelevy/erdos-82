@@ -184,7 +184,15 @@ errores que cambiaban enunciados y que **tres revisiones a mano no habían visto
 - **Línea (LLT)** — retomable, NO OLVIDAR: ruta perturbativa de (LLT) sobre
   McKay–Wormald/Liebenau–Wormald (ventana casi homogénea); pariente directo de (TRANS).
   Detalle: estado §0quater y archivo del MAPA §4terdecies.
-- **k-swaps**: viva, prioridad BAJA (el hueco es `log m` en la única rama estructural a
+- **k-swaps**: ⚠ **RE-PRIORIZAR** (`SUBIR_la_cota_2026-08-16.md`). Es la **única línea
+  viva que NO está capeada**: opera a escala `ω(log m)`, donde la dicotomía por books **no
+  puede** cerrarse —`ninguna ruta Ramsey pasa de 2·log₂n`, Erdős 1947— y se re-arma sobre
+  A1/A2 con `τ` **potencialmente polinomial**. O sea que subir `0,5224 → 0,5356` y
+  reanimar swaps **son preguntas distintas**: la segunda es la que corresponde a #82.
+  Accionable: **C4** (barato, con control propio: `k=1` debe reproducir el `0–4 %` de
+  `medir_steering`) y después **C3**, que es binario — si `τ` crece con `y` la línea vive;
+  si queda `O(1)`, se rediseña la dicotomía. Hueco conocido: `log m` en la rama
+  estructural. Antes decía: viva, prioridad BAJA (el hueco es `log m` en la única rama estructural a
   escala `ω(log m)`). `kswaps_plan_2026-08-11.md`.
 - **(BOOT′ v2) / T1-RLCD**: retomables si (RAM) se traba. `F ≥ 2,34√m` en la ventana
   estrecha (serie `F/m^{2/3}` plana 1,25–1,53, `m ≤ 64`); T1 ⟸ RLCD vía determinante de

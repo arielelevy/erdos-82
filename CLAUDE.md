@@ -82,8 +82,9 @@ la vara                Medido, margen 0,79 %    Medido, margen 2,45 %
   ni el extremo `K(p→1)` lo mueven. ⚠ `γ₀` en layercake §2(v) es el gap de gemelos, no
   la `γ` de la curva `δ*(γ)`.
 - **Mecanismos nuevos con dueño** (`ramas_Hfinal`, `ramaD_gate`, `pivotes_increment`):
-  bancos de books (gateado: mecanismo OK; da el companion **`δ′ ≈ 0,021` incondicional
-  módulo (F-recentrado)** — batiría el piso GNNW; come gemelos y (H̄)); Lema 11-3I +
+  bancos de books — ⚠ *(esta línea es del 15/08)*: hoy el companion es **`δ′ = 0,0224`**
+  (no `0,021`) y **(F-recentrado) está cerrado**, así que ya no es "módulo" nada; lo que
+  queda es la vara. Come gemelos y (H̄); Lema 11-3I +
   auto-cluster `t>½` (cierran el residuo de la ruta de respaldo salvo `t ∈ [0,4, 0,5]`).
   Enterrados con prueba: DRC, cancelación de signos, bloques espectrales,
   pivotes+increment como palanca de techo.

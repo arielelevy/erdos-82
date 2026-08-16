@@ -962,7 +962,9 @@ están empaquetadas en [`paper/validaciones/`](paper/validaciones/) (y los datos
 **condicional a UN solo enunciado externo, (F-recentrado)** (`frente_espectral`), con
 `δ` hasta `δ* = 0,0356` sobre el piso heredado **0,5192** (GNNW 2024) — y con un
 **companion incondicional `f(n) ≥ 0,521·log₂n`** (bancos de books) colgando del MISMO
-enunciado. El árbol quedó **auditado entero** y verificado a escala en la VM.
+enunciado. *(⚠ **Entrada del 15/08, superada**: hoy el piso se cita como `0,51929`, el
+companion es `0,5224` y **no es incondicional** —depende de la vara—, y (F-recentrado)
+está cerrado. Estatus vigente: `documentos/ESTATUS_teoremas_2026-08-16.md`.)* El árbol quedó **auditado entero** y verificado a escala en la VM.
 
 ##### ★★★ 2026-08-14/15: el cierre — dos jornadas que comprimieron toda la condicionalidad en un enunciado
 

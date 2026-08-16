@@ -52,7 +52,9 @@ la vara                Medido, margen 0,79 %    Medido, margen 2,45 %
 - El techo `δ*` es **EXTERNO** (envolvente `h(λ)` en `λ ∈ [2,3]`; pedido
   `R(k, 2,56k) ≤ 7,106^k`; confirmado por cinco vías). Los bancos suben el piso
   incondicional hacia `δ*`, nunca el techo (min-max, `ramaD_gate` §3).
-- Piso heredado: **0,5192** (GNNW 2024). Vida útil: ventana 8,2 % sobre el piso.
+- Piso heredado: **`g = 0,51929`** (GNNW 2024; ⚠ su abstract dice `3,8^{k+o(k)}` — el
+  `3,7992` es lectura propia de su Lema 11). Vida útil: ventana `8,2 %` para **T1**;
+  ⚠ para **T2** es `0,79 %`, contra un salto histórico CGNW→GNNW de `4,8 %`.
 
 ## 2. En curso AHORA (en orden)
 

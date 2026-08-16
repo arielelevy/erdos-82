@@ -187,7 +187,10 @@ el valor absoluto: si `B` mejora, el piso sube y el excedente es lo que sobreviv
 > *Etiqueta: **Condicional** a (H1), (H2) y a la vara de cancelación (**Medido**, no
 > Probado). Lo medido, en las tres familias sobre la curva operativa (`k = 3..7`):
 > `Σ^{1/k} = 1,62–1,88` en los dos hosts sanos contra una vara de `1,947` — **5/5 en
-> ambos**, con un margen de **3,6 %** en el peor punto; y el control adversarial
+> ambos**, con un margen **certificado** de **2,8 %** en el peor punto (criterio S2, la
+> cota superior conservadora; la estimación puntual da 3,6 %, pero a `k = 7` se apoya en
+> celdas que no se resolvieron, así que el número que se cita es el de S2); y el control
+> adversarial
 > **supera** la vara (`1,9554`), así que el criterio no se cumple por vacuidad.
 > ⚠ `Σ^{1/k}` **crece con `k`** (pendiente `+0,044`), pero **la vara crece más rápido**
 > (`+0,055`): el margen relativo no se cierra. **Hay que citar las dos cosas juntas** —
@@ -475,8 +478,14 @@ RESUELTOS en la 4a pasada (por DESAPARICION, no por reparacion):
 NO BLOQUEA:
   [x] la vara: spread y twin                                ✔ HECHO — 5/5 en ambos hosts
                                                              sanos (k=3..7), twin supera la
-                                                             vara, margen real 3,6 %
-  [ ] cerrar las 3 celdas noresu de 9 en gnp y spread       (para citar "resueltas")
+                                                             vara, margen CERTIFICADO 2,8 %
+                                                             (S2; el puntual 3,6 % no está
+                                                             certificado a k=7)
+  [ ] resolver las celdas noresu de k=5 y k=7               ⚠ NO son "3 de 9": en k=7 son
+      en gnp y spread                                        dos clases de peso ENTERAS
+                                                             (w=2, w=3). Sin eso no se
+                                                             escribe "celdas resueltas"
+                                                             salvo k<=4.
   [ ] el exponente de la fluctuación de muestreo            (reserva medible)
   [x] el n₀                                                 ✔ CORREGIDO — lo domina el
                                                              layer-cake (log₂n₀ ~ 10⁴–10⁶),

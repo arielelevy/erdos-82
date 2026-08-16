@@ -55,15 +55,19 @@ Los dos teoremas, como quedan:
 > `log₂n₀ ~ 10⁴–10⁶`, dominado por el layer-cake · T2 se enuncia como `liminf` y en
 > términos de `g + Δ` · el umbral `0,0273` no tenía derivación (el real es `g − ½`).
 > **Lo medido**: la vara en las tres familias, `k = 3..7` — 5/5 en los hosts sanos, el
-> control supera la vara, y el margen real es **3,6 %** (no el "3×" que se citaba).
+> control supera la vara, y el margen **certificado** es **2,8 %** (criterio S2; el puntual
+> S1 da 3,6 % pero a `k=7` se apoya en dos clases de peso sin resolver). No el "3×".
 
 **Lo siguiente, en orden:**
 
 1. **Pasar el esqueleto a LaTeX** (`paper/RAM_esqueleto_2026-08-16.md` está completo en
    estructura y prosa). Falta: las **demostraciones completas** de los dos lemas centrales
    (§3.1 y §3.6) y las **referencias formales**.
-2. **Cerrar las 3 celdas `noresu` de 9** en `gnp` y `spread` — sin eso no se puede escribir
-   "con celdas resueltas", que es la objeción que el gate ya hizo una vez.
+2. **Resolver las celdas `noresu` de `k = 5` y `k = 7`** en `gnp` y `spread`. ⚠ **No son
+   "3 de 9"** —ese conteo era falso—: en `k=7` hay **dos clases de peso enteras** sin
+   resolver (`w=2` y `w=3`, 12/12 cada una) en los dos hosts. Mientras sigan así, **no se
+   puede escribir "con celdas resueltas"** salvo para `k ≤ 4`, y el margen citable es el
+   2,8 % de S2, no el 3,6 % puntual. Resolverlas es lo que recupera la diferencia.
 3. **Verificar `f_recentrado_test.jl`**: FR1b afirma haber verificado una identidad que el
    motor dice imposible; lo más probable es que haya medido una tautología de conteo.
 4. **Fijar el exponente** de la fluctuación de muestreo (reserva medible, no bloquea).

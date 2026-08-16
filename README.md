@@ -860,7 +860,7 @@ escritos para leerse sueltos):
   objeto decrece 6–12×), porque destruye independencia estructural o identidades exactas;
 - **matar una suma sobre patrones condicionando**, que baja una dependencia exponencial a
   polinomial;
-- **los pisos de fluctuación**: siete veces en este trabajo una cota resultó insatisfacible
+- **los pisos de fluctuación**: cuatro veces en este trabajo una cota resultó insatisfacible
   por estar debajo de un piso (CLT plano en el orden, o multinomial/diagonal), y una de esas
   veces el defecto estaba escrito *dentro del lema que reparaba la vez anterior*;
 - **re-centrado por pares con perfil estimado**, que saca estructura espectral sin costo;
@@ -872,11 +872,27 @@ constante. Además probamos que **esta arquitectura está capeada por construcci
 útil es un adversario explícito que bloquea toda una familia de técnicas **y a la vez
 certifica que nuestra hipótesis espectral es ajustada**.
 
-**Estado de la escritura.** El esqueleto del manuscrito está completo con los enunciados y
-sus etiquetas; la revisión a mano (`paper/REVISION_esqueleto_2026-08-16.md`) encontró y
-corrigió tres errores de hecho y dos problemas estructurales. **Falta escribir la sección
-técnica en prosa y el trabajo relacionado.** Las validaciones numéricas están en
-`codigo/resultados_funsearch/`.
+**De qué depende el resultado, dicho sin vueltas.** La cota incondicional `0,5224` depende
+de la combinatoria (DIC-B1/B3.1/B4/B5) y del piso heredado de Ramsey — de nada más. La
+mejora a `0,5356` depende además de **dos hipótesis sobre el host**, que son independientes
+entre sí: un **gap de gemelos** y una **clase espectral**. Hay hosts que cumplen la primera
+con holgura y violan la segunda, así que no se puede citar "una hipótesis de host": son dos.
+Y hay una pieza con etiqueta **Medido, no Probado** — la vara de cancelación: en las tres
+familias sobre la curva operativa (`k = 3..7`), `Σ^{1/k}` da `1,62–1,88` en los dos hosts
+sanos contra una vara de `1,947`, **5/5**, con **margen certificado 2,8 %**; y el control
+adversarial (`twin`) **supera** la vara (`1,9554`), lo que muestra que el criterio no se
+cumple por vacuidad. `Σ^{1/k}` crece con `k`, pero **la vara crece más rápido**, así que el
+margen relativo no se cierra — las dos cosas hay que leerlas juntas.
+
+**Estado de la escritura.** El esqueleto del manuscrito
+(`paper/RAM_esqueleto_2026-08-16.md`) está **completo**: enunciados con sus etiquetas, los
+mecanismos escritos para leerse sueltos (§1), la sección técnica **en prosa** (§3), los
+entierros con certificado (§4) y el trabajo relacionado (§5). Cuatro revisiones a mano y dos
+gates adversariales encontraron y corrigieron, entre otras cosas, dos errores que cambiaban
+enunciados. **Falta pasarlo a LaTeX** con las demostraciones completas de los dos lemas
+centrales y las referencias formales. Las validaciones numéricas, con sus scripts y logs,
+están empaquetadas en [`paper/validaciones/`](paper/validaciones/) (y los datos crudos en
+`codigo/resultados_funsearch/`).
 
 #### 15.0bis El registro técnico del 15–16/08 (para quien siga la cadena)
 

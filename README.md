@@ -821,14 +821,64 @@ Plan detallado y reglas de evidencia:
 
 </details>
 
-### 15. Estado y plan vigente — 2026-08-15
+### 15. Estado y plan vigente — 2026-08-16
 
 **El documento que manda es [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md)**
-(su **§0quinquies** tiene las actualizaciones del 2026-08-14/15). Mapa de decisión (sólo
-vigente): `MAPA.md`. Registro día a día: `historia/mapa_archivo_2026-08-15.md` (§4*) y
-`historia/`. Acá va sólo el estado actual.
+(su **§0quinquies** tiene las actualizaciones del 14–16/08). Mapa de decisión (sólo
+vigente): `MAPA.md`. Registro día a día: `historia/mapa_archivo_2026-08-15.md` y
+`historia/`.
 
-#### 15.0 Lo vigente
+#### 15.0 Dónde estamos, en prosa
+
+**Qué se logró.** Hay una cota inferior para `f(n)` que **supera al piso heredado de
+Ramsey**, con un mecanismo que no es Ramsey. En números: el piso conocido es
+`0,5193·log₂n` (Gupta–Ndiaye–Norin–Wei 2024, vía `R(k,k) ≤ 3,7992^k`); nuestro resultado
+incondicional da `0,5224·log₂n`. **El excedente probado es `+0,0031·log₂n`** — medio punto
+porcentual. Con una hipótesis sobre el host (el "gap de gemelos") sube a `0,5356`.
+
+**Por qué el número es chico y por qué igual importa.** El resultado está encajado entre
+dos cotas de Ramsey: hereda el piso de Ramsey **diagonal**, y su techo `δ* = 0,0356` es
+una envolvente de Ramsey **off-diagonal** sobre toda la banda `λ ∈ [2,3]`. O sea que la
+arquitectura no puede dar mucho más aunque se optimice — y eso lo probamos, no lo
+suponemos. Lo que sí es nuestro es **el aparato que genera la ganancia**, que cuenta
+subgrafos regulares clasificándolos por su patrón de adyacencia ("traza") a un conjunto
+testigo, y que no invoca Ramsey en ningún paso.
+
+**Qué es el aparato, en una frase.** Una identidad exacta convierte energías de sesgos de
+Fourier en un estadístico χ² de equidistribución por celdas; sobre esa identidad se montan
+una transferencia de momentos, un input espectral de host, y un argumento de Markov. Con
+eso se cuenta cuántos subconjuntos inducen subgrafos regulares, y se muestra que hay más de
+los que el piso de Ramsey garantiza.
+
+**Los aportes que creemos reutilizables** (están en `paper/RAM_esqueleto_2026-08-16.md` §1,
+escritos para leerse sueltos):
+
+- **la identidad de Parseval para trazas**, que traduce entre dos lenguajes que suelen
+  usarse por separado — y su límite medido: si reemplaza al argumento espectral, pierde `√m`;
+- **el principio de no expandir**: expandir en una base y acotar término a término puede dar
+  una cota que **crece cuando el objeto decrece** (medido: la cota crece 8× mientras el
+  objeto decrece 6–12×), porque destruye independencia estructural o identidades exactas;
+- **matar una suma sobre patrones condicionando**, que baja una dependencia exponencial a
+  polinomial;
+- **los pisos de fluctuación**: siete veces en este trabajo una cota resultó insatisfacible
+  por estar debajo de un piso (CLT plano en el orden, o multinomial/diagonal), y una de esas
+  veces el defecto estaba escrito *dentro del lema que reparaba la vez anterior*;
+- **re-centrado por pares con perfil estimado**, que saca estructura espectral sin costo;
+- **both-sides** y **composición off-diagonal**, del lado combinatorio.
+
+**Qué NO se logró.** El problema de Erdős #82 pide `f(n)/log n → ∞` y esto mueve una
+constante. Además probamos que **esta arquitectura está capeada por construcción**. En
+`paper/RAM_esqueleto_2026-08-16.md` §4 están los cuatro entierros con certificado, y el más
+útil es un adversario explícito que bloquea toda una familia de técnicas **y a la vez
+certifica que nuestra hipótesis espectral es ajustada**.
+
+**Estado de la escritura.** El esqueleto del manuscrito está completo con los enunciados y
+sus etiquetas; la revisión a mano (`paper/REVISION_esqueleto_2026-08-16.md`) encontró y
+corrigió tres errores de hecho y dos problemas estructurales. **Falta escribir la sección
+técnica en prosa y el trabajo relacionado.** Las validaciones numéricas están en
+`codigo/resultados_funsearch/`.
+
+#### 15.0bis El registro técnico del 15–16/08 (para quien siga la cadena)
 
 > **★★★ 2026-08-15 (noche) — el octavo hueco, abierto y cerrado el mismo día**
 > (`documentos/L22_ventana_2026-08-15.md`, VM `erdos`, 16 cores): la pasada de la ventana

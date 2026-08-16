@@ -237,7 +237,7 @@ la vara                Medido, margen 0,79 %    Medido, margen 2,45 %
 ## Estructura
 
 ```
-README.md                ← documentación completa (ES); §15 = estado y plan
+README.md                ← estado vigente completo (ES), SIN narrativa histórica
 CLAUDE.md                ← este archivo (operativo, corto)
 MAPA.md                  ← mapa de decisión vigente
 documentos/              ← estado_2026-08-09 (entrada), notas técnicas

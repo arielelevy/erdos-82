@@ -1,8 +1,8 @@
 # MAPA — Erdős #82 (mapa de decisión, SÓLO VIGENTE)
 
 **Interno: orienta el trabajo.** Acá vive únicamente el estado vigente y las decisiones
-abiertas. El registro histórico está en README (documentación completa), en las notas
-fechadas de `documentos/` y en `historia/` — en particular
+abiertas. El README es el estado vigente completo (sin narrativa); el registro histórico
+está en las notas fechadas de `documentos/` y en `historia/` — en particular
 `historia/mapa_archivo_2026-08-15.md` (el MAPA completo previo a esta compactación,
 verbatim) y `historia/mapa_secciones_4bis_4septies.md`. **Este archivo se REESCRIBE
 cuando cambia el estado; no se apila.** Ninguna afirmación nueva nace acá: todo apunta

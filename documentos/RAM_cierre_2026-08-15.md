@@ -112,12 +112,26 @@ Rebanado L²:
                                                      alto) y la exención del piso PL1
                                                      (falsa por m³). ⚠ m₀ astronómico
                                                      (≥ 2^45) y DOMINA el n₀ del teorema
-  E.2                         ⚠ ESQUEMA c/plantilla  la composición de §2(b) NO está
-                              (era PROBADO)          hecha: sumada da m^{0,855}.
-                                                     ⚠ E2T sobre-declarado: corre s=1..4
-                                                     de 9 — nunca midió donde falla
-  Lema D (disyunción)         ⚠ FALTA en los docs    0 menciones el 15/08 y ES
-                                                     load-bearing en ensamble y E.2
+  E.2 — la ruta VIEJA         MUERTA (16/08)         expandir en T y sumar |·| tira la
+                                                     independencia exacta: la serie CRECE
+                                                     con k (HG9: 8× de k=4 a k=5), y la
+                                                     cota ρ^{|T|} de BK-W.1′ pierde
+                                                     27–255× contra los λ_T reales.
+                                                     ⚠ E2T sobre-declarado: s=1..4 de 9
+  ★ E.2 — la ruta NUEVA       REDUCCIÓN (16/08)      NO expande: el objeto es
+                                                     Avg[ω dev²]/(Avg[ω]Avg[dev²]) por
+                                                     definición, y el Lema D lo mata
+                                                     (independencia EXACTA en producto).
+                                                     El objeto real DECRECE con k (6–12×)
+                                                     mientras la cota crecía. E2_acople.
+                                                     Falta: la correlación de 2 bloques
+                                                     para hosts de la clase
+  ★ Lema D (disyunción)       AL CUERPO (16/08)      `ω` lee aristas INTERNAS de F₀,
+                                                     `dev²` las EXTERNAS ⟹ familias
+                                                     DISJUNTAS. En host producto da
+                                                     independencia EXACTA ⟹ es el
+                                                     instrumento que repara E.2 sin
+                                                     expandir. E2_acople §2
   S3 (Paley–Zygmund)          PROBADO cond.          SMOOTH_S3
   S3b                         CERRADO                Θ(k) exacto + transferencia
 Pata compatible               AUDITADA CONSISTENTE   1 desviación + 2 tamaños de celda

@@ -264,6 +264,91 @@ cota por valor absoluto tira, o el ensamble se re-organiza para no expandir en `
 slots. **Es el primer hueco de la semana que no se cierra con instrumentos de la propia
 cadena.**
 
+## 3sexies. ✔ HG7 — EL PUENTE DEL ÁRBOL EXISTE Y ES EXACTO (hueco 2.3 CERRADO)
+
+`RAM_simplificacion` §1 afirma que el enunciado por-nivel *"sale en UN paso"*, y el gate
+mostró que en el árbol la ruta da `m^{0,091}·2^ℓ/m_j`, no `2·2^ℓ/m_j` — porque **falta un
+puente** que ningún documento escribió. El puente candidato es la descomposición de
+`Q(L∪F)` por celda de `L`:
+
+```
+Q(L∪F) + 1  =  (1/n²) · Σ_{celdas τ de L}  [ Σ_{τ_F} N_{τ,τ_F}²/p_{τ_F} ] / p_τ
+```
+
+**Verificado exacto** (enumeración completa, gnp):
+
+```
+   m    |L| |F|   max error relativo
+  512    4   3    4,050e−15        1024   4   3    5,903e−15
+  512    5   3    4,350e−15        1024   5   3    5,602e−15
+  512    6   4    1,891e−15        1024   6   4    2,986e−15
+```
+
+⟹ **la identidad es exacta a precisión de máquina en las 6 celdas**. El puente **existe**,
+es un corolario de LM1, y con él `ε₂ = Q` se usa en el árbol nivel por nivel.
+**Hueco 2.3 cerrado** (falta sólo escribirlo como lema).
+
+## 3septies. ⚠ HG8 — el re-centrado por COLUMNA NO alcanza (y empeora con `m`)
+
+La salida propuesta para el trade-off del peel era **re-centrar en vez de pelar** (costo
+0 bits). Medido:
+
+```
+   m    η      B_spec(±1)   B_spec(re-centrado por columna)   umbral 1,5×gnp
+  1024  0,05      6,07              4,02                        6,11    OK
+  1024  0,10     17,51              5,73                        6,11    OK
+  1024  0,15     38,93             12,40                        6,11    NO
+  2048  0,05      9,67              4,04                        6,13    OK
+  2048  0,10     33,04             10,23                        6,13    NO
+  2048  0,22    172,85             60,81                        6,13    NO
+```
+
+⟹ **el re-centrado por columna reduce mucho (factor 3–5) pero NO alcanza** para
+`η ≥ 0,10`, y **el residual CRECE con `m`** (a `η = 0,10`: 5,73 a `m=1024` contra 10,23 a
+`m=2048`). **La vía barata no cierra el hueco de clase.**
+
+**Lectura estructural**: el centrado por columna quita el rank-1 del perfil de grados,
+pero el perfil deja estructura de **rank ≥ 2** que la columna no ve. Y eso es exactamente
+por lo que **(F-recentrado) re-centra POR PARES** (`q_{uv}`), no por columna. ⟹ el test
+correcto es el del re-centrado por pares con el **perfil estimado del propio host**
+(HG12, corriendo): si ése restablece la clase, el preprocesamiento cuesta **0 bits** (no
+borra vértices) y el hueco de DIC-B5 se cierra; si no, hay que tarifarlo.
+
+## 3octies. ✔✔ HG12 — EL RE-CENTRADO POR PARES SÍ RESTABLECE LA CLASE, A 0 BITS (hueco de DIC-B5 CERRADO)
+
+HG8 mostró que el re-centrado por **columna** no alcanza. Pero (F-recentrado) no re-centra
+por columna: re-centra **por pares** (`q_{uv}`). Medido, con el perfil **estimado del
+propio host** (`f_u` = grado normalizado, `q̂_{uv} = f_u f_v/f̄`) — que es lo que la
+arquitectura puede usar, sin oráculo:
+
+```
+   m    η     B(±1)    B(columna)   B(pares ORÁCULO)   B(pares ESTIMADO)   umbral
+  1024  0,05    6,07       3,91          3,92               3,93            5,92  OK
+  1024  0,10   17,51       5,90          3,91               3,91            5,92  OK
+  1024  0,15   38,93      12,66          3,90               3,91            5,92  OK
+  2048  0,10   33,04      10,39          4,01               4,01            6,00  OK
+  2048  0,15   75,78      24,23          3,99               3,99            6,00  OK
+```
+
+**Tres cosas, y las tres importan:**
+
+1. **El estimado iguala al oráculo** (3,91 vs 3,90) ⟹ **la identificabilidad funciona**:
+   no hace falta conocer el perfil, se lee del propio host.
+2. **Cae al nivel gnp** (≈ 3,9–4,0) desde 75,78 — **factor 19×** — y **NO crece con `m`**
+   (3,91 → 3,99 al doblar), a diferencia del de columna (5,90 → 10,39).
+3. **Cuesta 0 bits**: re-centrar no borra vértices.
+
+⟹ **El hueco de clase de DIC-B5 queda CERRADO**: el preprocesamiento por escala es
+(F-recentrado) por pares, es gratis en `log₂m`, y el peel queda **sólo para la ventana de
+grados** (barato, y con el corte acumulativo de `DIC_B1B2` §2sexies).
+
+⚠ **Una celda falla y hay que decir por qué**: a `η = 0,22` el estimado explota (1956 y
+1280) mientras el oráculo sigue en 3,92. Es **artefacto del generador de hosts**, no del
+método: con `η = 0,22` el perfil `f_u f_v/f̄` alcanza `0,72²/0,5 = 1,037 > 1`, el host
+satura el `clamp`, y el re-centrado divide por `√(c(1−c))` casi nulo. **La ventana
+operativa real es `[0,456, 0,544]` (`η ≈ 0,044`)**, un factor 5 por debajo del último `η`
+que pasa limpio.
+
 ## 4. Estado propio y qué queda
 
 ```

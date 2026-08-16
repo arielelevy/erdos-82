@@ -1,0 +1,16 @@
+HG12 — re-centrado POR PARES vs COLUMNA: restablece la clase a 0 bits?
+
+   m    eta   B(±1)    B(columna)   B(pares ORACULO)  B(pares ESTIMADO)  umbral  veredicto
+  1024  0.00     4.09       3.97           3.96             3.97       5.92   OK (clase a 0 bits)
+  1024  0.05     6.07       3.91           3.92             3.93       5.92   OK (clase a 0 bits)
+  1024  0.10    17.51       5.90           3.91             3.91       5.92   OK (clase a 0 bits)
+  1024  0.15    38.93      12.66           3.90             3.91       5.92   OK (clase a 0 bits)
+  1024  0.22    87.35      30.96           3.92          1956.26       5.92   NO alcanza
+  2048  0.00     3.98       3.94           3.94             3.94       6.00   OK (clase a 0 bits)
+  2048  0.05     9.67       4.10           3.94             3.95       6.00   OK (clase a 0 bits)
+  2048  0.10    33.04      10.39           4.01             4.01       6.00   OK (clase a 0 bits)
+  2048  0.15    75.78      24.23           3.99             3.99       6.00   OK (clase a 0 bits)
+  2048  0.22   172.85      61.26           3.98          1280.36       6.00   NO alcanza
+
+ (a) oraculo debe caer al nivel gnp; (b) ESTIMADO es el que decide el hueco
+ (c) el residual no debe crecer con m (el de columna SI crece: 5.73 -> 10.23)

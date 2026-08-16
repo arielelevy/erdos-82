@@ -36,6 +36,20 @@ apretón de L2.2 y el **Lema L2.2′** lo reparó el mismo día — §2.0; el cu
 
 ## 2. En curso AHORA (en orden)
 
+> ✔ **JORNADA DE REPARACIÓN 16/08 (VM `erdos`, Julia, 16 cores)** — de los **5 bloques
+> matemáticos** que dejó el gate, **4 CERRADOS y 1 avanzado**:
+> **(2) orden de centrado** ✔ la incompatibilidad era aparente (`q_v` empírico local es
+> algebraico, vale sobre cualquier host — HG5: 2,4e−12);
+> **(3) clase por escala** ✔ el re-centrado **por pares** con perfil **estimado** cae al
+> nivel gnp (75,78 → 3,99, **19×**), no crece con `m`, y cuesta **0 bits** (HG12);
+> **(4) peel** ✔ reparado por construcción (acumular y cortar en `εM`, salida por (a));
+> **(5) Lema D + T2** ✔ al cuerpo, y T2 con su enunciado honesto.
+> **(1) MX/E.2/ensamble**: MX′ probado y **dos de sus tres consumidores desaparecieron**;
+> E.2 pasó de "hace falta una idea" a **reducción al Lema D** (el objeto real DECRECE con
+> `k` mientras la cota crecía). Falta la correlación de 2 bloques para hosts de la clase.
+> Más: **el puente del árbol EXISTE y es exacto** (HG7, 2e−15 — hueco 2.3 cerrado).
+> Notas: `huecos_medidos_2026-08-16.md`, `E2_reparacion`, `E2_acople`, `MX_prima`.
+>
 > ⚠⚠ **GATE ADVERSARIAL 15/08 (12 agentes, 67 veredictos: 55 confirmados)**: el material
 > del 15/08 **no sobrevivió intacto**. **El plan de correcciones manda:
 > [`PLAN_correcciones_gate_2026-08-15.md`](PLAN_correcciones_gate_2026-08-15.md)** — seis

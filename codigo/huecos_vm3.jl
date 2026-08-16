@@ -139,7 +139,7 @@ function HG7(; ms=[512,1024], pares=[(4,3),(5,3),(6,4)], nrep=40)
                     for a in 1:(ell+kf); pr *= ((t>>(a-1))&1)==1 ? qall[a] : (1-qall[a]); end
                     pLF[t+1] = pr
                 end
-                Qdir = sum( pLF[t+1] > 0 ? NLF[t+1]^2/pLF[t+1] : 0.0 for t in 1:(1<<(ell+kf)) )/n^2 - 1
+                Qdir = sum( pLF[t+1] > 0 ? NLF[t+1]^2/pLF[t+1] : 0.0 for t in 0:((1<<(ell+kf))-1) )/n^2 - 1
                 # descomposicion por celda de L
                 NL = zeros(Float64, 1<<ell); cellu = [Int[] for _ in 1:(1<<ell)]
                 for u in idx
@@ -188,7 +188,7 @@ end
 
 function main()
     println("SUITE v3 — threads = ", Threads.nthreads())
-    HG5_HG6(); HG7(); HG8()
+    HG7(); HG8()
     println("\n== FIN v3 ==")
 end
 main()

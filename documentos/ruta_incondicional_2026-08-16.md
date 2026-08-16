@@ -53,7 +53,11 @@ Lo que lo frena hoy, y es concreto:
    se aprieta de `δ < κ` a `δ < (1−σ)κ = 0,04841`, y `δ*` la cumple con margen `1,36×`.
    **Margen en `σ`: 9,1×** — no es un cierre al filo.
 
-⟹ **Ésta es la que hay que atacar.** Si (a) cierra, T2 queda condicional **sólo** a la vara.
+⟹ ~~Ésta es la que hay que atacar.~~ ✔ **(a) CERRADO el 16/08 (noche)**, en cuatro pasos:
+la uniformidad en escala (margen 9,1×), la precondición de banda y el rank real r = 2, la
+constante del cociente modulado —medida y **decreciente** en m—, y el **Lema F.3c′** en
+banda ancha (Probado + FC2 5/5). ⟹ **(H2) la entrega el corte por construcción, y T2 queda
+condicional sólo a la vara y a los tres ítems mecánicos de (c).**
 
 ### (b) La vara — de *Medido* a *Probado*
 

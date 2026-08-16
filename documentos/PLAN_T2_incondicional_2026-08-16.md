@@ -138,6 +138,14 @@ enumeración **exacta** a `w=2` (factible hasta `k ≈ 6`) y probar ambos candid
 el que reproduzca el exacto es el correcto. **Es el método que el repo ya usa para validar
 ports (`pyrandom`, tolerancia 0).**
 
+**Paso 2bis (NUEVO, bloqueante)** — ⚠ al especializar TD-F′ a `w = 2` sale que el twist
+individual sobre los vértices del resto **desaparece** (no hay `a` en `J'` para `w` par),
+lo que predice **menos** cancelación en `w` par — y el perfil medido no muestra ninguna
+alternancia par/impar. **Sin resolver**: ver `vara_w2_tension_2026-08-16.md`. Protocolo
+obligatorio antes de correr: extender la enumeración **exacta** a `w=2` (factible hasta
+`k ≈ 6`) y exigir que la DFT la reproduzca **a 6 dígitos**, igual que el control
+`m1 = dft` que ya existe para `w = 1`.
+
 **Paso 3**: correr la DFT extendida a `k = 24..80` en los `w` medios.
 
 ```

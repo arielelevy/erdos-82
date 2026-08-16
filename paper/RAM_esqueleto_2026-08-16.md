@@ -156,6 +156,21 @@ que las dos ramas se igualen. ⚠ **Requiere `|B_R − B_B| ≤ 2g·L`** — sin
 reparto muy asimétrico no alcanza el valor (con `B_B = 0` el óptimo es `2gL`, no `3gL`).
 En nuestro uso el margen es 32×. Esto convierte un supuesto de contabilidad en un lema.
 
+⚠ **Y hay que decir cuál de las dos formas se usa, porque no son equivalentes.** En el
+material interno conviven una forma **aditiva** (`hom ≥ banco + (½+δ)log₂m_i`) y una de
+**máximo** (`hom ≥ max((½+δ)L_rem, B/2 + g·L_rem)`). La distinción no es de gusto: para
+`hom` la aditiva vale cuando las dos partes son homogéneas del mismo color, pero **para `F`
+no**, y el álgebra que las separa es de un renglón. Si `B` es completo en su color hacia
+`R`, e `R` induce un regular de grado `d_R`, entonces la unión es regular sólo si
+
+```
+d_R + |B| = (|B| − 1) + |R|   ⟺   d_R = |R| − 1   ⟺   R es un clique
+```
+
+⟹ **pegar un banco a un regular cualquiera no da un regular**: sólo si el regular es un
+clique. La forma aditiva es legítima para `hom`; para `F` en general hay que usar la de
+`max`. El manuscrito usa la de `max` y debe decirlo explícitamente.
+
 ### 1.8 Método: computar el techo antes de invertir
 
 Dos veces evitamos meses de trabajo computando primero **el techo de una ruta** —el mejor
@@ -232,11 +247,23 @@ el valor absoluto: si `B` mejora, el piso sube y el excedente es lo que sobreviv
 > verdadero y su alcance es visible: **no** es una cota para el problema de Erdős tal como
 > se plantea, sino para la clase.
 >
-> *Etiqueta: **Condicional** a (H2), a la vara, **y a tres ítems abiertos del mecanismo
-> estructural**: la cota exacta de both-sides, la reparación del peel acumulativo, y el
-> hueco de clase por escala. El propio checklist interno registra T2 como **no cerrado en
-> mecanismo**; esta etiqueta es estrictamente **más débil** que la del Teorema 1 y así
-> debe presentarse.*
+> *Etiqueta: **Condicional** a (H2), a la vara, y a los ítems abiertos del mecanismo
+> estructural. ⚠ **La lista de esos ítems estaba desactualizada**: los dos que encabezaban
+> —la cota exacta de both-sides y la reparación del peel acumulativo— **ya están cerrados**
+> en la fuente (DIC-B4 probado con la cota corregida; DIC-B5(b) reparado pelando de forma
+> acumulativa), y el tercero, el hueco de clase por escala, se cerró el 16/08 como
+> **Reducción** vía `(H2_i)`. Lo que queda realmente abierto es otra cosa:*
+>
+> - *los **anti-gemelos** (`w̃ ≈ −1`): están **en clase**, tienen ventana perfecta y
+>   `both → 0`, o sea que son **imbancables**. El arreglo —pedir el gap de **un solo
+>   lado**— ya está incorporado en (H1), pero hay que escribirlo como parte del teorema y
+>   no como una convención de la definición;*
+> - *la hipótesis `|B_R − B_B| ≤ 2g·L_f` de DIC-B3.1 (margen medido `32×`) y el
+>   encogimiento por `η`;*
+> - *la nota de re-entrada, que sigue sin escribirse.*
+>
+> *Con la lista corregida la etiqueta sigue siendo estrictamente **más débil** que la del
+> Teorema 1, y así debe presentarse — pero por las razones correctas.*
 
 **Por qué `liminf` y no un `sup` alcanzado.** El `Δ` sale de optimizar `δ′(δ)`, que es
 **estrictamente creciente** en `δ` sobre `[0, δ*)`: no hay máximo interior. Y `δ*` es a su
@@ -251,10 +278,19 @@ conocido para `R(k,k)`, no frente a `R(k,k)` mismo; **no toca Q2**, y no debe pr
 como un avance hacia ella. Sobre Q1 tampoco: mover una constante no cambia el orden.
 
 **Cómo se relaciona con el Teorema 1.** El Teorema 1 pide (H1); el Teorema 2 no. La
-diferencia la hace el mecanismo estructural, que **se dispara exactamente cuando (H1)
-falla**: si el host la cumple, corre el Teorema 1; si no, el par que la viola se explota
-por §1.7 y se recursa en un host menor. En las escalas donde corre el Teorema 1, (H1) vale
-por construcción. **(H2) NO se elimina por esta vía y queda en los dos teoremas.**
+diferencia la hace el mecanismo estructural: si el host cumple (H1), corre el Teorema 1; si
+no, el par que la viola se explota por §1.7 y se recursa en un host menor. En las escalas
+donde corre el Teorema 1, (H1) vale por construcción. **(H2) NO se elimina por esta vía y
+queda en los dos teoremas.**
+
+⚠ **No es un "exactamente", y una versión previa lo escribía así.** El sii no vale en
+ninguna de las dos direcciones. Hacia un lado: (H1) es un **máximo** —basta un par para
+romperla— mientras que el lema del banco pide **masa**, de modo que en el caso más común
+(pocos gemelos, `|V_tw| ≤ m/log²m`) la violación se resuelve **borrando en una sola
+pasada**, sin disparar el banco y conservando el gap con `ε₀(1−o(1))`. Hacia el otro: la
+rama por ventana de DIC-B5(a) se dispara **sin referencia a (H1)**. Lo correcto es decir
+que el mecanismo **cubre** los casos en que (H1) falla con masa, no que se active
+exactamente ahí.
 
 El intercambio **cuesta**: `Δ = 0,0031` contra el `δ* = 0,0356` del Teorema 1. Formalmente,
 el mecanismo sólo aporta cuando `δ > g − ½ = 0,01929` — que es el umbral **derivable** en
@@ -394,14 +430,30 @@ del propio host.
 
 Ese último paso merece un comentario, porque es donde el aparato se gana el derecho a
 existir: un host con perfil de densidad tiene energía espectral alta y **queda fuera** del
-régimen donde todo lo anterior funciona. Medimos que re-centrar por pares —usando el
-perfil **estimado de los grados**, sin oráculo— baja la energía de `75,8` a `3,99`, el
-nivel de un grafo aleatorio, sin degradar al doblar `m` y **sin costo** en la cota final,
-porque no borra vértices.
+régimen donde todo lo anterior funciona.
 
-⚠ **Pero medir no es probar.** El re-centrado **apunta** a la hipótesis (H2) y no la
-garantiza: no tenemos un teorema que diga que siempre la restablece. Por eso (H2) figura
-como hipótesis del Teorema 1 y no como consecuencia del preprocesamiento.
+⚠ **Y acá hay que separar dos objetos que el borrador confundía, porque tienen el mismo
+rol y etiquetas distintas.**
+
+**(i) El corte espectral** `Π_{λ² ≥ m^{1+b₀}}`. Remueve el subespacio de arriba, y el
+residual satisface (H2) **por construcción** — es tautológico, no hay nada que medir.
+**Etiqueta: Probado.** ⚠ Pero **no cuesta cero**, y decir que sí es el error: lo removido
+hay que absorberlo. Sus autovectores *spread* entran en banda; los *localizados* viven en
+`≤ m^{1−κ}` coordenadas y un `L` típico los toca con probabilidad `≤ ℓ·m^{−κ}`, así que se
+absorben con el presupuesto `m^{−δ}` de `L`-típicos **siempre que `δ < κ = b₀/4`**. De ahí
+sale la banda de `b₀`, y ése es el costo real: no bits, sino una restricción sobre `δ` y
+una hipótesis de tipicidad.
+
+**(ii) El estimador de perfil.** Re-centra por pares usando el perfil **estimado de los
+grados**, sin oráculo. Medimos que baja la energía de `75,8` a `3,99` —el nivel de un
+grafo aleatorio—, que el estimado **iguala al oráculo**, y que no degrada al doblar `m`.
+Éste sí **no borra vértices y no cuesta bits**. **Etiqueta: Medido.**
+
+⚠ **Medir no es probar, y los dos no son intercambiables.** El corte *prueba* (H2) pero
+cobra en la banda de `δ`; el estimador *no la garantiza* —no hay teorema que diga que
+siempre la restablece— pero no cobra nada. Por eso (H2) figura como **hipótesis** del
+Teorema 1 y no como consecuencia del preprocesamiento: la versión que la entregaría gratis
+es la medida, no la probada.
 
 ### 3.4 El conteo global
 
@@ -504,6 +556,26 @@ cuenta verificada por cinco vías independientes**, con grillas que no mueven el
 ⚠ **El layer-cake va en el cuerpo, no en el apéndice.** `δ*` se calcula con su parámetro
 `γ`, y es además uno de los dos generadores del `n₀` (§2). Mandarlo entero al apéndice deja
 el número principal sin su derivación.
+
+### 3.9 Qué queda en el apéndice, y por qué
+
+Esta sección presenta el esqueleto lógico, no la cadena completa. Lo que **no** aparece
+arriba y sí tiene que estar en el paper, con el criterio de por qué puede ir atrás:
+
+```
+R′(i) y R′(ii)          las dos ramas del recuento; mecánicas dado §3.4      apéndice
+el árbol A.1            estructura la tipicidad condicional; sin ideas       apéndice
+                        nuevas, pero es donde vive el presupuesto m^{−δ}
+                        que §3.3(i) consume  ⟹  referencia cruzada obligatoria
+Paley–Zygmund           el segundo momento del conteo; estándar              apéndice
+(RATIO-EQ) dim-1        el caso base del cociente; una cuenta                apéndice
+layer-cake              ⚠ NO — deriva δ* y genera el n₀                      CUERPO
+la vara                 ⚠ NO — es el único Medido load-bearing (§3.7)        CUERPO
+```
+
+El criterio es uniforme: va al apéndice lo que es **mecánico dado lo de arriba**, y se
+queda en el cuerpo lo que **produce un número del enunciado** o lo que **carga una etiqueta
+inferior a Probado**.
 
 ---
 
@@ -643,9 +715,15 @@ y esa fecha tiene que estar citado en un paper que se llama *"con identidades de
 corresponde decir explícitamente qué se solapa y qué no. Nuestro propio companion
 type-based (arXiv:2608.08169) también va citado.
 
-**Herramientas que no se aplican.** Catalogamos y descartamos con razón explícita más de una
-docena de técnicas estándar (la lista completa, con la razón de cada una, está en el
-apéndice). ⚠ **La razón común que dábamos era falsa**: decíamos que la construcción extremal
+**Herramientas que no se aplican.** Catalogamos y descartamos con razón explícita
+**dieciséis** técnicas, en **cinco categorías** —las que piden densidad, $H$-libertad o
+pseudoaleatoriedad; las que piden estructura algebraica o model-teórica; las que apuntan al
+régimen correcto pero no a la estructura; las candidatas nuevas de este trabajo; y las que
+miden la dimensión equivocada— —contenedores, pseudoaleatoriedad rala, métodos aditivos, entropía,
+graphons, entre otras—. ⚠ El número no es una impresión: la lista está enumerada, una
+subsección por técnica, y va **completa al apéndice** con la razón de cada una. Citarla es
+obligatorio: un "más de una docena" sin lista es exactamente el tipo de afirmación que un
+referee no puede verificar. ⚠ **La razón común que dábamos era falsa**: decíamos que la construcción extremal
 es heterogénea en su perfil de probabilidades *"y no en sus grados"*, y AKS §3.1 usa
 `p_i = 1/4 + i/(2n)`, de modo que **los grados esperados varían por un factor 3**. Dyson y
 McKay describen ambos resultados como *"proved using a heterogeneous random graph"*. La

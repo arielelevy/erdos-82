@@ -62,6 +62,22 @@ Los dos teoremas, como quedan:
 > control supera la vara, y el margen **certificado** es **2,8 %** (criterio S2; el puntual
 > S1 da 3,6 % pero a `k=7` se apoya en dos clases de peso sin resolver). No el "3×".
 
+> **GATE 3 (16/08, tarde) — 32 hallazgos sobre las secciones que nadie habia revisado.**
+> Cuatro referees + verificador; el verificador reprodujo diez con codigo propio y le bajo
+> el precio a tres. **Lo peor**: (H2) estaba enunciada sobre la matriz de SIGNOS, donde es
+> falsa en casi toda la clase (spike , medido  a ); va sobre
+> la **re-centrada**, y el sustraendo de la identidad es , no . Ademas T2
+> condicionaba sobre un antecedente que el propio texto declara falso (enunciado vacio),
+> §4(b) tenia **diez slots vacios** (bash se comio los backticks) y afirmaba una
+> cuantificacion inexistente, y **cuatro errores sobre trabajo ajeno**. Todo arreglado;
+> disposicion en .
+> **Los dos bloqueantes del LaTeX, CERRADOS el mismo dia** ():
+>  nombraba **dos** objetos —gap de gemelos Y exponente del corte espectral—, y
+> confundirlos daba : **mata los dos teoremas**. Bautizado ****, banda
+>  **no vacia**, fijado en . Y (H2) **no es hereditaria por escala**
+> (verificado) pero **no necesita serlo**: el corte la re-establece a costo cero bits;
+>  queda como **Reduccion**, con la cota de union sobre  escalas.
+
 **Lo siguiente, en orden:**
 
 1. **Pasar el esqueleto a LaTeX** (`paper/RAM_esqueleto_2026-08-16.md` está completo en

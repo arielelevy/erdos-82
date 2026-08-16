@@ -178,7 +178,20 @@ el valor absoluto: si `B` mejora, el piso sube y el excedente es lo que sobreviv
 > `⟨z_u, z_{u′}⟩ / n ≤ 1 − 2ε₀`, **de un solo lado**, con `z` los centrados normalizados
 > por columna sobre la población `V∖L` y `n = |V∖L|`. La hipótesis se instancia con
 > `ε₀(δ) = (1 − 2^{−2δ/(½+δ)})/2` — en `δ*` da `0,04401`.
-> **(H2) clase espectral.** `B_spec := λ_max(X)²/m ≤ m^{ε₀'}` tras el preprocesamiento.
+> **(H2) clase espectral.** `B_spec := λ_max(X̃)²/m ≤ m^{b₀}` con `b₀ = 0,20`, donde `X̃`
+> es la matriz **re-centrada** del host preprocesado y `λ_max := max_i|λ_i|`.
+> ⚠ Tres precisiones que el enunciado necesita y que una versión previa omitía: **(i)** la
+> hipótesis es sobre `X̃`, no sobre la matriz de signos —sobre ésa es falsa en casi toda la
+> clase, por un spike de rango uno `Θ((2q̄−1)²m)`—; **(ii)** `b₀` **no** es el `ε₀` del gap
+> de gemelos: son dos constantes distintas que hasta el 16/08 compartían símbolo, y la
+> banda de `b₀` es `(0,1424, 0,45)` porque la cadena pide `δ < b₀/4` con `δ` hasta `δ*` y
+> el adversario de §4(a) debe quedar afuera; **(iii)** se pide **en cada escala** que la
+> recursión visita, `(H2_i)`, porque **no es hereditaria** —verificado: `λ_max` queda casi
+> invariante mientras `m` encoge, así que `B_spec` infla— pero **no necesita serlo**: el
+> corte espectral la re-establece en cada escala sin borrar vértices, y lo que se paga es
+> la absorción del subespacio removido (rank medido `1–14`, `O(log³m)` por el Lema F.1),
+> vía una cota de unión sobre las `O(log m)` escalas. *Etiqueta de ese último paso:
+> **Reducción** — falta escribir que la absorción de F.2(2) es uniforme en la escala.*
 >
 > ⚠ **Son DOS hipótesis de host, no una.** Hay hosts que cumplen (H1) con holgura (gap
 > medido `0,38–0,42` contra el `0,044` exigido), están normalizados, **y violan (H2)** —

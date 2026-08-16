@@ -21,7 +21,8 @@ Estado global: `estado_2026-08-09.md`.
 > escala; si no, se borran (costo `O(1/log²m)`, acumulativo con corte).
 > **(P4) Re-centrado por pares** (F-recentrado). Se estima el perfil de densidad del
 > propio host (identificable desde los grados) y se re-centra por pares, entregando
-> `B_spec ≤ m^{ε₀'}`. **Costo: cero bits** — no borra vértices.
+> `B_spec ≤ m^{b₀}`. **Costo: cero bits** — no borra vértices. (⚠ `b₀`, bautizado el
+> 16/08, **no** es el `ε₀` de gemelos: ver `b0_y_H2_escala_2026-08-16.md`.)
 >
 > Sobre `H` así construido se definen los estadísticos con **centrado por columna**:
 > `q_v :=` densidad empírica de la columna `v` **sobre la población que se promedia**.
@@ -34,7 +35,9 @@ Ninguna de las dos la entrega el preprocesamiento; **las dos son hipótesis**:
   población, **de un solo lado**, con `n` el tamaño de esa población. ⚠ **El divisor es
   `n`, no `m`** — la población es `V∖L`, y con `/m` la normalización no es la que usan las
   identidades. *(Unificado acá; algunos documentos internos escribían `/m`.)*
-- **(H2) clase espectral**: `B_spec = λ_max²/m ≤ m^{ε₀'}`.
+- **(H2) clase espectral**: `B_spec = λ_max(X̃)²/m ≤ m^{b₀}`, con `b₀ = 0,20` y `X̃` la
+  matriz **re-centrada** (sobre la de signos es falsa: spike `Θ((2q̄−1)²m)`). Y se pide
+  **por escala** —`(H2_i)`—, re-establecida por el corte, no heredada.
 
 ⚠ **(P4) apunta a (H2) pero NO la garantiza**: el re-centrado la restablece en los
 regímenes medidos (`η ≤ 0,15`, energía de 75,8 a 3,99), pero **no hay teorema** que diga

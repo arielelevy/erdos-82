@@ -834,7 +834,7 @@ vigente): `MAPA.md`. Registro día a día: `historia/mapa_archivo_2026-08-15.md`
 Ramsey**, con un mecanismo que no es Ramsey. En números: el piso conocido es
 `0,5193·log₂n` (Gupta–Ndiaye–Norin–Wei 2024, vía `R(k,k) ≤ 3,7992^k`); nuestro resultado
 incondicional da `0,5224·log₂n`. **El excedente probado es `+0,0031·log₂n`** — medio punto
-porcentual. Con una hipótesis sobre el host (el "gap de gemelos") sube a `0,5356`.
+porcentual. Con las hipótesis de host (gap de gemelos **y** clase espectral — son **dos**, no una) sube a `0,5356`.
 
 **Por qué el número es chico y por qué igual importa.** El resultado está encajado entre
 dos cotas de Ramsey: hereda el piso de Ramsey **diagonal**, y su techo `δ* = 0,0356` es

@@ -20,8 +20,9 @@ a su nota, y el estado global manda en `documentos/estado_2026-08-09.md`.
 apretón de L2.2 y el **Lema L2.2′** lo reparó el mismo día — §2.0; el cuantificador de
 (E2) queda recuperado.)* Los dos teoremas, como quedan:
 
-- **T1**: `F(G) ≥ (½+δ)·log₂n` para todo `δ < δ* = 0,0356` — condicional a **gap de
-  gemelos** (única hipótesis de host) + **la vara** (único Medido load-bearing: P1-puro
+- **T1**: `F(G) ≥ (½+δ)·log₂n` para todo `δ < δ* = 0,0356` — condicional a **DOS**
+  hipótesis de host (gap de gemelos **y** clase espectral `B_spec`; el gate 16/08 refutó
+  que fuera una sola: hay hosts con gap holgado que violan la clase) + **la vara** (único Medido load-bearing: P1-puro
   exacto `k ≤ 8`, curva `Σ^{1/k}` margen 3×, twin discrimina).
 - **T2**: `f(n) ≥ 0,521·log₂n` — **incondicional en host** (bancos de books comen las
   fallas); comparte la vara con T1; falta sólo **DIC-B1/B2 por escrito**.

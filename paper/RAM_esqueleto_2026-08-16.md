@@ -4,8 +4,8 @@
 post-reparaciones. **Cada enunciado lleva su etiqueta interna** (regla del repo: nada sale
 con etiqueta superior a su estado). Plano: `RAM_simplificacion_v2_2026-08-16.md`.
 
-> **Encuadre.** La cota incondicional pasa de `0,5193·log₂n` (heredada de Ramsey) a
-> `0,5224·log₂n`: un excedente de **`+0,0031·log₂n`**. Lo que se ofrece no es ese número
+> **Encuadre.** El resultado se enuncia como `liminf f(n)/log₂n ≥ g + Δ`, donde `g` es la
+> constante del piso de Ramsey vigente (hoy `0,51929`) y **`Δ = 0,0031`** es el aporte. Lo que se ofrece no es ese número
 > sino **el aparato que lo produce** —que genera la ganancia sin usar Ramsey— y los
 > **límites** de §4, que dicen exactamente hasta dónde llega esta
 > arquitectura y por qué.
@@ -145,9 +145,10 @@ comunes son grandes simultáneamente**: el acuerdo se parte exacto en "ambos ady
 casi-gemelo sin elegir color de antemano.
 
 **Composición off-diagonal.** Un conjunto bicolor completo hacia el resto compone con la
-región de Ramsey dando `(B_R + B_B)/2 + g·L`, **para cualquier reparto adversarial de
-colores**: se eligen los dos índices de Ramsey de modo que las dos ramas se igualen. Esto
-convierte un supuesto de contabilidad en un lema.
+región de Ramsey dando `(B_R + B_B)/2 + g·L`: se eligen los dos índices de Ramsey de modo
+que las dos ramas se igualen. ⚠ **Requiere `|B_R − B_B| ≤ 2g·L`** — sin esa hipótesis el
+reparto muy asimétrico no alcanza el valor (con `B_B = 0` el óptimo es `2gL`, no `3gL`).
+En nuestro uso el margen es 32×. Esto convierte un supuesto de contabilidad en un lema.
 
 ### 1.8 Método: computar el techo antes de invertir
 
@@ -163,41 +164,64 @@ prueba que testeaban.
 
 ## 2. Resultados
 
+Sea `g := 1/log₂ B` la constante que da el piso de Ramsey vigente, con
+`R(k,k) ≤ B^{k+o(k)}`. Hoy `B = 3,7992…` (Gupta–Ndiaye–Norin–Wei 2024) y `g = 0,51929…`.
+Enunciamos los resultados **en términos de `g`**, porque el aporte es el excedente y no
+el valor absoluto: si `B` mejora, el piso sube y el excedente es lo que sobrevive.
+
 > **Teorema 1.** Sea `δ < δ* = 0,0356`. Existe `n₀(δ)` tal que todo grafo `G` de orden
-> `n ≥ n₀` **cuyo host post-normalización satisface el gap de gemelos** cumple
-> `F(G) ≥ (½+δ)·log₂ n`.
+> `n ≥ n₀(δ)` **cuyo host tras el preprocesamiento (Definición 3.1) satisface las
+> hipótesis de host (H1) y (H2)** cumple `F(G) ≥ (½+δ)·log₂ n`.
 >
-> *Etiqueta: **Condicional** — al gap de gemelos (única hipótesis de host, definida abajo)
-> y a la vara de cancelación (**Medido**: exacta en el caso puro hasta `k = 8`; en la curva
-> operativa `Σ^{1/k} = 1,65–1,81` contra una vara de `1,947`, con celdas resueltas en
-> `k = 4` y `k = 6` y 11 de 16 plantillas sin resolver en `k = 5`).*
+> **(H1) gap de gemelos.** Para todo par `u ≠ u′` fuera de `L`:
+> `⟨z_u, z_{u′}⟩ / n ≤ 1 − 2ε₀`, **de un solo lado**, con `z` los centrados normalizados
+> por columna sobre la población `V∖L` y `n = |V∖L|`. La hipótesis se instancia con
+> `ε₀(δ) = (1 − 2^{−2δ/(½+δ)})/2` — en `δ*` da `0,04401`.
+> **(H2) clase espectral.** `B_spec := λ_max(X)²/m ≤ m^{ε₀'}` tras el preprocesamiento.
 >
-> **El gap de gemelos**: para todo par `u ≠ u′` del host, `⟨z_u, z_{u′}⟩/n ≤ 1 − 2ε₀`,
-> **de un solo lado** (los pares anti-correlacionados existen y no se excluyen), con
-> `ε₀ ∈ [0,0440, 0,068]`.
+> ⚠ **Son DOS hipótesis de host, no una.** Hay hosts que cumplen (H1) con holgura (gap
+> medido `0,38–0,42` contra el `0,044` exigido), están normalizados, **y violan (H2)** —
+> el adversario de §4(a) es uno. Las dos son independientes y ninguna implica la otra.
 >
-> ⚠ **El `n₀` es astronómico**: la serie del ensamble impone `n₀ ≥ 2^45` con las
-> constantes escritas, y ése es el término que domina.
+> *Etiqueta: **Condicional** a (H1), (H2) y a la vara de cancelación (**Medido**).*
 
-> **Teorema 2.** Para todo `δ < δ*`, `f(n) ≥ (½ + δ′(δ))·log₂ n` con
-> **`sup δ′ = 0,0224`**, sin hipótesis sobre el host.
+> **Teorema 2.** `liminf_{n→∞} f(n)/log₂ n ≥ g + Δ`, con **`Δ = 0,0031`**, sin la
+> hipótesis (H1).
 >
-> *Etiqueta: **Corolario del Teorema 1** — usa el mismo aparato; "sin hipótesis de host"
-> refiere a las hipótesis, no al aparato.*
+> *Etiqueta: **Condicional** a (H2), a la vara, **y a tres ítems abiertos del mecanismo
+> estructural**: la cota exacta de both-sides, la reparación del peel acumulativo, y el
+> hueco de clase por escala. El propio checklist interno registra T2 como **no cerrado en
+> mecanismo**; esta etiqueta es estrictamente **más débil** que la del Teorema 1 y así
+> debe presentarse.*
 
-**Cómo se relaciona con el Teorema 1** (sin este párrafo el Teorema 2 se lee como una
-contradicción). El Teorema 1 pide el gap de gemelos; el Teorema 2 no pide nada. La
-diferencia la hace el mecanismo estructural: **se dispara exactamente cuando el gap
-falla**. Si el host lo cumple, corre el Teorema 1; si no, el par que lo viola se explota
-por §1.7 y se recursa en un host menor. En las escalas donde corre el Teorema 1, entonces,
-**el gap vale por construcción**. El precio es que hay que instanciar el Teorema 1 con
-`δ ≥ 0,0273` para que el intercambio sea favorable — no es una hipótesis nueva, es qué
-punto de la familia del Teorema 1 se usa.
+**Por qué `liminf` y no un `sup` alcanzado.** El `Δ` sale de optimizar `δ′(δ)`, que es
+**estrictamente creciente** en `δ` sobre `[0, δ*)`: no hay máximo interior. Y `δ*` es a su
+vez un supremo sobre el parámetro `γ` del layer-cake, tampoco alcanzado. **Doble supremo
+no alcanzado** ⟹ el enunciado correcto es un `liminf`, y para cada `δ` fijo hay un `n₀(δ)`
+que **no es uniforme en `δ`**.
 
-**Observación (sobre cómo leer el número).** El excedente probado sobre el piso de Ramsey
-vigente es **`+0,0031·log₂n`**. No corresponde presentarlo como "`0,5224` contra `0,5193`"
-sin decir que **el mecanismo se anula si la constante diagonal de Ramsey baja ~4 %** — o
-sea, el margen es real pero frágil frente al progreso en Ramsey diagonal.
+**Cómo se relaciona con el Teorema 1.** El Teorema 1 pide (H1); el Teorema 2 no. La
+diferencia la hace el mecanismo estructural, que **se dispara exactamente cuando (H1)
+falla**: si el host la cumple, corre el Teorema 1; si no, el par que la viola se explota
+por §1.7 y se recursa en un host menor. En las escalas donde corre el Teorema 1, (H1) vale
+por construcción. **(H2) NO se elimina por esta vía y queda en los dos teoremas.**
+
+El intercambio **cuesta**: `Δ = 0,0031` contra el `δ* = 0,0356` del Teorema 1. Formalmente,
+el mecanismo sólo aporta cuando `δ > g − ½ = 0,01929` — que es el umbral **derivable** en
+una línea (`δ′(δ) = g − ½` exactamente ahí, y por debajo la fracción bancada sale del
+dominio del modelo). ⚠ *En versiones previas circuló un umbral `0,0273` sin derivación;
+no lo usamos.*
+
+> **Observación (sobre cómo leer el número).** `g + Δ = 0,5224` con el `B` vigente. No
+> corresponde presentarlo como "`0,5224` contra `0,5193`" sin decir que **el excedente es
+> `Δ = 0,0031` y que el mecanismo se anula si `B` baja ~4 %**. Escrito como `g + Δ`, el
+> enunciado sobrevive a que mejore Ramsey; escrito como `0,5224`, no.
+
+> ⚠ **El `n₀` es astronómico, y más de lo que declaramos antes.** No lo domina el ensamble
+> (`2^45`) como decía una versión previa de este esqueleto: lo domina el layer-cake, vía
+> `log₂ n₀ ≳ (w₃/δ)·log log n`. Con los `(γ, δ*, w₃)` de la fuente,
+> **`log₂ n₀` va de `2,5·10⁴` a `3,1·10⁶`** según `γ` — o sea `n₀` del orden de
+> `2^{10⁴}`–`2^{10⁶}`. Hay que declararlo así.
 
 ---
 

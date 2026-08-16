@@ -55,8 +55,9 @@ LM4   Markov masa-típico                   — el cuantificador "todos salvo m^
 (= A.1, y peor) · **MX** (§1, sin consumidores) · **BK-W.1′ para el ensamble** (la ruta
 que lo usaba está muerta; sigue vivo para su uso original).
 
-**De las tres "pruebas largas": quedan dos.** S1.1 y el ensamble siguen siendo largas;
-**E.2 dejó de serlo** — con el Lema D y el condicionamiento en `π` es media página.
+**De las tres "pruebas largas": queda UNA.** E.2 bajó a media página con el Lema D, y
+el **ensamble COLAPSA con E.2** (sin expandir son el mismo cociente — ver
+`ensamble_colapsa_2026-08-16.md`). Queda **S1.1**.
 
 ## 3. Lo que las reparaciones dejaron como instrumento único
 

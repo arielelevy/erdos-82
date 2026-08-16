@@ -112,15 +112,13 @@ Rebanado L²:
   S2 (Parseval S2.1)          PROBADO exacto         134k F₀ (+ 635k VM)
   BK-K                        PROBADO                SMOOTH_BKK; BKL1/BKL2; 4·B_spec
   BK-W                        PROBADO (abaratado)    SMOOTH_BKW; BW2 19–23× a k=6
-  Ensamble (base sesgada)     IDENTIDAD Probada /    masa CANCELADA; SC1 1,8e-15.
-                              cotas por la RUTA      ACTUALIZADO 16/08: las cotas viejas
-                              NUEVA (16/08)          usaban MX (refutado) y la exencion
-                                                     del piso (falsa por m^3) - pero con
-                                                     la ruta de E.2 (NO expandir, Lema D)
-                                                     esas cotas DEJAN DE EXISTIR: sin
-                                                     expansion no hay E_den. Falta
-                                                     escribirla como tal. m0 >= 2^45
-                                                     DOMINA el n0
+  Ensamble (base sesgada)     COROLARIO de E.2-B      la identidad (masa cancelada,
+                              (16/08)                 SC1 1,8e-15) se CONSERVA. Sus
+                                                      cotas NO hay que rehacerlas:
+                                                      desaparecen con la expansion.
+                                                      Ensamble y E.2 son el MISMO objeto
+                                                      sin expandir => las 3 pruebas
+                                                      largas quedan en UNA (S1.1)
   E.2 — la ruta VIEJA         MUERTA (16/08)         expandir en T y sumar |·| tira la
                                                      independencia exacta: la serie CRECE
                                                      con k (HG9: 8× de k=4 a k=5), y la

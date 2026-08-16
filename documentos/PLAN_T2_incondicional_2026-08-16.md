@@ -155,17 +155,36 @@ riesgo      es el frente
 
 ## ⚠ ¿Cuánto de esto depende de la VM? — **casi nada, y eso cambia el orden mental**
 
-Medido el 16/08, no estimado:
+Medido el 2026-08-16, no estimado:
 
+```
+BLOQUE B (los tres mecánicos)   NO depende de la VM
+                                escritura + un grep + una simulación chica del peel
 
+A.1 (perfiles Λ_w a k = 5..9)   SÍ — pero ya está corriendo y ya está pagado.
+                                Mejora el margen (0,79 % → ~10,8 %) y extiende la
+                                tendencia empírica, pero NO DECIDE NADA.
+
+A.2 (la DFT a w ≥ 2)            NO — corre LOCAL en 78 s.
+                                Verificado: control k = 8/12/16 más la serie hasta
+                                k = 80, y reproduce el log guardado dígito por dígito
+                                (0,8618 · 0,8773 · 0,8892 · 0,9066 · 0,9187 · 0,9316 ·
+                                0,9453), lo que de paso confirma que el log no estaba
+                                viciado.
+
+A.3 (la prueba)                 NO — no es cómputo
+```
 
 ⟹ **el camino crítico no está limitado por cómputo: está limitado por entendimiento.** El
-paso bloqueante de todo el Bloque A es **pinchar la semántica de  para **, que
-es leer una derivación, no correr nada. Una vez resuelto eso, la medición que decide si la
-vara es demostrable o falsa **cuesta un minuto en la laptop**.
+paso bloqueante de todo el Bloque A es **pinchar la semántica de `σ` para `|J₀| = w`**, que
+es leer una derivación, no correr nada. Una vez resuelto eso, **la medición que decide si
+la vara es demostrable o falsa cuesta un minuto en la laptop**.
 
-Y al revés: **la VM no está en el camino crítico**. Lo que hace es valioso —resolver las
-celdas y extender la tendencia empírica— pero si mañana no estuviera, el plan avanza igual.
+Y al revés: **la VM no está en el camino crítico.** Lo que hace es valioso —resolver las
+celdas `noresu` y extender la tendencia— pero si mañana no estuviera, el plan avanza igual.
+
+⚠ Eso también reordena la prioridad: se venía tratando la vara como *"el ítem que necesita
+cómputo pesado"*, y **no es cierto**. Necesita una lectura.
 
 ## Orden, y por qué
 

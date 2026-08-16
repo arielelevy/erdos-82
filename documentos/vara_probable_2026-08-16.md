@@ -1,4 +1,11 @@
-# ¿La vara se puede probar? — sí en estructura: está reducida a **una** cota de cola, la más barata del programa. Y de paso, el margen de T1 no era 2,8 %
+# ¿La vara se puede probar? — ⚠ §1 RETIRADA (ver corrección); §2 en pie: el margen de T1 no era 2,8 %
+
+> ⚠⚠ **§1 de esta nota está RETIRADA el mismo día** — ver
+> `vara_probable_CORRECCION_2026-08-16.md`. La reducción por layer-cake que cito abajo es
+> de `TD_cierre` (09/08) y **el repo la retiró el 13/08**: la DFT hasta `k = 80` mostró que
+> la tasa por vértice **→ 1** y cruza `0,947` en `k ≈ 80`, así que la "zona libre" se vacía.
+> La ruta viva es **agregada** (género P1-frac: barra constante, margen creciente en `k`).
+> **§2 —la dependencia en `δ` y los márgenes— NO está afectada y sigue valiendo.**
 
 **2026-08-16 (noche).** Dos cosas, y la segunda es una corrección. Estado global:
 `estado_2026-08-09.md`. Verificación: `codigo/vara_por_delta.py`.

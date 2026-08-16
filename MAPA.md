@@ -154,7 +154,7 @@ la vara                Medido, margen 0,79 %    Medido, margen 2,45 %
 > ★★★ **BLOQUE B CERRADO (16/08, noche) — T2 depende de UNA sola cosa: la vara.**
 > Los tres mecánicos, cerrados: **anti-gemelos** (no violan (H1), que es unilateral ⟹ nada
 > que bancar), **`|B_R−B_B| ≤ 2g·L_f`** (PROBADA sin hipótesis sobre los colores, margen
-> `31,6×` — y el "32× medido" que se citaba **era esta cuenta**), y **la re-entrada**
+> `31,6×`, y es una cuenta, no una medición), y **la re-entrada**
 > (presupuesto `0,187` b/v; AKS **no** se re-paga por escala). `BLOQUE_B_cerrado`.
 > **Y la vara es `(H_w-cond)`** (`vara_es_Hw`), con la versión **en media probada
 > incondicional**. Medido esta noche en la franja media —la única zona que la prueba
@@ -201,8 +201,7 @@ errores que cambiaban enunciados y que **tres revisiones a mano no habían visto
   Accionable: **C4** (barato, con control propio: `k=1` debe reproducir el `0–4 %` de
   `medir_steering`) y después **C3**, que es binario — si `τ` crece con `y` la línea vive;
   si queda `O(1)`, se rediseña la dicotomía. Hueco conocido: `log m` en la rama
-  estructural. Antes decía: viva, prioridad BAJA (el hueco es `log m` en la única rama estructural a
-  escala `ω(log m)`). `kswaps_plan_2026-08-11.md`.
+  estructural a escala `ω(log m)`. Plan y criterios: `kswaps_plan_2026-08-11.md`.
 - **(BOOT′ v2) / T1-RLCD**: retomables si (RAM) se traba. `F ≥ 2,34√m` en la ventana
   estrecha (serie `F/m^{2/3}` plana 1,25–1,53, `m ≤ 64`); T1 ⟸ RLCD vía determinante de
   codegrees (sd 0,160). Archivo del MAPA §4octies/§5.

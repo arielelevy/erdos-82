@@ -904,30 +904,34 @@ mientras que **T1 no puede**, y eso está probado: quitar (H1) cuesta `δ`, y lo
 tras pagarlo *es T2*. No son dos resultados independientes: son el mismo con y sin pagar el
 peaje. T1 es además el **más expuesto a la vara** (margen `0,79 %` contra `2,45 %`).
 
-**De qué depende el resultado, dicho sin vueltas.** ⚠ *(Corregido el 16/08: esta sección
-decía que `0,5224` era incondicional y que dependía de la combinatoria y del piso de Ramsey
-"de nada más". Es falso, y era el error de etiquetado más caro del README.)*
+**De qué depende el resultado, dicho sin vueltas.**
 
-Hay **dos** hipótesis sobre el host, independientes entre sí —un **gap de gemelos** (H1) y
-una **clase espectral** (H2)—, y hay hosts que cumplen la primera con holgura y violan la
-segunda, así que no se puede hablar de "una hipótesis de host". Ahora bien:
+`0,5224` **no es incondicional**. Depende de una sola cosa —**la vara de cancelación**—,
+que es la única pieza de toda la cadena con etiqueta **Medido, no Probado**. `0,5356`
+depende además de **(H1)**, el gap de gemelos, y esa dependencia es **permanente**: quitar
+(H1) cuesta `δ`, y lo que queda tras pagarlo *es* `0,5224`.
 
-- `0,5224` **elimina (H1)**, no (H2). El mecanismo estructural (bancos de books) se come las
-  fallas del gap de gemelos, pero **(H2) queda**, y (H2) es una hipótesis de host. Por eso
-  el enunciado correcto va **sobre la clase `𝒞`** de grafos cuyo host la satisface, y no
-  sobre `f(n)` a secas: `f(n)` es un mínimo sobre *todos* los grafos, y hay grafos que
-  violan (H2).
-- `0,5356` pide **las dos**.
-- Y **las dos cotas comparten la vara**, que es la única pieza con etiqueta **Medido, no
-  Probado** — la vara de cancelación: en las tres
-familias sobre la curva operativa (`k = 3..7`), `Σ^{1/k}` da `1,62–1,88` en los dos hosts
-sanos, **5/5**. ⚠ **La vara depende de `δ`** y no es `1,947` a secas: T1 (`δ*`) pide
-`1,90995` y T2 (`δ′`) pide `1,94143`, así que los márgenes son **`0,79 %` (T1)** y
-`2,45 %` (T2) en unidades de `Σ`, o `1,18×` y `1,88×` en unidades de `δ` — que es lo que el
-teorema pide, y hay que dar las dos lecturas. Y el control
-adversarial (`twin`) **supera** la vara (`1,9554`), lo que muestra que el criterio no se
-cumple por vacuidad. `Σ^{1/k}` crece con `k`, pero **la vara crece más rápido**, así que el
-margen relativo no se cierra — las dos cosas hay que leerlas juntas.
+**La vara**, con lo que se puede afirmar de ella:
+
+- No es un número fijo: **depende de `δ`**. `0,5356` (`δ*`) pide `1,90995`; `0,5224` (`δ′`)
+  pide `1,94143`.
+- Medido en tres familias sobre la curva operativa (`k = 3..7`): `Σ^{1/k} = 1,62–1,88` en
+  los dos hosts sanos, **5/5**, con márgenes de **`0,79 %`** y `2,45 %` en unidades de `Σ`
+  — o `1,18×` y `1,88×` en unidades de `δ`, que es lo que el teorema pide. **Las dos
+  lecturas hay que darlas juntas**: `0,79 %` suena fatal y `1,18×` suena cómodo, y ninguna
+  sola es fiel.
+- El control adversarial (`twin`) **supera** la vara en `k = 4,5,6`, así que el criterio no
+  se cumple por vacuidad.
+- Sobre la tendencia: en los pesos que sostienen la vara la tasa por vértice es
+  **`ϱ_eff ≈ 0,087` y plana** de `k=12` a `k=24` (DFT extendida, en `BigFloat`), contra un
+  umbral de `0,910`. El crecimiento hacia 1 existe, pero vive en los pesos extremos, que la
+  prueba no necesita acotar.
+
+**Y una pieza que dejó de ser hipótesis.** (H2), la clase espectral, **la entrega el corte
+espectral por construcción**: la uniformidad en escala está cerrada —la recursión no baja,
+termina en `m_f = n^{0,968}`—, la referencia del corte cae en banda, su rank medido es `2`,
+y el Lema F.3c′ cubre la banda ancha. Falta escribirlo en el manuscrito, que todavía la
+enuncia como hipótesis.
 
 **Estado de la escritura.** El esqueleto del manuscrito
 (`paper/RAM_esqueleto_2026-08-16.md`) está **completo**: enunciados con sus etiquetas, los
@@ -939,7 +943,13 @@ centrales y las referencias formales. Las validaciones numéricas, con sus scrip
 están empaquetadas en [`paper/validaciones/`](paper/validaciones/) (y los datos crudos en
 `codigo/resultados_funsearch/`).
 
-#### 15.0bis El registro técnico del 15–16/08 (para quien siga la cadena)
+#### 15.0bis Registro fechado
+
+> Lo que sigue son **entradas con fecha, tal como se escribieron**. Los números y etiquetas
+> de cada una son los de **su** día y algunos quedaron superados; **el estado vigente es
+> §15.0**, y el estatus canónico de los teoremas está en
+> [`documentos/ESTATUS_teoremas_2026-08-16.md`](documentos/ESTATUS_teoremas_2026-08-16.md).
+> No se corrigen hacia atrás: son registro.
 
 > **★★★ 2026-08-15 (noche) — el octavo hueco, abierto y cerrado el mismo día**
 > (`documentos/L22_ventana_2026-08-15.md`, VM `erdos`, 16 cores): la pasada de la ventana
@@ -960,11 +970,7 @@ están empaquetadas en [`paper/validaciones/`](paper/validaciones/) (y los datos
 > encontró **`ε₂(F) ≡ Q(F)`** — la energía de (EB-Ψ) ES el χ² de trazas — con lo que
 > H-cola, el colapso-instancia y la hebra (H̄)/B.2 salen del camino crítico. **La cadena
 > final: 6 lemas maestros + 3 pruebas largas + 1 hipótesis de host (gap de gemelos) +
-> 1 Medido (la vara, ⚠ margen **0,79 % (T1) / 2,45 % (T2)**, porque la vara depende de
-> `δ`; el "2,8 %" era contra la de `δ=0,0202` — el "3×" que decía esta línea del
-> 15/08 no era el margen contra la vara; y el 16/08 la cadena bajó a **4 lemas + 1 prueba
-> larga + DOS hipótesis de host**)** *(⚠ estado del 15/08: (H2) se cerró el 16/08 y el
-> "incondicional" de T2 era erróneo — `ESTATUS_teoremas_2026-08-16.md`)*. T2 (`f(n) ≥ 0,521·log₂n` incondicional) sólo espera
+> 1 Medido (la vara).** T2 (`f(n) ≥ 0,521·log₂n` incondicional) sólo espera
 > DIC-B1/B2. Checklist maestro: `documentos/RAM_cierre_2026-08-15.md`; plano del
 > manuscrito: `documentos/RAM_simplificacion_2026-08-15.md`. Lo de abajo es el estado
 > de la mañana, vigente como registro.
@@ -974,9 +980,7 @@ están empaquetadas en [`paper/validaciones/`](paper/validaciones/) (y los datos
 **condicional a UN solo enunciado externo, (F-recentrado)** (`frente_espectral`), con
 `δ` hasta `δ* = 0,0356` sobre el piso heredado **0,5192** (GNNW 2024) — y con un
 **companion incondicional `f(n) ≥ 0,521·log₂n`** (bancos de books) colgando del MISMO
-enunciado. *(⚠ **Entrada del 15/08, superada**: hoy el piso se cita como `0,51929`, el
-companion es `0,5224` y **no es incondicional** —depende de la vara—, y (F-recentrado)
-está cerrado. Estatus vigente: `documentos/ESTATUS_teoremas_2026-08-16.md`.)* El árbol quedó **auditado entero** y verificado a escala en la VM.
+enunciado. El árbol quedó **auditado entero** y verificado a escala en la VM.
 
 ##### ★★★ 2026-08-14/15: el cierre — dos jornadas que comprimieron toda la condicionalidad en un enunciado
 
@@ -1043,8 +1047,7 @@ control S6 (twin, mismo k): 1.9054 (pt 1.905)  =>  margen 0.29 sobre el 0.10 exi
 El criterio estaba **prefijado y era binario**: `Λ_w ≈ (C/k)² ∀w ⟹ Σ^{1/k} → 2` y **(TD)
 muere**; perfil Krawtchouk `⟹ → 1,41` y **cierra**. Lo medido son **1,61–1,69**, planas y
 con pendiente negativa: **el lado Krawtchouk**. ⚠ Etiqueta **Medido, no Probado**.
-⚠ Y donde este README diga que el lado probabilístico "descansa en un solo parámetro":
-eso vale para **esa rama**, no para el teorema, que tiene **dos** hipótesis de host.
+
 Detalle: `port_sigma_julia_2026-08-13.md` §8.
 
 ⚠ **La alarma de deriva de `ϱ_typ` NO está pendiente**: `TD_leyk` (11/08 18:50, posterior a

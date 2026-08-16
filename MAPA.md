@@ -103,8 +103,12 @@ Los dos teoremas, como quedan:
 2. **Resolver las celdas `noresu` de `k = 5` y `k = 7`** en `gnp` y `spread`. ⚠ **No son
    "3 de 9"** —ese conteo era falso—: en `k=7` hay **dos clases de peso enteras** sin
    resolver (`w=2` y `w=3`, 12/12 cada una) en los dos hosts. Mientras sigan así, **no se
-   puede escribir "con celdas resueltas"** salvo para `k ≤ 4`, y el margen citable es el
-   2,8 % de S2, no el 3,6 % puntual. Resolverlas es lo que recupera la diferencia.
+   puede escribir "con celdas resueltas"** salvo para `k ≤ 4`. ⚠ **Y vale mucho más de lo
+   que se decía**: no es "2,8 % → 3,6 %" —ese 3,6 % salía de leer como puntual un valor que
+   ya era conservador—, es **2,8 % → 10,6 %**, o sea `3,8×`. Además el punto que ata el
+   resultado **migra a `spread k=4`, que ya está resuelto**: después de esa corrida, más
+   muestreo no mejora nada. **Lanzada el 16/08** (VM, 4 procesos: `titan` para `k=5`,
+   `bestia` para `k=7`; la perilla es `ncomp`, no el techo de draws).
 3. **Verificar `f_recentrado_test.jl`**: FR1b afirma haber verificado una identidad que el
    motor dice imposible; lo más probable es que haya medido una tautología de conteo.
 4. **Fijar el exponente** de la fluctuación de muestreo (reserva medible, no bloquea).

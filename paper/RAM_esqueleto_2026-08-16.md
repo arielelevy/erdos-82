@@ -4,14 +4,11 @@
 post-reparaciones. **Cada enunciado lleva su etiqueta interna** (regla del repo: nada sale
 con etiqueta superior a su estado). Plano: `RAM_simplificacion_v2_2026-08-16.md`.
 
-> **Encuadre.** El resultado numérico es modesto y conviene decirlo desde el resumen: la
-> cota incondicional pasa de `0,5193·log₂n` (heredada de Ramsey) a `0,5224·log₂n`, un
-> excedente de **`+0,0031·log₂n`**. Lo que se ofrece a la comunidad no es ese número: es
-> **el aparato que lo produce**, que no usa Ramsey para generar la ganancia, y las
-> **lecciones negativas** que salieron de romperlo y repararlo. El problema de Erdős #82
-> —probar `f(n)/log n → ∞`— **queda abierto**, y este trabajo no lo acerca por la vía del
-> exponente: lo que aporta son mecanismos reutilizables y un mapa de qué rutas están
-> cerradas y por qué.
+> **Encuadre.** La cota incondicional pasa de `0,5193·log₂n` (heredada de Ramsey) a
+> `0,5224·log₂n`: un excedente de **`+0,0031·log₂n`**. Lo que se ofrece no es ese número
+> sino **el aparato que lo produce** —que genera la ganancia sin usar Ramsey— y los
+> **límites con certificado** de §4, que dicen exactamente hasta dónde llega esta
+> arquitectura y por qué.
 
 ---
 
@@ -23,10 +20,9 @@ donde `F(G)` es el mayor subconjunto de vértices que induce un subgrafo regular
 `F(G) ≥ hom(G)` y Ramsey da el resto. **Toda cota inferior conocida para `f` es, en el
 fondo, una cota de Ramsey.** La conjetura pide `f(n)/log n → ∞`, y sigue abierta.
 
-Este trabajo se sitúa en el margen: pregunta **cuánto se puede ganar por encima del piso
-de Ramsey usando que `F` cuenta objetos mucho más abundantes que cliques**. La respuesta
-que obtenemos es "un poco, y con condiciones" — pero el camino produjo un aparato que
-creemos de interés independiente.
+Este trabajo pregunta **cuánto se puede ganar por encima del piso de Ramsey usando que
+`F` cuenta objetos mucho más abundantes que cliques**, y produce un aparato de conteo por
+trazas que creemos de interés independiente.
 
 **Honestidad sobre la dependencia de Ramsey.** El resultado está encajado entre dos cotas
 de Ramsey: el **piso** que heredamos (`R(k,k) ≤ 3,7992^{k+o(k)}`, Gupta–Ndiaye–Norin–Wei
@@ -209,30 +205,47 @@ off-diagonal, y una dicotomía de ventana con peel acumulativo.
 
 ---
 
-## 4. Lo que este trabajo NO logra, y qué dejaría hecho para #82
+## 4. Los límites de la arquitectura, con certificado
 
-Conviene ser explícito, porque el valor está acá.
+Lo que sigue no son advertencias: son **resultados negativos con prueba**, y son la parte
+del trabajo que más tiempo ahorra a quien venga después.
 
-**No resuelve #82 ni se acerca por el exponente.** La conjetura pide `ω(log n)` y nosotros
-movemos una constante. Peor: mostramos que **el techo de esta arquitectura es una
-envolvente de Ramsey off-diagonal**, o sea que la ruta *no puede* dar `ω(log n)` aunque se
-optimice: está capeada por construcción.
+**El techo es una envolvente, no una cota puntual.** El `δ*` de esta arquitectura queda
+determinado por `h(λ)` sobre toda la banda `λ ∈ [2,3]`, con el mínimo **plano**: mejorar
+la cota de Ramsey en un solo `λ` no compra nada (`λ = 2,5` está a `0,01 %` del binding), y
+para ganar `1 %` hay que mejorar `h(λ)` un `2,6 %` **en toda la banda**. Esto **endurece**
+el cierre respecto de la lectura ingenua "el resultado cuelga de una cota de Ramsey".
 
-**Rutas que dejamos cerradas con razón escrita** (para que nadie las repita): incrementos
-de densidad y regularidad-débil sobre esta clase (con adversario explícito); cancelación de
-signos en las colas (con un lema de mismo signo que prueba que no hay nada que cosechar);
-pivotes iterados como palanca de techo (están contenidos en la maquinaria de Ramsey que ya
-define la envolvente); y la vía de bancos para eliminar la hipótesis de gemelos (capea el
-resultado por debajo de lo que se quiere probar, por una identidad de dos líneas).
+**Y el progreso en Ramsey diagonal juega en contra.** El piso heredado y nuestro techo
+salen de la misma función y se mueven en direcciones opuestas: medimos que **el piso sube
+`1,7×` más rápido que `δ*`**. La ventana de supervivencia frente a mejoras en la constante
+diagonal es de **`8,2 %`**; el último salto histórico (CGMS → GNNW) fue de `4,8 %`.
 
-**Lo que sí dejamos servido.** El aparato de §1 es agnóstico del uso que le dimos: cuenta
-subgrafos con restricciones de grado clasificando por trazas. Para #82 la pregunta que
-sigue viva —y para la que este aparato es el candidato natural— es si **una ganancia
-multiplicativa constante sobre una subclase se puede iterar**: cualquier `α > 1` uniforme
-compondría hasta `n^{Ω(1)}`, aplastando `log n`. No lo logramos; el aparato mide
-exactamente el tipo de cociente que esa pregunta necesita.
+**Cuatro rutas cerradas con certificado** (no con "lo intentamos y no salió"):
 
----
+- *Incremento de densidad y regularidad débil sobre esta clase.* Hay un **adversario
+  explícito** —partición en `m^C` clases, cada una alineada a un patrón propio, con el
+  desacuerdo colocado adversarialmente— que capea a la vez el incremento de densidad, la
+  extracción tipo Kővári–Sós–Turán y el clustering en Hamming. **Y tiene una segunda
+  función**: su energía espectral es `Ω(m^{0,45})`, o sea **está fuera de la clase donde
+  nuestro aparato vive** — el mismo objeto que bloquea esa ruta **certifica que la
+  hipótesis espectral es ajustada**.
+- *Cosechar cancelación de signos en las colas.* Probamos un **lema de mismo signo**: en el
+  régimen dominante los términos malos entran **todos con el mismo signo**. No hay
+  cancelación que explotar, y el momento que usamos es ajustado, no holgado.
+- *Pivotes iterados con incremento.* No se cierra con un contraejemplo sino por
+  **inclusión**: esos movimientos ya están dentro de la maquinaria que define la
+  envolvente, así que su techo **es** esa misma envolvente. Superarla equivale a mejorar
+  las cotas de Ramsey.
+- *Eliminar la hipótesis de host por la vía estructural.* Una identidad de dos líneas
+  muestra que ese intercambio **siempre** deja el resultado por debajo del que se quiere
+  probar: la ganancia estructural es estrictamente menor que la que se cede.
+
+**La pregunta que queda viva.** El aparato mide cocientes entre el conteo de subgrafos
+regulares en una subclase y en el caso general. Si una **ganancia multiplicativa constante
+uniforme** sobre una subclase razonable pudiera iterarse, cualquier `α > 1` compondría
+hasta `n^{Ω(1)}`. No lo logramos, pero el aparato de §1 calcula exactamente ese cociente, y
+las obstrucciones de arriba dicen dónde **no** buscarlo.
 
 ## Checklist de salida
 

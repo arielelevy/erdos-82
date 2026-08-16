@@ -127,6 +127,7 @@ Valen para cualquier ruta, no sólo para ésta:
 ```
 paper/RAM_esqueleto_2026-08-16.md   el manuscrito (§1 mecanismos · §4 límites · §5 relacionado)
 paper/validaciones/                 scripts y logs de TODAS las mediciones citadas
+                                    publicado: https://gist.github.com/arielelevy/fb3bf43fa8f6afeb22c0ea5b9298a06f
 paper/GATE3_2026-08-16.md           los 32 hallazgos del último gate y su disposición
 documentos/ESTATUS_teoremas_*.md    la tabla canónica de estatus
 documentos/SUBIR_la_cota_*.md       por qué la constante está capeada y qué no lo está

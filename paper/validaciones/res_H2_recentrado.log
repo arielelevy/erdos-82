@@ -1,0 +1,125 @@
+################ h2_spike_verificacion.py ################
+B_spec = lambda_max^2 / m  sobre la MATRIZ DE SIGNOS
+     q |      256      512     1024     2048 |  (2q-1)^2 m  @m=2048
+ 0.500 |    3.899    3.961    3.913    3.974 |      0.00
+ 0.544 |    4.334    6.028   10.006   17.868 |     15.86
+ 0.570 |    6.761   11.644   21.836   41.983 |     40.14
+
+La identidad de la diagonal:  sum_{u!=v} <x_u,x_v>^2 = tr(X^4) - SUSTRAENDO
+  matriz de SIGNOS      : ||x_u||^2 = 511 para todo u  ->  sustraendo = m^3 = 1.3422e+08
+                          tr(X^4) - m^3 = 1.365650e+08   vs   suma real = 1.370887e+08   OK=False
+  matriz RE-CENTRADA    : ||y_u||^2 varia (488.2 a 513.2)
+                          sustraendo correcto sum_u ||y_u||^4 = 1.310905e+08   vs   m^3 = 1.342177e+08
+                          tr(Y^4) - m^3       = 1.285496e+08  (error rel 2.375e-02)
+                          tr(Y^4) - sum||y||^4= 1.316768e+08  OK=True
+  y su B_spec re-centrado: 3.980   (contra 5.7 sin centrar)
+
+################ h2_escala_y_corte.py ################
+ADVERSARIO PLANTADO — (H2) por escala, con y sin re-aplicar el corte   (b0 = 0.2)
+     m  B_spec crudo  tope m^b0  crudo pasa? | rank cortado  B_spec residual  residual pasa?
+  2048         10.76       4.59           NO |            1            4.006              SI
+  1091          6.24       4.05           NO |            1            3.941              SI
+   613          4.39       3.61           NO |            8            3.537              SI
+   374          3.96       3.27           NO |           12            3.242              SI
+   254          3.81       3.03           NO |           14            2.966              SI
+
+La banda de b0, con las dos restricciones de la cadena:
+  inferior: delta < kappa = b0/4  y hace falta delta hasta delta* = 0.0356
+            => b0 > 4*delta* = 0.1424
+  superior: el adversario de Hbar tiene B_spec = Omega(m^0.45) y debe quedar FUERA
+            => b0 < 0.45
+  banda = (0.1424, 0.45)   ancho 0.3076   NO VACIA
+  eleccion b0 = 0.2: kappa = 0.05 > delta* = 0.0356  (margen 1.40x)
+                      y 0.2 < 0.45 con margen 2.25x
+
+  ATENCION: el eps0 de gemelos vive en [0.0440, 0.068]. Si se identificara con b0:
+            kappa = 0.068/4 = 0.0170 < delta* = 0.0356  y  < g-1/2 = 0.01929
+            => matarian los dos teoremas. Por eso hay que separar los nombres.
+
+################ rq_rank_r.py ################
+REFERENCIA DEL CORTE (rank r): esta EN BANDA?
+banda = [0.05, 0.95]   b0 = 0.2
+      host      m  rank r  log^3 m |  fuera banda  max|q-qb|   q min   q max
+       gnp    256       0      171 |       0.000%     0.0000   0.503   0.503
+       gnp    512       0      243 |       0.000%     0.0000   0.499   0.499
+       gnp   1024       0      333 |       0.000%     0.0000   0.500   0.500
+    spread    256       0      171 |       0.000%     0.0000   0.501   0.501
+    spread    512       2      243 |       0.002%     0.4688   0.059   0.968
+    spread   1024       2      333 |       0.000%     0.4368   0.093   0.936
+      twin    256       1      171 |       0.000%     0.3503   0.235   0.924
+      twin    512       1      243 |       0.000%     0.3356   0.233   0.875
+      twin   1024       2      333 |       0.000%     0.3792   0.387   0.949
+  plantado    256       0      171 |       0.000%     0.0000   0.518   0.518
+  plantado    512       0      243 |       0.000%     0.0000   0.506   0.506
+  plantado   1024       0      333 |       0.000%     0.0000   0.504   0.504
+
+CONTROL: la rank-1 (estimador de perfil) debe ser un CASO PARTICULAR del corte
+    spread: rank del corte = 2;  max|Q_corte - Q_rank1| = 0.4546  el corte agrega 1 direccion(es)
+      twin: rank del corte = 1;  max|Q_corte - Q_rank1| = 0.0000  IDENTICAS (r=1)
+
+Y CUANTO BAJA LA ENERGIA CADA UNA (el punto de todo el ejercicio)
+      host  B_spec crudo  tras rank-1  tras corte  tope m^b0
+       gnp          0.98         0.96        0.98       3.48
+    spread          4.86         3.66        0.94       3.48
+      twin          6.21         3.15        3.15       3.48
+  plantado          2.35         0.97        2.35       3.48
+
+################ rq_modulado_ventana.py ################
+EL COCIENTE MODULADO CON LA REFERENCIA DEL CORTE, SOBRE HOSTS EN VENTANA
+ventana (P3) de grados = [0.43, 0.57]   banda que F.3(c) asume = (0.456, 0.544)
+
+          host      m   r |         grados |       q_uv rango  en banda F3 |    factor slot  vs 1,193
+           gnp    512   0 |  [0.500,0.500] | [0.503,0.503]                   100.00% | [1.000,1.000]    1.000
+           gnp   1024   0 |  [0.500,0.500] | [0.500,0.500]                   100.00% | [1.000,1.000]    1.000
+        perfil    512   0 |  [0.430,0.570] | [0.501,0.501]                   100.00% | [1.000,1.000]    1.000
+        perfil   1024   0 |  [0.430,0.570] | [0.501,0.501]                   100.00% | [1.000,1.000]    1.000
+       bimodal    512   0 |  [0.430,0.570] | [0.503,0.503]                   100.00% | [1.000,1.000]    1.000
+       bimodal   1024   2 |  [0.430,0.570] | [0.224,0.809]                    40.43% | [0.288,4.240]    4.240
+  twin_ventana    512   0 |  [0.500,0.570] | [0.511,0.511]                   100.00% | [1.000,1.000]    1.000
+  twin_ventana   1024   0 |  [0.500,0.570] | [0.509,0.509]                   100.00% | [1.000,1.000]    1.000
+
+LECTURA
+==============================================================================
+  el factor por slot que F.3(c) declara tolerar:  1,193  (de q en [0,456, 0,544])
+  el peor factor medido con la referencia del corte:  4.240
+  ==> el corte SE PASA por 3.55x. F.3(c) hay que reescribirlo con
+      la banda real, y la distorsion por corrimiento pasa de (1+-0,2)^O(1) a
+      (1+-3.24)^O(1).
+
+################ coherencia_esqueleto.py ################
+COHERENCIA DE LOS NUMEROS DEL ESQUELETO
+============================================================
+  g (piso)             4 menciones
+  Delta               11 menciones
+  g+Delta              4 menciones
+  delta*               8 menciones
+  delta prima          3 menciones
+  b0                   2 menciones
+  eps0 gemelos         3 menciones
+  vara                 9 menciones
+  umbral g-1/2         3 menciones
+
+ARITMETICA (recalculada, no copiada del texto)
+============================================================
+  g = 1/log2(3,7992...)            = 0.5192926   texto: 0,51929   OK
+  g + Delta                        = 0.5223926   texto: 0,5224    OK
+  1/2 + delta_prima                = 0.5224000   texto: 0,5224    OK
+  1/2 + delta* (T1)                = 0.5356000   texto: 0,5356    OK
+  g - 1/2                          = 0.0192926   texto: 0,01929   OK
+  intervalo util (g-1/2, delta*)   ancho 0.01631   texto: 0,0163  OK
+  comparacion (1/2+delta*-g)/Delta = 5.260x  texto: 5,26x   OK
+  delta*/delta_prima               = 1.589x  texto: 1,59x   OK
+  b0 minimo = 4*delta*             = 0.14240   texto: 0,1424   OK
+  kappa = b0/4 con b0=0,20         = 0.05000   > delta* = 0.0356  OK
+  B_break = 2^(1/(g+Delta))        = 3.76923   texto: 3,7692   OK
+  ventana T2 = (3,7992-B_break)/B  = 0.789%  texto: 0,79%  OK
+  margen vara S2 = 1,94739/1,895   = 2.76%   texto: 2,8%    OK
+
+CONTRADICCIONES BUSCADAS EXPLICITAMENTE
+============================================================
+  LIMPIO  dice todavia "un solo parametro" sin matizar
+  QUEDA ↯  dice todavia "direcciones opuestas"
+  LIMPIO  dice todavia "margen 3×" para la vara
+  LIMPIO  queda "- m³" como sustraendo
+  LIMPIO  queda eps0-prima
+  LIMPIO  T2 sin la clase C

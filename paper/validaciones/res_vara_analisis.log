@@ -1,0 +1,432 @@
+
+################ vara_por_delta.py ################
+1. LA VARA DEPENDE DE delta
+====================================================================
+     delta          quien lo pide   vara = 2^(1-d/c)
+    0.0202   la vara citada 1,947            1.94689
+    0.0224            T2 (delta')            1.94143
+    0.0356            T1 (delta*)            1.90995
+
+  -> el 1,94739 que el repo cita es la vara de delta = 0,0202, que NO alcanza
+     para ninguno de los dos teoremas. Las varas correctas son mas exigentes.
+
+2. EL MARGEN REAL, CONTRA LA VARA QUE CADA TEOREMA NECESITA
+====================================================================
+                      medido    vs vara de T2    vs vara de T1
+      S2 certificado (1,895)            2.45%            0.79%
+                  S1 (1,880)            3.27%            1.59%
+        puntual peor (1,724)           12.61%           10.79%
+
+  (lo que el repo cita hoy: 2,8 %, que es contra la vara de delta = 0,0202)
+
+3. LA MISMA COSA EN UNIDADES DE delta — que es lo que el teorema pide
+====================================================================
+                      medido   delta que soporta   vs delta* = 0,0356
+      S2 certificado (1,895)              0.0422                1.18x
+                  S1 (1,880)              0.0490                1.38x
+        puntual peor (1,724)              0.1363                3.83x
+
+  Sigma entra por un LOGARITMO, asi que un margen chico en Sigma es
+  un margen grande en delta. Las dos lecturas son el mismo hecho.
+
+4. VEREDICTO
+====================================================================
+    T2 (delta' = 0,0224): vara 1.94143, medido 1.895 -> PASA  margen 2.45% en Sigma, 1.88x en delta
+    T1 (delta* = 0,0356): vara 1.90995, medido 1.895 -> PASA  margen 0.79% en Sigma, 1.18x en delta
+
+################ vara_pendiente_real.py ################
+LA PENDIENTE, SEGUN QUE SERIE SE AJUSTE
+========================================================================
+      gnp  con reemplazo: +0.0443   puntual: -0.0130
+   spread  con reemplazo: +0.0414   puntual: -0.0126
+
+  Las celdas sin resolver estan en k=5 y k=7 (marcadas):
+       k  noresu   gnp S1   gnp pt   spr S1   spr pt
+       3   False    1.625    1.626    1.651    1.651
+       4   False    1.700    1.701    1.724    1.724
+       5    True    1.811    1.598    1.827    1.624
+       6   False    1.655    1.655    1.680    1.680
+       7    True    1.869    1.584    1.880    1.610
+
+  -> el reemplazo Lambda:=1 infla EXACTAMENTE los dos puntos altos del ajuste,
+     y son los dos que crean la pendiente positiva.
+
+CONSECUENCIA: donde cruza la vara, segun que serie
+========================================================================
+                 serie   pendiente   k de cruce vs T1 (1,90995)
+     gnp con reemplazo     +0.0443                      k ~ 7.9
+           gnp puntual     -0.0130       NUNCA (pendiente <= 0)
+  spread con reemplazo     +0.0414                      k ~ 7.7
+        spread puntual     -0.0126       NUNCA (pendiente <= 0)
+
+VEREDICTO
+========================================================================
+  La alarma 'Sigma^{1/k} crece y cruzaria la vara en k ~ 8,6' se calcula sobre la
+  serie CON reemplazo. Sobre el puntual la pendiente es NEGATIVA en los dos hosts
+  sanos, o sea que el objeto no crece: decrece levemente.
+  ⚠ Esto NO prueba que la vara valga para todo k — cinco puntos con k<=7 no
+  determinan una asintotica, y la leccion del DFT a k=80 es justamente esa. Lo que
+  dice es que la tendencia citada como alarma es un ARTEFACTO del reemplazo.
+
+################ vara_donde_vive.py ################
+1. DE DONDE SALE Sigma: aporte por w  (gnp, k=7, perfil medido)
+==========================================================================
+  w   C(k,w)   Lam_w    sqrt    aporte  % de Sigma  noresu
+  0        1    0.26   0.510      0.51        2.3%   False
+  1        7    0.01   0.100      0.70        3.1%    True
+  2       21    0.00   0.000      0.00        0.0%    True
+  3       35    0.00   0.000      0.00        0.0%    True
+  4       35    0.02   0.141      4.95       22.0%    True
+  5       21    0.21   0.458      9.62       42.7%   False
+  6        7    0.67   0.819      5.73       25.5%   False
+  7        1    1.00   1.000      1.00        4.4%   False
+
+  Sigma = 22.51   Sigma^(1/k) = 1.5603   (trivial 2^k = 128)
+
+2. QUE PASA SI LAS CELDAS SIN RESOLVER SE REEMPLAZAN POR 1 (lo que hace el codigo)
+==========================================================================
+  Sigma con reemplazo = 114.86   Sigma^(1/k) = 1.9693
+  el reemplazo agrega 92.4 sobre 22.5  ->  x5.10 en Sigma, +26.2% en Sigma^(1/k)
+  y los w sin resolver son w = [1, 2, 3, 4],
+  que en el perfil REAL aportan solo 25.1% de Sigma
+  -> las celdas que NO se resuelven son las de Lambda ~ 0, o sea las que MAS
+     cancelan. El estimador no las ve JUSTAMENTE porque la cancelacion es fuerte,
+     y el codigo les asigna 1 = no-cancelacion. Se pierde lo mejor que hay.
+
+3. QUE HABRIA QUE PROBAR, Y DONDE — el enunciado localizado
+==========================================================================
+  Requisito: Sigma <= VARA^k. Con Lambda_w <= 1 (probado) los w altos ya se pagan
+  solos porque C(k,w) es chico. El peso esta en los w MEDIOS.
+
+  k=   7: basta probar  sqrt(Lambda_w) <= eps^(k-w)  con  eps <= 0.9099   (o sea rho_eff <= 0.9099)
+  k=  20: basta probar  sqrt(Lambda_w) <= eps^(k-w)  con  eps <= 0.9099   (o sea rho_eff <= 0.9099)
+  k=  50: basta probar  sqrt(Lambda_w) <= eps^(k-w)  con  eps <= 0.9099   (o sea rho_eff <= 0.9099)
+  k= 100: basta probar  sqrt(Lambda_w) <= eps^(k-w)  con  eps <= 0.9099   (o sea rho_eff <= 0.9099)
+
+  ⚠ Y el limite k -> infinito de esa cota es lo que hay que mirar:
+     k=   7  eps_max = 0.90995
+     k=  20  eps_max = 0.90995  (delta +0.00000)
+     k=  50  eps_max = 0.90995  (delta +0.00000)
+     k= 100  eps_max = 0.90995  (delta -0.00000)
+     k= 200  eps_max = 0.90995  (delta +0.00000)
+     k= 400  eps_max = 0.90995  (delta +0.00000)
+
+################ vara_enunciado_minimo.py ################
+CUANTA FRANJA SE PUEDE REGALAR, Y CUANTA CANCELACION HACE FALTA EN EL RESTO
+(T1: vara 1.90995)
+
+                  w libres      k=20      k=50     k=100     k=200
+                nada libre    0.9099    0.9099    0.9099    0.9099
+                 w <= 0,1k    0.9099    0.9099    0.9099    0.9099
+                 w >= 0,9k    0.9099    0.9099    0.9099    0.9099
+         w<=0,1k y w>=0,9k    0.9099    0.9099    0.9099    0.9099
+         w<=0,2k y w>=0,8k    0.9084    0.9099    0.9099    0.9099
+         w<=0,3k y w>=0,7k    0.8904    0.9077    0.9098    0.9099
+
+LECTURA
+==========================================================================
+  'nada libre' da eps = VARA-1 = 0,90995 exacto y constante en k, porque
+  sum_w C(k,w) eps^{k-w} = (1+eps)^k identicamente.
+
+  Regalar los w ALTOS es CARO: ahi Lam_w -> 1 de verdad (medido 0,67 y 1,00 en
+  w = k-1, k) y ademas C(k,w) todavia pesa. Regalar los w BAJOS es BARATO.
+
+  ⚠ Y lo que esto dice del enunciado a probar: NO hace falta una cota uniforme en w.
+  Basta cancelacion en la franja media, que es exactamente donde el perfil medido
+  YA la tiene (Lam_w ~ 0 en w medios) y exactamente donde el estimador NO resuelve.
+
+EL ENUNCIADO MINIMO, ESCRITO
+==========================================================================
+              nada libre: basta  rho_eff(w) <= 0.9099  en la franja controlada
+               w <= 0,1k: basta  rho_eff(w) <= 0.9099  en la franja controlada
+               w >= 0,9k: basta  rho_eff(w) <= 0.9099  en la franja controlada
+       w<=0,1k y w>=0,9k: basta  rho_eff(w) <= 0.9099  en la franja controlada
+
+################ vara_caracter.py ################
+rho_eff(w) = Lambda_w^{1/(2(k-w))}  —  la tasa por vertice, peso por peso
+==============================================================================
+  w  k-w     Lam_w   rho_eff   vs eps=0,90995         zona
+  0    7    0.2600    0.9083           CUMPLE    REGALABLE
+  1    6    0.0100    0.6813           CUMPLE hay que probar
+  2    5    0.0005    0.4676           CUMPLE hay que probar
+  3    4    0.0005    0.3867           CUMPLE hay que probar
+  4    3    0.0200    0.5210           CUMPLE hay que probar
+  5    2    0.2100    0.6769           CUMPLE hay que probar
+  6    1    0.6700    0.8185           CUMPLE hay que probar
+  7    0    1.0000    1.0000           excede    REGALABLE
+
+LO QUE SE SABE Y LO QUE NO, POR ZONA DE w
+==============================================================================
+  w = 1  (REGALABLE): medido por DFT hasta k = 80. rho_eff CRECE: 0,862 -> 0,945,
+         decaimiento POLINOMIAL ~k^{-0,9} => rho_eff -> 1. Excede la vara en k~40.
+         No importa: esta en la zona que se regala (C(k,1) es despreciable).
+
+  w MEDIOS (HAY QUE PROBAR): rho_eff medido 0,52-0,68 a k = 7. Comodo.
+         ⚠ PERO NO HAY NINGUNA MEDICION A k GRANDE. La DFT de p1_rho esta
+         construida para w = 1 ('nivel k, w=1') y nunca se extendio.
+
+  ⟹ LA PREGUNTA DECISIVA, Y NADIE LA MIDIO: en los w medios, rho_eff(w) tambien
+     crece hacia 1 (y entonces la vara falla asintoticamente) o se queda acotado
+     debajo de 0,91?
+
+EL EXPERIMENTO QUE LO DECIDE
+==============================================================================
+  Extender la DFT de la transferencia a w >= 2. Es la MISMA maquinaria que ya
+  llego a k = 80 en w = 1: hay que cambiar el conjunto J0 sobre el que se suma.
+  Sin eso, todo lo que hay en los w que sostienen la vara es k <= 7 — y la leccion
+  del propio proyecto es que a k <= 8 una ley 1/k se disfraza de geometrica.
+
+################ vara_tendencia_wmedios.py ################
+rho_eff(w,k) = Lambda_w^(1/(2(k-w)))   —   gnp
+==============================================================================
+  k |     w=0     w=1     w=2     w=3     w=4     w=5     w=6     w=7
+  3 |  0.7989  0.4162  0.7550   forz.                                
+  4 |  0.8409  0.6070  0.6849  0.8062   forz.                        
+  5 |  0.8740  0.6132  0.4642  0.5886  0.8000   forz.                
+  6 |  0.8938  0.6762  0.6132  0.6070  0.6925  0.8124   forz.        
+  7 |  0.9083  0.6813  0.5887  0.5157  0.5210  0.6769  0.8185   forz.
+
+  tendencia en el w MEDIO (w = round(k/2)) y en el vecino:
+         w = k/2: k=3:0.755  k=4:0.685  k=5:0.464  k=6:0.607  k=7:0.521   pendiente -0.0546
+     w = k/2 + 1: k=4:0.806  k=5:0.589  k=6:0.693  k=7:0.677   pendiente -0.0284
+
+rho_eff(w,k) = Lambda_w^(1/(2(k-w)))   —   spread
+==============================================================================
+  k |     w=0     w=1     w=2     w=3     w=4     w=5     w=6     w=7
+  3 |  0.8039  0.4162  0.8000   forz.                                
+  4 |  0.8450  0.6257  0.7071  0.8426   forz.                        
+  5 |  0.8773  0.6132  0.4642  0.6421  0.8246   forz.                
+  6 |  0.8938  0.6762  0.6132  0.6257  0.7274  0.8485   forz.        
+  7 |  0.9107  0.6813  0.5887  0.5157  0.5848  0.7274  0.8124   forz.
+
+  tendencia en el w MEDIO (w = round(k/2)) y en el vecino:
+         w = k/2: k=3:0.800  k=4:0.707  k=5:0.464  k=6:0.626  k=7:0.585   pendiente -0.0512
+     w = k/2 + 1: k=4:0.843  k=5:0.642  k=6:0.727  k=7:0.727   pendiente -0.0260
+
+CONTRASTE CON w = 1
+==============================================================================
+  w=1 por DFT (k=24..80): 0,862 0,877 0,889 0,907 0,919 0,932 0,945  pend +0,0011/k
+  w=1 aca  (k=3..7): k=3:0.416  k=4:0.607  k=5:0.613  k=6:0.676  k=7:0.681
+
+  la vara (T1) es eps = 0.90995
+
+################ vara_conteo_refuta.py ################
+¿SE DISPERSAN LOS Pi(F)?  N real contra el 1/Lambda implicado
+====================================================================================
+  k    espacio total  P(compat)         N real   1/Lambda   N / (1/Lam)
+  3        5.120e+02    0.16797      8.600e+01       74.0     1.163e+00
+  4        1.638e+04    0.02844      4.660e+02      241.3     1.931e+00
+  5        1.049e+06    0.02190      2.296e+04       81.0     2.835e+02
+  6        1.342e+08    0.00404      5.422e+05       62.0     8.751e+03
+
+LECTURA
+====================================================================================
+  Si los Pi(F) se dispersaran, seria  Lambda ~ 1/N, o sea la ultima columna ~ 1.
+  Da 10^2 a 10^9 y CRECE con k  =>  los Pi(F) NO se dispersan: se solapan
+  masivamente. El numero EFECTIVO de contribuciones independientes es ~1/Lambda
+  (decenas), no N (millones).
+
+  ⟹ LA RUTA 'BASTA CONTAR CORES' ES FALSA. El conteo es astronomicamente
+     suficiente y aun asi Lambda no baja: lo que gobierna no es CUANTOS cores hay
+     sino CUANTO se solapan sus perfiles. La reformulacion de Parseval sigue siendo
+     correcta (es una identidad), pero su lectura ingenua Lambda ~ 1/N no lo es.
+
+  Y explica la anomalia de w=0 que quedo marcada: no era una excepcion de w=0,
+  era el modelo 1/N fallando en todos lados.
+
+LO QUE SI DEJA EN PIE
+====================================================================================
+  Lambda_w = colision(f_{J0}) / normalizacion  ES una identidad exacta (Parseval).
+  El enunciado a probar sigue siendo sobre la COLISION del perfil:
+     suma_pi f_{J0}(pi)^2  <=  eps^{2(k-w)} * (#tau) * (suma_F |eta_F|)^2
+  Lo que NO se puede es acotarla por abajo contando cores y suponiendo dispersion.
+  Hace falta la estructura real de los Pi(F) — el solapamiento es el objeto.
+
+################ b2_dicb31.py ################
+B.2 — |B_R - B_B| <= 2g*L_f  :  la cota vale en el PEOR reparto de colores
+==============================================================================
+  En unidades de log2(n):  el banco consume sigma, el host final deja L_f = 1-sigma.
+  PEOR CASO ADVERSARIAL: todos los pares bancados en el MISMO color
+       => |B_R - B_B| = B_R + B_B = sigma      (no hay reparto peor)
+
+     delta  sigma (=B max)   L_f = 1-sigma     2g*L_f    margen  veredicto
+delta' (T2)         0.00619         0.99381    1.03216    166.9x     CUMPLE
+delta* (T1)         0.03181         0.96819    1.00555     31.6x     CUMPLE
+
+LA PRUEBA, EN TRES LINEAS
+==============================================================================
+  1. |B_R - B_B| <= B_R + B_B = B          (desigualdad triangular; sin hipotesis)
+  2. B = sigma * log2(n)  con sigma <= 0,032   (el balance de DIC-B5)
+  3. 2g*L_f = 2g(1-sigma) log2(n) >= 1,00 log2(n)
+  => |B_R - B_B| <= 0,032 log2 n  <<  1,00 log2 n = 2g*L_f      QED
+
+  No hace falta ninguna hipotesis sobre el REPARTO de colores: la cota vale
+  aunque el adversario elija todos del mismo color. Lo que la salva es que el
+  banco total es DIMINUTO comparado con el host final.
+
+Y CUADRA CON EL 32x QUE LA FUENTE YA CITABA
+==============================================================================
+  margen calculado a delta* : 31.6x
+  margen citado en DIC_B1B2 : 32x
+  => coinciden. El '32x medido' era esta cuenta, y es una PRUEBA, no una medicion.
+
+LO QUE SIGUE ABIERTO DE B.2 (y es otra cosa)
+==============================================================================
+  El encogimiento por eta (dR, no R_*) que DIC_B1B2 §6 menciona aparte.
+  Es una correccion al DOMINIO del lema, no a la hipotesis de balance de colores.
+
+################ b3_reentrada.py ################
+1. POR QUE AKS NO SE RE-PAGA POR ESCALA
+==========================================================================
+   si AKS se re-pagara por escala:
+     costo por escala = log2(1/gamma) = 2.761e+04 bits
+     #escalas         = sigma / log2(1/rho q+) = 0.0461 * log2(n)
+     total            = 1.273e+03 * log2(n)   <-- FATAL, es Theta(log n)
+
+   Por eso §2quater importa y no es un detalle: en una escala de BANCADO
+   NO corre la cadena probabilistica. Solo hace falta la ventana de grados,
+   y DIC-B5 la restablece SIN AKS. AKS se paga UNA vez, en (P2), y entra
+   en el n0 — no en la tasa.
+
+2. EL PRESUPUESTO REAL DE LA RE-ENTRADA: cuanto overhead tolera el balance
+==========================================================================
+   piso sin overhead          = 0.52238
+   piso de Ramsey heredado    = 0.51929
+
+  overhead (bits/vert)       piso   excedente        veredicto
+                 0.000    0.52238    +0.00309        bate GNNW
+                 0.005    0.52230    +0.00300        bate GNNW
+                 0.010    0.52221    +0.00292        bate GNNW
+                 0.020    0.52205    +0.00276        bate GNNW
+                 0.030    0.52188    +0.00259        bate GNNW
+                 0.050    0.52155    +0.00226        bate GNNW
+                 0.065    0.52130    +0.00201        bate GNNW
+                 0.100    0.52072    +0.00143        bate GNNW
+
+   ==> PRESUPUESTO MAXIMO de re-entrada: 0.1869 bits/vertice
+       (por encima de eso el piso cae por debajo de GNNW y T2 deja de aportar)
+
+3. CONTRA LO QUE CUESTA EL PEEL REPARADO
+==========================================================================
+   peel SIN reparar (DIC_B1B2 §2quinquies): 0,065-0,23 bits/vertice
+     -> a 0,065: piso = 0.5213  bate   ⟹ coincide con el
+        '0,52130 -> tasa NEGATIVA ⟹ T2 MUERE' que la fuente ya registraba
+   peel REPARADO (acumulativo): 0,13-0,46 bits por ESCALA, no por vertice.
+     con b = omega(1) vertices por escala, el costo POR VERTICE es o(1).
+     ⟹ entra holgado en el presupuesto de 0.1869
+
+################ antigemelos_espejo.py ################
+LA DICOTOMIA COMPLETA — y el espejo da la MISMA cota
+============================================================================
+                  caso   acuerdo         lema                 conjunto S   |S|/m >=
+           casi-GEMELO  >= 0.912       DIC-B4     both-c = N(u) cap N(v)     0.3420
+              generico     ~ 0,5      ninguno no viola (H1): no hay que bancar          —
+      casi-ANTI-GEMELO  <= 0.088       ESPEJO           N(u) cap Nbar(v)     0.3420
+
+EL COSTO, Y ES EL MISMO
+============================================================================
+  DIC-B4 : |S|/m >= 0.3420  ->  1.548 bits/par  =  0.774 bits/vertice
+  ESPEJO : |S|/m >= 0.3420  ->  identico, por el mismo conteo
+  tasa   = 1/2 - g*c_v = +0.0981   (positiva ⟹ el banco gana)
+
+POR QUE EL ESPEJO ES LEGITIMO
+============================================================================
+  (1) el DESACUERDO se parte exacto igual que el acuerdo:
+      dis = |N(u) cap Nbar(v)| + |Nbar(u) cap N(v)|
+  (2) sobre S := N(u) cap Nbar(v):  u es ROJO-completo y v es AZUL-completo
+  (3) => es un banco BICOLOR (B_R, B_B) sobre el MISMO S
+  (4) y el banco bicolor ya lo consume DIC-B3.1, que esta PROBADO para bicolor:
+      'Banco bicolor (B_R,B_B), cada vertice completo-EN-SU-COLOR hacia el host'
+
+  => no hace falta mecanismo nuevo: hace falta el lema espejo de DIC-B4,
+     que es el MISMO conteo con 'acuerdo' cambiado por 'desacuerdo'.
+
+Y LA DICOTOMIA QUEDA COMPLETA (era eso lo que faltaba)
+============================================================================
+  acuerdo >= 0.912   -> DIC-B4, mismo color
+  acuerdo <= 0.088     -> ESPEJO, colores opuestos
+  en el medio            -> el par NO viola (H1): no hay nada que bancar
+
+  ⚠ Y hay que chequear que los tres casos CUBREN todo: (H1) es
+     <z_u,z_u'>/n <= 0.9120, o sea que la viola exactamente el primer caso.
+     El tercer caso pasa (H1) por definicion. El segundo la pasa TAMBIEN
+     (es el que descubrimos hoy) — y por eso necesita el espejo, no (H1).
+
+################ p1_costo_y_promelrodl.py ################
+==============================================================================
+(P1) — el costo real de AKS Thm 1.2, que PIDE densidad >= p
+==============================================================================
+gamma(eps,p) = 0,5 * (eps/6)^{144 ln(1/p) / eps^2}
+
+   eps      p    exponente   log2(1/gamma)   n0 >= 2^(...)
+  0.20   0.50       2495.3       1.225e+04
+  0.14   0.50       5092.5       2.761e+04
+  0.10   0.50       9981.3       5.896e+04
+
+comparacion con el otro generador del n0 que §2 ya declara:
+   layer-cake         log2 n0 ~ 2,5e4 .. 3,1e6
+   (P1) a eps = 0,14  log2 n0 ~ 2.76e+04   <- MISMO ORDEN
+   => (P1) es un SEGUNDO generador del umbral y hoy no figura en el enunciado.
+
+==============================================================================
+PROMEL-RODL — se resuelve SIN la constante de la literatura
+==============================================================================
+
+Teorema (Promel-Rodl 1999):  hom(G) <= c1 log n  =>  G es c2(c1) log n - UNIVERSAL,
+es decir contiene TODO grafo de ese orden como inducido.
+
+El argumento que cierra la comparacion, y no necesita saber cuanto vale c2:
+
+  (1) "universal en N = c2 log n vertices" incluye al GRAFO COMPLETO K_N,
+      porque K_N es uno de los grafos de orden N.
+  (2) => G contiene K_N inducido  =>  omega(G) >= N  =>  hom(G) >= c2 log n.
+  (3) pero la hipotesis de la rama dice  hom(G) <= c1 log n.
+  (4) => c2 log n <= c1 log n  =>  c2 <= c1.     [para todo c1, sin excepcion]
+
+CONSECUENCIA. La ruta entrega  F(G) >= c2 log n <= c1 log n = el umbral que DEFINE
+la rama. Nunca puede certificar mas que su propio umbral de activacion.
+
+En nuestra aplicacion la rama C-Ramsey se entra cuando hom < (g+Delta) log2 n,
+o sea c1 = g + Delta = 0.5223926.  Por (4), c2 <= 0.5223926.
+Para MEJORAR nuestra cota haria falta c2(c1) >= c1 con c1 = g + Delta': o sea la
+IGUALDAD c2 = c1, que por (2) exige que G sea universal exactamente al tamano de su
+propio numero de homogeneidad. Promel-Rodl da c2 MUY por debajo de c1.
+
+=> la comparacion queda CERRADA por arriba y no depende de la constante:
+   la ruta no puede exceder g + Delta, que es exactamente lo que ya tenemos.
+
+################ h2_uniformidad_escala.py ################
+1. HASTA DONDE BAJA LA RECURSION
+========================================================================
+   both = 0.3411   c_v = 0.7759   tasa = 0.09708
+   delta' = 0.02238   (control: debe dar 0,0224)  OK
+
+   sigma = 0.03181  <- la fraccion de log2(n) que consume el bancado
+   => la escala TERMINAL es  m_f = n^(1-sigma) = n^0.9682
+      o sea que la recursion NO baja a escala chica: se queda en n^0,97.
+
+2. LA COTA DE UNION SOBRE LAS ESCALAS
+========================================================================
+   por escala, la pata localizada se absorbe con prob <= ell * m_i^(-kappa)
+   y en toda la recursion  m_i >= m_f = n^(1-sigma), asi que
+       fallo_i <= ell * n^(-(1-sigma) kappa)
+   con ell = O(log n) y T = O(log n) escalas:
+       fallo_total <= O(log^2 n) * n^(-(1-sigma) kappa)  =  o(1)  para todo kappa > 0
+
+   LA CONDICION SOBRE delta (el presupuesto m^-delta del arbol/R'):
+       delta < (1-sigma)*kappa = 0.9682 * 0.05 = 0.04841
+       delta* = 0.0356   -> CUMPLE   (margen 1.36x)
+       delta' = 0.0224  -> CUMPLE   (margen 2.16x)
+
+3. QUE b0 HARIA FALTA, Y SI ENTRA EN LA BANDA
+========================================================================
+   invirtiendo: b0 > 4*delta*/(1-sigma) = 0.14708
+   banda de b0 (bautizo 16/08): (0,1424 , 0,45)
+   el nuevo minimo 0.1471 ENTRA en la banda  -> la exigencia de uniformidad la mueve solo de 0,1424 a 0.1471
+   con b0 = 0.2 fijado: sigue sirviendo
+
+4. SENSIBILIDAD: cuanto puede crecer sigma antes de romper
+========================================================================
+   con b0 = 0.2 y delta = delta*, la condicion aguanta hasta sigma = 0.2880
+   sigma real = 0.0318  ->  margen 9.1x
+   o sea que el bancado podria consumir 29 % de log2(n) en vez de 3.2 % y la uniformidad seguiria valiendo.

@@ -1,0 +1,58 @@
+################ exacto_w2.jl ################
+== EXACTO: ratio |T|/sum|eta| para w = 1 y w = 2, desde TD-F' ==
+   rho_eff = ratio^{1/(k-w)}   |   vara de T1 = 0.90995
+
+ k   w   tau=0 ratio   rho_eff    tau=1 ratio   rho_eff   compat
+ 3   1   0.116279     0.341     0.069767     0.2641    86
+ 3   2   0.116279     0.1163    0.255814     0.2558    86
+ 4   1   0.064378     0.4008    0.021459     0.2779    466
+ 4   2   0.021459     0.1465    0.081545     0.2856    466
+ 5   1   0.111111     0.5774    0.019157     0.372     22968
+ 5   2   0.000348     0.0704    0.005225     0.1735    22968
+ 6   1   0.127038     0.6619    0.029006     0.4926    542207
+ 6   2   0.003189     0.2376    0.009766     0.3144    542207
+
+CONTROL (w=1 debe reproducir p1_puro.jl):
+  p1_puro k=3 tau=0 ratio = 0.116279 ; k=4 -> 0.064378 ; k=5 -> 0.111111 ; k=6 -> 0.127038
+
+################ f3c_banda_ancha.jl (FC2) ################
+== FC2: F.3c con BANDA ANCHA (m=16, k=4, enumeracion exacta) ==
+R_hom = 0.52632
+
+eta    banda             rho      rho^3    R_mod     |Rm/Rh|   vs rho^3  veredicto
+0.044  [0.456, 0.544]    1.193    1.698    0.51515   1.0217    0.6017    CUMPLE
+0.1    [0.4, 0.6]        1.5      3.375    0.50628   1.0396    0.308     CUMPLE
+0.15   [0.35, 0.65]      1.8571   6.405    0.50928   1.0334    0.1613    CUMPLE
+0.2    [0.3, 0.7]        2.3333   12.704   0.52864   1.0044    0.0791    CUMPLE
+0.24   [0.26, 0.74]      2.8462   23.056   0.56096   1.0658    0.0462    CUMPLE
+
+== FC2 OK: la cota por esquinas vale en toda la banda ==
+
+Lectura: si la columna |Rm/Rh| se queda MUY por debajo de rho^3, la cota por
+esquinas es correcta pero floja — que es lo que F.3c ya observaba a eta chico
+(distorsion ~ eta/2 en vez de 10eta). Lo que importa para (SMOOTH) es que la
+distorsion sea CONSTANTE en k y en m, no su valor exacto.
+
+################ dft_w2.jl (control + w=2 a k grande) ################
+== CONTROL: DFT de w=2 contra la enumeracion EXACTA (tau=0) ==
+ k=3  dft=0.1671733   exacto=0.116279    err.rel=0.437691    !! NO COINCIDE
+ k=4  dft=0.0695709   exacto=0.021459    err.rel=2.242037    !! NO COINCIDE
+ k=5  dft=0.0036663   exacto=0.000348    err.rel=9.535219    !! NO COINCIDE
+ k=6  dft=0.0081777   exacto=0.003189    err.rel=1.564346    !! NO COINCIDE
+
+== CONTROL FALLA: NO leer los k grandes ==
+   (la implementacion o la especializacion estan mal; parar aca)
+
+################ dft_wmedio.jl (la franja media) ################
+== ★ LA FRANJA MEDIA: w = k/2 (par), la zona que HAY QUE PROBAR ==
+ vara de T1 = 0.90995
+ referencia w=1 (regalable): 0.862 (k=24) -> 0.945 (k=80), cruza en k~40
+ referencia w=2 (regalable): 0.636 (k=24) -> 0.857 (k=80)
+
+ k    w=k/2   ratio          tasa      veredicto        s
+ 12   6       4.42e-7        0.0873    <= vara        0.1
+ 16   8       4.0e-9         0.0886    <= vara        0.1
+ 24   12      0.0            0.0864    <= vara        0.7
+ 32   16      0.0            0.0898    <= vara        2.0
+ 48   24      0.0            0.1043    <= vara        9.5
+ 60   30      0.0            0.1083    <= vara        22.1

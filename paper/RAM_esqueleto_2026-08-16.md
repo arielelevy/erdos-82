@@ -17,8 +17,8 @@ con etiqueta superior a su estado). Plano: `RAM_simplificacion_v2_2026-08-16.md`
 Erdős, Fajtlowicz y Staton preguntaron (c. 1980) por `f(n) = min{F(G) : |V(G)| = n}`,
 donde `F(G)` es el mayor subconjunto de vértices que induce un subgrafo regular. Que
 `f(n) = Ω(log n)` es inmediato: todo clique y todo independiente es regular, así que
-`F(G) ≥ hom(G)` y Ramsey da el resto. **Toda cota inferior conocida para `f` es, en el
-fondo, una cota de Ramsey.** La conjetura pide `f(n)/log n → ∞`, y sigue abierta.
+`F(G) ≥ hom(G)` y Ramsey da el resto. Las cotas inferiores que conocemos para `f` pasan
+todas por `F ≥ hom`. La conjetura pide `f(n)/log n → ∞`, y sigue abierta.
 
 Este trabajo pregunta **cuánto se puede ganar por encima del piso de Ramsey usando que
 `F` cuenta objetos mucho más abundantes que cliques**, y produce un aparato de conteo por
@@ -99,7 +99,7 @@ espectral. La dependencia en el tamaño del patrón pasa de **exponencial a poli
 ### 1.4 Los pisos de fluctuación (la lección negativa más útil)
 
 Siete veces en este trabajo una cota resultó **insatisfacible por estar debajo de un piso
-de fluctuación** — y en dos de esas siete, el enunciado defectuoso estaba escrito *dentro
+de fluctuación** — y en una de esas siete, el enunciado defectuoso estaba escrito *dentro
 del lema cuyo propósito era reparar la aparición anterior*. Los pisos que encontramos:
 
 - **piso CLT**: correlaciones centradas de orden `s` no decaen como `β^{s/2}`; son
@@ -122,7 +122,7 @@ recurrencia de tres términos de Krawtchouk que usábamos antes, con **mejor con
 Un host con perfil de densidad tiene energía espectral alta y sale de la clase donde el
 aparato funciona. Mostramos que **re-centrar por pares con el perfil estimado del propio
 host** —sin oráculo— baja la energía **19×** hasta el nivel de un grafo aleatorio, no
-degrada al crecer `n`, y **cuesta cero** en la cota final (no borra vértices). El estimado
+degrada entre `m = 1024` y `m = 2048`, y **cuesta cero** en la cota final (no borra vértices). El estimado
 iguala al oráculo: el perfil es identificable desde los grados.
 
 ### 1.7 Dos mecanismos de la parte estructural
@@ -155,17 +155,34 @@ prueba que testeaban.
 > `n ≥ n₀` **cuyo host post-normalización satisface el gap de gemelos** cumple
 > `F(G) ≥ (½+δ)·log₂ n`.
 >
-> *Etiqueta: **Condicional** — al gap de gemelos (única hipótesis de host) y a la vara de
-> cancelación (**Medido**: exacta en el caso puro hasta `k = 8`; en la curva operativa
-> `Σ^{1/k} = 1,61–1,70` contra una vara de `1,947`, con celdas resueltas).*
+> *Etiqueta: **Condicional** — al gap de gemelos (única hipótesis de host, definida abajo)
+> y a la vara de cancelación (**Medido**: exacta en el caso puro hasta `k = 8`; en la curva
+> operativa `Σ^{1/k} = 1,65–1,81` contra una vara de `1,947`, con celdas resueltas en
+> `k = 4` y `k = 6` y 11 de 16 plantillas sin resolver en `k = 5`).*
+>
+> **El gap de gemelos**: para todo par `u ≠ u′` del host, `⟨z_u, z_{u′}⟩/n ≤ 1 − 2ε₀`,
+> **de un solo lado** (los pares anti-correlacionados existen y no se excluyen), con
+> `ε₀ ∈ [0,0440, 0,068]`.
+>
+> ⚠ **El `n₀` es astronómico**: la serie del ensamble impone `n₀ ≥ 2^45` con las
+> constantes escritas, y ése es el término que domina.
 
 > **Teorema 2.** Para todo `δ < δ*`, `f(n) ≥ (½ + δ′(δ))·log₂ n` con
 > **`sup δ′ = 0,0224`**, sin hipótesis sobre el host.
 >
 > *Etiqueta: **Corolario del Teorema 1** — usa el mismo aparato; "sin hipótesis de host"
-> refiere a las hipótesis, no al aparato. Requiere `δ ≥ 0,0273`.*
+> refiere a las hipótesis, no al aparato.*
 
-**Cómo enunciar el número, honestamente.** El excedente probado sobre el piso de Ramsey
+**Cómo se relaciona con el Teorema 1** (sin este párrafo el Teorema 2 se lee como una
+contradicción). El Teorema 1 pide el gap de gemelos; el Teorema 2 no pide nada. La
+diferencia la hace el mecanismo estructural: **se dispara exactamente cuando el gap
+falla**. Si el host lo cumple, corre el Teorema 1; si no, el par que lo viola se explota
+por §1.7 y se recursa en un host menor. En las escalas donde corre el Teorema 1, entonces,
+**el gap vale por construcción**. El precio es que hay que instanciar el Teorema 1 con
+`δ ≥ 0,0273` para que el intercambio sea favorable — no es una hipótesis nueva, es qué
+punto de la familia del Teorema 1 se usa.
+
+**Observación (sobre cómo leer el número).** El excedente probado sobre el piso de Ramsey
 vigente es **`+0,0031·log₂n`**. No corresponde presentarlo como "`0,5224` contra `0,5193`"
 sin decir que **el mecanismo se anula si la constante diagonal de Ramsey baja ~4 %** — o
 sea, el margen es real pero frágil frente al progreso en Ramsey diagonal.

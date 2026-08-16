@@ -43,7 +43,9 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   `0,5193` ⟹ excedente **`+0,0031`**); **T1 = `0,5356`** condicional a **DOS** hipótesis de host —gap de
   gemelos **Y** clase espectral, independientes: hay hosts con gap holgado que violan la
   clase— más **la vara** (único *Medido* que carga peso: `Σ^{1/k} = 1,62–1,88` en `gnp` y
-  `spread`, `k = 3..7`, contra `1,947`; **margen certificado 2,8 %** por S2; el control
+  `spread`, `k = 3..7`; ⚠ **la vara depende de `δ`** — `1,947` es la de `δ=0,0202`; T1 pide
+  `1,90995` y T2 `1,94143`, así que el **margen de T1 es `0,79 %`** (`1,18×` en `δ`), no el
+  `2,8 %` que se citaba (`vara_probable_2026-08-16.md`); el control
   `twin` la SUPERA, así que discrimina). La cadena: **4 lemas maestros + 1 prueba larga
   (S1.1) + 2 hipótesis de host + 1 Medido**. Techo `δ* = 0,0356`, **externo** (envolvente
   Ramsey off-diagonal). Leer `RAM_cierre` (checklist) y `RAM_simplificacion_v2`.

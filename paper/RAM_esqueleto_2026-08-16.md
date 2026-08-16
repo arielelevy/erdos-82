@@ -570,8 +570,19 @@ mencionaba en ninguna parte, y es el único ingrediente **no probado** del que d
 dos teoremas: un lector que sólo lea §3 se llevaría la impresión de que todo el aparato
 está cerrado.
 
-El paso pide que cierta suma de cancelación sobre las celdas quede por debajo de una vara,
-`Σ^{1/k} ≤ 1,947`. Lo que hay:
+El paso pide que cierta suma de cancelación sobre las celdas quede por debajo de una vara.
+⚠ **Y la vara no es un número fijo: depende de `δ`.** La condición es `Σ^{1/k} ≤ 2^{1−δ/c}`
+con `c = ½+δ`, así que a mayor `δ` la vara es **más exigente**:
+
+```
+   δ                          vara
+0,0202   (la que se citaba)   1,94689
+0,0224   T2 (δ′)              1,94143
+0,0356   T1 (δ*)              1,90995
+```
+
+**Citar "la vara 1,947" sin decir de qué `δ` es sobreestima el margen de T1 por 3,5×.**
+Lo que hay:
 
 ```
                 k=3     k=4     k=5     k=6     k=7      criterio S1, vara 1,94739
@@ -586,9 +597,19 @@ Tres lecturas, y las tres van juntas o el lector concluye lo contrario de lo que
    `k = 4, 5, 6` (`1,9554 / 1,9054 / 1,9351`) mientras los sanos quedan en `1,62–1,88`. El
    criterio no se cumple por vacuidad. *(En `k = 3` el control da `1,8575` y no la supera;
    el enunciado tiene que llevar el rango de `k`.)*
-2. **El margen citable es `2,8 %`**, no el `3,6 %` de la estimación puntual: a `k = 7` hay
-   dos clases de peso enteras sin resolver, y es la cota superior conservadora (criterio
-   S2, resuelta 5/5, valor `1,895`) la que las cubre.
+2. **El margen, en las dos unidades, y hay que dar las dos.** Contra la vara que cada
+   teorema necesita, con el `1,895` de S2 (la cota superior conservadora, resuelta 5/5, que
+   cubre las dos clases de peso sin resolver a `k = 7`):
+
+   ```
+                     en unidades de Σ    en unidades de δ
+   T1 (δ* = 0,0356)          0,79 %              1,18×
+   T2 (δ′ = 0,0224)          2,45 %              1,88×
+   ```
+
+   `Σ` entra por un **logaritmo**, así que un margen chico en `Σ` es uno grande en `δ` —
+   que es lo que el teorema pide. `0,79 %` suena fatal y `1,18×` suena cómodo, y ninguna
+   de las dos sola es fiel.
 3. **`Σ^{1/k}` crece con `k`** (pendiente `+0,044`), y contra una vara *constante* la
    cruzaría en `k ≈ 8,6`. Pero la vara **no es constante**: crece más rápido (`+0,055`),
    así que el margen relativo no se cierra. Citar sólo el punto (1) invita a la

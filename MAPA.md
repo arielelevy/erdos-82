@@ -24,9 +24,9 @@ Los dos teoremas, como quedan:
 - **T1**: `F(G) ≥ (½+δ)·log₂n` para todo `δ < δ* = 0,0356` — condicional a **DOS**
   hipótesis de host (gap de gemelos **y** clase espectral `B_spec`; el gate 16/08 refutó
   que fuera una sola: hay hosts con gap holgado que violan la clase) + **la vara** (único
-  Medido load-bearing: P1-puro exacto `k ≤ 8`; curva `Σ^{1/k} = 1,62–1,88` a `k = 3..7`
-  contra `1,947`, **margen certificado 2,8 %** por S2; el control `twin` la SUPERA ⟹
-  discrimina). Con las dos hipótesis: **`0,5356`**.
+  Medido load-bearing: P1-puro exacto `k ≤ 8`; curva `Σ^{1/k} = 1,62–1,88` a `k = 3..7`).
+  ⚠ **La vara depende de `δ`**: `1,947` es la de `δ = 0,0202`. T1 (`δ*`) pide **`1,90995`** y T2 (`δ′`) pide **`1,94143`**. Márgenes reales: **`0,79 %`** (T1) y `2,45 %` (T2) en unidades de `Σ`; **`1,18×`** y `1,88×` en unidades de `δ`, que es lo que el teorema pide. Ver `vara_probable_2026-08-16.md`. El control `twin` la SUPERA en `k=4,5,6` ⟹ discrimina.
+  Con las dos hipótesis: **`0,5356`**.
 - **T2**: `f_𝒞(n) ≥ 0,5224·log₂n` — **sin (H1)**, el gap de gemelos (los bancos de books
   comen esas fallas). ⚠ **NO es "incondicional en host"**, como decía esta línea hasta el
   16/08: **(H2) queda en los dos teoremas** y es una hipótesis de host, por eso el

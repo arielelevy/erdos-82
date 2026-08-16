@@ -60,7 +60,19 @@ alrededor de `k ≈ 40`. **No importa**: `w = 1` está en la zona regalable.
 ⚠ **Pero no hay ninguna medición a `k` grande.** La DFT de `p1_rho` está construida para
 `w = 1` (*"nivel k, w=1"*) y **nunca se extendió**.
 
-## 4. ★ La pregunta decisiva, y nadie la midió
+## 4. ★ La pregunta decisiva — ✔ **CONTESTADA el mismo día**, en el rango disponible
+
+> ✔ `vara_tendencia_wmedios_2026-08-16.md`: los perfiles `Λ_w` **ya estaban en los logs**
+> para cada `k`, así que la pregunta se contesta sin cómputo nuevo. **El signo de la
+> tendencia se da vuelta entre los extremos y el medio**: `w=0` y `w=1` crecen (`+0,027`,
+> `+0,062`) mientras que `w = k/2` y `w = k/2+1` **decrecen** (`−0,055`/`−0,051` y
+> `−0,028`/`−0,026`, idénticos en los dos hosts). ⟹ **el crecimiento hacia 1 es un
+> fenómeno de la zona REGALABLE**, y en los `w` que sostienen la vara la tasa se mueve en
+> la dirección favorable. ⚠ Con un aviso: **`w=0` cruza la vara ya a `k ≈ 7`** (`0,9083`
+> contra `0,90995`) — hay que regalarlo **explícitamente**, no dejarlo bajo una cota
+> uniforme que ahí es falsa. Sigue faltando la DFT a `w ≥ 2` para `k` grande.
+
+## 4bis. La pregunta, como estaba planteada
 
 > **En los `w` medios, ¿`ϱ_eff(w)` también crece hacia 1 —y entonces la vara falla
 > asintóticamente— o se queda acotado debajo de `0,91`?**

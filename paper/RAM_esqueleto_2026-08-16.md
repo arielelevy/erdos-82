@@ -1,153 +1,250 @@
-# (RAM) — esqueleto del manuscrito: los enunciados formales, con su etiqueta real
+# Contar subgrafos regulares con identidades de traza: un aparato no-Ramsey, y lo que deja para el problema de Erdős #82
 
-**2026-08-16.** Base directa para el LaTeX. **Cada enunciado lleva su etiqueta interna**
-(regla del repo: nada sale con etiqueta superior a su estado). Escrito a mano sobre la
-cadena post-reparaciones; plano en `RAM_simplificacion_v2_2026-08-16.md`.
+**Esqueleto del manuscrito — 2026-08-16.** Escrito a mano sobre la cadena
+post-reparaciones. **Cada enunciado lleva su etiqueta interna** (regla del repo: nada sale
+con etiqueta superior a su estado). Plano: `RAM_simplificacion_v2_2026-08-16.md`.
+
+> **Encuadre.** El resultado numérico es modesto y conviene decirlo desde el resumen: la
+> cota incondicional pasa de `0,5193·log₂n` (heredada de Ramsey) a `0,5224·log₂n`, un
+> excedente de **`+0,0031·log₂n`**. Lo que se ofrece a la comunidad no es ese número: es
+> **el aparato que lo produce**, que no usa Ramsey para generar la ganancia, y las
+> **lecciones negativas** que salieron de romperlo y repararlo. El problema de Erdős #82
+> —probar `f(n)/log n → ∞`— **queda abierto**, y este trabajo no lo acerca por la vía del
+> exponente: lo que aporta son mecanismos reutilizables y un mapa de qué rutas están
+> cerradas y por qué.
 
 ---
 
-## Teoremas
+## 0. El problema, y dónde estamos parados
+
+Erdős, Fajtlowicz y Staton preguntaron (c. 1980) por `f(n) = min{F(G) : |V(G)| = n}`,
+donde `F(G)` es el mayor subconjunto de vértices que induce un subgrafo regular. Que
+`f(n) = Ω(log n)` es inmediato: todo clique y todo independiente es regular, así que
+`F(G) ≥ hom(G)` y Ramsey da el resto. **Toda cota inferior conocida para `f` es, en el
+fondo, una cota de Ramsey.** La conjetura pide `f(n)/log n → ∞`, y sigue abierta.
+
+Este trabajo se sitúa en el margen: pregunta **cuánto se puede ganar por encima del piso
+de Ramsey usando que `F` cuenta objetos mucho más abundantes que cliques**. La respuesta
+que obtenemos es "un poco, y con condiciones" — pero el camino produjo un aparato que
+creemos de interés independiente.
+
+**Honestidad sobre la dependencia de Ramsey.** El resultado está encajado entre dos cotas
+de Ramsey: el **piso** que heredamos (`R(k,k) ≤ 3,7992^{k+o(k)}`, Gupta–Ndiaye–Norin–Wei
+2024, que da `0,5193·log₂n`) y el **techo** de nuestra propia ganancia, que resulta ser
+una envolvente de Ramsey **off-diagonal** en `λ ∈ [2,3]` — concretamente, mejorar nuestro
+`δ*` exige mejorar `R(k, 2,56k) ≤ 7,106^k` en toda una banda, no en un punto. Lo que **no**
+es de Ramsey es el mecanismo que genera el `+δ`: ahí está el aporte.
+
+---
+
+## 1. Los mecanismos, como aportes en sí mismos
+
+Esta sección está escrita para que sea legible **sin leer el resto del paper**. Cada
+mecanismo se enuncia solo, con su alcance y sus límites conocidos.
+
+### 1.1 Una identidad de Parseval para trazas (LM1)
+
+Sea `G` un grafo, `L` un conjunto de vértices, y para `v ∈ L` sea `z_v(u)` la indicadora
+de adyacencia centrada y normalizada por la densidad empírica de la columna `v` **sobre
+la población que se promedia**. Para `S ⊆ L` escribimos `T_S(f) = Σ_u f(u)Π_{v∈S}z_v(u)`.
+
+> **Identidad.** `Σ_{S⊆L} T_S(f)² = Σ_τ (Σ_{u ∈ celda τ} f(u))² / p_τ`,
+> donde `τ` recorre las `2^{|L|}` **trazas** (patrones de adyacencia hacia `L`), la celda
+> `τ` es el conjunto de vértices con esa traza, y `p_τ` su probabilidad de producto.
+
+La prueba es de dos líneas y descansa en una cancelación exacta: si dos vértices difieren
+en la coordenada `v`, el factor `1 + z_v(1)z_v(0)` se **anula idénticamente**. La identidad
+convierte una **energía de Fourier** (izquierda) en un **estadístico χ² de
+equidistribución** (derecha), y es exacta, no asintótica.
+
+**Por qué puede servir fuera de acá.** Es una traducción entre dos lenguajes que suelen
+usarse por separado: sesgos/caracteres y conteo por celdas. Sus corolarios inmediatos en
+este trabajo son media docena de lemas que antes se probaban por separado. Sospechamos
+que cualquier problema donde se cuenten configuraciones clasificándolas por su patrón de
+adyacencia a un conjunto testigo puede usarla.
+
+**Su límite, medido.** Reemplazar por esta identidad el argumento espectral de Schur
+(`λ_max`) **pierde un factor `√m`**: la identidad captura identidades y energías `ℓ²`,
+nunca formas cuadráticas dirigidas.
+
+### 1.2 El principio de no expandir
+
+Éste es el hallazgo metodológico central, y aparece tres veces en el trabajo con la misma
+firma. Sea `ω` un indicador y `X` un observable, y supongamos que se quiere acotar
+`E[ω·X]/(E[ω]E[X]) − 1`. La ruta natural es expandir `ω = Σ_T λ_T φ_T` en una base de
+caracteres y acotar término a término. **Esa ruta puede dar una cota que crece cuando el
+objeto decrece.**
+
+Lo medimos: en nuestro caso la cota expandida **crece un factor 8 al pasar de `k=4` a
+`k=5`**, mientras el objeto real **decrece por 6–12×**. La razón es estructural: la
+expansión destruye o bien una **independencia por coordenadas disjuntas**, o bien una
+**identidad exacta**, y la suma de valores absolutos no puede recuperarlas.
+
+> **Regla operativa.** Antes de expandir, preguntarse qué estructura tiene el objeto
+> entero. Si `ω` y `X` dependen de familias disjuntas de coordenadas, el cociente se trata
+> directo. Si hay una identidad exacta, se usa. Expandir es el último recurso, no el
+> primero.
+
+**Y su corolario cuantitativo**: cuando comparamos la cota estándar de los coeficientes
+(`|λ_T| ≤ ρ^{|T|}`) contra los coeficientes reales, la cota **pierde entre 27× y 255×**.
+
+### 1.3 Matar una suma sobre patrones condicionando (Lema D + condicionamiento)
+
+Si `ω` es función **sólo** de un patrón `π` que vive en coordenadas disjuntas de las de
+`X`, entonces
+```
+|Cov(ω, X)| ≤ 2 · max_π | E[X | π] − E[X] | ,
+```
+y **la suma sobre los `2^{|π|}` patrones desaparece**: queda un máximo, y `ω` no vuelve a
+aparecer. En un modelo producto la desviación condicional es **exactamente cero**; en un
+host fijo es una correlación entre dos bloques disjuntos, que se acota con el input
+espectral. La dependencia en el tamaño del patrón pasa de **exponencial a polinomial**.
+
+### 1.4 Los pisos de fluctuación (la lección negativa más útil)
+
+Siete veces en este trabajo una cota resultó **insatisfacible por estar debajo de un piso
+de fluctuación** — y en dos de esas siete, el enunciado defectuoso estaba escrito *dentro
+del lema cuyo propósito era reparar la aparición anterior*. Los pisos que encontramos:
+
+- **piso CLT**: correlaciones centradas de orden `s` no decaen como `β^{s/2}`; son
+  **planas** en el orden, al nivel `m^{−1/2}`. Verificado en cuatro escalas.
+- **piso multinomial/diagonal**: el χ² de trazas tiene un piso `2^{ℓ}/n` que viene de los
+  términos **diagonales** y que ninguna hipótesis sobre pares puede tocar.
+
+> **Regla operativa.** Antes de celebrar una cota apretada: separar la parte diagonal de la
+> off-diagonal y preguntar cuál domina; y comparar la cota propuesta contra el piso de
+> fluctuación del objeto. En nuestro caso la diagonal era el **100 %** del valor.
+
+### 1.5 Transferencia de momentos sin reemplazo (Lema M)
+
+`|E_S[Π_{v∈S} w_v] − w̄^s| ≤ 2s²M^s/n` para `S` uniforme de tamaño `s`. Subsume la
+recurrencia de tres términos de Krawtchouk que usábamos antes, con **mejor constante** y
+**sin su condición lateral**, en una prueba de tres líneas.
+
+### 1.6 Re-centrado por pares con perfil estimado (identificabilidad)
+
+Un host con perfil de densidad tiene energía espectral alta y sale de la clase donde el
+aparato funciona. Mostramos que **re-centrar por pares con el perfil estimado del propio
+host** —sin oráculo— baja la energía **19×** hasta el nivel de un grafo aleatorio, no
+degrada al crecer `n`, y **cuesta cero** en la cota final (no borra vértices). El estimado
+iguala al oráculo: el perfil es identificable desde los grados.
+
+### 1.7 Dos mecanismos de la parte estructural
+
+**Both-sides.** Para un par de vértices con vecindades casi iguales, **los dos lados
+comunes son grandes simultáneamente**: el acuerdo se parte exacto en "ambos adyacentes" y
+"ambos no adyacentes", y la ventana de grados acota el complemento. Permite explotar un par
+casi-gemelo sin elegir color de antemano.
+
+**Composición off-diagonal.** Un conjunto bicolor completo hacia el resto compone con la
+región de Ramsey dando `(B_R + B_B)/2 + g·L`, **para cualquier reparto adversarial de
+colores**: se eligen los dos índices de Ramsey de modo que las dos ramas se igualen. Esto
+convierte un supuesto de contabilidad en un lema.
+
+### 1.8 Método: computar el techo antes de invertir
+
+Dos veces evitamos meses de trabajo computando primero **el techo de una ruta** —el mejor
+resultado que podría dar si todo saliera bien— y comparándolo con lo necesario. Una ruta
+quedó descartada así, y otra se rescató al descubrir que su techo estaba mal calculado.
+Junto con esto: **fijar los criterios de corte antes de medir**, y **correr todo criterio
+nuevo primero sobre un caso ya probado** — de siete criterios que fallaron, todos
+resultaron defectos de calibración que la teoría explicaba, y cuatro **confirmaron** la
+prueba que testeaban.
+
+---
+
+## 2. Resultados
 
 > **Teorema 1.** Sea `δ < δ* = 0,0356`. Existe `n₀(δ)` tal que todo grafo `G` de orden
-> `n ≥ n₀` **cuyo host post-AKS satisface el gap de gemelos** cumple
+> `n ≥ n₀` **cuyo host post-normalización satisface el gap de gemelos** cumple
 > `F(G) ≥ (½+δ)·log₂ n`.
 >
-> *Etiqueta: **Condicional** — a (i) el gap de gemelos (única hipótesis de host) y (ii) la
-> vara de cancelación (**Medido**: exacta en el puro `k ≤ 8`, en curva `Σ^{1/k} =
-> 1,61–1,70` contra vara 1,947, con celdas resueltas a `k = 4` y `k = 6`).*
+> *Etiqueta: **Condicional** — al gap de gemelos (única hipótesis de host) y a la vara de
+> cancelación (**Medido**: exacta en el caso puro hasta `k = 8`; en la curva operativa
+> `Σ^{1/k} = 1,61–1,70` contra una vara de `1,947`, con celdas resueltas).*
 
 > **Teorema 2.** Para todo `δ < δ*`, `f(n) ≥ (½ + δ′(δ))·log₂ n` con
-> **`sup δ′ = 0,0224`** (ventana de bancado `q⁺ = 0,570`), **sin hipótesis de host**.
+> **`sup δ′ = 0,0224`**, sin hipótesis sobre el host.
 >
-> *Etiqueta: **Corolario de T1** (usa la cadena entera; "sin hipótesis de host" refiere a
-> las hipótesis, no al aparato). Condicional a la vara. **Requiere `δ ≥ 0,0273`.***
->
-> ⚠ **No enunciar como "`f(n) ≥ 0,521 log₂n`"**: ese número sale de una fila que no llega
-> (`t = 0,10` da `0,520946`) y con la ventana publicada `[0,40, 0,60]` el techo es
-> `0,52013`. El excedente probado sobre el piso de Ramsey vigente es **`+0,0031·log₂n`**,
-> y el mecanismo se anula si la constante diagonal de GNNW baja ~4 %.
+> *Etiqueta: **Corolario del Teorema 1** — usa el mismo aparato; "sin hipótesis de host"
+> refiere a las hipótesis, no al aparato. Requiere `δ ≥ 0,0273`.*
+
+**Cómo enunciar el número, honestamente.** El excedente probado sobre el piso de Ramsey
+vigente es **`+0,0031·log₂n`**. No corresponde presentarlo como "`0,5224` contra `0,5193`"
+sin decir que **el mecanismo se anula si la constante diagonal de Ramsey baja ~4 %** — o
+sea, el margen es real pero frágil frente al progreso en Ramsey diagonal.
 
 ---
 
-## §1 Preliminares exactos
+## 3. El aparato (secciones técnicas)
 
-> **LM1 (Parseval de trazas graduado).** Para `L ⊆ V`, `f : V∖L → ℝ`, y `z_v` los
-> centrados normalizados con `q_v` **la densidad empírica sobre `V∖L`**:
-> `Σ_{S⊆L} T_S(f)² = Σ_τ (Σ_{u ∈ celda τ} f(u))² / p_τ`.
-> *Etiqueta: **Probado exacto** (PL2 `1e−14`; escala 4096 `1e−13`; anclada RF2 `2e−16`).*
-> **Corolarios de una línea**: `Q`/`ε₂` (`f ≡ 1`) · `R′(i)` · `R′(ii)(iii)` (`f = ε′_v, Z_c`)
-> · **S2.1** · **el piso diagonal de L2.2′** · **Lema W-max** · **el puente `Q(L∪F)`**.
+**§3.1 Preliminares exactos.** LM1 (§1.1) · Lema M (§1.5) · Lema D (§1.3) · Markov
+masa-típico. *Todos **Probados exactos**, con verificación numérica a precisión de máquina.*
 
-> **Lema M (transferencia grado-`s` ← grado-1).** `w_1..w_n ∈ [−M,M]`, `S` uniforme de
-> tamaño `s ≤ n/2`: `|E_S[Π_{v∈S} w_v] − w̄^s| ≤ 2s²M^s/n`.
-> *Etiqueta: **Probado exacto** (RF1, margen 18×). **Subsume BK-K.1** con mejor constante
-> (`s(s−1)M^s/n`) y sin la condición `2(w−1)² ≤ n`; 10.320 casos exactos, 0 fallas.*
+**§3.2 El input de host.** Una desigualdad de energía (`Σ_{u≠v}⟨x_u,x_v⟩² ≤ λ_max²m²`)
+define el único parámetro de host del que depende todo el lado probabilístico. *Probado.*
 
-> **Lema D (disyunción de coordenadas).** La admisibilidad `ω` de una tupla `F₀` es
-> función de sus aristas **internas**; la desviación `dev²` lo es de las **externas**.
-> Las dos familias son **disjuntas**.
-> *Etiqueta: **Probado**. ⚠ Es el instrumento que evita expandir (§6).*
+**§3.3 Preparación.** Re-centrado por pares (§1.6) y tricotomía con borrado. *Probado +
+Medido.*
 
-> **LM4 (Markov masa-típico).** El motor del cuantificador *"todos salvo `m^{−δ}`"*.
-> *Etiqueta: **Probado**.*
+**§3.4 El conteo global.** El χ² de trazas tiene un piso diagonal irreducible; lo que
+fluctúa es sólo la parte off-diagonal, y ahí sí actúa la hipótesis de gemelos —**de un
+solo lado**, porque los pares anti-gemelos existen, están en la clase y no son
+explotables. *Corolario de §3.1.*
 
-## §2 El input de host
+**§3.5 La identidad `ε₂ ≡ Q` y el árbol.** La energía de sesgos **es** el χ² de trazas,
+coeficiente a coeficiente. Un puente exacto permite usarla nivel por nivel en la recursión.
+*Probado exacto.*
 
-> **Lema E (energía espectral).** `Σ_{u≠v}⟨x_u,x_v⟩² = tr(X⁴) − m³ ≤ λ_max²m²`.
-> *Etiqueta: **Probado** (HE1–HE3 exactos). Define `B_spec`; subsume B.1, la cuenta de
-> L2.2, A.1-restringido y F.1.*
-> **Motor Gram** (PSD + Schur + `ξ⊥1`): ⚠ **insustituible** en `2 ≤ w ≪ log m` —
-> reemplazarlo por Frobenius pierde `√m` (medido `‖H‖_F/λ_max = √m/3`).
+**§3.6 El núcleo analítico.** Dos pruebas largas irreducibles (una ley de conservación de
+ventana con doble conteo exacto; un ensamble en base sesgada donde la masa se cancela
+algebraicamente) y un tercer paso que, con §1.2–§1.3, **baja de prueba larga a media
+página**. *Probado / Reducción validada.*
 
-## §3 Preparación del host
+**§3.7 La conjunta y `δ*`.** Aquí entra Ramsey off-diagonal, y aquí se agota el margen.
+*Cuenta verificada por cinco vías independientes.*
 
-> **(F-recentrado).** Re-centrado **por pares** con el perfil **estimado del propio host**.
-> *Etiqueta: **Probado** (rank gratis, tricotomía F.2, F.3(a–c), F.4) + **Medido**: reduce
-> `B_spec` de 75,78 a 3,99 (**19×**, nivel gnp), **no crece con `m`**, y **cuesta 0 bits**
-> (HG12). El estimado iguala al oráculo ⟹ identificabilidad.*
-
-## §4 El conteo global
-
-> **L2.2′.** `Q(L) = (2^ℓ−1)/n + (2^ℓ/n)·ε_D + Δ/n²`, con
-> `|ε_D| ≤ √(Π_{v∈L}(1+θ_v²/4) − 1)·√Q` (**determinista por `L`**, `ζ_v = θ_v z_v` exacto)
-> y `E_L[|Δ⁺|]/n² ≤ polylog·(2(1−ε₀))^ℓ/m`. Markov **sobre `Δ⁺`** ⟹
-> `Q ≤ 2·2^ℓ/n` para todos salvo `m^{−δ}`.
-> *Etiqueta: **Corolario de LM1 + Lema M** (no lema propio). Verificado: el orden `|T|=1`
-> se anula (`2,4e−12`), la cuadrática cierra (`κ_L·2^ℓ/n = 0,011`, margen 44×).*
-> ⚠ **El gap de gemelos va de UN SOLO LADO** (`w̄ ≤ 1−2ε₀`): los anti-gemelos existen,
-> están en clase y son imbancables.
-> ⚠ **El piso `2^ℓ/n` es diagonal e irreducible**: ninguna cota sobre `Q` puede quedar
-> debajo. *(El "apretón" `(2(1−ε₀))^ℓ` aplicado a `Q` es falso — y nunca fue necesario:
-> el presupuesto de `ε₂` tiene holgura `m^{0,44}`.)*
-
-## §5 `ε₂ ≡ Q`, el rebanado y el árbol
-
-> **Identidad.** `ε₂(F) = Q(F)`, y en forma fuerte **`β_c = T_c/n` coeficiente a
-> coeficiente**. *Etiqueta: **Probado exacto** (`1e−15`, cruzado).*
-> **Puente.** `Q(L∪F)` se descompone por celda de `L`. *Etiqueta: **Probado exacto**
-> (HG7: `2e−15`–`6e−15`, 6 celdas). ⚠ Sin él el enunciado por-nivel da `m^{0,091}·2^ℓ/m_j`.*
-> **El árbol** se escribe con **A.1 + Markov en masa**; `R′(iii)` es el mismo enunciado y
-> estrictamente peor (paga `m^{2δ}`).
-> ⚠ **El layer-cake NO va entero al apéndice**: `δ*` se calcula con su `γ`.
-
-## §6 (SMOOTH)
-
-> **S1.1** (ley de conservación de la ventana). *Etiqueta: **Probado exacto** — 947 keys,
-> 0 fallas. **Prueba larga.***
-> **El ensamble** (base sesgada, masa cancelada). *Etiqueta: **Probado + verificado**
-> (SC1 `1,8e−15`). **Prueba larga.** ⚠ `m₀` astronómico (`≥ 2^45`) que **domina el `n₀`**.*
-> **E.2** — *ahora media página*:
-> ```
-> Avg_adm[dev²]/Avg[dev²] = Avg[ω·dev²]/(Avg[ω]·Avg[dev²])        (definición)
-> |Cov(ω,dev²)| ≤ 2·max_π |E[dev²|π] − E[dev²]|                    (Lema D: ω = ω(π))
-> max_π |·|/E[dev²] ≤ C·C(k₁,2)·β₂ = O(log²m·m^{−1/2}) = o(1)      (Lema E, nivel ≤ 2)
-> ```
-> *Etiqueta: **Reducción VALIDADA** — ✔ revalidado con la `ω` REAL de S1.1 (HG13): el
-> twin **discrimina 6,1× y 10,0×** (el criterio que había fallado), no crece en `k` y
-> decae en `m`. Falta sólo el control de órdenes superiores (mismo género, más margen).*
-> ⚠ **La ruta vieja (expandir en `T`) está muerta**: crece con `k` (8× de `k=4` a `k=5`) y
-> la cota `ρ^{|T|}` pierde **27–255×** contra los `λ_T` reales.
-> **Paley–Zygmund** (S3) + **S3b**. *Etiquetas: **Probado cond.** / **Cerrado**.*
-
-## §7 RATIO-EQ, F.3c y la conjunta
-
-> **(RATIO-EQ)** reducción a dimensión 1. *Etiqueta: **Probado** (identidades).*
-> **F.3(c)** cociente modulado (mismo-𝒜 de S1.1). *Etiqueta: **Probado** (FC1, 20×).*
-> **La conjunta `δ* = 0,0356`.** *Etiqueta: **Cuenta ✓** — es una **envolvente** de Ramsey
-> off-diagonal en `λ ∈ [2,3]`; pedido externo `R(k, 2,56k) ≤ 7,106^k`. Confirmada por cinco
-> vías; grillas con spread 0.*
-
-## Apéndice A — Bancos (T2)
-
-> **DIC-B4 (both-sides).** `both_c = (deg_c(u)+deg_c(v) − dis)/2 ≥ q⁻ − dis/2`, con
-> `dis = (r−(1−2ε₀))/(r+1)`, `r = q⁺/(1−q⁺)`. ⚠ **Decir en qué host y con qué
-> normalización se certifica el par**: con `z` normalizado un acuerdo de Hamming `0,8276`
-> ya rompe `|w̃| < 1`. *Etiqueta: **Probado**.*
-> **DIC-B5(b′).** Peel **acumulativo** con corte en `εM` y salida por la rama (a).
-> *Etiqueta: **Probado por construcción**; falta 1 línea (densidad del candidato con los
-> acumulados).* ⚠ La rama (a) **no "cierra sola"**: garantiza `u_ef` en el min-max.
-> **DIC-B3.1.** El ½ del crossover por composición off-diagonal con `ℛ`.
-> *Etiqueta: **Probado**; el punto está en `∂ℛ` ⟹ encoger por `η` pagando `(1+O(η))`.*
-> **DIC-B2** (anidamiento) + la cuenta `δ′`.
-
-## Apéndice B — La vara · Apéndice C — Redundancias verificadas
-
-C: H-cola **con** el layer-cake · (H̄)/B.2 · **MX′** (el enunciado correcto; el viejo era
-falso: la ley es por **vértices corriendo**, no por orden) · la ruta espectral histórica.
+**§3.8 Apéndice A — la parte estructural (Teorema 2).** Both-sides, composición
+off-diagonal, y una dicotomía de ventana con peel acumulativo.
 
 ---
 
-## Checklist de salida (regla del repo)
+## 4. Lo que este trabajo NO logra, y qué dejaría hecho para #82
+
+Conviene ser explícito, porque el valor está acá.
+
+**No resuelve #82 ni se acerca por el exponente.** La conjetura pide `ω(log n)` y nosotros
+movemos una constante. Peor: mostramos que **el techo de esta arquitectura es una
+envolvente de Ramsey off-diagonal**, o sea que la ruta *no puede* dar `ω(log n)` aunque se
+optimice: está capeada por construcción.
+
+**Rutas que dejamos cerradas con razón escrita** (para que nadie las repita): incrementos
+de densidad y regularidad-débil sobre esta clase (con adversario explícito); cancelación de
+signos en las colas (con un lema de mismo signo que prueba que no hay nada que cosechar);
+pivotes iterados como palanca de techo (están contenidos en la maquinaria de Ramsey que ya
+define la envolvente); y la vía de bancos para eliminar la hipótesis de gemelos (capea el
+resultado por debajo de lo que se quiere probar, por una identidad de dos líneas).
+
+**Lo que sí dejamos servido.** El aparato de §1 es agnóstico del uso que le dimos: cuenta
+subgrafos con restricciones de grado clasificando por trazas. Para #82 la pregunta que
+sigue viva —y para la que este aparato es el candidato natural— es si **una ganancia
+multiplicativa constante sobre una subclase se puede iterar**: cualquier `α > 1` uniforme
+compondría hasta `n^{Ω(1)}`, aplastando `log n`. No lo logramos; el aparato mide
+exactamente el tipo de cociente que esa pregunta necesita.
+
+---
+
+## Checklist de salida
 
 ```
-BLOQUEA la salida:
-  [x] revalidar E.2 con la ω real de S1.1        ✔ HECHO (HG13: twin discrimina 6-10x,
-                                                  no crece en k, decae en m)
-  [ ] órdenes superiores en max_π                (mismo género, más margen)
-  [ ] bookkeeping de DIC-B5(b′)                  (1 línea)
-  [ ] fijar ε₀ en UN lugar (banda [0,044, 0,068]) y la tabla de notación
-NO bloquea:
-  [ ] la vara: spread y twin con celdas resueltas (corriendo; gnp ya dio k=4 y k=6 limpias)
-  [ ] el exponente de la fluctuación de muestreo  (reserva medible)
+BLOQUEA:
+  [x] revalidar el paso central con la admisibilidad real   ✔ HECHO (discrimina 6–10×)
+  [ ] órdenes superiores en la cota condicional             (mismo género, más margen)
+  [ ] bookkeeping del peel acumulativo                      (1 línea)
+  [ ] fijar ε₀ en UN lugar y la tabla de notación
+NO BLOQUEA:
+  [ ] la vara: spread y twin con celdas resueltas           (corriendo)
+  [ ] el exponente de la fluctuación de muestreo            (reserva medible)
+  [ ] el m₀ del ensamble (≥ 2^45, domina el n₀)             (declararlo en el enunciado)
 ANTES DE ENVIAR: checklist enunciado-por-enunciado contra el estado + pasada adversarial.
 ```

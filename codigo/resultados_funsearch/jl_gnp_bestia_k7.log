@@ -2,3 +2,22 @@
 vara S1/S2 = 1.94739 | vara S4/S5b = 1.37701
 RNG: MT19937 de CPython replicado (val_pyrandom 20/20) => stream identico al de Python
 
+  m=2^20 k=7 npl=10 x=0.501 z=3 | Lam_w: 0.26 0.01 0.0 0.0 0.03 0.22 0.67 1.0
+          SIG^1/k=1.5921 (pt 1.592) [lo 1.556, hi 1.623] curva=1.5527 | 2^(1-L/k)=1.374 | S4=1.158 | Lam1=0.01 (curva 0.0217) | noresu={3: 2/10} | 183166s 6039649k draws topes=1
+
+=== IDENTIDADES (tolerancia 0) ===
+  G0 nucleo perfiles_core == perfiles_local : 0 fallas / 2000 cores   OK
+  G2 identidad de Krawtchouk (fuerza bruta) : 0 fallas / 6 perfiles   OK
+  G2 cota sum_w|K_w| <= 2^(k-L)             : 0 fallas   OK
+  G1 Lambda_w <= 1 (mediana por celda)      : 0 celdas por encima   OK
+
+=== MEDICION ===
+  S1 SIGMA^(1/k) <= 1.94739 : k=7:1.592  -> 1/1  CUMPLE
+     (puntual, sin reemplazo conservador): k=7:1.592
+  S2 cota superior (hi)   : k=7:1.623  -> 1/1  RESUELTO
+  S4 ventana 2.7%         : SIGMA^1/k / 2^(1-L/k) = k=7:1.158  (vara 1.377)  CUMPLE
+  S5 RMS/media limpio^1/k : k=7:1.293  (vara 1.377)  CUMPLE
+     S5c factor de contaminacion: k=7:1.36   OK (>=1, triangular)
+  S7 piso                 : k=7:{3: 2/10}
+
+-> D:\Apps\Teorema\codigo\resultados_funsearch\TD_sigma_curva_gnp_bestia_m20.jl.json

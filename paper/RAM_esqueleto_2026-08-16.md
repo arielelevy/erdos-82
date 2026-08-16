@@ -7,7 +7,7 @@ con etiqueta superior a su estado). Plano: `RAM_simplificacion_v2_2026-08-16.md`
 > **Encuadre.** La cota incondicional pasa de `0,5193·log₂n` (heredada de Ramsey) a
 > `0,5224·log₂n`: un excedente de **`+0,0031·log₂n`**. Lo que se ofrece no es ese número
 > sino **el aparato que lo produce** —que genera la ganancia sin usar Ramsey— y los
-> **límites con certificado** de §4, que dicen exactamente hasta dónde llega esta
+> **límites** de §4, que dicen exactamente hasta dónde llega esta
 > arquitectura y por qué.
 
 ---
@@ -239,41 +239,47 @@ off-diagonal, y una dicotomía de ventana con peel acumulativo.
 
 ---
 
-## 4. Los límites de la arquitectura, con certificado
+## 4. Los límites de la arquitectura: qué muestra cada obstrucción
 
-Lo que sigue no son advertencias: son **resultados negativos con prueba**, y son la parte
-del trabajo que más tiempo ahorra a quien venga después.
+Cuatro obstrucciones, cada una con **lo que realmente muestra** — que en dos casos es
+menos de lo que la versión anterior de esta sección afirmaba.
 
-**El techo es una envolvente, no una cota puntual.** El `δ*` de esta arquitectura queda
-determinado por `h(λ)` sobre toda la banda `λ ∈ [2,3]`, con el mínimo **plano**: mejorar
-la cota de Ramsey en un solo `λ` no compra nada (`λ = 2,5` está a `0,01 %` del binding), y
-para ganar `1 %` hay que mejorar `h(λ)` un `2,6 %` **en toda la banda**. Esto **endurece**
-el cierre respecto de la lectura ingenua "el resultado cuelga de una cota de Ramsey".
+**El techo es una envolvente, no una cota puntual.** El `δ*` queda determinado por `h(λ)`
+sobre toda la banda `λ ∈ [2,3]`, con el mínimo **plano**: mejorar la cota de Ramsey en un
+solo `λ` no compra nada (`λ = 2,5` está a `0,01 %` del binding), y para ganar `1 %` hay que
+mejorar `h(λ)` un `2,6 %` **en toda la banda**. Esto **endurece** el cierre respecto de la
+lectura ingenua "el resultado cuelga de una cota de Ramsey".
 
 **Y el progreso en Ramsey diagonal juega en contra.** El piso heredado y nuestro techo
 salen de la misma función y se mueven en direcciones opuestas: medimos que **el piso sube
 `1,7×` más rápido que `δ*`**. La ventana de supervivencia frente a mejoras en la constante
 diagonal es de **`8,2 %`**; el último salto histórico (CGMS → GNNW) fue de `4,8 %`.
 
-**Cuatro rutas cerradas con certificado** (no con "lo intentamos y no salió"):
+**(a) Incremento de densidad y regularidad débil.** Hay un adversario explícito
+—partición en `m^C` clases, cada una alineada a un patrón propio, con el desacuerdo
+colocado adversarialmente— sobre el que **ningún mecanismo de extracción de un patrón
+supera `m^{1−C}`**. ⚠ **Alcance exacto**: esto vale **en general**, no dentro de nuestra
+clase espectral — de hecho ese adversario tiene energía `Ω(m^{0,45})` y **nuestra propia
+hipótesis lo excluye**. Eso no cierra la ruta dentro de la clase; lo que da es un **chequeo
+de consistencia entre dos ramas del argumento**: la construcción que bloquea la extracción
+es exactamente el objeto que la cota espectral prohíbe.
 
-- *Incremento de densidad y regularidad débil sobre esta clase.* Hay un **adversario
-  explícito** —partición en `m^C` clases, cada una alineada a un patrón propio, con el
-  desacuerdo colocado adversarialmente— que capea a la vez el incremento de densidad, la
-  extracción tipo Kővári–Sós–Turán y el clustering en Hamming. **Y tiene una segunda
-  función**: su energía espectral es `Ω(m^{0,45})`, o sea **está fuera de la clase donde
-  nuestro aparato vive** — el mismo objeto que bloquea esa ruta **certifica que la
-  hipótesis espectral es ajustada**.
-- *Cosechar cancelación de signos en las colas.* Probamos un **lema de mismo signo**: en el
-  régimen dominante los términos malos entran **todos con el mismo signo**. No hay
-  cancelación que explotar, y el momento que usamos es ajustado, no holgado.
-- *Pivotes iterados con incremento.* No se cierra con un contraejemplo sino por
-  **inclusión**: esos movimientos ya están dentro de la maquinaria que define la
-  envolvente, así que su techo **es** esa misma envolvente. Superarla equivale a mejorar
-  las cotas de Ramsey.
-- *Eliminar la hipótesis de host por la vía estructural.* Una identidad de dos líneas
-  muestra que ese intercambio **siempre** deja el resultado por debajo del que se quiere
-  probar: la ganancia estructural es estrictamente menor que la que se cede.
+**(b) Cosechar cancelación de signos en las colas.** Un lema de mismo signo muestra que,
+en el régimen dominante, los términos malos entran **todos con el mismo signo**: no hay
+cancelación que explotar. ⚠ **Verificar antes de publicar** el régimen exacto de validez
+(la fuente lo enuncia para `ℓ` par y bajo una condición sobre el sesgo).
+
+**(c) Pivotes iterados con incremento.** El argumento es de **inclusión**: esos
+movimientos ya están dentro de la maquinaria que define la envolvente, de modo que su
+techo es esa misma envolvente. ⚠ **Es el más débil de los cuatro**: descansa en una
+lectura de la prueba de referencia, no en un cálculo propio. Enunciarlo como lo que es —
+una razón para no invertir ahí, no un teorema.
+
+**(d) Quitar la hipótesis de host por la vía estructural.** ⚠ **No es un entierro**: la
+vía **funciona** — es la que produce el Teorema 2 — pero **no conserva `δ`**. El
+intercambio cuesta, y lo que queda tras pagarlo es `δ′ = 0,0224` contra `δ* = 0,0356`.
+Es decir: *no se puede eliminar la hipótesis conservando la constante*, y esa es la razón
+por la que los dos teoremas tienen valores distintos.
 
 **La pregunta que queda viva.** El aparato mide cocientes entre el conteo de subgrafos
 regulares en una subclase y en el caso general. Si una **ganancia multiplicativa constante

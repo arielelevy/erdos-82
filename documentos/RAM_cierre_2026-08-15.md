@@ -12,8 +12,9 @@ cada nodo con su etiqueta real, qué consume, y dónde vive su prueba.
 > `n₀(δ)`: todo grafo `G` de orden `n ≥ n₀` **cuyo host post-AKS cumple el gap de
 > gemelos** satisface `F(G) ≥ (½+δ)·log₂n`.
 > **Condicional además a** (la lista de §3): dos bookkeepings de (F-recentrado) y la
-> vara de cancelación en régimen asintótico (Medido, margen 3×; exacto en el puro
-> hasta `k = 8`).
+> vara de cancelación en régimen asintótico (Medido; exacto en el puro hasta `k = 8`).
+> ⚠ **Margen real, medido el 16/08 en las tres familias a `k ≤ 7`: 3,6 %** en el peor
+> punto sano. El "margen 3×" que circulaba no es el margen contra la vara.
 
 > **T2 (companion, sin hipótesis de host).** Para todo `δ < δ*`,
 > `f(n) ≥ (½ + δ′(δ))·log₂n` con **`sup δ′ = 0,0224`** (ventana óptima `q⁺ = 0,570`) — los bancos comen las fallas de

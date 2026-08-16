@@ -42,8 +42,12 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   COMPLETO** (F.2 tricotomía, F.3(c) por el mismo-𝒜 de S1.1 — FC1 20×, F.4; FRV1:
   enfermedad 17× a 2²⁴, cura por-par 1,0); **`ε₂(F) ≡ Q(F)`** (1e−15) ⟹ H-cola,
   colapso-instancia y la hebra (H̄)/B.2 fuera del camino crítico; la cadena = **6 lemas
-  maestros + 3 pruebas largas + 1 hipótesis de host + 1 Medido**. Siguiente: DIC-B1/B2
-  → manuscrito (plano en `RAM_simplificacion` §5) → gate adversarial. Piso heredado: **0,5192** (GNNW 2024).
+  maestros + 3 pruebas largas + 1 hipótesis de host + 1 Medido**. ⚠ **SUPERADO el
+  2026-08-16**: dos gates adversariales dejaron la cadena en **4 lemas maestros + 1 prueba
+  larga (S1.1) + DOS hipótesis de host (gemelos Y clase espectral) + 1 Medido**; DIC-B1/B2
+  está hecho; y el esqueleto del manuscrito está escrito (`paper/`). **Siguiente: pasar a
+  LaTeX** (faltan las demostraciones de los 2 lemas centrales y las referencias) → gate
+  final. Piso heredado: **0,5193** (GNNW 2024); el excedente probado es **+0,0031**.
 - **La cadena, auditada entera (pase en limpio 14–15/08)**: (SMOOTH) cerrado (S1/S2
   exactos; BK-K y BK-W probados como lemas; ensamble en base sesgada con la masa
   CANCELADA algebraicamente; E.2 con su término plano predicho y medido; S3b);
@@ -72,8 +76,10 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   referencias de producto por-par (género RQ1/RQ2). Con él: (RAM) incondicional + el
   companion δ′. **Suite del 14–15 verificada a escala en la VM** (m=2048–8192, k=6):
   todo pasa, constantes ≈ 1.
-- Histórico aún vigente: **(TD) Medido no Probado** (Σ^{1/k} = 1,61–1,69 lado Krawtchouk,
-  margen 3×; la holgura de la cancelación es 4–8× y NO es la restricción activa);
+- Histórico aún vigente: **(TD) Medido no Probado** (Σ^{1/k} = 1,62–1,88 (k≤7, tres familias) lado Krawtchouk,
+  ⚠ margen **3,6 %** medido el 16/08 en las tres familias a k≤7 — el "3×" que
+  circulaba NO era el margen contra la vara; la holgura de la cancelación es 4–8× y NO es
+  la restricción activa);
   P1-puro exacto hasta k=8 (tasa 0,68); Ψ-q exacto en el puro y respaldado bajo el
   perfil; robustez: ventana 8,2 % sobre el piso (vida útil 2,4×); línea k-swaps viva de
   prioridad baja (hueco de `log m` a escala ω(log m) — sin tocar); grilla 108/108;

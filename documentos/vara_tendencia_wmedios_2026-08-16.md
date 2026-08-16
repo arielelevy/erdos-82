@@ -81,3 +81,41 @@ los w que sostienen      tendencia NEGATIVA, consistente en dos hosts
 w = 0                    ⚠ cruza la vara a k ≈ 7 — regalarlo EXPLICITAMENTE
 lo que falta             la DFT a w ≥ 2 para confirmar a k grande
 ```
+
+---
+
+## 6. Control del presupuesto (VM, corrida del 16/08) — `titan` reproduce a `vm`
+
+Primeros resultados de la corrida de 17 procesos: `k = 3` y `k = 4` en modo `titan`
+(`ncomp = 8000`, **26× el presupuesto** de las corridas publicadas en modo `vm`).
+
+```
+         vm                              titan                       max|dif|
+gnp k=3  0,26 0,03 0,57 1,00            0,26 0,03 0,58 1,00            0,010
+gnp k=4  0,25 0,05 0,22 0,65 1,00       0,25 0,05 0,23 0,67 1,00       0,020
+spr k=3  0,27 0,03 0,64 1,00            0,28 0,04 0,64 1,00            0,010
+spr k=4  0,26 0,06 0,25 0,71 1,00       0,27 0,06 0,24 0,72 1,00       0,010
+```
+
+**Subir el presupuesto `26×` no mueve los valores ya resueltos** (`≤ 0,02`). Es el control
+que la regla del repo pide —*correr el criterio nuevo primero sobre el caso ya
+establecido*— y lo pasa: lo que `titan` cambie en `k = 5,7` será resolución de celdas, no
+un cambio de medidor.
+
+## 7. ★ Y el control `twin` discrimina **en el perfil**, no sólo en el agregado
+
+```
+gnp    k=3:  0,26  0,03  0,58  1,00
+spread k=3:  0,28  0,04  0,64  1,00
+twin   k=3:  0,37  0,42  0,96  1,00        ← Λ₁ = 0,42 contra 0,03: factor 14
+```
+
+```
+ϱ_eff(w=1, k=3):   gnp 0,4162 · spread 0,4472 · twin 0,8050
+```
+
+**El host enfermo no cancela**: su tasa por vértice casi **duplica** a la de los sanos, y
+`Λ₁` se separa por un factor `14`. Hasta ahora el `twin` se citaba sólo por el agregado
+(`Σ^{1/k} = 1,9554 > vara`); esto muestra que la separación **está en el mecanismo**, peso
+por peso, y no es un efecto de agregación. Es un argumento más fuerte a favor de que el
+estadístico mide lo que dice medir.

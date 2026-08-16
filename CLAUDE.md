@@ -230,9 +230,29 @@ la vara                Medido, margen 0,79 %    Medido, margen 2,45 %
   `erdos2` (80 cores) en `ERDOS_WUS2`, `erdos` vieja en `ERDOS_GROUP`. Chequear con
   `az vm list -d --query "[].{n:name,g:resourceGroup,estado:powerState}" -o table`.
   Clave en `secretos/erdos_key.pem`, usuario `azureuser`, setup en `~/erdos` (venv, ortools,
-  gurobipy). Resultados al blob `erdosres5121/resultados` (credenciales en `secretos/`).
+  gurobipy).
+- ⚠ **El blob viejo `erdosres5121` está DESHABILITADO** (era de la suscripción anterior);
+  `secretos/storage.txt` y `storage2.txt` ya no sirven. **Blob vigente (2026-08-16):
+  `arieliastorage` / contenedor `erdos-resultados`** (RG `ariel_ia_rg`, misma suscripción
+  que la VM). En la VM está `~/subir.sh <archivos>` (curl + SAS acotado, vence 2026-10-31)
+  y `~/vigia_blob.sh` (sube cada 5 min en segundo plano). **Todo resultado va al blob, no
+  al disco de la VM**: con la VM apagada el disco no se puede leer, el blob sí.
+  Listar desde acá: `az storage blob list --account-name arieliastorage --account-key
+  $(az storage account keys list -g ariel_ia_rg -n arieliastorage --query "[0].value" -o tsv)
+  -c erdos-resultados -o table`.
 - **Bajar los resultados de la VM antes de apagarla**, uno por uno con `scp` (el `scp` con
   varias rutas remotas entre comillas falla).
+- ⚠⚠ **La VM `erdos` tiene AUTO-SHUTDOWN de DevTest Labs a las 19:00 (UTC−3)** —
+  `Microsoft.DevTestLab/schedules/shutdown-computevm-erdos`, Enabled. **Toda corrida más
+  larga que "ahora → 19:00" muere**, y como `sigma_celda.jl` **escribe sólo al terminar la
+  celda** (sin guardado incremental), **se pierde entera**. El 2026-08-16 se perdieron
+  siete `bestia` de 4–7 h así. Antes de lanzar largo: posponer/omitir la instancia del
+  schedule, o agregarle guardado incremental al script. Ver estado con
+  `az resource show -g ERDOSGROUP -n shutdown-computevm-erdos --resource-type
+  Microsoft.DevTestLab/schedules`.
+- **Costo por celda de `sigma_celda.jl` (medido 2026-08-16, modo `bestia`)**:
+  `lg=12 (k=3) → 11,9 s`, `lg=14 (k=4) → 9 min 04` ⟹ **×46 por cada +2 en `lg`**. Con ese
+  factor `k=7/8/9` (lg 20/22/24) no son alcanzables — días a meses. No relanzarlas.
 
 ## Estructura
 

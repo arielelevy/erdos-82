@@ -47,12 +47,10 @@ esperándolos**; si mandan comentarios después, salen en una v3 menor.
 
 ## Pendientes derivados (con timing)
 
-1. **Después de que la v2 esté publicada**: pedido suave, una línea, de que una futura
-   revisión de su paper anote que la constante fue *independently announced* en
-   arXiv:2608.08169v1 (8/08, anterior a su v3 del 13/08). Evidencia si hiciera falta:
-   este mail de Brendan (admite conocimiento previo de nuestra constante), las fechas de
-   arXiv, y el pedido de endorsement (tenían el PDF desde ~8/08). **No reclamar antes de
-   la v2**: sin la v2 limpia no hay posición.
+1. ~~Pedido de "independently announced" sobre la constante~~ — **DESCARTADO por
+   decisión de Ariel (2026-08-15): no se persigue.** La evidencia de fechas queda
+   registrada acá por si alguna vez hiciera falta (mail de Brendan del 12/08, fechas de
+   arXiv, pedido de endorsement con PDF desde ~8/08), pero no hay reclamo que hacer.
 2. **El P.S. deja sembrado (RAM)**: compartir sólo cuando el repo lo etiquete completo
    (o condicional con hipótesis exactas) + pasada adversarial interna. Coautoría sólo si
    contribuyen una pieza clave (p.ej. la envolvente off-diagonal `R(k,2.56k) ≤ 7.106^k`,

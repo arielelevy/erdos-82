@@ -1,0 +1,56 @@
+ERROR: LoadError: BoundsError: attempt to access 128-element Vector{Float64} at index [129]
+Stacktrace:
+  [1] throw_boundserror(A::Vector{Float64}, I::Tuple{Int64})
+    @ Base ./essentials.jl:15
+  [2] getindex
+    @ ./essentials.jl:919 [inlined]
+  [3] #35
+    @ ./none:-1 [inlined]
+  [4] MappingRF
+    @ ./reduce.jl:92 [inlined]
+  [5] _foldl_impl
+    @ ./reduce.jl:54 [inlined]
+  [6] foldl_impl
+    @ ./reduce.jl:40 [inlined]
+  [7] mapfoldl_impl
+    @ ./reduce.jl:36 [inlined]
+  [8] mapfoldl
+    @ ./reduce.jl:167 [inlined]
+  [9] mapreduce
+    @ ./reduce.jl:299 [inlined]
+ [10] sum
+    @ ./reduce.jl:524 [inlined]
+ [11] sum
+    @ ./reduce.jl:553 [inlined]
+ [12] HG7(; ms::Vector{Int64}, pares::Vector{Tuple{Int64, Int64}}, nrep::Int64)
+    @ Main ~/huecos_vm3.jl:142
+ [13] HG7()
+    @ Main ~/huecos_vm3.jl:116
+ [14] main()
+    @ Main ~/huecos_vm3.jl:191
+ [15] top-level scope
+    @ ~/huecos_vm3.jl:194
+ [16] include(mod::Module, _path::String)
+    @ Base ./Base.jl:306
+ [17] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:317
+ [18] _start()
+    @ Base ./client.jl:550
+in expression starting at /home/azureuser/huecos_vm3.jl:194
+SUITE v3 — threads = 16
+
+===== HG5 (q local) + HG6 (cierre de la cuadratica) =====
+   m    l    max|sum zeta|   dev_D       |T1|/eps_D   kappa_L    kappa_L*2^l/n
+   1024   6   2.55e-13      1.0246e-04   0.000       0.0907    0.0057 OK
+   1024   5   2.74e-13      5.6200e-05   0.000       0.0898    0.0028 OK
+   2048   6   4.96e-13      5.7336e-05   0.000       0.0806    0.0025 OK
+   2048   5   5.11e-13      3.7664e-05   0.000       0.0726    0.0011 OK
+   4096   6   1.27e-12      2.3991e-05   0.000       0.0723    0.0011 OK
+   8192   6   2.38e-12      2.1148e-05   0.000       0.0680    0.0005 OK
+
+  HG5(a) max|sum zeta| global = 2.38e-12  => OK (el orden |T|=1 SE ANULA con q local)
+  HG5(b) pendiente de dev_D en m (l=6) = -0.809  => OK (ley l*eta/n)
+  HG6    max kappa_L*2^l/n = 0.0114  => OK (la cuadratica CIERRA)
+
+===== HG7: el PUENTE Q(L∪F) por celda — identidad exacta? =====
+   m   |L| |F|   max err rel      veredicto

@@ -1,0 +1,23 @@
+HG9 — la serie de E.2 en funcion de k. threads = 16
+criterio prefijado: S(k1=4)/S(k1=3) > 1 en hosts sanos => E.2 NO cierra en k
+
+  gnp      m=32 k1=3 (k=4, nb= 9)  S(rms)=    12.850  S(max)=     43.270  [0s]
+  gnp      m=32 k1=4 (k=5, nb=14)  S(rms)=   109.243  S(max)=    750.897  [0s]
+  gnp      m=40 k1=3 (k=4, nb= 9)  S(rms)=    10.283  S(max)=     35.660  [0s]
+  gnp      m=40 k1=4 (k=5, nb=14)  S(rms)=    76.016  S(max)=    603.802  [1s]
+  bloques  m=32 k1=3 (k=4, nb= 9)  S(rms)=    12.811  S(max)=     43.809  [0s]
+  bloques  m=32 k1=4 (k=5, nb=14)  S(rms)=   108.045  S(max)=    708.031  [0s]
+  bloques  m=40 k1=3 (k=4, nb= 9)  S(rms)=    11.230  S(max)=     38.081  [0s]
+  bloques  m=40 k1=4 (k=5, nb=14)  S(rms)=    87.380  S(max)=    657.689  [1s]
+  twin     m=32 k1=3 (k=4, nb= 9)  S(rms)=   134.658  S(max)=    584.330  [0s]
+  twin     m=32 k1=4 (k=5, nb=14)  S(rms)=  1533.342  S(max)=  19495.973  [0s]
+  twin     m=40 k1=3 (k=4, nb= 9)  S(rms)=   114.683  S(max)=    509.765  [0s]
+  twin     m=40 k1=4 (k=5, nb=14)  S(rms)=  1205.923  S(max)=  17223.484  [1s]
+
+  == VEREDICTO HG9 ==
+  gnp      m=32:  S(k1=4)/S(k1=3) =    8.502   => CRECE en k (E.2 NO cierra)
+  gnp      m=40:  S(k1=4)/S(k1=3) =    7.392   => CRECE en k (E.2 NO cierra)
+  bloques  m=32:  S(k1=4)/S(k1=3) =    8.434   => CRECE en k (E.2 NO cierra)
+  bloques  m=40:  S(k1=4)/S(k1=3) =    7.781   => CRECE en k (E.2 NO cierra)
+  twin     m=32:  S(k1=4)/S(k1=3) =   11.387   => CRECE en k (E.2 NO cierra)
+  twin     m=40:  S(k1=4)/S(k1=3) =   10.515   => CRECE en k (E.2 NO cierra)

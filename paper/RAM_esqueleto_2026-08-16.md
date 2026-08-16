@@ -71,8 +71,9 @@ firma. Sea `ω` un indicador y `X` un observable, y supongamos que se quiere aco
 caracteres y acotar término a término. **Esa ruta puede dar una cota que crece cuando el
 objeto decrece.**
 
-Lo medimos: en nuestro caso la cota expandida **crece un factor 8 al pasar de `k=4` a
-`k=5`**, mientras el objeto real **decrece por 6–12×**. La razón es estructural: la
+Lo medimos: en nuestro caso la cota expandida **crece un factor 7,4–8,5 al pasar de `k=4`
+a `k=5`** (cuatro hosts sanos), mientras el objeto real **decrece** en el mismo salto —
+entre `4,4×` y `11,8×` según el host, y hasta tres órdenes de magnitud en un caso. La razón es estructural: la
 expansión destruye o bien una **independencia por coordenadas disjuntas**, o bien una
 **identidad exacta**, y la suma de valores absolutos no puede recuperarlas.
 
@@ -98,18 +99,29 @@ espectral. La dependencia en el tamaño del patrón pasa de **exponencial a poli
 
 ### 1.4 Los pisos de fluctuación (la lección negativa más útil)
 
-Siete veces en este trabajo una cota resultó **insatisfacible por estar debajo de un piso
-de fluctuación** — y en una de esas siete, el enunciado defectuoso estaba escrito *dentro
-del lema cuyo propósito era reparar la aparición anterior*. Los pisos que encontramos:
+**Cuatro veces** en este trabajo una cota resultó **insatisfacible por estar debajo de un
+piso de fluctuación** — y la cuarta estaba escrita *dentro del lema cuyo propósito era
+reparar la tercera*. Las cuatro, con nombre:
 
-- **piso CLT**: correlaciones centradas de orden `s` no decaen como `β^{s/2}`; son
+1. una hipótesis por-instancia sobre correlaciones de orden `s`, que suponía decaimiento
+   `β^{s/2}` donde el **piso CLT es plano en el orden**;
+2. un "apretón" del conteo global, por debajo del piso **diagonal** del χ² de trazas;
+3. la reparación de ese apretón, que **volvió a introducir** la hipótesis de (1) en otra
+   notación;
+4. la exención que eximía al núcleo analítico de todo esto, que suponía decaimiento donde
+   la medición da piso.
+
+Los dos pisos que encontramos:
+
+- **piso CLT**: las correlaciones centradas de orden `s` no decaen como `β^{s/2}`; son
   **planas** en el orden, al nivel `m^{−1/2}`. Verificado en cuatro escalas.
-- **piso multinomial/diagonal**: el χ² de trazas tiene un piso `2^{ℓ}/n` que viene de los
-  términos **diagonales** y que ninguna hipótesis sobre pares puede tocar.
+- **piso diagonal**: el χ² de trazas tiene un piso `2^{ℓ}/n` que viene de los términos
+  `u = u′` y que ninguna hipótesis sobre **pares** puede tocar — medido, es el **100 %**
+  del valor.
 
 > **Regla operativa.** Antes de celebrar una cota apretada: separar la parte diagonal de la
 > off-diagonal y preguntar cuál domina; y comparar la cota propuesta contra el piso de
-> fluctuación del objeto. En nuestro caso la diagonal era el **100 %** del valor.
+> fluctuación del objeto.
 
 ### 1.5 Transferencia de momentos sin reemplazo (Lema M)
 

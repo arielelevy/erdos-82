@@ -16,24 +16,34 @@ a su nota, y el estado global manda en `documentos/estado_2026-08-09.md`.
 
 ## 1. Dónde está el proyecto (2026-08-16)
 
-**(RAM): la línea está cerrada en mecanismo, con dos hipótesis de host y un Medido.**
+**(RAM): la línea está cerrada en mecanismo. Al cierre del 16/08 queda UNA hipótesis de
+host —(H1), y sólo para T1— más el Medido de la vara.**
 *(2026-08-16: dos gates adversariales rompieron y repararon cinco piezas; la cadena se
 simplificó a 4 lemas maestros y 1 prueba larga, y tres enunciados cambiaron. Ver §2.)*
 Los dos teoremas, como quedan:
 
-- **T1**: `F(G) ≥ (½+δ)·log₂n` para todo `δ < δ* = 0,0356` — condicional a **DOS**
-  hipótesis de host (gap de gemelos **y** clase espectral `B_spec`; el gate 16/08 refutó
-  que fuera una sola: hay hosts con gap holgado que violan la clase) + **la vara** (único
-  Medido load-bearing: P1-puro exacto `k ≤ 8`; curva `Σ^{1/k} = 1,62–1,88` a `k = 3..7`).
-  ⚠ **La vara depende de `δ`**: `1,947` es la de `δ = 0,0202`. T1 (`δ*`) pide **`1,90995`** y T2 (`δ′`) pide **`1,94143`**. Márgenes reales: **`0,79 %`** (T1) y `2,45 %` (T2) en unidades de `Σ`; **`1,18×`** y `1,88×` en unidades de `δ`, que es lo que el teorema pide. Ver `vara_probable_2026-08-16.md`. El control `twin` la SUPERA en `k=4,5,6` ⟹ discrimina.
-  Con las dos hipótesis: **`0,5356`**.
-- **T2**: `f_𝒞(n) ≥ 0,5224·log₂n` — **sin (H1)**, el gap de gemelos (los bancos de books
-  comen esas fallas). ⚠ **NO es "incondicional en host"**, como decía esta línea hasta el
-  16/08: **(H2) queda en los dos teoremas** y es una hipótesis de host, por eso el
-  enunciado va sobre la clase `𝒞`. Y **comparte la vara con T1** — el único *Medido*
-  load-bearing está en los DOS, no sólo en el condicional. DIC-B1/B2 **está escrito** (16/08). El excedente sobre
-  el piso heredado `0,5193` (GNNW) es **`+0,0031`**, y lo fija la restricción
-  `K(q⁺) ≥ ½+δ` con `q⁺ = 0,570` — **el óptimo no es interior**.
+**Estatus al cierre del 16/08** — tabla canónica en
+`documentos/ESTATUS_teoremas_2026-08-16.md`:
+
+```
+                       T1 = 0,5356              T2 = 0,5224
+(H1) gap de gemelos    HIPÓTESIS, PERMANENTE    eliminada (bancos de books)
+                       §4(d): quitarla ES T2
+(H2) clase espectral   cerrada 16/08 — el corte la entrega POR CONSTRUCCIÓN
+                       (⚠ falta ESCRIBIRLO; el manuscrito aún la enuncia)
+tres mecánicos         —                        cerrados 16/08 (Bloque B)
+la vara                Medido, margen 0,79 %    Medido, margen 2,45 %
+⟹ ESTATUS             Condicional a (H1)       Condicional a LA VARA
+                       + la vara                 y a nada más
+```
+
+- **T1**: `F(G) ≥ (½+δ)·log₂n` para todo `δ < δ* = 0,0356`. ⚠ **Nunca fue incondicional, y
+  no puede serlo**: §4(d) prueba que quitar (H1) cuesta `δ` — *"T1 sin (H1)" es T2*. Su
+  mejor forma posible es un condicional limpio a (H1), y eso se alcanza **probando la
+  vara**. ⚠ Y es el **más expuesto**: su vara es `1,90995` (margen `0,79 %`) contra la
+  `1,94143` de T2 (`2,45 %`).
+- **T2**: `f_𝒞(n) ≥ 0,5224·log₂n`. Al cierre del 16/08 depende **sólo de la vara**. Es el
+  que **puede** llegar a incondicional. Excedente `+0,0031` sobre el piso GNNW `0,5193`.
 - La cadena (16/08): **4 lemas maestros + 1 prueba larga (S1.1) + 2 hipótesis de host +
   1 Medido**. Bajó de 6 y de 3 respectivamente; ver `RAM_simplificacion_v2_2026-08-16.md`
   y `ensamble_colapsa_2026-08-16.md`. `ε₂(F) ≡ Q(F)` sacó del camino crítico H-cola, el
@@ -57,7 +67,8 @@ Los dos teoremas, como quedan:
 > **Lo que se simplificó**: la cadena pasó de 6 lemas maestros a **4**, y de 3 pruebas
 > largas a **1** (S1.1). Tres objetos —`E_den`, MX, el ensamble— se cerraron **por
 > desaparición**: sólo existían dentro de una expansión que no había que hacer.
-> **Lo que se corrigió en los enunciados**: T1 tiene **DOS** hipótesis de host, no una
+> **Lo que se corrigió en los enunciados** *(⚠ estado del mediodía; (H2) se cerró esa
+> misma noche — ver `ESTATUS_teoremas_2026-08-16.md`)*: T1 tiene **DOS** hipótesis de host, no una
 > (hay hosts con gap holgado que violan la clase) · `n₀` no es `2^45` sino
 > `log₂n₀ ~ 10⁴–10⁶`, dominado por el layer-cake · T2 se enuncia como `liminf` y en
 > términos de `g + Δ` · el umbral `0,0273` no tenía derivación (el real es `g − ½`).

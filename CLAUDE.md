@@ -36,26 +36,32 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 
 ## Estado en cinco líneas — el detalle en `estado_2026-08-09.md`
 
-- **(RAM) cerrada como línea (estado al 2026-08-16, tras dos gates adversariales).**
-  **T2 = `0,5224·log₂n` sin la hipótesis de gemelos (H1)** — ⚠ **NO "incondicional en
-  host"**: (H2) queda en los DOS teoremas, y (H2) es una hipótesis de host, así que T2 se
-  enuncia **sobre la clase `𝒞`**; y comparte **la vara** con T1 (piso heredado GNNW
-  `0,5193` ⟹ excedente **`+0,0031`**); **T1 = `0,5356`** condicional a **DOS** hipótesis de host —gap de
-  gemelos **Y** clase espectral, independientes: hay hosts con gap holgado que violan la
-  clase— más **la vara** (único *Medido* que carga peso: `Σ^{1/k} = 1,62–1,88` en `gnp` y
-  `spread`, `k = 3..7`; ⚠ **la vara depende de `δ`** — `1,947` es la de `δ=0,0202`; T1 pide
-  `1,90995` y T2 `1,94143`, así que el **margen de T1 es `0,79 %`** (`1,18×` en `δ`), no el
-  `2,8 %` que se citaba (`vara_probable_2026-08-16.md`); el control
-  `twin` la SUPERA, así que discrimina). La cadena: **4 lemas maestros + 1 prueba larga
-  (S1.1) + 2 hipótesis de host + 1 Medido**. Techo `δ* = 0,0356`, **externo** (envolvente
-  Ramsey off-diagonal). Leer `RAM_cierre` (checklist) y `RAM_simplificacion_v2`.
-  **Siguiente: pasar el esqueleto (`paper/RAM_esqueleto_2026-08-16.md`) a LaTeX** —faltan
-  las demostraciones de los 2 lemas centrales y las referencias— → gate final.
-  Validaciones empaquetadas con sus logs: **`paper/validaciones/`**; gate 3 y su
-  disposición en **`paper/GATE3_2026-08-16.md`**.
-  **Gate 3 (32 hallazgos) CERRADO el 16/08** — aritmética del esqueleto reverificada
-  entera. ⚠ **`b₀ = 0,20` (exponente de clase espectral) NO es el `ε₀` de gemelos** — compartían
-  símbolo hasta el 16/08 y confundirlos mata los dos teoremas (`b0_y_H2_escala`).
+- **(RAM): estatus al cierre del 2026-08-16 — la tabla canónica está en
+  `documentos/ESTATUS_teoremas_2026-08-16.md`, y ninguna otra nota la declara.**
+
+  ```
+                       T1 = 0,5356              T2 = 0,5224
+(H1) gap de gemelos    HIPÓTESIS, PERMANENTE    eliminada (bancos de books)
+                       §4(d): quitarla ES T2
+(H2) clase espectral   cerrada 16/08 — el corte la entrega POR CONSTRUCCIÓN
+                       (⚠ falta ESCRIBIRLO; el manuscrito aún la enuncia)
+tres mecánicos         —                        cerrados 16/08 (Bloque B)
+la vara                Medido, margen 0,79 %    Medido, margen 2,45 %
+⟹ ESTATUS             Condicional a (H1)       Condicional a LA VARA
+                       + la vara                 y a nada más
+```
+
+  ⚠ **Ninguno de los dos está Probado**, y **T1 nunca fue incondicional** — el que estuvo
+  mal etiquetado así fue T2. **T1 no puede serlo**: §4(d) prueba que quitar (H1) cuesta
+  `δ` (`0,0356 → 0,0224`), o sea que *"T1 sin (H1)" ES T2*. Techo `δ* = 0,0356`, **externo**.
+  ⚠ **La vara depende de `δ`**: `1,947` es la de `δ=0,0202`; T1 pide `1,90995` y T2
+  `1,94143`. **T1 está MÁS expuesto**: si la vara cae, cae primero.
+  **Falta: UNA cosa matemática** —la vara, que es `(H_w-cond)`, con la versión en media
+  probada incondicional— **y escritura** (el (H2) por construcción, F.3c′, la tricotomía,
+  la re-entrada, el LaTeX). Medido en la franja media: `ϱ_eff ≈ 0,087`, **plano de `k=12` a
+  `k=24`** (BigFloat), contra la vara `0,910`.
+  Validaciones: **`paper/validaciones/`**; gate 3: **`paper/GATE3_2026-08-16.md`**.
+  ⚠ **`b₀ = 0,20` NO es el `ε₀` de gemelos** (`b0_y_H2_escala`).
 - **La cadena, auditada entera (pase en limpio 14–15/08)**: (SMOOTH) cerrado (S1/S2
   exactos; BK-K y BK-W probados como lemas; ensamble en base sesgada con la masa
   CANCELADA algebraicamente; E.2 con su término plano predicho y medido; S3b);
@@ -67,7 +73,9 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   el árbol de (EB-cond) estructurado (tipicidad condicional, sin oblivious); la pata
   compatible consistente (sólo el movimiento-`a` necesita anti-concentración).
   **Todo el lado PROBABILÍSTICO descansa en UN parámetro de host (`B_spec`)** — ⚠ pero el
-  teorema tiene **DOS** hipótesis de host: la otra, el gap de gemelos, es combinatoria.
+  teorema tenía **dos** hipótesis de host hasta el 16/08; **(H2) se cerró** (el corte la
+  entrega por construcción) y queda **sólo (H1)**, el gap de gemelos, que es combinatoria y
+  **sólo para T1**. Ver `ESTATUS_teoremas_2026-08-16.md`.
 - **El techo `δ*` es EXTERNO y quedó quintuplemente confirmado**: envolvente de Ramsey
   off-diagonal en `λ ∈ [2,3]`, mínimo plano; pedido externo `R(k, 2,56k) ≤ 7,106^k`
   (`delta_star_gamma`). Ni bancos (min-max), ni pivotes+increment (inclusión en GNNW),

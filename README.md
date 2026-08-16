@@ -872,6 +872,26 @@ constante. Además probamos que **esta arquitectura está capeada por construcci
 útil es un adversario explícito que bloquea toda una familia de técnicas **y a la vez
 certifica que nuestra hipótesis espectral es ajustada**.
 
+**El estatus de los dos teoremas, al cierre del 16/08.** ⚠ *Ninguno está probado, y **T1
+nunca fue incondicional** — el que estuvo mal etiquetado así fue T2.*
+
+```
+                       T1 = 0,5356              T2 = 0,5224
+(H1) gap de gemelos    HIPÓTESIS, PERMANENTE    eliminada (bancos de books)
+                       §4(d): quitarla ES T2
+(H2) clase espectral   cerrada 16/08 — el corte la entrega POR CONSTRUCCIÓN
+                       (⚠ falta ESCRIBIRLO; el manuscrito aún la enuncia)
+tres mecánicos         —                        cerrados 16/08 (Bloque B)
+la vara                Medido, margen 0,79 %    Medido, margen 2,45 %
+⟹ ESTATUS             Condicional a (H1)       Condicional a LA VARA
+                       + la vara                 y a nada más
+```
+
+**Y la asimetría importa**: **T2 puede llegar a incondicional** —le falta sólo la vara—,
+mientras que **T1 no puede**, y eso está probado: quitar (H1) cuesta `δ`, y lo que queda
+tras pagarlo *es T2*. No son dos resultados independientes: son el mismo con y sin pagar el
+peaje. T1 es además el **más expuesto a la vara** (margen `0,79 %` contra `2,45 %`).
+
 **De qué depende el resultado, dicho sin vueltas.** ⚠ *(Corregido el 16/08: esta sección
 decía que `0,5224` era incondicional y que dependía de la combinatoria y del piso de Ramsey
 "de nada más". Es falso, y era el error de etiquetado más caro del README.)*
@@ -931,7 +951,8 @@ están empaquetadas en [`paper/validaciones/`](paper/validaciones/) (y los datos
 > 1 Medido (la vara, ⚠ margen **0,79 % (T1) / 2,45 % (T2)**, porque la vara depende de
 > `δ`; el "2,8 %" era contra la de `δ=0,0202` — el "3×" que decía esta línea del
 > 15/08 no era el margen contra la vara; y el 16/08 la cadena bajó a **4 lemas + 1 prueba
-> larga + DOS hipótesis de host**).** T2 (`f(n) ≥ 0,521·log₂n` incondicional) sólo espera
+> larga + DOS hipótesis de host**)** *(⚠ estado del 15/08: (H2) se cerró el 16/08 y el
+> "incondicional" de T2 era erróneo — `ESTATUS_teoremas_2026-08-16.md`)*. T2 (`f(n) ≥ 0,521·log₂n` incondicional) sólo espera
 > DIC-B1/B2. Checklist maestro: `documentos/RAM_cierre_2026-08-15.md`; plano del
 > manuscrito: `documentos/RAM_simplificacion_2026-08-15.md`. Lo de abajo es el estado
 > de la mañana, vigente como registro.

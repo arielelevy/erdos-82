@@ -34,6 +34,25 @@ Es **#82**, no #81.
 
 Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 
+## ►►► LÍNEA (RAM) CERRADA — leer `PARA_EL_QUE_SIGA.md` PRIMERO
+
+**Decisión del 2026-08-16: el manuscrito se cierra acá y la línea NO se persigue más.**
+Queda como **base para otro camino a #82**, no como trabajo en curso.
+
+⚠ **La razón, y es estructural**: `hom = max(ω,α)` no pasa de `2·log₂n` (Erdős 1947), así
+que **ninguna ruta de Ramsey puede resolver #82** — `f(n)/log n` queda acotado por
+construcción. Esta línea llegó a `0,5224`; aunque alguien llegara a `2`, el problema
+seguiría abierto. **Subir la constante no es un camino hacia la conjetura.**
+
+⟹ **si se vuelve a #82, empezar por `PARA_EL_QUE_SIGA.md`**: los entierros con
+certificado (dieciséis herramientas, cuatro obstrucciones con adversario, Prömel–Rödl, la
+vara geométrica), los mecanismos reutilizables, y **la única puerta que no está capeada**
+—`k`-swaps / A1–A2 a escala `ω(log m)`, con `τ` potencialmente polinomial y **los criterios
+C3/C4 ya fijados y sin correr**.
+
+**No reabrir** la optimización de la constante: el techo `δ* = 0,0356` es **externo**
+(envolvente de Ramsey off-diagonal, mínimo plano, cinco confirmaciones).
+
 ## Estado en cinco líneas — el detalle en `estado_2026-08-09.md`
 
 - **(RAM): estatus al cierre del 2026-08-16 — la tabla canónica está en

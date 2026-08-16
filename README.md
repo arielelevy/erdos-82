@@ -821,7 +821,19 @@ Plan detallado y reglas de evidencia:
 
 </details>
 
-### 15. Estado y plan vigente — 2026-08-16
+### 15. Estado al CIERRE de la línea (RAM) — 2026-08-16
+
+> ►►► **Decisión del 2026-08-16: el manuscrito se cierra acá.** La línea no se persigue
+> más y queda como **base para otro camino a #82**. Entrada:
+> [`PARA_EL_QUE_SIGA.md`](PARA_EL_QUE_SIGA.md).
+>
+> ⚠ **La razón es estructural, no de cansancio**: `hom = max(ω,α)` no pasa de `2·log₂n`
+> (Erdős 1947), así que **ninguna ruta de Ramsey puede resolver #82**. Esta línea llegó a
+> `0,5224·log₂n`; aunque alguien llegara a `2`, `f(n)/log n` seguiría acotado. Lo que este
+> trabajo ofrece es **el aparato** —que genera la ganancia sin usar Ramsey— y **los límites
+> con certificado**, no un paso hacia la conjetura.
+
+
 
 **El documento que manda es [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md)**
 (su **§0quinquies** tiene las actualizaciones del 14–16/08). Mapa de decisión (sólo

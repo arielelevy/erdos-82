@@ -14,6 +14,15 @@ a su nota, y el estado global manda en `documentos/estado_2026-08-09.md`.
 
 ---
 
+## 0. ►►► LÍNEA CERRADA (decisión del 2026-08-16)
+
+**El manuscrito se cierra y la línea (RAM) no se persigue más.** Queda como base para otro
+camino a #82. **Entrada obligatoria: `PARA_EL_QUE_SIGA.md`.**
+
+Lo que sigue en este MAPA es **el registro del estado al cierre**, no una lista de tareas.
+La única cosa marcada como puerta abierta es **`k`-swaps** (§3), y está ahí porque **no
+está capeada** — no porque sea la continuación de esto.
+
 ## 1. Dónde está el proyecto (2026-08-16)
 
 **(RAM): la línea está cerrada en mecanismo. Al cierre del 16/08 queda UNA hipótesis de

@@ -1,0 +1,195 @@
+# Plan: lo que falta para **T2 incondicional** — la vara y los tres mecánicos
+
+**2026-08-16 (cierre de jornada).** Plan de trabajo para las dos cosas que quedan entre el
+resultado actual y `f_𝒞(n) ≥ 0,5224·log₂n` **sin hipótesis**. Estado global:
+`estado_2026-08-09.md`. Ruta general: `ruta_incondicional_2026-08-16.md`.
+
+---
+
+## 0. Por qué esto y no otra cosa
+
+Con el ítem (a) cerrado hoy —(H2) la entrega el corte por construcción— **el inventario de
+lo que falta cabe en dos bloques**:
+
+```
+BLOQUE A   la vara            Medido, no Probado      ← el único ingrediente empírico
+BLOQUE B   tres mecánicos     anti-gemelos · DIC-B3.1 · nota de re-entrada
+```
+
+Si los dos cierran: **`f(n) ≥ 0,5224·log₂n` incondicional**, contra el piso heredado
+`0,5193`. Excedente `+0,0031`, chico pero **incondicional y no-Ramsey** — que es el punto
+del aparato entero. Nada más en la cadena está abierto.
+
+⚠ **Y hay una asimetría que ordena el plan**: el Bloque B **no pide ideas nuevas** (los tres
+tienen el arreglo identificado y sólo falta escribirlo con sus constantes), mientras que el
+Bloque A **puede fallar**. Por eso B va primero: es barato, es seguro, y deja el resultado
+en su mejor forma posible aunque A no cierre.
+
+---
+
+## BLOQUE B — los tres mecánicos (sin ideas nuevas)
+
+### B.1 Anti-gemelos — *el arreglo ya existe, falta subirlo al enunciado*
+
+**El problema** (`DIC_B1B2` §6): los anti-gemelos (`w̃ ≈ −1`) están **en clase**, tienen
+ventana perfecta y `both → 0` ⟹ son **imbancables**. El banco no los cubre.
+
+**El arreglo, ya identificado**: pedir el gap de **un solo lado** (`1 + w_v ≥ 0` vale
+siempre para `z` normalizado). Y **ya está incorporado en la definición** — `DEF_host` (H1)
+dice textual *"de un solo lado"*.
+
+**El trabajo**: subirlo del nivel de convención de la Definición al **enunciado del
+teorema**, y verificar que ningún consumidor de (H1) usa la versión de dos lados.
+
+```
+esfuerzo    media jornada
+criterio    grep de todos los consumidores de (H1); cada uno declara qué lado usa
+riesgo      BAJO — si algún consumidor pide dos lados, el anti-gemelo vuelve
+```
+
+### B.2 La hipótesis `|B_R − B_B| ≤ 2g·L_f` de DIC-B3.1
+
+**El problema**: DIC-B3.1 está **Probado**, pero bajo esa hipótesis, que hoy figura como
+supuesto de contabilidad. Margen medido: **32×**. Falta además el encogimiento por `η`
+(`∂ℛ`, no `ℛ_*`).
+
+**El trabajo**: o bien **probar** la hipótesis desde la construcción del banco (el reparto
+de colores no es adversarial: lo produce el propio peel), o bien **enunciarla** como
+condición del lema y verificar que el uso la satisface con el `32×`.
+
+```
+esfuerzo    una jornada
+criterio    prefijado — el reparto que produce el peel debe cumplir |B_R−B_B| ≤ 2g·L_f
+            en TODAS las escalas, no sólo en promedio. Medirlo sobre el peel simulado.
+riesgo      BAJO-MEDIO — el margen 32× es cómodo, pero es un máximo sobre escalas
+```
+
+### B.3 La nota de re-entrada (1 página)
+
+**El problema** (`DIC_B1B2` §4): la escala `i+1` necesita normalización y (F-recentrado)
+sobre `G[T]`. El costo de re-normalizar es **una constante de bits por escala** (la `γ` de
+AKS) y lo amortiza `b = ω(1)` en (b1).
+
+**El trabajo**: escribir la página que (i) fija ese costo con el `γ(ε,½)` ya calculado
+—`log₂(1/γ) = 1,2–5,9·10⁴`, ver `DEF_host` (P2)— y (ii) verifica que **F.4 corre por-host
+sin consumir nada del padre**.
+
+```
+esfuerzo    una jornada
+criterio    el costo por escala × #escalas debe quedar en o(log n).
+            Con σ = 0,0318 y O(log n) escalas: verificar que γ constante alcanza.
+riesgo      BAJO — pero ⚠ toca el n₀, que ya tiene DOS generadores (layer-cake y AKS)
+```
+
+⟹ **Bloque B: ~2,5 jornadas, riesgo bajo, sin ideas nuevas.** Al terminarlo, T2 queda
+condicional **sólo a la vara**.
+
+---
+
+## BLOQUE A — la vara: de *Medido* a *Probado*
+
+### Lo que ya está resuelto (hoy)
+
+```
+el objeto        una SUMA DE CARÁCTER: la paridad (−1)^{α−a₁+d₁} sobre un ensemble
+                 con ventana de grados. No es cancelación genérica.
+el enunciado     localizado: basta ϱ_eff(w) ≤ 0,91 en la franja media
+los extremos     REGALABLES gratis (Λ_w ≤ 1 probado + C(k,w) exponencialmente chico)
+la alarma        tasa → 1 está confinada a w = 0,1 — o sea a la zona regalable
+la tendencia     en los w medios es NEGATIVA (k = 3..7, dos hosts, pendientes que
+                 coinciden a dos cifras)
+```
+
+### A.1 Terminar la corrida en curso *(corriendo ahora)*
+
+16 procesos: `k = 5,6,7` en `titan`/`bestia` y **`k = 8,9`** — el rango que nunca se había
+medido porque el diccionario de presupuestos **no tenía entradas por encima de `k=7`**.
+
+```
+entrega     (i) las celdas noresu resueltas ⟹ margen 0,79 % → ~10,8 % (T1)
+            (ii) la tabla de tendencia de 5 puntos a 7
+criterio    PREFIJADO: si la pendiente en los w medios sigue negativa a k = 8,9,
+            la presunción se refuerza; si se da vuelta, A.2 pasa a ser urgente
+            y hay que reconsiderar el Plan B.
+costo       ya pagado (VM corriendo); deallocar al terminar
+```
+
+### A.2 La DFT a `w ≥ 2` — **primero pinchar la semántica de `σ`**
+
+⚠ **No se puede escribir a ciegas.** La DFT implementa `w=1` como `fD^{k−1}` con el vértice
+1 separado, y el signo `(−1)^{α−a₁+d₁}` involucra **sólo** al vértice 1. Para `|J₀| = 2` el
+producto pasa a `fD^{k−2}`, pero **no está escrito si el signo se vuelve
+`(−1)^{α−a₁−a₂+d₁+d₂}` o queda igual** — y eso decide el número.
+
+**Paso 1 (bloqueante)**: sacar la forma de `σ` para `|J₀| = w` **de la derivación**, no del
+código. Fuente: la definición de `η_F` y la "sigma cerrada" de `molienda_TD`.
+
+**Paso 2**: si la derivación no lo fija, **determinarlo por matching**: extender la
+enumeración **exacta** a `w=2` (factible hasta `k ≈ 6`) y probar ambos candidatos de signo;
+el que reproduzca el exacto es el correcto. **Es el método que el repo ya usa para validar
+ports (`pyrandom`, tolerancia 0).**
+
+**Paso 3**: correr la DFT extendida a `k = 24..80` en los `w` medios.
+
+```
+esfuerzo    2–3 jornadas (paso 1 puede ser 1 hora si está escrito, o 1 día si no)
+criterio    PREFIJADO, antes de correr: ϱ_eff(w = k/2) a k = 80 debe quedar ≤ 0,91.
+            Si queda por encima, la vara es FALSA asintóticamente y se activa el Plan B.
+riesgo      ALTO — es el único punto del plan que puede dar un resultado negativo duro
+```
+
+### A.3 La prueba
+
+Con A.1 y A.2 apuntando en la misma dirección, atacar la cota
+`ϱ_eff(w) ≤ 0,91` en la franja media como lo que es: **anti-concentración de una paridad
+bajo condicionamiento por ventana de grados**. Herramientas naturales: CLT local para la
+secuencia de grados, y el hecho de que la paridad `α − a₁ + d₁` **mezcla la marca del
+vértice 1 con el grado**, que es lo que produce la cancelación.
+
+```
+esfuerzo    indeterminado — es la única pieza que pide matemática nueva
+riesgo      es el frente
+```
+
+---
+
+## Orden, y por qué
+
+```
+1.  B.1 · B.2 · B.3     ~2,5 jornadas, riesgo bajo, en paralelo si hay manos
+2.  A.1                 ya corriendo — leer resultado y deallocar
+3.  A.2 paso 1          pinchar la semántica de σ (bloqueante, barato)
+4.  A.2 pasos 2–3       la medición que DECIDE
+5.  A.3                 la prueba, con la evidencia de 4 en la mano
+```
+
+**B primero** porque es barato y seguro: deja el resultado en su mejor forma —T2
+condicional **sólo** a la vara— aunque A no cierre nunca. **A.2 antes que A.3** porque
+medir es más barato que probar, y porque un resultado negativo en A.2 ahorra la prueba
+entera.
+
+## Criterios de corte, fijados ANTES (regla del repo)
+
+```
+A.1   pendiente en w medios a k = 8,9:  negativa ⟹ sigue; positiva ⟹ A.2 urgente
+A.2   ϱ_eff(w = k/2) a k = 80:          ≤ 0,91 ⟹ A.3;  > 0,91 ⟹ Plan B
+B.2   |B_R−B_B| ≤ 2g·L_f en TODAS las escalas del peel simulado, no en promedio
+B.3   costo de re-normalización × #escalas = o(log n)
+```
+
+## Plan B — si la vara resulta falsa asintóticamente
+
+**No es el final de la línea, y conviene tenerlo escrito antes de necesitarlo.** Ya pasó una
+vez con P1: la vara **geométrica por vértice** murió en `k ≈ 80` y **P1-frac** —barra
+**constante** sobre un **promedio**, con `E[s²] ~ k^{−1,8}`— prosperó para siempre. La
+lección quedó formulada así: *"la cancelación es agregada, no par a par"*.
+
+⟹ si la vara de (TD) cae, **la reformulación análoga es el camino**: pasar de una cota
+sobre `ϱ` puntual a una cota sobre el **perfil `Λ_w` completo**, que es lo que el aparato
+consume de verdad. El perfil medido —valles en los `w` medios, `1` en los extremos— **es**
+la forma que habría que probar.
+
+**Y si ni eso**: el manuscrito sale con la vara como **Medido**, que es lo que hace hoy, con
+la evidencia del §3.7 y los márgenes en las dos unidades. **T1 y T2 siguen siendo
+resultados**, sólo que condicionales a un ingrediente empírico declarado. Eso ya está
+escrito y gateado.

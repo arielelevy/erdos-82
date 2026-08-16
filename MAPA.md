@@ -117,6 +117,18 @@ Los dos teoremas, como quedan:
 > como se reformulo P1; si se estabiliza, cierra. Es la misma maquinaria que ya llego a
 > `k = 80` (62 s), cambiando el `J0`.
 
+> ★★ **PLAN PARA T2 INCONDICIONAL** (`PLAN_T2_incondicional_2026-08-16.md`). Con (H2)
+> cerrado, entre el resultado de hoy y `f(n) >= 0,5224 log2 n` **sin hipotesis** quedan
+> exactamente **dos bloques**: la **vara** (Medido) y **tres mecanicos** (anti-gemelos,
+> la hipotesis de DIC-B3.1, la nota de re-entrada). El plan los ordena **B antes que A**
+> porque B son ~2,5 jornadas de riesgo bajo y sin ideas nuevas —y dejan T2 condicional
+> SOLO a la vara aunque A no cierre—, mientras que A puede fallar. Dentro de A: medir
+> antes que probar (la DFT a `w >= 2` DECIDE, y un negativo ahorra la prueba entera), y
+> **pinchar primero la semantica de `σ`**, que es bloqueante y barata. Criterios de corte
+> fijados ANTES, y Plan B escrito: si la vara cae, la reformulacion agregada (genero
+> P1-frac) es el camino, y si ni eso, el manuscrito sale con la vara como Medido — que es
+> lo que hace hoy.
+
 **Lo siguiente, en orden:**
 
 1. **Pasar el esqueleto a LaTeX** (`paper/RAM_esqueleto_2026-08-16.md` está completo en

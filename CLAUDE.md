@@ -36,18 +36,18 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 
 ## Estado en cinco líneas — el detalle en `estado_2026-08-09.md`
 
-- **(RAM) CERRADA como línea (2026-08-15): T1 condicional a gemelos + la vara; T2
-  `0,521` incondicional módulo DIC-B1/B2.** Leer `RAM_cierre` (checklist maestro) y
-  `RAM_simplificacion` (el plano del manuscrito). Hitos del cierre: **(F-recentrado)
-  COMPLETO** (F.2 tricotomía, F.3(c) por el mismo-𝒜 de S1.1 — FC1 20×, F.4; FRV1:
-  enfermedad 17× a 2²⁴, cura por-par 1,0); **`ε₂(F) ≡ Q(F)`** (1e−15) ⟹ H-cola,
-  colapso-instancia y la hebra (H̄)/B.2 fuera del camino crítico; la cadena = **6 lemas
-  maestros + 3 pruebas largas + 1 hipótesis de host + 1 Medido**. ⚠ **SUPERADO el
-  2026-08-16**: dos gates adversariales dejaron la cadena en **4 lemas maestros + 1 prueba
-  larga (S1.1) + DOS hipótesis de host (gemelos Y clase espectral) + 1 Medido**; DIC-B1/B2
-  está hecho; y el esqueleto del manuscrito está escrito (`paper/`). **Siguiente: pasar a
-  LaTeX** (faltan las demostraciones de los 2 lemas centrales y las referencias) → gate
-  final. Piso heredado: **0,5193** (GNNW 2024); el excedente probado es **+0,0031**.
+- **(RAM) cerrada como línea (estado al 2026-08-16, tras dos gates adversariales).**
+  **T2 = `0,5224·log₂n` incondicional en host** (piso heredado GNNW `0,5193` ⟹ excedente
+  **`+0,0031`**); **T1 = `0,5356`** condicional a **DOS** hipótesis de host —gap de
+  gemelos **Y** clase espectral, independientes: hay hosts con gap holgado que violan la
+  clase— más **la vara** (único *Medido* que carga peso: `Σ^{1/k} = 1,62–1,88` en `gnp` y
+  `spread`, `k = 3..7`, contra `1,947`; **margen certificado 2,8 %** por S2; el control
+  `twin` la SUPERA, así que discrimina). La cadena: **4 lemas maestros + 1 prueba larga
+  (S1.1) + 2 hipótesis de host + 1 Medido**. Techo `δ* = 0,0356`, **externo** (envolvente
+  Ramsey off-diagonal). Leer `RAM_cierre` (checklist) y `RAM_simplificacion_v2`.
+  **Siguiente: pasar el esqueleto (`paper/RAM_esqueleto_2026-08-16.md`) a LaTeX** —faltan
+  las demostraciones de los 2 lemas centrales y las referencias— → gate final.
+  Validaciones empaquetadas con sus logs: **`paper/validaciones/`**.
 - **La cadena, auditada entera (pase en limpio 14–15/08)**: (SMOOTH) cerrado (S1/S2
   exactos; BK-K y BK-W probados como lemas; ensamble en base sesgada con la masa
   CANCELADA algebraicamente; E.2 con su término plano predicho y medido; S3b);

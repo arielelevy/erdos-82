@@ -915,7 +915,9 @@ están empaquetadas en [`paper/validaciones/`](paper/validaciones/) (y los datos
 > encontró **`ε₂(F) ≡ Q(F)`** — la energía de (EB-Ψ) ES el χ² de trazas — con lo que
 > H-cola, el colapso-instancia y la hebra (H̄)/B.2 salen del camino crítico. **La cadena
 > final: 6 lemas maestros + 3 pruebas largas + 1 hipótesis de host (gap de gemelos) +
-> 1 Medido (la vara, margen 3×).** T2 (`f(n) ≥ 0,521·log₂n` incondicional) sólo espera
+> 1 Medido (la vara, ⚠ **margen certificado 2,8 %** — el "3×" que decía esta línea del
+> 15/08 no era el margen contra la vara; y el 16/08 la cadena bajó a **4 lemas + 1 prueba
+> larga + DOS hipótesis de host**).** T2 (`f(n) ≥ 0,521·log₂n` incondicional) sólo espera
 > DIC-B1/B2. Checklist maestro: `documentos/RAM_cierre_2026-08-15.md`; plano del
 > manuscrito: `documentos/RAM_simplificacion_2026-08-15.md`. Lo de abajo es el estado
 > de la mañana, vigente como registro.

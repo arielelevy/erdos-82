@@ -23,10 +23,14 @@ Los dos teoremas, como quedan:
 
 - **T1**: `F(G) ≥ (½+δ)·log₂n` para todo `δ < δ* = 0,0356` — condicional a **DOS**
   hipótesis de host (gap de gemelos **y** clase espectral `B_spec`; el gate 16/08 refutó
-  que fuera una sola: hay hosts con gap holgado que violan la clase) + **la vara** (único Medido load-bearing: P1-puro
-  exacto `k ≤ 8`, curva `Σ^{1/k}` margen 3×, twin discrimina).
-- **T2**: `f(n) ≥ 0,521·log₂n` — **incondicional en host** (bancos de books comen las
-  fallas); comparte la vara con T1; falta sólo **DIC-B1/B2 por escrito**.
+  que fuera una sola: hay hosts con gap holgado que violan la clase) + **la vara** (único
+  Medido load-bearing: P1-puro exacto `k ≤ 8`; curva `Σ^{1/k} = 1,62–1,88` a `k = 3..7`
+  contra `1,947`, **margen certificado 2,8 %** por S2; el control `twin` la SUPERA ⟹
+  discrimina). Con las dos hipótesis: **`0,5356`**.
+- **T2**: `f(n) ≥ 0,5224·log₂n` — **incondicional en host** (bancos de books comen las
+  fallas); comparte la vara con T1. DIC-B1/B2 **está escrito** (16/08). El excedente sobre
+  el piso heredado `0,5193` (GNNW) es **`+0,0031`**, y lo fija la restricción
+  `K(q⁺) ≥ ½+δ` con `q⁺ = 0,570` — **el óptimo no es interior**.
 - La cadena (16/08): **4 lemas maestros + 1 prueba larga (S1.1) + 2 hipótesis de host +
   1 Medido**. Bajó de 6 y de 3 respectivamente; ver  y
   . `ε₂(F) ≡ Q(F)` sacó del camino crítico H-cola, el

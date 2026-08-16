@@ -151,8 +151,9 @@ Pata compatible               AUDITADA CONSISTENTE   1 desviación + 2 tamaños 
   mismo género que MX: contar por VÉRTICES, no por orden. Es el ítem 1.3 del PLAN.
 ──────────────────────────────────────────────────────────────────────────────────────
 La cancelación ((TD)-vara):   P1-puro EXACTO k ≤ 8 (tasa 0,68, margen 28 %);
-                              en curva MEDIDO (Σ^{1/k} = 1,61–1,69 vs vara 1,947,
-                              margen 3×; twin discrimina) — la transferencia es la
+                              en curva MEDIDO (Σ^{1/k} = 1,62–1,88 en gnp y spread,
+                              k=3..7, vs vara 1,947 — margen CERTIFICADO 2,8 % por S2,
+                              NO "3×"; twin la SUPERA ⟹ discrimina) — la transferencia es la
                               cadena de arriba. ⚠ El único "Medido" load-bearing.
 Bancos (T2) — DIC-B4          PROBADO (cota exacta   ⚠ regala un factor 2: la identidad
                               pendiente)             es both = (deg+deg−dis)/2 ⟹
@@ -190,7 +191,8 @@ T2 es COROLARIO de T1, no teorema independiente: el min-max exige δ > g−½ = 
    la VM). Queda su redacción, con las dos hipótesis explícitas (post-re-centrado y el
    stack para `γ_T`).
 4. **La vara de cancelación** — es la ÚNICA pieza empírica load-bearing: exacta en el
-   puro hasta `k = 8`, medida en curva con margen 3× y control twin. Subirla a Probado
+   puro hasta `k = 8`, medida en curva con **margen certificado 2,8 %** (S2 — el "3×" era
+   otro objeto) y control twin, que la SUPERA. Subirla a Probado
    = extender P1-puro/curva (cómputo, no idea) o aceptarla como "Medido" en el enunciado
    (el formato del manuscrito ya lo contempla).
 

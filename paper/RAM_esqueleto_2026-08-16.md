@@ -24,7 +24,7 @@ Este trabajo pregunta **cuánto se puede ganar por encima del piso de Ramsey usa
 `F` cuenta objetos mucho más abundantes que cliques**, y produce un aparato de conteo por
 trazas que creemos de interés independiente.
 
-**Honestidad sobre la dependencia de Ramsey.** El resultado está encajado entre dos cotas
+**La dependencia de Ramsey.** El resultado está encajado entre dos cotas
 de Ramsey: el **piso** que heredamos (`R(k,k) ≤ 3,7992^{k+o(k)}`, Gupta–Ndiaye–Norin–Wei
 2024, que da `0,5193·log₂n`) y el **techo** de nuestra propia ganancia, que resulta ser
 una envolvente de Ramsey **off-diagonal** en `λ ∈ [2,3]` — concretamente, mejorar nuestro

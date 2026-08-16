@@ -61,7 +61,7 @@ Cuatro correcciones, las cuatro con evidencia:
 - [ ] **Reemplazar la cota por la C-S** (la reparación, verificada 20/20 con holgura
       100–500×): de `ε_D = Σ_{T≠∅} 2^{−|T|}θ_T (T_T/n)`, Cauchy–Schwarz da
       `|ε_D| ≤ √(Π_{v∈L}(1+θ_v²/4) − 1)·√Q`, que es **LM1 misma**: determinista por `L`,
-      **sin stack, sin Markov, con `η` constante**. ⚠ Dos matices honestos: la ley a
+      **sin stack, sin Markov, con `η` constante**. ⚠ Dos precisiones: la ley a
       `ℓ = c log₂m` es `m^{−0,22}` (peor que el `m^{−1/4}` que declaré, pero `o(1)`, que es
       lo que hace falta), y **queda autorreferencial en `Q`** ⟹ escribir el cierre de la
       cuadrática.
@@ -214,7 +214,7 @@ Cuatro correcciones, las cuatro con evidencia:
 - [ ] **4.3 La nota de re-entrada deja de ser cualitativa**: tiene un número que cumplir,
       **0,0287 bits de overhead por escala**. Adoptar 4.1 y 1.4 **antes** de escribirla — es
       lo que la vuelve holgada.
-- [ ] **4.4 El enunciado honesto de T2** (cuatro correcciones que un revisor mira primero):
+- [ ] **4.4 El enunciado de T2, con sus condiciones** (cuatro correcciones que un revisor mira primero):
       - **`T2 = 0,521` sale de una fila que NO llega**: con la contabilidad `t = 0,10` que
         el propio doc llama "EL ENUNCIADO", da `0,520946 < 0,521`; y con la ventana
         publicada el techo es `0,52013`. Citar la ruta DB3 **corregida**.
@@ -280,7 +280,7 @@ Cuatro correcciones, las cuatro con evidencia:
 
 **El manuscrito sale cuando**: Bloque 0 ✔, Bloque 1 ✔, Bloque 2 ✔ (los cuatro huecos
 cerrados o degradados a hipótesis explícita en el enunciado), y 4.4 escrito con el
-enunciado honesto de T2. **Los Bloques 3/5/6 no bloquean** la salida, pero 6.3 sí bloquea
+enunciado de T2 con sus condiciones. **Los Bloques 3/5/6 no bloquean** la salida, pero 6.3 sí bloquea
 *citar la vara como evidencia*.
 
 **Lo que este gate NO tocó** (sigue en pie sin objeciones): `ε₂(F) = Q(F)` — confirmada y

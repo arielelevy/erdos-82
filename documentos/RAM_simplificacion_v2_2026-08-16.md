@@ -84,7 +84,7 @@ CUERPO
  §6  (SMOOTH):              S1.1 [larga] · el ensamble [larga] · E.2 [media página, §1+§3]
                             · Paley–Zygmund
  §7  RATIO-EQ dim-1 + F.3c · la conjunta/δ* paramétrica
- §8  T1 y T2 (T2 como COROLARIO de T1, con su enunciado honesto)
+ §8  T1 y T2 (T2 como COROLARIO de T1, con su enunciado y sus condiciones)
 APÉNDICES
  A  Bancos: DIC-B4 (both-sides) · DIC-B5(b′) acumulativo · DIC-B3.1 · DIC-B2 · la cuenta δ′
  B  La vara (arquitectura + evidencia)

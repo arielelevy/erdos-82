@@ -252,7 +252,7 @@ redacción ni de bookkeeping: es la cota la que falla, y falla en la dirección 
 cadena necesita. **La reparación "contar por vértices" (que sí arregla MX) NO lo salva**:
 el problema es el peso binomial `C(n_c,s)` con `n_c = Θ(k²)`, no la ley de decaimiento.
 
-⚠ **Matiz honesto sobre el alcance**: el test usa **combo fijo** (`wp = ⌈k1/2⌉`, `pb = 1`)
+⚠ **Alcance de este test**: el test usa **combo fijo** (`wp = ⌈k1/2⌉`, `pb = 1`)
 en vez del "mejor combo" del test original, así que el **valor absoluto** de `S` no es
 comparable con el del repo. Lo que está medido —y es lo que decide— es la **tendencia en
 `k`**, medida consistentemente entre las dos configuraciones y reproducida en dos hosts

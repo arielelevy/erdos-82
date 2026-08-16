@@ -88,9 +88,9 @@ tono en el medio del paper. Es la sección que falta escribir de verdad.
 (normalización casi-regular), Krivelevich–Sudakov–Wormald (`m^{2/3}` en aleatorios) ni
 Dyson–McKay (la cota superior `√(2e)`), que son el contexto inmediato.
 
-**C6. "Cómo enunciar el número, honestamente"** es un título de nota interna, no de paper.
+**C6. El título de la nota sobre cómo leer el número** era de nota interna, no de paper.
 Convertirlo en **Observación** con el contenido intacto — el contenido es bueno y hay que
-conservarlo.
+conservarlo. *(Ya aplicado.)*
 
 **C7. §1.6 dice "no degrada al crecer `n`"** — lo medido es a `m = 1024` y `2048`, dos
 puntos. Escribir *"no degrada entre `m = 1024` y `2048`"* o agregar una escala más.

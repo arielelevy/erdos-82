@@ -43,7 +43,7 @@ apretón de L2.2 y el **Lema L2.2′** lo reparó el mismo día — §2.0; el cu
 > **(3) clase por escala** ✔ el re-centrado **por pares** con perfil **estimado** cae al
 > nivel gnp (75,78 → 3,99, **19×**), no crece con `m`, y cuesta **0 bits** (HG12);
 > **(4) peel** ✔ reparado por construcción (acumular y cortar en `εM`, salida por (a));
-> **(5) Lema D + T2** ✔ al cuerpo, y T2 con su enunciado honesto.
+> **(5) Lema D + T2** ✔ al cuerpo, y T2 con su enunciado y sus condiciones.
 > **(1) MX/E.2/ensamble**: MX′ probado y **dos de sus tres consumidores desaparecieron**;
 > E.2 pasó de "hace falta una idea" a **reducción al Lema D** (el objeto real DECRECE con
 > `k` mientras la cota crecía). Falta la correlación de 2 bloques para hosts de la clase.

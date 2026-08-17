@@ -270,8 +270,35 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
   `#casigem = m` exacto; `umbral` (fuera de la clase) `48m`, y la cota los admite.
   ⚠ **Lo que la cadena pide es densidad `≈½` espectral, o sea `B_spec` sobre la RE-CENTRADA**:
   con densidad `p`, `σ_max² ≈ m²(1−2p)²` y la cota se vacía (medido: `densa` con `p=¾` da `9101`
-  contra `m²(1−2p)² = 9216`, `1 %`). ⚠ Y `aks` **no** lo rompe: su perfil es simétrico alrededor
-  de `½`, `σ_max² = 6,2m`. ⟹ es exactamente lo que `(F-recentrado)` y `(H2)` ya entregan.
+  contra `m²(1−2p)² = 9216`, `1 %`). ⟹ es exactamente lo que `(F-recentrado)` y `(H2)` ya
+  entregan. ⚠⚠ **Y `aks` SÍ lo rompe** — corregido: `σ_max²(aks) = m²/72 + 4m` (ajuste a `<1 %`:
+  predice `739` y `1934`, medido `749` y `1933`), o sea `Θ(m²)`; a `m ≤ 256` no se ve porque la
+  constante es `1/72`. Es la trampa del `m` chico que este archivo ya tiene escrita.
+- **★★★ EL LEMA, ESCRITO, Y CIERRA CON UN LEMA QUE (RAM) YA PROBÓ (17/08)** — `R1_lema_casigemelos_2026-08-17.md`.
+  Con `c_u = 1−2deg(u)/m` y `ρ̃ = ρ − c_uc_v`, la **identidad** `ρ̃ = (4/m)(codeg − deg_u deg_v/m)`
+  —**exacta**, verificada a `2,2e−16`— dice que `ρ̃` **es** la desviación de codegree, o sea el
+  objeto de `tr(X⁴)`. Con `η = 1−2δ−max_u c_u² > 0`:
+  ```
+  #{pares con d ≤ δm} ≤ Σρ̃²/η² = (16/(η²m²))·tr(X⁴) ≤ 16K²m/η² = O(m)
+  ```
+  usando **`tr(X⁴) ≤ λ²m²` = el lema B.1/B.2 de (RAM), YA PROBADO**, más `B_spec` (`λ ≤ K√m`) y
+  `p₀`. ⟹ **(P-3) cuantitativo queda condicional a `B_spec` y `p₀`, SIN abiertos propios.**
+  ★ **Y el parámetro sensible NO es el umbral, es `p₀`**: `δ` entra sólo por `η` y `δ = 1/t → 0`,
+  así que optimizarlo gana una constante (`1,56×` medido, al pasar de `2/log₂m` al `1/t` de la
+  banda); el que ata es `max c²`, o sea la densidad lejos de `½`. Medido a `m=384`: `0,021` (gnp),
+  `0,115` (aks), `0,365` (densa) — tiende a `0` con la densidad `→½`, así que `η → 1` y la cota
+  **mejora** con `m`. Constantes de la cota: `1,4m–4,1m`, y **`explotado` (control de ajuste)
+  tiene `m` casi-gemelos y la cota le da `4,1m`**: ni vacía ni excluyente.
+  ⚠ Los momentos altos **no compran nada**: por Schur `λ_max(G^{∘k}) ≤ λ_max(G)` (G PSD, diagonal
+  unidad), así que la cota espectral es la **misma** `σ_max²` para todo `k`, y
+  `Σρ̃⁴/Σρ̃² ≈ 0,01` ⟹ `~100×` de holgura sin usar. **Única palanca visible: una cota mejor para
+  `Σρ̃⁴`.**
+  ⚠ **El centrado es imprescindible**: sin centrar, `densa` da `Σρ²/m = 8,1 → 16,5 → 25,2`
+  (`Θ(m²)`) mientras el centrado se queda **plano en `0,56`**.
+  **Falta (y es escritura)**: empalmar `tr(X⁴) ≤ λ²m²` con la convención de re-centrado de
+  `(F-recentrado)` F.4 —el `X` de B.1/B.2 y el `codeg − deg·deg/m` de acá tienen que ser el mismo
+  objeto, y hay que verificar la constante— y tratar aparte los vértices de grado extremo, que
+  son `O(δm)` por el Lema 2, porque `max c²` pide `p₀` **uniforme**.
   ⚠ La cadena es **suficiente, no necesaria**; y `σ_max` es numérico (iteración de potencia).
   ⟹ **`(P-3)` cuantitativo queda condicional a `B_spec`, y `(P-2)` es la ÚNICA pieza abierta.**
   ⚠ El **Lema 7** no lo contradice (acá `λ` acota un **segundo momento**, blanco mucho más débil

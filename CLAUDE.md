@@ -450,6 +450,22 @@ la vara                Medido, margen 0,79 %    Medido, margen 2,45 %
   schedule, o agregarle guardado incremental al script. Ver estado con
   `az resource show -g ERDOSGROUP -n shutdown-computevm-erdos --resource-type
   Microsoft.DevTestLab/schedules`.
+- ⚠⚠ **La VM se puede desalocar desde OTRO cliente de esta misma máquina, y mata la corrida.**
+  El 2026-08-17 a las 14:26:35 (local) un `az vm deallocate` bajó `erdos` a mitad de tres
+  celdas. **No fue** el auto-shutdown de las 19:00, ni Task Scheduler (no hay tarea), ni un
+  comando de la sesión que estaba corriendo. Evidencia: `~/.azure/commands/*.log` guarda el
+  comando exacto por invocación, y ahí se ve
+  `vm deallocate -g {} -n {} --subscription {} -o {}` — **el único `az` del día que pasa
+  `--subscription`**, o sea armado programáticamente por otra herramienta/sesión (necesitaba la
+  suscripción explícita porque la default del CLI **no** es la que tiene la VM). El mío fue
+  `vm deallocate -g {} -n {} --no-wait`. ⟹ **para diagnosticar quién bajó la VM: mirar
+  `~/.azure/commands/`, no el activity log** (el activity log da appid `04b07795-…` = Azure CLI
+  para todos y no distingue).
+  ⟹ **La defensa NO es vigilar la VM, es que el dato no viva en su disco**: `~/vigia_blob.sh`
+  en segundo plano (sube cada 5 min) **más** `~/subir.sh` al terminar cada celda, y **salida
+  incremental por ensayo** en los scripts largos — los de C4 escriben el JSON sólo al final y
+  el `.log` sólo al cerrar cada `k`, así que un corte pierde la `k` en vuelo entera.
+  *(El disco SÍ sobrevive a la desalocación: los logs se recuperan al reiniciar.)*
 - **Costo por celda de `sigma_celda.jl` (medido 2026-08-16, modo `bestia`)**:
   `lg=12 (k=3) → 11,9 s`, `lg=14 (k=4) → 9 min 04` ⟹ **×46 por cada +2 en `lg`**. Con ese
   factor `k=7/8/9` (lg 20/22/24) no son alcanzables — días a meses. No relanzarlas.

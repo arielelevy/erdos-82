@@ -416,6 +416,11 @@ la vara                Medido, margen 0,79 %    Medido, margen 2,45 %
   `MAPA.md`, no por el manuscrito**, y se cierra con un `grep` de la afirmación vieja sobre
   todo el repo vivo. Si el grep devuelve algo fuera de `historia/`, la corrección no está
   terminada.
+- ⚠⚠ **`printf` de bash TRUNCA el mensaje de commit al primer `%`.** El 2026-08-17 el commit
+  `96a6725` quedó cortado en «MEDIDO a 2» porque el cuerpo decía «2 %» — `printf: ',': invalid
+  format character`, y el commit se hizo igual con el mensaje mutilado. ⟹ **los mensajes de
+  commit van SIEMPRE por heredoc** (`git commit -F - <<'EOF'`), nunca por
+  `git commit -m "$(printf ...)"`. Misma familia que los backticks que se come `bash -c`.
 - ⚠ **Antes de entregar: barrido programático de slots vacíos** (`, , ` · `ver  y` · dobles
   espacios entre palabras). Bash se come los backticks en `python -c "..."` y en heredocs,
   y el resultado **es invisible al releer** —el texto sigue fluyendo, sólo faltan los

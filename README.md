@@ -2,7 +2,7 @@
 
 > **Este README dice el estado vigente y nada más.** No hay registro de jornada acá: el
 > histórico está en [`historia/`](historia/) y en las notas fechadas de
-> [`documentos/`](documentos/). Última reescritura: **2026-08-16**.
+> [`documentos/`](documentos/). Última reescritura: **2026-08-17**.
 
 **El problema.** Sea `F(G) = max{|U| : G[U] es regular}` (mayor subgrafo *inducido*
 regular) y `f(n) = min{F(G) : |V(G)| = n}`. Erdős, Fajtlowicz y Staton (~1980)
@@ -18,7 +18,7 @@ cota superior             f(n) ≤ (√(2e)+o(1))·√n = 2,3316√n Dyson–McK
 
 - **¿Querés la técnica en prosa, sin el detalle?** → [`LA_LOGICA_DE_RAM.md`](LA_LOGICA_DE_RAM.md)
 - **¿Vas a retomar #82 por otro camino?** → [`PARA_EL_QUE_SIGA.md`](PARA_EL_QUE_SIGA.md) **primero**
-- **La línea viva hoy** → **R1**, abajo, y [`documentos/R1_veredicto_2026-08-16.md`](documentos/R1_veredicto_2026-08-16.md)
+- **La línea viva hoy** → **R1**, abajo · índice único: [`documentos/R1_INDICE_2026-08-17.md`](documentos/R1_INDICE_2026-08-17.md)
 - **Estado autoritativo** → [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md)
 - **Mapa de decisión vigente** → [`MAPA.md`](MAPA.md)
 - **Estatus canónico de los teoremas** → [`documentos/ESTATUS_teoremas_2026-08-16.md`](documentos/ESTATUS_teoremas_2026-08-16.md)
@@ -42,7 +42,7 @@ lo que este trabajo ofrece es *el aparato* —que genera la ganancia sin invocar
 
 ---
 
-## ►►► Y una línea NUEVA que sí está viva: **R1** (2026-08-16)
+## ►►► Y una línea NUEVA que sí está viva: **R1** (abierta 2026-08-16)
 
 Cerrar (RAM) dejó ver el reencuadre que faltaba, y es de una línea:
 
@@ -59,7 +59,7 @@ techo medido      y* ~ m^{0,51–0,67} sobre 15 perfiles de grado; el mínimo ca
                   ⟹ si cierra, da f(n) = n^{Ω(1)} — la conjetura con margen, no +δ
 gates corridos    hom exacto (CP-SAT) · conteo exhaustivo + pendiente · clases de patrón
                   hasta m=2048 · adversario dentro de la clase        — PASAN los cuatro
-probado           8 lemas, en documentos/R1_lemas_2026-08-16.md
+probado           11 lemas + 6 refutaciones propias, en documentos/R1_lemas_2026-08-16.md
 abierto           la forma débil ES #82. No es un lema pendiente.
 ```
 
@@ -68,24 +68,84 @@ Luego toda cadena de anidación **es un conjunto independiente** — verificado 
 el grafo umbral la cadena mide `512` y `α` mide `512`, el mismo objeto. ⟹ *la degeneración
 que rompería el conteo y el `hom` grande que la hipótesis excluye **son la misma cosa**.*
 
-**Y el 17/08 eso pasó de intuición a teorema** (Lemas 9 y 10): si todos los `y`-conjuntos
-tienen el mismo número de aristas **mod 2** —que es exactamente el dual espurio medido en
-`¼𝟙`— entonces `A_{uv} = x_u ⊕ x_v ⊕ k`, o sea **dos cliques o bipartito completo**, y por
-lo tanto **`hom ≥ ⌈m/2⌉`**. Vale para todo `y ≥ 3` y está verificado exhaustivamente.
-⟹ **degenerar cuesta la mitad del grafo**, y con eso la pieza (P-3) de la prueba **cierra
-en la diagonal**.
+**Lemas 9 y 10**: si todos los `y`-conjuntos tienen el mismo número de aristas **mod 2**
+—que es exactamente el dual espurio medido en `¼𝟙`— entonces `A_{uv} = x_u ⊕ x_v ⊕ k`, o
+sea **dos cliques o bipartito completo**, y por lo tanto **`hom ≥ ⌈m/2⌉`**. Vale para todo
+`y ≥ 3` y está verificado exhaustivamente. ⟹ **degenerar cuesta la mitad del grafo**, y con
+eso la pieza (P-3) **cierra en la diagonal**.
 
-**Las dos monedas, medidas:** hundir el **conteo** cuesta `hom` (ley de intercambio, 9/9
-con `hom` certificado); bajar **`F`** cuesta **spread de grados** (`F` 10→8 y lo único que
-se mueve es el spread 9→12). Son monedas distintas, y la segunda explica por qué todas las
+### ★★ El nudo se volvió teoría de códigos (2026-08-17)
+
+`(P-3)` en su versión **exacta** estaba cerrada, pero es de medida nula; lo que la prueba
+usa es la **cuantitativa**, y ésa era *el nudo*. Ahora tiene **fórmula cerrada exacta**:
+
+```
+β ≤ √(E_T[g(T)²])                                  Cauchy–Schwarz            Probado
+g(T) = 1 − 2·w_{fuera de T}(Σ_{i∈T} r_{v_i})/(m−t) identidad de códigos      exacta a 1e-16
+E_T[g̃(T)²]·m = (1/m)·Σ_{u,u'} K̂_t(d(u,u'))        ★ KRAWTCHOUK normalizado  exacta a 1e-12
+```
+
+con `r_v ∈ F₂^m` la fila de `v` y `t = y−1`. O sea: **el sesgo de capa es el sesgo del peso
+de Hamming de sumas `F₂` de filas** — un enunciado sobre pesos de un código binario. La
+diagonal `u=u'` aporta el `1` que `gnp` mide exacto (`E[g̃²]·m = 1,000` a `m = 64…512`), y
+el exceso sobre `1` es estructura pura (`umbral` da 4,4 → 71; `2cliques` da `m`).
+
+⚠ Y es **el mismo Krawtchouk** que el repo ya maneja del lado de `Σ^{1/k}` en (RAM).
+
+**⟹ Queda UN enunciado abierto, y está aislado:**
+
+> **(CASI-GEMELOS)** — *Abierto*. ¿Cuántos pares `u ≠ u'` con `d(u,u') ≤ m/log m` tiene un
+> grafo `C`-Ramsey? Hace falta `O(m·polylog)`.
+
+**El caso de gemelos EXACTOS sale gratis**: una clase de gemelos es un clique o un
+independiente, así que `hom` la acota, y `N₀ ≤ C·m·log m ⟹ β = O(√(log m/m)) → 0`.
+⚠ El teorema **no** pide *«no hay casi-gemelos»* —eso es falso: explotar un `C`-Ramsey da
+`m/2` pares de gemelos y **sigue siendo `C`-Ramsey**— pide **conteo**.
+
+⚠ **Etiqueta: Reducción, no Teorema.** Detalle completo, con qué está Probado y qué
+Verificado paso por paso: [`R1_teorema_estabilidad_2026-08-17.md`](documentos/R1_teorema_estabilidad_2026-08-17.md).
+
+### ★ La ley de intercambio `Q(hom)`, medida con `hom` certificado
+
+`Q = E_T[g̃²]·m` (genérico `1`, máximo `m`). Barriendo un objetivo de `hom` y certificando
+cada punto con **CP-SAT** (óptimo, conjunto verificado a mano):
+
+```
+m = 128  (umbral C-Ramsey 17,5)        m = 256  (umbral 20,0)
+hom 25 → Q 4,24    hom 43 → Q 13,5     hom 30 → Q 4,64    hom 74 → Q 16,4
+hom 27 → Q 4,49                        hom 45 → Q 7,05
+```
+
+> **`Q ≈ 4,2–4,6` en `hom ≈ 25–30`, IGUAL a `m=128` y a `m=256`.** El mismo múltiplo del
+> umbral da el mismo `Q` **absoluto** ⟹ `Q/m` se parte al medio cuando `m` se duplica:
+> **`Q` no crece con `m`.** Y llegar a `Q = 0,1m` cuesta `hom ≈ 0,3·m` — **lineal contra el
+> `O(log m)` que la clase permite**, un margen de `m/log m`.
+
+⟹ **(CASI-GEMELOS) sobrevive el ataque adversarial.** ⚠ **Verificado, no Probado**: ningún
+punto certificado cayó *dentro* de la clase C-Ramsey (el adversario nunca bajó el `hom` real
+hasta `2,5 log₂m`), y el recocido no es exhaustivo.
+
+**Las otras dos monedas, medidas:** hundir el **conteo** cuesta `hom` (9/9 con `hom`
+certificado — ⚠ *esa* ley es sobre el conteo `N_y`, **no** es la `Q(hom)` de arriba, que es
+sobre el sesgo de capa: objetos distintos); y bajar **`F`** cuesta **spread de grados**
+(`F` 10→8 y lo único que se mueve es el spread 9→12). Eso explica por qué todas las
 construcciones extremales conocidas son perfiles heterogéneos.
 
-**El estado de la prueba**: la arquitectura es completa y son tres piezas —(P-1) término
-principal **hecha**, (P-3) duales espurios **cerrada en la diagonal**, (P-2) el error
-genérico **abierta**— ⚠ pero **la tercera concentra toda la dificultad**: pide cancelación
-de raíz cuadrada uniforme en `θ` para grafos C-Ramsey.
+### El estado de la prueba
 
-⚠ **Dos hallazgos de R1 que tocan a (RAM)** y hay que verificar contra el manuscrito:
+```
+(P-1)  término principal        HECHA
+(P-3)  duales espurios          CERRADA en la diagonal (exacta) ·
+                                REDUCIDA a (CASI-GEMELOS) en la versión cuantitativa
+(P-2)  error genérico           ABIERTA — y concentra toda la dificultad:
+                                pide cancelación de raíz cuadrada uniforme en θ
+```
+
+`(P-2)` está **reducida a conteo de colisiones** (`∫|Φ|² = #{(T,T') : d(T)=d(T')}`,
+verificado, razón 0,90–1,05), o sea que se sigue de *«un `C`-Ramsey realiza muchos vectores
+de grado distintos»* — el terreno de Bukh–Sudakov y Kwan–Sudakov.
+
+⚠ **Dos hallazgos de R1 que tocan a (RAM):**
 
 1. **`λ` (= `B_spec`) no controla el conteo a una escala fija.** Refutado con certificado:
    hay hosts con `λ` dentro del rango de `gnp` (`0,93` y `0,95` contra `0,85`/`0,95`) que
@@ -93,14 +153,15 @@ de raíz cuadrada uniforme en `θ` para grafos C-Ramsey.
    ✅ **Chequeado contra la cadena y CERRADO**: con el estadístico que sí discrimina
    (`Σ|λ·corr|`), los siete adversarios que cumplen (H1)+(H2) caen en el rango sano
    (`0,145–0,537` contra `0,371` de `gnp`), y el único patológico (`98`/`1680`, peor que
-   el twin) **viola (H1)**. La cadena es robusta a esto y **(H1) tiene poder real**.
+   el twin) **viola (H1)**. La cadena es robusta y **(H1) tiene poder real**.
 2. **Redondear `y` al `≡ 1 (mod 4)` más cercano es gratis, y compra robustez.** El
    handshake fuerza `y·r` par: con `y` impar sólo hay `r` pares, y con `y ≡ 3 (mod 4)` el
    blanco queda además descentrado. Medido: `log ϱ ≈ +0,30` (par) / `−0,20` (`1 mod 4`) /
    `−0,70` (`3 mod 4`), y **el adversario eligió `y ≡ 3 (mod 4)` en 23 de 23 corridas**
    independientes (5 tamaños, 2 modos). Cambiar `y` en `O(1)` no cuesta nada.
 
-Entrada: [`documentos/R1_veredicto_2026-08-16.md`](documentos/R1_veredicto_2026-08-16.md) ·
+Índice único de la línea: [`R1_INDICE_2026-08-17.md`](documentos/R1_INDICE_2026-08-17.md) ·
+estabilidad: [`R1_teorema_estabilidad_2026-08-17.md`](documentos/R1_teorema_estabilidad_2026-08-17.md) ·
 lemas: [`R1_lemas_2026-08-16.md`](documentos/R1_lemas_2026-08-16.md) · criterios fijados
 antes de medir: [`R1_criterios_2026-08-16.md`](documentos/R1_criterios_2026-08-16.md).
 
@@ -432,6 +493,19 @@ paper/
   regular_induced_typebased.tex el paper de la cota superior (v2)
 
 codigo/
+  ── R1: la línea viva (2026-08-16/17) ──
+  R1_codigo.jl               ★ la identidad de códigos (BitMatrix: SIN el límite de m ≤ 64)
+  val_krawtchouk_estabilidad.jl ★ la fórmula cerrada ES un Krawtchouk — exacta por enumeración
+  val_kraw_puntual.jl        la refutación de la cota multiplicativa |K̂| ≤ |ρ|^t
+  val_kraw_banda.jl          M_t(ε,m): la cota en su forma correcta (absoluta sobre la banda)
+  R1_casigemelos.jl          N_ε con los tres controles (verdad · dientes · degenerados)
+  R1_estabilidad_probada.jl  la fórmula cerrada contra la medición directa
+  R1_adversario_estabilidad.jl  el adversario contra Q, con criterios v2 y control de poder
+  R1_ley_intercambio.jl      ★ la curva Q(hom) — barre el objetivo, no restringe
+  certificar_hom.py          ★ hom EXACTO por CP-SAT + verificación a mano del conjunto
+  R1_llt.jl, R1_clases.jl, R1_hom.py, R1_espectro.jl, R1_p2_colisiones.jl, …
+  resultados_R1/             los datos que respaldan la ley de intercambio y la certificación
+
   ── el solver exacto y su validación ──
   exact_F_cpsat.py           ★ backend CP-SAT (OR-Tools), el más rápido; validado 10/10
   exact_F_fast.py            F exacto CERTIFICADO por factibilidad con umbral (Σx ≥ k)
@@ -518,7 +592,20 @@ Valen para cualquier ruta, no sólo para ésta.
    lo pasa, el criterio está mal — pasó con (C1), que lo fallaban la verdad de `gnp` y la
    de `spread`.
 3. **Un objeto medido y uno teórico con el mismo nombre no son el mismo objeto.** Antes de
-   comparar, escribir de dónde sale cada uno.
+   comparar, escribir de dónde sale cada uno. (Hay **dos** «leyes de intercambio» en este
+   repo — una sobre el conteo `N_y`, otra sobre el sesgo de capa `Q` — y no son la misma.)
+3bis. **★ Un criterio por CONSTANTE no separa hipótesis asintóticas; las separa el
+   ESCALADO.** Los criterios prefijados para el adversario de estabilidad se pisaban entre
+   sí a `m` chico (`muere si Q ≥ 0,1m` = 9,6 contra `sostiene si Q ≤ 5 log m` = 22,8 a
+   `m=96`), y peor: el máximo **sano** alcanzable valía `Q ≈ 16`, o sea que habría
+   disparado el criterio de muerte estando en el régimen bueno. Rehechos por pendiente
+   log-log, con la enmienda escrita en el propio script.
+3ter. **★ Un detector que es cota INFERIOR no sirve como detector de RESTRICCIÓN, y el
+   optimizador lo va a explotar.** El greedy de `hom` subestima **40–60 %** (decía
+   16/18/32/64 donde CP-SAT prueba 25/27/43/74, todos óptimos) y **mordió tres veces en un
+   día**: el adversario aprendió a satisfacer al greedy violando la clase por 1,3–1,7×.
+   Todo grafo que salga de un recocido pasa por `certificar_hom.py` antes de que se lea su
+   número.
 4. **Una corrección no está hecha hasta que llega a los documentos que se leen PRIMERO.**
    Apareció cuatro veces en un solo día: uno corrige el manuscrito y `CLAUDE.md`/`MAPA.md`
    se quedan con la versión vieja, que es la que se lee al empezar la sesión siguiente.
@@ -557,6 +644,14 @@ Valen para cualquier ruta, no sólo para ésta.
   medir `F` exacto primero y correr sólo donde queden `≥ 3` vértices de holgura.
 - **La suite computacional verifica identidades y modelos, no teoremas universales.** Las
   afirmaciones matemáticas se apoyan en demostraciones independientes del solver.
+- **R1: `(P-2)` está abierta y concentra toda la dificultad**; `(P-3)` cuantitativo es
+  **Reducción**, no Teorema, y cuelga de (CASI-GEMELOS).
+- **R1: la ley `Q(hom)` es Verificada, no Probada** — *ningún* punto certificado cayó dentro
+  de la clase C-Ramsey (el adversario nunca bajó el `hom` real a `2,5 log₂m`), así que la
+  evidencia es de una clase estrictamente más grande; y el recocido no es exhaustivo.
+  Además `m = 384` no produjo puntos: la penalización de dos lados es demasiado dura ahí.
+- **El paso de banda del teorema de estabilidad está Verificado, no escrito**: falta la
+  cota clásica de Krawtchouk sobre `M_t(ε,m)`.
 - **Cuello de botella: el solver, no la CPU.** CP-SAT **no** paraleliza como un
   branch-and-bound clásico: corre un portfolio con cláusulas compartidas, y en **UNSAT**
   eso no es "un factor constante". Medido: la misma consulta (`m = 48`, `d = 10`, `k = 19`)

@@ -187,8 +187,9 @@ errores que cambiaban enunciados y que **tres revisiones a mano no habían visto
 
 ## 2bis. ►►► R1 — la línea abierta el 2026-08-16, y es la de mayor prioridad
 
-**Entrada: `documentos/R1_veredicto_2026-08-16.md`; lemas: `R1_lemas_2026-08-16.md`;
-criterios prefijados: `R1_criterios_2026-08-16.md`.**
+**Entrada: `documentos/R1_INDICE_2026-08-17.md` (índice único). Estabilidad:
+`R1_teorema_estabilidad_2026-08-17.md`; lemas: `R1_lemas_2026-08-16.md`; criterios
+prefijados: `R1_criterios_2026-08-16.md`; veredicto original: `R1_veredicto_2026-08-16.md`.**
 
 `F ≥ max(ω,α)` ⟹ **WLOG `hom ≤ C log n`** — la hipótesis C-Ramsey es gratis, y es la
 misma dicotomía de (RAM) leída al revés: (RAM) usó Ramsey como piso (capeada por
@@ -199,9 +200,10 @@ techo medido      y* ~ m^{0,51–0,67} sobre 15 perfiles; mínimo en √m
                   control: el perfil plano reproduce el m^{2/3} de KSW ✓
 gates corridos    G1 hom exacto (CP-SAT) · G2 conteo exhaustivo + pendiente · G4 clases
                   de patrón hasta m=2048 · G3 adversario dentro de la clase — PASAN todos
-probado           8 lemas (R1_lemas): la identidad de clases (10.800/10.800), Turán w=1,
+probado           11 lemas (R1_lemas): la identidad de clases (10.800/10.800), Turán w=1,
                   cadena anidada ⟹ independiente (ajustado), (ND-2) bajo (H1), promedio
-                  Ω(m/log^w m), la cadena usa PARES
+                  Ω(m/log^w m), la cadena usa PARES; + Lemas 9/10 (degeneración mod 2
+                  ⟹ hom ≥ ⌈m/2⌉) y la identidad de códigos (exacta a 1e-16)
 refutado propio   (BIP) densidad bipartita · «λ chico ⟹ conteo a escala y» (Lema 7)
                   · la cota multiplicativa |Kraw_t| <= |rho|^t (falla en k ~ m/2)
 (P-3) cuantit.    ★ REDUCIDA (17/08) a UN enunciado aislado, con formula cerrada exacta:
@@ -215,6 +217,24 @@ ley Q(hom)        ★ MEDIDA 17/08 con hom certificado por CP-SAT: Q ~ 4,2-4,6 e
                   ⟹ (CASI-GEMELOS) sobrevive el ataque. Verificado, NO Probado.
 abierto           la forma débil ES #82; (ND-w) para w >= 3, que es hueco de TAMAÑO;
                   y (CASI-GEMELOS)
+```
+
+**►► EL PRÓXIMO PASO EN R1 — una decisión, no tres.** Las tres piezas quedaron así:
+`(P-1)` hecha · `(P-3)` reducida a (CASI-GEMELOS) y con el adversario sobrevivido ·
+**`(P-2)` abierta y concentra toda la dificultad**. Las opciones, en orden de valor:
+
+```
+A. (P-2) por colisiones     ← LA RECOMENDADA. Ya está reducida: ∫|Φ|² = #{(T,T'): d(T)=d(T')}
+                              (verificado, razón 0,90–1,05), o sea que se sigue de "un
+                              C-Ramsey realiza muchos vectores de grado distintos" — y eso
+                              es terreno de Bukh–Sudakov / Kwan–Sudakov, con literatura.
+                              Es la pieza que decide la línea.
+B. Cerrar el paso de banda  Escribir la cota clásica de Krawtchouk sobre M_t(ε,m). Es
+                              chico, está Verificado, y sube (P-3) de Reducción a algo
+                              más firme. Barato pero no decide nada.
+C. (CASI-GEMELOS) de frente Probar que un C-Ramsey tiene O(m polylog) pares a distancia
+                              ≤ m/log m. El adversario ya no lo rompió; falta la prueba.
+                              ⚠ el caso EXACTO ya salió gratis, el casi es el hueco.
 ```
 
 **⚠ Lo que R1 le dice a (RAM), y hay que verificarlo (ítem accionable):**

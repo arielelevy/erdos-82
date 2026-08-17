@@ -53,7 +53,7 @@ C3/C4 ya fijados y sin correr**.
 **No reabrir** la optimización de la constante: el techo `δ* = 0,0356` es **externo**
 (envolvente de Ramsey off-diagonal, mínimo plano, cinco confirmaciones).
 
-## ►►► LÍNEA NUEVA VIVA: **R1** — leer `documentos/R1_veredicto_2026-08-16.md`
+## ►►► LÍNEA NUEVA VIVA: **R1** — leer `documentos/R1_INDICE_2026-08-17.md` (índice único)
 
 **Abierta el 2026-08-16.** Reencuadre: `F ≥ max(ω,α)` ⟹ si `hom = ω(log n)` ya está,
 luego **WLOG `hom ≤ C log n`: el grafo es C-Ramsey, y esa hipótesis es GRATIS**. Es la
@@ -62,7 +62,7 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
 
 - **Techo medido**: `y* ~ m^{0,51–0,67}` sobre 15 perfiles (control: el plano reproduce el
   `m^{2/3}` de KSW). El mínimo cae en `√m`. ⟹ **si cierra, da `n^{Ω(1)}`, no una constante.**
-- **Lemas probados**: `R1_lemas_2026-08-16.md` (8 lemas + 2 refutaciones propias).
+- **Lemas probados**: `R1_lemas_2026-08-16.md` (11 lemas + 6 refutaciones propias).
   El central: **`N(u) ⊆ N(v) ⟹ u ≁ v`**, luego toda cadena de anidación es un
   independiente ⟹ *la degeneración que rompe el conteo y el `hom` grande que la hipótesis
   excluye son el mismo objeto.*
@@ -214,6 +214,18 @@ la vara                Medido, margen 0,79 %    Medido, margen 2,45 %
   monotona ((C1)), la variable del regimen asintotico (curva, no m chico).
 - **Fijar el criterio de corte ANTES de medir.** Es lo que salvó la lectura de `m=64` (tres
   veces: 16 → 20 → 24, siempre era saturación de búsqueda, no decaimiento).
+- ⚠ **Un criterio por CONSTANTE no separa hipótesis asintóticas; las separa el ESCALADO.**
+  (17/08) Los criterios del adversario de estabilidad se pisaban a `m` chico (`muere si
+  Q ≥ 0,1m` = 9,6 contra `sostiene si Q ≤ 5 log m` = 22,8 a `m=96`), y el máximo **sano**
+  alcanzable valía `Q ≈ 16` ⟹ habría disparado el criterio de muerte en el régimen bueno.
+  Escribir el criterio como pendiente en `m`, y dejar la enmienda en el propio script.
+- ⚠⚠ **Un detector que es cota INFERIOR no sirve como detector de RESTRICCIÓN: el
+  optimizador lo explota.** (17/08, tres veces en un día) El greedy de `hom` subestima
+  40–60 % y el adversario aprendió a satisfacerlo violando la clase por 1,3–1,7×. Todo
+  grafo que salga de un recocido va a `certificar_hom.py` (CP-SAT) antes de leer su número.
+- ⚠ **Todo recocido lleva control de PODER** (corrida SIN la restricción): si el
+  instrumento no alcanza el óptimo conocido sin restricción, un «no encontró» con
+  restricción **no significa nada**. Cazó dos diseños muertos el 17/08.
 - **Nunca inferir `f(n)` exacto desde un `F(G)`**: un `F(G)` chico es sólo testigo de cota
   superior. Y siempre tomar el **mínimo sobre `d`**, no una muestra favorable.
 - ⚠ **Antes de leer un barrido, verificar que no esté saturado por el techo del host.**

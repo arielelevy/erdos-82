@@ -1,47 +1,55 @@
-# `usage/` — Claude Code desde el celular
+# `usage/` — Claude Code remoto vs Claude chat
 
-Análisis del caso de uso «Claude Code remoto desde el celular como chat sobre temática
-predefinida», en **cinco pasadas**, y la presentación que sale de ahí.
+**La pregunta:** para producir un entregable (el caso de test: **armar una presentación**),
+¿reusar recursos compensa tener un entorno propio? Análisis en **cinco pasadas**, y la
+presentación que sale de ahí.
+
+Deliberadamente **agnóstico**: no hay ejemplos atados a ningún proyecto en particular. El
+único caso concreto es **esta misma presentación**, porque es reproducible por quien lea.
 
 ## Los archivos
 
 | Archivo | Qué hace |
 |---|---|
-| `pase1_el_caso_reconstruido.md` | Describe el caso sin evaluarlo y **verifica cada hecho** contra docs oficiales. Encuentra tres errores de descripción. |
-| `pase2_ventaja_real_vs_chat.md` | Desarma las ventajas en **mecanismos nombrables**. Sobreviven seis, se caen cinco. Y dice dónde gana el chat. |
-| `pase3_challenge_adversarial.md` | Ataca el caso de frente. **Siete ataques, seis entran.** Cada uno con veredicto y remedio. |
-| `pase4_rediseno_arquitectura.md` | Convierte los ataques en diseño: cuatro arquitecturas, una recomendación, protocolo de nueve puntos, ROI, y seis pruebas con criterio prefijado. |
-| `pase5_sintesis_y_guion.md` | Etiqueta los 30 claims (**[V] / [P] / [D] / [O]**), fija el mensaje central y escribe el guion de los 19 slides. |
-| `build_ppt.py` | Generador del `.pptx` (python-pptx 1.0.2). Editable y re-ejecutable. |
-| `claude_code_celular.pptx` | **La presentación.** 19 slides, 16:9. |
+| `pase1_el_caso_reconstruido.md` | Plantea bien la pregunta, saca el error de encuadre (*potente ≠ persistente*) y define **los siete recursos reusables** (R1–R7). |
+| `pase2_ventaja_real_vs_chat.md` | Separa **amortización** de **capacidad**, da el modelo de costo con punto de cruce, y mide el caso: esta sesión. |
+| `pase3_challenge_adversarial.md` | **Siete ataques.** Todos entran, uno parcialmente. Cada uno con veredicto y remedio. |
+| `pase4_rediseno_arquitectura.md` | El **test de cuatro preguntas**, dónde vive el host, montaje mínimo en cinco pasos, y qué medir en el #2. |
+| `pase5_sintesis_y_guion.md` | Los 28 claims etiquetados (**[V]/[M]/[D]/[O]**), el mensaje central y el guion de los 17 slides. |
+| `build_ppt.py` | Generador. **221 líneas de motor reusable + contenido de este deck**, separados a propósito. |
+| `claude_code_vs_chat.pptx` | **La presentación.** 17 slides, 16:9. |
 
-## Lo que dice, en corto
+## La tesis, en corto
 
-El caso **sobrevive**, corregido en cuatro puntos:
+**Lo que se reusa no es potencia: son dependencias, código, aplicaciones instaladas,
+credenciales y convenciones.** De ahí salen las cuatro conclusiones:
 
-1. **Producto** — es *Remote Control* (sesión en tu máquina, teléfono como ventana), no
-   *Claude Code on the web* (sandbox cloud efímero). Son opuestos en los dos ejes que
-   importan, y los dos sirven, para cosas distintas.
-2. **Sandbox** — es **tu máquina**, con la VM colgada atrás por ssh. Hoy `erdos` tiene
-   **16 cores**, no 80 (la de 80 era `erdos2`, histórica).
-3. **Persistencia** — persiste **el proyecto**, no la conversación. «No se desecha nada» es
-   falso: el 2026-08-16 se perdieron siete corridas de 4–7 h. Y el mérito de lo que sí
-   persiste es del **aparato documental escrito a mano**, no del producto.
-4. **Desventaja** — la temática predefinida **es el mecanismo**, no el costo. Y `/clear`
-   **no cambia de tema**. La desventaja real: *una sesión = un working directory*, y desde
-   el teléfono **no se arranca** nada, sólo se conecta.
+1. **El cómputo es el recurso menos relevante** para esta clase de tarea — y es el primero
+   que viene a la cabeza. Generar el archivo tarda menos de un segundo; ningún core mejora
+   un slide. Si el argumento se apoya en los cores, es un argumento débil.
+2. **Gana en el segundo entregable, no en el primero.** El primero es *más lento*: hay que
+   instalar, escribir el generador, cablear la verificación. **Si N = 1, el chat gana**,
+   sin matices.
+3. **Y gana por poder verificar, no por poder producir.** Chat también genera el archivo. Lo
+   que no puede es renderizarlo con la aplicación real y **mirarlo** — que es exactamente lo
+   que encontró los 4 defectos de layout de este deck, todos invisibles en el código.
+4. **El teléfono es superficie de juicio, no de redacción.** Se produce en el escritorio, se
+   revisa desde el teléfono. Y desde el teléfono **no se arranca** una sesión: sólo se
+   conecta a una que ya corre.
 
-Y agrega dos cosas que no estaban: **el riesgo de aprobar a ciegas** (con su remedio: el
-allowlist se hace *antes* de salir de la máquina) y **la elección del host** —que es donde
-está el trabajo de ingeniería real, no en el celular—.
+## El test de decisión
 
-## Regenerar la presentación
+Cuatro preguntas, antes de empezar: **¿va a haber un segundo?** · **¿tiene marca o
+plantilla?** · **¿los datos salen de un sistema tuyo?** · **¿alguien lo tiene que encontrar
+en un mes?** — ningún sí ⟹ chat; dos o más ⟹ Claude Code; un sí en la tercera ⟹ Claude
+Code por capacidad, y la decisión ya está tomada.
+
+## Regenerar
 
 ```
 C:\Users\ArielLevy\AppData\Local\Microsoft\WindowsApps\python3.13.exe usage\build_ppt.py
 ```
 
-Para revisarla visualmente sin abrir PowerPoint a mano: export a PNG por COM
-(`$app = New-Object -ComObject PowerPoint.Application` → `$pres.Export($dir,"PNG",1600,900)`).
-Las 19 se revisaron así antes de entregar; se corrigieron cuatro solapamientos de layout
-(títulos de dos líneas que pisaban el subtítulo, y dos tablas que pisaban su nota).
+Revisión visual sin abrir PowerPoint a mano: exportar por COM
+(`$app = New-Object -ComObject PowerPoint.Application` → `$pres.Export($dir,"PNG",1600,900)`)
+y mirar las imágenes. Ese bucle es el que encuentra lo que el código esconde.

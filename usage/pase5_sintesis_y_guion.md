@@ -1,122 +1,94 @@
-# Pase 5 — Síntesis, etiquetado de claims y guion de la presentación
+# Pase 5 — Claims etiquetados y guion de la presentación
 
-> Objetivo: (a) dejar cada afirmación con su etiqueta antes de que salga a un slide —
-> misma disciplina que el repo aplica a los teoremas—, (b) fijar el mensaje central,
-> (c) escribir el guion slide por slide para que el armado sea mecánico.
-> Regla que gobierna esta pasada: **nada sale con etiqueta superior a su estado interno.**
+> Regla que gobierna esta pasada: **nada entra a un slide sin etiqueta.**
+> **[V]** verificado en docs oficiales · **[M]** medido en esta sesión · **[D]** derivado ·
+> **[O]** criterio de diseño.
 
 ---
 
-## 1. Tabla de claims — nada entra a un slide sin etiqueta
-
-**V** = verificado en docs oficiales · **P** = propio del setup, verificable en el repo ·
-**D** = derivado (aritmética sobre V/P) · **O** = opinión / criterio de diseño
+## 1. Tabla de claims
 
 | # | Claim | Etiqueta |
 |---|---|---|
-| 1 | Remote Control corre la sesión en tu máquina; web/móvil son una ventana | **V** |
-| 2 | Filesystem, MCP, tools y config del proyecto siguen disponibles desde el teléfono | **V** |
-| 3 | Necesita Pro/Max/Team/Enterprise; **API keys no sirven** | **V** |
-| 4 | Sólo HTTPS saliente; nunca abre puertos entrantes | **V** |
-| 5 | El transcript se guarda en servidores de Anthropic mientras RC está conectado | **V** |
-| 6 | ZDR ⟹ no se puede habilitar Remote Control | **V** |
-| 7 | `/clear` resetea la conversación **también en los devices conectados** | **V** |
-| 8 | `/resume` no le pasa la historia previa al device conectado | **V** |
-| 9 | Modo servidor: `--capacity` default **32**, `--spawn same-dir\|worktree\|session` | **V** |
-| 10 | Recuperar sesiones tras Ctrl+C: ventana de **~4 h** | **V** |
-| 11 | Modo servidor sin red: el proceso sale a los **~10 min** | **V** |
-| 12 | Heartbeats fallando **~30 min** ⟹ desconecta | **V** |
-| 13 | Diálogos reenviados (no permisos / no `AskUserQuestion`) expiran a los **5 min** (`dialogExpiry`) | **V** |
-| 14 | `/plugin` y `/resume` son local-only; `/model`, `/effort`, `/config` andan con argumento | **V** |
-| 15 | Para sobrevivir al cierre del SSH: `tmux` / `screen` | **V** |
-| 16 | `DISABLE_TELEMETRY`, `DO_NOT_TRACK`, `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`, `DISABLE_GROWTHBOOK` **desactivan RC** | **V** |
-| 17 | Code on the web = VM cloud fresca (Ubuntu 24.04), repo de GitHub, git por proxy | **V** |
-| 18 | Las sesiones cloud comparten rate limits con el resto de Claude Code | **V** |
-| 19 | La VM vigente es `erdos`, **16 cores / 31 GB**; la de 80 (`erdos2`) es histórica | **P** |
-| 20 | Claude Code corre en Windows; la VM cuelga atrás por ssh / `az` / blob | **P** |
-| 21 | Auto-shutdown DevTest Labs a las **19:00**; costó **7 corridas `bestia` de 4–7 h** el 16/08 | **P** |
-| 22 | `sigma_celda.jl`: `lg=12 → 11,9 s`, `lg=14 → 9 min 04`, **×46 por cada +2 en `lg`** | **P** |
-| 23 | `ORTools_jll` instala y carga en Linux (VM), roto en Windows | **P** |
-| 24 | El aparato de persistencia (CLAUDE.md, MAPA, estado, historia) **lo escribió el usuario** | **P** |
-| 25 | Un bloqueo destrabado a tiempo recupera ~3 h de VM ≈ ~19 celdas `lg=14` | **D** (de 21+22) |
-| 26 | VM 24/7 cuesta **3×** VM 8 h/día | **D** |
-| 27 | El teléfono es un botón de decisión, no una terminal chica | **O** — el reencuadre central |
-| 28 | La «temática predefinida» es el mecanismo, no la desventaja | **O**, apoyada en 2+24 |
-| 29 | El riesgo #1 es aprobar a ciegas; se mitiga con allowlist **antes** de salir | **O**, apoyada en 2+7 |
-| 30 | Arquitectura recomendada: **D** (host chico siempre prendido + VM grande on-demand) | **O**, apoyada en 15+21+26 |
+| 1 | Remote Control corre la sesión en tu máquina; web y móvil son una ventana | **V** |
+| 2 | Tu filesystem, tus conectores y la configuración del proyecto siguen disponibles | **V** |
+| 3 | Necesita suscripción; **las API keys y los tokens de larga duración no sirven** | **V** |
+| 4 | Sólo HTTPS saliente; no abre puertos entrantes | **V** |
+| 5 | El transcript se guarda en servidores del proveedor mientras está conectado | **V** |
+| 6 | Con Zero Data Retention **no se puede habilitar** | **V** |
+| 7 | Desde el teléfono **no se arranca** una sesión: sólo se conecta a una que ya corre | **V** |
+| 8 | Se pueden adjuntar fotos y archivos desde el teléfono | **V** |
+| 9 | Notificaciones push al terminar algo largo o al necesitar una decisión | **V** |
+| 10 | El proceso local debe seguir vivo; para sobrevivir a cerrar un SSH, `tmux`/`screen` | **V** |
+| 11 | Ciertas variables de privacidad/telemetría **desactivan Remote Control** | **V** |
+| 12 | *Code on the web* corre en un sandbox fresco del proveedor, sin tus herramientas | **V** |
+| 13 | La librería de generación **no estaba instalada**; se instaló una vez | **M** |
+| 14 | Generador: **777 líneas** = **221 de motor reusable** + **556 de contenido** | **M** |
+| 15 | **3** ciclos generar→renderizar→mirar→corregir | **M** |
+| 16 | **19 slides exportadas a PNG 1600×900** automatizando la app instalada | **M** |
+| 17 | **4 defectos** encontrados mirando, invisibles en el código: 2 títulos de dos líneas pisando el subtítulo, 2 tablas solapando su nota | **M** |
+| 18 | Generar un `.pptx` de 19 slides tarda **menos de un segundo** | **M** |
+| 19 | Punto de cruce `N* = S / (C_chat − c')` | **D** |
+| 20 | El reuso baja `c'`: librería + 221 líneas + paleta + bucle de verificación | **D** |
+| 21 | **Si N = 1, chat gana** | **D** |
+| 22 | «Potente» y «persistente» son propiedades distintas; acá paga la segunda | **O** |
+| 23 | Para presentaciones, **el cómputo es el recurso menos relevante** | **O** |
+| 24 | La diferencia fuerte no es generar el archivo: es **verificarlo** | **O** |
+| 25 | El generador es activo **y** pasivo; generar si el contenido es sistemático, plantilla si es humano | **O** |
+| 26 | El escritorio produce, **el teléfono juzga** | **O** |
+| 27 | Para documentos, el host correcto es **tu propia máquina** (es la única con las apps) | **O** |
+| 28 | El riesgo propio es aprobar a ciegas; se mitiga **antes**, con permisos acordados | **O** |
 
-**Prohibido en los slides**: «es más barato» (es más caro: 3+18+26), «es más privado» (es al
-revés: 5), «no hay que mantener nada» (10+11+12), «el celular te da 80 cores» (19+20),
-«es más cómodo» (tipear en el teléfono es peor).
+**Prohibido en los slides**: «tengo un sandbox de N cores» como ventaja (18+23), «es más
+barato» (pide suscripción y el chat también está incluido), «es más privado» (al revés: 5),
+«no hay que mantener nada» (10), «es más cómodo» (escribir en el teléfono es peor).
 
 ---
 
-## 2. Mensaje central — una sola frase
+## 2. Mensaje central
 
-> **El teléfono no te da una terminal chica: te da un botón de decisión sobre un proyecto que
-> ya tiene estado, herramientas y reglas propias. Lo que hay que diseñar no es el teléfono —
-> es dónde vive el host y qué está permitido aprobar sin mirar.**
+> **Lo que se reusa no es potencia: son dependencias, código, aplicaciones instaladas,
+> credenciales y convenciones. Por eso Claude Code gana en el segundo entregable, no en el
+> primero — y gana por poder *verificar* lo que produjo, no por poder producirlo.**
 
-Tres corolarios que la presentación tiene que dejar clavados:
+Tres corolarios:
 
-1. La «temática predefinida» **no es el precio**: es el producto.
-2. «No se desecha nada» es falso — persiste **el proyecto**, no la conversación, y eso está bien.
-3. El trabajo de ingeniería está en **elegir el host**, no en el celular.
+1. **El primer entregable en un entorno propio es más lento.** El caso se justifica en el N+1.
+2. **Lo que chat no puede a ningún N** (usar tus apps, tu identidad, tu destino) es un
+   argumento más fuerte que el ahorro de tiempo.
+3. **El teléfono es una superficie de juicio, no de redacción.**
 
 ---
 
-## 3. Guion — 19 slides
+## 3. Guion — 17 slides
 
-| # | Título del slide | Contenido |
+| # | Título | Contenido |
 |---|---|---|
-| 1 | **Claude Code desde el celular** | Portada. Subtítulo: *Un agente residente en tu proyecto, con el teléfono como botón de decisión.* Fecha, autor, «análisis en 5 pasadas — `usage/`» |
-| 2 | **El caso, en una línea** | Qué es / qué no es. Las 4 afirmaciones originales, con marca de cuáles se sostienen |
-| 3 | **Son dos productos, no uno** | Tabla RC vs Code on the web. La confusión no es inocua: son **opuestos** en los dos ejes que importan |
-| 4 | **La arquitectura real, hoy** | Diagrama teléfono → API → Windows → VM/blob. «RC te entrega tu máquina, no la VM» |
-| 5 | **Qué es «temática predefinida»** | = directorio + `CLAUDE.md` + skills + MCP + permisos. **Es el mecanismo, no el costo** |
-| 6 | **Ventajas con mecanismo (1–3)** | Ejecución con tus toolchains · Contexto versionado, no recuerdo · Asincronía con push |
-| 7 | **Ventajas con mecanismo (4–6)** | Continuidad multi-superficie · Trazabilidad (git) · Método ejecutable (skills, hooks, allowlist) |
-| 8 | **El reencuadre** | Tabla de ancho de banda del teléfono: escribir mal / leer bien / decidir muy bien / aprobar muy bien **y riesgoso** |
-| 9 | **Challenge 1 — «no se desecha nada» es falso** | 7 corridas perdidas el 16/08 · `/clear` y `/resume` · ventana de 4 h. Reescritura defendible |
-| 10 | **Challenge 2 — la desventaja está mal puesta** | Pedir CC sin tema = pedir chat. **`/clear` no cambia de tema.** La desventaja real: 1 sesión = 1 directorio; no se **arranca** desde el teléfono |
-| 11 | **Challenge 3 — la fragilidad está en el host** | Tabla de 8 modos de falla con remedio + las 4 env vars que apagan RC sin avisar |
-| 12 | **Challenge 4 — el riesgo #1** | Aprobar a ciegas. Blast radius real. Remedio contraintuitivo: **no aprobar mejor, aprobar menos** |
-| 13 | **Challenge 5 — datos y compliance** | Transcript en servidores de Anthropic · ZDR bloquea RC · Trusted Devices · separar por directorio |
-| 14 | **Lo que NO hay que decir / dónde gana el chat** | Las 5 ventajas descartadas + los 6 casos donde el chat gana. Regla de decisión |
-| 15 | **Cuatro arquitecturas** | Tabla A/B/C/D contra los 4 criterios |
-| 16 | **La recomendación** | **D** para #82 · **A** para consultoría · **C** para GitHub acotado. Una ventana, tres hosts |
-| 17 | **Protocolo — 9 puntos** | 6 antes de salir de la máquina + 3 desde el teléfono |
-| 18 | **El ROI: latencia de decisión** | Tabla 15:00→18:00 vs 15:00→15:05. ~3 h de VM, ~19 celdas `lg=14` |
-| 19 | **Veredicto y qué probar** | El caso sobrevive **corregido en 4 puntos**. Las 6 pruebas V1–V6 con criterio prefijado; V3 y V6 escritas para poder fallar |
+| 1 | **Claude Code remoto vs Claude chat** | Portada. Sub: *Para producir un entregable, ¿reusar recursos compensa tener un entorno propio?* |
+| 2 | **La pregunta bien planteada** | No es «cuál es mejor». Es: qué recurso se reusa, y si va a haber un N+1. Las tres afirmaciones a probar (A1 amortización, A2 capacidad, A3 teléfono) |
+| 3 | **Potente ≠ persistente** | El error de encuadre. Generar el archivo tarda <1 s; ningún core mejora un slide. Lo que paga es la persistencia |
+| 4 | **Los siete recursos reusables** | Tabla R1–R7 con «¿lo tiene chat?». Marcar los cuatro que mueven la aguja acá, y que R7 casi nunca |
+| 5 | **Dos productos remotos, y sólo uno reusa lo tuyo** | Remote Control vs sandbox del proveedor. El segundo, en este eje, se parece más a chat que a Claude Code |
+| 6 | **El modelo de costo** | `S + c` la primera vez, `c'` después. `N* = S/(C_chat − c')`. Las tres lecturas, incluida «si N=1, chat gana» |
+| 7 | **Caso medido: esta presentación** | Tabla de lo que pasó: librería instalada una vez, 221+556 líneas, 3 ciclos, 19 renders |
+| 8 | **Lo que decide no es generar: es verificar** | Los 4 defectos invisibles en el código. Requiere la app instalada. **Capacidad, no costo** |
+| 9 | **Cinco cosas que chat no puede a ningún N** | Apps locales · tu identidad · destino real · durar horas · convenciones que se aplican solas |
+| 10 | **Dónde gana el chat, siempre** | Arranque cero · el entregable único · riesgo nulo sobre tus archivos · compliance · amplitud |
+| 11 | **El escritorio produce, el teléfono juzga** | Tabla de ancho de banda + el ciclo de trabajo. Y el límite: desde el teléfono no se arranca nada |
+| 12 | **Challenge 1 y 2** | El «sandbox potente» no es el argumento (cambia el fundamento) · si N=1, chat gana, sin atenuantes |
+| 13 | **Challenge 3: el generador también es un pasivo** | Mantenimiento · acopla diseño a código · la plantilla nativa como alternativa. Regla: generar si el contenido es sistemático |
+| 14 | **Challenge 4, 5 y 6** | Fragilidad del host (tabla corta) · aprobar a ciegas y su remedio contraintuitivo · transcript y ZDR |
+| 15 | **El test de cuatro preguntas** | P1 repetición · P2 marca/plantilla · P3 datos de un sistema tuyo · P4 alguien lo tiene que encontrar. Lectura del resultado |
+| 16 | **Dónde vive el host, y montaje mínimo** | Tabla A/B/C → para documentos gana **tu máquina**. Los cinco pasos de montaje |
+| 17 | **Veredicto y qué medir en el #2** | Lo que sobrevive y con qué condición. M1–M5, con M2 y M5 escritas para poder fallar |
 
 ---
 
-## 4. Decisiones de forma
+## 4. Forma
 
-- **Idioma**: español, términos técnicos en inglés (Remote Control, allowlist, push).
-- **Formato**: `.pptx` 16:9 real, editable. Generado con `python-pptx` 1.0.2.
-- **Paleta**: fondo casi blanco `#FCFCFD`, tinta `#101828`, gris `#667085`,
-  acento naranja quemado `#B4531F`, secundario verde petróleo `#0F5C5C`.
-  Portada y slide 19 invertidos (fondo `#101828`).
-- **Tipografía**: Segoe UI (presente en Windows, no falla al abrir).
-- **Densidad**: un titular que afirma algo + 3 a 6 líneas. Las tablas son el contenido, no
-  decoración.
-- **Marcas de etiqueta**: cada dato duro lleva `[V]` / `[P]` / `[D]` en gris chico. Es lo que
-  vuelve la presentación auditable, y es la misma disciplina del repo.
-
----
-
-## 5. Salida del pase 5 — qué queda dicho
-
-El caso de uso **sobrevive**, y sobrevive más fuerte que como se enunció, con cuatro
-correcciones:
-
-1. **Producto**: es Remote Control. *Code on the web* es lo opuesto y también sirve, para otra cosa.
-2. **Sandbox**: es tu máquina, con la VM colgada atrás. Hoy 16 cores, no 80.
-3. **Persistencia**: persiste el **proyecto**, no la conversación — y el mérito es del
-   aparato documental escrito a mano, no del producto.
-4. **Desventaja**: no es la temática predefinida (eso es el mecanismo). Es que **una sesión =
-   un directorio** y que **desde el teléfono no se arranca nada**, sólo se conecta.
-
-Y agrega dos cosas que no estaban: **el riesgo de aprobar a ciegas** (con su remedio) y
-**la elección del host** (con su recomendación).
+- Español, términos técnicos en inglés. `.pptx` 16:9 editable, fuente del sistema.
+- Paleta: fondo casi blanco, tinta azul-negra, acento naranja quemado, secundario verde
+  petróleo. Portada y cierre invertidos.
+- Cada dato duro con su etiqueta `[V]/[M]/[D]/[O]` en gris chico.
+- **Ningún ejemplo atado a un proyecto en particular.** El único caso concreto es *esta
+  presentación*, porque es reproducible por quien lea.

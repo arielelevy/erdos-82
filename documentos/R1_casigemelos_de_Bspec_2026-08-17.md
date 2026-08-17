@@ -61,6 +61,13 @@ de ½**: para densidad `p`, `M` tiene una parte de rango uno de norma `≈ m|1�
 
 > ⚠⚠ **CORREGIDO — `R1_lema_casigemelos_2026-08-17.md` §4.** Acá dije que `aks` **no** lo rompe (porque su
 > perfil es simétrico alrededor de `½` y a `m ≤ 256` daba `σ_max² = 6,2m`). **Sí lo rompe**: el
+> ⚠⚠⚠ **Y ESTO TAMBIÉN QUEDÓ CORREGIDO el mismo día — `R1_bspec_no_es_gratis_2026-08-17.md`:**
+> la constante **es `1/48`, no `1/72`** (el ajuste de abajo usó dos tamaños, donde el ruido `Θ(m)`
+> domina; con cinco da `λ²/m² → 0,020833`), **y el centrado por FILAS no arregla `aks`**: `Σρ̃²/m`
+> crece como `1 + m/2304` (medido a ~3 % en cinco tamaños), así que la frase «con `ρ̃` se queda
+> plano» vale para `densa` pero **no** para `aks` — el `1,13` era `m` chico. **Hace falta DOBLE
+> centrado**, y con él `aks` da `λ²/m = 3,90` plano. Leer esa nota antes de usar esta sección.
+>
 > ajuste `σ_max²(aks) = m²/72 + 4m` reproduce `749` y `1933` a `<1 %`, o sea **`Θ(m²)`** — no se
 > veía porque la constante es `1/72`. Es la trampa que el repo tiene escrita (*a `m` chico las
 > escalas coinciden numéricamente*). ⟹ **el lema va sobre el objeto CENTRADO, y ahí sí cierra**:

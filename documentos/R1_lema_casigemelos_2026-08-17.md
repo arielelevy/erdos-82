@@ -97,6 +97,18 @@ densa (¾)             8,14   16,49   25,15    ← crece LINEAL en m ⟹ Σρ² 
 Σρ̃²/m  (centrado)     0,61    0,58    0,56    ← PLANO
 ```
 
+> ⚠⚠⚠ **CORREGIDO el mismo día — `R1_bspec_no_es_gratis_2026-08-17.md`.** Dos cosas de esta
+> sección están mal: (a) la constante es **`1/48`**, no `1/72` (el ajuste de abajo tiene dos
+> parámetros y dos puntos, y a `m ≤ 256` el ruido `Θ(m)` domina; con cinco tamaños
+> `λ²/m² → 0,020833`, medido `0,02122`); (b) **«el lema tiene que ir sobre el objeto centrado, y
+> va» es insuficiente**: el centrado de esta nota es por **filas**, y `E[M](aks) = f(i)+f(j)` es de
+> **rango 2**, así que las filas dejan un residuo de rango 1 con `σ ≥ m/√48`. `Σρ̃²/m` (filas) para
+> `aks` crece como `1 + m/2304` — medido `1,07 · 1,18 · 1,40 · 1,85 · 2,72` a `m = 256..4096`,
+> la fórmula a ~3 %. El «plano» del §4 vale para `densa`, **no** para `aks`.
+> ✅ **Con DOBLE centrado sí cierra**: `aks` da `λ²/m = 3,90` plano, igual que `gnp`. ⟹ **el
+> pendiente 1 del §5 (empalmar con `(F-recentrado)` F.4) deja de ser prolijidad: es esto**, y la
+> identidad (ii) del §1 hay que reescribirla en la convención doble.
+
 Y para `aks`, `σ_max(M)² = m²/72 + 4m` (ajuste verificado a `<1 %`: predice `739` y `1934`,
 medido `749` y `1933`) ⟹ **`Θ(m²)`, la cota cruda es vacía asintóticamente aunque a `m ≤ 256`
 parezca `O(m)` porque la constante es `1/72`.**
@@ -112,6 +124,12 @@ escalas coinciden numéricamente*. **El lema tiene que ir sobre el objeto centra
                     ⟹ queda CONDICIONAL a B_spec y p₀, sin abiertos propios
 (P-2)               la única pieza abierta, y por Fourier amurallada (cuatro certificados)
 ```
+
+> ⚠⚠ **Y ese cuadro quedó corregido el mismo día — `R1_bspec_no_es_gratis_2026-08-17.md`**:
+> `B_spec` **no es gratis en R1** (`(H2)` se cerró en (RAM) porque **el corte construye el host**;
+> R1 **recibe** el host de un adversario), y además la convención por **filas** es **falsa** para
+> `aks` (`λ² = Θ(m²)`, constante `1/48`). Con **doble centrado** vale y queda plana en los cuatro
+> hosts en clase, pero está **Medida, no Probada** ⟹ **`(P-2)` NO es la única abierta.**
 
 **Lo que falta para cerrar del todo esta pieza** (y es escritura, no ideas):
 

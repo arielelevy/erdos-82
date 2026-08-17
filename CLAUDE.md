@@ -271,9 +271,29 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
   ⚠ **Lo que la cadena pide es densidad `≈½` espectral, o sea `B_spec` sobre la RE-CENTRADA**:
   con densidad `p`, `σ_max² ≈ m²(1−2p)²` y la cota se vacía (medido: `densa` con `p=¾` da `9101`
   contra `m²(1−2p)² = 9216`, `1 %`). ⟹ es exactamente lo que `(F-recentrado)` y `(H2)` ya
-  entregan. ⚠⚠ **Y `aks` SÍ lo rompe** — corregido: `σ_max²(aks) = m²/72 + 4m` (ajuste a `<1 %`:
-  predice `739` y `1934`, medido `749` y `1933`), o sea `Θ(m²)`; a `m ≤ 256` no se ve porque la
-  constante es `1/72`. Es la trampa del `m` chico que este archivo ya tiene escrita.
+  entregan. ⚠⚠ **Y `aks` SÍ lo rompe**, `Θ(m²)`.
+  ⚠⚠⚠ **CORREGIDO DOS VECES — `R1_bspec_no_es_gratis_2026-08-17.md`.** (a) la constante **NO es
+  `1/72`, es `1/48`**: el ajuste viejo usó **dos** tamaños (`m=128,256`), donde el ruido `Θ(m)`
+  todavía domina; con cinco (`256..4096`) el `Θ(m²)` se separa y da `λ²/m² → 0,020833 = 1/48`,
+  medido `0,02122`. *Un ajuste de dos parámetros con dos puntos no mide nada.* (b) **y «el lema
+  va sobre el objeto centrado y ahí cierra» es INSUFICIENTE**: ese centrado es **por filas**
+  (`ρ̃ = ρ − c_uc_v`) y por filas `aks` **no** se arregla — `E[M] = f(i)+f(j)` es de **rango 2**,
+  las filas quitan `f𝟙ᵗ` y queda `𝟙(f−f̄)ᵗ`, rango 1, con `σ ≥ m·sd(f) = m/√48`. Medido:
+  `Σρ̃²/m` (filas) da `1,07·1,18·1,40·2,72` contra la fórmula derivada `1 + m/2304` =
+  `1,11·1,22·1,44·2,78` (**~3 %**, cinco tamaños). El `1,13` «plano» de la nota estaba a
+  `m ≤ 384`, donde lo estructural vale `0,17` contra ruido `1,0`: **trampa del `m` chico, quinta
+  vez.** ✅ **El arreglo es DOBLE CENTRADO** (`X = M − c𝟙ᵗ − 𝟙cᵗ + g𝟙𝟙ᵗ`): `aks` pasa a
+  `λ²/m = 3,90` **plano**, el mismo valor que `gnp` (`4,03`), y los cuatro hosts EN CLASE dan
+  `δ ∈ [−0,003, +0,006]`. ⟹ **hay que re-derivar la cadena con doble centrado**, y el «empalme con
+  `(F-recentrado)` F.4» deja de ser prolijidad: **es esta corrección**.
+  ⚠⚠ **Y `B_spec` NO ES GRATIS EN R1**: `(H2)` se cerró en (RAM) porque **el corte construye el
+  host**; R1 **recibe** el host de un adversario, así que no hay corte que la entregue. ⟹ `(P-3)`
+  cuantitativo queda condicional a **`B_spec` con doble centrado**, que está **Medida** (cuatro
+  hosts en clase, `λ²/m ≈ 3,9–4,1`, plano sobre 16× en `m`) y **no Probada**.
+  ★ Control con dientes: el centrado **no rescata** lo estructurado — `2cliques` y `umbral` dan
+  `δ ≈ +1` (`λ² = Θ(m²)`); sin ese control un «pasa» no significaría nada.
+  ⚠ Bug de instrumento pagado: arrancar la iteración de potencia en `𝟙` da `0`, porque `𝟙` está
+  **exactamente en el núcleo** de la matriz centrada por filas. Arranque aleatorio con semilla.
 - **★★★ EL LEMA, ESCRITO, Y CIERRA CON UN LEMA QUE (RAM) YA PROBÓ (17/08)** — `R1_lema_casigemelos_2026-08-17.md`.
   Con `c_u = 1−2deg(u)/m` y `ρ̃ = ρ − c_uc_v`, la **identidad** `ρ̃ = (4/m)(codeg − deg_u deg_v/m)`
   —**exacta**, verificada a `2,2e−16`— dice que `ρ̃` **es** la desviación de codegree, o sea el

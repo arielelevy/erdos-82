@@ -399,6 +399,20 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
   `σ_max² ≈ m²(1−2p)²`, medido a `1 %`) ⟹ es lo que `(F-recentrado)`/`(H2)` ya entregan.
   ⟹ **`(P-3)` cuantitativo condicional a `B_spec`; `(P-2)` es la única abierta.**
   ⟹ `documentos/R1_casigemelos_de_Bspec_2026-08-17.md`
+  ⚠⚠⚠ **AUDITADO Y CORREGIDO el 17/08 — `R1_bspec_no_es_gratis_2026-08-17.md`.** Dos cosas:
+  **(1) `B_spec` NO es gratis en R1.** `(H2)` se cerró en (RAM) porque **el corte construye el
+  host**; R1 **recibe** el host de un adversario ⟹ no hay corte que la entregue, y `B_spec` es
+  una **hipótesis añadida**. ⟹ `(P-2)` **no** es la única abierta: `(P-3)` cuantitativo queda
+  condicional a un enunciado de host **Medido y no Probado**.
+  **(2) Y la convención estaba mal**: con centrado por **filas** `aks` la rompe con `Θ(m²)`
+  (`E[M] = f(i)+f(j)` es de rango 2; las filas dejan rango 1 con `σ ≥ m/√48`), medido
+  `λ²/m² → 1/48 = 0,020833` sobre cinco tamaños — y la constante del repo (`m²/72`) venía de un
+  ajuste de dos parámetros con **dos** puntos. `Σρ̃²/m` (filas) crece como `1 + m/2304`, medido a
+  ~3 %; el `1,13` «plano» era `m ≤ 384`. ✅ **Con DOBLE centrado** (`M − c𝟙ᵗ − 𝟙cᵗ + g𝟙𝟙ᵗ`) `aks`
+  da `λ²/m = 3,90` plano = el valor de `gnp`, y los cuatro hosts en clase dan `δ ∈ [−0,003,+0,006]`
+  mientras `2cliques`/`umbral` (excluidos por la hipótesis) dan `δ ≈ +1` ⟹ el observable tiene
+  dientes. ⟹ **re-derivar la cadena de casi-gemelos con doble centrado** (es el «empalme con
+  `(F-recentrado)` F.4», que deja de ser prolijidad).
 - **★★★ LA FAMILIA ÚNICA, ESCRITA (17/08)**: `Σ_v (−1)^{⊕_{i∈W}A_{iv}} = m − 2·wt(⊕_{i∈W}r_i)`
   ⟹ todo lo abierto de R1 es la **distribución de pesos del código `F₂` de las filas**, con
   `j=1` = Lema 2 (PROBADO), `j=2` = (CASI-GEMELOS), `j≥3` = el hueco. **Lema (paridad inducida)**:

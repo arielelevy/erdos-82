@@ -193,12 +193,19 @@ familia `(LOW-W)` de `R1_familia_unica_2026-08-17.md`, con los pesos por nivel d
 ```
 (P-1)  término principal      HECHA
 (P-3)  exacta                 CERRADA
-(P-3)  cuantitativa           ⟸ B_spec + p₀  (sin abiertos propios)
+(P-3)  cuantitativa           ⟸ B_spec + p₀  (⚠ ver la corrección abajo)
 (P-2)  por Fourier            AMURALLADA, cuatro certificados + el LLT no transporta
 (P-2)  por switchings         ← la contabilidad CIERRA con margen log m/log log m,
                                 y queda reducida a (A) concentración de φ + (B) el conteo
                                 local de patrones = la familia (LOW-W)
 ```
+
+> ⚠⚠ **«sin abiertos propios» quedó corregido el mismo día —
+> `R1_bspec_no_es_gratis_2026-08-17.md`**: `B_spec` **no es gratis en R1** (`(H2)` se cerró en
+> (RAM) porque **el corte construye el host**; R1 **recibe** el host de un adversario), y además
+> la convención por **filas** es **falsa** para `aks` (`λ² = Θ(m²)`, constante `1/48`). Con
+> **doble centrado** vale y queda plana en los cuatro hosts en clase, pero está **Medida, no
+> Probada** ⟹ **`(P-2)` NO es la única abierta.**
 
 **Lo siguiente**, y ahora está en un solo lugar: **(B) sobre hosts de la clase**, o sea
 `E_{S∈L_j}[#{(v,w) : S−v+w regular}]` en un `C`-Ramsey — que es `(LOW-W)` con `j` = el nivel.

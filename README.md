@@ -201,8 +201,25 @@ degrada el ahorro doblemente exponencial), y el **peel por clases de patrón** (
 medido). ⟹ **el error no se acota, se calcula**, y eso es un LLT:
 `P(d(S) = c) = (1+o(1))·g(c)` uniforme en la ventana central, que controla el error **relativo**
 y nunca compara una cota absoluta contra `y^{−y/2}`. ⚠⚠ **No es progreso: es identificar la
-herramienta** — `(P-2-LLT)` es el mismo enunciado y sigue abierto. ★ Pero la **línea (LLT)**
-deja de ser «retomable» y pasa a ser **el camino crítico de R1**.
+herramienta** — `(P-2-LLT)` es el mismo enunciado y sigue abierto.
+
+**★★★ Y el (LLT) no transporta; pero R1 sólo necesita una cota INFERIOR**
+(`documentos/R1_LLT_no_transporta_2026-08-17.md`). Chequeado contra los enunciados: MW90 /
+Liebenau–Wormald (`arXiv:1702.08373`), la propia Hipótesis 4.1 del paper type-based y
+Sah–Sawhney (`arXiv:2006.11369`) tienen **todos** la aleatoriedad en las **aristas**; en R1 el
+grafo está **fijo y adversarial** y lo aleatorio es el **`y`-conjunto**, así que `d(S)` es un
+funcional **cuadrático** de `1_S` con suma fija — **sin independencia ni linealidad, no hay nada
+que perturbar**. Único puente parcial: la *transference fixed-size ↔ independent* de
+Sah–Sawhney, pero es escalar y sobre `G(n,p)`.
+
+Y de esa comparación sale lo que vale más: R1 quiere `N_y ≥ c·N_y^pred`, **un solo lado**,
+mientras que las cuatro rutas muertas acotan el error de un desarrollo **asintótico** (dos
+lados). ⟹ **la pared es una propiedad de la arquitectura de Fourier, no del problema**, y
+`(P-1)+(P-2)+(P-3)` prueba **más** de lo que R1 necesita. ⚠ Con precisión: una cota inferior
+*por Fourier* choca igual; la esquiva una cota inferior **sin Fourier** — concentración
+(«muchos conjuntos con spread `≤ c√(y log y)`») más **movimientos locales**. Es decir: **la
+línea `k`-swaps**, ya abierta, a escala `ω(log m)`, cuyo criterio **`C3` es binario, está
+fijado y nadie lo corrió**. ⟹ **`C3` pasa a ser el experimento de mayor valor del proyecto.**
 
 ⚠ **Dos hallazgos de R1 que tocan a (RAM):**
 

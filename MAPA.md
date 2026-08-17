@@ -273,8 +273,11 @@ radio arreglado, el blanco es `p_eq ≈ y^{−y/2}`, superpolinomialmente chico 
 banda. **Cuatro** rutas por valor absoluto, cuatro pérdidas exponenciales en `y`: colisiones+CS
 (`y^{(y−2)/4}`), `L^{2k}` (`p_eq^{1/2k}`), **Weyl** (da `m^{−1/2}` y es PLANO en `y`; iterar
 EMPEORA — el ahorro se degrada doblemente exponencial), **peel por clases** (`c^y`, `c ≈ 0,6`
-medido). ⟹ el error **se calcula, no se acota** ⟹ es un **teorema local**, y la **línea (LLT)
-de §3 pasa a ser el camino crítico**. ⚠ No es progreso: es identificar la herramienta.
+medido). ⟹ el error **se calcula, no se acota** ⟹ es un **teorema local**.
+⚠ No es progreso: es identificar la herramienta. ⚠⚠ **Y el (LLT) NO transporta** (chequeado el
+mismo día, §3): en R1 el grafo está FIJO y lo aleatorio es el `y`-conjunto ⟹ `d(S)` cuadrático,
+sin nada que perturbar. **Lo que R1 necesita es una cota INFERIOR de un lado, y eso NO pasa por
+Fourier** ⟹ la ruta es `k`-swaps (§3), y su **C3 es el experimento de mayor valor**.
 
 **★★ Los ARCOS de (P-2) son colas gaussianas y NO son la obstrucción (17/08)** —
 `R1_p2_arcos_2026-08-17.md`. El arco de orden `w` aporta `Q(w)/Q(0) ≈ λ^w/w!` con
@@ -315,7 +318,18 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
 - **Paper type-based v2**: submitted (`7951719`); correspondencia D–M en curso
   (`correspondencia_DM_2026-08.md`). Post-anuncio: pedido suave de nota
   "independently announced" (evidencia de fechas en esa nota).
-- **★★★ Línea (LLT) — DEJA DE SER «RETOMABLE»: ES EL CAMINO CRÍTICO DE R1 (17/08).**
+- ⚠⚠ **Línea (LLT): CHEQUEADA EL MISMO DÍA — NO TRANSPORTA a R1**
+  (`R1_LLT_no_transporta_2026-08-17.md`). MW90/LW24 (`arXiv:1702.08373`), la propia `Hyp 4.1` y
+  Sah-Sawhney (`arXiv:2006.11369`) tienen la aleatoriedad en las **ARISTAS**; en R1 el grafo
+  esta **FIJO y adversarial** y lo aleatorio es el **y-conjunto** ⟹ `d(S)` es CUADRATICO en
+  `1_S` con suma fija: no hay independencia ni linealidad, y **no hay nada que perturbar**.
+  ⟹ (LLT) sigue siendo el camino critico del PAPER type-based, **no de R1**.
+  ★★ **Y R1 solo necesita una cota INFERIOR** (`N_y ≥ c·pred`, un lado), mientras las cuatro
+  rutas muertas acotan el error de un desarrollo asintotico (dos lados) ⟹ **la pared es de la
+  arquitectura de FOURIER, no del problema**. La ruta sin Fourier es concentracion +
+  movimientos locales = **`k`-swaps**, y su **C3 (binario, fijado, sin correr) pasa a ser el
+  experimento de mayor valor del proyecto**.
+- **Línea (LLT) — para el PAPER type-based (17/08).**
   `R1_p2_es_LLT_2026-08-17.md` prueba que `(P-2)` **no se puede acotar** (cuatro rutas por
   valor absoluto, todas con pérdida exponencial en `y`: colisiones `y^{(y-2)/4}`, `L^{2k}`,
   Weyl `m^{-1/2}` plano en `y`, peel por clases `c^y`; blanco `y^{-y/2}`) ⟹ el error hay que
@@ -325,6 +339,13 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
   ⚠ Chequear antes de apoyarse: esos LLT son para grafos **aleatorios**; en R1 el grafo está
   **FIJO** (y adversarial dentro de la clase) y lo aleatorio es el `y`-conjunto. No es
   automático — misma advertencia que la de Bukh-Sudakov en la nota de colisiones.
+- **★★★ k-swaps — PRIORIDAD MÁXIMA desde el 17/08, y ahora por DOS razones que convergen.**
+  A la de siempre (no está capeada) se le suma que **es la ruta sin Fourier para la cota
+  inferior que R1 necesita** (`R1_LLT_no_transporta` §4): «muchos conjuntos casi-regulares»
+  sale de concentración sola, y arreglarlos a spread `0` es exactamente intercambio a escala
+  `ω(log m)`. ⟹ **la cota inferior de R1 y la maquinaria de `k`-swaps son el mismo objeto**, y
+  **`C3` —binario, con criterio ya fijado, sin correr— es el experimento de mayor valor del
+  proyecto.** Lo de antes sigue valiendo:
 - **k-swaps**: ⚠ **RE-PRIORIZAR** (`SUBIR_la_cota_2026-08-16.md`). Es la **única línea
   viva que NO está capeada**: opera a escala `ω(log m)`, donde la dicotomía por books **no
   puede** cerrarse —`ninguna ruta Ramsey pasa de 2·log₂n`, Erdős 1947— y se re-arma sobre

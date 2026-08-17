@@ -164,9 +164,23 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
   controla el error **relativo** y nunca compara una cota absoluta contra `y^{−y/2}`.
   ⚠⚠ **No es progreso: es identificar la herramienta.** `(P-2-LLT)` es el mismo enunciado y
   sigue **Abierto**. Lo que se gana son cuatro rutas cerradas con certificado.
-  ★ **Y la línea (LLT) del `MAPA §3` deja de ser «retomable»: es el camino crítico de R1** —
-  misma pregunta. ⚠ Chequear antes de apoyarse: McKay–Wormald / Liebenau–Wormald dan LLT para
-  grafos **aleatorios**; acá el grafo está **fijo** y lo aleatorio es el `y`-conjunto.
+- **★★★ EL (LLT) NO TRANSPORTA, Y R1 SÓLO NECESITA UNA COTA INFERIOR (17/08)** —
+  `R1_LLT_no_transporta_2026-08-17.md`. Chequeado contra los enunciados: MW90/Liebenau–Wormald
+  (`arXiv:1702.08373`), la propia `Hyp 4.1` del paper y Sah–Sawhney (`arXiv:2006.11369`) **todos
+  tienen la aleatoriedad en las ARISTAS**; en R1 el grafo está **FIJO y adversarial** y lo
+  aleatorio es el **`y`-conjunto**, o sea que `d(S)` es un funcional **CUADRÁTICO** de `1_S` con
+  suma fija. **No hay independencia ni linealidad ⟹ no hay nada que perturbar**, y la ruta del
+  `Remark 4.2` (perturbar el homogéneo de MW90) no sirve para R1. Único puente parcial: la
+  *transference fixed-size ↔ independent* de Sah–Sawhney, pero es **escalar** y sobre `G(n,p)`.
+  ★★ **Y lo que vale más**: R1 quiere `N_y ≥ c·pred`, **un solo lado**, mientras que las cuatro
+  rutas muertas acotan el error de un desarrollo **asintótico** (dos lados). ⟹ **la pared es una
+  propiedad de la arquitectura de FOURIER, no del problema**, y `(P-1)+(P-2)+(P-3)` prueba MÁS
+  de lo que R1 necesita. ⚠ Con precisión: una cota inferior *por Fourier* choca igual (habría
+  que acotar los arcos menores); la esquiva una cota inferior **sin Fourier**.
+  ⟹ la ruta es **concentración + movimientos locales** (muchos conjuntos con spread
+  `≤ c√(y log y)` sale de concentración sola; arreglarlos es intercambio), o sea **la línea
+  `k`-swaps / A1–A2**, que ya opera a escala `ω(log m)` y cuyo **`C3` es binario, está fijado y
+  nadie lo corrió**. ⟹ **`C3` pasa a ser el experimento de mayor valor del proyecto.**
 - **Lo que falta es #82**: la forma débil («para todo C-Ramsey existe `y = ω(log m)` con
   `N_y ≥ 1`») **es** la conjetura. No es un lema pendiente. La arquitectura de prueba son
   tres piezas: (P-1) hecha, (P-3) cerrada en la diagonal y **reducida a (CASI-GEMELOS)** en

@@ -341,6 +341,13 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
   ⚠ Chequear antes de apoyarse: esos LLT son para grafos **aleatorios**; en R1 el grafo está
   **FIJO** (y adversarial dentro de la clase) y lo aleatorio es el `y`-conjunto. No es
   automático — misma advertencia que la de Bukh-Sudakov en la nota de colisiones.
+- **★★★ (CASI-GEMELOS) ⟸ `B_spec`, EN DOS LÍNEAS (17/08)**: con `G = MMᵀ/m` la Gram de las
+  filas `±1`, `#{|ρ|≥θ} ≤ (tr(G²)−m)/θ²` y `tr(G²) ≤ σ_max(M)²` (porque `‖M‖_F² = m²`), luego
+  **basta `σ_max = O(√(m polylog))` = `B_spec`**. Verificado en cinco hosts; para `gnp` la cota da
+  `7,1m`, **debajo** de `m log₂m`. ⚠ Pide densidad `≈½` espectral (`densa` con `p=¾` la vacía:
+  `σ_max² ≈ m²(1−2p)²`, medido a `1 %`) ⟹ es lo que `(F-recentrado)`/`(H2)` ya entregan.
+  ⟹ **`(P-3)` cuantitativo condicional a `B_spec`; `(P-2)` es la única abierta.**
+  ⟹ `documentos/R1_casigemelos_de_Bspec_2026-08-17.md`
 - **★★★ LA FAMILIA ÚNICA, ESCRITA (17/08)**: `Σ_v (−1)^{⊕_{i∈W}A_{iv}} = m − 2·wt(⊕_{i∈W}r_i)`
   ⟹ todo lo abierto de R1 es la **distribución de pesos del código `F₂` de las filas**, con
   `j=1` = Lema 2 (PROBADO), `j=2` = (CASI-GEMELOS), `j≥3` = el hueco. **Lema (paridad inducida)**:

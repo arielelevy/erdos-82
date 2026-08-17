@@ -258,6 +258,25 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
   ⚠ **La lección, y es la tercera corrección del día en este hilo**: medí un conteo y lo comparé
   contra un presupuesto expresado en el conteo, cuando el presupuesto verdadero estaba en otra
   normalización. **El error no fue la medición sino el OBJETO.**
+- **★★★ (CASI-GEMELOS) SE SIGUE DE `B_spec`, EN DOS LÍNEAS (17/08)** — `R1_casigemelos_de_Bspec_2026-08-17.md`. Con `M = J−2A`
+  la matriz `±1`, `G = MMᵀ/m` su Gram (`G_{uu'} = ρ = 1−2d/m`) y `θ = 1−2/log₂m`:
+  ```
+  (1) #{|ρ| ≥ θ} ≤ (tr(G²) − m)/θ²                    Markov sobre ρ²
+  (2) tr(G²) = (Σσ_i⁴)/m² ≤ σ_max²·‖M‖_F²/m² = σ_max²   (‖M‖_F² = m² por ser ±1)
+  ⟹ #{casi-gemelos} ≤ σ_max(M)²/θ²  ⟹  basta σ_max = O(√(m·polylog)) = B_spec
+  ```
+  **Verificado en cinco hosts** (`m=192`): (2) vale en los cinco, y para `gnp` la cota da
+  **`7,1·m`, POR DEBAJO de `m·log₂m = 1456`** ⟹ no sólo correcta, **fina**. `explotado` da
+  `#casigem = m` exacto; `umbral` (fuera de la clase) `48m`, y la cota los admite.
+  ⚠ **Lo que la cadena pide es densidad `≈½` espectral, o sea `B_spec` sobre la RE-CENTRADA**:
+  con densidad `p`, `σ_max² ≈ m²(1−2p)²` y la cota se vacía (medido: `densa` con `p=¾` da `9101`
+  contra `m²(1−2p)² = 9216`, `1 %`). ⚠ Y `aks` **no** lo rompe: su perfil es simétrico alrededor
+  de `½`, `σ_max² = 6,2m`. ⟹ es exactamente lo que `(F-recentrado)` y `(H2)` ya entregan.
+  ⚠ La cadena es **suficiente, no necesaria**; y `σ_max` es numérico (iteración de potencia).
+  ⟹ **`(P-3)` cuantitativo queda condicional a `B_spec`, y `(P-2)` es la ÚNICA pieza abierta.**
+  ⚠ El **Lema 7** no lo contradice (acá `λ` acota un **segundo momento**, blanco mucho más débil
+  que el conteo, y esa refutación vive fuera de la ventana) — pero la lección vale: `λ` no es
+  llave universal, cada uso se justifica aparte.
 - **Lo que falta es #82**: la forma débil («para todo C-Ramsey existe `y = ω(log m)` con
   `N_y ≥ 1`») **es** la conjetura. No es un lema pendiente. La arquitectura de prueba son
   tres piezas: (P-1) hecha, (P-3) cerrada en la diagonal y **reducida a (CASI-GEMELOS)** en

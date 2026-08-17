@@ -66,8 +66,13 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
   El central: **`N(u) ⊆ N(v) ⟹ u ≁ v`**, luego toda cadena de anidación es un
   independiente ⟹ *la degeneración que rompe el conteo y el `hom` grande que la hipótesis
   excluye son el mismo objeto.*
+- **★ Lemas 9 y 10 (17/08)**: degeneración mod 2 a nivel `y` ⟹ `A_{uv} = x_u ⊕ x_v ⊕ k`
+  ⟹ **`hom ≥ ⌈m/2⌉`**. Verificado exhaustivo. **Degenerar cuesta medio grafo**, y con eso
+  (P-3) cierra en la diagonal. Índice de la línea: `documentos/R1_INDICE_2026-08-17.md`.
 - **Lo que falta es #82**: la forma débil («para todo C-Ramsey existe `y = ω(log m)` con
-  `N_y ≥ 1`») **es** la conjetura. No es un lema pendiente.
+  `N_y ≥ 1`») **es** la conjetura. No es un lema pendiente. La arquitectura de prueba son
+  tres piezas: (P-1) hecha, (P-3) cerrada en la diagonal, **(P-2) abierta y concentra toda
+  la dificultad**.
 
 ⚠⚠ **DOS COSAS QUE TOCAN A (RAM)** (la 1 ya chequeada y cerrada; la 2 es accionable)
 

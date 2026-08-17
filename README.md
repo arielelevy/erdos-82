@@ -68,6 +68,23 @@ Luego toda cadena de anidación **es un conjunto independiente** — verificado 
 el grafo umbral la cadena mide `512` y `α` mide `512`, el mismo objeto. ⟹ *la degeneración
 que rompería el conteo y el `hom` grande que la hipótesis excluye **son la misma cosa**.*
 
+**Y el 17/08 eso pasó de intuición a teorema** (Lemas 9 y 10): si todos los `y`-conjuntos
+tienen el mismo número de aristas **mod 2** —que es exactamente el dual espurio medido en
+`¼𝟙`— entonces `A_{uv} = x_u ⊕ x_v ⊕ k`, o sea **dos cliques o bipartito completo**, y por
+lo tanto **`hom ≥ ⌈m/2⌉`**. Vale para todo `y ≥ 3` y está verificado exhaustivamente.
+⟹ **degenerar cuesta la mitad del grafo**, y con eso la pieza (P-3) de la prueba **cierra
+en la diagonal**.
+
+**Las dos monedas, medidas:** hundir el **conteo** cuesta `hom` (ley de intercambio, 9/9
+con `hom` certificado); bajar **`F`** cuesta **spread de grados** (`F` 10→8 y lo único que
+se mueve es el spread 9→12). Son monedas distintas, y la segunda explica por qué todas las
+construcciones extremales conocidas son perfiles heterogéneos.
+
+**El estado de la prueba**: la arquitectura es completa y son tres piezas —(P-1) término
+principal **hecha**, (P-3) duales espurios **cerrada en la diagonal**, (P-2) el error
+genérico **abierta**— ⚠ pero **la tercera concentra toda la dificultad**: pide cancelación
+de raíz cuadrada uniforme en `θ` para grafos C-Ramsey.
+
 ⚠ **Dos hallazgos de R1 que tocan a (RAM)** y hay que verificar contra el manuscrito:
 
 1. **`λ` (= `B_spec`) no controla el conteo a una escala fija.** Refutado con certificado:

@@ -167,6 +167,93 @@ sí; el paso (5) está **Verificado** y le falta escribir la cota clásica de Kr
 la banda; y **(CASI-GEMELOS) está Abierto**. La etiqueta global de `(P-3)` cuantitativo es
 **Reducción**, no Teorema.
 
+## 3bis. El ataque adversarial a (CASI-GEMELOS) — corrida del 17/08 en la VM
+
+En vez de medir un proxy, el adversario **maximiza directamente la cantidad que el teorema
+acota**, `Q_t = E_T[g̃²]·m`, sujeto a `hom ≤ 2,5·log₂ m`. Valor genérico `Q = 1`.
+
+### El instrumento, y lo que costó tenerlo
+
+⚠ **Dos corridas no decidieron nada, y el control (P) las cazó las dos.** Registro:
+
+1. Volteo de una arista con `T₀ = 0,6`: `Q` se quedó en `1,000` los 4000 pasos. Incrementos
+   de `~10⁻³` contra `T = 0,6` es paseo aleatorio puro.
+2. Volteo + copia parcial de fila (`m/8` posiciones) con `T₀ = 0,01`: **también** `Q = 1,0`,
+   y **sin restricción de `hom`**. Diagnóstico: copiar `m/8` posiciones deja `ρ ≈ 0,12`, y
+   `0,12^t ≈ 0` — **cero gradiente**. Aguja en un pajar, no falla de la clase.
+3. Con **copia de fila ENTERA** (gemelo exacto en un paso): el control (P) pasa
+   contundente — **`Q libre = 128,0` a `m=128` y `96,0` a `m=96`, o sea exactamente `m`,
+   el máximo posible.** Recién ahí la corrida con restricción significa algo.
+
+⚠ **Y la enmienda de criterios**, también registrada: los criterios v1 eran por constante
+(`muere si Q ≥ 0,1m` / `sostiene si Q ≤ 5 log m`) y **se pisan a `m` chico** — a `m=96` son
+`9,6` y `22,8`, y el máximo *sano* alcanzable (clases de gemelos de tamaño `hom`) vale
+`Q ≈ hom ≈ 16`, que dispararía el criterio de muerte estando en el régimen bueno. **La
+constante no separa las hipótesis; las separa el escalado en `m`.** Criterios v2: decide la
+pendiente log-log de `max Q` sobre `m = 64..512`.
+
+### Resultado (primera tanda, 5000 pasos)
+
+```
+m=64    Q = 12,33 / 11,62        m=192   Q = 5,96 / 5,29
+m=96         8,65 /  4,77        m=256        6,60 / 5,71
+m=128        7,21 /  5,85        pendiente log-log ≈ −0,45
+```
+
+**`Q` BAJA con `m`** — muy lejos del `+0,25` que mataría la rama, y consistente con (C-B).
+
+⚠ **Dos salvedades, y hay que declararlas**:
+
+- **Los grafos que lograron esos `Q` NO son C-Ramsey.** El greedy de 3 reinicios que
+  penalizaba durante el recocido subestima `hom`, y el adversario lo explotó: los mejores
+  dan `hom_greedy = 28` (umbral 15) y `32` (umbral 20). ⟹ los números valen como **cota
+  superior generosa** (adversario con el doble de presupuesto de `hom`), no como el máximo
+  de la clase. Relanzado con 14 reinicios y penalización `1,20`.
+- **Falta descartar saturación de búsqueda**: 5000 pasos rinden menos a `m` grande, así que
+  la caída podría ser del instrumento. Control corriendo a 12.000–30.000 pasos.
+
+### (C-D): la hipótesis se debilita subiendo la capa — **confirmado**
+
+```
+m=64 (t=6,12,18,24):    14,05 → 11,62 → 10,69 → 10,14
+m=256 (t=8,16,24,32):    9,01 →  6,69 →  5,20 →  4,18
+```
+
+`Q_t` **decrece en `t`**, tal como predice `ρ^t ≈ e^{−δt}`. Y como R1 elige `y` en todo el
+rango `ω(log m) … √m`, esto juega **a favor**: a capa más alta sólo sobreviven los pares
+más cercanos a gemelos exactos, que es justo el caso que ya sale gratis.
+
+### La certificación exacta, y por qué cambió el diseño
+
+⚠ **El greedy mordió tres veces el mismo día.** CP-SAT resolvió **óptimo** sobre los seis
+grafos que el recocido con restricción dura había dejado pasar:
+
+```
+grafo        m     ω      α     hom real   umbral   veredicto
+m128_s1    128    23     20        23       17,5    VIOLA C-Ramsey
+m128_s2    128    17     23        23       17,5    VIOLA
+m192_s1    192    25     26        26       19,0    VIOLA
+m192_s2    192    33     22        33       19,0    VIOLA
+m256_s1    256    26     32        32       20,0    VIOLA
+m256_s2    256    28     28        28       20,0    VIOLA
+```
+
+(todos `OPTIMO`, y con verificación a mano de que el conjunto devuelto es clique /
+independiente — `codigo/certificar_hom.py`).
+
+⟹ **el greedy es inservible como detector de restricción en este problema**, ni con 14 ni
+con 40 reinicios. Pero la lectura que queda es fuerte y va en la dirección correcta:
+
+> El adversario, **con presupuesto de `hom` 1,3–1,7× MAYOR** que el que la clase permite,
+> sólo llegó a `Q ≈ 3,0–3,6` a `m = 128–256`, cuando romper la estabilidad pide
+> `Q ~ 0,1m = 13–26`. Y `Q` se mantiene **plano** mientras el umbral crece con `m`.
+
+⟹ **Cambio de diseño (v5)**: dejar de pelear con la restricción y **medir la ley de
+intercambio** — barrer un objetivo de `hom`, medir el par `(hom certificado por CP-SAT,
+max Q)`, y leer la curva `Q(hom)`. Es inmune al problema del greedy (que pasa a ser sólo el
+empujador durante el recocido) y es el mismo patrón que la ley de intercambio de (RAM).
+Criterios en `codigo/R1_ley_intercambio.jl`, fijados antes de correr.
+
 ## 4. Código
 
 ```

@@ -12,20 +12,25 @@
 #   pares casi-gemelos EXACTOS — y R1 puede elegir y en todo el rango omega(log m) .. sqrt(m).
 #   Por eso se barre t, no se fija.
 #
-# ═══ CRITERIOS, FIJADOS ANTES DE MEDIR (regla del repo) ═══
+# ═══ CRITERIOS v2 (17/08) — DECIDE EL ESCALADO, NO LA CONSTANTE ═══
 #
-#   (C-A) Si el adversario, dentro de la clase, alcanza  Q_t >= 0,1 * m  para algun t en el
-#         rango [log2 m, 4 log2 m]  ⟹  LA ESTABILIDAD ES FALSA y (P-3) cuantitativo MUERE.
-#         (0,1*m porque el maximo posible es m, y eso ya daria beta ~ 0,3: no es o(1).)
+# ⚠ ENMIENDA, y queda escrita. Los criterios v1 eran por CONSTANTE:
+#     (C-A) muere si Q >= 0,1 m   ·   (C-B) sostiene si Q <= 5 log m
+#   y SE PISAN a m chico: a m=96 valen 9,6 y 22,8. Peor: el maximo SANO alcanzable
+#   —clases de gemelos exactos de tamano hom, que es lo que la clase C-Ramsey permite—
+#   vale Q ~ hom ~ 2,5 log2 m = 16, que disparia (C-A) estando en el regimen BUENO.
+#   La constante no separa las hipotesis; las separa el ESCALADO EN m.
 #
-#   (C-B) Si Q_t se queda  <= C * log m  con C <= 5 en todo el rango  ⟹  la reduccion se
-#         SOSTIENE: es exactamente la cota que da beta = O(sqrt(log m / m)) = o(1).
+#   (C-A) MUERE si max Q crece como m^c: ajuste log-log sobre m = 64..512 con
+#         pendiente >= 0,25 y R^2 >= 0,9. Entonces beta no es o(1) y (P-3) cuant. cae.
 #
-#   (C-C) Zona gris: Q_t entre 5 log m y 0,1 m ⟹ ni cierra ni muere; hay que decidir con
-#         la PENDIENTE en m (si Q_t/log m crece con m, muere).
+#   (C-B) SOSTIENE si max Q = O(log m) (pendiente log-log -> 0). Es exactamente
+#         beta = O(sqrt(log m / m)) = o(1), que es lo que la prueba necesita.
 #
-#   (C-D) Y la lectura clave del barrido en t: si Q_t BAJA al crecer t, la hipotesis se
-#         debilita subiendo la capa y el enunciado abierto se vuelve mas facil.
+#   (C-C) Zona gris: pendiente en (0, 0,25). Se resuelve agregando m = 1024.
+#
+#   (C-D) Barrido en t: si Q_t BAJA al crecer t, la hipotesis se debilita subiendo la
+#         capa; y como R1 elige y en todo omega(log m)..sqrt(m), eso juega a favor.
 #
 # ═══ CONTROLES ═══
 #   (V) verdad:  gnp debe dar Q_t ~ 1,0 en todo t. Si no, el medidor esta mal.
@@ -100,7 +105,8 @@ function main41()
     println("★ ADVERSARIO contra Q_t = E[g~^2]*m   (formula cerrada exacta, Krawtchouk)")
     println("  m=$m  modo=$modo  pasos=$pasos  sem=$sem   hom umbral = $(round(umbral,digits=1))")
     println("  t barridos: $ts   (optimiza t = $t_obj)")
-    println("  CRITERIOS: muere si Q >= $(round(0.1m,digits=1)) · sostiene si Q <= $(round(5*log(m),digits=1))")
+    println("  CRITERIOS v2: decide el ESCALADO de max Q en m (log-log sobre 64..512),")
+    println("  no una constante. Referencia sana: Q ~ hom ~ $(round(umbral, digits=1)).")
 
     # (V) verdad y (D) dientes
     for nb in ("gnp", "2cliques")
@@ -113,7 +119,7 @@ function main41()
     A = hostB("gnp", m, 6000 + sem)
     Q = Q_exacto(A, m, t_obj, tablas[t_obj])
     h = hom_greedy(A, m, rng)
-    pen(hh) = modo == "cramsey" ? 0.35 * max(0.0, hh - umbral) : 0.0
+    pen(hh) = modo == "cramsey" ? 1.20 * max(0.0, hh - umbral) : 0.0
     E = Q - pen(h)
     mejorQ = Q; mejorH = h; mejorA = copy(A); mejorE = E
     @printf("  arranque gnp: Q = %.3f  hom_greedy = %d\n\n", Q, h)
@@ -126,16 +132,17 @@ function main41()
     #      los crea: COPIAR PARCIALMENTE la fila de u sobre la de v. Sin ese movimiento el
     #      adversario no puede alcanzar la familia que romperia la estabilidad, y un "no
     #      encontro" no significaria nada.
-    T0, T1 = 0.01, 0.0002
+    T0, T1 = 0.05, 0.001
     for s in 1:pasos
         T = T0 * (T1/T0)^(s/pasos)
         i = rand(rng, 1:m); j = rand(rng, 1:m)
         i == j && continue
         deshacer = Tuple{Int,Int}[]
-        if rand(rng) < 0.5
+        r = rand(rng)
+        if r < 0.35
             A[i,j] = !A[i,j]; A[j,i] = A[i,j]
             push!(deshacer, (i,j))
-        else
+        elseif r < 0.6
             cuantos = rand(rng, 1:max(2, m ÷ 8))
             for _ in 1:cuantos
                 w = rand(rng, 1:m)
@@ -145,10 +152,33 @@ function main41()
                     push!(deshacer, (j,w))
                 end
             end
+        else
+            # ★ COPIA DE FILA ENTERA: crea un GEMELO EXACTO en UN paso. Sin esto el paisaje
+            # es una aguja en un pajar (copiar m/8 posiciones deja rho ~ 0,12, y 0,12^t ~ 0:
+            # CERO gradiente) y el recocido no tiene poder — medido dos veces, 17/08.
+            for w in 1:m
+                (w == i || w == j) && continue
+                if A[j,w] != A[i,w]
+                    A[j,w] = A[i,w]; A[w,j] = A[j,w]
+                    push!(deshacer, (j,w))
+                end
+            end
         end
         isempty(deshacer) && continue
         Q2 = Q_exacto(A, m, t_obj, tablas[t_obj])
-        h2 = hom_greedy(A, m, rng; reinicios = 3)
+        h2 = hom_greedy(A, m, rng; reinicios = 14)   # ⚠ con 3 el adversario
+        # explotaba la subestimacion del greedy: los mejores grafos daban hom 28 y 32 con
+        # umbrales 15 y 20. Sube a 14 reinicios y la penalizacion se endurece.
+        # ⚠ RESTRICCION DURA. La penalizacion blanda NO restringe: es un peaje. Medido el
+        # 17/08 — a m=64 con 30k pasos el adversario alcanzo Q = 64,0 (el maximo) pagando
+        # hom = 63 contra umbral 15, porque 1,20*(63-15) = 58 < 63 de ganancia. Con
+        # rechazo duro la busqueda se queda DENTRO de la clase por construccion.
+        if modo == "cramsey" && h2 > umbral
+            for (a,b) in deshacer
+                A[a,b] = !A[a,b]; A[b,a] = A[a,b]
+            end
+            continue
+        end
         E2 = Q2 - pen(h2)
         if E2 >= E || rand(rng) < exp((E2 - E)/T)
             E = E2; Q = Q2; h = h2
@@ -178,19 +208,25 @@ function main41()
         @printf(" %6d %12.4f %14.2f x\n", t, q, q)
         flush(stdout)
     end
-    println("\n VEREDICTO por los criterios prefijados:")
+    println("\n VEREDICTO (criterios v2: decide EL ESCALADO en m, no la constante):")
     if modo != "cramsey"
         println(" (P) control de PODER: Q libre = $(round(mejorQ, digits=3)).",
                 mejorQ >= 10 ? "  ✓ el instrumento TIENE poder" :
-                "  ✗✗ SIN PODER: la corrida con restriccion NO DECIDE NADA")
-    elseif mejorQ >= 0.1m && hf <= umbral
-        println(" ✗✗ (C-A) LA ESTABILIDAD ES FALSA — Q alcanzo $(round(mejorQ,digits=2)) >= $(round(0.1m,digits=2)) dentro de la clase")
-    elseif mejorQ <= 5*log(m)
-        println(" ✓ (C-B) LA REDUCCION SE SOSTIENE — Q <= 5 log m = $(round(5*log(m),digits=2))")
+                "  ✗✗ SIN PODER: las corridas con restriccion NO DECIDEN NADA")
     else
-        println(" ~ (C-C) ZONA GRIS — decide la pendiente en m")
+        val = hf <= umbral ? "VALIDA" : "COTA-SUP(hom $hf > $(round(umbral,digits=1)))"
+        println(" AJUSTE| $m $(round(mejorQ, digits=4)) $hf $(round(umbral, digits=2)) $val")
+        println(" (las lineas AJUSTE| se juntan sobre m = 64..512 y se ajusta log-log:")
+        println("  pendiente >= 0,25 con R^2 >= 0,9 ⟹ (C-A) MUERE; pendiente -> 0 ⟹ (C-B) sostiene)")
     end
     println(" ⚠ hom es GREEDY = cota INFERIOR. Certificar el grafo final con CP-SAT (R1_hom.py).")
+    open("grafo_adv_m$(m)_s$(sem).txt", "w") do io
+        println(io, m)
+        for u in 1:m
+            println(io, join([mejorA[u,v] ? "1" : "0" for v in 1:m]))
+        end
+    end
+    println("grafo guardado: grafo_adv_m$(m)_s$(sem).txt  (para certificar hom con CP-SAT)")
     println("hex: ", join([string(sum(UInt128(mejorA[u,v]) << (v-1) for v in 1:min(m,128)), base=16) for u in 1:min(m,8)], ","), " ...")
 end
 

@@ -73,6 +73,16 @@ fluctuación `√y`). Esa banda tiene `m/√y` vértices y `C(m/√y, y) = e^{y�
 > uniformes, `(P-1)` es **falsa para los hosts extremales conocidos**, que son exactamente los
 > perfiles heterogéneos. Es una lectura de derivación, no cómputo.
 
+> ⚠⚠ **CORRIDO EL MISMO DÍA, Y ESTA SECCIÓN ESTÁ MAL — `R1_p1_auditoria_2026-08-17.md`.**
+> `(P-1)` **sobrevive**: el costo de la heterogeneidad medido es `e^{−Θ(y)}` —un factor constante
+> por vértice— **no `e^{−Θ(y²)}`**. Mi predicción falló por `2,91× · 6,86× · 17,77×` (criterio
+> `(A-2)`, declarado). La razón: `E_S[e^{−c·var_S(p)}] ≫ e^{−c·E[var_S]}` por Jensen ⟹ **el primer
+> momento se AUTO-SELECCIONA sobre los `S` atípicamente homogéneos**, y yo evalué el exponente en
+> un `S` típico, que es justo lo que el promedio no hace. Medido: la banda compra apenas
+> `1,04–1,33×`, no el `≥5×` que el criterio pedía ⟹ **la banda no hace falta**. Y el ancho que
+> escribí acá (`1/√y`) está mal por `√y`: el correcto es `1/y`. Control cruzado que sí valida el
+> modelo: la predicción **para la banda** acierta a `1,02–1,24×`.
+
 ## 4. ⛔ El PIGEONHOLE de perfiles no llega — **Probado que no**
 
 Idea: los perfiles de grados con spread `≤ s` son `≤ y·C(y+s−1,s) = poly(y)` para `s` fijo, y los

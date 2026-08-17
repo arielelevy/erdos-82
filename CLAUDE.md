@@ -729,13 +729,28 @@ paper/arxiv/             ← paquete de envío + checklist
   ⚠ A `y ≫ log n` un grafo **específico** no puede aparecer (`C(n,y) ≪ 2^{C(y,2)}`), así que el
   enunciado tiene que ser existencial sobre la familia desde el arranque — eso lo hace no trivial.
   **Única ruta del barrido sin capear ni amurallar; sin instrumento.**
-  ⚠⚠ **AUDITORÍA PENDIENTE DE (P-1), que dice HECHA**: con `p_u` variable el grado inducido es
-  `≈Bin(y−1,p_u)` y pedir todos `= r` cuesta `e^{−2y²var(p)}` ⟹ el primer momento **muere en
-  `y = Θ(log m)`** si `var(p) = Θ(1)`, y **`aks` (que es `C`-Ramsey) tiene `var(p) = 1/48`**.
-  Se arregla tomando `S` en una **banda de `p` de ancho `1/√y`** (cuesta `y·ln√y`, nada contra
-  `y·ln m`). ⟹ **hay que verificar que el primer momento de `(P-1)` se toma dentro de la banda**;
-  si es sobre `y`-conjuntos uniformes, `(P-1)` es **falsa para los hosts extremales conocidos**.
-  Es lectura de derivación, no cómputo.
+  ✅ **AUDITORÍA DE (P-1) CORRIDA EL MISMO DÍA: SOBREVIVE, y mi predicción era falsa** —
+  `R1_p1_auditoria_2026-08-17.md`. Yo predije que con `p_u` variable pedir todos los grados `= r`
+  cuesta `e^{−Θ(y²)var(p)}` ⟹ muerte en `y = Θ(log m)`. **Medido: el costo es `e^{−Θ(y)}`** —un
+  factor **constante por vértice**, gratis contra `e^{y·ln(m/y)}`— y mi predicción falló por
+  `2,91× · 6,86× · 17,77×` (criterio `(A-2)`, declarado antes). `aks` va `0,834 → 0,666` de `y=6` a
+  `y=8`, o sea `0,894` por unidad de `y`; el modelo `y²` predecía `0,58`.
+  ★ **La razón, y es una lección**: `E_S[e^{−c·var_S(p)}] ≫ e^{−c·E[var_S]}` (Jensen) ⟹ **el primer
+  momento se AUTO-SELECCIONA sobre los `S` atípicamente homogéneos**, y yo evalué el exponente en un
+  `S` **típico**, que es exactamente lo que un promedio no hace. ⟹ **la banda no hace falta**: medido,
+  compra `1,04–1,33×`, no el `≥5×` del criterio `(A-3)`. Control cruzado que valida el modelo: la
+  predicción **para la banda** acierta a `1,02–1,24×`, o sea que el gaussiano exchangeable es correcto
+  **condicionado a homogeneidad**. ⚠ Aritmética que también corregí: el ancho de banda es `1/y`, no
+  `1/√y` (el costo se acumula sobre los `y` vértices). ⚠ Sigue siendo **Medido** (`y ≤ 8`, `m = 64`);
+  el enunciado limpio —«para todo perfil con `p₀ ≤ p ≤ 1−p₀` el término principal pierde a lo sumo
+  `e^{−C(p₀)y}`»— hay que derivarlo (Laplace, no una idea nueva).
+  ★ **Y el certificado de entierro de P–R es ESPECÍFICO DE CLIQUES**: dice «universal en `c₂log n`
+  incluye `K_N` ⟹ `hom ≥ c₂log n` ⟹ `c₂ ≤ c₁`», y el objetivo relajado (**algún** grafo regular)
+  **no** incluye `K_N` ⟹ entierra **P–R como caja negra** y **no toca la maquinaria con objetivo
+  relajado**. Segunda razón, independiente: por conteo de información la universalidad pide `y²/2`
+  bits contra un presupuesto `y·log(n/y)` ⟹ `y = Θ(log n)`, **tight**; la regularidad pide
+  `(y/2)log y` ⟹ no ata hasta `y ≈ n^{2/3}`. **El cap de P–R es el contenido de información de su
+  propio enunciado, y #82 está exponencialmente por debajo.**
   ⛔ El **palomar de perfiles** mejora `(A)` (los perfiles con spread `≤ s` son `poly(y)`) pero
   **no alcanza el perfil constante**: los típicos son `e^{Θ(√y log y)}` y el constante vale
   `e^{−(y/2)log y}` ⟹ exponencialmente por debajo. ○ `y` es libre (`√m` valores, sólo se usó la

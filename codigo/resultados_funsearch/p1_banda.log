@@ -1,0 +1,20 @@
+m=64   banda de ancho w = 1/y   (A-4) poder = 50 aciertos
+     host   y   var(p)   tasa_full   hits  tasa_banda   hits  pred full pred banda
+      gnp   6  0.00000   5.387e-03   5387   5.137e-03   5137     1.0000     1.0000   (|banda|=64, 9s)
+      aks   6  0.02083   4.494e-03   4494   5.773e-03   5773     0.2866     0.8629   (|banda|=22, 9s)
+ hetero09   6  0.05332   3.904e-03   3904   4.044e-03   4044     0.0408     0.8587   (|banda|=14, 9s)
+      gnp   8  0.00000   1.735e-04    347   1.860e-04    372     1.0000     1.0000   (|banda|=64, 18s)
+      aks   8  0.02083   1.155e-04   1386   1.534e-04   1841     0.0970     0.8648   (|banda|=16, 105s)
+ hetero09   8  --- NO SE CORRE (A-4): tasa ~2,6e-7, harian falta 2e8
+
+(A-1) control: gnp contra el p_eq del CLT
+      y=6: medido 5.387e-03  CLT 3.784e-03  razon 1.424
+      y=8: medido 1.735e-04  CLT 1.271e-04  razon 1.365
+
+(A-2)/(A-3) razones contra gnp, y contra la prediccion
+     host   y  full/gnp     pred      x |  banda/gnp     pred      x | banda/full
+      aks   6    0.8342   0.2866   2.91 |     1.0717   0.8629   1.24 |       1.28
+ hetero09   6    0.7247   0.0408  17.77 |     0.7507   0.8587   0.87 |       1.04
+      aks   8    0.6657   0.0970   6.86 |     0.8842   0.8648   1.02 |       1.33
+
+listo -> /home/azureuser/p1_banda.json

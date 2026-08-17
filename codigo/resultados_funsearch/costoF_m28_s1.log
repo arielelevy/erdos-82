@@ -4,3 +4,9 @@ control: F >= hom SIEMPRE (cliques e independientes son regulares)
      paso     F    hom lam/ref   spread    tau    dens
         0    12      6   1.059       13      1   0.503   (arranque gnp)
        84    11      6   0.964        8      1   0.508
+      680    10      6   0.820       13      1   0.423
+
+FIN  F minimo = 10   hom = 6   lam/ref = 0.820   spread = 13   tau = 1   dens = 0.423
+control F >= hom: OK
+
+hex del minimizador: 67eb4062d46b8cb2d980001056a00001cc096842950e2d21360078f7181c43ff6113e5634b4bdc69a95bb0230379f3

@@ -6,3 +6,8 @@ control: F >= hom SIEMPRE (cliques e independientes son regulares)
         1    10      5   0.866        9      1   0.431
       201     9      6   0.822       10      1   0.493
       726     8      6   0.949       12      1   0.486
+
+FIN  F minimo = 8   hom = 6   lam/ref = 0.949   spread = 12   tau = 1   dens = 0.486
+control F >= hom: OK
+
+hex del minimizador: 75c9601b191dfc8067b657a38d280f15e6bd8c8ca47db1b74ceff248126059e885519

@@ -698,3 +698,45 @@ codigo/                  ← solver, pipeline, experimentos
 codigo/resultados_funsearch/  ← datos (JSON + logs)
 paper/arxiv/             ← paquete de envío + checklist
 ```
+
+- **★★ CASI-GEMELOS RE-DERIVADO CON DOBLE CENTRADO (17/08)** — `R1_casigem_doble_2026-08-17.md`.
+  `P M P = −2·P A P` (con `P = I − J/m`; `J` se anula por los dos lados) ⟹ **el doble centrado de
+  `M` es, salvo el `−2`, el de la adyacencia**, y ahí `tr(X⁴)` tiene el sentido que la nota le
+  daba: **la fórmula de `R1_lema_casigemelos` era la del doble centrado y su identidad (ii) la del
+  centrado por filas** — eso era la inconsistencia, y es lo que «empalmar con F.4» quería decir.
+  **Identidad nueva, verificada con error exactamente `0`** (7 hosts × 3 tamaños; con `m` potencia
+  de 2 la aritmética es exacta): con `D_u = Σ_{w∈N(u)}(deg_w−d̄)`, `V = Var(deg)`, `a = c − c̄`,
+  `ρ̂ = 4(X²)_{uv}/m = (4/m)[codeg − deg_u deg_v/m − (D_u+D_v)/m + V/m] = ρ̃ + (2/m)[(Xa)_u+(Xa)_v] − ‖a‖²/m`.
+  ★ **Y los términos nuevos los controla `B_spec` misma** (`Aa = Xa − (2V/m)𝟙`, luego
+  `|(Xa)_u| ≤ λ‖a‖` con `‖a‖ = 2√(V/m)`) ⟹ `η̂ ≥ 1 − 2δ − max c² − 8λ√V/m^{3/2} − 4V/m²`.
+  Cadena: `#{d ≤ δm} ≤ (16/(m²η̂²))tr(X⁴) ≤ 16λ²d̄/(mη̂²) = O(m)`; **verificada en 21/21**, con
+  `σ_max(PMP) = 2σ_max(PAP)` a error `0` y `λ²_M/m` coincidiendo con la auditoría (`aks`:
+  `3,958·3,859·3,902`). Dientes ✓ (`umbral` `448→965`, `2cliques` `255→1023`, crecen como `m`);
+  `explotado` admitido y plano (`3,1m` con `m` casi-gemelos reales).
+  ⚠ **Sin poder para la versión fina**: `#cerca = 0` en los cuatro hosts EN CLASE ⟹ el `η̂` exacto
+  no se puede medir ahí. ⚠ La cota de `η̂` pierde `0,571` en `aks` (Cauchy–Schwarz sobre `(Xa)_u`);
+  es **constante**, no creciente, así que la cadena vale con `≈8m` asintótico.
+- **★★ BARRIDO DE RUTAS NUEVAS PARA (P-2) (17/08)** — `R1_p2_rutas_nuevas_2026-08-17.md`.
+  ⛔ **El MÉTODO POLINOMIAL (AFK / Chevalley–Warning) está ENTERRADO CON CERTIFICADO**: CW pide
+  `(p−1)·#restricciones < #variables`; en la versión **aristas** hay `m·d̄/2` variables contra `m`
+  restricciones ⟹ `d̄ > 2(p−1)`, **que ES el umbral de AFK** (control reproducido para
+  `p=2,3,5,7,11`); en la versión **inducida** (#82) hay **exactamente una variable por
+  restricción** ⟹ `p < 2`, imposible. **Falla por conteo, no por destreza. No reabrir**, y
+  cualquier reformulación que no gane variables cae por la misma cuenta.
+  ★★ **LA GRIETA — Prömel–Rödl al revés**: P–R (enterrado) da **todos** los grafos de `c·log n`;
+  #82 pide **UNO regular**, y la familia objetivo tiene `2^{C(y,2)}·y^{−y/2}` miembros ⟹ el
+  debilitamiento es **exponencial en `y²`** y nadie chequeó qué da la maquinaria de P–R bajo él.
+  ⚠ A `y ≫ log n` un grafo **específico** no puede aparecer (`C(n,y) ≪ 2^{C(y,2)}`), así que el
+  enunciado tiene que ser existencial sobre la familia desde el arranque — eso lo hace no trivial.
+  **Única ruta del barrido sin capear ni amurallar; sin instrumento.**
+  ⚠⚠ **AUDITORÍA PENDIENTE DE (P-1), que dice HECHA**: con `p_u` variable el grado inducido es
+  `≈Bin(y−1,p_u)` y pedir todos `= r` cuesta `e^{−2y²var(p)}` ⟹ el primer momento **muere en
+  `y = Θ(log m)`** si `var(p) = Θ(1)`, y **`aks` (que es `C`-Ramsey) tiene `var(p) = 1/48`**.
+  Se arregla tomando `S` en una **banda de `p` de ancho `1/√y`** (cuesta `y·ln√y`, nada contra
+  `y·ln m`). ⟹ **hay que verificar que el primer momento de `(P-1)` se toma dentro de la banda**;
+  si es sobre `y`-conjuntos uniformes, `(P-1)` es **falsa para los hosts extremales conocidos**.
+  Es lectura de derivación, no cómputo.
+  ⛔ El **palomar de perfiles** mejora `(A)` (los perfiles con spread `≤ s` son `poly(y)`) pero
+  **no alcanza el perfil constante**: los típicos son `e^{Θ(√y log y)}` y el constante vale
+  `e^{−(y/2)log y}` ⟹ exponencialmente por debajo. ○ `y` es libre (`√m` valores, sólo se usó la
+  paridad); techo bajo (Dirichlet alinea `O(1)` clases, no `m`).

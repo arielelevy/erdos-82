@@ -1,0 +1,39 @@
+       host     m        e1        e2        e3  lamA2/m  lamM2/m      S/m  #cerca  eta_ex  eta_co    cota/m  cotaCO/m  vale
+        gnp   256  0.00e+00  0.00e+00  0.00e+00    1.001    4.006    0.994       0     nan   0.493       nan      4.09  None   (0s)
+        gnp   512  0.00e+00  0.00e+00  0.00e+00    0.996    3.985    0.990       0     nan   0.569       nan      3.05  None   (0s)
+        gnp  1024  0.00e+00  0.00e+00  0.00e+00    1.013    4.054    1.002       0     nan   0.668       nan      2.24  None   (0s)
+        aks   256  0.00e+00  0.00e+00  0.00e+00    0.990    3.958    0.921       0     nan  -0.041       nan       inf  None   (0s)
+        aks   512  0.00e+00  0.00e+00  0.00e+00    0.965    3.859    0.913       0     nan   0.043       nan    505.30  None   (0s)
+        aks  1024  0.00e+00  0.00e+00  0.00e+00    0.976    3.902    0.918       0     nan   0.083       nan    133.35  None   (0s)
+ clique3log   256  0.00e+00  0.00e+00  0.00e+00    1.003    4.013    1.003       0     nan   0.475       nan      4.43  None   (0s)
+ clique3log   512  0.00e+00  0.00e+00  0.00e+00    0.997    3.988    0.991       0     nan   0.566       nan      3.09  None   (0s)
+ clique3log  1024  0.00e+00  0.00e+00  0.00e+00    1.013    4.054    1.002       0     nan   0.666       nan      2.26  None   (0s)
+  explotado   256  0.00e+00  0.00e+00  0.00e+00    2.053    8.210    3.007     256   0.950   0.303      3.33     32.76  True   (0s)
+  explotado   512  0.00e+00  0.00e+00  0.00e+00    2.053    8.212    3.002     512   0.958   0.402      3.27     18.56  True   (0s)
+  explotado  1024  0.00e+00  0.00e+00  0.00e+00    2.009    8.037    2.996    1024   0.984   0.555      3.10      9.71  True   (0s)
+      densa   256  0.00e+00  0.00e+00  0.00e+00    0.797    3.190    0.581       0     nan   0.187       nan     16.54  None   (0s)
+      densa   512  0.00e+00  0.00e+00  0.00e+00    0.772    3.087    0.568       0     nan   0.272       nan      7.70  None   (0s)
+      densa  1024  0.00e+00  0.00e+00  0.00e+00    0.796    3.185    0.568       0     nan   0.362       nan      4.32  None   (0s)
+     umbral   256  0.00e+00  0.00e+00  0.00e+00    6.644   26.574    5.584   14948   0.112  -6.496    448.18       inf  True   (0s)
+     umbral   512  0.00e+00  0.00e+00  0.00e+00   13.128   52.513   11.270   53356   0.137  -8.896    600.67       inf  True   (0s)
+     umbral  1024  0.00e+00  0.00e+00  0.00e+00   26.080  104.320   22.646  196754   0.153 -12.309    965.20       inf  True   (0s)
+   2cliques   256  0.00e+00  0.00e+00  0.00e+00   63.004  252.016  247.094   32512   0.984   0.750    255.03    439.35  True   (0s)
+   2cliques   512  0.00e+00  0.00e+00  0.00e+00  127.002  508.008  503.047  130560   0.992   0.778    511.02    831.60  True   (0s)
+   2cliques  1024  0.00e+00  0.00e+00  0.00e+00  255.001 1020.004 1015.023  523264   0.996   0.800   1023.01   1585.99  True   (0s)
+
+(V-1) max error identidad 1 = 0.00e+00
+(V-2) max error identidad 2 = 0.00e+00
+(V-3) max error |lamM - 2 lamA|/lamM = 0.00e+00
+(V-4) tr(X^4) <= lam^2 ||X||_F^2 en todos: True
+      la desigualdad vale en todos: True
+
+(V-5) dientes: cota/m por host (tiene que ser plana EN CLASE y crecer en los excluidos)
+              gnp:   -   ·   -   ·   -  
+              aks:   -   ·   -   ·   -  
+       clique3log:   -   ·   -   ·   -  
+        explotado: 3.3 · 3.3 · 3.1
+            densa:   -   ·   -   ·   -  
+           umbral: 448.2 · 600.7 · 965.2
+         2cliques: 255.0 · 511.0 · 1023.0
+
+listo -> /home/azureuser/casigem_doble.json

@@ -1,0 +1,117 @@
+# (P-2): barrido de rutas NUEVAS — un entierro con certificado, una grieta, y dos auditorías
+
+> **Qué es esto.** Con Fourier amurallada (cuatro certificados + el LLT que no transporta) y los
+> switchings con la contabilidad cerrada pero reducidos a `(B)`, la pregunta es si hay **otra**
+> forma de atacar `(P-2)`. Cinco candidatas, con veredicto. Etiquetas por ítem.
+
+---
+
+## 1. ⛔ El MÉTODO POLINOMIAL no está disponible, y es estructural — **Probado**
+
+Es la herramienta canónica para «subgrafo regular» (Alon–Friedland–Kalai vía
+Chevalley–Warning), así que hay que decir por qué no sirve acá. La cuenta es una desigualdad:
+
+```
+Chevalley-Warning (con el truco 1 − g^{p−1}):   (p−1)·#restricciones  <  #variables
+```
+
+```
+versión ARISTAS (subgrafo p-regular)     variables = aristas = m·d̄/2 ,  restricciones = m
+   ⟹ (p−1)·m < m·d̄/2  ⟺  d̄ > 2(p−1)          ← ES el umbral de AFK
+versión INDUCIDA (#82)                   variables = VÉRTICES = m ,     restricciones = m
+   ⟹ (p−1)·m < m  ⟺  p < 2                     ← IMPOSIBLE para todo primo
+```
+
+> **Control de validez**: la misma cuenta reproduce el umbral publicado de AFK,
+> `d̄ > 2(p−1)`, para `p = 2,3,5,7,11` ✓. Si no lo reprodujera, la cuenta estaría mal.
+
+⟹ **el método polinomial falla por PARIDAD DE CONTEO, no por falta de destreza**: en el caso
+de aristas hay `d̄/2` veces más variables que restricciones y por eso AFK funciona; en el caso
+**inducido** hay **exactamente una variable por restricción** y la desigualdad de
+Chevalley–Warning nunca se cumple. **No reabrir.**
+★ Y dice qué habría que cambiar para reabrirlo: **más grados de libertad que restricciones**.
+Cualquier reformulación de #82 que no gane variables está condenada por la misma cuenta.
+
+## 2. ★★ LA GRIETA: Prömel–Rödl al revés — **Abierto, sin instrumento, el techo más alto**
+
+**Prömel–Rödl** (enterrado en el repo *con certificado*): todo `C`-Ramsey contiene **todo** grafo
+de `c·log n` vértices como inducido. Enterrado porque da `c·log n` y no `ω(log n)`.
+
+> **Pero #82 no pide todos los grafos: pide UNO regular.** Y la familia objetivo es enorme:
+> de los `2^{C(y,2)}` grafos en `y` vértices, una fracción `≈ y^{−y/2}` es regular ⟹
+> **`2^{C(y,2)}·y^{−y/2}` objetivos**, contra **uno** en el enunciado de P–R.
+> ⟹ el debilitamiento es **exponencial en `y²`**, y nadie chequeó qué da la maquinaria de P–R
+> bajo esa relajación.
+
+⚠ Y hay un límite duro que hay que respetar: a `y ≫ log n` un grafo **específico** no puede
+aparecer (conteo: `C(n,y) ≪ 2^{C(y,2)}`), así que el enunciado tiene que ser existencial sobre
+la familia desde el principio. Eso es lo que hace la relajación no trivial y no una gradación.
+**Es la única ruta del barrido que no está capeada ni amurallada. Sin instrumento todavía.**
+
+## 3. ⚠ AUDITORÍA de (P-1): un host heterogéneo mata el primer momento a `y = Θ(log m)`
+   — salvo que `S` se tome en una BANDA de grados
+
+**Derivado.** Si `u` tiene densidad `p_u`, su grado inducido en un `y`-conjunto es
+`≈ Bin(y−1, p_u)`, centrado en `(y−1)p_u`. Pedir que **todos** los grados valgan `r` cuesta, por
+desviaciones grandes, `≈ exp(−2y²·var(p))` — y el presupuesto es `C(m,y) ≈ e^{y·ln(m/y)}`:
+
+```
+e^{y ln(m/y)} · e^{−2y² var(p)} ≥ 1   ⟺   y  ≲  ln(m/y) / (2·var(p))
+```
+
+⟹ para `var(p) = Θ(1)` —y `aks`, que **es** `C`-Ramsey, tiene `var(p) = 1/48`— el primer momento
+**muere en `y = Θ(log m)`**, o sea justo donde #82 necesita `ω(log m)`. Sería un techo del mismo
+género que el que capeó a (RAM).
+
+✅ **Pero se arregla, y el arreglo es una restricción estructural**: tomar `S` dentro de una banda
+de `p` de ancho `≈ 1/√y` (así el desparramo de grados esperados, `y·ε`, queda por debajo de la
+fluctuación `√y`). Esa banda tiene `m/√y` vértices y `C(m/√y, y) = e^{y·ln(m/(y√y))}` — se pierde
+`y·ln√y`, **nada** contra `y·ln m`.
+
+> ⚠ **Ítem accionable**: `(P-1)` está etiquetado **HECHA**. Hay que verificar que su primer
+> momento se toma **dentro de una banda de grados de ancho `1/√y`**; si se toma sobre `y`-conjuntos
+> uniformes, `(P-1)` es **falsa para los hosts extremales conocidos**, que son exactamente los
+> perfiles heterogéneos. Es una lectura de derivación, no cómputo.
+
+## 4. ⛔ El PIGEONHOLE de perfiles no llega — **Probado que no**
+
+Idea: los perfiles de grados con spread `≤ s` son `≤ y·C(y+s−1,s) = poly(y)` para `s` fijo, y los
+conjuntos con spread `≤ s` son `≥ C(m,y)·e^{−y f_s}` ⟹ por palomar **una clase de perfil tiene
+`≥ C(m,y)e^{−yf_s}/poly(y)` miembros**. Eso mejora `(A)` de los switchings —de «concentración de
+`φ`» a un palomar elemental— y es cierto.
+
+⚠ **Pero no alcanza para llegar al perfil CONSTANTE**, y la cuenta lo dice:
+
+```
+#perfiles típicos (y grados en una ventana de ~√y)   ≈ e^{Θ(√y·log y)}
+P(perfil constante)                                  ≈ y^{−y/2} = e^{−(y/2)log y}
+```
+
+`e^{−Θ(√y log y)} ≫ e^{−(y/2)log y}` ⟹ **el perfil constante está exponencialmente por debajo del
+típico**, así que ningún palomar sobre perfiles lo alcanza: hay que **moverse** hasta él, que es
+el intercambio. ⟹ el palomar sirve como `(A)` (elemental, y mejor que Chebyshev) pero **no**
+reemplaza `(B)`.
+
+## 5. ○ `y` es un parámetro LIBRE con `~√m` valores, y sólo se usó la paridad — **sin explorar**
+
+R1 es existencial en `y`: alcanza **un** `y` de la banda. La banda tiene `Θ(√m)` valores y lo
+único que el repo explotó es `y ≡ 1 (mod 4)` (gratis, `log ϱ ≈ −0,20` contra `+0,30`). Palanca no
+usada: **elegir `y` (y `r`) adaptados al perfil del host**, o sea aproximación diofántica
+simultánea de los `y·p_u` a enteros. ⚠ Techo visible: Dirichlet alinea `k` valores a costa de
+`Q^k`, así que sirve para `O(1)` clases de grado, no para `m`. **Barato de explorar, techo bajo.**
+
+## 6. Veredicto del barrido
+
+```
+1. método polinomial (AFK/CW)     ⛔ ENTERRADO CON CERTIFICADO — falla por conteo de variables,
+                                    y la misma cuenta reproduce el umbral de AFK (control)
+2. Prömel-Rödl relajado           ★★ LA GRIETA: pide UNA regular de una familia de 2^{C(y,2)}y^{-y/2},
+                                    no todas. Sin instrumento. El techo más alto del barrido
+3. banda de grados en (P-1)       ⚠ AUDITORÍA: (P-1) dice HECHA; si su primer momento es sobre
+                                    y-conjuntos uniformes, es falsa para los hosts extremales
+4. palomar de perfiles            ⛔ mejora (A) y es elemental, pero NO alcanza el perfil constante
+5. y adaptativo                   ○ palanca real sin explorar, techo bajo (Dirichlet: O(1) clases)
+```
+
+⟹ **lo que yo haría, en este orden**: (3) porque es una auditoría de una pieza etiquetada HECHA
+y se resuelve leyendo; después (2), que es la única grieta con techo alto.

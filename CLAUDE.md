@@ -304,6 +304,27 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
   ⚠ El **Lema 7** no lo contradice (acá `λ` acota un **segundo momento**, blanco mucho más débil
   que el conteo, y esa refutación vive fuera de la ventana) — pero la lección vale: `λ` no es
   llave universal, cada uso se justifica aparte.
+- **★★★ (P-2): EL ENDGAME NO OBSTRUYE — ERA EL ENCUADRE (17/08)** — `R1_switchings_2026-08-17.md`. Se medía «el
+  descenso termina SIEMPRE» (falso: se traba en `φ=2`, y subir `k` desbloquea 33 %) cuando la cota
+  inferior sólo pide **UNA**, y el descenso llega con probabilidad `25–100 %` por arranque, con
+  `C(m,y)` arranques. ⟹ **el hueco era la diferencia entre terminación garantizada y existencia.**
+  ★ **La herramienta correcta son SWITCHINGS** (el método de McKay): contando las aristas del
+  bipartito de `k`-swaps de los dos lados, `Σ_{L_j} a = Σ_{L_j'} b ⟹ |L_j'| ≥ (Σ a)/max b`, o sea
+  que **entra la SUMA de bajadas, no el mínimo** ⟹ **las trampas dejan de importar** (`a(S)=0` no
+  rompe nada, sólo no aporta). Y **un switching es combinatorio, no probabilístico**, así que
+  **transporta al grafo FIJO y adversarial — exactamente donde el LLT no transportaba.**
+  Medido exhaustivo (`m=16, y=6`): identidad `Σbaja = Σsube = 170037` ✓; `N_y/C(m,y) = 2,25e−03`
+  contra `p_eq = 3,78e−03` (factor `0,59`) ✓; y **desde `φ=2` el promedio de bajadas es `0,328`** —
+  la mayoría no tiene ninguna, y `> 0` es todo lo que el switching pide.
+  ⚠ **Corrección propia**: leí la tabla como escalera de paso 2 y multipliqué ratios por nivel;
+  **está mal** — un `1`-swap **salta varios niveles** (el síntoma: `|L_2|·0,328 = 364` contra
+  `|L_0|·59 = 1062`, no coinciden). Lo que hay que medir es la **matriz de transiciones**
+  `E(j→j')`, y es barato (el mismo enumerador guardando `(φ_orig, φ_dest)`).
+  ⚠⚠ **Y el riesgo real, dicho**: `φ` va de `0` a `~y²/4`, así que una escalera fina tiene `Θ(y²)`
+  peldaños y con pérdida constante por peldaño da `exp(−Θ(y²))`, contra un blanco
+  `p_eq = exp(−Θ(y log y))`: **`y²` contra `y log y`, la escalera fina PIERDE.** ⟹ el switching
+  tiene que ir en **pocos saltos grandes**, y la matriz de transiciones es la que dice si están
+  disponibles. **Ésa es la medición que decide.**
 - **Lo que falta es #82**: la forma débil («para todo C-Ramsey existe `y = ω(log m)` con
   `N_y ≥ 1`») **es** la conjetura. No es un lema pendiente. La arquitectura de prueba son
   tres piezas: (P-1) hecha, (P-3) cerrada en la diagonal y **reducida a (CASI-GEMELOS)** en

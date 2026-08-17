@@ -158,6 +158,27 @@ ahí la arquitectura no afirma nada — blanco **vacío**, no falso. El objeto, 
 bien: `E_θ[|Φ|]/N_y` baja `1,93 → 0,85` con `m = 20..30` a `y = 6` (⚠ cota inferior, no
 certifica `(P-2)`).
 
+**★★ El detector de duales era CIEGO, y ya está arreglado**
+(`documentos/R1_p2_instrumento_2026-08-17.md`). El recocido en `θ` de `R1_p2_offdiag` no
+encuentra duales **exactos**: a `m = 128, y = 21` la verdad vale `|Φ(¼𝟙)|/Φ(0) = 1,0000` —por
+aritmética exacta, con `y` impar `e(S) = C(y,2) − a(y−a)` es constante mod 2— y el recocido
+informa `0,0105`, o sea «en el piso, sin degeneración». ⟹ **`R1_INDICE §10(C)` queda
+retirada** y (D) baja con ella. **El arreglo sale de (P-3)**: los duales exactos sólo pueden
+tener `θ_i ∈ {0,½}` o `θ_i ∈ {¼,¾}`, y como `Φ` es simétrica en las coordenadas de `θ` sólo
+importa **cuántas** toman el valor alto ⟹ la lista completa tiene **`O(y)` puntos, no `4^y`**.
+Poder demostrado: `1,0000 = 200×` piso en los degenerados, **246/246 filas**, todo `y` y las
+dos paridades. Con él, dentro de la banda (`m ≤ 4096`, `y ≤ 1,3√m`) los hosts en clase se
+quedan en el ruido.
+
+**★★★ Y la jerarquía de arcos ES la jerarquía de clases de patrón.** El blanco puntual
+«`|Φ| ≤ m^{y/2}polylog` fuera de los dos duales» es **falso y falla en `gnp`**
+(`θ = (¼,0,…,0)` da `2^{−(y−1)/2}`, cuatro órdenes sobre el blanco). El máximo sobre hosts no
+degenerados cae **siempre** en un patrón de **una** coordenada distinta, donde la fase colapsa
+a `¼·deg_S(v)` ⟹ `|Φ|/Φ(0) = |E_S[i^{deg_S(v)}]|`: el arco de orden `w` **es** la clase de
+patrón de orden `w` (`w=1` = Lema 2 / Turán, `w=2` = Lema 3 / anidación). ⟹ **`(P-2)` y
+`(P-3)` cuantitativo son la misma pieza, ordenadas por `w`**, y el hueco `w ≥ 3` pasa a ser
+**el** frente.
+
 ⚠ **Dos hallazgos de R1 que tocan a (RAM):**
 
 1. **`λ` (= `B_spec`) no controla el conteo a una escala fija.** Refutado con certificado:
@@ -525,7 +546,8 @@ codigo/
   R1_ley_intercambio.jl      ★ la curva Q(hom) — barre el objetivo, no restringe
   certificar_hom.py          ★ hom EXACTO por CP-SAT + verificación a mano del conjunto
   R1_llt.jl, R1_clases.jl, R1_hom.py, R1_espectro.jl, R1_p2_colisiones.jl,
-  R1_p2_perdida.jl, R1_p2_generico.jl, …
+  R1_p2_perdida.jl, R1_p2_generico.jl, R1_p2_aguja.jl, R1_p2_banda.jl,
+  R1_p2_estructurado.jl, …
   resultados_R1/             los datos que respaldan la ley de intercambio y la certificación
 
   ── el solver exacto y su validación ──

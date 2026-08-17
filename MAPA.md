@@ -220,8 +220,13 @@ ley Q(hom)        ★ MEDIDA 17/08 con hom certificado por CP-SAT: Q ~ 4,2-4,6 e
                   hom ~ 25-30, IGUAL a m=128 y m=256 (Q no crece con m). Llegar a
                   Q = 0,1m cuesta hom ~ 0,3 m: LINEAL contra el O(log m) de la clase.
                   ⟹ (CASI-GEMELOS) sobrevive el ataque. Verificado, NO Probado.
-abierto           la forma débil ES #82; (ND-w) para w >= 3, que es hueco de TAMAÑO;
-                  y (CASI-GEMELOS)
+abierto           la forma débil ES #82; y (CASI-GEMELOS)
+★ (ND-w) w >= 3   RE-PRIORIZADO 17/08: ya no es un flanco, es EL frente. La jerarquia de
+                  ARCOS de (P-2) es la jerarquia de CLASES DE PATRON (el arco |W|=w mide la
+                  anti-concentracion conjunta de w grados: w=1 es el Lema 2 / Turan, w=2 el
+                  Lema 3 / anidacion) ⟹ (P-2) y (P-3) cuantitativo son la MISMA pieza,
+                  ordenadas por w, y el hueco de tamano w>=3 es el hueco de los arcos de
+                  orden >= 3.  R1_p2_instrumento_2026-08-17.md §4
 ```
 
 **►► EL PRÓXIMO PASO EN R1 — una decisión, no tres.** Las tres piezas quedaron así:
@@ -244,7 +249,15 @@ B. Cerrar el paso de banda  Escribir la cota clásica de Krawtchouk sobre M_t(ε
 C. (CASI-GEMELOS) de frente Probar que un C-Ramsey tiene O(m polylog) pares a distancia
                               ≤ m/log m. El adversario ya no lo rompió; falta la prueba.
                               ⚠ el caso EXACTO ya salió gratis, el casi es el hueco.
-D. ★ ¿(P-2) es POR ESCALA?  ← LA NUEVA RECOMENDADA. El Lema 7 (lo que forzaba el enunciado
+D. ★ ¿(P-2) es POR ESCALA?  ← EN CURSO. **Etapa 1 HECHA el 17/08** (R1_p2_instrumento):
+                              el detector de duales era CIEGO (informaba el piso donde la
+                              verdad valia 1,0000), se arreglo con la lista de candidatos
+                              que (P-3) implica —O(y) puntos, no 4^y— y con poder demostrado
+                              (200x piso) se midio la banda entera a m <= 4096: los hosts EN
+                              CLASE se quedan en el ruido. Queda la ETAPA 2: el adversario
+                              sobre el GRAFO con S_struct como objetivo y hom por CP-SAT.
+                              El razonamiento original:
+                              El Lema 7 (lo que forzaba el enunciado
                               existencial en y, que es el caro) hundió y=7 a m=28, o sea
                               1,32√m: PASANDO el techo derivado y ≲ 1,3√m. Dentro de la
                               ventana el mismo adversario deja ϱ ∈ [0,75, 1,63] = nada, y a

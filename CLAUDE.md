@@ -106,6 +106,39 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
   **es el piso de fluctuación** `√(C(m,y))`, y sólo está por debajo del término principal si
   `m ≳ (π/2e)y²`. Verificado con conteos exactos (cruce en `y ≈ 7` a `m = 20..30`). ⟹ **el
   extremo `√m` del techo medido `y* ~ m^{0,51–0,67}` queda derivado, no empírico.**
+- **★★ EL DETECTOR DE DUALES ERA CIEGO, y ya está arreglado (17/08)** —
+  `R1_p2_instrumento_2026-08-17.md`. El recocido en `θ` de `R1_p2_offdiag` **no encuentra
+  duales exactos**: a `m=128, y=21` la verdad vale `|Φ(¼𝟙)|/Φ(0) = 1,0000` (aritmética de dos
+  líneas: con `y` impar `e(S) = C(y,2) − a(y−a)` es constante mod 2) y el recocido informa
+  **`0,0105` = «en el piso, sin degeneración»**. La ceguera crece con `y` (el dual es un
+  **punto** en dimensión `y`). ⟹ **`R1_INDICE §10(C)` («la búsqueda adversarial no encuentra
+  degeneración a escala») queda RETIRADA, y (D) baja con ella**; sobreviven (A) y (B) en su
+  parte positiva. **Cuarta vez que un detector de cota inferior se usa como detector de
+  ausencia** — greedy de `hom` (×3) y ahora éste.
+  ✅ **Arreglo, y sale de (P-3)**: los duales exactos sólo pueden tener `θ_i ∈ {0,½}` o
+  `θ_i ∈ {¼,¾}`, y como `Φ` es **simétrica en las coordenadas de `θ`** sólo importa CUÁNTAS
+  toman el valor alto ⟹ la lista completa tiene **`O(y)` puntos, no `4^y`**
+  (`R1_p2_estructurado.jl`). Poder demostrado: `1,0000 = 200×` piso en `2cliques`/`bipartito`
+  a **todo** `y` y las dos paridades (a `y` par el dual es `0^{y−2}|½²`, que es el caso
+  `|W|=2` de (P-3)). Con él, **en la banda** (`m ≤ 4096`, `y` hasta `1,3√m`) los hosts en
+  clase se quedan en el ruido (`2–3×`) y `umbral` asoma a `6,6×`.
+- **★★ EL BLANCO `(P-2′)` ESTÁ MAL ENUNCIADO** (misma nota §4). «`|Φ| ≤ m^{y/2}polylog` fuera
+  de los DOS duales» **es falso, y falla en `gnp`**: con `θ = (t,0,…,0)` la propia fórmula del
+  repo da `|Φ|/Φ(0) = |cos πt|^{y−1}`, o sea `2^{−(y−1)/2}` en `t=¼` — a `m=64,y=8` eso es
+  `0,088` medido contra un blanco de `1,5·10⁻⁵`: **cuatro órdenes**. No hay dos puntos duales,
+  hay una **jerarquía de arcos** (arcos mayores/menores), y `(P-2)` tiene que ser un enunciado
+  **integrado** sobre el complemento de esa jerarquía. ⚠ Y el presupuesto es ajustado:
+  `∫|Φ| = O(1)·N_y` medido ⟹ los arcos hay que **calcularlos con su cancelación**, no
+  acotarlos. **Abierto.**
+- **★★★ Y LA JERARQUÍA DE ARCOS ES LA JERARQUÍA DE CLASES DE PATRÓN** (misma nota §4). El
+  máximo de `S_struct` sobre hosts no degenerados cae **siempre** en un patrón con UNA sola
+  coordenada distinta (6/6 tamaños), y por álgebra exacta ahí la fase colapsa a `¼·deg_S(v)`
+  ⟹ `|Φ|/Φ(0) = |E_S[i^{deg_S(v)}]|`: **el arco de orden `w` mide la anti-concentración
+  conjunta de `w` grados = la clase de patrón de orden `w`.** `w=1` es el Lema 2 (Turán),
+  `w=2` el Lema 3 (anidación ⟹ independiente), y **el hueco `w ≥ 3` de los lemas ES el hueco
+  de los arcos de orden ≥ 3**. ⟹ **`(P-2)` y `(P-3)` cuantitativo son la misma pieza, y la
+  variable que las ordena es `w`.** Y explica que `umbral` (anidación pura) sea el único host
+  no degenerado que asoma (`0,05–0,13` contra `2^{−(y−1)/2}` de `gnp`).
 - **Lo que falta es #82**: la forma débil («para todo C-Ramsey existe `y = ω(log m)` con
   `N_y ≥ 1`») **es** la conjetura. No es un lema pendiente. La arquitectura de prueba son
   tres piezas: (P-1) hecha, (P-3) cerrada en la diagonal y **reducida a (CASI-GEMELOS)** en

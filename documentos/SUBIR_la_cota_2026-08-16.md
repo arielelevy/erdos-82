@@ -56,6 +56,10 @@ línea lista para cobrar; es una línea con un hueco identificado.
 
 ## 4. Lo concreto: **dos criterios prefijados que nunca se corrieron**
 
+> ⚠⚠ **DESACTUALIZADO (17/08).** Los dos se corrieron: **`C4` pasó** (16/08) y **`C3` ya estaba
+> corrido desde el 11/08, y FALLÓ** (`kswaps_B2` §2: `τ = O(1)`). Esta sección queda como
+> registro de los criterios, no como lista de tareas. `documentos/R1_C3_ya_estaba_decidido_2026-08-17.md`.
+
 Y acá está lo accionable. `kswaps_plan` dejó los criterios escritos **antes** de medir, y
 ninguno se ejecutó:
 

@@ -48,7 +48,10 @@ seguiría abierto. **Subir la constante no es un camino hacia la conjetura.**
 certificado (dieciséis herramientas, cuatro obstrucciones con adversario, Prömel–Rödl, la
 vara geométrica), los mecanismos reutilizables, y **la única puerta que no está capeada**
 —`k`-swaps / A1–A2 a escala `ω(log m)`, con `τ` potencialmente polinomial y **los criterios
-C3/C4 ya fijados y sin correr**.
+C3/C4 ya fijados**.
+  ⚠⚠ **Pero C3 NO está sin correr**: se corrió el 11/08 y **FALLÓ** (`kswaps_B2` §2: `A1` no
+  está disponible, `A2` sola da `τ = Ω(2/(1−t)) = O(1)`, `≈18` sin crecer con `m`). `C4` corrió
+  el 16/08 y **pasó**. Son ramas DISTINTAS. `R1_C3_ya_estaba_decidido_2026-08-17.md`.
 
 **No reabrir** la optimización de la constante: el techo `δ* = 0,0356` es **externo**
 (envolvente de Ramsey off-diagonal, mínimo plano, cinco confirmaciones).
@@ -179,8 +182,17 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
   que acotar los arcos menores); la esquiva una cota inferior **sin Fourier**.
   ⟹ la ruta es **concentración + movimientos locales** (muchos conjuntos con spread
   `≤ c√(y log y)` sale de concentración sola; arreglarlos es intercambio), o sea **la línea
-  `k`-swaps / A1–A2**, que ya opera a escala `ω(log m)` y cuyo **`C3` es binario, está fijado y
-  nadie lo corrió**. ⟹ **`C3` pasa a ser el experimento de mayor valor del proyecto.**
+  `k`-swaps / A1–A2**, que ya opera a escala `ω(log m)`.
+  ⚠⚠ **CORREGIDO el mismo día** (`R1_C3_ya_estaba_decidido_2026-08-17.md`): **`C3` NO estaba sin correr — se corrió el
+  11/08 y FALLÓ** (`kswaps_B2` §2: `A1` no está disponible, `A2` sola da `τ = Ω(2/(1−t)) = O(1)`,
+  `≈18` y sin crecer con `m` ⟹ el hueco de `log m`). Pero **`C3` (rama estructural de la
+  dicotomía) y `C4` (disponibilidad de descenso local) son mecanismos DISTINTOS**, y la ruta de
+  la cota inferior usa **`C4`, que PASÓ** (16/08: enumeración completa, control `k=1` en
+  `0,0–2,0 %`, fracción con bajada `0 % → 77 % → 100 %` en `k = 1,2,3`). ⟹ lo accionable es
+  **llevar `C4` a la banda**, y ahí la propia aritmética de `C4` (`c_k = k/log₂(1/p_k)`) pone el
+  precio: `c = 2,5 → k = 6`, `c = 3 → k = 7`, `c = 4 → k = 11` ⟹ **`k` tiene que CRECER
+  (`k ~ √m/log m` en el techo), y la enumeración completa —lo que hace legible a `C4`— topa en
+  `k = 4`.**
 - **Lo que falta es #82**: la forma débil («para todo C-Ramsey existe `y = ω(log m)` con
   `N_y ≥ 1`») **es** la conjetura. No es un lema pendiente. La arquitectura de prueba son
   tres piezas: (P-1) hecha, (P-3) cerrada en la diagonal y **reducida a (CASI-GEMELOS)** en

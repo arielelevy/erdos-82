@@ -105,11 +105,14 @@ Lo que una cota inferior necesita, en dos pasos:
 
 **El paso (2) es exactamente la línea `k`-swaps / A1–A2 de este repo**, que opera a escala
 `ω(log m)` —la escala correcta— y que el `MAPA §3` ya marca como **«la única línea viva que NO
-está capeada»**, con `C4` corrida y cumpliendo y **`C3` binario y sin correr**.
+está capeada»**, con `C4` corrida y cumpliendo.
+⚠⚠ **Corregido: `C3` NO estaba sin correr** — se corrió el 11/08 y FALLÓ (`τ = O(1)`). Y no es
+la rama de esta ruta: ésta usa `C4`. Ver `R1_C3_ya_estaba_decidido_2026-08-17.md`.
 
 ⟹ **dos líneas convergen**: la cota inferior que R1 necesita y la maquinaria de `k`-swaps son
-el mismo objeto. Y `C3` —que es un criterio binario, ya fijado, que nadie corrió— pasa a ser
-el experimento de mayor valor del proyecto.
+el mismo objeto. Y el criterio que le corresponde es **`C4`** (disponibilidad de descenso),
+que **pasó** el 16/08 — **no `C3`**, que es la rama estructural de la dicotomía y que se corrió
+el 11/08 y falló. Lo accionable es llevar `C4` a la banda.
 
 ⚠ Hueco conocido y registrado: la rama estructural de `k`-swaps tiene un hueco de `log m` a
 escala `ω(log m)` (`kswaps_plan_2026-08-11.md`). No está resuelto y no lo resuelve esta nota.
@@ -120,7 +123,8 @@ escala `ω(log m)` (`kswaps_plan_2026-08-11.md`). No está resuelto y no lo resu
 (P-2) por Fourier          PARED, con cuatro certificados (R1_p2_es_LLT §4)
 (P-2-LLT) dos lados        no existe en la literatura, y lo disponible NO transporta (§2)
 lo que R1 NECESITA         cota inferior de un lado ⟹ no pasa por Fourier (§3)
-la ruta                    concentración + movimientos locales = k-swaps, C3 sin correr (§4)
+la ruta                    concentración + movimientos locales = k-swaps, por C4 (pasó);
+                           C3 es otra rama y ya había fallado el 11/08
 ```
 
 ⚠ **Nada de esto prueba nada nuevo.** Lo que hace es sacar la arquitectura de Fourier del

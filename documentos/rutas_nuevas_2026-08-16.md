@@ -169,7 +169,9 @@ swaps medios         1,86    20,3     276      4096
 el greedy termina igual en 0 %. La lectura que decide es el **greedy con `k`-swaps
 enumerados** (K3: éxito ≥ 50 % en algún `k` enumerable), que está corriendo.
 **Y el bloqueo estructural sigue en pie**: la rama por A1/A2 a escala `ω(log m)` paga `O(1)`
-donde el boost necesita `Θ(log m)` (`kswaps_B2` §2) — el hueco de `log m`. **C3 es binario**
+donde el boost necesita `Θ(log m)` (`kswaps_B2` §2) — el hueco de `log m`.
+⚠ **17/08: ese mismo `kswaps_B2` §2 ES la corrida de C3, y falla** (`τ = O(1)`) — `R1_C3_ya_estaba_decidido_2026-08-17.md`.
+**C3 es binario**
 y sigue sin correr.
 
 ### R5 ★ La transición de heterogeneidad, convertida en enunciado

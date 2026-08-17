@@ -218,8 +218,15 @@ lados). ⟹ **la pared es una propiedad de la arquitectura de Fourier, no del pr
 `(P-1)+(P-2)+(P-3)` prueba **más** de lo que R1 necesita. ⚠ Con precisión: una cota inferior
 *por Fourier* choca igual; la esquiva una cota inferior **sin Fourier** — concentración
 («muchos conjuntos con spread `≤ c√(y log y)`») más **movimientos locales**. Es decir: **la
-línea `k`-swaps**, ya abierta, a escala `ω(log m)`, cuyo criterio **`C3` es binario, está
-fijado y nadie lo corrió**. ⟹ **`C3` pasa a ser el experimento de mayor valor del proyecto.**
+línea `k`-swaps**, ya abierta, a escala `ω(log m)`.
+
+⚠⚠ **Corregido el mismo día** (`documentos/R1_C3_ya_estaba_decidido_2026-08-17.md`): **`C3` no estaba sin correr — se
+corrió el 11/08 y falló** (`kswaps_B2` §2: `A2` sola da `τ = Ω(2/(1−t)) = O(1)`, `≈18` y sin
+crecer con `m`). Pero **`C3` (rama estructural de la dicotomía) y `C4` (disponibilidad de
+descenso local) son mecanismos distintos**, y la ruta de la cota inferior usa **`C4`, que
+pasó**. Lo accionable es **llevar `C4` a la banda** — y la propia aritmética de `C4`
+(`c_k = k/log₂(1/p_k)`) pone el precio: `c = 3 → k = 7`, `c = 4 → k = 11`, o sea **`k` tiene
+que crecer (`~√m/log m` en el techo), y la enumeración completa topa en `k = 4`.**
 
 ⚠ **Dos hallazgos de R1 que tocan a (RAM):**
 
@@ -476,6 +483,10 @@ polinomial** (`n^c`, no `log n`).
 > `medir_steering`; si no lo hace, el script no es comparable y **no se lee nada más**.
 > `contar_kswaps` ya los enumera (109 para `k=2`, 1435 para `k=3` a `m=40, y=10`).
 
+> ⚠⚠ **C3 ya se corrió (11/08) y FALLÓ** (`kswaps_B2` §2: `τ = O(1)`, `≈18`, sin crecer con
+> `m`) ⟹ su consecuencia —«rediseñar la dicotomía»— ya está disparada. Queda como enunciado del
+> criterio, no como tarea. Ver `documentos/R1_C3_ya_estaba_decidido_2026-08-17.md`.
+>
 > **C3 (el decisivo, binario).** La negación del perfil a `y = ω(log m)` debe producir un
 > `τ` **creciente en `y`**. Si `τ` queda `O(1)`, **hay que rediseñar la dicotomía, no
 > ajustar constantes**.

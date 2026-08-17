@@ -277,7 +277,8 @@ medido). ⟹ el error **se calcula, no se acota** ⟹ es un **teorema local**.
 ⚠ No es progreso: es identificar la herramienta. ⚠⚠ **Y el (LLT) NO transporta** (chequeado el
 mismo día, §3): en R1 el grafo está FIJO y lo aleatorio es el `y`-conjunto ⟹ `d(S)` cuadrático,
 sin nada que perturbar. **Lo que R1 necesita es una cota INFERIOR de un lado, y eso NO pasa por
-Fourier** ⟹ la ruta es `k`-swaps (§3), y su **C3 es el experimento de mayor valor**.
+Fourier** ⟹ la ruta es `k`-swaps (§3) — ⚠ por **C4** (que pasó), no por C3 (que falló el
+11/08). Ver `R1_C3_ya_estaba_decidido_2026-08-17.md`.
 
 **★★ Los ARCOS de (P-2) son colas gaussianas y NO son la obstrucción (17/08)** —
 `R1_p2_arcos_2026-08-17.md`. El arco de orden `w` aporta `Q(w)/Q(0) ≈ λ^w/w!` con
@@ -327,8 +328,9 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
   ★★ **Y R1 solo necesita una cota INFERIOR** (`N_y ≥ c·pred`, un lado), mientras las cuatro
   rutas muertas acotan el error de un desarrollo asintotico (dos lados) ⟹ **la pared es de la
   arquitectura de FOURIER, no del problema**. La ruta sin Fourier es concentracion +
-  movimientos locales = **`k`-swaps**, y su **C3 (binario, fijado, sin correr) pasa a ser el
-  experimento de mayor valor del proyecto**.
+  movimientos locales = **`k`-swaps** — ⚠ por **C4** (disponibilidad de descenso, que PASÓ el
+  16/08), **no por C3** (rama estructural, que se corrió el 11/08 y FALLÓ: `τ = O(1)`). Lo
+  accionable es llevar C4 a la banda, y eso pide `k` creciente. `R1_C3_ya_estaba_decidido_2026-08-17.md`.
 - **Línea (LLT) — para el PAPER type-based (17/08).**
   `R1_p2_es_LLT_2026-08-17.md` prueba que `(P-2)` **no se puede acotar** (cuatro rutas por
   valor absoluto, todas con pérdida exponencial en `y`: colisiones `y^{(y-2)/4}`, `L^{2k}`,
@@ -344,8 +346,10 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
   inferior que R1 necesita** (`R1_LLT_no_transporta` §4): «muchos conjuntos casi-regulares»
   sale de concentración sola, y arreglarlos a spread `0` es exactamente intercambio a escala
   `ω(log m)`. ⟹ **la cota inferior de R1 y la maquinaria de `k`-swaps son el mismo objeto**, y
-  **`C3` —binario, con criterio ya fijado, sin correr— es el experimento de mayor valor del
-  proyecto.** Lo de antes sigue valiendo:
+  ⚠⚠ **pero por `C4`, no por `C3`**: `C3` (rama estructural A1/A2) **se corrió el 11/08 y
+  FALLÓ** (`τ = O(1)`, hueco de `log m`); `C4` (disponibilidad de descenso local) **pasó** el
+  16/08. Llevar `C4` a la banda pide `k` creciente (`c=3 → k=7`) y la enumeración completa topa
+  en `k=4`. `R1_C3_ya_estaba_decidido_2026-08-17.md`. Lo de antes sigue valiendo:
 - **k-swaps**: ⚠ **RE-PRIORIZAR** (`SUBIR_la_cota_2026-08-16.md`). Es la **única línea
   viva que NO está capeada**: opera a escala `ω(log m)`, donde la dicotomía por books **no
   puede** cerrarse —`ninguna ruta Ramsey pasa de 2·log₂n`, Erdős 1947— y se re-arma sobre
@@ -354,8 +358,10 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
   ⚠ **C4 YA SE CORRIÓ (2026-08-16) y CUMPLE**: enumeración completa validada par por
   par contra fuerza bruta, control `k=1` en `0,0–2,0 %` (reproduce el `0–4 %` de
   `medir_steering`), y el greedy revive **0 % → 77 % → 100 %** en `k = 1,2,3` con los
-  testigos verificados regulares a mano. Queda **C3**, que es binario y sigue sin correr —
-  si `τ` crece con `y` la línea vive; si queda `O(1)`, se rediseña la dicotomía. Hueco conocido: `log m` en la rama
+  testigos verificados regulares a mano. ⚠⚠ **Y `C3` NO «queda»: se corrió el 11/08 y FALLÓ**
+  —`kswaps_B2` §2 da `τ = Ω(2/(1−t)) = O(1)`, `≈18`, sin crecer con `m`— así que la consecuencia
+  que `C3` prescribía («rediseñar la dicotomía, no ajustar constantes») **ya está disparada**.
+  `R1_C3_ya_estaba_decidido_2026-08-17.md`. Hueco conocido: `log m` en la rama
   estructural a escala `ω(log m)`. Plan y criterios: `kswaps_plan_2026-08-11.md`.
 - **(BOOT′ v2) / T1-RLCD**: retomables si (RAM) se traba. `F ≥ 2,34√m` en la ventana
   estrecha (serie `F/m^{2/3}` plana 1,25–1,53, `m ≤ 64`); T1 ⟸ RLCD vía determinante de

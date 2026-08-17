@@ -97,6 +97,12 @@ hacer bien y ya está hecho:
 > si no lo hace, el script no es comparable y **no se lee nada más**.
 > `contar_kswaps` ya los enumera (109 para `k=2`, 1435 para `k=3` a `m=40, y=10`).
 
+> ⚠⚠ **C3 YA SE CORRIÓ (11/08) Y FALLÓ** — `kswaps_B2_A1A2` §2: `A1` no está disponible
+> (refutado con certificado) y `A2` sola da `τ = Ω(2/(1−t)) = O(1)` (`≈18`, sin crecer con `m`)
+> ⟹ la consecuencia que C3 prescribía —«rediseñar la dicotomía, no ajustar constantes»— **ya
+> está disparada**. Lo que sigue vale como enunciado del criterio, no como tarea pendiente.
+> Detalle y separación C3/C4: `documentos/R1_C3_ya_estaba_decidido_2026-08-17.md`.
+>
 > **C3 (el decisivo, binario).** La negación del perfil a `y = ω(log m)` debe producir un
 > `τ` **creciente en `y`**. **Si `τ` queda `O(1)`, la rama estructural no paga y hay que
 > rediseñar la dicotomía, no ajustar constantes.**

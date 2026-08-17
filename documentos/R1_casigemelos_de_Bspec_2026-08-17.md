@@ -57,8 +57,15 @@ de ½**: para densidad `p`, `M` tiene una parte de rango uno de norma `≈ m|1�
 `σ_max² ≈ m²(1−2p)² = Θ(m²)` y la cota da `O(m²)` — **inútil**.
 
 **Medido**: `densa` (`p = ¾`) da `σ_max² = 9101` contra `m²(1−2p)² = 9216` ✓ — la predicción a
-`1 %`. Y `aks`, que parecía el candidato natural a romperlo, **no lo rompe**: su perfil
-`p_i = ¼ + i/2m` es simétrico alrededor de `½`, así que `ρ̄ ≈ 0` y `σ_max² = 1197 = 6,2m` ✓.
+`1 %`.
+
+> ⚠⚠ **CORREGIDO — `R1_lema_casigemelos_2026-08-17.md` §4.** Acá dije que `aks` **no** lo rompe (porque su
+> perfil es simétrico alrededor de `½` y a `m ≤ 256` daba `σ_max² = 6,2m`). **Sí lo rompe**: el
+> ajuste `σ_max²(aks) = m²/72 + 4m` reproduce `749` y `1933` a `<1 %`, o sea **`Θ(m²)`** — no se
+> veía porque la constante es `1/72`. Es la trampa que el repo tiene escrita (*a `m` chico las
+> escalas coinciden numéricamente*). ⟹ **el lema va sobre el objeto CENTRADO, y ahí sí cierra**:
+> con `ρ̃ = ρ − c_uc_v`, `Σρ̃²/m` se queda **plano** (`densa`: `0,61 → 0,58 → 0,56` mientras el
+> crudo va `8,1 → 16,5 → 25,2`).
 
 > ⟹ **la cadena pide densidad `≈ ½` en el sentido espectral, que es precisamente `B_spec` sobre
 > la matriz RE-CENTRADA** — y eso es lo que (RAM) ya tiene: `(F-recentrado)` completo, el

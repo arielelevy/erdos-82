@@ -470,6 +470,16 @@ la vara                Medido, margen 0,79 %    Medido, margen 2,45 %
   schedule, o agregarle guardado incremental al script. Ver estado con
   `az resource show -g ERDOSGROUP -n shutdown-computevm-erdos --resource-type
   Microsoft.DevTestLab/schedules`.
+- ⚠⚠ **En la VM, `setsid nohup ... &` DENTRO de un comando ssh no siempre sobrevive**: si la
+  tarea local que lanzó el ssh se mata, el proceso remoto se cae con ella. El 2026-08-17 costó
+  **tres** intentos de certificación a `m=512` (log creado, `0 bytes`, y `pgrep` en `0`), y el
+  mismo comando **en primer plano funcionó de una**. ⚠ Y no es lo mismo que el desaloque de la
+  VM —ése fue un `az vm deallocate` de otro cliente (ver abajo)—: **son dos cosas distintas y
+  conviene no confundirlas** (lo confundí una vez).
+  ⟹ **Para cómputo largo en la VM que tiene que sobrevivir**: `Invoke-CimMethod`-equivalente no
+  existe acá, así que o se usa `systemd-run --user --scope`, o se acepta primer plano en ventanas
+  de `< 110 s` (el timeout del tool), o se parte el trabajo en celdas cortas. Y **siempre** con
+  salida incremental + `~/subir.sh` por celda: lo que no está en el blob no existe.
 - ⚠⚠ **La VM se puede desalocar desde OTRO cliente de esta misma máquina, y mata la corrida.**
   El 2026-08-17 a las 14:26:35 (local) un `az vm deallocate` bajó `erdos` a mitad de tres
   celdas. **No fue** el auto-shutdown de las 19:00, ni Task Scheduler (no hay tarea), ni un

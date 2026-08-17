@@ -21,7 +21,66 @@ cota superior             f(n) ≤ (√(2e)+o(1))·√n = 2,3316√n Dyson–McK
 ## ►►► MAPA DEL REPO — cinco ramas, dos manuscritos, y lo que vale aparte
 
 Este repo no es una línea sola: son **ramas con estatus distinto**, y confundirlas es el
-error más caro que se puede cometer al entrar. Ésta es la tabla que dice cuál es cuál.
+error más caro que se puede cometer al entrar. Primero el diagrama; después, las tablas con
+el detalle de cada rama.
+
+### El mapa, de un vistazo
+
+```mermaid
+flowchart TB
+    P["<b>Erdős 82</b> — Erdős, Fajtlowicz, Staton ~1980<br/>F(G) = mayor inducido regular · f(n) = min F(G)<br/><b>¿f(n) / log n → ∞?</b> · abierto ~46 años"]
+
+    P --> SUP["<b>COTA SUPERIOR</b><br/>f(n) ≤ √(2e)·√n = 2,3316·√n"]
+    P --> INF["<b>COTA INFERIOR</b><br/>acá está TODA la dificultad<br/>y acá trabaja el repo"]
+
+    SUP --> DM["Teorema de <b>Dyson–McKay</b><br/>arXiv:2604.08215v3 — ajeno"]
+    SUP --> INV["<b>La dirección inversa</b>: ¿√n es ÓPTIMO?<br/>aporte propio, acreditado por D–M"]
+    INV --> V1["<b>paper type-based v1</b> · arXiv:2608.08169<br/>anunciada 10/08 con la cota como teorema propio<br/><b>REFUTADA</b> por la crítica D–M del 12/08"]
+    V1 --> V2["<b>v2, enviada como replacement</b> 14/08<br/>conjetura de optimalidad +<br/>F ≥ n^(1/2−ε) condicional a (LLT)+(COR)"]
+
+    INF --> TECHO["⚠ <b>TECHO ESTRUCTURAL</b> · Erdős 1947<br/>hom = max(ω,α) no pasa de 2·log₂n<br/><b>⟹ NINGUNA ruta de Ramsey puede resolver 82</b>"]
+
+    TECHO --> RAM["<b>(RAM)</b> — Ramsey como <b>PISO</b><br/>T1 = 0,5356 · T2 = 0,5224 · techo δ* externo<br/><b>CERRADA 16/08</b>: capeada por construcción"]
+    RAM --> MS["manuscrito <b>RAM_esqueleto</b><br/>completo en estructura y prosa<br/><b>NO enviado</b> · falta LaTeX + 2 pruebas"]
+
+    INF --> MOD["<b>cruce modular</b> vía M_q<br/><b>CERRADA</b> con razón medida:<br/>su techo es ρ = F_mod / f ≈ 1"]
+
+    INF ==> R1["★ <b>R1</b> — Ramsey como <b>HIPÓTESIS</b><br/>hom ≤ C·log n es GRATIS · la misma dicotomía al revés<br/><b>VIVA</b> · si cierra da n^Ω(1), no una constante"]
+
+    R1 --> P1["<b>(P-1)</b> término principal<br/>HECHA"]
+    R1 --> P3["<b>(P-3)</b> duales espurios<br/>cerrada en la diagonal (exacta)<br/>REDUCIDA a <b>(CASI-GEMELOS)</b>"]
+    R1 ==> P2["<b>(P-2)</b> error genérico<br/><b>ABIERTA</b> — concentra toda la dificultad"]
+
+    P2 --> LLT["(P-2) no se ACOTA, se CALCULA: es un <b>LLT</b><br/>y el LLT <b>no transporta</b> — el grafo está FIJO<br/>⟹ hace falta una cota inferior <b>sin Fourier</b>"]
+    LLT ==> KS["★ <b>k-swaps / A1–A2</b> a escala ω(log m)<br/>la única rama <b>no capeada</b> · τ potencialmente polinomial<br/><b>C4 pasó · C3 falló</b> ⟹ PRIORIDAD MÁXIMA"]
+
+    RAM -.-> LOG
+    R1 -.-> LOG
+    MOD -.-> LOG
+    V1 -.-> LOG
+    LOG["★★ <b>LO QUE VALE FUERA DEL PROBLEMA</b> — §9<br/>identidades exactas · lemas de C-Ramsey ·<br/>negativos con certificado · instrumentos y datasets<br/><i>no depende de que la conjetura caiga</i>"]
+
+    classDef viva fill:#dcfce7,stroke:#16a34a,stroke-width:3px,color:#052e16
+    classDef frente fill:#fef3c7,stroke:#d97706,stroke-width:3px,color:#451a03
+    classDef cerrada fill:#f1f5f9,stroke:#94a3b8,stroke-width:1px,color:#0f172a
+    classDef refutada fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#450a0a
+    classDef valor fill:#e0e7ff,stroke:#4f46e5,stroke-width:2px,color:#1e1b4b
+    classDef raiz fill:#ffffff,stroke:#0f172a,stroke-width:3px,color:#0f172a
+    classDef hecho fill:#f0fdf4,stroke:#4ade80,stroke-width:1px,color:#052e16
+
+    class P,INF,SUP raiz
+    class R1,KS viva
+    class P2,LLT frente
+    class RAM,MOD,MS,DM,TECHO cerrada
+    class V1 refutada
+    class LOG valor
+    class P1,P3,INV,V2 hecho
+```
+
+```
+verde  rama VIVA        naranja  el frente abierto      gris  cerrada, con razón
+rojo   refutada         violeta  vale aparte (§9)       ══⟹  el camino crítico de hoy
+```
 
 ### Las ramas de matemática
 

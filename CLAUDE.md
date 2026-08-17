@@ -355,6 +355,39 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
   ⚠ Limitaciones: los 13+13+11 casos son **`gnp`** (los switchings transportan al host fijo,
   pero **(B) es propiedad del host** y ahí sólo está medida), y **todo cae FUERA de la banda**
   (`y ≤ 8` contra `2,5log₂20 ≈ 10,8`) — la trampa de la ventana vacía ya registrada.
+- **★★★ SUMAS DE COLUMNA + SPREAD, y `k` NO tiene que crecer (17/08, VM)** —
+  `R1_kswap_columnas_2026-08-17.md`. El lema del último paso, para `k`-swaps: con
+  `d'_u = |N(u) ∩ (S∖V)|`, `T = (S∖V)∪W` es `r`-regular **⟺** `|N(u)∩W| = r − d'_u` ∀`u`
+  (**sumas de columna**) + la condición del lado `W`; y **existe `r` admisible ⟺
+  `spread(S∖V) ≤ k`**. Verificado **tolerancia 0** contra enumeración bruta.
+  ★ **Reconciliación con `C4`, y con una corrección propia**: `Σ_t C(k,t)² = C(2k,k)`
+  (Vandermonde, `0` fallas `k=1..12`) ⟹ **el `p_k = C(2k,k)/4^k` de `C4` es la condición de
+  columnas con `t_u` PROMEDIADO**, y la tabla `c_k` sale **igual a la del repo por otro camino**
+  (`c=2,5→k=6`, `c=3→k=7`, `c=4→k=11`; asintótico `c_k = 2k/log₂(πk)` a `<2,5 %` desde `k=4`).
+  ⚠⚠ Pero **NO es identificación directa**: el promedio sobre `t_u` corresponde a `r = deg_S(u)`,
+  o sea **partir de un conjunto ya regular** ⟹ `m^k p_k^y` cuenta swaps que **preservan grados**,
+  y el último paso paga aparte la **factibilidad = spread**, que ese conteo no contiene.
+  ★ **Y el spread ya estaba en el repo sin engancharse**: `R1_LLT_no_transporta` («muchos
+  conjuntos con spread `≤ c√(y log y)` sale de concentración sola») **es** esta condición ⟹ el
+  ingrediente (A) no es «concentración de `φ`», es **conjuntos de spread chico**.
+  ★★ **El costo de la factibilidad NO VE `m`**: `log(1/P(spread ≤ s))/y` vale `0,5348 · 0,5326 ·
+  0,5355 · 0,5325` (`s=1`, `y=8`) a `m = 64,256,1024,4096` —**tres/cuatro cifras sobre 64× en
+  `m`**— mientras el presupuesto `ln(m/y)` crece `2,08 → 6,24`. Ley: **`f_k ≈ ½ln y − ln(k+1) +
+  O(1)`** (ventana contra `σ = √(y−1)/2`), que reproduce `s=2` a `0,02–0,06` (`s=4` cae fuera del
+  régimen `k ≪ σ`). ⟹ la condición es `(3/2)ln y ≲ ln m`, y en la banda `ln y ≈ ln log m`:
+  **se paga con margen `ln m/ln log m`, y ya a `k = 1`.**
+  ⟹ ⚠⚠ **`k` NO tiene que crecer en esta ruta, y ahora se sabe por qué**: `C4` pedía que el
+  descenso **termine** (⟹ `k` creciente, sin instrumento pasado `k=4`); el switching pide un
+  **primer momento con tolerancia** y paga `k·log m` **por paso** ⟹ subir `k` es desperdicio.
+  Es la razón de lo que dos instrumentos ya habían medido (`ρ_esc 0,367→0,598→0,733`).
+  **La pared de `C4` no está en el camino de esta ruta.**
+  ⚠ `(K-4)` el factor del host medido es plano en `m` y decae sólo `y^{−k/2}` (predice `×0,60` de
+  `y=6` a `10`, mide `×0,58`); regresión ✓. ⚠ **Criterio mal puesto, dicho**: el control de poder
+  de `(K-4)` iba sobre `#factibles ≥ 30` cuando **tenía que ir sobre `pred`** (aciertos
+  esperados) — las celdas `k=1,y=10` dan `meas=0` contra `pred≈1,8`, que no refuta nada.
+  ⟹ **queda UN abierto: (B) sobre un `C`-Ramsey** = `(LOW-W)` con `j = k`, y a `k=1` es «cuántos
+  `w` tienen un patrón COMPLETO prescrito sobre un `(y−1)`-conjunto de spread `≤ 1`» — el Lema 2
+  (Turán) es el mismo `j` pero para un **grado**, no para un patrón. Ahí está el salto.
 - **Lo que falta es #82**: la forma débil («para todo C-Ramsey existe `y = ω(log m)` con
   `N_y ≥ 1`») **es** la conjetura. No es un lema pendiente. La arquitectura de prueba son
   tres piezas: (P-1) hecha, (P-3) cerrada en la diagonal y **reducida a (CASI-GEMELOS)** en

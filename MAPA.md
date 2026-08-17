@@ -289,10 +289,35 @@ E. ★★★ (P-2) por SWITCHINGS ← LA VIVA (17/08). El doble conteo de McKay 
                               ⟹ documentos/R1_switch_matriz_2026-08-17.md
 ```
 
-**►► Lo accionable de (E), y son dos cosas separables**: **(B) sobre hosts de la clase** —
-`E_{S∈L_j}[#{(v,w) : S−v+w regular}]` en un `C`-Ramsey, que es `(LOW-W)` con `j` = el nivel— y
-**(A), que es escritura**: `φ` es cuadrático en `1_S` con suma fija ⟹ concentración por dos
-momentos.
+**►► (E) refinada el mismo día — `R1_kswap_columnas_2026-08-17.md`.** El lema del último paso para
+`k`-swaps: `T = (S∖V)∪W` es `r`-regular ⟺ **sumas de columna** `|N(u)∩W| = r − d'_u` + lado `W`,
+y existe `r` admisible ⟺ **`spread(S∖V) ≤ k`** (verificado tolerancia 0). Tres consecuencias:
+
+```
+1. el p_k = C(2k,k)/4^k de C4 es esa condicion con t_u PROMEDIADO (Vandermonde, 0 fallas
+   k=1..12) y la tabla c_k sale IGUAL a la del repo por otro camino (c=3 -> k=7 etc.)
+   ⚠ pero NO es identificacion: el promedio corresponde a r = deg_S(u), o sea partir de un
+   conjunto YA regular ⟹ m^k p_k^y cuenta swaps que PRESERVAN grados, y el ultimo paso
+   paga aparte la FACTIBILIDAD, que es el spread y que ese conteo no contiene
+2. ★ el ingrediente (A) NO es "concentracion de phi": es CONJUNTOS DE SPREAD CHICO — que es
+   literalmente lo que R1_LLT_no_transporta ya decia ("spread <= c sqrt(y log y) sale de
+   concentracion sola") y que estaba sin engancharse con esto
+3. ★★ el costo de la factibilidad NO VE m: log(1/P(spread<=s))/y da 0,5348 · 0,5326 ·
+   0,5355 · 0,5325 (s=1, y=8) a m = 64..4096 — tres cifras sobre 64x en m — mientras el
+   presupuesto ln(m/y) crece 2,08 -> 6,24.  Ley: f_k ~= (1/2)ln y - ln(k+1) + O(1)
+   ⟹ la condicion es (3/2)ln y <~ ln m, y en la banda ln y ~ ln log m
+   ⟹ SE PAGA CON MARGEN ln m / ln log m, Y YA A k = 1
+```
+
+⟹ ⚠⚠ **`k` NO tiene que crecer en esta ruta**: `C4` pedía que el descenso **termine** (⟹ `k`
+creciente, sin instrumento pasado `k=4`); el switching pide un **primer momento con tolerancia** y
+paga `k·log m` **por paso** ⟹ subir `k` es desperdicio. Es la razón de lo que `ρ_esc` y `(E-2)`
+ya habían medido. **La pared de `C4` no está en el camino de (E).**
+
+**►► Lo accionable, y ahora es UNA sola cosa**: **(B) sobre hosts de la clase** — a `k=1`,
+*cuántos `w` tienen un patrón COMPLETO prescrito sobre un `(y−1)`-conjunto de spread `≤ 1`*, que
+es `(LOW-W)` con `j = k`. El Lema 2 (Turán) es el mismo `j` pero para un **grado**, no para un
+patrón: **ahí está el salto.** ⚠ Y (A) baja a escritura elemental (una cota binomial de ventana).
 
 **★★★ Y (P-2) NO SE PUEDE ACOTAR: ES UN LLT (17/08)** — `R1_p2_es_LLT_2026-08-17.md`. Con el
 radio arreglado, el blanco es `p_eq ≈ y^{−y/2}`, superpolinomialmente chico en `m` en toda la

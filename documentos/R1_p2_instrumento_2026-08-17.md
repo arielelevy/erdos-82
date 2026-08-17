@@ -143,11 +143,17 @@ m = 64, y = 8     verdad 2^{−3,5} = 0,088   (medido 0,115)
 > enunciado correcto de `(P-2)` es **integrado** sobre el complemento de esa jerarquía, no
 > puntual fuera de dos puntos.
 
-⚠ **Y el presupuesto es ajustado, no holgado.** El `∫|Φ|` medido es `O(1)·N_y` a los tamaños
-accesibles (`R1_p2_generico`: la parte genérica sola da `0,85–1,04·N_y` a `y=6`, `m=20..30`, y
-el pico aporta otro `≈N_y`). O sea que la suma de los arcos secundarios **no tiene lugar de
-sobra**: hay que **calcularlos con su cancelación**, no acotarlos. **Abierto**, y es la forma
-correcta de lo que antes se llamaba `(P-2′)`.
+⚠ **El presupuesto medido es ajustado**: el `∫|Φ|` es `O(1)·N_y` a los tamaños accesibles
+(`R1_p2_generico`: la parte genérica sola da `0,85–1,04·N_y` a `y=6`, `m=20..30`, y el pico
+aporta otro `≈N_y`).
+
+> ⚠⚠ **CORREGIDO el mismo día — `R1_p2_arcos_2026-08-17.md`.** De acá se concluyó que «hay
+> que calcular los arcos con su cancelación, no acotarlos». **Es al revés para la parte
+> COHERENTE**: los arcos son colas gaussianas (`Q(w)/Q(0) ≈ λ^w/w!` con `λ = y·P(|N|>k)`),
+> se acotan en valor absoluto, y con un radio de excisión de `O(√log y)` desvíos su aporte
+> total queda en `O(1/y)` del principal. Lo ajustado de este `∫|Φ| = O(1)·N_y` es la
+> **FLUCTUACIÓN**, no los arcos coherentes — y son dos cosas distintas que esta medición
+> mezcla. El blanco se repara cambiando el **radio** de excisión, no el nivel.
 
 ### ★★★ Y la jerarquía de arcos **ES** la jerarquía de clases de patrón — *Derivado*
 

@@ -179,6 +179,18 @@ patrón de orden `w` (`w=1` = Lema 2 / Turán, `w=2` = Lema 3 / anidación). ⟹
 `(P-3)` cuantitativo son la misma pieza, ordenadas por `w`**, y el hueco `w ≥ 3` pasa a ser
 **el** frente.
 
+**★★ Y los arcos son colas gaussianas ⟹ no son la obstrucción**
+(`documentos/R1_p2_arcos_2026-08-17.md`). El pico de `W = |E_gnp[Φ]|/Φ(0)` es gaussiano de
+desvío `σ = 1/(π√(y−2))`, y excisando `k` desvíos el arco de orden `w` aporta
+`Q(w)/Q(0) ≈ λ^w/w!` con `λ = y·P(|N(0,1)|>k)` — una cola de **Poisson** en `w`. Con
+`k = 2√(log y)` (un factor `√log y` sobre el ancho del pico) **todos los arcos juntos aportan
+`O(1/y)` del término principal, y sale gratis**. Verificado con muestreo por importancia:
+control `2Q(0)/p_eq = 0,70–0,73` estable en `y`, y `Q(1)/Q(0)` medido siempre **por debajo** de
+`y·P(|N|>k)` (es cota superior). ⟹ **el blanco se repara cambiando el RADIO de excisión, no el
+nivel**, y lo que queda como obstrucción de `(P-2)` es la **fluctuación** `|Φ_G| − |E Φ|`, o sea
+cancelación de raíz cuadrada para el host concreto — donde viven el piso `√(Φ(0))` y el techo
+`y ≲ 1,3√m`, y donde tiene que entrar `λ`/Weyl.
+
 ⚠ **Dos hallazgos de R1 que tocan a (RAM):**
 
 1. **`λ` (= `B_spec`) no controla el conteo a una escala fija.** Refutado con certificado:

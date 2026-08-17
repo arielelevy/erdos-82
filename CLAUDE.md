@@ -126,10 +126,24 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
   de los DOS duales» **es falso, y falla en `gnp`**: con `θ = (t,0,…,0)` la propia fórmula del
   repo da `|Φ|/Φ(0) = |cos πt|^{y−1}`, o sea `2^{−(y−1)/2}` en `t=¼` — a `m=64,y=8` eso es
   `0,088` medido contra un blanco de `1,5·10⁻⁵`: **cuatro órdenes**. No hay dos puntos duales,
-  hay una **jerarquía de arcos** (arcos mayores/menores), y `(P-2)` tiene que ser un enunciado
-  **integrado** sobre el complemento de esa jerarquía. ⚠ Y el presupuesto es ajustado:
-  `∫|Φ| = O(1)·N_y` medido ⟹ los arcos hay que **calcularlos con su cancelación**, no
-  acotarlos. **Abierto.**
+  hay una **jerarquía de arcos** (arcos mayores/menores). **El arreglo es el RADIO de
+  excisión, no el nivel** (`R1_p2_arcos_2026-08-17.md`).
+- **★★ LOS ARCOS SON COLAS GAUSSIANAS ⟹ NO son la obstrucción** (`R1_p2_arcos`). Con
+  `log W ≈ −(π²/2)[(y−2)|θ|²+(Σθ)²]` el pico es gaussiano de desvío `σ = 1/(π√(y−2))`, y
+  excisando `k` desvíos el arco `w` aporta `Q(w)/Q(0) ≈ λ^w/w!` con **`λ = y·P(|N|>k)`**
+  (cola de **Poisson** en `w`). ⟹ con `k = 2√(log y)` —o sea `ρ = 2√(log y)/(π√y)`, un factor
+  `√log y` sobre el ancho del pico— **el total de los arcos queda en `O(1/y)` del principal, y
+  eso es gratis.** Verificado con muestreo por importancia: `2Q(0)/p_eq = 0,70–0,73` estable en
+  `y` (control), `Q(1)/Q(0)` medido **siempre por debajo** de `y·P(|N|>k)` (es cota superior:
+  `|cos|` decae más rápido que la gaussiana), y Poisson dentro de `O(1)`.
+  ⟹ **lo que queda como obstrucción de `(P-2)` es la FLUCTUACIÓN** `|Φ_G| − |E Φ|`, o sea
+  cancelación de raíz cuadrada para el host concreto — donde viven el piso `√(Φ(0))` y el techo
+  `y ≲ 1,3√m`, y donde tiene que entrar `λ`/Weyl.
+  ⚠ Corrige el cierre de `R1_p2_instrumento` §4 («hay que calcular los arcos con cancelación»):
+  es al revés para la parte **coherente**. Lo ajustado de `∫|Φ| = O(1)·N_y` es la fluctuación.
+  ⚠ Y sigue siendo el modelo de un host **balanceado**: cuánto vale cada arco depende del host
+  (`umbral` da `0,13` contra `2^{−(y−1)/2}` de `gnp`), y **eso** es el contenido de los lemas de
+  clases de patrón.
 - **★★★ Y LA JERARQUÍA DE ARCOS ES LA JERARQUÍA DE CLASES DE PATRÓN** (misma nota §4). El
   máximo de `S_struct` sobre hosts no degenerados cae **siempre** en un patrón con UNA sola
   coordenada distinta (6/6 tamaños), y por álgebra exacta ahí la fase colapsa a `¼·deg_S(v)`

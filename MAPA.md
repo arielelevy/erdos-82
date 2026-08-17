@@ -268,6 +268,16 @@ D. ★ ¿(P-2) es POR ESCALA?  ← EN CURSO. **Etapa 1 HECHA el 17/08** (R1_p2_i
                               escalas. Todos los instrumentos ya están pagados.
 ```
 
+**★★ Los ARCOS de (P-2) son colas gaussianas y NO son la obstrucción (17/08)** —
+`R1_p2_arcos_2026-08-17.md`. El arco de orden `w` aporta `Q(w)/Q(0) ≈ λ^w/w!` con
+`λ = y·P(|N|>k)` (Poisson en `w`, `k` = desvíos excisados), así que con `k = 2√(log y)` el
+total queda en `O(1/y)` del principal. ⟹ **el blanco se repara cambiando el RADIO de excisión,
+no el nivel** (el viejo excisaba dos PUNTOS, de medida cero — por eso era falso), y lo que
+queda como obstrucción es la **FLUCTUACIÓN** `|Φ_G| − |E Φ|`: cancelación de raíz cuadrada
+para el host concreto, donde viven el piso `√(Φ(0))` y el techo `y ≲ 1,3√m`, y donde entra
+`λ`/Weyl. ⚠ Es el modelo de un host balanceado; cuánto vale cada arco depende del host, y eso
+es el contenido de los lemas de clases de patrón.
+
 **★ Techo derivado (17/08)**: el blanco `(P-2′) = m^{y/2}·polylog` **es** el piso de
 fluctuación `√(C(m,y))`, y sólo está debajo del término principal si `m ≳ (π/2e)·y²`, o sea
 **`y ≲ 1,3·√m`** — verificado con conteos exactos (cruce en `y ≈ 7` a `m = 20..30`). ⟹ el

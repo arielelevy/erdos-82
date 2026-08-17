@@ -153,6 +153,20 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
   de los arcos de orden ≥ 3**. ⟹ **`(P-2)` y `(P-3)` cuantitativo son la misma pieza, y la
   variable que las ordena es `w`.** Y explica que `umbral` (anidación pura) sea el único host
   no degenerado que asoma (`0,05–0,13` contra `2^{−(y−1)/2}` de `gnp`).
+- **★★★ (P-2) NO SE PUEDE ACOTAR: ES UN LLT (17/08)** — `R1_p2_es_LLT_2026-08-17.md`. El
+  blanco es `p_eq ≈ y^{−y/2}`, **superpolinomialmente chico en `m` en toda la banda**, y las
+  **cuatro** rutas por valor absoluto pierden un factor exponencial en `y`:
+  `colisiones+CS` → `y^{(y−2)/4}` · `L^{2k}` → `p_eq^{1/2k}` · **Weyl** → da `m^{−1/2}` y es
+  **PLANO en `y`** (medido `0,31–0,40`, `cota/blanco` crece `5 → 25 → 100`; e **iterar
+  empeora**: el ahorro se degrada doblemente exponencial ⟹ haría falta `ℓ < 0` pasos) ·
+  **peel por clases** → `c^y` con `c ≈ 0,6` medido. ⟹ **el error no se acota, se CALCULA**, y
+  eso es un **teorema local**: `P(d(S)=c) = (1+o(1))g(c)` uniforme en la ventana central, que
+  controla el error **relativo** y nunca compara una cota absoluta contra `y^{−y/2}`.
+  ⚠⚠ **No es progreso: es identificar la herramienta.** `(P-2-LLT)` es el mismo enunciado y
+  sigue **Abierto**. Lo que se gana son cuatro rutas cerradas con certificado.
+  ★ **Y la línea (LLT) del `MAPA §3` deja de ser «retomable»: es el camino crítico de R1** —
+  misma pregunta. ⚠ Chequear antes de apoyarse: McKay–Wormald / Liebenau–Wormald dan LLT para
+  grafos **aleatorios**; acá el grafo está **fijo** y lo aleatorio es el `y`-conjunto.
 - **Lo que falta es #82**: la forma débil («para todo C-Ramsey existe `y = ω(log m)` con
   `N_y ≥ 1`») **es** la conjetura. No es un lema pendiente. La arquitectura de prueba son
   tres piezas: (P-1) hecha, (P-3) cerrada en la diagonal y **reducida a (CASI-GEMELOS)** en

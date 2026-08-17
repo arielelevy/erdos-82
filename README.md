@@ -189,7 +189,20 @@ control `2Q(0)/p_eq = 0,70–0,73` estable en `y`, y `Q(1)/Q(0)` medido siempre 
 `y·P(|N|>k)` (es cota superior). ⟹ **el blanco se repara cambiando el RADIO de excisión, no el
 nivel**, y lo que queda como obstrucción de `(P-2)` es la **fluctuación** `|Φ_G| − |E Φ|`, o sea
 cancelación de raíz cuadrada para el host concreto — donde viven el piso `√(Φ(0))` y el techo
-`y ≲ 1,3√m`, y donde tiene que entrar `λ`/Weyl.
+`y ≲ 1,3√m`.
+
+**★★★ Y ahí `(P-2)` resulta que NO SE PUEDE ACOTAR: es un teorema local**
+(`documentos/R1_p2_es_LLT_2026-08-17.md`). El blanco es `p_eq ≈ y^{−y/2}`, que en toda la banda
+(`y ≫ log m`) es **superpolinomialmente chico en `m`**. Cuatro rutas por valor absoluto, cuatro
+pérdidas exponenciales en `y`: colisiones + Cauchy–Schwarz (`y^{(y−2)/4}`), momentos `L^{2k}`
+(`p_eq^{1/2k}`), **Weyl** (da `m^{−1/2}` y es **plano en `y`** — medido `0,31–0,40`, con
+`cota/blanco` creciendo `5 → 25 → 100`; e **iterar empeora**, porque Cauchy–Schwarz repetido
+degrada el ahorro doblemente exponencial), y el **peel por clases de patrón** (`c^y`, `c ≈ 0,6`
+medido). ⟹ **el error no se acota, se calcula**, y eso es un LLT:
+`P(d(S) = c) = (1+o(1))·g(c)` uniforme en la ventana central, que controla el error **relativo**
+y nunca compara una cota absoluta contra `y^{−y/2}`. ⚠⚠ **No es progreso: es identificar la
+herramienta** — `(P-2-LLT)` es el mismo enunciado y sigue abierto. ★ Pero la **línea (LLT)**
+deja de ser «retomable» y pasa a ser **el camino crítico de R1**.
 
 ⚠ **Dos hallazgos de R1 que tocan a (RAM):**
 
@@ -559,7 +572,7 @@ codigo/
   certificar_hom.py          ★ hom EXACTO por CP-SAT + verificación a mano del conjunto
   R1_llt.jl, R1_clases.jl, R1_hom.py, R1_espectro.jl, R1_p2_colisiones.jl,
   R1_p2_perdida.jl, R1_p2_generico.jl, R1_p2_aguja.jl, R1_p2_banda.jl,
-  R1_p2_estructurado.jl, …
+  R1_p2_estructurado.jl, R1_p2_arcos.jl, R1_p2_arcos2.jl, R1_p2_weyl.jl, …
   resultados_R1/             los datos que respaldan la ley de intercambio y la certificación
 
   ── el solver exacto y su validación ──

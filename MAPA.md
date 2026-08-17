@@ -268,6 +268,14 @@ D. ★ ¿(P-2) es POR ESCALA?  ← EN CURSO. **Etapa 1 HECHA el 17/08** (R1_p2_i
                               escalas. Todos los instrumentos ya están pagados.
 ```
 
+**★★★ Y (P-2) NO SE PUEDE ACOTAR: ES UN LLT (17/08)** — `R1_p2_es_LLT_2026-08-17.md`. Con el
+radio arreglado, el blanco es `p_eq ≈ y^{−y/2}`, superpolinomialmente chico en `m` en toda la
+banda. **Cuatro** rutas por valor absoluto, cuatro pérdidas exponenciales en `y`: colisiones+CS
+(`y^{(y−2)/4}`), `L^{2k}` (`p_eq^{1/2k}`), **Weyl** (da `m^{−1/2}` y es PLANO en `y`; iterar
+EMPEORA — el ahorro se degrada doblemente exponencial), **peel por clases** (`c^y`, `c ≈ 0,6`
+medido). ⟹ el error **se calcula, no se acota** ⟹ es un **teorema local**, y la **línea (LLT)
+de §3 pasa a ser el camino crítico**. ⚠ No es progreso: es identificar la herramienta.
+
 **★★ Los ARCOS de (P-2) son colas gaussianas y NO son la obstrucción (17/08)** —
 `R1_p2_arcos_2026-08-17.md`. El arco de orden `w` aporta `Q(w)/Q(0) ≈ λ^w/w!` con
 `λ = y·P(|N|>k)` (Poisson en `w`, `k` = desvíos excisados), así que con `k = 2√(log y)` el
@@ -307,9 +315,16 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
 - **Paper type-based v2**: submitted (`7951719`); correspondencia D–M en curso
   (`correspondencia_DM_2026-08.md`). Post-anuncio: pedido suave de nota
   "independently announced" (evidencia de fechas en esa nota).
-- **Línea (LLT)** — retomable, NO OLVIDAR: ruta perturbativa de (LLT) sobre
-  McKay–Wormald/Liebenau–Wormald (ventana casi homogénea); pariente directo de (TRANS).
-  Detalle: estado §0quater y archivo del MAPA §4terdecies.
+- **★★★ Línea (LLT) — DEJA DE SER «RETOMABLE»: ES EL CAMINO CRÍTICO DE R1 (17/08).**
+  `R1_p2_es_LLT_2026-08-17.md` prueba que `(P-2)` **no se puede acotar** (cuatro rutas por
+  valor absoluto, todas con pérdida exponencial en `y`: colisiones `y^{(y-2)/4}`, `L^{2k}`,
+  Weyl `m^{-1/2}` plano en `y`, peel por clases `c^y`; blanco `y^{-y/2}`) ⟹ el error hay que
+  **calcularlo**, y eso es un teorema local. `(P-2-LLT)` y esta línea son la MISMA pregunta.
+  Ruta perturbativa de (LLT) sobre McKay–Wormald/Liebenau–Wormald (ventana casi homogénea);
+  pariente directo de (TRANS). Detalle: estado §0quater y archivo del MAPA §4terdecies.
+  ⚠ Chequear antes de apoyarse: esos LLT son para grafos **aleatorios**; en R1 el grafo está
+  **FIJO** (y adversarial dentro de la clase) y lo aleatorio es el `y`-conjunto. No es
+  automático — misma advertencia que la de Bukh-Sudakov en la nota de colisiones.
 - **k-swaps**: ⚠ **RE-PRIORIZAR** (`SUBIR_la_cota_2026-08-16.md`). Es la **única línea
   viva que NO está capeada**: opera a escala `ω(log m)`, donde la dicotomía por books **no
   puede** cerrarse —`ninguna ruta Ramsey pasa de 2·log₂n`, Erdős 1947— y se re-arma sobre

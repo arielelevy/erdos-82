@@ -1,0 +1,17 @@
+(P-2) por Weyl: el ahorro que hace falta contra el que da un paso
+
+ host     m  y |Phi|/Phi0  cota1paso     blanco cota/blanco    max|f|/m   prod|cos| peel^y/bl
+ gnp     12  4  1.076e-01  4.036e-01  8.008e-02   5.04e+00   6.867e-01   2.572e-01  2.78e+00
+ gnp     12  5  1.728e-03  3.694e-01  1.484e-02   2.49e+01   6.412e-01   4.022e-02  7.31e+00
+ gnp     14  4  3.411e-02  3.480e-01  8.008e-02   4.35e+00   7.065e-01   6.669e-02  3.11e+00
+ gnp     14  5  1.227e-02  3.083e-01  1.484e-02   2.08e+01   5.882e-01   3.364e-04  4.75e+00
+ gnp     12  6  1.201e-02  3.823e-01  3.784e-03   1.01e+02   5.601e-01   5.126e-03  8.16e+00
+ aks     12  4  5.820e-02  3.519e-01  8.008e-02   4.39e+00   6.102e-01   1.049e-01  1.73e+00
+ aks     12  5  1.472e-02  3.709e-01  1.484e-02   2.50e+01   6.064e-01   9.887e-02  5.53e+00
+ aks     14  4  5.877e-02  3.563e-01  8.008e-02   4.45e+00   7.049e-01   1.846e-01  3.08e+00
+ aks     14  5  1.637e-03  3.218e-01  1.484e-02   2.17e+01   6.392e-01   4.807e-02  7.19e+00
+ aks     12  6  8.525e-03  3.699e-01  3.784e-03   9.78e+01   5.620e-01   3.363e-03  8.33e+00
+
+(I-2) cota1paso >= |Phi|/Phi0 siempre (es cota)
+(I-3) cota/blanco: si crece con y, Weyl no llega — y los pasos EMPEORAN
+(I-4) peel^y/bl: el peel por clases da (max|f|/m)^y; si >> 1, tampoco llega

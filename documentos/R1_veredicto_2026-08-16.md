@@ -267,3 +267,35 @@ cobrarle al adversario.**
 medirla en `m = 32, 36, 40` antes de tomarla en serio, y la pendiente `1,7` no significa
 nada todavía — lo que importa es si `f` es **lineal en `t`** (entonces `hom = O(log m)`
 acota el hundimiento) o si se satura.
+
+### ⚠ Y el límite de la ley, dicho antes de que alguien la tome por más de lo que es
+
+Certificados los `hom` de **los 23 adversarios de banda** (`m = 24..40`, CP-SAT): los 23
+son **consistentes** con la ley —los superficiales de `m = 32/36/40` tienen `C = 1,13–1,35`,
+`hom` bajo como corresponde—, pero **sólo `m = 28` la pone a prueba**, porque sólo ahí la
+búsqueda llegó a la fase fría y se hundió. Y ahí la forma de `f` es:
+
+```
+t = |log ϱ|      0,185   1,009   3,091   4,042   4,960   5,476
+C = hom/log₂m    1,040   1,664   2,496   3,120   2,912   2,912
+                 └── pendiente ≈ 0,54 ──┘        └─ SATURA ─┘
+```
+
+⚠⚠ **A `m = 28`, `C = 2,9` significa `hom = 14 = m/2`.** Distinguir si el adversario
+necesita `hom = Θ(log m)` con constante grande —**sigue siendo C-Ramsey, y entonces la ley
+no sirve**— o `hom = Ω(m^ε)` —**fuera de la clase, y entonces sí sirve**— es imposible a
+este tamaño. Es exactamente la regla que este repo tiene escrita:
+
+> *«a `n ≤ 64` las escalas `2log₂n`, `n^{2/3}` y `0,3n` coinciden numéricamente: ninguna
+> búsqueda en ese rango separa `Θ(n)` de `Θ(log n)`».*
+
+⟹ **La ley de intercambio es una buena FORMULACIÓN y no es testeable a los tamaños
+alcanzables.** Lo que sí queda:
+
+```
+la formulación        cuantitativa, con parámetro medible en los dos lados, y las dos
+                      ramas cierran — estrictamente mejor que el existencial pelado
+la evidencia          monotonía 9/9 a m=28 con hom certificado, y 23/23 consistentes
+lo que NO se puede    decidir si f es lineal o satura, o sea si la ley vale asintóticamente
+                      ⟹ hay que PROBARLA, no medirla; medirla más es tirar cómputo
+```

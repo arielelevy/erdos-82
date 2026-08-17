@@ -107,39 +107,52 @@ lo dejaron". "does not address" se leería como un hueco en su paper; lo que hub
 decisión suya, registrada arriba (§2026-08-12: "that nice idea was entirely yours").
 **No volver a proponer el cambio.**
 
-**Texto final del comment (versión del 2026-08-17), verbatim:**
+⚠ **El post NO lleva el mecanismo** (decisión de Ariel): fuera la logística truncada, las
+condiciones del kernel, qué dicen las dos hipótesis, cuáles son los dos pasos que faltan, el
+rango complementario. **Sólo resultados finales; el que quiera el cómo abre el paper.** La
+única concesión es la cláusula de estrechez, convertida en puntero ("the paper says how
+narrow") en vez de enumeración — 15 palabras que separan reclamar la barrera para cualquier
+graphon de reclamarla para lo que el paper define. Resultado: **216 palabras, 13 % más corto
+que el post anterior** (249).
+
+**Texto PUBLICADO (edit del 2026-08-17), verbatim — verificado carácter por carácter contra
+el sitio, `identico: True`, sin mojibake; los ocho símbolos unicode (`√ ≥ − ≍ ε ² ≤ —`)
+sobrevivieron el textarea:**
 
 ```
 Update (14 Aug 2026): Dyson and McKay have now proved G(k) ≥ (1/(2e)−o(1))k²,
-equivalently F(n) ≤ (√(2e)+o(1))√n, via an elegant truncated-logistic variant of
-their random graph model (Theorem 1.1 of v3 of [DyMc26], arXiv:2604.08215). This
-improves the 9/163 = 0.0552… recorded above to 1/(2e) = 0.1839… .
+equivalently F(n) ≤ (√(2e)+o(1))√n ([DyMc26] v3, arXiv:2604.08215), replacing the
+9/163 recorded above.
 
 My paper (arXiv:2608.08169 v2) concerns the opposite direction, which they
-deliberately left open. Writing F(G) for the largest order of a regular induced
-subgraph of a given graph G — so F(n) = min of F(G) over graphs of order n — the
-conjecture is that every graph drawn from such a model (types iid uniform, edge ij
-present independently with probability W(x_i,x_j), for a symmetric Lipschitz kernel
-W bounded away from 0 and 1 with least Lipschitz constant L > 0) satisfies
+deliberately left open. Write F(G) for the largest order of a regular induced
+subgraph of G, so F(n) = min of F(G) over graphs of order n. The conjecture: every
+graph drawn from a model in the type-based family defined in the paper satisfies
 F(G) ≥ (√(2e)−o(1))√n a.a.s. If true, √(2e) is optimal for that family, and any
-further improvement on the upper bound — in particular any counterexample to the
-conjecture stated in this problem — would have to leave it. I should stress that
-the family is narrower than the informal phrase "type-based" suggests: it excludes
-step and discontinuous kernels, kernels attaining 0 or 1, and n-dependent type
-spaces, and the barrier claims nothing about those.
+further improvement on the upper bound — in particular any counterexample to this
+problem's conjecture — must leave it. The family is narrower than "type-based"
+suggests; the paper says how narrow, and claims nothing beyond it.
 
-v2 proves the statement at exponent level, F(G) ≥ n^(1/2−ε) a.a.s., conditionally
-on two explicitly stated hypotheses: an inhomogeneous local-limit lower bound, and
-a correlation estimate at sublinear overlaps (the complementary range, including
-full overlap, needs no correlation input). It also records the exact-curvature
-first-moment computation that independently identifies √(2e) — two analytic steps
-are missing for that to be a second proof of their theorem, and I do not claim
-them — together with 108 certified exact values of F consistent with the predicted
-crossover F ≍ min(n^(2/3), √(n/L)). Data and an independent verifier are at the
-gist linked in the paper
-(https://gist.github.com/arielelevy/c9cf5b142951db0c7d179a3656098835).
+What v2 proves: F(G) ≥ n^(1/2−ε) a.a.s., conditional on two hypotheses stated
+explicitly there. It also records a first-moment computation that independently
+identifies √(2e) (not a second proof), and 108 certified exact values of F
+consistent with the predicted crossover F ≍ min(n^(2/3), √(n/L)), L the least
+Lipschitz constant of the kernel. Data and an independent verifier:
+https://gist.github.com/arielelevy/c9cf5b142951db0c7d179a3656098835
 
-I thank Dyson and McKay for their detailed comments on v1, which v2 follows
-closely. AI disclosure: developed with substantial assistance from Claude
-(Anthropic); all derivations were checked by hand and against exact computations.
+Thanks to Dyson and McKay for their detailed comments on v1.
+
+AI disclosure: developed with substantial assistance from Claude (Anthropic); all
+derivations checked by hand and against exact computations.
 ```
+
+**Encaje con la página #82 (leída el 17/08)**: la página define `G(n)` igual ("the minimal
+`m` such that every graph on `m` vertices contains a regular induced subgraph on at least `n`
+vertices") y registra `G(k) ≥ (9/163)k²`, que es lo que el comment reemplaza — o sea que
+**cuando Bloom actualice la página, este comment es el diff**. El comment conserva el
+timestamp `14:04 on 11 Aug 2026`; el prefijo "Update" es lo que fecha el contenido.
+
+⚠ Estilo: los otros comments de Ariel en el thread usan LaTeX (renderizan en fuente
+matemática); éste usa unicode plano. Es cosmético y en un párrafo denso el unicode se lee
+mejor — **no cambiarlo por cambiarlo**, pero si algún día se reescribe, ésa es la
+inconsistencia.

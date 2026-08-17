@@ -69,15 +69,21 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
 - **Lo que falta es #82**: la forma débil («para todo C-Ramsey existe `y = ω(log m)` con
   `N_y ≥ 1`») **es** la conjetura. No es un lema pendiente.
 
-⚠⚠ **DOS COSAS QUE TOCAN A (RAM) Y HAY QUE CHEQUEAR**
+⚠⚠ **DOS COSAS QUE TOCAN A (RAM)** (la 1 ya chequeada y cerrada; la 2 es accionable)
 
 1. **`λ` (=`B_spec`) NO controla el conteo a una escala fija** — refutado con certificado
    (Lema 7): hay hosts con `λ` dentro del rango de `gnp` que hunden `y=7` **110×**
-   (`hom = 6` certificado por CP-SAT, hex guardado). La cadena de (RAM) trabaja a **una
-   escala fija** y descansa en `B_spec`: si algún eslabón afirma «`B_spec` ⟹ el conteo a
-   esa escala», **este adversario es contraejemplo candidato**. No está refutado —
-   la cadena usa promedios por celda, tiene (H1) y el perfil, y `m=28` es chico— pero
-   **hay que leer el enunciado exacto y correr el adversario contra él**.
+   (`hom = 6` certificado por CP-SAT, hex guardado). Eso sigue en pie: **(H1)+(H2) no
+   impiden que el conteo a una escala se hunda**.
+   ⚠⚠ **AVISO 1 — CHEQUEADO Y CERRADO el 2026-08-16 (noche).** Se le corrió al adversario el
+   **estadístico propio de la cadena**. ⚠ Primero con el equivocado (`E_rel`), que el
+   propio `E2_reparacion` §3 declara **sin poder** (su control R4 falla). Con el que sí
+   discrimina —`Σ|λ·corr|`, sanos `0,12–0,88` contra twin `9–43`— el resultado es limpio:
+   **los siete adversarios que cumplen (H1)+(H2) dan `0,145–0,537`, o sea el rango sano**
+   (`gnp` da `0,371`). El único patológico (`98` y `1680`, peor que el twin) tiene
+   `gap(H1) = 1,0000` exacto ⟹ **(H1) lo excluye**. ⟹ **la cadena es robusta a este
+   adversario y (H1) tiene poder real.** ⚠ Es evidencia, no prueba: el test usa la `ω`
+   simplificada, y esa misma nota dice que hay que rehacerlo con la `ω` real de S1.1.
 2. **Redondear `y` al `≡ 1 (mod 4)` más cercano es gratis y compra robustez.** Por el
    handshake `y·r` es par: con `y` impar sólo hay `r` pares (mitad de términos), y con
    `y ≡ 3 (mod 4)` el blanco queda además descentrado. Medido: `log ϱ ≈ +0,30` (par) /

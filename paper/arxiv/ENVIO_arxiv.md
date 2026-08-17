@@ -2,6 +2,42 @@
 
 ---
 
+## ⚠ PENDIENTE PARA EL PRÓXIMO REPLACE (v3) — no justifica un replace por sí solo
+
+**Ya corregido en el `.tex` (2026-08-16); sube con el próximo replace, sea cual sea.**
+
+- **El `\thanks` del mail rompía el título en el HTML de arXiv.** En `amsart`, `\thanks`
+  pertenece al bloque de **título**, no al autor: `pdflatex` lo saca como nota al pie de la
+  página 1 (bien), pero **LaTeXML** —el motor de `arxiv.org/html/`— lo renderiza *inline
+  dentro del `<h1>`*, sin separador. En la v2 el título se lee
+  `...of type-based random graphsThanks: Email address: ariel.e.levy@gmail.com`, y el mail
+  aparece **antes** del nombre del autor. Verificado en el HTML crudo de
+  `arxiv.org/html/2608.08169v2`:
+
+  ```html
+  <h1 class="ltx_title_document">...of type-based random graphs<span class="ltx_pubnote
+  ltx_role_thanks"><span class="ltx_note_name">Thanks:&nbsp;</span>...
+  ```
+
+  **Fix aplicado**: `\thanks{...}` → `\email{ariel.e.levy@gmail.com}` (el comando nativo de
+  `amsart`, va al bloque de dirección al final). El `.tex` lleva el comentario explicando
+  por qué, para que no vuelva. **Recompilado en carpeta limpia con `pdflatex` ×2: 0 errores,
+  0 referencias/citas indefinidas, 13 páginas**, y el mail sale como
+  `Email address: ariel.e.levy@gmail.com` al cierre del artículo.
+- **Al armar el replace**: actualizar `\date{August 14, 2026}` (línea 36 del `.tex`) y
+  regenerar el tarball — el `erdos82_arxiv_v2.tar.gz` que está acá es el de la v2 y **no**
+  tiene el fix.
+
+⚠ **Lo que NO es un problema** (para no volver a investigarlo): en el HTML de arXiv, las
+líneas `License: arXiv.org perpetual non-exclusive license` y
+`arXiv:2608.08169v2 [math.CO] 14 Aug 2026` las **inyecta arXiv** (`<div id="watermark-tr">`),
+no el documento; y si un previsualizador corta el abstract en
+*"...regular induced subgraph of "*, es porque ahí arranca el primer `<math>` y la
+extracción a texto plano se frena en el MathML. **El abstract en `/abs/` está completo y
+con `\ref{sec:intro}` resuelto.**
+
+---
+
 ## ⚠ v2 (2026-08-14) — REEMPLAZO tras la crítica de Dyson–McKay
 
 La v1 se anunció con los dos teoremas mal etiquetados; la crítica (12/08) los desarmó y

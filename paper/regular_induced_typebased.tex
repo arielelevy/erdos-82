@@ -26,7 +26,13 @@
 {The lower-bound problem for regular induced subgraphs\\ of type-based random graphs}
 
 \author{Ariel Edgardo Levy}
-\thanks{\textit{Email address:} \texttt{ariel.e.levy@gmail.com}}
+% NO usar \thanks para el mail: en amsart \thanks pertenece al bloque de TITULO, no al
+% autor. En pdflatex sale como nota al pie (bien), pero LaTeXML -- el motor del HTML de
+% arXiv -- lo renderiza INLINE dentro del <h1>, sin separador: el titulo de la v2 se ve
+% "...of type-based random graphsThanks: Email address: ariel.e.levy@gmail.com", y el mail
+% aparece ANTES del nombre del autor. \email es el comando nativo de amsart para esto y va
+% al bloque de direccion al final. (Detectado 2026-08-16 sobre arxiv.org/html/2608.08169v2.)
+\email{ariel.e.levy@gmail.com}
 \date{August 14, 2026}
 
 \begin{abstract}

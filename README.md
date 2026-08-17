@@ -72,9 +72,11 @@ que rompería el conteo y el `hom` grande que la hipótesis excluye **son la mis
 
 1. **`λ` (= `B_spec`) no controla el conteo a una escala fija.** Refutado con certificado:
    hay hosts con `λ` dentro del rango de `gnp` (`0,93` y `0,95` contra `0,85`/`0,95`) que
-   hunden `y = 7` por **45× y 110×**, con `hom = 6` certificado por CP-SAT. Como (RAM)
-   trabaja a **una escala fija** y descansa en `B_spec`, cualquier eslabón que afirme
-   «`B_spec` ⟹ el conteo a esa escala» tiene acá un **contraejemplo candidato**.
+   hunden `y = 7` por **45× y 110×**, con `hom = 6` certificado por CP-SAT.
+   ✅ **Chequeado contra la cadena y CERRADO**: con el estadístico que sí discrimina
+   (`Σ|λ·corr|`), los siete adversarios que cumplen (H1)+(H2) caen en el rango sano
+   (`0,145–0,537` contra `0,371` de `gnp`), y el único patológico (`98`/`1680`, peor que
+   el twin) **viola (H1)**. La cadena es robusta a esto y **(H1) tiene poder real**.
 2. **Redondear `y` al `≡ 1 (mod 4)` más cercano es gratis, y compra robustez.** El
    handshake fuerza `y·r` par: con `y` impar sólo hay `r` pares, y con `y ≡ 3 (mod 4)` el
    blanco queda además descentrado. Medido: `log ϱ ≈ +0,30` (par) / `−0,20` (`1 mod 4`) /

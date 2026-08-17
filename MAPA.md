@@ -208,10 +208,13 @@ abierto           la forma débil ES #82; y (ND-w) para w ≥ 3, que es hueco de
 
 **⚠ Lo que R1 le dice a (RAM), y hay que verificarlo (ítem accionable):**
 
-1. **Contraejemplo candidato a `B_spec`**: hosts con `λ` en el rango de `gnp` que hunden
-   una escala 110×. (RAM) trabaja a **una escala fija** y descansa en `B_spec`. Leer el
-   enunciado exacto del eslabón y correr el adversario contra él (hex y `hom` certificado
-   guardados en `codigo/resultados_funsearch/R1_adv_m28_hex.txt`).
+1. ~~Contraejemplo candidato a `B_spec`~~ — **CHEQUEADO Y CERRADO (16/08 noche)**. Con el
+   estadístico que sí discrimina (`Σ|λ·corr|`; `E_rel` no sirve, su control R4 falla), los
+   siete adversarios que cumplen (H1)+(H2) dan `0,145–0,537` = rango sano (`gnp` 0,371). El
+   único patológico (98 y 1680, peor que el twin) **viola (H1)** con `gap = 1,0000`.
+   ⟹ la cadena es robusta y **(H1) tiene poder real**. Sigue en pie el hecho de fondo:
+   (H1)+(H2) no impiden que el conteo a una escala se hunda 110×; simplemente eso no llega
+   al estadístico de la cadena. Evidencia, no prueba (usa la `ω` simplificada).
 2. **Redondear `y` a `≡ 1 (mod 4)` es gratis** y evita la única escala que un adversario
    con `λ` normal puede hundir (23/23 corridas eligieron `y ≡ 3 mod 4`).
 

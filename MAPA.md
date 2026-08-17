@@ -185,6 +185,36 @@ la vara                Medido, margen 0,79 %    Medido, margen 2,45 %
 estado + pasada adversarial. Los dos gates de hoy encontraron, entre otras cosas, dos
 errores que cambiaban enunciados y que **tres revisiones a mano no habían visto**.
 
+## 2bis. ►►► R1 — la línea abierta el 2026-08-16, y es la de mayor prioridad
+
+**Entrada: `documentos/R1_veredicto_2026-08-16.md`; lemas: `R1_lemas_2026-08-16.md`;
+criterios prefijados: `R1_criterios_2026-08-16.md`.**
+
+`F ≥ max(ω,α)` ⟹ **WLOG `hom ≤ C log n`** — la hipótesis C-Ramsey es gratis, y es la
+misma dicotomía de (RAM) leída al revés: (RAM) usó Ramsey como piso (capeada por
+construcción), R1 lo usa como hipótesis (no capea nada).
+
+```
+techo medido      y* ~ m^{0,51–0,67} sobre 15 perfiles; mínimo en √m
+                  control: el perfil plano reproduce el m^{2/3} de KSW ✓
+gates corridos    G1 hom exacto (CP-SAT) · G2 conteo exhaustivo + pendiente · G4 clases
+                  de patrón hasta m=2048 · G3 adversario dentro de la clase — PASAN todos
+probado           8 lemas (R1_lemas): la identidad de clases (10.800/10.800), Turán w=1,
+                  cadena anidada ⟹ independiente (ajustado), (ND-2) bajo (H1), promedio
+                  Ω(m/log^w m), la cadena usa PARES
+refutado propio   (BIP) densidad bipartita · «λ chico ⟹ conteo a escala y» (Lema 7)
+abierto           la forma débil ES #82; y (ND-w) para w ≥ 3, que es hueco de TAMAÑO
+```
+
+**⚠ Lo que R1 le dice a (RAM), y hay que verificarlo (ítem accionable):**
+
+1. **Contraejemplo candidato a `B_spec`**: hosts con `λ` en el rango de `gnp` que hunden
+   una escala 110×. (RAM) trabaja a **una escala fija** y descansa en `B_spec`. Leer el
+   enunciado exacto del eslabón y correr el adversario contra él (hex y `hom` certificado
+   guardados en `codigo/resultados_funsearch/R1_adv_m28_hex.txt`).
+2. **Redondear `y` a `≡ 1 (mod 4)` es gratis** y evita la única escala que un adversario
+   con `λ` normal puede hundir (23/23 corridas eligieron `y ≡ 3 mod 4`).
+
 ## 3. Otras líneas vivas (fuera de (RAM))
 
 - **Paper type-based v2**: submitted (`7951719`); correspondencia D–M en curso
@@ -198,9 +228,11 @@ errores que cambiaban enunciados y que **tres revisiones a mano no habían visto
   puede** cerrarse —`ninguna ruta Ramsey pasa de 2·log₂n`, Erdős 1947— y se re-arma sobre
   A1/A2 con `τ` **potencialmente polinomial**. O sea que subir `0,5224 → 0,5356` y
   reanimar swaps **son preguntas distintas**: la segunda es la que corresponde a #82.
-  Accionable: **C4** (barato, con control propio: `k=1` debe reproducir el `0–4 %` de
-  `medir_steering`) y después **C3**, que es binario — si `τ` crece con `y` la línea vive;
-  si queda `O(1)`, se rediseña la dicotomía. Hueco conocido: `log m` en la rama
+  ⚠ **C4 YA SE CORRIÓ (2026-08-16) y CUMPLE**: enumeración completa validada par por
+  par contra fuerza bruta, control `k=1` en `0,0–2,0 %` (reproduce el `0–4 %` de
+  `medir_steering`), y el greedy revive **0 % → 77 % → 100 %** en `k = 1,2,3` con los
+  testigos verificados regulares a mano. Queda **C3**, que es binario y sigue sin correr —
+  si `τ` crece con `y` la línea vive; si queda `O(1)`, se rediseña la dicotomía. Hueco conocido: `log m` en la rama
   estructural a escala `ω(log m)`. Plan y criterios: `kswaps_plan_2026-08-11.md`.
 - **(BOOT′ v2) / T1-RLCD**: retomables si (RAM) se traba. `F ≥ 2,34√m` en la ventana
   estrecha (serie `F/m^{2/3}` plana 1,25–1,53, `m ≤ 64`); T1 ⟸ RLCD vía determinante de

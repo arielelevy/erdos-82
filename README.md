@@ -1,4 +1,4 @@
-# Erdős Problem #82 — estado al cierre de la línea (RAM)
+# Erdős Problem #82 — estado vigente: (RAM) cerrada, **R1** abierta
 
 > **Este README dice el estado vigente y nada más.** No hay registro de jornada acá: el
 > histórico está en [`historia/`](historia/) y en las notas fechadas de
@@ -18,6 +18,7 @@ cota superior             f(n) ≤ (√(2e)+o(1))·√n = 2,3316√n Dyson–McK
 
 - **¿Querés la técnica en prosa, sin el detalle?** → [`LA_LOGICA_DE_RAM.md`](LA_LOGICA_DE_RAM.md)
 - **¿Vas a retomar #82 por otro camino?** → [`PARA_EL_QUE_SIGA.md`](PARA_EL_QUE_SIGA.md) **primero**
+- **La línea viva hoy** → **R1**, abajo, y [`documentos/R1_veredicto_2026-08-16.md`](documentos/R1_veredicto_2026-08-16.md)
 - **Estado autoritativo** → [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md)
 - **Mapa de decisión vigente** → [`MAPA.md`](MAPA.md)
 - **Estatus canónico de los teoremas** → [`documentos/ESTATUS_teoremas_2026-08-16.md`](documentos/ESTATUS_teoremas_2026-08-16.md)
@@ -38,6 +39,51 @@ Esta línea llegó a `0,5224·log₂n`. Aunque alguien llegara a `2`, **el probl
 abierto**. Por eso subir la constante **no es un camino hacia la conjetura**, y por eso
 lo que este trabajo ofrece es *el aparato* —que genera la ganancia sin invocar Ramsey— y
 *los límites con certificado*.
+
+---
+
+## ►►► Y una línea NUEVA que sí está viva: **R1** (2026-08-16)
+
+Cerrar (RAM) dejó ver el reencuadre que faltaba, y es de una línea:
+
+> `F(G) ≥ max(ω,α)` ⟹ si `hom(G) = ω(log n)` **ya está**. Luego **WLOG `hom ≤ C·log n`:
+> el grafo es C-Ramsey, y esa hipótesis es GRATIS.**
+
+Es la **misma dicotomía de (RAM) leída al revés**. (RAM) usó Ramsey como **piso**
+(`f ≥ g·log₂n + δ`) y por eso quedó capeada por construcción; R1 lo usa como **hipótesis**,
+y una hipótesis no capea nada. Le dimos de comer al aparato la información equivocada.
+
+```
+techo medido      y* ~ m^{0,51–0,67} sobre 15 perfiles de grado; el mínimo cae en √m
+                  control: el perfil plano reproduce el m^{2/3} de KSW  ✓
+                  ⟹ si cierra, da f(n) = n^{Ω(1)} — la conjetura con margen, no +δ
+gates corridos    hom exacto (CP-SAT) · conteo exhaustivo + pendiente · clases de patrón
+                  hasta m=2048 · adversario dentro de la clase        — PASAN los cuatro
+probado           8 lemas, en documentos/R1_lemas_2026-08-16.md
+abierto           la forma débil ES #82. No es un lema pendiente.
+```
+
+**El lema central, y explica todo el fenómeno**: `N(u) ⊆ N(v) ⟹ u ≁ v` (si no, `v ∈ N(v)`).
+Luego toda cadena de anidación **es un conjunto independiente** — verificado y ajustado: en
+el grafo umbral la cadena mide `512` y `α` mide `512`, el mismo objeto. ⟹ *la degeneración
+que rompería el conteo y el `hom` grande que la hipótesis excluye **son la misma cosa**.*
+
+⚠ **Dos hallazgos de R1 que tocan a (RAM)** y hay que verificar contra el manuscrito:
+
+1. **`λ` (= `B_spec`) no controla el conteo a una escala fija.** Refutado con certificado:
+   hay hosts con `λ` dentro del rango de `gnp` (`0,93` y `0,95` contra `0,85`/`0,95`) que
+   hunden `y = 7` por **45× y 110×**, con `hom = 6` certificado por CP-SAT. Como (RAM)
+   trabaja a **una escala fija** y descansa en `B_spec`, cualquier eslabón que afirme
+   «`B_spec` ⟹ el conteo a esa escala» tiene acá un **contraejemplo candidato**.
+2. **Redondear `y` al `≡ 1 (mod 4)` más cercano es gratis, y compra robustez.** El
+   handshake fuerza `y·r` par: con `y` impar sólo hay `r` pares, y con `y ≡ 3 (mod 4)` el
+   blanco queda además descentrado. Medido: `log ϱ ≈ +0,30` (par) / `−0,20` (`1 mod 4`) /
+   `−0,70` (`3 mod 4`), y **el adversario eligió `y ≡ 3 (mod 4)` en 23 de 23 corridas**
+   independientes (5 tamaños, 2 modos). Cambiar `y` en `O(1)` no cuesta nada.
+
+Entrada: [`documentos/R1_veredicto_2026-08-16.md`](documentos/R1_veredicto_2026-08-16.md) ·
+lemas: [`R1_lemas_2026-08-16.md`](documentos/R1_lemas_2026-08-16.md) · criterios fijados
+antes de medir: [`R1_criterios_2026-08-16.md`](documentos/R1_criterios_2026-08-16.md).
 
 ---
 

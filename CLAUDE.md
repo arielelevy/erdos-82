@@ -53,6 +53,37 @@ C3/C4 ya fijados y sin correr**.
 **No reabrir** la optimización de la constante: el techo `δ* = 0,0356` es **externo**
 (envolvente de Ramsey off-diagonal, mínimo plano, cinco confirmaciones).
 
+## ►►► LÍNEA NUEVA VIVA: **R1** — leer `documentos/R1_veredicto_2026-08-16.md`
+
+**Abierta el 2026-08-16.** Reencuadre: `F ≥ max(ω,α)` ⟹ si `hom = ω(log n)` ya está,
+luego **WLOG `hom ≤ C log n`: el grafo es C-Ramsey, y esa hipótesis es GRATIS**. Es la
+misma dicotomía de (RAM) leída al revés — (RAM) usó Ramsey como **piso** (y por eso quedó
+capeada); R1 lo usa como **hipótesis** (y no capea nada).
+
+- **Techo medido**: `y* ~ m^{0,51–0,67}` sobre 15 perfiles (control: el plano reproduce el
+  `m^{2/3}` de KSW). El mínimo cae en `√m`. ⟹ **si cierra, da `n^{Ω(1)}`, no una constante.**
+- **Lemas probados**: `R1_lemas_2026-08-16.md` (8 lemas + 2 refutaciones propias).
+  El central: **`N(u) ⊆ N(v) ⟹ u ≁ v`**, luego toda cadena de anidación es un
+  independiente ⟹ *la degeneración que rompe el conteo y el `hom` grande que la hipótesis
+  excluye son el mismo objeto.*
+- **Lo que falta es #82**: la forma débil («para todo C-Ramsey existe `y = ω(log m)` con
+  `N_y ≥ 1`») **es** la conjetura. No es un lema pendiente.
+
+⚠⚠ **DOS COSAS QUE TOCAN A (RAM) Y HAY QUE CHEQUEAR**
+
+1. **`λ` (=`B_spec`) NO controla el conteo a una escala fija** — refutado con certificado
+   (Lema 7): hay hosts con `λ` dentro del rango de `gnp` que hunden `y=7` **110×**
+   (`hom = 6` certificado por CP-SAT, hex guardado). La cadena de (RAM) trabaja a **una
+   escala fija** y descansa en `B_spec`: si algún eslabón afirma «`B_spec` ⟹ el conteo a
+   esa escala», **este adversario es contraejemplo candidato**. No está refutado —
+   la cadena usa promedios por celda, tiene (H1) y el perfil, y `m=28` es chico— pero
+   **hay que leer el enunciado exacto y correr el adversario contra él**.
+2. **Redondear `y` al `≡ 1 (mod 4)` más cercano es gratis y compra robustez.** Por el
+   handshake `y·r` es par: con `y` impar sólo hay `r` pares (mitad de términos), y con
+   `y ≡ 3 (mod 4)` el blanco queda además descentrado. Medido: `log ϱ ≈ +0,30` (par) /
+   `−0,20` (`1 mod 4`) / `−0,70` (`3 mod 4`), y **el adversario eligió `y ≡ 3 (mod 4)` en
+   23 de 23 corridas** (5 tamaños, 2 modos). Cambiar `y` en `O(1)` sale gratis.
+
 ## Estado en cinco líneas — el detalle en `estado_2026-08-09.md`
 
 - **(RAM): estatus al cierre del 2026-08-16 — la tabla canónica está en

@@ -198,14 +198,19 @@ construcción), R1 lo usa como hipótesis (no capea nada).
 ```
 techo medido      y* ~ m^{0,51–0,67} sobre 15 perfiles; mínimo en √m
                   control: el perfil plano reproduce el m^{2/3} de KSW ✓
+techo DERIVADO    ★ 17/08: y ≲ 1,3·√m, y es el piso de fluctuación cruzando el término
+                  principal (m ≳ (π/2e)y²). Verificado con conteos exactos, cruce en
+                  y ≈ 7 a m = 20..30 ⟹ el extremo √m del techo medido queda derivado
 gates corridos    G1 hom exacto (CP-SAT) · G2 conteo exhaustivo + pendiente · G4 clases
                   de patrón hasta m=2048 · G3 adversario dentro de la clase — PASAN todos
 probado           11 lemas (R1_lemas): la identidad de clases (10.800/10.800), Turán w=1,
                   cadena anidada ⟹ independiente (ajustado), (ND-2) bajo (H1), promedio
                   Ω(m/log^w m), la cadena usa PARES; + Lemas 9/10 (degeneración mod 2
                   ⟹ hom ≥ ⌈m/2⌉) y la identidad de códigos (exacta a 1e-16)
-refutado propio   (BIP) densidad bipartita · «λ chico ⟹ conteo a escala y» (Lema 7)
-                  · la cota multiplicativa |Kraw_t| <= |rho|^t (falla en k ~ m/2)
+refutado propio   (BIP) densidad bipartita · «λ chico ⟹ conteo a escala y» (Lema 7, ⚠ y
+                  SÓLO fuera de la ventana — ver D abajo) · la cota multiplicativa
+                  |Kraw_t| <= |rho|^t (falla en k ~ m/2) · ★ (P-2) por COLISIONES (17/08:
+                  Cauchy-Schwarz pierde y^{(y-2)/4}, y gnp ya la incumple)
 (P-3) cuantit.    ★ REDUCIDA (17/08) a UN enunciado aislado, con formula cerrada exacta:
                   E_T[g~^2]*m = (1/m) sum K_t(d(u,u')) [Krawtchouk, verificado a 1e-12].
                   Abierto: (CASI-GEMELOS) — cuantos pares con d <= m/log m tiene un
@@ -224,18 +229,37 @@ abierto           la forma débil ES #82; (ND-w) para w >= 3, que es hueco de TA
 **`(P-2)` abierta y concentra toda la dificultad**. Las opciones, en orden de valor:
 
 ```
-A. (P-2) por colisiones     ← LA RECOMENDADA. Ya está reducida: ∫|Φ|² = #{(T,T'): d(T)=d(T')}
-                              (verificado, razón 0,90–1,05), o sea que se sigue de "un
-                              C-Ramsey realiza muchos vectores de grado distintos" — y eso
-                              es terreno de Bukh–Sudakov / Kwan–Sudakov, con literatura.
-                              Es la pieza que decide la línea.
+A. (P-2) por colisiones     ⚠⚠ REFUTADA el 17/08 (era la recomendada). La reducción
+                              ∫|Φ|² = #{(T,T'): d(T)=d(T')} es exacta, pero Cauchy-Schwarz
+                              pierde y^{(y-2)/4}: medido 1,2 · 5,0 · 22 · 350 en y=4,6,8,10,
+                              INDEPENDIENTE de m (la razón es √(p_col)/p_eq, que no contiene
+                              m ni al host), y gnp —el óptimo de "muchos perfiles
+                              distintos"— ya la incumple ⟹ la literatura de Bukh-Sudakov /
+                              Kwan-Sudakov NO la puede arreglar. Tampoco L^{2k} ni
+                              localizar. NO REABRIR con L^p global.
+                              ⟹ documentos/R1_p2_colisiones_refutada_2026-08-17.md
 B. Cerrar el paso de banda  Escribir la cota clásica de Krawtchouk sobre M_t(ε,m). Es
                               chico, está Verificado, y sube (P-3) de Reducción a algo
                               más firme. Barato pero no decide nada.
 C. (CASI-GEMELOS) de frente Probar que un C-Ramsey tiene O(m polylog) pares a distancia
                               ≤ m/log m. El adversario ya no lo rompió; falta la prueba.
                               ⚠ el caso EXACTO ya salió gratis, el casi es el hueco.
+D. ★ ¿(P-2) es POR ESCALA?  ← LA NUEVA RECOMENDADA. El Lema 7 (lo que forzaba el enunciado
+                              existencial en y, que es el caro) hundió y=7 a m=28, o sea
+                              1,32√m: PASANDO el techo derivado y ≲ 1,3√m. Dentro de la
+                              ventana el mismo adversario deja ϱ ∈ [0,75, 1,63] = nada, y a
+                              m=28 la ventana está VACÍA (2,5log₂m ≈ 12 contra 1,3√m ≈ 7).
+                              ⟹ correr el adversario a m = 256..1024 con y DENTRO de la
+                              banda, hom certificado por CP-SAT y control de poder. Decide
+                              la FORMA del teorema: Weyl por escala, o acoplamiento entre
+                              escalas. Todos los instrumentos ya están pagados.
 ```
+
+**★ Techo derivado (17/08)**: el blanco `(P-2′) = m^{y/2}·polylog` **es** el piso de
+fluctuación `√(C(m,y))`, y sólo está debajo del término principal si `m ≳ (π/2e)·y²`, o sea
+**`y ≲ 1,3·√m`** — verificado con conteos exactos (cruce en `y ≈ 7` a `m = 20..30`). ⟹ el
+extremo `√m` del techo medido `y* ~ m^{0,51–0,67}` **queda derivado**, y arriba de `1,3√m`
+la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
 
 **⚠ Lo que R1 le dice a (RAM), y hay que verificarlo (ítem accionable):**
 
@@ -246,6 +270,12 @@ C. (CASI-GEMELOS) de frente Probar que un C-Ramsey tiene O(m polylog) pares a di
    ⟹ la cadena es robusta y **(H1) tiene poder real**. Sigue en pie el hecho de fondo:
    (H1)+(H2) no impiden que el conteo a una escala se hunda 110×; simplemente eso no llega
    al estadístico de la cadena. Evidencia, no prueba (usa la `ω` simplificada).
+   ⚠⚠ **Y el hecho de fondo hay que acotarlo (17/08)**: ese `110×` está en `y = 7` con
+   `m = 28`, o sea `1,32√m` — **pasando el techo derivado**, donde el piso de fluctuación ya
+   es `5,9×` el término principal. **Dentro** de la ventana el mismo adversario deja
+   `ϱ ∈ [0,75, 1,63]`. ⟹ «el conteo a una escala se hunde» está establecido **fuera** de la
+   ventana operativa, no dentro. Para (RAM) cambia poco (trabaja a `y = c·log₂m`, bien
+   adentro); para R1 cambia la FORMA del teorema. `R1_p2_colisiones_refutada` §5.
 2. **Redondear `y` a `≡ 1 (mod 4)` es gratis** y evita la única escala que un adversario
    con `λ` normal puede hundir (23/23 corridas eligieron `y ≡ 3 mod 4`).
 

@@ -141,9 +141,22 @@ construcciones extremales conocidas son perfiles heterogéneos.
                                 pide cancelación de raíz cuadrada uniforme en θ
 ```
 
-`(P-2)` está **reducida a conteo de colisiones** (`∫|Φ|² = #{(T,T') : d(T)=d(T')}`,
-verificado, razón 0,90–1,05), o sea que se sigue de *«un `C`-Ramsey realiza muchos vectores
-de grado distintos»* — el terreno de Bukh–Sudakov y Kwan–Sudakov.
+⚠ **La reducción de `(P-2)` a conteo de COLISIONES está REFUTADA (17/08)**
+(`documentos/R1_p2_colisiones_refutada_2026-08-17.md`). La identidad
+`∫|Φ|² = #{(T,T') : d(T)=d(T')}` es exacta y no se toca, pero el Cauchy–Schwarz que la
+consume pierde **`≈ y^{(y−2)/4}`**: medido `1,2 · 5,0 · 22 · 350` en `y = 4,6,8,10`, y la
+razón es `√(p_col)/p_eq`, que **no contiene `m` ni al host** ⟹ ningún `m` la salva. Y
+`gnp` —que **maximiza** los vectores de grado distintos— ya la incumple por `350×`, así que
+*«un `C`-Ramsey realiza muchos vectores de grado distintos»* **no puede arreglarla**: la
+verdad no pasa el criterio. Tampoco sirve subir a `L^{2k}` ni localizar (el pico cuesta
+`p_eq^{1/2k}`). **Lo que queda en pie es excisar el pico: arcos menores / Weyl sobre `Φ`.**
+
+**★ Y el techo de la ventana quedó DERIVADO**: el blanco `m^{y/2}·polylog` **es** el piso de
+fluctuación `√(C(m,y))`, y está debajo del término principal sólo si `m ≳ (π/2e)·y²`, o sea
+**`y ≲ 1,3·√m`** (verificado con conteos exactos; cruce en `y ≈ 7` a `m = 20..30`). Arriba de
+ahí la arquitectura no afirma nada — blanco **vacío**, no falso. El objeto, en cambio, está
+bien: `E_θ[|Φ|]/N_y` baja `1,93 → 0,85` con `m = 20..30` a `y = 6` (⚠ cota inferior, no
+certifica `(P-2)`).
 
 ⚠ **Dos hallazgos de R1 que tocan a (RAM):**
 
@@ -154,6 +167,14 @@ de grado distintos»* — el terreno de Bukh–Sudakov y Kwan–Sudakov.
    (`Σ|λ·corr|`), los siete adversarios que cumplen (H1)+(H2) caen en el rango sano
    (`0,145–0,537` contra `0,371` de `gnp`), y el único patológico (`98`/`1680`, peor que
    el twin) **viola (H1)**. La cadena es robusta y **(H1) tiene poder real**.
+   ⚠⚠ **Y el alcance de esa refutación se acotó el 17/08**: `y = 7` a `m = 28` es `1,32·√m`,
+   o sea **pasando el techo derivado**, donde el piso de fluctuación ya es `5,9×` el término
+   principal — ahí un `110×` es **compatible** con que `(P-2′)` valga. **Dentro** de la
+   ventana el mismo adversario deja `ϱ ∈ [0,75, 1,63]`, o sea nada. Y a `m = 28` la ventana
+   **está vacía** (`2,5·log₂m ≈ 12` contra `1,3√m ≈ 7`), así que ese experimento **no puede**
+   decidir el punto. Para (RAM) cambia poco (`y = c·log₂m` está bien adentro); para R1 decide
+   si `(P-2)` es **por escala** o **existencial en `y`**, que es la diferencia entre una
+   prueba de Weyl y una con acoplamiento entre escalas. Es el próximo paso de R1.
 2. **Redondear `y` al `≡ 1 (mod 4)` más cercano es gratis, y compra robustez.** El
    handshake fuerza `y·r` par: con `y` impar sólo hay `r` pares, y con `y ≡ 3 (mod 4)` el
    blanco queda además descentrado. Medido: `log ϱ ≈ +0,30` (par) / `−0,20` (`1 mod 4`) /
@@ -503,7 +524,8 @@ codigo/
   R1_adversario_estabilidad.jl  el adversario contra Q, con criterios v2 y control de poder
   R1_ley_intercambio.jl      ★ la curva Q(hom) — barre el objetivo, no restringe
   certificar_hom.py          ★ hom EXACTO por CP-SAT + verificación a mano del conjunto
-  R1_llt.jl, R1_clases.jl, R1_hom.py, R1_espectro.jl, R1_p2_colisiones.jl, …
+  R1_llt.jl, R1_clases.jl, R1_hom.py, R1_espectro.jl, R1_p2_colisiones.jl,
+  R1_p2_perdida.jl, R1_p2_generico.jl, …
   resultados_R1/             los datos que respaldan la ley de intercambio y la certificación
 
   ── el solver exacto y su validación ──
@@ -645,7 +667,13 @@ Valen para cualquier ruta, no sólo para ésta.
 - **La suite computacional verifica identidades y modelos, no teoremas universales.** Las
   afirmaciones matemáticas se apoyan en demostraciones independientes del solver.
 - **R1: `(P-2)` está abierta y concentra toda la dificultad**; `(P-3)` cuantitativo es
-  **Reducción**, no Teorema, y cuelga de (CASI-GEMELOS).
+  **Reducción**, no Teorema, y cuelga de (CASI-GEMELOS). ⚠ Y la ruta que parecía abrirla
+  —colisiones + Cauchy–Schwarz, con literatura externa— **está refutada**: pierde
+  `y^{(y−2)/4}` y `gnp` ya la incumple.
+- **R1: el `E_θ[|Φ|]` medido es una COTA INFERIOR del error genérico** (el MC uniforme no ve
+  los picos angostos), así que **no certifica `(P-2)`**; sirve sólo para mostrar que la cota
+  está lejos del objeto. Y el `L²` por MC a 400 muestras **no es legible** (excede el conteo
+  exacto de colisiones hasta `+137 %`): la fracción de masa en los picos quedó sin medir.
 - **R1: la ley `Q(hom)` es Verificada, no Probada** — *ningún* punto certificado cayó dentro
   de la clase C-Ramsey (el adversario nunca bajó el `hom` real a `2,5 log₂m`), así que la
   evidencia es de una clase estrictamente más grande; y el recocido no es exhaustivo.

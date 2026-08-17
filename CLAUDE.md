@@ -93,6 +93,19 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
   40–60 %: decía 16/18/32/64 donde CP-SAT prueba 25/27/43/74). Todo grafo que salga de un
   recocido va a `certificar_hom.py` antes de que se lea su número. **No usar greedy como
   detector de restricción.**
+- **★ (P-2) POR COLISIONES: REFUTADA (17/08)** — `R1_p2_colisiones_refutada_2026-08-17.md`.
+  La reducción `∫|Φ|² = #colisiones` es exacta, pero la desigualdad que la consume pierde
+  **`≈ y^{(y−2)/4}`** (medido `1,2 · 5,0 · 22 · 350` en `y = 4,6,8,10`), es
+  **independiente de `m`** y de **la razón `√(p_col)/p_eq`, que no contiene `m` ni al host**
+  ⟹ ningún `m` la salva. **Y `gnp` —que maximiza los perfiles distintos— ya la incumple**,
+  así que la literatura de «C-Ramsey tiene muchos grados distintos» **no la puede arreglar**:
+  la verdad no pasa el criterio. Tampoco la salva localizar ni subir a `L^{2k}` (el pico
+  cuesta `p_eq^{1/2k}`). **No reabrir la versión con `L^p` global**; lo que queda en pie es
+  Weyl sobre `Φ` (arcos menores, con el pico excisado).
+- **★ TECHO DERIVADO `y ≲ 1,3·√m`** (misma nota §4): el blanco `(P-2′)` = `m^{y/2}·polylog`
+  **es el piso de fluctuación** `√(C(m,y))`, y sólo está por debajo del término principal si
+  `m ≳ (π/2e)y²`. Verificado con conteos exactos (cruce en `y ≈ 7` a `m = 20..30`). ⟹ **el
+  extremo `√m` del techo medido `y* ~ m^{0,51–0,67}` queda derivado, no empírico.**
 - **Lo que falta es #82**: la forma débil («para todo C-Ramsey existe `y = ω(log m)` con
   `N_y ≥ 1`») **es** la conjetura. No es un lema pendiente. La arquitectura de prueba son
   tres piezas: (P-1) hecha, (P-3) cerrada en la diagonal y **reducida a (CASI-GEMELOS)** en
@@ -104,6 +117,14 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
    (Lema 7): hay hosts con `λ` dentro del rango de `gnp` que hunden `y=7` **110×**
    (`hom = 6` certificado por CP-SAT, hex guardado). Eso sigue en pie: **(H1)+(H2) no
    impiden que el conteo a una escala se hunda**.
+   ⚠⚠ **RE-LECTURA 17/08, y cambia el alcance** (`R1_p2_colisiones_refutada` §5): ese `110×`
+   está en `y = 7`, que a `m = 28` es `1,32·√m`, o sea **pasando el techo derivado** — y
+   **dentro** de la ventana el mismo adversario deja `ϱ ∈ [0,75, 1,63]`, o sea nada.
+   ⟹ la refutación vale **FUERA** de la ventana operativa; **dentro no hay evidencia en
+   contra**, y el experimento no puede decidirlo porque a `m=28` la ventana
+   (`2,5log₂m ≈ 12` contra `1,3√m ≈ 7`) **está vacía**. Es lo que forzaba el enunciado
+   existencial en `y` (el caro, con acoplamiento entre escalas) — así que hay que rehacerlo
+   a `m = 256..1024`.
    ⚠⚠ **AVISO 1 — CHEQUEADO Y CERRADO el 2026-08-16 (noche).** Se le corrió al adversario el
    **estadístico propio de la cadena**. ⚠ Primero con el equivocado (`E_rel`), que el
    propio `E2_reparacion` §3 declara **sin poder** (su control R4 falla). Con el que sí

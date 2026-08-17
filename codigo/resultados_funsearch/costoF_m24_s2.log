@@ -1,0 +1,8 @@
+¿QUE CUESTA BAJAR F?   m=24  pasos=3000  semilla=2
+control: F >= hom SIEMPRE (cliques e independientes son regulares)
+
+     paso     F    hom lam/ref   spread    tau    dens
+        0    11      6   0.869        9      1   0.428   (arranque gnp)
+        1    10      5   0.866        9      1   0.431
+      201     9      6   0.822       10      1   0.493
+      726     8      6   0.949       12      1   0.486

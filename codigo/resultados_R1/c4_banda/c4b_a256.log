@@ -1,0 +1,12 @@
+C4 — k-swaps de granularidad <=1 ENUMERADOS   m=256 y=17 c=2.125
+umbral predicho c_k = k1:1.000  k2:1.413  k3:1.788  k4:2.138
+=> primer k con c_k > c (prediccion: el primero VIVO): k = 4
+2 hosts G(256,1/2), 10 conjuntos S por (host,k)
+
+CONTROL k=1 (greedy enumerado, 100 ensayos, tope 421): exito 0.0%   motivos={'sin_swaps': 40, 'tope': 14, 'atascado': 46}   [31.5s]
+  criterio: debe caer en 0-4 %  -> CUMPLE
+
+ k    c_k  frac_bajada  swaps_medios  frac_con_swap     seg
+ 1  1.000        30.0%          1.05          65.0%     0.1
+ 2  1.413       100.0%         31.35         100.0%     1.9
+ 3  1.788       100.0%       2868.90         100.0%    99.0

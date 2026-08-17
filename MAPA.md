@@ -341,6 +341,12 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
   ⚠ Chequear antes de apoyarse: esos LLT son para grafos **aleatorios**; en R1 el grafo está
   **FIJO** (y adversarial dentro de la clase) y lo aleatorio es el `y`-conjunto. No es
   automático — misma advertencia que la de Bukh-Sudakov en la nota de colisiones.
+- **★★ C4 EN LA BANDA, medido (17/08)**: `k=3` da **100 % (8/8)** a `m=256, y=17`, con mediana
+  **7 pasos** contra 6 a `m=40` ⟹ **el descenso sobrevive a la banda y los pasos NO crecen**; lo
+  que crece con `m` es el **`k` necesario** (`k=2`: 77 % → 75 % → 33 % a `m=40/256/512`, con el
+  fallo pasando de «cap» a «atascado»). Coincide con la aritmética `c_k` (`c=3 → k=7`).
+  ⚠ La enumeración completa —lo que hace legible a C4— **topa en `k=4`**.
+  ⟹ `documentos/C4_en_la_banda_2026-08-17.md`
 - **★★★ k-swaps — PRIORIDAD MÁXIMA desde el 17/08, y ahora por DOS razones que convergen.**
   A la de siempre (no está capeada) se le suma que **es la ruta sin Fourier para la cota
   inferior que R1 necesita** (`R1_LLT_no_transporta` §4): «muchos conjuntos casi-regulares»

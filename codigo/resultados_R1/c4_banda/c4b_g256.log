@@ -1,0 +1,6 @@
+C4-greedy   m=256 y=17 c=2.125  tope=150 pasos  20 ensayos/k
+umbral predicho c_k = k1:1.000  k2:1.413  k3:1.788  k4:2.138
+
+ k    c_k   exito  pasos_med                                  motivos     seg
+ 1  1.000    0.0%         -1 {'sin_swaps': 6, 'atascado': 11, 'tope': 3}     2.5
+ 2  1.413   75.0%         64     {'ok': 15, 'tope': 4, 'atascado': 1}   153.2

@@ -193,6 +193,20 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
   precio: `c = 2,5 → k = 6`, `c = 3 → k = 7`, `c = 4 → k = 11` ⟹ **`k` tiene que CRECER
   (`k ~ √m/log m` en el techo), y la enumeración completa —lo que hace legible a `C4`— topa en
   `k = 4`.**
+- **★★ C4 LLEVADO A LA BANDA (17/08, VM)** — `C4_en_la_banda_2026-08-17.md`. Los puntos son **tres y no es elección**:
+  `y > hom`, `y ≤ 1,3√m` y `c = y/log₂m ≤ c_4 = 2,138` dejan **un solo `y` por `m`** (`y=17` a
+  `m=256`, `19` a `512`, `21` a `1024`), y la ventana sólo existe para `m ≳ 120` — el punto viejo
+  (`m=80, y=12`) **no podía estar adentro ni en principio**.
+  **★ `k=3` da 100 % (8/8) a `m=256, y=17`, con mediana 7 pasos** contra los 6 de `m=40` ⟹ **el
+  descenso local SOBREVIVE a la banda, y el número de pasos NO crece**. La caída de `k=2`
+  (77 % a `m=40` → 75 % a `256` → 33 % a `512`, con el fallo pasando de «cap» a «atascado»)
+  **no es el mecanismo muriéndose: es el umbral corriéndose** ⟹ **lo que crece con `m` es el `k`
+  necesario**, que es lo mismo que la aritmética `c_k` predice por otra vía (`c=3 → k=7`).
+  ⚠ `frac_bajada` está **saturada** (100 % a `k≥2` en todo) y no informa — declarado antes de
+  medir. ⚠⚠ **Y la enumeración completa topa en `k=4`** (el `D2` del meet-in-the-middle se
+  reconstruye por cada `T_out` ⟹ costo `C(y,k)·C(m−y,2)`: `0,45 s` por paso a `m=80,k=3` contra
+  `605 s` a `m=1024`), así que el `k` creciente **no tiene instrumento**. Cruzar a `k≥5` por
+  muestreo es la falla registrada de K3'. **No cruzar.**
 - **Lo que falta es #82**: la forma débil («para todo C-Ramsey existe `y = ω(log m)` con
   `N_y ≥ 1`») **es** la conjetura. No es un lema pendiente. La arquitectura de prueba son
   tres piezas: (P-1) hecha, (P-3) cerrada en la diagonal y **reducida a (CASI-GEMELOS)** en

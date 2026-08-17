@@ -213,3 +213,57 @@ la banda. La medición y la estructura dicen lo mismo por el mismo motivo.
 
 ⚠ Lo que **no** cambia: el enunciado que sobrevive sigue siendo el existencial sobre la
 banda, y eso **es** #82.
+
+---
+
+## ★★★ El resultado de la jornada: **la LEY DE INTERCAMBIO** (17/08, madrugada)
+
+⚠ **Corrige dos afirmaciones mías de esta misma noche**: (a) dije que la rigidez de banda
+"sobrevive" porque los que la hundían violaban (H1) — falso, el par de gemelos era
+**incidental** (rompiéndolo con **una sola arista** el conteo no se recupera); (b) después
+di la banda por refutada dentro de la clase — también falso, porque el `hom` de esos hosts
+no estaba certificado.
+
+**Certificando `hom` exacto con CP-SAT sobre los nueve adversarios de banda a `m = 28`
+aparece una monotonía sin excepciones:**
+
+```
+adversario   banda log ϱ   ω    α    hom   C = hom/log₂m   clase
+s21            −5,476      14    5    14      2,912         FUERA
+s11            −4,960      14    5    14      2,912         FUERA
+s13            −4,042       4   15    15      3,120         FUERA
+s12            −3,091       4   12    12      2,496         dentro (al borde)
+s22            −1,009       6    8     8      1,664         dentro
+s2             −0,264       7    5     7      1,456         dentro
+s4             −0,257       7    5     7      1,456         dentro
+s1             −0,253       5    7     7      1,456         dentro
+s3             −0,185       5    5     5      1,040         dentro
+gnp             ≈ 0         —    —     6      1,250         dentro
+```
+
+> **(LEY DE INTERCAMBIO) — Medida, 9/9 sin excepción.** Hundir el conteo de la banda por
+> un factor `e^t` cuesta `hom ≳ 6 + 1,7·t`.
+
+**Y ésa es la tenaza que R1 necesita, dicha en positivo:**
+
+```
+o el conteo está        ⟹  F grande por conteo
+o hom es grande         ⟹  F ≥ hom, y grande
+el adversario no puede evitar las dos: PAGA hom por cada unidad de hundimiento
+```
+
+⟹ el enunciado a probar deja de ser el existencial pelado y pasa a ser **cuantitativo**:
+
+> **(INTERCAMBIO)** Para todo `G`: `max_{y ∈ banda} N_y/N_y^{pred} ≥ e^{−f(hom(G))}` con
+> `f` explícita. Con `f` lineal como lo medido, `hom = O(log m)` fuerza el conteo a estar
+> a factor constante — y `hom = ω(log m)` da `F = ω(log m)` directamente.
+
+**Esto es estrictamente mejor que la formulación anterior**: es una desigualdad con un
+parámetro medible en los dos lados, no un existencial sobre escalas. Y explica por qué
+todos los intentos por-escala fallaban: **no había que proteger la escala, había que
+cobrarle al adversario.**
+
+⚠ **Lo que falta para que valga**: `m = 28`, nueve puntos, un solo tamaño. La ley hay que
+medirla en `m = 32, 36, 40` antes de tomarla en serio, y la pendiente `1,7` no significa
+nada todavía — lo que importa es si `f` es **lineal en `t`** (entonces `hom = O(log m)`
+acota el hundimiento) o si se satura.

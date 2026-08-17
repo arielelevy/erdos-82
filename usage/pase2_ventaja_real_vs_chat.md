@@ -1,190 +1,122 @@
-# Pase 2 — La ventaja sobre el chat, desarmada en mecanismos
+# Pase 2 — La ventaja, medida: amortización y capacidad
 
-> Objetivo: dejar de decir «es mejor» y decir **qué mecanismo** produce la diferencia, con
-> el contraejemplo del chat al lado. Regla de esta pasada: si una ventaja no se puede
-> apoyar en un mecanismo nombrable, se cae.
-
----
-
-## 0. La comparación bien planteada
-
-Comparar «Claude Code desde el celular» con «Claude chat» **no es comparar dos interfaces**.
-Es comparar dos cosas distintas:
-
-- **Chat** = una conversación con un modelo, con herramientas genéricas y un sandbox
-  efímero. El estado vive en la conversación.
-- **Claude Code (con RC)** = un **agente residente en un proyecto**, con el estado en el
-  filesystem y en git. La conversación es descartable; el proyecto no.
-
-El teléfono no cambia nada de eso: es la **ventana**. Por eso la pregunta útil no es
-«¿el celular sirve?» sino **«¿qué gano por tener el estado afuera de la conversación?»**.
+> Dos mecanismos distintos, que hay que no mezclar:
+> **(a) amortización** — chat *puede* hacerlo, pero lo paga entero cada vez;
+> **(b) capacidad** — chat *no puede* hacerlo, a ningún volumen.
+> Confundirlos es lo que produce argumentos malos en las dos direcciones.
 
 ---
 
-## 1. Ventaja 1 — Ejecución con tus toolchains
+## 1. El modelo de costo, explícito
 
-**Mecanismo**: el proceso corre en tu máquina, con tu PATH, tus licencias y tus datos.
+Sea el costo de producir **un** entregable:
 
-| Concreto en este proyecto | En el chat |
-|---|---|
-| Julia 1.12.6 con `lgamma` propio (no hay `SpecialFunctions`) | no está |
-| CP-SAT / OR-Tools validado 10/10, Gurobi para `computeIIS` | no está |
-| `az` autenticado contra la suscripción, VM `erdos`, blob `arieliastorage` | no está |
-| MCP `powerbi-modeling` (20 tools), `microsoft-docs` | no está |
-| el repo entero con 40+ notas técnicas y `paper/validaciones/` | hay que pegarlo |
+```
+Claude chat        C_chat            constante, sin setup previo
+Claude Code        S + c             la primera vez  (S = montar el entorno)
+                   c'                de ahí en adelante,  c' < C_chat
+```
 
-El sandbox de análisis del chat es real pero es **efímero y ajeno**: no tiene tu Julia, no
-tiene tu VM, no tiene tus 106 certificados, y cuando la conversación termina se va.
+**Punto de cruce**: `N* = S / (C_chat − c')`.
 
-**Etiqueta: ventaja estructural, no de grado.** No es «más rápido»; es que la tarea
-directamente no existe en el chat.
+Tres lecturas, y las tres importan:
 
----
+- Si **N = 1**, Claude Code **pierde**: pagás `S` y no lo amortizás nunca. Y no es un
+  empate: es una derrota clara.
+- Si `c'` es apenas menor que `C_chat` (la tarea no reusa casi nada), `N*` explota y
+  tampoco conviene, aunque haya repetición.
+- Claude Code conviene cuando **hay repetición Y el reuso es grande** — o cuando entra el
+  mecanismo (b), donde el costo ni siquiera es la variable.
 
-## 2. Ventaja 2 — El contexto es un artefacto versionado, no un recuerdo
+⟹ La pregunta operativa no es «¿cuál es mejor?» sino **«¿cuánto vale `c'`, y va a haber un
+N+1?»**.
 
-**Mecanismo**: `CLAUDE.md` **se relee en cada request**. Es un archivo, entonces:
+## 2. Caso medido: esta sesión, produciendo esta presentación  **[M]**
 
-- se **diffea** (`git log CLAUDE.md` cuenta la evolución del entendimiento del problema);
-- se **revierte** si una corrección estaba mal;
-- se **cita** («ninguna nota declara el estado global, sólo el suyo, y apunta acá»);
-- se **audita** — hay una regla del propio proyecto que exige que las correcciones lleguen
-  primero a `CLAUDE.md` y `MAPA.md`, y que se cierren con un `grep` sobre el repo vivo.
+Lo que pasó de verdad, y sirve de referencia numérica:
 
-En el chat el equivalente es la memoria del producto: **no es un artefacto que puedas
-diffear, revertir ni citar**, y no tiene autoridad declarada. En un proyecto de 46 años de
-antigüedad matemática y ~9 meses de trabajo propio, donde el 2026-08-09 se declararon
-**tres estados globales incompatibles el mismo día**, la diferencia entre «recuerdo» y
-«archivo con autoridad» es la diferencia entre poder seguir y no poder.
+| Qué | Valor | Recurso |
+|---|---|---|
+| Librería de generación de `.pptx` | **no estaba instalada** → se instaló una vez | R1 |
+| Script generador escrito | **777 líneas**, de las cuales **221 son motor reusable** (paleta, cabecera, viñetas con negrita inline, tablas con estilo) y **556 son el contenido de este deck** | R2 |
+| Ciclos de build | **3** (`generar → renderizar → mirar → corregir`) | — |
+| Verificación visual | las **19 slides exportadas a PNG 1600×900** automatizando la app de presentaciones instalada en la máquina | **R3** |
+| Defectos encontrados **mirando**, no leyendo el código | **4**: dos títulos que envolvían a dos líneas y pisaban el subtítulo; dos tablas que se solapaban con su nota al pie | R3 |
+| Fuente tipográfica | del sistema; nada que embeber ni sustituir | R1 |
+| Hechos del contenido | verificados contra documentación oficial antes de escribir el slide | — |
+| Salida | ruta real en una carpeta del repo, junto al generador y al análisis | R6 |
 
-**Ésta es la ventaja más fuerte y la peor comunicada.** El usuario la llamó «persistencia»,
-que suena a comodidad. Es más que eso: es **gobernanza del contexto**.
+### Las dos conclusiones que salen de acá
 
----
+**(i) `c'` es chico, y se sabe por qué.** El deck N+2 reusa: la librería ya instalada, las
+**221 líneas de motor**, la paleta ya validada en claro y oscuro, la fuente, y el bucle de
+verificación ya cableado. Lo único que se escribe de nuevo es el contenido. **Eso es el
+reuso, nombrado.**
 
-## 3. Ventaja 3 — Trabajo largo asíncrono, y el teléfono como superficie de *decisión*
+**(ii) El bucle de verificación es capacidad, no costo.** Los cuatro defectos **no eran
+detectables leyendo el código**: eran solapamientos que sólo aparecen al renderizar. Para
+verlos hace falta **la aplicación instalada en la máquina** más un agente que pueda
+ejecutarla y **mirar la imagen resultante**. Un sandbox efímero no tiene esa app.
 
-**Mecanismo**: procesos en background + notificaciones push + aprobación de permisos remota.
+⟹ La diferencia fuerte no es *generar* el archivo —chat también genera archivos— es
+**verificarlo y corregirlo**. Un deck generado a ciegas se ve bien en el código y mal en la
+pantalla.
 
-El patrón real del proyecto: una celda de `sigma_celda.jl` tarda de 12 s (lg=12) a
-**9 min 04 (lg=14)**, con un factor **×46 por cada +2 en `lg`**; las corridas `bestia`
-son de **4–7 horas**. Ese régimen tiene un cuello que no es de cómputo: es
-**la latencia entre «Claude necesita una decisión» y «el humano contesta»**.
+## 3. Mecanismo (b): lo que chat no puede a ningún N
 
-Sin teléfono, esa latencia es *hasta que vuelvas al escritorio*. Con teléfono:
-- `Push when actions required` ⟹ llega el prompt de permiso o el `AskUserQuestion`;
-- `Push when Claude decides` ⟹ llega el aviso de que terminó;
-- se puede pedir en el prompt: «avisame cuando terminen los tests».
-- Claude Code **no** manda push mientras estás tipeando en la terminal conectada (y con
-  `CLAUDE_CLIENT_PRESENCE_FILE` se puede extender a «mientras estés en la máquina»).
+Esto no es amortización. Es que la operación no existe del otro lado.
 
-Además hay dos recordatorios propios del producto que apuntan justo a este uso: cuando un
-turno se pasa de largo aparece **«Still working — Check in from your phone»**, y después de
-varios permisos seguidos aparece **«Approve tool calls from your phone»**.
+1. **Automatizar aplicaciones instaladas.** Renderizar el entregable con el programa real
+   que lo va a abrir (y así ver exactamente lo que verá el destinatario), convertir a PDF,
+   abrir la plantilla corporativa, usar fuentes con licencia instaladas en la máquina.
+2. **Usar tu identidad ya autenticada.** Si los números del deck salen de un sistema propio
+   —un modelo semántico, un warehouse, una API interna, una suscripción cloud— el entorno
+   propio ya está logueado. Chat tiene conectores, pero no *tu* CLI con *tus* permisos.
+3. **Escribir en un destino real.** Una ruta versionada, un share del equipo. No una
+   descarga que caduca y que nadie encuentra dentro de tres semanas.
+4. **Durar.** Procesos largos, con aviso al terminar. Una PPT no lo necesita; un render, un
+   batch de 200 documentos o una extracción sí.
+5. **Convenciones que se aplican solas.** Un archivo de instrucciones que se relee en cada
+   request: marca, tono, estructura, «esto no se hace así». No hace falta reexplicarlo, y
+   se puede versionar y revisar como cualquier otro código.
 
-En el chat no hay nada equivalente **porque no hay trabajo de horas que desbloquear**.
+## 4. Y lo que chat hace mejor, a cualquier N
 
-**Asimetría de ancho de banda, y es el corazón del caso:**
+Decirlo no es concesión: es lo que vuelve utilizable la recomendación.
 
-| Desde el teléfono | Calidad |
-|---|---|
-| escribir un prompt largo y preciso | mala |
-| leer qué está haciendo | buena |
-| decidir entre dos opciones | muy buena |
-| aprobar/rechazar una herramienta | muy buena, **y riesgosa** (pase 3) |
-| redirigir con una frase corta | muy buena |
+1. **Arranque cero.** Nada que instalar, ningún proceso que mantener vivo, ninguna máquina
+   que tenga que estar despierta.
+2. **El entregable de una sola vez.** Sin marca, sin datos propios, sin segunda versión:
+   chat lo hace, produce el archivo, y no te deja infraestructura para mantener.
+3. **Riesgo nulo sobre tus archivos.** Nada de lo que pase ahí puede tocar tu disco.
+4. **Compliance.** Con Zero Data Retention, Remote Control **no se puede habilitar**; chat
+   sí. [V]
+5. **Amplitud.** Para lo que no vive en ningún proyecto tuyo, no hay debate.
 
-⟹ El teléfono **no es una terminal chica: es un botón de decisión**. La presentación tiene
-que decir esto, porque cambia cómo se usa: se prepara el trabajo en el escritorio y se
-*destraba* desde el teléfono.
+## 5. El teléfono, en una tarea de entregable
 
----
+Acá el teléfono tiene un rol más chico y más nítido que en trabajo de cómputo largo:
 
-## 4. Ventaja 4 — Continuidad multi-superficie
+| Desde el teléfono | Calidad | Por qué |
+|---|---|---|
+| Escribir el contenido del deck | **mala** | teclado chico, y el contenido es lo único que no se reusa |
+| **Mirar los slides renderizados** | **muy buena** | son imágenes; el teléfono es una buena pantalla para juzgar densidad y jerarquía |
+| Decir «el slide 7 está cargado, partilo» | **muy buena** | corrección de una frase sobre un artefacto visible |
+| Aprobar/rechazar una acción | **buena, y riesgosa** | pase 3 |
+| Lanzar un rebuild ya escrito | **buena** | un comando corto sobre trabajo ya preparado |
 
-**Mecanismo**: la conversación y el progreso de subagentes y workflows quedan **en sync en
-todos los devices conectados**, y se puede mandar mensajes desde terminal, browser y
-teléfono **indistintamente**. Al conectarte, el device te muestra los subagentes y workflows
-que ya estaban corriendo.
+⟹ El patrón útil: **se prepara y se genera en el escritorio, se revisa desde el teléfono.**
+Es reveladamente parecido a cómo se revisa un documento en papel: no lo escribís en el
+colectivo, lo leés.
 
-Es una sola sesión con tres ventanas, no tres sesiones. En el chat, cambiar de dispositivo
-te da la misma conversación pero **no hay proceso al que volver**: no hay nada corriendo.
+Y el límite duro: **desde el teléfono no se arranca una sesión**, sólo se conecta a una que
+ya está corriendo. Lo que no dejaste prendido, no existe hasta que vuelvas. [V]
 
----
+## 6. Salida del pase 2
 
-## 5. Ventaja 5 — Trazabilidad y reproducibilidad
-
-**Mecanismo**: git + documentos.
-
-`git log` de este repo es un registro de **por qué** se llegó a cada conclusión:
-«Sexta refutación propia: la estabilidad NO sale de formas cuadráticas sobre F_2»,
-«Advertencia: (P-3) está cerrada en su versión EXACTA, que no es la que la prueba
-necesita». En el chat, el registro es un scroll: no se puede bisectar, no se puede citar
-en un paper, y no se puede pasar a otra persona (`PARA_EL_QUE_SIGA.md` existe precisamente
-para eso).
-
-Corolario que ya pagó el proyecto: **«commitear los JSON que respaldan un paper»** — el
-dataset de 106 certificados se perdió por no estar en git, con el paper ya enviado. La
-trazabilidad no es automática, pero **el lugar para ejercerla existe**, y en el chat no.
-
----
-
-## 6. Ventaja 6 — Reglas y automatización propias
-
-**Mecanismo**: skills, hooks, subagentes, workflows, allowlist de permisos, cron.
-
-Este proyecto tiene ~14 skills propias, MCP servers, reglas de trabajo codificadas
-(«una decisión a la vez», «todo criterio nuevo se corre PRIMERO sobre el caso exacto»,
-«fijar el criterio de corte ANTES de medir»). Eso es **método ejecutable**, no preferencia.
-Desde el teléfono, todo eso sigue vigente: no hay que reexplicarlo.
-
-En el chat se pueden dar instrucciones, pero se vuelven a dar, y no hay hooks que las hagan
-cumplir.
-
----
-
-## 7. Ventajas que hay que **descartar** porque no se sostienen
-
-- ❌ **«Es más barato»** — Remote Control necesita Pro/Max/Team/Enterprise, y las sesiones
-  cloud **comparten rate limits** con el resto del uso. Sumale la VM. Es *más caro*.
-- ❌ **«Es más cómodo»** — tipear en el teléfono es peor. La comodidad no es el argumento.
-- ❌ **«Es más privado»** — es al revés: con RC conectado el transcript **se guarda en
-  servidores de Anthropic**. La ejecución es local, el transcript no.
-- ❌ **«El celular te da los 80 cores»** — te da la máquina que corre `claude`; los cores
-  llegan por ssh, y hoy la VM vigente tiene 16.
-- ❌ **«No hay que mantener nada»** — hay que mantener un proceso vivo y una máquina
-  despierta. Es lo contrario del chat.
-
-Sacar estas cinco de la presentación es lo que la hace defendible.
-
----
-
-## 8. Dónde gana el chat normal (obligatorio decirlo)
-
-1. **Arranque cero**: no hay proceso que mantener, ni máquina despierta, ni workspace trust,
-   ni versión mínima de CLI.
-2. **Temas efímeros y sin herramientas**: redactar, traducir, leer un PDF, pensar en voz
-   alta. Montar un proyecto para eso es sobreingeniería.
-3. **Riesgo cero sobre tus archivos**: en el chat nada puede tocar tu disco. Desde el
-   teléfono, aprobar un permiso a ciegas sí puede.
-4. **Compliance**: si la organización exige **Zero Data Retention**, Remote Control
-   **no se puede habilitar**. El chat sí.
-5. **Sin dependencia de red del host**: en modo servidor, ~10 min sin red y el proceso
-   `claude remote-control` **sale**.
-6. **Amplitud**: para una pregunta que no vive en ningún repo, el chat es la herramienta
-   correcta y no hay debate.
-
-**Regla de decisión candidata**: si la tarea **no toca tu filesystem y no dura horas**,
-el chat gana. Si toca tu filesystem **o** dura horas, gana Claude Code — y el teléfono es
-lo que hace que «dura horas» deje de costarte el día.
-
----
-
-## 9. Salida del pase 2
-
-Sobreviven seis ventajas, todas con mecanismo nombrable: ejecución con toolchains propias,
-contexto versionado, asincronía con push, continuidad multi-superficie, trazabilidad, y
-método ejecutable. Se descartan cinco. Y el reencuadre central es:
-**el teléfono es un botón de decisión, no una terminal chica.**
-
-**Siguiente**: pase 3 — atacar todo esto de frente.
+- **A1 (amortización) se sostiene, con número**: `c'` es chico porque hay 221 líneas de
+  motor + una librería + una paleta + un bucle de verificación que se reusan enteros.
+- **A2 (capacidad) se sostiene, y es más fuerte que A1**: el bucle *renderizar y mirar*
+  encontró 4 defectos invisibles en el código, y depende de una app instalada.
+- **A3 (el teléfono) se sostiene sólo en modo revisión**, no en modo redacción.
+- Y queda una advertencia contra el propio caso: **si N = 1, chat gana**, sin matices.

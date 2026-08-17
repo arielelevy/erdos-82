@@ -82,6 +82,17 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
   `m/2` pares de gemelos y sigue siendo `C`-Ramsey— pide **conteo** `O(m·polylog)`.
   ⚠ **La cota multiplicativa `|K̂_t| ≤ |ρ|^t` es FALSA** punto a punto (falla en `k≈m/2`,
   razón hasta `10⁶`); la correcta es la absoluta sobre la banda, `M_t(ε,m)`. **No reabrir.**
+- **★ LEY DE INTERCAMBIO `Q(hom)` medida (17/08, VM)** — `Q = E_T[g̃²]·m`, genérico `1`:
+  con `hom` **certificado por CP-SAT**, `Q ≈ 4,2–4,6` en `hom ≈ 25–30` **igual a `m=128` y
+  `m=256`** (mismo múltiplo del umbral ⟹ mismo `Q` absoluto ⟹ `Q/m` se parte al medio).
+  Llegar a `Q = 0,1m` cuesta `hom ≈ 0,3·m`: **lineal contra el `O(log m)` de la clase**,
+  margen `m/log m`. ⟹ (CASI-GEMELOS) **sobrevive el ataque adversarial**.
+  ⚠ **Verificado, NO Probado**: ningún punto certificado cayó *dentro* de C-Ramsey (el
+  adversario nunca bajó el `hom` real a `2,5 log₂m`), y el recocido no es exhaustivo.
+  ⚠⚠ **El greedy de `hom` es INSERVIBLE acá — mordió TRES veces el 17/08** (subestima
+  40–60 %: decía 16/18/32/64 donde CP-SAT prueba 25/27/43/74). Todo grafo que salga de un
+  recocido va a `certificar_hom.py` antes de que se lea su número. **No usar greedy como
+  detector de restricción.**
 - **Lo que falta es #82**: la forma débil («para todo C-Ramsey existe `y = ω(log m)` con
   `N_y ≥ 1`») **es** la conjetura. No es un lema pendiente. La arquitectura de prueba son
   tres piezas: (P-1) hecha, (P-3) cerrada en la diagonal y **reducida a (CASI-GEMELOS)** en

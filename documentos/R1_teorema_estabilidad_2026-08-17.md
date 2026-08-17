@@ -254,6 +254,52 @@ max Q)`, y leer la curva `Q(hom)`. Es inmune al problema del greedy (que pasa a 
 empujador durante el recocido) y es el mismo patrón que la ley de intercambio de (RAM).
 Criterios en `codigo/R1_ley_intercambio.jl`, fijados antes de correr.
 
+## 3ter. ★★★ LA LEY DE INTERCAMBIO `Q(hom)` — el resultado del 17/08
+
+El diseño que sí funcionó: **no restringir `hom` y leer `Q`, sino barrer un objetivo de
+`hom` y medir el par `(hom certificado por CP-SAT, max Q)`**. Inmune al problema del greedy,
+que pasa a ser sólo el empujador durante el recocido.
+
+### La curva, con `hom` CERTIFICADO (CP-SAT óptimo, conjunto verificado a mano)
+
+```
+m = 128   (umbral C-Ramsey 17,5)        m = 256   (umbral 20,0)
+hom cert.   Q       Q/m                 hom cert.   Q        Q/m
+   25      4,24    0,033                   30      4,64     0,018
+   27      4,49    0,035                   45      7,05     0,028
+   29      4,19    0,033                   74     16,38     0,064
+   43     13,52    0,106                  128*    99,44     0,389   (*greedy, = m/2)
+```
+
+⚠ **El greedy subestimaba `hom` un 40–60 %**: donde decía 16/18/32/20/30/64, CP-SAT da
+25/27/43/30/45/74 — **todos óptimos**. La curva de arriba usa el certificado.
+
+### La lectura, y es la decisiva
+
+> **`Q ≈ 4,2–4,6` en `hom ≈ 25–30`, IGUAL a `m = 128` y a `m = 256`.**
+> El mismo múltiplo del umbral (1,4× y 1,5×) da el mismo `Q` **absoluto** — o sea `Q/m` se
+> parte al medio cuando `m` se duplica. `Q` **no crece con `m`**.
+
+Y del otro lado, lo que cuesta romper algo:
+
+```
+llegar a Q = 0,1 m  cuesta  hom = 43 a m=128 (2,5× el presupuesto, = 0,34 m)
+                            hom > 74 a m=256 (3,7× el presupuesto, = 0,29 m)
+⟹ hom necesario ≈ 0,3 m — LINEAL en m, contra los O(log m) que la clase C-Ramsey permite.
+```
+
+**El intercambio es lineal contra logarítmico: un factor `m/log m` de margen.**
+
+⚠ **Lo que esto NO es**: *ningún punto certificado cayó dentro de la clase C-Ramsey* — el
+adversario nunca logró bajar el `hom` real hasta `2,5 log₂ m`, ni con objetivo 16. O sea que
+la evidencia es de una clase **estrictamente más grande** que la que interesa, y por
+monotonía eso empuja en la dirección buena, pero **no es una cota probada**: el recocido no
+es exhaustivo. Etiqueta: **Verificado adversarialmente**, no Probado.
+
+⚠ **Y las lagunas del barrido**: `m = 384` no produjo ningún punto y `m=256 s1` falló en los
+objetivos bajos — la penalización de dos lados con peso `m/20` es demasiado dura a `m`
+grande y el recocido no alcanza el objetivo. Son `NaN` en la tabla, no ceros.
+
 ## 4. Código
 
 ```

@@ -209,6 +209,10 @@ refutado propio   (BIP) densidad bipartita · «λ chico ⟹ conteo a escala y»
                   Abierto: (CASI-GEMELOS) — cuantos pares con d <= m/log m tiene un
                   C-Ramsey; hace falta O(m polylog). El caso EXACTO sale GRATIS.
                   Detalle: documentos/R1_teorema_estabilidad_2026-08-17.md
+ley Q(hom)        ★ MEDIDA 17/08 con hom certificado por CP-SAT: Q ~ 4,2-4,6 en
+                  hom ~ 25-30, IGUAL a m=128 y m=256 (Q no crece con m). Llegar a
+                  Q = 0,1m cuesta hom ~ 0,3 m: LINEAL contra el O(log m) de la clase.
+                  ⟹ (CASI-GEMELOS) sobrevive el ataque. Verificado, NO Probado.
 abierto           la forma débil ES #82; (ND-w) para w >= 3, que es hueco de TAMAÑO;
                   y (CASI-GEMELOS)
 ```

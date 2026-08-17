@@ -1,217 +1,148 @@
 # Pase 3 — Challenge adversarial
 
-> Objetivo: atacar el caso de uso como si tuviera que refutarlo. Cada ataque lleva
-> **veredicto** (¿sobrevive?) y **remedio** si sobrevive parcialmente.
-> Criterio prefijado antes de atacar: un ataque cuenta si puede **costar trabajo real**
-> (horas perdidas, una decisión mal tomada, un dato afuera) — no si es sólo incómodo.
+> Criterio prefijado antes de atacar: un ataque cuenta si puede **cambiar la decisión** o
+> **costar trabajo real**. No si es sólo incómodo.
 
 ---
 
-## Ataque 1 — «No se desecha nada» es falso, y ya costó siete corridas
+## Ataque 1 — «El sandbox potente» no es el argumento, y apoyarse ahí hunde el caso
 
-**El ataque.** La afirmación central de la propuesta es la persistencia. El propio repo
-tiene el contraejemplo: el 2026-08-16 se perdieron **siete corridas `bestia` de 4–7 horas**
-porque la VM `erdos` tiene **auto-shutdown de DevTest Labs a las 19:00** y `sigma_celda.jl`
-**escribe sólo al terminar la celda**. Nada de eso lo salva el celular; al contrario,
-manejar desde el teléfono **aumenta** la chance de lanzar largo sin chequear el reloj de
-apagado, porque desde el teléfono no ves el `az resource show` del schedule.
+**El ataque.** La justificación intuitiva es *«mi entorno es una VM grande / tengo cloud
+detrás»*. Para producir una presentación eso es irrelevante:
 
-Y hay pérdidas propias del producto, no del setup:
-- **`/clear` borra la conversación en todos los devices conectados** — un `/clear` desde el
-  teléfono con el escritorio abierto te borra la sesión del escritorio.
-- **`/resume` no le manda la historia al device conectado**: desde el teléfono ves la
-  conversación nueva sin su pasado.
-- Reconectar después de una compactación **archiva** la sesión de servidor.
-- La ventana para recuperar sesiones tras matar el servidor es de **~4 horas**.
+- generar el archivo tarda **menos de un segundo**;
+- ninguna cantidad de cores mejora un slide;
+- si el argumento es el cómputo, cualquiera puede responder «entonces usá el sandbox del
+  chat, que también corre código», y tiene razón.
 
-**Veredicto: el ataque entra.** La afirmación hay que reescribirla.
+**Veredicto: entra, y es el ataque más importante.** No refuta el caso: **le cambia el
+fundamento**. Lo que se reusa no es potencia, es **dependencias, código, apps locales,
+credenciales y convenciones**. El recurso menos relevante para esta tarea es el que primero
+viene a la cabeza.
 
-**Reescritura defendible**: *«el estado del proyecto persiste — el repo, las notas, la
-memoria y los resultados en el blob. La conversación no, y no debería: por diseño es
-descartable.»*
-
-**Remedios** (todos accionables hoy):
-1. **Guardado incremental obligatorio** en todo script largo. No es opcional: es la
-   diferencia entre 7 h perdidas y 7 h recuperables.
-2. **Antes de lanzar largo**, posponer u omitir la instancia del schedule de apagado.
-3. **Todo resultado al blob**, no al disco de la VM (regla ya adoptada: con la VM apagada el
-   disco no se lee, el blob sí).
-4. **No usar `/clear` desde el teléfono** si hay una sesión abierta en el escritorio.
+**Consecuencia**: en la presentación, la palabra «cores» no puede aparecer como ventaja.
 
 ---
 
-## Ataque 2 — La desventaja está mal identificada, y el remedio no hace lo que se cree
+## Ataque 2 — Si es una sola vez, chat gana. Y muchas veces es una sola vez
 
-**El ataque.** El usuario declara como desventaja «tener temática y sesión predefinidas».
-Eso no es una desventaja: **es el mecanismo que produce todas las ventajas**. El «tema
-predefinido» es exactamente `directorio + CLAUDE.md + skills + MCP + permisos`. Sacale eso y
-no queda contexto versionado, ni herramientas, ni permisos preacordados — queda un chat.
+**El ataque.** El modelo de amortización se puede dar vuelta: el **primer** entregable en un
+entorno propio es **más lento**, no más rápido. Hay que instalar la librería, escribir el
+generador, cablear la verificación, iterar. En chat pedís el deck y sale.
 
-Pedir «Claude Code sin tema predefinido» es pedir Claude chat.
+Y la tentación es sobreestimar la repetición: mucha gente cree que va a hacer «una serie» de
+algo y hace uno.
 
-Y el remedio propuesto está mal: **`/clear` no recicla la sesión para otro tema.** `/clear`
-tira la conversación y **conserva** el directorio, `CLAUDE.md`, las skills y los permisos.
-O sea, conserva *precisamente el tema*. Es la herramienta para **cortar un sub-tema** dentro
-del mismo proyecto, no para saltar de proyecto.
+**Veredicto: entra, sin atenuantes.** Es la condición de aplicabilidad de todo el caso.
 
-**Veredicto: el ataque entra completo.** Es el punto que más valor agrega corregir, porque
-cambia la expectativa operativa.
-
-**La desventaja real, bien enunciada**: **una sesión = un working directory**. Cambiar de
-tema exige otro proceso en otro directorio. El modo servidor sirve **hasta 32 sesiones
-concurrentes** (`--capacity`, default 32) con `--spawn worktree` o `same-dir`, pero **todas
-en el mismo repo**. Para N temas independientes: N procesos en N directorios, y la lista de
-sesiones en `claude.ai/code` como conmutador.
-
-**Costo real de eso**: bajo en el escritorio, **medio-alto desde el teléfono**, porque no
-podés arrancar un proceso nuevo desde el teléfono — el teléfono sólo se conecta a lo que ya
-está corriendo. ⟹ **hay que dejar prendido, antes de irte, todo lo que quieras poder
-tocar después.** Ésa es la restricción operativa que hay que poner en un slide.
+**Remedio**: no es técnico, es de decisión. **Preguntarse antes: ¿va a haber un segundo?**
+Si la respuesta no es un sí claro, usar chat y no montar nada. La regla honesta es que el
+caso de uso **se justifica en el segundo entregable, no en el primero**.
 
 ---
 
-## Ataque 3 — La fragilidad no está en el teléfono: está en el host
+## Ataque 3 — El generador es un activo *y* un pasivo
 
-**El ataque.** Todo el diseño depende de un proceso local vivo en una máquina despierta.
-Modos de falla verificados en la doc:
+**El ataque, y es el que casi nadie hace.** «Código propio reusable» suena a puro beneficio.
+No lo es:
+
+- **hay que mantenerlo**: 777 líneas que se rompen cuando cambia una dependencia;
+- **acopla el diseño al código**: cambiar la paleta o el layout es editar Python, no mover
+  una caja;
+- **la alternativa existe y a veces es mejor**: una **plantilla nativa** de la herramienta de
+  presentaciones (con sus estilos, patrones y esquemas de color) le da a cualquiera del
+  equipo la posibilidad de editar sin tocar código;
+- **el generador no sabe de estética**: sabe de posiciones. La estética la aportó el bucle
+  de verificación, no el script.
+
+**Veredicto: entra parcialmente.** No mata el caso, lo acota.
+
+**Dónde el generador gana**: cuando hay **volumen** (N decks, o un deck con 40 slides
+derivados de datos), cuando la salida tiene que ser **reproducible** (regenerar con números
+nuevos), o cuando el contenido **viene de un sistema**. Dónde pierde: un deck único que
+alguien va a seguir editando a mano.
+
+**Regla que sale**: **generar cuando el contenido es sistemático; plantilla cuando el
+contenido es humano.** Y se pueden combinar: generar sobre una plantilla propia.
+
+---
+
+## Ataque 4 — La fragilidad está en el host, no en el teléfono
+
+**El ataque.** Todo depende de un proceso local vivo en una máquina despierta.
 
 | Falla | Qué pasa | Remedio |
 |---|---|---|
-| Cerrás la terminal / VS Code / matás `claude` | la sesión **se cae de la lista** hasta que la revivas | `claude remote-control` / `--continue` / `--session-id`, **ventana ~4 h** |
-| El laptop duerme | reconecta solo al volver; los updates de subagentes quedan **en cola** | aceptable; no dormir si hay algo corriendo |
-| Sin red, **modo servidor** | a los **~10 min el proceso sale** | relanzar; preferir sesión interactiva para trabajo largo |
-| Sin red, **sesión interactiva** | reintenta lo que dure el corte y reconecta sola | ninguno |
-| Heartbeats de presencia fallando | desconecta a los **~30 min** con mensaje explícito | `/remote-control` para reconectar |
-| Sesión tomada desde otro device | te la saca; el motivo lo dice | leer el motivo **antes** de reconectar |
-| Diálogos reenviados que no son permisos ni `AskUserQuestion` (p. ej. la elección de modelo tras un rechazo de seguridad) | esperan **5 min** y siguen con el default de no-acción | ajustar/desactivar con `dialogExpiry` |
-| Corrés `claude` en la VM por SSH y cerrás el SSH | muere el proceso | **`tmux` / `screen`** (lo dice la doc) |
+| Cerrás la terminal o matás el proceso | la sesión remota se cae de la lista | comandos de recuperación, dentro de una ventana acotada |
+| La máquina duerme | reconecta sola al volver; los avisos quedan en cola | no dormir si hay algo corriendo |
+| Se corta la red | en modo servidor el proceso termina tras unos minutos; en sesión interactiva reintenta | preferir sesión interactiva para trabajo largo |
+| Corrés en un servidor por SSH y cerrás el SSH | muere el proceso | **`tmux` / `screen`** |
+| Ciertas variables de entorno de privacidad/telemetría | **desactivan Remote Control sin decir por qué** | revisarlas antes de diagnosticar otra cosa |
+| Un token de larga duración o una API key en el entorno | **no habilita Remote Control** | login interactivo de la cuenta |
 
-Más los requisitos que pueden bloquear el arranque **sin que sea obvio por qué**:
-`ANTHROPIC_API_KEY` seteada, token de `setup-token` (sólo hace requests de modelo, **no**
-establece RC), `ANTHROPIC_BASE_URL` apuntando a un gateway, y —esto es el que sorprende—
-`DISABLE_TELEMETRY`, `DO_NOT_TRACK`, `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` o
-`DISABLE_GROWTHBOOK`, **cada una de las cuales desactiva la evaluación de feature flags de
-la que depende que RC esté disponible**. Y hay que haber aceptado el workspace trust
-corriendo `claude` en el directorio del proyecto al menos una vez (el trust del home
-**nunca** se guarda).
-
-**Veredicto: el ataque entra, y es el más caro de ignorar.** No refuta el caso: reordena la
-prioridad. **El trabajo de ingeniería no está en el teléfono, está en elegir bien el host.**
-Eso se resuelve en el pase 4.
+**Veredicto: entra.** Y es el trabajo de ingeniería real: **elegir dónde vive el host** —tu
+máquina, o un servidor chico siempre prendido con la sesión dentro de `tmux`—. Ninguna de
+esas decisiones tiene que ver con el teléfono.
 
 ---
 
-## Ataque 4 — El teléfono introduce un riesgo nuevo: aprobar a ciegas
+## Ataque 5 — El teléfono introduce un riesgo que el chat no tiene
 
-**El ataque.** La función estrella del teléfono es **aprobar permisos**. El producto mismo
-te empuja: después de varios permisos seguidos te muestra
-*«Approve tool calls from your phone»*. Pero aprobar desde el teléfono es la peor condición
-posible para decidir:
+**El ataque.** La operación estrella del teléfono es **aprobar acciones**, y es la peor
+condición posible para decidir: pantalla chica (el comando se ve truncado), falta de
+contexto (llegaste por una notificación, no leíste el turno), e incentivo perverso (querés
+destrabar, no evaluar). Y **la ejecución es local y real**: toca tu disco, tus credenciales,
+tus archivos. En chat, nada de eso puede pasar.
 
-- pantalla chica ⟹ el comando se ve truncado;
-- **falta el contexto** de qué venía haciendo (llegaste por una notificación, no leíste el turno);
-- **incentivo perverso**: querés destrabar, no evaluar — y el sesgo va hacia «Sí»;
-- **la ejecución es local y real**: no es un sandbox. Un `rm -rf` mal aprobado toca tu disco.
-  En este proyecto el blast radius incluye `D:\Apps\Teorema`, credenciales en `secretos/`,
-  `az` autenticado contra la suscripción, y la VM.
+**Veredicto: entra.** Es el riesgo propio de este modo de trabajo.
 
-**Veredicto: el ataque entra, y es el riesgo #1 del caso de uso.**
-
-**Remedio, y es contraintuitivo**: la forma de bajar el riesgo **no es aprobar mejor desde
-el teléfono, es no tener que aprobar**. Mover las decisiones al **allowlist antes de irte de
-la máquina**:
-- `.claude/settings.json` con permisos explícitos para lo repetitivo y de sólo lectura
-  (existe la skill `fewer-permission-prompts` justo para generarlo desde los transcripts);
-- todo lo destructivo **fuera** del allowlist, y con la regla ya adoptada de mirar el target
-  antes de borrar o sobreescribir;
-- si igual llega un permiso al teléfono que no entendés en 5 segundos: **rechazar**.
-  Rechazar es recuperable; aprobar no siempre.
-- opcional y fuerte: `--sandbox` en el modo servidor (off por default) para aislar
-  filesystem y red.
+**Remedio, contraintuitivo**: no *aprobar mejor* desde el teléfono, sino **no tener que
+aprobar**. Acordar de antemano una lista de permisos para lo repetitivo y de sólo lectura,
+dejar todo lo destructivo afuera a propósito, y aplicar una regla simple:
+**si no se entiende en cinco segundos, rechazar** — rechazar es recuperable.
 
 ---
 
-## Ataque 5 — Superficie de datos y compliance
+## Ataque 6 — Superficie de datos y compliance
 
-**El ataque.** Mientras Remote Control está conectado, **el transcript se guarda en
-servidores de Anthropic** — tus mensajes, las respuestas y la **actividad de herramientas**.
-La ejecución y el filesystem quedan locales, pero el transcript no. Para una consultora que
-trabaja sobre datos de clientes (Power BI, Fabric, warehouses), «actividad de herramientas»
-puede incluir nombres de tablas, columnas y muestras de filas que aparecieron en la salida
-de una query.
+**El ataque.** Mientras la sesión remota está conectada, **el transcript se guarda en
+servidores del proveedor** —mensajes, respuestas y actividad de herramientas—. La ejecución
+y el filesystem siguen locales, el transcript no. Si el deck se arma sobre datos de un
+cliente, «actividad de herramientas» puede incluir nombres de tablas, columnas y muestras de
+filas. Y hay un corte duro: con **Zero Data Retention no se puede habilitar**.
 
-Y hay un corte duro: **una organización con Zero Data Retention no puede habilitar Remote
-Control.** Existe `disableRemoteControl` para apagarlo del todo, y en Team/Enterprise está
-**off por default** hasta que un Owner lo prenda.
-
-**Veredicto: el ataque entra como restricción, no como refutación.** Para el proyecto
-Erdős #82 (matemática propia, repo privado) es irrelevante. Para trabajo de cliente es una
-decisión que se toma **antes**, no en el momento.
-
-**Remedio**: separar los dos usos por directorio y por host. Erdős en RC sin problema;
-trabajo de cliente sólo con RC si la política lo permite, y con Trusted Devices prendido
-(device enrolado + login de <18 h + biometría) si es Team/Enterprise.
+**Veredicto: entra como restricción, no como refutación.** Define *quién* puede usarlo y
+*para qué proyecto*, y se decide **antes**, no en el momento.
 
 ---
 
-## Ataque 6 — «¿Y por qué no usás simplemente Claude Code on the web?»
+## Ataque 7 — «Reusar recursos» puede degradar el entregable
 
-**El ataque.** Si lo que querés es manejar desde el teléfono sin infraestructura, hay una
-opción que no exige nada prendido: sesiones cloud, repo de GitHub, N tareas en paralelo,
-arrancables desde el teléfono.
+**El ataque más sutil.** Si el motor ya existe, la tentación es meter cada deck nuevo en el
+molde del anterior. Resultado: presentaciones que se parecen entre sí, con la estructura del
+script en vez de la estructura del argumento. El reuso premia lo que el motor ya sabe hacer
+y castiga lo que habría que inventar.
 
-**Veredicto: el ataque NO entra para este proyecto, y hay que decir por qué.** La VM cloud
-es **fresca**: no tiene Julia 1.12.6 con el `lgamma` propio, no tiene CP-SAT validado, no
-tiene `az` contra tu suscripción, no tiene el blob, no tiene los MCP locales, y **no es
-persistente en el sentido que le importa al usuario**. Es la herramienta correcta para un
-bugfix acotado sobre un repo de GitHub; es la incorrecta para una línea de investigación con
-cómputo pesado y estado documental.
+**Veredicto: entra, y no tiene remedio técnico.**
 
-⟹ No compiten: **cubren extremos opuestos** y conviene tener las dos. Eso va al pase 4.
-
----
-
-## Ataque 7 — «Chat sobre temática predefinida» puede degradar la calidad del trabajo
-
-**El ataque, y es el más sutil.** Si el teléfono vuelve barato mandar mensajes cortos, el
-modo de trabajo deriva a *ping-pong*: muchos turnos chicos, sin criterio prefijado, sin
-verificar. Eso choca de frente con las reglas del propio proyecto:
-
-- «**Fijar el criterio de corte ANTES de medir**» — difícil de sostener tipeando en un semáforo.
-- «**Todo criterio nuevo se corre PRIMERO sobre el caso exacto/probado**» — requiere leer salida.
-- «**Una decisión a la vez**» — el teléfono invita a mandar tres cosas juntas.
-- «**Nunca correr un solver en una llamada interactiva**» — el teléfono invita a la impaciencia.
-- «**Antes de leer un barrido, verificar que no esté saturado por el techo del host**» —
-  el 2026-08-12 cuatro secciones seguidas leyeron `F` creyendo leer `k`. Eso pasa **leyendo
-  rápido**, y el teléfono es la superficie de lectura rápida por excelencia.
-
-**Veredicto: el ataque entra, y no tiene remedio técnico — es de protocolo.**
-
-**Remedio**: definir explícitamente qué se hace y qué no se hace desde el teléfono.
-- **Sí**: leer avances, decidir entre opciones ya planteadas, aprobar lo que está en el
-  allowlist, redirigir con una frase, lanzar algo ya escrito, pedir un resumen.
-- **No**: fijar criterios, leer barridos y sacar conclusiones, aceptar un resultado como
-  probado, escribir manuscrito, cambiar etiquetas Probado/Reducción/Abierto/Condicional.
-
-Esto encaja con una regla que ya existe: **«nada sale del repo con etiqueta superior a su
-estado interno»**. El teléfono es un lugar para *avanzar*, no para *etiquetar*.
+**Remedio de protocolo**: el motor reusa **mecánica** (paleta, cabecera, tablas,
+verificación); **la estructura del argumento se decide de cero cada vez**, antes de tocar el
+generador. Si un deck necesita algo que el motor no hace, se amplía el motor — no se recorta
+el argumento.
 
 ---
 
-## Resumen del pase 3
+## Resumen
 
 | # | Ataque | Veredicto |
 |---|---|---|
-| 1 | «No se desecha nada» es falso | **Entra** — reescribir la afirmación + guardado incremental |
-| 2 | La desventaja y el rol de `/clear` están mal identificados | **Entra completo** — es la corrección de mayor valor |
-| 3 | La fragilidad está en el host | **Entra** — es el trabajo de ingeniería real (pase 4) |
-| 4 | Aprobar a ciegas desde el teléfono | **Entra** — riesgo #1; remedio = allowlist, no mejor criterio |
-| 5 | Transcript en servidores de Anthropic / ZDR | **Entra como restricción** — decidir antes, por directorio |
-| 6 | Usá Code on the web y listo | **No entra** — cubren extremos opuestos; tener las dos |
-| 7 | Degradación del método por ping-pong | **Entra** — sin remedio técnico, sí de protocolo |
+| 1 | El «sandbox potente» no es el argumento | **Entra** — cambia el fundamento del caso |
+| 2 | Si N = 1, chat gana | **Entra** — es la condición de aplicabilidad |
+| 3 | El generador también es un pasivo | **Entra parcial** — genera si el contenido es sistemático |
+| 4 | La fragilidad está en el host | **Entra** — es el diseño real a resolver |
+| 5 | Aprobar a ciegas desde el teléfono | **Entra** — riesgo propio; se mitiga antes, no en el momento |
+| 6 | Transcript y compliance | **Entra como restricción** |
+| 7 | El reuso puede uniformar el entregable | **Entra** — remedio de protocolo |
 
-**El caso de uso sobrevive**, pero no como lo enunció el usuario: sobrevive con la
-afirmación de persistencia reescrita, la desventaja re-identificada, el host reelegido y dos
-protocolos nuevos (allowlist y qué-no-se-hace-desde-el-teléfono).
-
-**Siguiente**: pase 4 — rediseñar la arquitectura a partir de los ataques que entraron.
+**El caso sobrevive**, con el fundamento cambiado (reuso, no potencia), una condición de
+aplicabilidad explícita (tiene que haber un N+1) y dos protocolos nuevos.

@@ -17,8 +17,15 @@ include("R1_llt.jl")
 
 const YS = [4, 5, 6, 7, 8]
 
+# AGREGADO 2026-08-16: la forma ADITIVA de la rigidez. El adversario que hunde una
+# escala 41x igual SUBE la suma (1,56 contra 1,00 de gnp), asi que la pregunta pasa a ser
+# si la SUMA se puede bajar. Importa porque una suma es atacable por primer/segundo
+# momento y un maximo no. OBJ = "max" (la vieja) o "suma".
+const OBJ = get(ENV, "R1_OBJ", "max")
+
 function banda(adj, m, ys)
     peor = -Inf
+    suma = 0.0
     detalle = Float64[]
     for y in ys
         N = contar_regulares(adj, m, y)
@@ -31,6 +38,10 @@ function banda(adj, m, ys)
         v = log(N / P)
         push!(detalle, v)
         peor = max(peor, v)
+        suma += N / P
+    end
+    if OBJ == "suma"
+        return (suma <= 0 ? 0.0 : log(suma), detalle)
     end
     (peor == -Inf ? 0.0 : peor, detalle)
 end

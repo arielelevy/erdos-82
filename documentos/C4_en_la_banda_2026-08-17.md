@@ -68,7 +68,7 @@ mínimo para que el descenso *termine*.
 greedy, éxito (%)          k = 1     k = 2                       k = 3
 m =   40, y = 12  c=2,26     0,0     76,7  (mediana 26 pasos)   100,0  (mediana 6, 30/30)
 m =  256, y = 17  c=2,13     0,0     75,0  (mediana 64 pasos)   100,0  (mediana 7,  8/8)  ★
-m =  512, y = 19  c=2,11     0,0     33,3  (mediana 52 pasos)      ← corriendo
+m =  512, y = 19  c=2,11     0,0     33,3  (mediana 52 pasos)   100,0  (mediana 7,  6/6) ★
 m = 1024, y = 21  c=2,10     0,0        ← corriendo                inalcanzable en Python
 ```
 
@@ -77,8 +77,9 @@ m = 1024, y = 21  c=2,10     0,0        ← corriendo                inalcanzabl
 > fallos son por **cap de pasos**, mientras a `m = 512` cinco de ocho son **«atascado»** — no
 > es que falte presupuesto de pasos, es que **no hay descenso disponible desde donde quedó**.
 
-> ★★ **Pero `k = 3` lo restaura COMPLETO, y al mismo costo en pasos**: `100 %` (8/8) a
-> `m = 256, y = 17`, con **mediana 7 pasos** contra los 6 de `m = 40`. O sea que la
+> ★★ **Pero `k = 3` lo restaura COMPLETO, y al mismo costo en pasos**: `100 %` en **los dos**
+> puntos de la banda medidos (`8/8` a `m = 256`, `6/6` a `m = 512`), con **mediana 7 pasos** en
+> los dos, contra los 6 de `m = 40` — o sea **plano en `m` sobre tres tamaños**. O sea que la
 > degradación de `k = 2` **no es el mecanismo muriéndose: es el umbral corriéndose.** El
 > descenso local **sobrevive a la entrada en la banda**, con `k = 3` y sin pagar más pasos.
 
@@ -143,6 +144,13 @@ sino en que su parámetro `k` tiene que crecer — y la enumeración completa, q
 legible a `C4`, se termina en `k = 4`.**
 
 ⚠ **Lo que esta medición NO dice**: no dice que `k = 3` alcance para todo `m` de la banda
-(sólo está medido a `m = 256`), ni que el `k` necesario crezca lentamente. Con `k = 2`
-alcanzando a `m = 256` y fallando a `m = 512`, y `k = 3` alcanzando a `m = 256`, los datos son
-compatibles con «`k = 3` alcanza siempre» y con «el `k` necesario crece». **No los separan.**
+(está medido a `m = 256` y `512`, no más allá). Lo que sí quedó resuelto por otra vía es
+**cuánto tiene que crecer `k`**: la forma cerrada de `λ_k` da `k = O(log log m)` para el `c → ∞`
+que R1 necesita (`R1_disponibilidad_kswaps_2026-08-17.md`), no una potencia de `m`.
+
+★★ **Y hay un dato que reorienta el problema**: a `m = 512` la forma cerrada da `λ_2 ≈ 22`
+—o sea **veintidós** `2`-swaps disponibles en un `S` típico— y aun así `k = 2` falla el 67 % de
+las veces. ⟹ **la disponibilidad en un `S` típico NO es el cuello**: el greedy se atasca en `S`
+**atípicos** (φ chico, pocos vértices fuera del target), donde el conteo que importa es el de
+swaps que **bajan**, que es otro y mucho más chico. Eso es lo que hay que medir y lo que dice
+qué potencial usar.

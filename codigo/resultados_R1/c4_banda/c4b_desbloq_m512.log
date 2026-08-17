@@ -1,0 +1,14 @@
+ATASCADOS   m=512 y=19 k=2 (c=2.111)  6 ensayos, tope=120
+pregunta: desde un atascado a k=2, ¿existe un 3-swap que BAJE phi?
+
+  #     motivo  pasos   phi  spread  fuera  dmin_H   sw_k  desbloquea k+1     seg
+  0       tope    120     2       2      2     230     29    NO (mejor 2)    76.2
+  1       tope    120     2       2      2     225     18   SI (phi 2->0)    86.4
+  2         ok     83     0       0      0     227     40                    23.3
+  3         ok     30     0       0      0     226     45                     8.6
+  4         ok     64     0       0      0     225     31                    18.3
+  5   atascado     19     2       2      2     223     36    NO (mejor 2)    58.0
+
+(K-2) atascados: 3   desbloqueados por k+1: 1  = 33.3 %
+LECTURA: ~100 % ⟹ los minimos locales son artefactos del k chico (la terminacion
+sale de subir k). << 100 % ⟹ hay minimos genuinos y la TERMINACION es el hueco.

@@ -1,0 +1,7 @@
+C4-greedy   m=512 y=19 c=2.111  tope=25 pasos  6 ensayos/k
+umbral predicho c_k = k1:1.000  k2:1.413  k3:1.788  k4:2.138
+
+ k    c_k   exito  pasos_med                                  motivos     seg
+ 3  1.788  100.0%          7                                {'ok': 6}  2197.2
+
+LECTURA: control k=1 <= 10 % (esta medido en 0 %). C4/K3 cierra si el exito CRECE con k y pasa 50 % en algun k enumerable.

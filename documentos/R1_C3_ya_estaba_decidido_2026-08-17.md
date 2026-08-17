@@ -90,6 +90,11 @@ Y el techo derivado dice hasta dónde hay que llegar (`c_max = 1,3√m / log₂m
 > ⟹ **`k` no puede ser `O(1)` en la banda: hace falta `k ≈ c·log₂(πk)/2`, o sea
 > `k ~ √m/log m` en el techo.** El mecanismo «`k`-swaps con `k` constante» no alcanza la
 > banda; `k` tiene que crecer con `m`.
+>
+> ⚠⚠ **CORREGIDO el mismo día — `R1_disponibilidad_kswaps_2026-08-17.md`.** El `√m/log m` es el
+> `k` del **techo**, y **R1 no necesita el techo**: le basta `c → ∞` tan lento como se quiera.
+> Con `c = log₂log₂m` sale **`k = O(log log m)`** (`3, 4, 5, 7` a `m = 2^8..2^16`), que es
+> benigno. La lectura correcta no es «`k` explota», es «`k` crece muy despacio».
 
 Dos consecuencias, y son de distinto tipo:
 
@@ -113,8 +118,9 @@ en el mismo lugar.
 ```
 C3 / A1-A2 (rama estructural)        ✗ decidido 11/08: τ = O(1), hueco de log m
 C4 / descenso a k ≤ 3                ✓ pasó 16/08, en c = 1,898 (borde, banda vacía)
-C4 en la BANDA                       ← lo que la cota inferior de R1 necesita, y pide
-                                       k creciente (k ~ √m/log m en el techo)
+C4 en la BANDA                       ← lo que la cota inferior de R1 necesita. ⚠ pide k
+                                       creciente, pero sólo O(log log m) (corregido: el
+                                       √m/log m era el k del TECHO, y R1 no lo necesita)
 enumeración completa                 ✗ topa en k = 4: la verificación no escala
 ```
 

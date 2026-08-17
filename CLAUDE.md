@@ -190,9 +190,11 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
   la cota inferior usa **`C4`, que PASÓ** (16/08: enumeración completa, control `k=1` en
   `0,0–2,0 %`, fracción con bajada `0 % → 77 % → 100 %` en `k = 1,2,3`). ⟹ lo accionable es
   **llevar `C4` a la banda**, y ahí la propia aritmética de `C4` (`c_k = k/log₂(1/p_k)`) pone el
-  precio: `c = 2,5 → k = 6`, `c = 3 → k = 7`, `c = 4 → k = 11` ⟹ **`k` tiene que CRECER
-  (`k ~ √m/log m` en el techo), y la enumeración completa —lo que hace legible a `C4`— topa en
-  `k = 4`.**
+  precio: `c = 2,5 → k = 6`, `c = 3 → k = 7`, `c = 4 → k = 11` ⟹ **`k` tiene que CRECER, pero sólo `O(log log m)`**
+  (⚠ el `k ~ √m/log m` que decía antes era el `k` del TECHO, y R1 no necesita el techo:
+  `y = c·log₂m` con `c → ∞` tan lento como se quiera ya es #82). La enumeración completa —lo
+  que hace legible a `C4`— topa en `k = 4`, pero **la disponibilidad tiene forma cerrada y se
+  calcula a cualquier `k`** (`R1_disponibilidad_kswaps_2026-08-17.md`).
 - **★★ C4 LLEVADO A LA BANDA (17/08, VM)** — `C4_en_la_banda_2026-08-17.md`. Los puntos son **tres y no es elección**:
   `y > hom`, `y ≤ 1,3√m` y `c = y/log₂m ≤ c_4 = 2,138` dejan **un solo `y` por `m`** (`y=17` a
   `m=256`, `19` a `512`, `21` a `1024`), y la ventana sólo existe para `m ≳ 120` — el punto viejo

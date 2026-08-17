@@ -1,0 +1,173 @@
+{
+ "m": 256,
+ "y": 17,
+ "k": 1,
+ "filas": [
+  {
+   "phi": 66,
+   "spread": 7,
+   "r_opt": 8,
+   "fuera_de_target": 15,
+   "y": 17,
+   "dmin_hamming": 111,
+   "motivo": "sin_swaps",
+   "pasos": 1,
+   "desbloquea": ""
+  },
+  {
+   "phi": 64,
+   "spread": 7,
+   "r_opt": 8,
+   "fuera_de_target": 14,
+   "y": 17,
+   "dmin_hamming": 107,
+   "motivo": "tope",
+   "pasos": 200,
+   "desbloquea": ""
+  },
+  {
+   "phi": 54,
+   "spread": 6,
+   "r_opt": 8,
+   "fuera_de_target": 10,
+   "y": 17,
+   "dmin_hamming": 105,
+   "swaps_k1": 26,
+   "mejor_phi_k1": 36,
+   "motivo": "atascado",
+   "pasos": 3,
+   "desbloquea": "SI (phi 54->36)"
+  },
+  {
+   "phi": 44,
+   "spread": 5,
+   "r_opt": 8,
+   "fuera_de_target": 13,
+   "y": 17,
+   "dmin_hamming": 110,
+   "motivo": "sin_swaps",
+   "pasos": 1,
+   "desbloquea": ""
+  },
+  {
+   "phi": 56,
+   "spread": 7,
+   "r_opt": 8,
+   "fuera_de_target": 16,
+   "y": 17,
+   "dmin_hamming": 109,
+   "swaps_k1": 26,
+   "mejor_phi_k1": 30,
+   "motivo": "atascado",
+   "pasos": 1,
+   "desbloquea": "SI (phi 56->30)"
+  },
+  {
+   "phi": 42,
+   "spread": 6,
+   "r_opt": 10,
+   "fuera_de_target": 12,
+   "y": 17,
+   "dmin_hamming": 106,
+   "motivo": "tope",
+   "pasos": 200,
+   "desbloquea": ""
+  },
+  {
+   "phi": 74,
+   "spread": 7,
+   "r_opt": 8,
+   "fuera_de_target": 14,
+   "y": 17,
+   "dmin_hamming": 111,
+   "motivo": "sin_swaps",
+   "pasos": 1,
+   "desbloquea": ""
+  },
+  {
+   "phi": 50,
+   "spread": 6,
+   "r_opt": 8,
+   "fuera_de_target": 14,
+   "y": 17,
+   "dmin_hamming": 110,
+   "motivo": "sin_swaps",
+   "pasos": 1,
+   "desbloquea": ""
+  },
+  {
+   "phi": 52,
+   "spread": 7,
+   "r_opt": 8,
+   "fuera_de_target": 15,
+   "y": 17,
+   "dmin_hamming": 108,
+   "swaps_k1": 28,
+   "mejor_phi_k1": 28,
+   "motivo": "atascado",
+   "pasos": 2,
+   "desbloquea": "SI (phi 52->28)"
+  },
+  {
+   "phi": 82,
+   "spread": 7,
+   "r_opt": 8,
+   "fuera_de_target": 16,
+   "y": 17,
+   "dmin_hamming": 102,
+   "motivo": "sin_swaps",
+   "pasos": 1,
+   "desbloquea": ""
+  },
+  {
+   "phi": 54,
+   "spread": 6,
+   "r_opt": 8,
+   "fuera_de_target": 11,
+   "y": 17,
+   "dmin_hamming": 108,
+   "swaps_k1": 32,
+   "mejor_phi_k1": 40,
+   "motivo": "atascado",
+   "pasos": 6,
+   "desbloquea": "SI (phi 54->40)"
+  },
+  {
+   "phi": 62,
+   "spread": 6,
+   "r_opt": 8,
+   "fuera_de_target": 14,
+   "y": 17,
+   "dmin_hamming": 105,
+   "swaps_k1": 35,
+   "mejor_phi_k1": 50,
+   "motivo": "atascado",
+   "pasos": 2,
+   "desbloquea": "SI (phi 62->50)"
+  },
+  {
+   "phi": 58,
+   "spread": 7,
+   "r_opt": 8,
+   "fuera_de_target": 11,
+   "y": 17,
+   "dmin_hamming": 109,
+   "swaps_k1": 35,
+   "mejor_phi_k1": 34,
+   "motivo": "atascado",
+   "pasos": 2,
+   "desbloquea": "SI (phi 58->34)"
+  },
+  {
+   "phi": 90,
+   "spread": 8,
+   "r_opt": 8,
+   "fuera_de_target": 15,
+   "y": 17,
+   "dmin_hamming": 107,
+   "motivo": "tope",
+   "pasos": 200,
+   "desbloquea": ""
+  }
+ ]
+}

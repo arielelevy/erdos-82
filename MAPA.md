@@ -341,6 +341,12 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
   ⚠ Chequear antes de apoyarse: esos LLT son para grafos **aleatorios**; en R1 el grafo está
   **FIJO** (y adversarial dentro de la clase) y lo aleatorio es el `y`-conjunto. No es
   automático — misma advertencia que la de Bukh-Sudakov en la nota de colisiones.
+- **★★★ LA FAMILIA ÚNICA, ESCRITA (17/08)**: `Σ_v (−1)^{⊕_{i∈W}A_{iv}} = m − 2·wt(⊕_{i∈W}r_i)`
+  ⟹ todo lo abierto de R1 es la **distribución de pesos del código `F₂` de las filas**, con
+  `j=1` = Lema 2 (PROBADO), `j=2` = (CASI-GEMELOS), `j≥3` = el hueco. **Lema (paridad inducida)**:
+  `⊕r = 0 ⟹ G[W] par`; su `j=2` **es** el Lema 3 del repo. Y explica el hueco: a `j=2` hay
+  relación de equivalencia (⟹ clase ⟹ independiente ⟹ `hom` acota), a `j≥3` **no** ⟹ el hueco es
+  **cualitativo**. ⚠ El rango `F₂` es ruta vacía. ⟹ `documentos/R1_familia_unica_2026-08-17.md`
 - **★★ C4 EN LA BANDA, medido (17/08)**: `k=3` da **100 % (8/8)** a `m=256, y=17`, con mediana
   **7 pasos** contra 6 a `m=40` ⟹ **el descenso sobrevive a la banda y los pasos NO crecen**; lo
   que crece con `m` es el **`k` necesario** (`k=2`: 77 % → 75 % → 33 % a `m=40/256/512`, con el

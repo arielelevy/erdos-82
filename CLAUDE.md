@@ -209,6 +209,24 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
   reconstruye por cada `T_out` ⟹ costo `C(y,k)·C(m−y,2)`: `0,45 s` por paso a `m=80,k=3` contra
   `605 s` a `m=1024`), así que el `k` creciente **no tiene instrumento**. Cruzar a `k≥5` por
   muestreo es la falla registrada de K3'. **No cruzar.**
+- **★★★ LA FAMILIA ÚNICA DE R1, ESCRITA (17/08)** — `R1_familia_unica_2026-08-17.md`. El coeficiente de Fourier del perfil
+  de clases en la dirección `W` es `Σ_v (−1)^{⊕_{i∈W}A_{iv}} = m − 2·wt(⊕_{i∈W} r_i)` ⟹ **todo lo
+  abierto de R1 es la distribución de pesos del código `F₂` de las filas de `A`**:
+  `#{W : |W|=j, wt(⊕ r_i) ≤ m/y} = O(m·polylog)` con `j=1` = **Lema 2 (Turán), PROBADO**,
+  `j=2` = **(CASI-GEMELOS)**, `j≥3` = **el hueco `w≥3`**.
+  **★ Lema (paridad inducida), Probado y elemental**: `⊕_{i∈W} r_i = 0` ⟹ **`G[W]` es PAR**
+  (evaluar en `u ∈ W` y usar `A_{uu}=0`). Su caso `j=2` **ES el Lema 3 del repo** (gemelos no
+  adyacentes) y su `j=3` da **triángulo o terna vacía**. ⟹ la jerarquía es **un lema con `j` como
+  parámetro**, no tres argumentos.
+  ⚠ **Y explica el hueco en vez de nombrarlo**: a `j=2` los gemelos son una **relación de
+  equivalencia** ⟹ clase ⟹ independiente ⟹ `hom` la acota (gratis); a `j=3` «`r_c = r_a⊕r_b`»
+  **no** es equivalencia y «triángulo o terna vacía» **no** es homogeneidad ⟹ `hom` no acota
+  nada. **El hueco `w≥3` es CUALITATIVO.**
+  Medido: `gnp`/`aks` dan **0 en todo `j`** (pesos mín. `35–49` contra `m/2=64`); el host
+  explotado da **exactamente `m/2`** en `j=2` (los pares plantados) y `0` en `j=3` ✓ dientes.
+  ⚠ **Ruta vacía, no reabrir**: `rango F₂ = d ⟹ hom ≥ m/2^d` es correcto pero **inútil** — los
+  hosts tienen rango casi pleno (`126/128`, `254/256`, siempre par: la matriz es alternante), y
+  `umbral` tiene rango `126` con `α = m/2`.
 - **Lo que falta es #82**: la forma débil («para todo C-Ramsey existe `y = ω(log m)` con
   `N_y ≥ 1`») **es** la conjetura. No es un lema pendiente. La arquitectura de prueba son
   tres piezas: (P-1) hecha, (P-3) cerrada en la diagonal y **reducida a (CASI-GEMELOS)** en

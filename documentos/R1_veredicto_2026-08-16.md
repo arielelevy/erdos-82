@@ -175,3 +175,41 @@ el observable daba `0,0` (parecía el colapso buscado). Reemplazado por circulan
 3. **Escribir la reducción de G4 como lema** (es una Cuenta limpia y corta) y ver qué
    resultado de la teoría de grafos C-Ramsey da la no-degeneración de clases: es la
    forma en que KSSS / Kwan–Sauermann entrarían.
+
+---
+
+## ★★ Cierre de la jornada (17/08, madrugada): **la rigidez de BANDA sobrevive, y la sostiene (H1)**
+
+El ataque más duro que se pudo montar —recocido de **120 000 pasos**, libre y restringido,
+en cuatro tamaños— y la verificación de hipótesis host por host:
+
+```
+ganador de los largos   log ϱ     gap(H1)   B_spec   veredicto
+m28_s11 (libre)         −4,960     1,0000    1,635    ✗ viola (H1) — gemelos EXACTOS
+m28_s12 (cramsey)       −3,091     1,0000    1,229    ✗ viola
+m28_s13 (libre)         −4,042     1,0000    1,277    ✗ viola
+m28_s1                  −0,253     0,4235    0,603    ★ CUMPLE (H1)+(H2)
+m32_s14/15/16           −0,10      0,56–0,59 —        ★ CUMPLEN
+```
+
+> **Todos los que hunden la banda tienen `gap(H1) = 1,0000` exacto.** Dentro de la clase,
+> el máximo de la banda **no baja de `−0,25`** (`m=28`, 120 000 pasos) ni de `−0,10`
+> (`m=32`). ⟹ **la rigidez de banda resiste**, y **lo que la sostiene es (H1)**, no la
+> aritmética mod 4.
+
+**El cuadro final, coherente y con los tres niveles separados:**
+
+```
+UNA escala, dentro de la clase     SE HUNDE   y=9 por 196× con (H1)+(H2) cumplidas
+                                              ⟹ todo enunciado por-escala es FALSO
+LA BANDA, dentro de la clase       RESISTE    piso en −0,25; los que la hunden
+                                              violan (H1) con gemelos exactos
+LA BANDA, fuera de la clase        SE HUNDE   −4,96 (143×)
+```
+
+Y **cierra el círculo con los lemas**: (H1) ⟹ no-degeneración de clases (Lemas 3 y 4)
+⟹ sólo los dos puntos duales (P-3, verificado) ⟹ no hay dónde esconder el conteo en toda
+la banda. La medición y la estructura dicen lo mismo por el mismo motivo.
+
+⚠ Lo que **no** cambia: el enunciado que sobrevive sigue siendo el existencial sobre la
+banda, y eso **es** #82.

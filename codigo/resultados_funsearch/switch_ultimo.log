@@ -1,0 +1,38 @@
+/home/azureuser/R1_switch_ultimo.py:1: SyntaxWarning: invalid escape sequence '\{'
+  """SWITCHINGS: el ULTIMO paso, y su precio en el exponente — la cuenta que decide.
+(F-1) validacion patron vs bruto, tolerancia 0
+      m=16 y=6: discrepancias = 0  OK
+      m=20 y=7: discrepancias = 0  OK
+
+(F-2) escalado en y, m=24 y m=32
+  m= 24 y= 6  n=20000  avg_a=0.61995  hits=  7058  pred (m-y)2^-(y-1)=0.5625  avg_a/pred=1.1    (0s)
+  m= 24 y= 7  n=20000  avg_a=0.0482  hits=   793  pred (m-y)2^-(y-1)=0.2656  avg_a/pred=0.181    (0s)
+  m= 24 y= 8  n=20000  avg_a=0.0251  hits=   452  pred (m-y)2^-(y-1)=0.125  avg_a/pred=0.201    (0s)
+  m= 24 y= 9  n=20000  avg_a=0.0017  hits=    32  pred (m-y)2^-(y-1)=0.05859  avg_a/pred=0.029    (0s)
+  m= 24 y=10  n=80000  avg_a=0.0006625  hits=    51  pred (m-y)2^-(y-1)=0.02734  avg_a/pred=0.0242    (2s)
+  m= 24 y=11  n=80000  avg_a=6.25e-05  hits=     5  pred (m-y)2^-(y-1)=0.0127  avg_a/pred=0.00492  << SIN PODER (F-4)  (1s)
+  m= 24 y=12  n=80000  avg_a=0  hits=     0  pred (m-y)2^-(y-1)=0.005859  avg_a/pred=0  << SIN PODER (F-4)  (2s)
+  m= 24 y=13  n=300000  avg_a=0  hits=     0  pred (m-y)2^-(y-1)=0.002686  avg_a/pred=0  << SIN PODER (F-4)  (7s)
+  m= 24 y=14  n=300000  avg_a=0  hits=     0  pred (m-y)2^-(y-1)=0.001221  avg_a/pred=0  << SIN PODER (F-4)  (10s)
+  m= 32 y= 6  n=20000  avg_a=0.7444  hits=  7436  pred (m-y)2^-(y-1)=0.8125  avg_a/pred=0.916    (0s)
+  m= 32 y= 7  n=20000  avg_a=0.0791  hits=  1162  pred (m-y)2^-(y-1)=0.3906  avg_a/pred=0.202    (0s)
+  m= 32 y= 8  n=20000  avg_a=0.03055  hits=   518  pred (m-y)2^-(y-1)=0.1875  avg_a/pred=0.163    (0s)
+  m= 32 y= 9  n=20000  avg_a=0.0023  hits=    44  pred (m-y)2^-(y-1)=0.08984  avg_a/pred=0.0256    (0s)
+  m= 32 y=10  n=80000  avg_a=0.0008375  hits=    63  pred (m-y)2^-(y-1)=0.04297  avg_a/pred=0.0195    (2s)
+  m= 32 y=11  n=80000  avg_a=1.25e-05  hits=     1  pred (m-y)2^-(y-1)=0.02051  avg_a/pred=0.00061  << SIN PODER (F-4)  (2s)
+  m= 32 y=12  n=80000  avg_a=2.5e-05  hits=     2  pred (m-y)2^-(y-1)=0.009766  avg_a/pred=0.00256  << SIN PODER (F-4)  (2s)
+  m= 32 y=13  n=300000  avg_a=0  hits=     0  pred (m-y)2^-(y-1)=0.004639  avg_a/pred=0  << SIN PODER (F-4)  (8s)
+  m= 32 y=14  n=300000  avg_a=0  hits=     0  pred (m-y)2^-(y-1)=0.002197  avg_a/pred=0  << SIN PODER (F-4)  (10s)
+
+(F-3) control de m a y=8
+  m= 20 y= 8  n=20000  avg_a=0.0121  hits=   216  pred (m-y)2^-(y-1)=0.09375  avg_a/pred=0.129    (0s)
+  m= 24 y= 8  n=20000  avg_a=0.0238  hits=   425  pred (m-y)2^-(y-1)=0.125  avg_a/pred=0.19    (0s)
+  m= 28 y= 8  n=20000  avg_a=0.02685  hits=   460  pred (m-y)2^-(y-1)=0.1562  avg_a/pred=0.172    (0s)
+  m= 32 y= 8  n=20000  avg_a=0.02885  hits=   503  pred (m-y)2^-(y-1)=0.1875  avg_a/pred=0.154    (0s)
+  m= 40 y= 8  n=20000  avg_a=0.04155  hits=   699  pred (m-y)2^-(y-1)=0.25  avg_a/pred=0.166    (0s)
+
+--- ajuste (F-2): pendiente de log2(avg_a) vs y (solo celdas con poder) ---
+  m=24: pendiente = -2.4565  (prediccion -1)  y en [6, 7, 8, 9, 10, 8]
+  m=32: pendiente = -2.4696  (prediccion -1)  y en [6, 7, 8, 9, 10, 8]
+
+listo -> /home/azureuser/switch_ultimo.json

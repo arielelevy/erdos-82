@@ -319,12 +319,42 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
   ⚠ **Corrección propia**: leí la tabla como escalera de paso 2 y multipliqué ratios por nivel;
   **está mal** — un `1`-swap **salta varios niveles** (el síntoma: `|L_2|·0,328 = 364` contra
   `|L_0|·59 = 1062`, no coinciden). Lo que hay que medir es la **matriz de transiciones**
-  `E(j→j')`, y es barato (el mismo enumerador guardando `(φ_orig, φ_dest)`).
-  ⚠⚠ **Y el riesgo real, dicho**: `φ` va de `0` a `~y²/4`, así que una escalera fina tiene `Θ(y²)`
-  peldaños y con pérdida constante por peldaño da `exp(−Θ(y²))`, contra un blanco
-  `p_eq = exp(−Θ(y log y))`: **`y²` contra `y log y`, la escalera fina PIERDE.** ⟹ el switching
-  tiene que ir en **pocos saltos grandes**, y la matriz de transiciones es la que dice si están
-  disponibles. **Ésa es la medición que decide.**
+  `E(j→j')`.
+- **★★★ LA MATRIZ, MEDIDA: UN SALTO, Y EL PRECIO ES `ln2/ln(m/y)` → 0 (17/08, VM)** —
+  `R1_switch_matriz_2026-08-17.md`. El riesgo que había registrado (`exp(−Θ(y²))` contra
+  `exp(−Θ(y log y))`, «la escalera fina PIERDE») era **de la escalera fina, y el método no la
+  usa**: la pérdida de UN salto es **un solo cociente** `avg_b/max_b` —medido `0,64–0,86`,
+  **plano en `y`**, 13/13— y `max_b ≤ C(y,k)C(m−y,k)` es el grado ⟹ a lo sumo poly. El DP de
+  camino más ancho da **UN paso en 13/13** (`m=16..22`, `y=4..8`, `k=1,2`), con `V[0]` en
+  `0,10–0,64` de la verdad y controles `(T-1)(T-2)(D-1)` OK en todas.
+  ★ **La trampa es EXCLUSIVAMENTE el último peldaño y el switching la saltea**: `frac sin
+  bajada` = `0` para todo `j ≥ 6`, `0,02` en `j=4` y **`0,905` en `j=2`**; y `caída max = j`
+  en todo `j ≤ 14` ⟹ hay swaps que aterrizan **directo** en `φ=0` y el camino óptimo va
+  `φ=6 → 0` **sin pisar `φ=2`**.
+  ★★ **Lema (patrón prescrito), Verificado tolerancia 0 (0/600)**: `S−v+w` es `r'`-regular
+  **⟺** `A_{uw} = r' − deg_S(u) + A_{uv}` ∀`u ∈ S∖{v}` ⟹ el patrón de `w` está prescrito en
+  `y−1` bits, y `(v,r')` es factible sólo si `deg_S(u) − A_{uv} ∈ {r'−1,r'}` ∀`u` (condición
+  sobre `S`, no sobre `w`). ⟹ **ley del exponente**: `1 − ln N_y^{cota}/ln C(m,y) ≈ ln2/ln(m/y)`,
+  con `α` medido `0,663–0,768` (media `0,7207`) contra `ln2 = 0,6931` — **4 %**, 8 configs. En la
+  banda `ln(m/y) → ∞` ⟹ **la fracción consumida → 0 y el margen crece como `log m/log log m`**;
+  extrapolada da `N_y ≥ C(m,y)^{0,73→0,93}` en `m = 256..10⁶`, no `N_y ≥ 1` a duras penas.
+  ⟹ `(P-2)` por switchings queda reducida a **(A) concentración de `φ`** (cuadrático en `1_S`,
+  dos momentos — **falta escribirla**) **+ (B) el conteo local de patrones**, que **es la familia
+  `(LOW-W)` de `R1_familia_unica`** ⟹ la ruta aterriza en la MISMA familia que `(P-3)`.
+  ⚠⚠ **Y lo que NO es**: `frac{a>0} > 0` **implica** `N_y ≥ 1`, así que **el switching no
+  fabrica existencia** — lo que aporta es la **tolerancia** (Fourier necesitaba precisión
+  relativa contra `y^{−y/2}`; acá alcanza una estimación gruesa con pérdida exponencial
+  permitida). **No inflar esto a «(P-2) resuelta».**
+  ⚠ **Subir `k` EMPEORA** (`ρ_esc = 0,367 → 0,598 → 0,733` en `k=1,2,3`, y el cociente de
+  `(E-2)` idem): `k` compra alcance —que no es la restricción activa— y paga `log max_b`.
+  **La palanca de esta ruta no es `k`: divergencia con `C4`.**
+  ⚠ **(F-2) falló como estaba declarado, y el error fue el OBJETO**: la pendiente de
+  `log₂(avg_a)` sobre `S` **uniforme** da `−2,457`/`−2,470` (idéntica a dos `m`, ley genuina)
+  y no `−1`, porque `avg_a` uniforme cobra además la probabilidad de estar en un nivel bajo,
+  que el switching **no paga**. Cuarta vez que el objeto medido no es el objeto del enunciado.
+  ⚠ Limitaciones: los 13+13+11 casos son **`gnp`** (los switchings transportan al host fijo,
+  pero **(B) es propiedad del host** y ahí sólo está medida), y **todo cae FUERA de la banda**
+  (`y ≤ 8` contra `2,5log₂20 ≈ 10,8`) — la trampa de la ventana vacía ya registrada.
 - **Lo que falta es #82**: la forma débil («para todo C-Ramsey existe `y = ω(log m)` con
   `N_y ≥ 1`») **es** la conjetura. No es un lema pendiente. La arquitectura de prueba son
   tres piezas: (P-1) hecha, (P-3) cerrada en la diagonal y **reducida a (CASI-GEMELOS)** en

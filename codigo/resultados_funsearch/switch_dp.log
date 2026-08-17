@@ -1,0 +1,95 @@
+
+====================================================================================================
+m=16 y=5 k=1   C=4368   grado=55   |L_0|=40   j_pico=6 (masa 0.394)   alcance desde L_0=8   (0.1s)
+  (D-1) V[0] = 17.219   vs |L_0| = 40   OK
+  (D-2) camino optimo [2, 0]   pasos=1   gasto=log(prod bmax)=3.466   log C=8.382   rho_esc=0.4135
+        arranca en j=2 con masa 0.228  (minimo permitido 0.05)
+
+====================================================================================================
+m=16 y=6 k=1   C=8008   grado=60   |L_0|=18   j_pico=4 (masa 0.279)   alcance desde L_0=10   (0.2s)
+  (D-1) V[0] = 11.519   vs |L_0| = 18   OK
+  (D-2) camino optimo [2, 0]   pasos=1   gasto=log(prod bmax)=3.296   log C=8.988   rho_esc=0.3667
+        arranca en j=2 con masa 0.138  (minimo permitido 0.05)
+
+====================================================================================================
+m=16 y=6 k=2   C=8008   grado=675   |L_0|=18   j_pico=4 (masa 0.279)   alcance desde L_0=14   (1.2s)
+  (D-1) V[0] = 7.312   vs |L_0| = 18   OK
+  (D-2) camino optimo [6, 0]   pasos=1   gasto=log(prod bmax)=5.371   log C=8.988   rho_esc=0.5975
+        arranca en j=6 con masa 0.267  (minimo permitido 0.05)
+
+====================================================================================================
+m=16 y=6 k=3   C=8008   grado=2400   |L_0|=18   j_pico=4 (masa 0.279)   alcance desde L_0=14   (4.1s)
+  (D-1) V[0] = 3.054   vs |L_0| = 18   OK
+  (D-2) camino optimo [4, 0]   pasos=1   gasto=log(prod bmax)=6.589   log C=8.988   rho_esc=0.7331
+        arranca en j=4 con masa 0.279  (minimo permitido 0.05)
+
+====================================================================================================
+m=18 y=6 k=1   C=18564   grado=72   |L_0|=103   j_pico=4 (masa 0.315)   alcance desde L_0=10   (0.4s)
+  (D-1) V[0] = 48.149   vs |L_0| = 103   OK
+  (D-2) camino optimo [4, 0]   pasos=1   gasto=log(prod bmax)=3.850   log C=9.829   rho_esc=0.3917
+        arranca en j=4 con masa 0.315  (minimo permitido 0.05)
+
+====================================================================================================
+m=18 y=6 k=2   C=18564   grado=990   |L_0|=103   j_pico=4 (masa 0.315)   alcance desde L_0=14   (3.9s)
+  (D-1) V[0] = 15.528   vs |L_0| = 103   OK
+  (D-2) camino optimo [6, 0]   pasos=1   gasto=log(prod bmax)=5.670   log C=9.829   rho_esc=0.5769
+        arranca en j=6 con masa 0.251  (minimo permitido 0.05)
+
+====================================================================================================
+m=20 y=5 k=1   C=15504   grado=75   |L_0|=227   j_pico=6 (masa 0.312)   alcance desde L_0=8   (0.3s)
+  (D-1) V[0] = 78.643   vs |L_0| = 227   OK
+  (D-2) camino optimo [4, 0]   pasos=1   gasto=log(prod bmax)=3.332   log C=9.649   rho_esc=0.3453
+        arranca en j=4 con masa 0.298  (minimo permitido 0.05)
+
+====================================================================================================
+m=20 y=6 k=1   C=38760   grado=84   |L_0|=235   j_pico=4 (masa 0.330)   alcance desde L_0=10   (0.9s)
+  (D-1) V[0] = 114.811   vs |L_0| = 235   OK
+  (D-2) camino optimo [4, 0]   pasos=1   gasto=log(prod bmax)=3.970   log C=10.565   rho_esc=0.3758
+        arranca en j=4 con masa 0.330  (minimo permitido 0.05)
+
+====================================================================================================
+m=20 y=6 k=2   C=38760   grado=1365   |L_0|=235   j_pico=4 (masa 0.330)   alcance desde L_0=14   (11.6s)
+  (D-1) V[0] = 23.185   vs |L_0| = 235   OK
+  (D-2) camino optimo [6, 0]   pasos=1   gasto=log(prod bmax)=6.019   log C=10.565   rho_esc=0.5697
+        arranca en j=6 con masa 0.247  (minimo permitido 0.05)
+
+====================================================================================================
+m=20 y=7 k=1   C=77520   grado=91   |L_0|=39   j_pico=8 (masa 0.221)   alcance desde L_0=16   (2.2s)
+  (D-1) V[0] = 22.136   vs |L_0| = 39   OK
+  (D-2) camino optimo [8, 0]   pasos=1   gasto=log(prod bmax)=3.091   log C=11.258   rho_esc=0.2746
+        arranca en j=8 con masa 0.221  (minimo permitido 0.05)
+
+====================================================================================================
+m=20 y=8 k=1   C=125970   grado=96   |L_0|=17   j_pico=8 (masa 0.209)   alcance desde L_0=18   (4.0s)
+  (D-1) V[0] = 10.912   vs |L_0| = 17   OK
+  (D-2) camino optimo [6, 0]   pasos=1   gasto=log(prod bmax)=3.526   log C=11.744   rho_esc=0.3003
+        arranca en j=6 con masa 0.139  (minimo permitido 0.05)
+
+====================================================================================================
+m=22 y=6 k=1   C=74613   grado=96   |L_0|=368   j_pico=4 (masa 0.301)   alcance desde L_0=14   (2.0s)
+  (D-1) V[0] = 170.083   vs |L_0| = 368   OK
+  (D-2) camino optimo [4, 0]   pasos=1   gasto=log(prod bmax)=4.094   log C=11.220   rho_esc=0.3649
+        arranca en j=4 con masa 0.301  (minimo permitido 0.05)
+
+====================================================================================================
+m=20 y=7 k=2   C=77520   grado=1638   |L_0|=39   j_pico=8 (masa 0.221)   alcance desde L_0=28   (29.6s)
+  (D-1) V[0] = 19.005   vs |L_0| = 39   OK
+  (D-2) camino optimo [8, 0]   pasos=1   gasto=log(prod bmax)=6.068   log C=11.258   rho_esc=0.5390
+        arranca en j=8 con masa 0.221  (minimo permitido 0.05)
+
+--- resumen (D-2)/(D-3): rho_esc por (m,y,k) ---
+  m= 16 y=5 k=1   pasos=1  rho_esc=0.4135   V0/|L_0|=0.4305
+  m= 16 y=6 k=1   pasos=1  rho_esc=0.3667   V0/|L_0|=0.6399
+  m= 16 y=6 k=2   pasos=1  rho_esc=0.5975   V0/|L_0|=0.4062
+  m= 16 y=6 k=3   pasos=1  rho_esc=0.7331   V0/|L_0|=0.1696
+  m= 18 y=6 k=1   pasos=1  rho_esc=0.3917   V0/|L_0|=0.4675
+  m= 18 y=6 k=2   pasos=1  rho_esc=0.5769   V0/|L_0|=0.1508
+  m= 20 y=5 k=1   pasos=1  rho_esc=0.3453   V0/|L_0|=0.3464
+  m= 20 y=6 k=1   pasos=1  rho_esc=0.3758   V0/|L_0|=0.4886
+  m= 20 y=6 k=2   pasos=1  rho_esc=0.5697   V0/|L_0|=0.0987
+  m= 20 y=7 k=1   pasos=1  rho_esc=0.2746   V0/|L_0|=0.5676
+  m= 20 y=8 k=1   pasos=1  rho_esc=0.3003   V0/|L_0|=0.6419
+  m= 22 y=6 k=1   pasos=1  rho_esc=0.3649   V0/|L_0|=0.4622
+  m= 20 y=7 k=2   pasos=1  rho_esc=0.5390   V0/|L_0|=0.4873
+
+listo -> /home/azureuser/switch_dp.json

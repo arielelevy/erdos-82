@@ -266,7 +266,33 @@ D. ★ ¿(P-2) es POR ESCALA?  ← EN CURSO. **Etapa 1 HECHA el 17/08** (R1_p2_i
                               banda, hom certificado por CP-SAT y control de poder. Decide
                               la FORMA del teorema: Weyl por escala, o acoplamiento entre
                               escalas. Todos los instrumentos ya están pagados.
+E. ★★★ (P-2) por SWITCHINGS ← LA VIVA (17/08). El doble conteo de McKay esquiva la pared
+                              de Fourier: entra la SUMA de bajadas (las trampas dan 0 y no
+                              rompen) y es COMBINATORIO ⟹ transporta al grafo FIJO y
+                              adversarial, donde el LLT no transportaba.
+                              Medido (13+13+11 celdas exhaustivas, m=16..22, y=4..8):
+                              escalera de UN PASO en 13/13; perdida por salto 0,64-0,86
+                              PLANA en y; la trampa es SOLO el peldano phi=2 (frac sin
+                              bajada = 0 para j>=6) y el camino optimo la SALTEA.
+                              ★★ Ley del exponente, del lema de patron prescrito
+                              (verificado 0/600): 1 - ln(cota)/ln C(m,y) ~= ln2/ln(m/y),
+                              alpha medido 0,663-0,768 vs ln2 = 0,693 (4 %) ⟹ la fraccion
+                              consumida TIENDE A 0 y la cota extrapolada es
+                              N_y >= C(m,y)^{0,73..0,93}, no N_y >= 1 a duras penas.
+                              ⟹ reducida a (A) concentracion de phi (dos momentos, FALTA
+                              ESCRIBIRLA) + (B) el conteo local de patrones = la familia
+                              (LOW-W) de R1_familia_unica ⟹ MISMA familia que (P-3).
+                              ⚠⚠ NO fabrica existencia (frac{a>0}>0 implica N_y>=1): lo
+                              que aporta es TOLERANCIA. No leerlo como "(P-2) resuelta".
+                              ⚠ Subir k EMPEORA (0,367 → 0,598 → 0,733): la palanca no es
+                              k. ⚠ Hosts gnp y todo FUERA de la banda (y<=8 vs ~10,8).
+                              ⟹ documentos/R1_switch_matriz_2026-08-17.md
 ```
+
+**►► Lo accionable de (E), y son dos cosas separables**: **(B) sobre hosts de la clase** —
+`E_{S∈L_j}[#{(v,w) : S−v+w regular}]` en un `C`-Ramsey, que es `(LOW-W)` con `j` = el nivel— y
+**(A), que es escritura**: `φ` es cuadrático en `1_S` con suma fija ⟹ concentración por dos
+momentos.
 
 **★★★ Y (P-2) NO SE PUEDE ACOTAR: ES UN LLT (17/08)** — `R1_p2_es_LLT_2026-08-17.md`. Con el
 radio arreglado, el blanco es `p_eq ≈ y^{−y/2}`, superpolinomialmente chico en `m` en toda la

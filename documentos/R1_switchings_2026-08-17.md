@@ -83,6 +83,12 @@ agregadas. Con `E(j → j')` = número de aristas de `L_j` a `L_j'`, la cota es
 y hay libertad para elegir `j` (no hay que bajar de a dos). **Eso es lo siguiente a medir, y es
 barato**: el mismo enumerador, guardando `(φ_origen, φ_destino)` en vez de sólo el signo.
 
+> ✅ **MEDIDO el mismo día — `R1_switch_matriz_2026-08-17.md`.** La escalera óptima es de **UN
+> paso** en 13/13 celdas exhaustivas, la pérdida por salto es `0,64–0,86` **plana en `y`**, y la
+> trampa resulta ser **exclusivamente el peldaño `φ=2`** (`frac sin bajada` = `0` para `j ≥ 6`),
+> que el camino óptimo **saltea** (`φ=6 → 0` directo). El precio del método es
+> `ln2/ln(m/y) → 0`. ⟹ **§5 de esta nota queda superada: leerla junto con esa.**
+
 ## 5. Lo que ya se puede decir, y lo que no
 
 ```
@@ -103,6 +109,13 @@ tiene `Θ(y²)` peldaños; con una pérdida constante por peldaño el producto e
 escalera fina PIERDE.** ⟹ el switching tiene que hacerse en **pocos saltos grandes**, no en
 muchos pasos chicos — y por eso la matriz de transiciones (que dice qué saltos están
 disponibles) es la medición que decide.
+
+> ⚠⚠ **RESUELTO, y el riesgo NO se materializa** (`R1_switch_matriz_2026-08-17.md`): el salto
+> grande **está disponible** y la escalera óptima es de **un solo paso**, así que no hay
+> `Θ(y²)` peldaños que multiplicar. El precio real del método es
+> **`fracción del exponente consumida ≈ ln2/ln(m/y)`** —el `ln2` es el bit por vértice del
+> patrón prescrito del último paso, medido a `4 %` sobre 8 configs— que **tiende a `0`** en la
+> banda. **Este párrafo queda como el enunciado del riesgo, no como su veredicto.**
 
 ## 6. Código
 

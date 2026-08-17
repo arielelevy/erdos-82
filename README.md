@@ -16,12 +16,54 @@ cota superior             f(n) ≤ (√(2e)+o(1))·√n = 2,3316√n Dyson–McK
 
 **Toda la dificultad está en la cota inferior**, y ahí es donde trabaja este repo.
 
-- **¿Querés la técnica en prosa, sin el detalle?** → [`LA_LOGICA_DE_RAM.md`](LA_LOGICA_DE_RAM.md)
-- **¿Vas a retomar #82 por otro camino?** → [`PARA_EL_QUE_SIGA.md`](PARA_EL_QUE_SIGA.md) **primero**
-- **La línea viva hoy** → **R1**, abajo · índice único: [`documentos/R1_INDICE_2026-08-17.md`](documentos/R1_INDICE_2026-08-17.md)
-- **Estado autoritativo** → [`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md)
-- **Mapa de decisión vigente** → [`MAPA.md`](MAPA.md)
-- **Estatus canónico de los teoremas** → [`documentos/ESTATUS_teoremas_2026-08-16.md`](documentos/ESTATUS_teoremas_2026-08-16.md)
+---
+
+## ►►► MAPA DEL REPO — cinco ramas, dos manuscritos, y lo que vale aparte
+
+Este repo no es una línea sola: son **ramas con estatus distinto**, y confundirlas es el
+error más caro que se puede cometer al entrar. Ésta es la tabla que dice cuál es cuál.
+
+### Las ramas de matemática
+
+| rama | la idea, en una línea | estatus | entrada propia | acá |
+|---|---|---|---|---|
+| ★ **R1** | Ramsey como **hipótesis**: `F ≥ max(ω,α)` ⟹ WLOG `hom ≤ C·log n`, y esa hipótesis es **gratis** | **VIVA** (abierta 2026-08-16). Si cierra da `n^{Ω(1)}`, no una constante | [`R1_INDICE_2026-08-17.md`](documentos/R1_INDICE_2026-08-17.md) | §0 (abajo) |
+| **(RAM)** | Ramsey como **piso**: `f ≥ g·log₂n + δ`, dos teoremas sobre la **constante** | **CERRADA** (2026-08-16), y por razón **estructural**: `2·log₂n` la capea | [`PARA_EL_QUE_SIGA.md`](PARA_EL_QUE_SIGA.md) · prosa: [`LA_LOGICA_DE_RAM.md`](LA_LOGICA_DE_RAM.md) | §1–§5 |
+| **`k`-swaps / A1–A2** | intercambio local a escala `ω(log m)`, donde `τ` es **potencialmente polinomial** | **abierta, prioridad máxima** — es la única no capeada, y R1 desembocó acá. `C4` pasó; `C3` se corrió el 11/08 y **falló** | [`kswaps_plan_2026-08-11.md`](documentos/kswaps_plan_2026-08-11.md) · [`C4_en_la_banda_2026-08-17.md`](documentos/C4_en_la_banda_2026-08-17.md) | §6 |
+| **cota superior** | `f(n) ≤ √(2e)·√n`, y la **dirección inversa** (optimalidad) | el teorema es de Dyson–McKay; lo nuestro es la inversa, **condicional** | [`correspondencia_DM_2026-08.md`](documentos/correspondencia_DM_2026-08.md) | §7 |
+| **cruce modular** | reformular #82 vía `M_q` (grados iguales mod `q`) | **cerrada con razón medida**: su techo es `ρ(n) = F_mod/f ≈ 1` donde haría falta `≫ log n` | [`reformulacion_rho_2026-08-04.md`](documentos/reformulacion_rho_2026-08-04.md) | §5 |
+
+### Los dos manuscritos — y son papers distintos
+
+| manuscrito | qué enuncia | estado de envío |
+|---|---|---|
+| **type-based** (la cota superior) · [`paper/regular_induced_typebased.tex`](paper/regular_induced_typebased.tex), [`paper/arxiv/`](paper/arxiv/) | **v1** — `f(n) ≤ (√(2e)+o(1))√n` como teorema **propio**. ⚠ **REFUTADA**: la crítica de Dyson–McKay del 12/08 desarmó las dos pruebas, se verificó punto por punto y es correcta.<br>**v2** — reposicionada: *conjetura de optimalidad* + Teorema **condicional** `F ≥ n^{1/2−ε}` bajo (LLT)+(COR) + lemas incondicionales nuevos (traza uniforme, overlap grande por anticoncentración, ponderado) | v1 anunciada 10/08 ([arXiv:2608.08169](https://arxiv.org/abs/2608.08169), endorsement de McKay) · **v2 enviada como replacement** (`submit/7951719`, 14/08), tras un gate de tres revisores que cazó un bug de paridad en (LLT) |
+| **(RAM)** · [`paper/RAM_esqueleto_2026-08-16.md`](paper/RAM_esqueleto_2026-08-16.md) | `T1 = 0,5356` condicional a (H1) + la vara · `T2 = 0,5224` condicional **sólo** a la vara | **NO enviado.** Completo en estructura y prosa; falta LaTeX y las dos pruebas centrales. Tres gates adversariales, el último cerró **32 hallazgos** ([`GATE3`](paper/GATE3_2026-08-16.md)) |
+
+⚠ **Los dos van en direcciones opuestas** (uno acota `f` por arriba, el otro por abajo) y no
+comparten maquinaria salvo el (LLT). No mezclarlos.
+
+### Y aparte: lo que vale sin #82
+
+Buena parte de lo producido **no depende de que la conjetura caiga**: identidades exactas,
+lemas sobre grafos `C`-Ramsey, negativos con certificado, instrumentos y datasets.
+Está curado en **§9**, y es lo que sobrevive a cualquier decisión sobre las ramas.
+
+### Cómo entrar, según para qué
+
+```
+retomar #82 por otro camino   → PARA_EL_QUE_SIGA.md   (los ENTIERROS primero: ahorran meses)
+entender la técnica en prosa  → LA_LOGICA_DE_RAM.md
+trabajar en R1 hoy            → documentos/R1_INDICE_2026-08-17.md   (índice único)
+el estado que MANDA           → documentos/estado_2026-08-09.md
+qué decidir ahora             → MAPA.md   (sólo vigente; se reescribe, no se apila)
+estatus de los dos teoremas   → documentos/ESTATUS_teoremas_2026-08-16.md   (tabla canónica)
+lo reutilizable fuera de #82  → §9 de este README
+por qué la constante no abre  → documentos/SUBIR_la_cota_2026-08-16.md
+```
+
+⚠ **Regla del repo**: ninguna nota declara el estado global; sólo el suyo, y apunta al
+estado. El 2026-08-09 se declararon tres estados incompatibles el mismo día.
 
 ---
 
@@ -42,7 +84,7 @@ lo que este trabajo ofrece es *el aparato* —que genera la ganancia sin invocar
 
 ---
 
-## ►►► Y una línea NUEVA que sí está viva: **R1** (abierta 2026-08-16)
+## §0. ►►► Y una línea NUEVA que sí está viva: **R1** (abierta 2026-08-16)
 
 Cerrar (RAM) dejó ver el reencuadre que faltaba, y es de una línea:
 
@@ -552,6 +594,130 @@ interno.* La v1 enunció como Teoremas lo que el mapa tenía Abierto.
 ```
 f(16) = 4,   f(17) = … = f(20) = 5,   5 ≤ f(n) ≤ 6 para 21 ≤ n ≤ 29.
 ```
+
+## 9. ★ Lo que vale FUERA de #82 — y no depende de que la conjetura caiga
+
+Las ramas se abren y se cierran; esto no. Son enunciados, negativos e instrumentos cuyo
+valor **no está condicionado** a que #82 se resuelva por acá. Cada ítem con su etiqueta.
+
+*(§8 es la lista **completa** de lo probado y medido; ésta es la **selección** de lo que se
+puede usar sin creer nada sobre la conjetura, más lo que §8 no cubre: los lemas de R1, los
+negativos y los instrumentos.)*
+
+### (a) Identidades exactas y reformulaciones — teoría de grafos, sin `f(n)`
+
+| resultado | etiqueta y verificación |
+|---|---|
+| **La regularidad inducida es UNA ecuación.** `G[U]` regular ⟺ `Q(U) := \|U\|·Σdeg_U² − (Σdeg_U)² = 0` ⟺ Cauchy–Schwarz **apretado** ⟹ `F(G)` = mayor submatriz principal de `A` que tiene al vector de unos como autovector | **Probado** · 53.580 subconjuntos sin fallas; `max{\|U\| : Q = 0} = F` en **180/180** grafos |
+| **`F = M_{q*}` es una identidad, no una cota** — el mayor regular tiene grados iguales, luego es `q`-modular para todo `q` | **Probado** · 34.584 grafos, 0 fallas |
+| **El conteo de `y`-conjuntos regulares lo gobierna un determinante de codegrees**: `log N_y ≈ log C(m,y) − (y−1)/2·log(2π(σ²−ρ)) − ½log y + [y par]·log 2`, con el término de paridad saliendo de que `Σdeg_U = 2e(G[U])` es par (subretículo de índice 2) | **Medido**, y ajusta: sd del desvío `0,510 → 0,160` contra conteo exhaustivo, y **desaparece la deriva**; razón par/impar `= 2` exacta (medida `1,043 × log 2`) |
+| **El sesgo de capa es un problema de códigos binarios**: `g(T) = 1 − 2·w_{fuera de T}(Σ_{i∈T} r_{v_i})/(m−t)` y `E_T[g̃²]·m = (1/m)Σ_{u,u'} K̂_t(d(u,u'))` — **Krawtchouk normalizado** | **Probado** (identidad) · exacta a `1e−16` y `1e−12` por enumeración completa |
+| **Normalización libre**: por AKS Teor. 1.2 más `F(G) = F(Ḡ)`, **WLOG el grafo es casi regular y denso**, con reducción de tamaño **lineal** ⟹ una ganancia constante **se compone** hasta `f(n) ≥ n^δ` | **Probado** (composición de resultados publicados) |
+| **El funcional de Dyson–McKay en forma cerrada**: `f(n) ≤ √(e·X(α))·√n` con `X(α) = 2(1−α)/((1−2α)√(α(1−α)))`; y **cambiar su distribución no mejora la constante** (la uniforme minimiza `sup ρ`) | **Medido** · reproduce `9/163` y `4,2557` a cuatro cifras |
+| **`Ψ_q` no depende de `m`** en `G(m,½)`: los grados internos de un `U` de tamaño `y` dependen sólo de las `C(y,2)` monedas de adentro | **Probado** · `r₃ → 1` a seis decimales desde `y = 13`; `r₄ → 2` **exacto** (paridad del handshake) |
+
+### (b) Lemas sobre grafos `C`-Ramsey — valen solos, salieron de R1
+
+- **`N(u) ⊆ N(v) ⟹ u ≁ v`** (si no, `v ∈ N(v)`) ⟹ **toda cadena de anidación de vecindades
+  es un conjunto independiente**. *Probado*, y ajustado: en el grafo umbral la cadena mide
+  `512` y `α` mide `512` — **el mismo objeto**.
+- **Degenerar cuesta medio grafo (Lemas 9–10).** Si todos los `y`-conjuntos tienen el mismo
+  `e(U)` **mod 2** para algún `y ≥ 3`, entonces `A_{uv} = x_u ⊕ x_v ⊕ k`, o sea **dos cliques
+  o bipartito completo**, y por lo tanto **`hom ≥ ⌈m/2⌉`**. *Probado* + verificado
+  exhaustivamente. Es un enunciado de rigidez sobre `F₂`, sin `f(n)` adentro.
+- **Una clase de gemelos exactos es homogénea** ⟹ `hom` la acota ⟹ el conteo de gemelos
+  exactos en un `C`-Ramsey sale **gratis**. *Probado*. (El caso **casi**-gemelos es el hueco:
+  ver (CASI-GEMELOS), §0.)
+- **Los arcos de Fourier del conteo son colas gaussianas, y el orden `w` se paga como
+  Poisson**: `Q(w)/Q(0) ≈ λ^w/w!` con `λ = y·P(|N(0,1)| > k)`. *Verificado* por muestreo por
+  importancia, con control estable en `y` (`0,70–0,73`).
+- **La jerarquía de arcos ES la jerarquía de clases de patrón**: el arco de orden `w` mide la
+  anti-concentración **conjunta de `w` grados** (`w=1` = Turán, `w=2` = anidación). *Probado*
+  por álgebra exacta en el máximo, que cae siempre en un patrón de una coordenada.
+- **El umbral de movimientos locales es MÓVIL**: `c_k = k/log₂(1/p_k) → ∞` ⟹ la barrera *"no
+  hay constructivo arriba de `log₂m`"* es del **movimiento**, no del problema. *Ley medida
+  45/45*, criterio prefijado.
+
+### (c) Negativos con certificado — esto es lo que ahorra meses
+
+Un negativo con prueba vale más que una intuición positiva, y acá hay muchos. Detalle en
+§5 y en [`PARA_EL_QUE_SIGA.md`](PARA_EL_QUE_SIGA.md) §2.
+
+- **Ninguna ruta de Ramsey puede resolver #82** (`hom = max(ω,α) ≤ 2·log₂n`, Erdős 1947).
+  Esto **cierra una familia entera de ataques**, no una técnica.
+- **Dieciséis herramientas clásicas descartadas** en cinco categorías, y **cuatro
+  obstrucciones con adversario explícito**.
+- **Prömel–Rödl enterrado sin depender de su constante**: `c₂ ≤ c₁` ⟹ la ruta nunca certifica
+  más que su propio umbral de activación.
+- **`F ≥ ⌊m/2⌋` para spread 1: exacto hasta `m = 28` y REFUTADO en `m = 32` y `36`** con
+  infactibilidad **certificada** (`F ≤ 15 < 16`, `F ≤ 17 < 18`). Y con **dos** clases de
+  grado es falso ya en `m = 26` (`9¹³19¹³` da `F = 8 < 13`) ⟹ el parámetro es el **tamaño del
+  hueco**, no el número de clases.
+- **La cota multiplicativa de Krawtchouk `|K̂_t| ≤ |ρ|^t` es FALSA** punto a punto (falla en
+  `k ≈ m/2`, razón hasta `10⁶`); la correcta es la absoluta sobre la banda.
+- **Los LLT de grafos aleatorios NO transportan a un grafo fijo**: en MW90 /
+  Liebenau–Wormald / Sah–Sawhney la aleatoriedad está en las **aristas**; si el grafo está
+  fijo y lo aleatorio es el `y`-conjunto, `d(U)` es un funcional **cuadrático** de `1_U` con
+  suma fija — **sin independencia ni linealidad, no hay nada que perturbar**.
+- **Cuatro rutas por valor absoluto pierden exponencialmente en `y`** (colisiones +
+  Cauchy–Schwarz `y^{(y−2)/4}` medido `1,2 · 5,0 · 22 · 350` · `L^{2k}` · **Weyl**, que da
+  `m^{−1/2}` y es **plano en `y`**, e iterar **empeora** · peel por clases `c^y`, `c ≈ 0,6`).
+  ⟹ hay errores que **se calculan, no se acotan**.
+- **Los testigos regulares máximos son genéricos** (`d_reg/d_host = 0,517`,
+  `dist(U)/dist(host) = 1,015`) ⟹ **mata la ruta algorítmica**: no hay nada especial que
+  buscar.
+- **Una extrapolación geométrica que era polinomial**: la vara por vértice tenía cola
+  `~k^{−0,9}` hasta `k = 80` ⟹ la tasa **→ 1**. El *"margen 28 %"* quedó retirado.
+
+### (d) Instrumentos — sirven en cualquier proyecto de cómputo matemático
+
+- **`pyrandom.jl` — el MT19937 de CPython replicado en Julia** (`seed`, `getrandbits`,
+  `_randbelow`, `sample`), validado **20/20**. Con el stream idéntico, **todos los
+  acumuladores enteros coinciden bit a bit** y la aceptación de un port **deja de ser
+  estadística**: tolerancia **0**. Es el patrón general para validar cualquier reescritura de
+  un cómputo aleatorizado.
+- **`F` exacto barato por factibilidad**: preguntar *"¿existe inducido `d`-regular de tamaño
+  `≥ k`?"* (`Σx ≥ k`) en vez de **maximizar** (`exact_F_fast.py` / `exact_F_cpsat.py`).
+  CP-SAT validado **10/10** contra Gurobi: `2,5×` en probar infactibilidad y `10–300×` en
+  encontrar testigos.
+- **CP-SAT no paraleliza como branch-and-bound**: corre un portfolio con cláusulas
+  compartidas, y en **UNSAT** eso no es un factor constante. Medido: la misma consulta estuvo
+  **22,5 h sin decidir** con ~1,8 threads efectivos y se probó infactible en **26 min** con
+  10 workers ⟹ **concentrar** un punto con todos los workers, nunca varios puntos en paralelo.
+- **`certificar_hom.py`** — `hom` exacto por CP-SAT **más verificación a mano del conjunto**.
+  Existe porque el greedy subestima **40–60 %** y un optimizador lo explota.
+- **Julia sin paquetes gana mucho**: `139×` en conteo exhaustivo, `700–800×` en dinámica,
+  `44–124×` en el medidor de `Σ` — escribiendo `lgamma` propio y usando binomios exactos.
+- **Identidad de Parseval para trazas** (exacta, `≤ 6e−14`) y **el principio de no expandir**
+  (expandir y acotar término a término puede dar una cota que **crece cuando el objeto
+  decrece**: medido cota `×8` arriba, objeto `×6–12` abajo). Ver §4.
+- **Datasets certificados y publicados**: la grilla **108/108** con `F` exacto e
+  infactibilidad probada, `resultados_R1/`, y las validaciones del manuscrito
+  ([gist público](https://gist.github.com/arielelevy/fb3bf43fa8f6afeb22c0ea5b9298a06f), 44
+  archivos).
+
+### (e) Reglas de método que se pagaron caro
+
+Están enteras abajo (**«Reglas de método que costaron caro»**), y tres son de aplicación
+general en cualquier trabajo experimental:
+
+1. **Un criterio por CONSTANTE no separa hipótesis asintóticas; las separa el ESCALADO.**
+2. **Un detector que es cota INFERIOR no sirve como detector de RESTRICCIÓN**: el optimizador
+   lo explota. (Mordió tres veces en un día.)
+3. **Todo recocido lleva control de PODER** — la corrida *sin* la restricción. Si el
+   instrumento no alcanza el óptimo conocido sin restricción, un *"no encontró"* con
+   restricción **no significa nada**.
+
+Y la meta-regla: **una corrección no está hecha hasta que llega a los documentos que se leen
+PRIMERO** — no al que estabas editando.
+
+### (f) Lo que quedó acreditado afuera
+
+La **dirección inversa** de la cota superior (que `√n` es óptimo, no sólo alcanzable) es
+aporte propio y así lo reconoce Dyson–McKay en su v3: *"that nice idea was entirely yours"*.
+La v1 nuestra enunció de más y su crítica la refutó — **las dos cosas son parte del
+resultado**, y la segunda dejó la regla del repo: *nada sale con etiqueta superior a su
+estado interno*.
 
 ---
 

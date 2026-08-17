@@ -1,0 +1,29 @@
+EL NUDO: ¿cuanto sesgo de capa puede tener un grafo C-Ramsey?
+  m=40  capa y=7  pasos=6000  modo=cramsey  sem=12
+  umbral hom <= 13.3   piso MC = 0.00816
+  (D) dientes: sesgo(2cliques) = 1.0  (debe ser 1,0)
+  (V) arranque gnp: sesgo = 0.0057  hom = 6
+  paso 300/6000 T=0.0411  sesgo=0.0073 (1x piso)  hom=6  mejor=0.0267
+  paso 600/6000 T=0.0338  sesgo=0.0004 (0x piso)  hom=6  mejor=0.0267
+  paso 900/6000 T=0.0278  sesgo=0.0085 (1x piso)  hom=7  mejor=0.0267
+  paso 1200/6000 T=0.0229  sesgo=0.0075 (1x piso)  hom=6  mejor=0.0267
+  paso 1500/6000 T=0.0188  sesgo=0.0017 (0x piso)  hom=7  mejor=0.0267
+  paso 1800/6000 T=0.0155  sesgo=0.0084 (1x piso)  hom=7  mejor=0.0267
+  paso 2100/6000 T=0.0127  sesgo=0.0169 (2x piso)  hom=7  mejor=0.0267
+  paso 2400/6000 T=0.0105  sesgo=0.0136 (2x piso)  hom=6  mejor=0.0333
+  paso 2700/6000 T=0.0086  sesgo=0.0097 (1x piso)  hom=7  mejor=0.0333
+  paso 3000/6000 T=0.0071  sesgo=0.0069 (1x piso)  hom=7  mejor=0.0333
+  paso 3300/6000 T=0.0058  sesgo=0.0073 (1x piso)  hom=7  mejor=0.0333
+  paso 3600/6000 T=0.0048  sesgo=0.0195 (2x piso)  hom=7  mejor=0.0333
+  paso 3900/6000 T=0.0039  sesgo=0.0188 (2x piso)  hom=7  mejor=0.0333
+  paso 4200/6000 T=0.0032  sesgo=0.0199 (2x piso)  hom=6  mejor=0.0333
+  paso 4500/6000 T=0.0027  sesgo=0.0089 (1x piso)  hom=6  mejor=0.0333
+  paso 4800/6000 T=0.0022  sesgo=0.0212 (3x piso)  hom=7  mejor=0.0333
+  paso 5100/6000 T=0.0018  sesgo=0.0273 (3x piso)  hom=7  mejor=0.0333
+  paso 5400/6000 T=0.0015  sesgo=0.0273 (3x piso)  hom=7  mejor=0.0333
+  paso 5700/6000 T=0.0012  sesgo=0.0273 (3x piso)  hom=7  mejor=0.0333
+  paso 6000/6000 T=0.0010  sesgo=0.0295 (4x piso)  hom=7  mejor=0.0333
+
+FIN  mejor sesgo = 0.0333  (4x el piso)   hom = 6   umbral = 13.3
+se quedo en el piso — la estabilidad se sostiene
+hex: b9db075753228763ca66f58c38732c4bce012f3283d5f1ee9928c387079945bd6a32901babee03b8bd3fef6016b4362e194a2130307f171a751cc402f8b0e95cf9ea1d0b33e74ef0dc60849cd513c64e487adb390d20d47e33836166cbd559342f3

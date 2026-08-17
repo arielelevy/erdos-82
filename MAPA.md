@@ -203,7 +203,14 @@ probado           8 lemas (R1_lemas): la identidad de clases (10.800/10.800), Tu
                   cadena anidada ⟹ independiente (ajustado), (ND-2) bajo (H1), promedio
                   Ω(m/log^w m), la cadena usa PARES
 refutado propio   (BIP) densidad bipartita · «λ chico ⟹ conteo a escala y» (Lema 7)
-abierto           la forma débil ES #82; y (ND-w) para w ≥ 3, que es hueco de TAMAÑO
+                  · la cota multiplicativa |Kraw_t| <= |rho|^t (falla en k ~ m/2)
+(P-3) cuantit.    ★ REDUCIDA (17/08) a UN enunciado aislado, con formula cerrada exacta:
+                  E_T[g~^2]*m = (1/m) sum K_t(d(u,u')) [Krawtchouk, verificado a 1e-12].
+                  Abierto: (CASI-GEMELOS) — cuantos pares con d <= m/log m tiene un
+                  C-Ramsey; hace falta O(m polylog). El caso EXACTO sale GRATIS.
+                  Detalle: documentos/R1_teorema_estabilidad_2026-08-17.md
+abierto           la forma débil ES #82; (ND-w) para w >= 3, que es hueco de TAMAÑO;
+                  y (CASI-GEMELOS)
 ```
 
 **⚠ Lo que R1 le dice a (RAM), y hay que verificarlo (ítem accionable):**

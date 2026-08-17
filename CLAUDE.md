@@ -69,10 +69,23 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
 - **★ Lemas 9 y 10 (17/08)**: degeneración mod 2 a nivel `y` ⟹ `A_{uv} = x_u ⊕ x_v ⊕ k`
   ⟹ **`hom ≥ ⌈m/2⌉`**. Verificado exhaustivo. **Degenerar cuesta medio grafo**, y con eso
   (P-3) cierra en la diagonal. Índice de la línea: `documentos/R1_INDICE_2026-08-17.md`.
+- **★★ (P-3) CUANTITATIVO reducido (17/08) — `R1_teorema_estabilidad_2026-08-17.md`.**
+  El nudo dejó de ser análisis: hay **fórmula cerrada exacta**. Con `t = y−1`,
+  `E_T[g̃²]·m = (1/m)Σ_{u,u'} K̂_t(d(u,u'))` — **Krawtchouk normalizado**, verificado a
+  `10⁻¹²` por enumeración completa (la diagonal aporta el `1` que `gnp` mide exacto). Más
+  `β ≤ √(E[g²])` y la identidad de códigos `g(T) = 1 − 2·w_{fuera de T}(Σ_{i∈T} r_{v_i})/(m−t)`
+  (exacta a `10⁻¹⁶`). ⟹ **queda UN enunciado abierto y aislado**: *(CASI-GEMELOS)*, cuántos
+  pares con `d(u,u') ≤ m/log m` tiene un `C`-Ramsey (hace falta `O(m·polylog)`).
+  **El caso de gemelos EXACTOS sale gratis** (una clase de gemelos es homogénea ⟹ `hom` la
+  acota ⟹ `β = O(√(log m/m))`). ⚠ Etiqueta global: **Reducción**, no Teorema.
+  ⚠ **El teorema NO pide "no hay casi-gemelos"** —eso es falso: explotar un `C`-Ramsey da
+  `m/2` pares de gemelos y sigue siendo `C`-Ramsey— pide **conteo** `O(m·polylog)`.
+  ⚠ **La cota multiplicativa `|K̂_t| ≤ |ρ|^t` es FALSA** punto a punto (falla en `k≈m/2`,
+  razón hasta `10⁶`); la correcta es la absoluta sobre la banda, `M_t(ε,m)`. **No reabrir.**
 - **Lo que falta es #82**: la forma débil («para todo C-Ramsey existe `y = ω(log m)` con
   `N_y ≥ 1`») **es** la conjetura. No es un lema pendiente. La arquitectura de prueba son
-  tres piezas: (P-1) hecha, (P-3) cerrada en la diagonal, **(P-2) abierta y concentra toda
-  la dificultad**.
+  tres piezas: (P-1) hecha, (P-3) cerrada en la diagonal y **reducida a (CASI-GEMELOS)** en
+  la versión cuantitativa, **(P-2) abierta y concentra toda la dificultad**.
 
 ⚠⚠ **DOS COSAS QUE TOCAN A (RAM)** (la 1 ya chequeada y cerrada; la 2 es accionable)
 

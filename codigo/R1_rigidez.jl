@@ -15,7 +15,10 @@
 
 include("R1_llt.jl")
 
-const YS = [4, 5, 6, 7, 8]
+# La banda es configurable: R1_YS=5,9 restringe a las escalas y ≡ 1 (mod 4), que es
+# donde el Lema 7 NO refuto nada (refuto en y=7, la fragil). Si el adversario no puede
+# hundir esas, el enunciado "lambda chico ⟹ el conteo anda" se REPARA restringido a ellas.
+const YS = haskey(ENV, "R1_YS") ? parse.(Int, split(ENV["R1_YS"], ",")) : [4, 5, 6, 7, 8]
 
 # AGREGADO 2026-08-16: la forma ADITIVA de la rigidez. El adversario que hunde una
 # escala 41x igual SUBE la suma (1,56 contra 1,00 de gnp), asi que la pregunta pasa a ser

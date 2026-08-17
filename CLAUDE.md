@@ -227,6 +227,24 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
   ⚠ **Ruta vacía, no reabrir**: `rango F₂ = d ⟹ hom ≥ m/2^d` es correcto pero **inútil** — los
   hosts tienen rango casi pleno (`126/128`, `254/256`, siempre par: la matriz es alternante), y
   `umbral` tiene rango `126` con `α = m/2`.
+- **★★★ (LOW-W) ES FALSA A `j ≥ 4` (17/08)** — `R1_j4_refuta_2026-08-17.md`. Sobre los mismos grafos con `hom`
+  **certificado en OPTIMO** (`j3_m128_d9`: `hom=13≤17,5`; `j3_m256_d11`: `hom=20≤20`), el conteo a
+  `j=4` da **`42089` y `171747`** (exponente `2,03`, o sea `Θ(m²)`), contra un presupuesto
+  `m·log²m = 6272`: **`6,7×` por encima y creciendo como `m`**.
+  **★ Y hay ley cerrada**: el `d` mínimo que queda en clase es `d_in ≈ 2log₂m − 5` (medido
+  `9, 11, 13`), así que `2^{d_in} ≈ m²/32` y el extremo a nivel `j` vale
+  **`≈ 64·m^{j−2}/j!`** — predice `10,7m` a `j=3` (medido `10,6–10,9`) y `2,67m²` a `j=4`
+  (medido a `2–4 %`). **Cada nivel es un factor `m` peor que el anterior.**
+  ⚠⚠ **Esto refuta lo que yo mismo escribí horas antes**: «la familia es uniforme en `j`» y
+  «cerrar `j=2` no deja un `j≥3` peor atrás» son **falsas**; y la «planitud» de `j=3`
+  (`conteo/m = 10,7`) no era coincidencia (`= 64/6`) **ni** evidencia de uniformidad: era el caso
+  `j−2 = 1` de una ley que crece.
+  **Sobrevive**: `j=1` (probado, Turán), `j=2` (extremo `Θ(m)`: la explosión) y `j=3` (extremo
+  `Θ(m)`, cuatro tamaños, dos ataques adversariales certificados fuera). **La falla empieza en
+  `j=4`.** ⟹ **la identidad no se toca, pero la FORMA del enunciado sí**: hay que **pesar los
+  niveles** (`Σ_j peso(j)·conteo(j)` chico, con `conteo(j)` ya medido). ⚠ Y no hay cancelación
+  gratis: el peso `λ^w/w!` de los arcos coherentes por `64m^{w−2}/w!` sigue creciendo.
+  **Identificar los pesos por nivel es la tarea abierta.**
 - **Lo que falta es #82**: la forma débil («para todo C-Ramsey existe `y = ω(log m)` con
   `N_y ≥ 1`») **es** la conjetura. No es un lema pendiente. La arquitectura de prueba son
   tres piezas: (P-1) hecha, (P-3) cerrada en la diagonal y **reducida a (CASI-GEMELOS)** en

@@ -33,6 +33,12 @@ de `A`**, y el enunciado único es:
 
 > **(LOW-W)** Para todo `G` `C`-Ramsey,
 > `#{ W : |W| = j, wt(⊕_{i∈W} r_i) ≤ m/y } = O(m·polylog)`.
+>
+> ⚠⚠ **REFUTADA a `j ≥ 4` el mismo día** — `R1_j4_refuta_2026-08-17.md`. Hay un grafo `C`-Ramsey **certificado**
+> con `Θ(m²)` codewords a `j=4` (`42089` a `m=128`, `171747` a `m=256`, exponente `2,03`), y una
+> ley cerrada: el extremo en clase a nivel `j` vale `≈64·m^{j−2}/j!`, o sea **un factor `m` peor
+> por nivel**. Sobreviven `j=1` (probado), `j=2` y `j=3` (extremo `Θ(m)`). La identidad de §1
+> no se toca; lo que se cae es la FORMA del enunciado: hay que **pesar los niveles**.
 > ```
 > j = 1   = #{u : deg(u) ≤ m/y  o  ≥ m − m/y}      ← Lema 2 (Turán)   ★ PROBADO
 > j = 2   = (CASI-GEMELOS)                          ← Abierto

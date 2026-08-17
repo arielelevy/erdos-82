@@ -244,7 +244,20 @@ capeada); R1 lo usa como **hipótesis** (y no capea nada).
   `j=4`.** ⟹ **la identidad no se toca, pero la FORMA del enunciado sí**: hay que **pesar los
   niveles** (`Σ_j peso(j)·conteo(j)` chico, con `conteo(j)` ya medido). ⚠ Y no hay cancelación
   gratis: el peso `λ^w/w!` de los arcos coherentes por `64m^{w−2}/w!` sigue creciendo.
-  **Identificar los pesos por nivel es la tarea abierta.**
+  ✅ **PESOS DERIVADOS Y MEDIDOS el mismo día** — `R1_pesos_por_nivel_2026-08-17.md`. En `θ = ½·1_W` la fase es
+  `½Σ_{i∈W}deg_S(v_i) ≡ e(W,S∖W)`, y promediando sobre `S` queda
+  **`|Φ(½1_W)|/Φ(0) = |E_{|T|=w}[K̂_y(wt(⊕_{i∈T}r_i))]|`** ⟹ **el peso es `1/C(m,w)`: un
+  PROMEDIO, no una suma**, y **cancela el `m^{w−2}` EXACTO**:
+  `count(w)/C(m,w) = 64/m²`, **plano en `w`**. Medido a `2 %` en los grafos certificados
+  (`m=128`: `3,981e−03` y `3,945e−03` a `w=3,4` contra `64/m² = 3,906e−03`; `m=256`: `1,011e−03`
+  y `9,826e−04` contra `9,766e−04`), y `÷4` al doblar `m`. Control sano: `1,1e−10`.
+  ⟹ ⚠⚠ **el CONTEO era el objeto equivocado.** La refutación de `j≥4` vale para el enunciado en
+  forma de conteo (que sigue siendo falso), **no** para lo que la cadena usa — donde la jerarquía
+  **sí es uniforme**. Y los dos extremos conocidos caen dentro del presupuesto: la explosión da
+  `m·E = 1` a `j=2`, y la construcción lineal `m·E = 64/m → 0` a `j≥3`.
+  ⚠ **La lección, y es la tercera corrección del día en este hilo**: medí un conteo y lo comparé
+  contra un presupuesto expresado en el conteo, cuando el presupuesto verdadero estaba en otra
+  normalización. **El error no fue la medición sino el OBJETO.**
 - **Lo que falta es #82**: la forma débil («para todo C-Ramsey existe `y = ω(log m)` con
   `N_y ≥ 1`») **es** la conjetura. No es un lema pendiente. La arquitectura de prueba son
   tres piezas: (P-1) hecha, (P-3) cerrada en la diagonal y **reducida a (CASI-GEMELOS)** en

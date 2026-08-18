@@ -755,3 +755,25 @@ paper/arxiv/             ← paquete de envío + checklist
   **no alcanza el perfil constante**: los típicos son `e^{Θ(√y log y)}` y el constante vale
   `e^{−(y/2)log y}` ⟹ exponencialmente por debajo. ○ `y` es libre (`√m` valores, sólo se usó la
   paridad); techo bajo (Dirichlet alinea `O(1)` clases, no `m`).
+- **★★★ LA GRIETA DE P–R ES REAL, PERO NINGÚN MÉTODO SECUENCIAL LA ALCANZA (17/08)** —
+  `R1_PR_secuencial_2026-08-17.md`. La pregunta era si sirve la **maquinaria** de P–R con el
+  objetivo relajado. **No, y es estructural.**
+  ★ **El cuello: el último paso está PINCHADO.** Fijados `v_1..v_{y−1}`, el patrón del último
+  vértice queda **prescrito** (`y−1` bits, `≤ y` valores de `r` admisibles ⟹ `≤ y` patrones de
+  `2^{y−1}`; verificado tolerancia 0 en `R1_switch_matriz` §5), y el conteo genérico es
+  `n·y·2^{−(y−1)} ≪ 1`. ⟹ **la libertad `2^{C(y,2)}y^{−y/2}` está en QUÉ grafo regular, y una
+  construcción secuencial la GASTA al fijar los primeros `y−1` vértices.** La relajación no alivia
+  el cuello.
+  ★★ **La única salida secuencial es holgura, y su precio está medido**: cubrir el déficit pide
+  `log₂C(y+t,t) ≥ (y/2)log₂y` ⟹ **`t/y ≈ √y/e`** (verificado a `5 %` en `y = 100..1000`:
+  `3,31/3,69`, `7,80/8,26`, `11,19/11,70`) ⟹ **`t = Θ(y^{3/2})`** y el conjunto ampliado tiene
+  `|W| ≈ y^{3/2}`. ⟹ con `y = |W|^{2/3}` la ruta pide **`f(N) ≥ N^{2/3}`**, que es
+  **incomparablemente más fuerte que #82** ⟹ **ENTERRADA: pide como insumo mucho más de lo que
+  produce.** ⚠ Y `N^{2/3}` es **exactamente el exponente extremal de KSW** que el repo usa como
+  control del techo — la holgura no cae en un exponente arbitrario, cae en el techo conocido.
+  ⟹ **la lectura que ordena el mapa**: la libertad **es real** (el cap de P–R es contenido de
+  información, no obstrucción), los métodos **secuenciales** (embedding, greedy, P–R, absorción sin
+  holgura `y^{3/2}`) **no la alcanzan**, y los **globales** (switchings) **sí**, porque cuentan
+  sobre todos los `S` a la vez y la libertad entra como la **suma** sobre el nivel.
+  **⟹ explica desde afuera, sin usar la contabilidad del switching, POR QUÉ el switching es la
+  forma correcta.** ⚠ No dice que cierre: `(B)` sigue abierta.

@@ -48,6 +48,14 @@ aparecer (conteo: `C(n,y) ≪ 2^{C(y,2)}`), así que el enunciado tiene que ser 
 la familia desde el principio. Eso es lo que hace la relajación no trivial y no una gradación.
 **Es la única ruta del barrido que no está capeada ni amurallada. Sin instrumento todavía.**
 
+> ⚠⚠ **RESUELTO EL MISMO DÍA — `R1_PR_secuencial_2026-08-17.md`.** La grieta **es real**
+> (el cap de P–R es contenido de información, no obstrucción), pero **ningún método
+> SECUENCIAL la alcanza**: fijados `v_1..v_{y−1}` el patrón del último vértice queda
+> **prescrito**, o sea que la libertad se gasta antes del último paso; y comprarla con
+> holgura pide `t/y ≈ √y/e` ⟹ `t = Θ(y^{3/2})` ⟹ la ruta necesitaría `f(N) ≥ N^{2/3}`,
+> **más fuerte que #82**. ⟹ **enterrada la familia secuencial**, y queda explicado por qué
+> sólo un método **global** (el switching) accede a la libertad.
+
 ## 3. ⚠ AUDITORÍA de (P-1): un host heterogéneo mata el primer momento a `y = Θ(log m)`
    — salvo que `S` se tome en una BANDA de grados
 
@@ -115,13 +123,20 @@ simultánea de los `y·p_u` a enteros. ⚠ Techo visible: Dirichlet alinea `k` v
 ```
 1. método polinomial (AFK/CW)     ⛔ ENTERRADO CON CERTIFICADO — falla por conteo de variables,
                                     y la misma cuenta reproduce el umbral de AFK (control)
-2. Prömel-Rödl relajado           ★★ LA GRIETA: pide UNA regular de una familia de 2^{C(y,2)}y^{-y/2},
-                                    no todas. Sin instrumento. El techo más alto del barrido
-3. banda de grados en (P-1)       ⚠ AUDITORÍA: (P-1) dice HECHA; si su primer momento es sobre
-                                    y-conjuntos uniformes, es falsa para los hosts extremales
+2. Prömel-Rödl relajado           ★★ LA GRIETA ES REAL (el cap de P-R es contenido de
+                                    informacion, no obstruccion) PERO ningun metodo SECUENCIAL
+                                    la alcanza: el ultimo paso esta pinchado y la holgura que lo
+                                    compra pide t = Theta(y^{3/2}) ⟹ f(N) >= N^{2/3}, mas fuerte
+                                    que #82. ⟹ familia secuencial ENTERRADA; solo un metodo
+                                    GLOBAL (switching) accede a la libertad
+3. banda de grados en (P-1)       ✅ AUDITADA Y CERRADA: (P-1) SOBREVIVE. El costo de la
+                                    heterogeneidad es e^{-Theta(y)}, no e^{-Theta(y^2)}; mi
+                                    prediccion fallo 2,9x-17,8x. El primer momento se
+                                    AUTO-SELECCIONA (Jensen) ⟹ la banda no hace falta
 4. palomar de perfiles            ⛔ mejora (A) y es elemental, pero NO alcanza el perfil constante
 5. y adaptativo                   ○ palanca real sin explorar, techo bajo (Dirichlet: O(1) clases)
 ```
 
-⟹ **lo que yo haría, en este orden**: (3) porque es una auditoría de una pieza etiquetada HECHA
-y se resuelve leyendo; después (2), que es la única grieta con techo alto.
+⟹ **las dos que iban primero se corrieron el mismo día y las dos se cerraron**: (3) exonera a
+`(P-1)` y (2) entierra la familia secuencial. **Lo que queda del barrido es `(B)`**, y el barrido
+agrega la razón externa de por qué tiene que atacarse **globalmente**.

@@ -1,0 +1,69 @@
+m=256 y=17 k=16 modo=clase pasos=500000  D(gnp)=2.6117  D(2cliques)=5.4833
+m=128 y=15 k=14 modo=clase pasos=800000  D(gnp)=2.3100  D(2cliques)=4.5183
+m=128 y=15 k=14 modo=libre pasos=3000000  D(gnp)=2.3100  D(2cliques)=4.5183
+m=256 y=17 k=16 modo=libre pasos=2000000  D(gnp)=2.6117  D(2cliques)=5.4833
+    paso   53333  D=2.4650  hom_greedy=11  T=0.597
+    paso   33333  D=2.7850  hom_greedy=14  T=0.597
+    paso  106666  D=2.6325  hom_greedy=11  T=0.446
+    paso  159999  D=2.5350  hom_greedy=12  T=0.333
+    paso  200000  D=2.5700  hom_greedy=0  T=0.597
+    paso   66666  D=2.8375  hom_greedy=13  T=0.446
+    paso  213332  D=2.5100  hom_greedy=8  T=0.249
+    paso  266665  D=2.5800  hom_greedy=10  T=0.186
+    paso   99999  D=2.6775  hom_greedy=10  T=0.333
+    paso  319998  D=2.6425  hom_greedy=10  T=0.139
+    paso  133333  D=2.7700  hom_greedy=0  T=0.597
+    paso  400000  D=2.6075  hom_greedy=0  T=0.446
+    paso  133332  D=2.7500  hom_greedy=13  T=0.249
+    paso  373331  D=2.6825  hom_greedy=11  T=0.104
+    paso  426664  D=2.7150  hom_greedy=12  T=0.077
+    paso  166665  D=2.7500  hom_greedy=12  T=0.186
+    paso  479997  D=2.5725  hom_greedy=12  T=0.058
+    paso  600000  D=2.5950  hom_greedy=0  T=0.333
+    paso  533330  D=2.6850  hom_greedy=14  T=0.043
+    paso  199998  D=2.8200  hom_greedy=9  T=0.139
+    paso  586663  D=2.6550  hom_greedy=14  T=0.032
+    paso  233331  D=2.7025  hom_greedy=13  T=0.104
+    paso  639996  D=2.7050  hom_greedy=12  T=0.024
+    paso  266666  D=2.8050  hom_greedy=0  T=0.446
+    paso  800000  D=2.5550  hom_greedy=0  T=0.249
+    paso  693329  D=2.7750  hom_greedy=14  T=0.018
+    paso  266664  D=2.7600  hom_greedy=14  T=0.077
+    paso  746662  D=3.1325  hom_greedy=13  T=0.013
+    paso  799995  D=3.1975  hom_greedy=14  T=0.010
+
+FINAL m=128 modo=clase: D=3.0950  subida sobre gnp=+0.7850 bits  hom_greedy=25 (k=14)  D(2cliques)=4.5183  (453s)
+  ⚠ hom_greedy es cota INFERIOR: certificar con CP-SAT antes de leer (Z-2)
+    paso  299997  D=2.7850  hom_greedy=13  T=0.058
+    paso 1000000  D=2.5475  hom_greedy=0  T=0.186
+    paso  333330  D=2.8150  hom_greedy=12  T=0.043
+    paso  399999  D=2.7575  hom_greedy=0  T=0.333
+    paso  366663  D=2.7850  hom_greedy=10  T=0.032
+    paso 1200000  D=2.6550  hom_greedy=0  T=0.139
+    paso  399996  D=2.8075  hom_greedy=10  T=0.024
+    paso  433329  D=2.8275  hom_greedy=14  T=0.018
+    paso 1400000  D=2.7100  hom_greedy=0  T=0.104
+    paso  466662  D=2.9225  hom_greedy=12  T=0.013
+    paso  533332  D=2.8950  hom_greedy=0  T=0.249
+    paso  499995  D=3.0350  hom_greedy=15  T=0.010
+
+FINAL m=256 modo=clase: D=2.8858  subida sobre gnp=+0.2742 bits  hom_greedy=21 (k=16)  D(2cliques)=5.4833  (764s)
+  ⚠ hom_greedy es cota INFERIOR: certificar con CP-SAT antes de leer (Z-2)
+    paso 1600000  D=2.8325  hom_greedy=0  T=0.077
+    paso 1800000  D=2.7125  hom_greedy=0  T=0.058
+    paso  666665  D=2.7100  hom_greedy=0  T=0.186
+    paso 2000000  D=2.6625  hom_greedy=0  T=0.043
+    paso 2200000  D=2.8975  hom_greedy=0  T=0.032
+    paso  799998  D=2.7275  hom_greedy=0  T=0.139
+    paso 2400000  D=3.5600  hom_greedy=0  T=0.024
+    paso 2600000  D=3.7525  hom_greedy=0  T=0.018
+    paso  933331  D=2.7950  hom_greedy=0  T=0.104
+    paso 2800000  D=4.3275  hom_greedy=0  T=0.013
+    paso 3000000  D=4.5300  hom_greedy=0  T=0.010
+
+FINAL m=128 modo=libre: D=4.3725  subida sobre gnp=+2.0625 bits  hom_greedy=48 (k=14)  D(2cliques)=4.5183  (1442s)
+  ⚠ hom_greedy es cota INFERIOR: certificar con CP-SAT antes de leer (Z-2)
+    paso 1066664  D=2.7925  hom_greedy=0  T=0.077
+    paso 1199997  D=2.7625  hom_greedy=0  T=0.058
+    paso 1333330  D=2.8075  hom_greedy=0  T=0.043
+    paso 1466663  D=2.9225  hom_greedy=0  T=0.032

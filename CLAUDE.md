@@ -819,3 +819,29 @@ paper/arxiv/             ← paquete de envío + checklist
   `Θ(1)` de todas formas**, y ahí no hay localidad. **La dicotomía aclara, no reduce.**
   ⟹ el esfuerzo va a `(B)`, **no a buscar la sexta técnica**: absorción, secuencial y método
   polinomial quedan enterrados con certificado, y los métodos globales son la única familia viva.
+- **★★★ EL ADVERSARIO PROPIO DE (B): puede suprimirla 2 bits, pero SÓLO saliéndose de la clase
+  (17/08, VM)** — `R1_B_adversario_propio_2026-08-17.md`. Recocido que maximiza la supresión de
+  `(B)`, con sustituto en las mismas unidades (`D = E_{R,τ}[min_w Hamming(A_w|_R, τ)]`) y
+  **movimientos fuertes a propósito** (copia parcial/total de filas = fabricar casi-gemelos, su
+  palanca real).
+  **(Z-1) CONTROL DE PODER: PASA** — sin restricción de `hom` el recocido sube `D` en **`+2,0625`
+  bits** (techo de `2cliques`: `+2,2083`), con `hom = 48`. **El instrumento SÍ puede romper `(B)`.**
+  **(Z-2) `hom` CERTIFICADO POR CP-SAT EN ÓPTIMO** sobre los finalistas en clase:
+  `m=128` → `ω=15`, `α=15` **ambos ÓPTIMO**, `hom=15 ≤ 17,5`; `m=256` → `ω=17`, `α=16` ÓPTIMO,
+  `hom=17 ≤ 20`. **Dentro de la clase, probado.**
+  **(Z-3) VEREDICTO con el instrumento REAL: `(B)` SOBREVIVE** — `delta = +0,1898` (`m=128`, 817
+  ternas, `ρ = 1,047`) y `+0,1168` (`m=256`, 293 ternas, `ρ = 4,986`), contra un criterio de `0,3`
+  fijado antes. **(Z-4) no crece con `m`.** **(Z-5)** el sustituto correlaciona y es conservador.
+  ★ **El número que importa: libre `+2,06` contra en clase `+0,19` (real) ⟹ factor `≈ 11×`, y lo
+  que se lo saca es la hipótesis `hom ≤ 2log₂m`.** Encaja con el mecanismo **predicho antes de
+  medir**: su palanca es fabricar casi-gemelos, que es exactamente lo que `(CASI-GEMELOS)`/`B_spec`
+  controla.
+  ⚠⚠ **El greedy de `hom` mordió una CUARTA vez**: sin guardián el recocido dio `+0,785` bits con
+  `hom` real `25 > k=14` (y `21 > 16` a `m=256`) mientras el greedy de 2 reps del loop informaba
+  `13–15`. **Lo cazó el criterio `(Z-2)`.** ✅ Arreglo: **`HomGuard`, un plano de corte** que
+  recuerda los conjuntos homogéneos hallados y los re-chequea en `O(|S|²)` antes de gastar greedy.
+  ⚠ **Defectos declarados**: (i) hay **UN** recocido por tamaño, no dos — la semilla está fija en el
+  código y `rec2b` es idéntico a `rec2`; (ii) la celda `m=256` tiene `293` ternas contra las `300`
+  del criterio; (iii) el sustituto promedia sobre **todos** los `τ`; (iv) el recocido arranca de
+  `gnp` — un adversario que arranque de una **construcción estructurada** y baje `hom` podría llegar
+  más lejos (el rediseño que el repo ya documentó una vez, y acá no se hizo).

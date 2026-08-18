@@ -1,0 +1,24 @@
+{
+ "rec2_128_clase.txt": {
+  "m": 128,
+  "omega": 15,
+  "alpha": 15,
+  "hom": 15,
+  "umbral": 17.5,
+  "exacto": true,
+  "estado_w": "OPTIMO",
+  "estado_a": "OPTIMO",
+  "dentro_de_la_clase": true
+ },
+ "rec2_256_clase.txt": {
+  "m": 256,
+  "omega": 17,
+  "alpha": 16,
+  "hom": 17,
+  "umbral": 20.0,
+  "exacto": true,
+  "estado_w": "OPTIMO",
+  "estado_a": "OPTIMO",
+  "dentro_de_la_clase": true
+ }
+}

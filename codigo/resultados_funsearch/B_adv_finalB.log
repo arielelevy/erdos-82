@@ -1,0 +1,32 @@
+=== CERTIFICACION CP-SAT de los finalistas (Z-2)
+rec2_128_clase.txt: m=128 omega=15(OPTIMO) alpha=15(OPTIMO) hom=15 umbral=17.5 -> DENTRO de la clase
+rec2b_128_clase.txt: m=128 omega=15(OPTIMO) alpha=15(OPTIMO) hom=15 umbral=17.5 -> DENTRO de la clase
+rec2_256_clase.txt: m=256 omega=17(OPTIMO) alpha=16(OPTIMO) hom=17 umbral=20.0 -> DENTRO de la clase
+Traceback (most recent call last):
+  File "/home/azureuser/certificar_hom.py", line 78, in <module>
+    main()
+  File "/home/azureuser/certificar_hom.py", line 57, in main
+    m, A = leer(path)
+           ^^^^^^^^^^
+  File "/home/azureuser/certificar_hom.py", line 19, in leer
+    with open(path) as f:
+         ^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'rec_128_libre.txt'
+=== d_min REAL sobre los finalistas (Z-3)
+Traceback (most recent call last):
+  File "/home/azureuser/R1_B_adversario2.py", line 205, in <module>
+    main()
+  File "/home/azureuser/R1_B_adversario2.py", line 190, in main
+    A = HOSTS[nb](m)
+        ^^^^^^^^^^^^
+  File "/home/azureuser/R1_B_adversario2.py", line 184, in <lambda>
+    HOSTS[nb] = lambda m, _r=ruta: leer(_r)
+                                   ^^^^^^^^
+  File "/home/azureuser/R1_B_adversario2.py", line 46, in leer
+    ls = [l.strip() for l in open(path) if l.strip()]
+                             ^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'rec_128_libre.txt'
+@rec2b_128_clase.txt m=128 y=15  ternas=    817  dmin=2.6022 (sd 0.872)  generico=2.4124  delta=+0.1898  |  exacto: medido=2 pred=1.91 rho=1.047   (138s)
+@rec2_128_clase.txt m=128 y=15  ternas=    817  dmin=2.6022 (sd 0.872)  generico=2.4124  delta=+0.1898  |  exacto: medido=2 pred=1.91 rho=1.047   (139s)
+@rec2_256_clase.txt m=256 y=17  ternas=    293  dmin=2.7372 (sd 0.768)  generico=2.6204  delta=+0.1168  |  exacto: medido=2 pred=0.40 rho=4.986   (331s)
+FINAL_LISTO

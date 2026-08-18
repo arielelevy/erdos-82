@@ -61,6 +61,55 @@ def dos_cliques(m):
     return A
 
 
+def umbral(m):
+    i = np.arange(m)
+    A = (i[:, None] + i[None, :]) > m
+    np.fill_diagonal(A, False)
+    return A
+
+
+def blowup(m, t, seed, interno="indep"):
+    """H = gnp(t) inflado: cada vertice -> m/t copias. Si interno='indep' cada clase es un
+    INDEPENDIENTE de tamano m/t (⟹ alpha >= m/t); si 'clique', un clique (⟹ omega >= m/t).
+    Con t = m/k la clase queda justo en el borde de la hipotesis."""
+    H = gnp(t, seed)
+    s = m // t
+    A = np.kron(H, np.ones((s, s), dtype=bool))
+    if interno == "clique":
+        for i in range(t):
+            A[i*s:(i+1)*s, i*s:(i+1)*s] = True
+    else:
+        for i in range(t):
+            A[i*s:(i+1)*s, i*s:(i+1)*s] = False
+    np.fill_diagonal(A, False)
+    if A.shape[0] < m:                      # relleno si t no divide a m
+        falta = m - A.shape[0]
+        B = np.zeros((m, m), dtype=bool)
+        B[:A.shape[0], :A.shape[0]] = A
+        g = gnp(m, seed + 9)
+        B[A.shape[0]:, :] = g[A.shape[0]:, :]
+        B[:, A.shape[0]:] = g[:, A.shape[0]:]
+        np.fill_diagonal(B, False)
+        A = B
+    return A
+
+
+def arrancar(nombre, m, k, seed):
+    if nombre == "gnp":
+        return gnp(m, seed + 1)
+    if nombre == "2cliques":
+        return dos_cliques(m)
+    if nombre == "umbral":
+        return umbral(m)
+    if nombre.startswith("blowup"):
+        t = int(nombre[6:]) if len(nombre) > 6 else max(2, m // k)
+        return blowup(m, t, seed + 3, "indep")
+    if nombre.startswith("blowc"):
+        t = int(nombre[5:]) if len(nombre) > 5 else max(2, m // k)
+        return blowup(m, t, seed + 3, "clique")
+    raise ValueError(nombre)
+
+
 class Obj:
     """D(G) vectorizado sobre un pool fijo de (R,tau) — numeros aleatorios comunes."""
 
@@ -188,9 +237,9 @@ def mover(A, m, rng):
     return deshacer
 
 
-def recocer(m, y, k, pasos, restringir, seed, obj_rec, T0=0.8, T1=0.01):
+def recocer(m, y, k, pasos, restringir, seed, obj_rec, A0, T0=0.8, T1=0.01):
     rng = np.random.default_rng(seed)
-    A = gnp(m, seed + 1)
+    A = A0.copy()
     D = obj_rec(A)
     guard = HomGuard(k) if restringir else None
     hg = guard.cota(A, rng) if restringir else 0
@@ -227,6 +276,8 @@ def guardar(A, path):
 def main():
     m, y, pasos = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
     modo, salida = sys.argv[4], sys.argv[5]
+    inicio = sys.argv[6] if len(sys.argv) > 6 else "gnp"
+    semilla = int(sys.argv[7]) if len(sys.argv) > 7 else 1234
     k = math.ceil(2 * math.log2(m))
     ev = Obj(m, y, 1200, np.random.default_rng(7))          # pool de EVALUACION
     rec = Obj(m, y, 400, np.random.default_rng(555))         # pool de RECOCIDO (distinto)
@@ -235,14 +286,17 @@ def main():
     print(f"m={m} y={y} k={k} modo={modo} pasos={pasos}  D(gnp)={base:.4f}  "
           f"D(2cliques)={dosc:.4f}", flush=True)
     t0 = time.time()
-    A, D, hg, hist = recocer(m, y, k, pasos, modo == "clase", 1234, rec)
+    A0 = arrancar(inicio, m, k, semilla)
+    print(f"  arranque={inicio} semilla={semilla}  D(inicio)={ev(A0):.4f}  "
+          f"hom_greedy(inicio)={hom_greedy(A0, 20, np.random.default_rng(3))}", flush=True)
+    A, D, hg, hist = recocer(m, y, k, pasos, modo == "clase", semilla, rec, A0)
     Dev = ev(A)
     hgf = hom_greedy(A, 80, np.random.default_rng(99))
     guardar(A, salida.replace(".json", ".txt"))
-    r = dict(m=m, y=y, k=k, modo=modo, pasos=pasos, D_gnp=base, D_2cliques=dosc,
+    r = dict(m=m, y=y, k=k, modo=modo, pasos=pasos, inicio=inicio, semilla=semilla, D_gnp=base, D_2cliques=dosc,
              D_final=Dev, subida=Dev - base, hom_greedy_final=hgf, hist=hist,
              seg=time.time() - t0, host=salida.replace(".json", ".txt"))
-    print(f"\nFINAL m={m} modo={modo}: D={Dev:.4f}  subida sobre gnp={Dev-base:+.4f} bits  "
+    print(f"\nFINAL m={m} modo={modo} ini={inicio} sem={semilla}: D={Dev:.4f}  subida sobre gnp={Dev-base:+.4f} bits  "
           f"hom_greedy={hgf} (k={k})  D(2cliques)={dosc:.4f}  ({r['seg']:.0f}s)")
     print("  ⚠ hom_greedy es cota INFERIOR: certificar con CP-SAT antes de leer (Z-2)")
     with open(salida, "w") as f:

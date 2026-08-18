@@ -777,3 +777,45 @@ paper/arxiv/             ← paquete de envío + checklist
   sobre todos los `S` a la vez y la libertad entra como la **suma** sobre el nivel.
   **⟹ explica desde afuera, sin usar la contabilidad del switching, POR QUÉ el switching es la
   forma correcta.** ⚠ No dice que cierre: `(B)` sigue abierta.
+- **★★★ (B) ENFRENTÓ UN ADVERSARIO POR PRIMERA VEZ Y SOBREVIVE (17/08, VM)** —
+  `R1_B_sobrevive_2026-08-17.md`. `(B)` es el único ingrediente de host de la ruta de switchings y
+  nunca había sido atacada. Medida **directo, dentro de la banda** (`m = 128..512`, `y = 15,17,19`,
+  hasta `6·10⁸` muestras/celda), sobre hosts con `hom` **certificado en óptimo por CP-SAT**.
+  ⚠ **El conteo exacto NO tiene poder** (`pred` crece `0,01` por `200k` ⟹ pediría `4·10⁸`/host);
+  ✅ **el instrumento es `d_min` = distancia de Hamming mínima del patrón prescrito a la fila más
+  cercana** — el exacto es el caso `d_min = 0`, y **cada bit vale un factor 2 en el conteo**.
+  **(Y-1) el predictor es EXACTO**: `gnp` a `0,004` y `0,031` bits del genérico teórico.
+  **(Y-2) dientes**: `2cliques` da `+4,59` y `+5,38` bits, con `d_min = 7,00`/`8,00` = `(y−1)/2`
+  exactos. **(Y-3) VEREDICTO: `(B)` SOBREVIVE** — el peor caso EN CLASE es `aks` (el extremal
+  canónico) con **`+0,128`** contra un criterio de `0,3`, fijado antes.
+  ★★ **Y los adversariales en clase la AMPLIFICAN**: `j3_m256_d11` (`hom = 20 ≤ 20`, óptimo probado)
+  da **`ρ = 56×`** y `advb_p5000` **`ρ = 260×`** (`d_min` en `−0,63` y `−1,80` bajo el genérico).
+  **(Y-4) no se degrada con `m`**: `aks` va `+0,128 → +0,164 → +0,067` y el propio `gnp` marca
+  `+0,046` a ese poder ⟹ piso de ruido `±0,05`.
+  ⚠⚠ **Salvedades**: (i) esos adversariales se recocieron contra **otro** objetivo (el conteo `j=3`
+  de la familia `F₂`), así que `(B)` aguantó adversarios **de otra cosa** — falta uno propio;
+  (ii) las celdas `aks` a `m=256/512` están **bajo poder** (88 y 11 ternas contra 300); (iii) `aks`
+  da muchas menos ternas factibles que `gnp` (88 vs 541), que es la heterogeneidad de
+  `R1_p1_auditoria` haciendo raro el spread chico.
+- **★★★ NO HAY MOVIMIENTOS LOCALES — y explica los TRES fracasos con una causa (17/08)** —
+  `R1_no_hay_local_2026-08-17.md`. **Lema (no-localidad), Derivado**: todo `w` fuera de `S` afecta
+  `|N(w)∩S| ~ Bin(y,p)` grados (`~py`), y `#{w : |N(w)∩S| ≤ t} = m·e^{−Θ(y)}` está **vacío** para
+  `y ≥ C log m` con `p = Θ(1)`. Tres consecuencias:
+  **(a) la ABSORCIÓN (RRS) no tiene tracción, derivado**: un gadget aditivo **unitario** cuesta
+  `k·2^{−ky}` contra `m^k` ⟹ existe sólo si `y < log₂m`, **debajo de la banda**; y los que sí
+  abundan —tuplas de **desplazamiento uniforme**, hasta `y ≲ 2k log m/log(πk/2)`— **preservan el
+  perfil relativo** y no arreglan nada. *No falla por destreza: los únicos gadgets locales que
+  existen no sirven.*
+  **(b) la familia SECUENCIAL** es el mismo cálculo en el último vértice (`R1_PR_secuencial`).
+  **(c) ★ sólo el INTERCAMBIO mueve el perfil**: en un `k`-swap el cambio es
+  `|N(u)∩W| − |N(u)∩V|`, diferencia de dos `Bin(k,½)`, cero con probabilidad `p_k = C(2k,k)/4^k`
+  — **la única forma de no pagar `2^{−y}` por coordenada**, y `p_k` es exactamente la constante de
+  `C4`. ⟹ **«¿todas las rutas terminan en `k`-swaps?» es un TEOREMA, no una coincidencia**: son los
+  únicos movimientos locales que pueden mover el perfil relativo de grados.
+  ★ **La única escapatoria es densidad baja** (ahí `(B)` cuesta `y·p·ln(1/p)` en vez de `y·ln2`, o
+  sea `o(y)` con `p = 1/log m`), y Caro–Wei la acota (`p ≥ 1/hom`), tipo-Shearer más
+  (`p = Ω(1/log log m)`). ⚠⚠ **Pero el argumento que cierra es LÓGICO, no cuantitativo**: R1 debe
+  valer para todo host, y los ralos —si existen— son el caso **FÁCIL** ⟹ **el caso duro es densidad
+  `Θ(1)` de todas formas**, y ahí no hay localidad. **La dicotomía aclara, no reduce.**
+  ⟹ el esfuerzo va a `(B)`, **no a buscar la sexta técnica**: absorción, secuencial y método
+  polinomial quedan enterrados con certificado, y los métodos globales son la única familia viva.

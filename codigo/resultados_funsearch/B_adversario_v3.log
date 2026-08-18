@@ -1,0 +1,12 @@
+          gnp m=128 y=15  ternas=   1482  dmin=2.4082 (sd 0.728)  generico=2.4124  delta=-0.0041  |  exacto: medido=3 pred=3.99 rho=0.753   (67s)
+          aks m=128 y=15  ternas=   1197  dmin=2.5405 (sd 0.757)  generico=2.4124  delta=+0.1282  |  exacto: medido=0 pred=3.17 rho=0.000   (160s)
+   advb_p5000 m=256 y=17  ternas=    759  dmin=0.8182 (sd 1.317)  generico=2.6204  delta=-1.8022  |  exacto: medido=278 pred=1.07 rho=260.171   (240s)
+  j3_m256_d11 m=256 y=17  ternas=    677  dmin=1.9926 (sd 1.281)  generico=2.6204  delta=-0.6278  |  exacto: medido=58 pred=1.03 rho=56.198   (262s)
+          gnp m=256 y=17  ternas=    541  dmin=2.5896 (sd 0.723)  generico=2.6204  delta=-0.0308  |  exacto: medido=3 pred=0.77 rho=3.880   (273s)
+   clique3log m=256 y=17  ternas=    558  dmin=2.5609 (sd 0.735)  generico=2.6204  delta=-0.0595  |  exacto: medido=3 pred=0.78 rho=3.826   (289s)
+    explotado m=256 y=17  ternas=    656  dmin=2.9436 (sd 0.827)  generico=2.6204  delta=+0.3232  |  exacto: medido=0 pred=0.92 rho=0.000   (299s)
+          aks m=256 y=17  ternas=     88  dmin=2.7841 (sd 0.714)  generico=2.6204  delta=+0.1637  |  exacto: medido=0 pred=0.13 rho=0.000   (361s)
+          aks m=512 y=19  ternas=     11  dmin=2.9091 (sd 0.668)  generico=2.8425  delta=+0.0666  |  exacto: medido=0 pred=0.00 rho=0.000   (1206s)
+   clique3log m=512 y=19  ternas=     84  dmin=2.8690 (sd 0.703)  generico=2.8425  delta=+0.0266  |  exacto: medido=0 pred=0.07 rho=0.000   (1221s)
+          gnp m=512 y=19  ternas=     81  dmin=2.8889 (sd 0.703)  generico=2.8425  delta=+0.0464  |  exacto: medido=0 pred=0.06 rho=0.000   (1235s)
+TODO_LISTO

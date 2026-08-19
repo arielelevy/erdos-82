@@ -73,6 +73,9 @@ sola; arreglarlos es intercambio»*. **La factibilidad del último paso ES esa c
 spread** ⟹ el ingrediente (A) del switching no es «concentración de `φ`»: es **conjuntos de
 spread chico**, que es un enunciado más fuerte y más concreto.
 
+> ⚠⚠ **CORREGIDO el 19/08 — `R1_A_no_es_elemental_2026-08-19.md`**: **`(A)` NO es «escritura elemental»**. Es un estimado de **cola inferior CONJUNTA** para `y` grados dependientes en un host fijo — el género que `R1_LLT_no_transporta` cerró (con dos debilitamientos a favor: es una **ventana** y es **un solo lado**). El palomar sobre perfiles da uno *popular*, no uno *estrecho*; Chebyshev no alcanza una desviación grande; y el descenso es `C4`, Medido y no Probado. ⟹ **la ruta tiene DOS abiertos, no uno y una escritura.** Medido: cuesta un constante por vértice, y `aks` la baja `6–10×` sin salirse de lo pagable.
+
+
 ## 3. ★★ El costo de la factibilidad no ve `m` — y eso decide
 
 `P(spread(S) ≤ s)` sobre `y`-conjuntos al azar, `400.000` muestras por celda:

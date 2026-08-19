@@ -30,6 +30,8 @@ Y lo que una prueba necesita son **dos** ingredientes, ninguno de ellos Fourier:
 
 ```
 (A) |L_j| ≥ c·C(m,y) para algún j     concentración de φ (funcional CUADRÁTICO, Chebyshev)
+> ⚠⚠ **CORREGIDO el 19/08 — `R1_A_no_es_elemental_2026-08-19.md`**: **`(A)` NO es «escritura elemental»**. Es un estimado de **cola inferior CONJUNTA** para `y` grados dependientes en un host fijo — el género que `R1_LLT_no_transporta` cerró (con dos debilitamientos a favor: es una **ventana** y es **un solo lado**). El palomar sobre perfiles da uno *popular*, no uno *estrecho*; Chebyshev no alcanza una desviación grande; y el descenso es `C4`, Medido y no Probado. ⟹ **la ruta tiene DOS abiertos, no uno y una escritura.** Medido: cuesta un constante por vértice, y `aks` la baja `6–10×` sin salirse de lo pagable.
+
 (B) E(j→0) ≥ |L_j| · frac{a>0}        disponibilidad para una FRACCIÓN (las trampas dan 0)
 (C) max_b ≤ C(y,k)·C(m−y,k)           GRATIS, y medido fino a un factor 3
 ```

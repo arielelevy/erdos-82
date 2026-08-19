@@ -916,3 +916,23 @@ paper/arxiv/             ← paquete de envío + checklist
   ⚠⚠ **INFRA**: la suscripción de Azure quedó **`ReadOnlyDisabledSubscription`** ⟹ la VM `erdos`
   está desalocada y **no se puede prender** hasta que se re-habilite la cuenta. Nada se perdió
   (todo bajado y pusheado). Esto se corrió en local, que es lo que la regla permite con la VM caída.
+- **⚠⚠ CORRECCIÓN (19/08): el ingrediente `(A)` NO es «escritura elemental»** —
+  `R1_A_no_es_elemental_2026-08-19.md`. Lo escribí **tres veces** (`R1_kswap_columnas` §6,
+  `R1_switch_matriz` §1, `R1_RAMAS` §A) sin intentar la prueba. `(A)` pide
+  `#{S : spread(S) ≤ k} ≥ C(m,y)e^{−y f_k}`, y eso es **anti-concentración CONJUNTA** de `y` grados
+  **dependientes** en un host **fijo** — el género que `R1_LLT_no_transporta` cerró. Las tres rutas
+  elementales fallan: el **palomar** sobre perfiles da uno *popular* y no *estrecho* (los de spread
+  chico son `poly(y)` pero los demás `4^y`); **Chebyshev** no alcanza una desviación grande hacia
+  abajo (`E[spread] ~ √(y log y)` y queremos `O(1)`); y el **descenso** es `C4`, Medido y no
+  Probado. ⟹ **la ruta de switchings tiene DOS abiertos, no uno y una escritura.**
+  ⚠ A favor, y hay que decirlo: es una **ventana** y un **solo lado**, dos debilitamientos respecto
+  del LLT puntual. **Medido** (subproducto de las corridas de `(B)`, hasta `6·10⁸` muestras):
+  `f₃ = ln(1/P(spread≤3))/y` da `0,365 → 0,394` (`gnp`, `m=256→512`) contra `0,446 → 0,514`
+  (`aks`) — o sea que la heterogeneidad cuesta un **corrimiento constante** (`+0,08`, `+0,12`)
+  contra un presupuesto `ln(m/y) = 2,7` y `3,3`: **pagable**. Y `aks` baja las ternas factibles
+  `6,1×` y `7,4×`, con la supresión **creciendo** (`3,9× → 9,7×` en `spread≤3`) pero **siempre como
+  constante en el exponente**. ★ Los adversariales **en clase NO la suprimen** (`j3_m256_d11`
+  `3,39e−06` y `advb_p5000` `3,80e−06` contra `gnp` `2,70e−06`).
+  ⟹ **La lección: «es elemental» no es una etiqueta, es una afirmación, y hay que testearla
+  intentando la prueba.** La regla del repo («toda idea se testea con código antes de creerla»)
+  vale también para las pruebas que se declaran fáciles.

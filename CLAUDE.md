@@ -631,12 +631,55 @@ la vara                Medido, margen 0,79 %    Medido, margen 2,45 %
 - ⚠ **Al validar contra resultados guardados**: `refute_half` se detiene en la primera
   instancia que refuta, así que su índice no es el 0. Comparar **índice por índice**.
 - **Nunca editar un script bash mientras bash lo ejecuta** (lee por offset). Matar y relanzar.
-- **VM Azure**: la vigente (2026-08-14) es `erdos` (16 cores, 31 GB) en **`ERDOSGROUP`**
-  (sin guion — VM nueva; la clave del repo se inyecto por `az vm run-command`). Historicas:
-  `erdos2` (80 cores) en `ERDOS_WUS2`, `erdos` vieja en `ERDOS_GROUP`. Chequear con
-  `az vm list -d --query "[].{n:name,g:resourceGroup,estado:powerState}" -o table`.
-  Clave en `secretos/erdos_key.pem`, usuario `azureuser`, setup en `~/erdos` (venv, ortools,
-  gurobipy).
+- ⚠⚠⚠ **LA RESTRICCIÓN NO ES LA QUOTA, ES EL CRÉDITO — la suscripción quedó DISABLED el
+  2026-08-18** y con ella **las dos VMs**, sin que nadie ejecute un `deallocate`.
+  `MPN - Azure PC 6 (Ariel)` es oferta **`MSDN_2014-09-01` con `spendingLimit: On`** ⟹ cuando
+  se agota el crédito mensual Azure **desaloca todo y pone la suscripción en read-only**.
+  Diagnóstico decisivo (no adivinar por el estado desalocado): `az vm start` devuelve
+  **`ReadOnlyDisabledSubscription`**, y
+  `az rest --method get --url "https://management.azure.com/subscriptions/<id>?api-version=2020-01-01"`
+  da `state: Disabled` + `spendingLimit: On`. ⚠ El activity log **NO** registra la
+  desalocación (no hay operación de control plane) y `az account list` sirve estado
+  **cacheado** — los dos engañan; el `az rest` y el error de `vm start` son los que valen.
+  **Aritmética que hay que tener a mano**: crédito MSDN ~US$150/mes contra **US$ 6,544/h** de
+  `erdos2` ⟹ **~23 h de VM grande por MES** (y `erdos` prendida 24/7 ya son ~US$760/mes).
+  `erdos2` sólo consumió ~US$2 (corrió 20 min): **lo que agotó el crédito fue el mes
+  acumulado, no la VM nueva.** Salidas: quitar el spending limit (pide medio de pago, y ahí
+  el gasto es real: US$157/día si queda prendida), esperar el reset del ciclo, o mudarse a
+  `innerBI Pay` (`7f0e0391`, **PayAsYouGo con spendingLimit Off**, pero `vm list-usage` en
+  `southcentralus` devuelve `[]` ⟹ hay que registrar el provider y **pedir la quota de nuevo**:
+  la quota es por suscripción+región y el aumento de 80 cores se otorgó en la MSDN).
+  *(`UNICEF_ICTD_DATA` es EA y tiene 350 vCPU Fasv7 en `southcentralus`, pero es de la
+  organización — decisión de Ariel, no un default.)*
+- **VM Azure — DOS VMs desde el 2026-08-18**, suscripción **`MPN - Azure PC 6 (Ariel)`**
+  (`<ID-AZURE-RETIRADO>`; `az account set --subscription` primero: la default del CLI es tenant-level y
+  falla con `SubscriptionNotFound`). Misma clave `secretos/erdos_key.pem`, usuario `azureuser`.
+  - **`erdos2` — LA GRANDE (2026-08-18)**: `Standard_F80as_v7`, **80 cores / 314 GB**, zona 1,
+    RG **`ERDOS_SCUS`**, **`southcentralus`**, IP `<IP-RETIRADA>`, Ubuntu 24.04 LTS (**no Pro**).
+    Quota: 80 vCPU regionales + 80 de familia **Fasv7** (⟹ tiene que ser `F*as_v7`; el
+    `F16als_v7` de `erdos` es familia **Falsv7**, otra quota, y **la región de una VM no se
+    puede cambiar** — por eso los 80 cores exigían VM nueva, no resize de `erdos`).
+    ⚠⚠ **US$ 6,544/h Linux prendida** (6,2× `erdos`) ⟹ `az vm deallocate -g ERDOS_SCUS -n
+    erdos2` al terminar CADA tanda. **No** tiene auto-shutdown de DevTest Labs.
+    Sin Spot (la quota low-priority es 20 y la suscripción MPN no lo soporta).
+  - **`erdos` — LA CHICA**: `Standard_F16als_v7`, 16 cores / 31 GB, RG `ERDOSGROUP`,
+    `eastus2`, IP `<IP-RETIRADA>`, ~US$ 1,06/h. Quota eastus2: 20 vCPU ⟹ **ahí no entra
+    nada más grande**. Tiene auto-shutdown 19:00 (ver abajo). Queda para chequeos cortos.
+  - ⚠ **El mirror `azure.archive.ubuntu.com` está roto en `southcentralus`** (algunas IPs del
+    pool cuelgan en el puerto 80 ⟹ `apt-get install` falla con `Failed to fetch` mientras
+    `apt-get update` pasa). Arreglo aplicado en `erdos2`:
+    `sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g'
+    /etc/apt/sources.list.d/ubuntu.sources`. Costó dos intentos de provisión.
+  - Toolchain de `erdos2`, verificado: python3.12 del sistema + `pip install --user
+    --break-system-packages` (ortools 9.15 con CP-SAT OK a 80 workers, numpy 2.5.2,
+    scipy 1.18, networkx), **Julia 1.10.4** en `~/julia-1.10.4/bin/julia` (no está en el
+    PATH, invocar por ruta; sin paquetes), `~/subir.sh` + `~/vigia_blob.sh` (blob OK, 201),
+    y los scripts de `erdos` (`~/*.py`, `~/*.jl`, `~/vm_bundle/`).
+  - ⚠ **`certificar_hom.py` tiene `num_search_workers = 8` HARDCODEADO** (y los demás scripts
+    del repo lo mismo): en `erdos2` eso deja **72 cores ociosos**. El paydown de la VM grande
+    NO es automático — o se sube el parámetro, o se corren muchas instancias en paralelo.
+  - Chequear todo con `az vm list -d --query "[].{n:name,g:resourceGroup,loc:location,
+    size:hardwareProfile.vmSize,estado:powerState}" -o table`.
 - ⚠ **El blob viejo `erdosres5121` está DESHABILITADO** (era de la suscripción anterior);
   `secretos/storage.txt` y `storage2.txt` ya no sirven. **Blob vigente (2026-08-16):
   `arieliastorage` / contenedor `erdos-resultados`** (RG `ariel_ia_rg`, misma suscripción
@@ -845,3 +888,31 @@ paper/arxiv/             ← paquete de envío + checklist
   del criterio; (iii) el sustituto promedia sobre **todos** los `τ`; (iv) el recocido arranca de
   `gnp` — un adversario que arranque de una **construcción estructurada** y baje `hom` podría llegar
   más lejos (el rediseño que el repo ya documentó una vez, y acá no se hizo).
+- **★★★ `j=3` ES UN TENSOR — y por eso el 2º momento no lo ve (19/08)** —
+  `R1_tensor_j3_2026-08-19.md` + `R1_estabilidad_j123_2026-08-17.md`.
+  **La ley del momento (Derivada)**: con `f_W = 1 − 2wt(⊕_{i∈W}r_i)/m ~ N(0,1/m)` genérico, Markov
+  con el momento `2k` da `#{|f_W| ≥ θ} ≈ m^j/(j!m^k)` y pedir `O(m)` obliga **`k = j−1`** ⟹
+  `j=1` trivial (Turán, **probado**), `j=2` **2º momento** (= Krawtchouk = casi-gemelos, **cerrado**
+  vía `B_spec`), `j=3` **4º momento** (el objeto nuevo).
+  ★★★ **Y el 4º momento es un TENSOR**: `M₄(j=3)·m² ≈ (1/m⁵)Σ_{ijk}T₃(i,j,k)⁴` con
+  `T₃(i,j,k) = Σ_v(−1)^{A_iv+A_jv+A_kv}`; a `j=2` el objeto es `T₂(i,j)`, una **matriz**, y
+  `ΣT₂⁴ = tr(X⁴) ≤ λ²m²` está **probado en (RAM)**. ⟹ **el hueco `j ≥ 3` es el salto MATRIZ →
+  TENSOR**, y eso explica por qué toda herramienta espectral (traza, valor singular, Schur) se
+  detiene en `j=2`. Lo que falta es un **cuarto momento** de un 3-tensor — un **promedio**, no una
+  norma (las normas de tensores son NP-duras, los momentos no).
+  **Verificado**: la identidad `ΣT₃² = m³Σρ³` da **`1,000000` en 7/7**; `gnp` da `ΣT₃²/m³ = m`
+  exacto y `ΣT₃⁴/m⁵ = 2,974/2,998` (el gaussiano `3`, a `1 %`).
+  ★★★ **DIENTES, y es el hallazgo**: los adversariales `j3_*` (con `hom` certificado, en clase)
+  tienen el **2º momento exactamente genérico** (`0,998` y `1,005` veces `m`) y el **4º inflado
+  `21–22×`** (`64,3` y `67,3` contra `3`) ⟹ **el 2º momento NO LOS VE**; `explotado` (gemelos)
+  infla **los dos** (`2,000×` y `4×`). **Por eso `j=2` se cerró y `j=3` no**: los adversarios de
+  `j=3` son invisibles al nivel donde `B_spec` opera.
+  Y la cota con el 4º momento da `O(m)` en TODOS los hosts (constante `1,6` a `41`, y **bajando con
+  `m`**: `41,19 → 35,47`) ⟹ el 4º momento **alcanza**, no hace falta `k=3`.
+  ⚠ La identidad del tensor es **aproximada**: razón `0,977–0,999` en cinco hosts pero `1,14`
+  (`B_adv`) y `1,32` (`aks`) — el `O(1/m)` de `K̂₃` contra `t³`, **mayor justo donde las filas están
+  correlacionadas**. ⚠ Y el «`k = j−1` alcanza» se apoya en que `M_{2k}` no se infle por una
+  **potencia** de `m`: eso está **medido**, no probado.
+  ⚠⚠ **INFRA**: la suscripción de Azure quedó **`ReadOnlyDisabledSubscription`** ⟹ la VM `erdos`
+  está desalocada y **no se puede prender** hasta que se re-habilite la cuenta. Nada se perdió
+  (todo bajado y pusheado). Esto se corrió en local, que es lo que la regla permite con la VM caída.

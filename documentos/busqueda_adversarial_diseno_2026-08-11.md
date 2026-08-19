@@ -118,6 +118,10 @@ día 10    buffer, bajada de resultados
 - **Bajar los resultados antes de apagar la VM**, uno por uno con `scp` (varias rutas
   remotas entre comillas falla).
 - `erdos2` (80 cores) vive en **`ERDOS_WUS2`**, no en `ERDOS_GROUP`.
+  ⚠ **Desactualizado (2026-08-18)**: ése era el `erdos2` de la suscripción anterior. El
+  nombre se **reusó** para una VM nueva —`Standard_F80as_v7` en `ERDOS_SCUS`/`southcentralus`,
+  suscripción `MPN - Azure PC 6 (Ariel)`—, así que "`erdos2`" en notas de agosto de 2026
+  puede ser cualquiera de las dos. Ver `CLAUDE.md` §Infraestructura.
 - Ray **sólo** si se va a multi-nodo: para tareas independientes alcanza una cola + `N`
   procesos, y CP-SAT ya paraleliza solo con `workers=`. El modelo de islas de §3 es el
   único componente que justifica Ray, y sólo si hay más de una VM.

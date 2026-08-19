@@ -936,3 +936,26 @@ paper/arxiv/             ← paquete de envío + checklist
   ⟹ **La lección: «es elemental» no es una etiqueta, es una afirmación, y hay que testearla
   intentando la prueba.** La regla del repo («toda idea se testea con código antes de creerla»)
   vale también para las pruebas que se declaran fáciles.
+- **★★ EL EMPALME CON (RAM) NO ES DIRECTO: hace falta el centrado por PRODUCTO (19/08)** —
+  `R1_empalme_producto_2026-08-19.md`. El pendiente de `R1_lema_casigemelos` §5, resuelto.
+  **(RAM) Lema B.1** (`Σ_{u≠v}⟨x_u,x_v⟩² = tr(X⁴) − m³ ≤ λ²m²`) va, por `(F-recentrado)` §b,
+  **sobre el residuo `Ā′ = Ā − M` con `M` el PRODUCTO modulado** ⟹ centrado **multiplicativo**;
+  mi cadena usa `PAP` ⟹ **aditivo**. Difieren en `−4·ε⊗ε` (rango 1, norma `4m·var(ε)`), que el
+  doble centrado **no quita**, y contra el piso `2√m` **cruzan en `m = 1/(4var²) ≈ 4400`**.
+  **Medido** (`mult2`, host multiplicativo sin clipeo, `q ∈ [0,245,0,845]`): `doble/m` va
+  `3,844 · 3,812 · 3,873 · 4,106 · **5,576**` en `m = 256..4096` —plano hasta `2048` y **creciendo a
+  `4096`, justo donde el cruce predicho lo pone**— mientras `producto/m` queda **plano en `3,81`**
+  (`δ = −0,002`). ⟹ **el doble centrado FALLA y el de (RAM) es el correcto.**
+  ⚠⚠ **Trampa del `m` chico, SEXTA vez, y con la secuencia completa dicha**: predije el fallo; el
+  primer test *pareció* confirmarlo pero estaba **confundido por mi propia construcción** (el host
+  multiplicativo obvio tiene `q` hasta `1,125` y al clipear **planta un casi-clique** en el `6 %`
+  superior ⟹ `ω ≈ 0,06m`, fuera de clase); el segundo *pareció* refutarlo (plano a `m ≤ 2048`);
+  y recién **derivando el punto de cruce** y midiendo ahí se confirmó. **Sin la derivación, el
+  «plano» habría cerrado el asunto en falso.**
+  ⟹ **Consecuencia**: la **estructura** de la cadena sobrevive (Markov + `tr(X⁴) ≤ λ²‖X‖_F²`), pero
+  hay que **reescribir la identidad de `R1_casigem_doble` §2** —`ρ̂ = (4/m)[codeg − deg·deg/m −
+  (D_u+D_v)/m + V/m]`, que es la convención **aditiva**— sobre el residuo de **producto**, y
+  verificar la constante de nuevo. ★ Lo bueno: el empalme deja de ser incógnita — `tr(X⁴) ≤ λ²m²`
+  **es** el lema que hace falta, sobre **su** `X`; falta reescribir una identidad, no hallar un lema.
+  ⚠ `mult2` es **plausiblemente** en clase (mismo género que `aks`) pero **sin `hom` certificado**:
+  la VM está caída (`ReadOnlyDisabledSubscription`).

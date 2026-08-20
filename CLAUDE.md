@@ -976,3 +976,25 @@ paper/arxiv/             ← paquete de envío + checklist
   de producto gana contra estructura multiplicativa y pierde contra umbral (las dos fuera de clase).
   ⚠ Sin poder para la versión fina (`#cerca = 0` en clase), y `B_spec` sigue **Medida no Probada**,
   ahora sobre `X_c`.
+- **⚠⚠⚠ `B_spec` GLOBAL ES FALSA DENTRO DE LA CLASE — y la reparación es DEFLACIÓN = el F.1 de
+  (RAM) (19/08)** — `R1_bspec_falsa_en_clase_2026-08-19.md`. Al ver el centrado de (RAM) como
+  **modularidad** apareció el contraejemplo: **`2com`** (mitad con densidad interna `¾`, resto `½`)
+  es `C`-Ramsey (`hom_greedy = 21` contra `2log₂m = 22` a `m=2048`; todo aleatorio con densidades
+  constantes) y su modularidad tiene **autovalor `Θ(m)`**: `E[A]` es rango 2 y `ddᵗ/2|E|` sólo
+  cancela UNA dirección ⟹ residuo `±1/18` de rango 1 ⟹ `λ = m/18`. Medido:
+  `λ/m = 0,0691 → 0,0572` hacia `1/18 = 0,0556` ✓. ⟹ **la hipótesis de la que `(P-3)` cuantitativo
+  colgaba es falsa como estaba enunciada** (su cota se vacía sobre un host con CERO casi-gemelos).
+  ✅ **Pero NO mata a (CASI-GEMELOS), y la reparación está medida**: el rango bajo infla el
+  **espectro**, no las **entradas** (`ρ̌ ≈ 4λ²/(324m·...) ≈ 0,012 ≪ 1`) — los gemelos viven en
+  entradas. **DEFLACIÓN**: quitar los top-`r` autovectores (`r = O(polylog)`). Medido con `r=8`:
+  `2com`/`4com` bajan al nivel de `gnp` (`0,84–0,93`) y **`explotado` RETIENE `ρ̃_max = 0,98/0,99`**
+  — los gemelos sobreviven porque entrada-concentrado ⊥ espectro-concentrado.
+  ★★ **El enunciado corregido ES el Lema F.1 de (RAM)** («el espectro dañino es SIEMPRE de rango
+  `O(log³m)`»), reencontrado desde R1 con contenido nuevo: el rango bajo **es** la estructura de
+  comunidades que un `C`-Ramsey puede tener sin subir su `hom`.
+  ⟹ `(P-3)` cuant. ⟸ **(B_spec-defl)** + **deslocalización del top-r** (hipótesis NUEVA: un
+  autovector localizado rompería el aporte por entrada) + `p₀`. **Dos hipótesis donde había una,
+  pero sin contraejemplo obvio y coincidiendo con lo que (RAM) ya usa.**
+  ⚠ `hom` de `2com` sin certificar (VM caída) y el segundo momento sin deflactar **parece sano a
+  `m ≤ 1024`** (`1,07`) porque `16c⁴m` recién domina a `m` grande — el contraejemplo se estableció
+  por el AUTOVALOR, no por el segundo momento. Trampa del `m` chico, y van siete.

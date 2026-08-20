@@ -71,6 +71,8 @@ exacto no se puede medir ahi (mismo limite que en la convencion aditiva). Lo que
 la identidad, la desigualdad, y los dientes.
 ⚠ Y `B_spec` sigue siendo **Medida y no Probada** — ahora sobre `X_c` en vez de `PAP`.
 
+> ⚠⚠⚠ **REFUTADA COMO GLOBAL el 19/08 — `R1_bspec_falsa_en_clase_2026-08-19.md`**: el host `2com` (dos comunidades aleatorias, `hom` en la clase) tiene modularidad con autovalor `m/18 = Θ(m)`. ✅ La reparación es **DEFLACIÓN** de los top-`O(polylog)` autovectores — medida: mata la estructura y **conserva los gemelos** — y el enunciado corregido **es el F.1 de (RAM)**. La cadena queda condicional a **(B_spec-defl)** + **deslocalización del top-r**.
+
 ## 6. Codigo
 
 ```

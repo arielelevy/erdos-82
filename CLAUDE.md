@@ -1043,3 +1043,24 @@ paper/arxiv/             ← paquete de envío + checklist
   certificado**: testigo CP-SAT `α ≥ 26 > 25 = 2,5log₂m`, verificado a mano — **y el greedy
   mintió por QUINTA vez** (`hom_greedy = 20`, «dentro»). Diente: `2cliques` flaggea los
   `C(m,2)` pares (poder ✓); `explotado` flaggea exactamente sus 6 gemelos reales.
+- **★★★ LA GRIETA DE P–R TIENE SU PRIMER INSTRUMENTO: EL ENSAMBLE POR BLOQUES (19/08)** —
+  `R1_PR_bloques_2026-08-19.md`. Arquitectura nueva que **ningún certificado de entierro
+  cubre** (auditados los cinco, uno por uno): `S = B₁∪…∪B_L` con bloques de `b = c·log₂n`
+  (la escala natural de P–R), donde **por vértice se prescribe UNA SUMA** (`deg_B(u) =
+  r − c(u)`, el grado interno que compensa los cross-degrees), **nunca un patrón en bits**
+  — y el pinch de `R1_PR_secuencial` es exclusivamente de bits. Los cross se concentran
+  (`±√(y·polylog) ≪ b` en la banda `y = ω·log n`) y se dirigen eligiendo entre bloques
+  candidatos (steering tipo Spencer/Steinitz).
+  ★★ **La primitiva, medida con dientes: 100/100** — el problema del bloque es feasible
+  10/10 (`b = 10, 12`) en `gnp`, `aks` **y los tres adversariales en clase** (`j3`, `advb`,
+  `B_adv` — los que inflan el tensor `21×` no la tocan), con testigo verificado a mano; y el
+  **control negativo** (patrón en bits sobre el mismo `P`) da `0/10` en los cinco: la
+  diferencia bits/sumas hecha experimento. CP-SAT local.
+  ⟹ **reemplaza el ingrediente `(A)` (el abierto duro) por (N2) steering de discrepancia +
+  (N3) endgame por switchings con `k = polylog`** — la dificultad cambia de la pared LLT a
+  paredes de género clásico. ⚠ **Esquema, no prueba**: (N2) y (N3) Abiertos; la simultaneidad
+  (los bloques nuevos cambian los `c(u)` viejos) es el riesgo y el steering existe para eso.
+  **Próximo experimento decisivo y barato: la RIQUEZA de la nube de candidatos** (§6 de la
+  nota) — si la nube es degenerada en algún host en clase, la arquitectura muere rápido.
+  ⚠ Devueltos con razón escrita: el bridge de Doob (re-deriva el LLT ⟹ cae en `(A)`) y
+  Farkas/LP (re-aterriza en switchings). No re-inventarlos.

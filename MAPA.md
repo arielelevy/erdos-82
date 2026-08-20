@@ -456,6 +456,16 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
   adversariales lo saturan en `2,6m²` sin romperlo; la versión con valor absoluto es FALSA hasta
   en `gnp` (`Θ(m^{5/2})`). El abierto queda como **anti-alineación F₂ a `j=4`** (género
   (CASI-GEMELOS), un nivel más arriba). **Sigue Abierto.**
+- **★★★ LA GRIETA DE P–R TIENE INSTRUMENTO: EL ENSAMBLE POR BLOQUES (19/08)** —
+  `R1_PR_bloques_2026-08-19.md`. Bloques de `b = c·log₂n` con el grado interno prescrito como
+  **SUMA** (`deg_B(u) = r − c(u)`), nunca en bits ⟹ **ningún certificado de entierro lo cubre**
+  (auditados los cinco: pinch secuencial, holgura `y^{3/2}`, no-hay-local, P–R-caja-negra,
+  Fourier). Primitiva medida **100/100 en cinco hosts** (adversariales en clase incluidos),
+  control negativo en bits `0/10` — la diferencia bits/sumas hecha experimento (CP-SAT local).
+  Reemplaza `(A)` (el abierto duro) por **(N2) steering de discrepancia + (N3) endgame por
+  switchings `k = polylog`** — Abiertos, pero de género clásico, no LLT. **Esquema, no prueba.**
+  Próximo experimento decisivo y barato: la **riqueza de la nube de candidatos** (nota §6).
+  Devueltos con razón: bridge de Doob (cae en `(A)`), Farkas/LP (re-aterriza en switchings).
 - **★★ C4 EN LA BANDA, medido (17/08)**: `k=3` da **100 % (8/8)** a `m=256, y=17`, con mediana
   **7 pasos** contra 6 a `m=40` ⟹ **el descenso sobrevive a la banda y los pasos NO crecen**; lo
   que crece con `m` es el **`k` necesario** (`k=2`: 77 % → 75 % → 33 % a `m=40/256/512`, con el

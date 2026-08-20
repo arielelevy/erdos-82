@@ -73,11 +73,14 @@ Theorem 5.1 (para el n^{2/3} pleno)    misma situación: la versión ventana her
 homogénea sobre McKay–Wormald / Liebenau–Wormald)» quedó **anunciada como trabajo en
 curso en el paper type-based v2** (estado §0quater) y es pariente directo de (TRANS).
 ⟹ **probar L2.2-ventana paga DOS papers a la vez** (el condicional del type-based y el
-T5 de éste). ⚠ Limitación heredada: el Theorem 2.1 de KSW pide densidad `λ ∈ (1/3, 2/3)`
-— para graphons con `[p₀,p₁]` fuera de ese rango habría que extender también eso (o
-enunciar T5 con `W` a valores en `(1/3, 2/3)`, que igual contiene AKS `[¼+·]`… ⚠ AKS
-llega a `p = ¾`: **enunciar T5 con la restricción y declararla**, o usar la versión de
-Liebenau–Wormald que cubre rangos más amplios — chequear su enunciado antes).
+T5 de éste).
+✅ **La limitación de densidad quedó LEVANTADA el mismo día (PDF de LW leído)**: el
+Theorem 2.1 de KSW pide `λ ∈ (1/3, 2/3)`, pero **Liebenau–Wormald (arXiv:1702.08373)
+prueban la Binomial Approximation Conjecture para TODAS las densidades** (`1 ≤ d ≤ n−2`;
+fórmula regular explícita transcrita del paper) ⟹ el caso central homogéneo vale en todo
+`[p₀, 1−p₀]` usando LW en lugar de MW-1990 ⟹ **T5 se enuncia para `W` con valores en
+cualquier `[p₀, 1−p₀]`** — cubre AKS (`¾`) y Dyson–McKay. La única pieza sigue siendo la
+versión VENTANA (inhomogénea) del caso central.
 
 ## 4. Consecuencia para el esqueleto (la decisión de T5, ahora informada)
 

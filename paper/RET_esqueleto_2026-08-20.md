@@ -39,9 +39,16 @@ homogénea, `w√k ≤ L`, densidad en `(1/3, 2/3)`) — todo lo demás de la pr
 adapta mecánicamente (bootstrapping genérico, Rogozin per-vértice, y el costo `e^{−O(L²)}`
 por vértice de `E[X]` que `R1_p1_auditoria` ya midió). **Y es el MISMO lema perturbativo
 que el paper type-based anunció como trabajo en curso** — probarlo paga dos papers.
-Recomendación: T5 como «Theorem modulo Lemma L2.2-window» con el lema enunciado exacto y
-la restricción de densidad declarada (AKS llega a `¾`: chequear el rango de
-Liebenau–Wormald o restringir `W`). — decisión final de Ariel.
+Recomendación: T5 como «Theorem modulo Lemma L2.2-window» con el lema enunciado exacto.
+✅ La restricción de densidad quedó LEVANTADA (LW arXiv:1702.08373 prueban la Binomial
+Approximation Conjecture para TODAS las densidades — PDF leído): T5 vale para `W` en
+cualquier `[p₀, 1−p₀]`, cubre AKS y DM. — decisión final de Ariel.
+
+**Pasada de consistencia numérica (tarea 3): HECHA el 20/08** — los 9 números del
+esqueleto re-derivados desde las fórmulas y los JSON canónicos, 9/9 OK (`p(0,70)=1,9434`,
+exponente `0,3236`, techos `0,8409/1/0,7071` según `γ`, `β²=0,5041`, pendiente banda
+`2,119`, `c` endgame `1,442/1,410`, serie desde JSONs exacta), más los que el gate ya
+había re-verificado con código propio.
 **Lo que NO entra**: el paso suave no-graphon (Esquema, gate S6), la fila gnp de la banda
 (no es diente), el «0,707 como techo» (retirado), γ = 2/3 como constante (va como
 parámetro con su evidencia y su debilidad declarada).

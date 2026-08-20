@@ -543,6 +543,13 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
   `hom = 2log₂64` entra en clase a este tamaño — la señal fuerte es la FORMA aditiva).
   La dicotomía elemental NO alcanza para el lema (tope `¼log₂s`, declarado): el lema
   afilado = **leer las curvas `K(q)`/GNNW al revés** — empalme con maquinaria de (RAM).
+  ⚠⚠ **CORREGIDO 20/08** (`ventana_Kq_alreves_2026-08-20.md`): el K-al-revés se HIZO y
+  «era escritura» resultó falso — la curva `K` probada topa en `0,75` ⟹ **vacía para
+  `C_R = 2,5`**. Lo Probado: ventana débil vía ES explícito (Liu 2026, `c = 0,01`):
+  `q̄₀ ≈ 3,5·10⁻⁴` (constante, cierra lo cualitativo). La ventana FUERTE (`q̄₀ ≈ 0,26–0,43`)
+  es **equivalente-en-dificultad a mejorar tasas biased-Ramsey** (barrera ½-vs-2) ⟹ queda
+  como HIPÓTESIS de host Medida (curva adversarial), categoría `B_spec-defl`, exógena y
+  compartida por los tres consumidores.
 
 ## 4. Cerrado — NO REABRIR (línea y dónde está su prueba)
 

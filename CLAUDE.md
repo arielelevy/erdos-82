@@ -1124,3 +1124,19 @@ paper/arxiv/             ← paquete de envío + checklist
   cuantitativa pide `m ≥ 256` UNSAT = VM). ⚠ **La dicotomía greedy elemental NO alcanza**
   para el lema (tope `¼·log₂s`, declarado): el lema afilado es **leer las curvas
   `K(q)`/GNNW de (RAM) al revés** — empalme con maquinaria propia, Abierto con dueño.
+- **⚠⚠ EL K(q)-AL-REVÉS, HECHO — Y «ERA ESCRITURA» RESULTÓ FALSO OTRA VEZ (20/08)** —
+  `ventana_Kq_alreves_2026-08-20.md`. Al ir a escribir el lema: la curva `K` probada del
+  repo **topa en `0,75`** (evaluada; la mejora `p→1` pendiente daría `1,04`) ⟹ leída al
+  revés es **VACÍA para `C_R ≥ 0,76`** — sirve del lado (RAM) (`C ≈ ½+δ`), no del lado R1
+  (`C_R = 2,5`). ✅ Lo que SÍ quedó **Probado**: la ventana débil con constantes, vía
+  Erdős–Szemerédi explícito (**Liu 2026, arXiv:2602.03865**, `c = 0,01`):
+  `q̄₀(C_R=2,5) ≈ 3,5·10⁻⁴` — constante, cierra lo cualitativo (primera ventana con
+  constantes del repo). ⚠⚠ Pero los consumidores piden `q̄₀ ≈ 0,26–0,43` y **ni la
+  constante optimista `c_ES = 1` llega** (`0,14`): en densidad moderada la mejor cota
+  inferior probada de `hom` es `≤ 1·log₂m` contra el random `2log₂m/log₂(1/q̄)` — **la
+  ventana FUERTE es equivalente-en-dificultad a mejorar las tasas biased-Ramsey** (la
+  barrera ½-vs-2, abierta desde 1947). ⟹ pasa a **HIPÓTESIS de host** (Medida por la
+  curva adversarial de `ventana_densidad`, no Probada), misma categoría que `B_spec-defl`,
+  exógena y compartida como `δ*` lo era para (RAM); cualquier mejora biased-Ramsey
+  transfiere directo a los tres consumidores. Segunda lección «es escritura»-es-una-
+  afirmación en dos días (la primera: `R1_A_no_es_elemental`).

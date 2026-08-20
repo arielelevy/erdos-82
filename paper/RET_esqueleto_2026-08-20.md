@@ -123,10 +123,14 @@ adversariales multi-agente); datos y código (repo + JSONs); agradecimientos.
 
 1. **Decidir T5**: completar el segundo momento inhomogéneo (el único trabajo matemático
    nuevo que el paper pide) o degradarlo a sketch citado. — decisión de Ariel.
-2. **Corridas baratas que cierran salvedades**: multi-semilla (3×) del halving a
-   m = 24–36; m=32 a 400 pasos; y el experimento (b) de la nota del 07/08 (F adversarial
-   sobre spread 1 a m = 32–40, mejor instrumento: el de testigos dirigidos del 20/08) —
-   decide si γ se presenta con evidencia 2/3 o agnóstico.
+2. **Corridas baratas: HECHAS (20/08, tarde)** — `retencion_paso` §6: multi-semilla 3×
+   por tamaño (salvedad de semilla única LEVANTADA; robustez ✓), `m=32` extendido a 450
+   pasos con procedencia verificable, y ★ **nuevo mínimo `0,7143 = 20/28` a `m=28`**
+   (re-verificado desde JSON) ⟹ la serie mínimo-por-m es `0,700/0,708/0,714/0,750/0,750`
+   y la tensión `¾` vs `2^{−1/2}` queda abierta (mejor documentada; `r* ≥ 0,71` en
+   cualquier caso). El separador de `γ` (spread-1 a `m=36–40`) resultó NO local-factible
+   (F exacto no certifica; y a `m ≤ 48` los exponentes no se separan ni con datos) ⟹
+   **decisión tomada: `γ` va AGNÓSTICO en el paper**, como parámetro.
 3. Pasada de consistencia numérica (todos los números del esqueleto desde las fuentes).
 4. LaTeX → **gate adversarial final sobre el LaTeX** (regla del repo) → resumen a Ariel
    → decisión de envío.

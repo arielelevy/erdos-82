@@ -118,6 +118,33 @@ note. El `0,7071` vigente es la **predicción del mecanismo**, no un techo.
 **Siguiente instrumento si se persigue**: el steering de bloques adaptado a SELECCIÓN
 (elegir qué borrar, no qué construir) — mismo género, código pariente del pipeline.
 
+## 6. ★ Addendum (20/08, tarde): multi-semilla — NUEVO MÍNIMO a `m=28`, y la tensión se re-abre
+
+Las corridas pre-LaTeX del gate (3 semillas por tamaño; `m=32` canónico extendido a 450
+pasos con procedencia verificable tras el parche `--prev-pasos`):
+
+```
+m      canónica(82)      s7       s19      MÍN por m
+28     0,750             0,786    0,714    ★ 0,7143 = 20/28  (re-verificado desde JSON,
+32     0,750 (450p)      0,750    0,781      0,750            certificado, spread 5 → ≤2)
+36     0,750 (650p)      0,778    0,833      0,750
+serie mínimo-por-m:  0,700 / 0,708 / 0,714 / 0,750 / 0,750    (m = 20..36)
+```
+
+- **La salvedad de semilla única queda LEVANTADA** (3 semillas por tamaño) y la
+  robustez confirma: nada se acercó al umbral `0,5`.
+- ★ **El nuevo mínimo `0,7143` a `m=28` re-abre la tensión a favor de `2^{−1/2}`**: la
+  serie ya no «asienta en `¾`» — a `m` chico el adversario baja hasta rozar `0,7071`, y
+  los `0,750` de `m ≥ 32` pueden ser sub-optimización (más vértices, mismos pasos).
+  La pregunta `r* = ¾` vs `2^{−1/2}` queda abierta y mejor documentada — en cualquier
+  caso `r* ≥ 0,71 ≫ 0,5`.
+- ⚠ **El experimento separador de `γ` (spread-1 adversarial a `m = 36–40`) NO es
+  local-factible**: `F` exacto no certifica a `m=36` en 45 s (casi-regulares = el peor
+  caso del ILP, regla vieja) — y la aritmética del gate dice que a `m ≤ 48` los
+  exponentes no se separan ni con los datos en la mano. ⟹ **`γ` va AGNÓSTICO en el
+  paper** (como parámetro con su evidencia y su debilidad declaradas); la separación
+  real pide `F` certificado en spread-1 a `m ≳ 100` = VM.
+
 ## 6. Código
 
 ```

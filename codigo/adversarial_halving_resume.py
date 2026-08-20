@@ -31,6 +31,7 @@ def main():
     ap.add_argument("--ilp-time", type=float, default=30.0)
     ap.add_argument("--T0", type=float, default=0.03)
     ap.add_argument("--seed", type=int, default=99)
+    ap.add_argument("--prev-pasos", default="?", help="pasos de la corrida previa (para procedencia verificable)")
     args = ap.parse_args()
     m = args.m
     path = f"resultados_funsearch/adversarial_halving_m{m}.json"
@@ -63,14 +64,14 @@ def main():
         if paso % 20 == 0:
             save(path, {"m": m, "mejor_retencion_halving": round(mejor, 4),
                         "spread_origen": mejor_info[0], "objetivo": mejor_info[1],
-                        "pasos": f"250+{paso + 1} (resume)", "aceptados": aceptados,
+                        "pasos": f"{args.prev_pasos}+{paso + 1} (resume)", "aceptados": aceptados,
                         "descartados_timeout": descartados,
                         "upper": [1 if mejor_adj[i] >> j & 1 else 0
                                   for i in range(m) for j in range(i + 1, m)],
                         "segundos": round(time.time() - t0, 1)})
     save(path, {"m": m, "mejor_retencion_halving": round(mejor, 4),
                 "spread_origen": mejor_info[0], "objetivo": mejor_info[1],
-                "pasos": f"250+{args.pasos} (resume)", "aceptados": aceptados,
+                "pasos": f"{args.prev_pasos}+{args.pasos} (resume)", "aceptados": aceptados,
                 "descartados_timeout": descartados,
                 "upper": [1 if mejor_adj[i] >> j & 1 else 0
                           for i in range(m) for j in range(i + 1, m)],

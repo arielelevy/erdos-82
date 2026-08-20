@@ -3,8 +3,8 @@
  "mejor_retencion_halving": 0.75,
  "spread_origen": 11,
  "objetivo": 5,
- "pasos": 300,
- "aceptados": 270,
+ "pasos": "300+150 (resume)",
+ "aceptados": 131,
  "descartados_timeout": 0,
  "upper": [
   1,
@@ -504,5 +504,5 @@
   0,
   0
  ],
- "segundos": 51.7
+ "segundos": 10.9
 }

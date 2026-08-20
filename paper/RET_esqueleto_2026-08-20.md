@@ -33,9 +33,15 @@ E8  Evidencia adversarial: r ≥ 0,70–0,75 (m=20..36,         Medido (con     
 (Q) El endgame en spread ≤ 1 (γ > 0)                        ABIERTO = #82 localizado
 ```
 
-(†) T5 depende de completar el segundo momento inhomogéneo (KSW con probabilidades
-variables — técnica estándar declarada en la fuente). **Decisión pendiente**: completarlo
-(≈ el único trabajo matemático nuevo del paper) o degradar T5 a "sketch" explícito.
+(†) T5 quedó REDUCIDO a un solo lema aislado (`T5_segundo_momento_2026-08-20.md`): el
+**Lema L2.2-ventana** (enumeración McKay–Wormald con probabilidades en ventana casi
+homogénea, `w√k ≤ L`, densidad en `(1/3, 2/3)`) — todo lo demás de la prueba de KSW
+adapta mecánicamente (bootstrapping genérico, Rogozin per-vértice, y el costo `e^{−O(L²)}`
+por vértice de `E[X]` que `R1_p1_auditoria` ya midió). **Y es el MISMO lema perturbativo
+que el paper type-based anunció como trabajo en curso** — probarlo paga dos papers.
+Recomendación: T5 como «Theorem modulo Lemma L2.2-window» con el lema enunciado exacto y
+la restricción de densidad declarada (AKS llega a `¾`: chequear el rango de
+Liebenau–Wormald o restringir `W`). — decisión final de Ariel.
 **Lo que NO entra**: el paso suave no-graphon (Esquema, gate S6), la fila gnp de la banda
 (no es diente), el «0,707 como techo» (retirado), γ = 2/3 como constante (va como
 parámetro con su evidencia y su debilidad declarada).

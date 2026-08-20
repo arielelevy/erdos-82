@@ -429,6 +429,16 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
   RETIENE los gemelos (`explotado` conserva `ρ̃_max = 0,99`) — `R1_bspec_falsa_en_clase_2026-08-19.md`.
   ⟹ **(P-3) cuantitativo ⟸ (B_spec-defl) + deslocalización del top-r + p₀** (dos hipótesis de
   host donde había una; Medidas, no Probadas).
+  ★★ **Y la deslocalización quedó CUANTIFICADA Y ACHICADA el mismo día**
+  (`R1_deloc_cuantificada_2026-08-19.md`): dos lemas Probados (E1: localización `O(1)` imposible
+  para `λ ≫ √m`; E2: para `λ ≤ m^{3/4}` no hace falta hipótesis) + grid con certificado: bajo el
+  cap de densidad correcto (`2^{−2/C}`) la familia de dos bloques da `κ_max = 0,074 ≪ 0,237`
+  (escape), margen `3,2×` a `C = 2,5`, y la ventana degenera a `{½}` a `C = 2`. ⟹ **lo que queda
+  no es espectral: es la ventana de densidad de Erdős–Szemerédi cuantitativa (biased-Ramsey,
+  género K(q)/GNNW) para bloques worst-case + el perfil en `m^{3/4} < λ < εm`.** ⚠ Dos criterios
+  prefijados fallados y declarados (cap del greedy; flags = 0 donde el presupuesto es
+  `m·polylog`). ⚠⚠ Quinta mordida del greedy de `hom` (decía «dentro» donde CP-SAT certifica
+  `α ≥ 26 > 25`). ★ Infra: **CP-SAT funciona en el python LOCAL** (testigos chicos sin VM).
 - **★★★ LA FAMILIA ÚNICA, ESCRITA (17/08)**: `Σ_v (−1)^{⊕_{i∈W}A_{iv}} = m − 2·wt(⊕_{i∈W}r_i)`
   ⟹ todo lo abierto de R1 es la **distribución de pesos del código `F₂` de las filas**, con
   `j=1` = Lema 2 (PROBADO), `j=2` = (CASI-GEMELOS), `j≥3` = el hueco. **Lema (paridad inducida)**:

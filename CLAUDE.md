@@ -600,6 +600,10 @@ la vara                Medido, margen 0,79 %    Medido, margen 2,45 %
 - El proceso de Python acá se llama **`python3.13`**, no `python`.
 - El `python3.13` del PATH de Git Bash **no tiene numpy**: usar la ruta completa
   `C:\Users\ArielLevy\AppData\Local\Microsoft\WindowsApps\python3.13.exe`.
+  ★ **Ese python SÍ tiene ortools: CP-SAT funciona en LOCAL** (verificado 19/08 — testigo
+  `α ≥ 26` a `m=1024` en OPTIMAL, < 180 s). Para testigos chicos no hace falta la VM; la
+  dirección UNSAT grande sigue siendo de VM.
+  ⚠ Y en Windows imprime en cp1252: los scripts con unicode van con `PYTHONIOENCODING=utf-8`.
 - **Julia**: `C:\Users\ArielLevy\AppData\Local\Programs\Julia-1.12.6\bin\julia.exe`.
   **No hay paquetes instalados** (`SpecialFunctions` NO está): escribir `lgamma` propio
   (Lanczos, en `sigma_celda.jl`) o usar binomios exactos en `BigInt`. **139×** en conteo
@@ -1020,3 +1024,22 @@ paper/arxiv/             ← paquete de envío + checklist
   recorre la jerarquía, no la esquiva — es la versión teorema del «cada nivel un factor `m` peor».
   Las herramientas `j=2` en nivel 2 topan en `m^{1/2}–m` de pérdida (la MISMA pared de las cuatro
   rutas de (P-2)). **(M4-j3) sigue Abierto** — aislado, reducido y con el peso correcto.
+- **★★★ LA DESLOCALIZACIÓN DEL TOP-r, CUANTIFICADA: lo que queda es DENSIDAD (19/08)** —
+  `R1_deloc_cuantificada_2026-08-19.md`. La hipótesis nueva de `B_spec-defl` cambia de especie:
+  **Lema E1 (Probado)** `λ²v(u)² ≤ (B²)_{uu} ≤ m` ⟹ localización en `O(1)` coordenadas
+  IMPOSIBLE para `λ ≫ √m`; **Lema E2 (Probado)** con la cadena partida en θ, para
+  `λ ≤ m^{3/4}` **no hace falta ninguna hipótesis** (Chebyshev por autovector, `O(m·polylog)`
+  pares escondibles); y en la ventana macroscópica el escape pide `κ = λ/m ≥ 0,237`, que el
+  **cap de densidad de la clase** excluye para bloques aleatorios: grid exhaustivo de dos
+  bloques bajo `p ∈ [1−2^{−2/C}, 2^{−2/C}]` da `κ_max = 0,074` a `C=2,5` (**margen 3,2×**) y
+  la ventana **degenera a `{½}`** a `C=2`. ⟹ queda ABIERTO sólo el cap **worst-case**:
+  ¿existe grafo de densidad lejos de `½` sobre `Θ(m)` vértices con `hom ≤ 2,5log₂m`? —
+  **Erdős–Szemerédi cuantitativa / biased-Ramsey = el género K(q)/GNNW que (RAM) ya maneja.**
+  ⚠⚠ Dos criterios prefijados FALLARON y están declarados: (V-4) usé el cap del greedy
+  (pierde un factor 2 — el bueno es `2^{−2/C}`) y predije la esquina equivocada (el máximo
+  está en ANTI-comunidad: bloques ralos + cruce denso, no en la comunidad densa); (V-2) pedía
+  flags = 0 y el presupuesto real es `O(m·polylog)` (los `j3`/`advb`/`B_adv` dan `0,07m–11,7m`,
+  dentro). ★ La esquina del cap débil (`bip_cap` 0,242/0,758) está **FUERA de clase con
+  certificado**: testigo CP-SAT `α ≥ 26 > 25 = 2,5log₂m`, verificado a mano — **y el greedy
+  mintió por QUINTA vez** (`hom_greedy = 20`, «dentro»). Diente: `2cliques` flaggea los
+  `C(m,2)` pares (poder ✓); `explotado` flaggea exactamente sus 6 gemelos reales.

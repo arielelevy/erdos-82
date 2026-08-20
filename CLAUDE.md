@@ -1064,3 +1064,17 @@ paper/arxiv/             ← paquete de envío + checklist
   nota) — si la nube es degenerada en algún host en clase, la arquitectura muere rápido.
   ⚠ Devueltos con razón escrita: el bridge de Doob (re-deriva el LLT ⟹ cae en `(A)`) y
   Farkas/LP (re-aterriza en switchings). No re-inventarlos.
+- **★★ CONTABILIDAD + PIPELINE DEL ENSAMBLE, CORRIDOS (19–20/08)** —
+  `R1_PR_contabilidad_2026-08-19.md` y `R1_PR_pipeline_2026-08-20.md`. La contabilidad
+  (Derivada): el equilibrio del steering da error `Θ(√ω)` **independiente de `m`**
+  (`Φ* = n²σ₁²/8lnN`), el endgame cuesta `½ln b`/vértice contra presupuesto `ln m` ⟹ **los
+  exponentes cierran con margen `log m/log log m`** y ventana hasta `y = o(log²m)`.
+  Vida-o-muerte: la VARIANZA de la nube. **Medido: la nube pasa** (60+ bloques/pasado,
+  steerabilidad 1,00, `gnp` Y `j3` certificado) y el **steering acierta la predicción
+  prefijada** (spread 5 contra 7 del control, banda predicha 4–6). El cierre exacto a `φ=0`
+  topa en `φ = 2–4` a `y=24` (`c=3`) = **la pared `c_k` conocida** (`c=3 ⟹ k=7`, enumeración
+  topa en 4); control de instrumento: CP-SAT no encuentra NI un regular de 36 libre en 550 s
+  (peor caso del ILP, regla vieja). ⟹ la arquitectura entrega conjuntos dirigidos en
+  `spread 2` en la puerta del switching; **lo que falta es lo que siempre faltó: (B)**.
+  ⚠ A `m=256` la banda está casi vacía (`1,3√256 = 20,8` vs `hom ≈ 17–20`): la validación
+  asintótica pide `m ≥ 1024` (VM caída).

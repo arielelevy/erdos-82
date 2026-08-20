@@ -466,6 +466,13 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
   switchings `k = polylog`** — Abiertos, pero de género clásico, no LLT. **Esquema, no prueba.**
   Próximo experimento decisivo y barato: la **riqueza de la nube de candidatos** (nota §6).
   Devueltos con razón: bridge de Doob (cae en `(A)`), Farkas/LP (re-aterriza en switchings).
+  ★★ **CONTABILIDAD DERIVADA (19/08)** — `R1_PR_contabilidad_2026-08-19.md`: el equilibrio del
+  steering da error `Θ(√ω)` **independiente de `m`** (`Φ* = n²σ₁²/8ln N`), el endgame cuesta
+  `½ln b` por vértice contra presupuesto `ln m` ⟹ **los exponentes cierran con el margen
+  `log m/log log m`** y la ventana llega a `y = o(log²m)`. Vida-o-muerte: la VARIANZA de la
+  nube (un adversario que la correlacione mata el steering sin tocar la feasibility) —
+  medida: steerabilidad `1,00` y `≥ 60` bloques distintos por pasado, en `gnp` Y en `j3`
+  certificado. La arquitectura reemplaza `(A)`, **no** `(B)`.
 - **★★ C4 EN LA BANDA, medido (17/08)**: `k=3` da **100 % (8/8)** a `m=256, y=17`, con mediana
   **7 pasos** contra 6 a `m=40` ⟹ **el descenso sobrevive a la banda y los pasos NO crecen**; lo
   que crece con `m` es el **`k` necesario** (`k=2`: 77 % → 75 % → 33 % a `m=40/256/512`, con el

@@ -504,6 +504,20 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
 - **(BOOT′ v2) / T1-RLCD**: retomables si (RAM) se traba. `F ≥ 2,34√m` en la ventana
   estrecha (serie `F/m^{2/3}` plana 1,25–1,53, `m ≤ 64`); T1 ⟸ RLCD vía determinante de
   codegrees (sd 0,160). Archivo del MAPA §4octies/§5.
+- **★★ LA REDUCCIÓN POR RETENCIÓN — RESTAURADA AL MAPA el 20/08** (estaba viva y FUERA del
+  mapa desde el 08/08: la desplazó (RAM) sin entierro; sólo quedó en `historia/`).
+  `nota_reduccion_retencion_2026-08-07.md` + `teorema_pendiente_2026-08-07.md`:
+  **#82 ⟸ un paso `(ρ,θ)` con pendiente `p = log(1/θ)/log(1/ρ) > 1`** (Probado, bifase con
+  endgame `m^{2/3}`); **NO capeada** (el certificado es un regular por contracción de spread,
+  no `ω`/`α`). **Medido adversarial (certificado, 07/08)**: retención de UN halving
+  `r = 0,70–0,75` a `m = 20–28` — pendiente medida `p ≈ 1,9 > 1`, ⟹ daría `f ≳ n^{0,32}`;
+  la versión de un tiro está refutada (0,45–0,50) y la serie `F ≈ 1,4·m^{2/3}` en spread 1
+  es robusta al adversario. Coincidencia triple: `r → 2^{−1/2}` (graphon, core, medido).
+  ★ **Conexión nueva (20/08)**: elegir `ρm` vértices que contraigan el spread es un problema
+  de SELECCIÓN-DISCREPANCIA — el mismo género (Spencer/steering) del ensamble por bloques; y
+  la moneda del repo («bajar `F` cuesta spread») dice que ésta es la coordenada que gobierna.
+  **Los dos experimentos decisivos quedaron especificados en la nota §4 y NUNCA se corrieron**
+  (retención adversarial a más `m`; `F` adversarial sobre spread 1 a más `m`).
 
 ## 4. Cerrado — NO REABRIR (línea y dónde está su prueba)
 

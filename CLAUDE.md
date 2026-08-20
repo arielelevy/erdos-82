@@ -1078,3 +1078,11 @@ paper/arxiv/             ← paquete de envío + checklist
   `spread 2` en la puerta del switching; **lo que falta es lo que siempre faltó: (B)**.
   ⚠ A `m=256` la banda está casi vacía (`1,3√256 = 20,8` vs `hom ≈ 17–20`): la validación
   asintótica pide `m ≥ 1024` (VM caída).
+- **★★ HALLAZGO DE MAPA (20/08): la REDUCCIÓN POR RETENCIÓN estaba viva y FUERA del mapa**
+  desde el 08/08 — (RAM) la desplazó sin entierro; no estaba ni en `MAPA.md` ni en
+  `PARA_EL_QUE_SIGA.md`. **Restaurada** (MAPA §3). Lo que es: **#82 ⟸ un paso `(ρ,θ)` de
+  contracción de spread con pendiente `p > 1`** (Probado, 07/08), NO capeada, con la
+  retención de un halving **medida adversarialmente en `r = 0,70–0,75`** (pendiente
+  `p ≈ 1,9`; daría `f ≳ n^{0,32}`) y la triple coincidencia `r → 2^{−1/2}`. Conexión
+  nueva: es un problema de SELECCIÓN-DISCREPANCIA — el género del steering de bloques.
+  Sus dos experimentos decisivos (nota §4) siguen sin correr.

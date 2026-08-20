@@ -959,3 +959,20 @@ paper/arxiv/             ← paquete de envío + checklist
   **es** el lema que hace falta, sobre **su** `X`; falta reescribir una identidad, no hallar un lema.
   ⚠ `mult2` es **plausiblemente** en clase (mismo género que `aks`) pero **sin `hom` certificado**:
   la VM está caída (`ReadOnlyDisabledSubscription`).
+- **★★ LA CADENA DE CASI-GEMELOS, REESCRITA EN LA CONVENCIÓN DE (RAM) (19/08)** —
+  `R1_casigem_producto_2026-08-19.md`. Cierra el pendiente que `R1_empalme_producto` abrió.
+  ★ **El objeto resulta ser conocido**: con `Q_{uv} = 1 − 2deg_u deg_v/(2|E|)`,
+  `Y = M − Q = −2[A − dd^T/(2|E|)]` ⟹ **el centrado por producto ES la matriz de MODULARIDAD**.
+  **Identidad nueva, verificada a `2,41e−15`** (precisión de máquina, 7 hosts × 3 tamaños): con
+  `s_u = Σ_{w∈N(u)}deg_w` y `S₂ = Σ_w deg_w²`,
+  `(X_c²)_{uv} = codeg − (deg_v s_u + deg_u s_v)/(2|E|) + deg_u deg_v S₂/(2|E|)²`, y
+  `ρ̌ = 4(X_c²)_{uv}/m`. La cadena mantiene la estructura (`Markov + tr(X_c⁴) ≤ λ_c²‖X_c‖_F²`) y
+  **vale 21/21**, con dientes (`umbral`/`2cliques` crecen como `m`) y `explotado` admitido
+  (`3,1–3,3·m` con `m` casi-gemelos reales).
+  ⟹ **el empalme con B.1/B.2 de (RAM) queda HECHO**: mismo objeto, misma convención.
+  ⚠ A `m ≤ 1024` las dos convenciones dan lo **mismo** en los hosts en clase (`0,961` vs `0,961`;
+  `0,970` vs `0,968`) — coherente, porque divergen recién a `m ≥ 4096`. ★ Y una salvedad no
+  esperada: para `umbral` la de **producto es 2,3× PEOR** que la aditiva ⟹ **ninguna domina**: la
+  de producto gana contra estructura multiplicativa y pierde contra umbral (las dos fuera de clase).
+  ⚠ Sin poder para la versión fina (`#cerca = 0` en clase), y `B_spec` sigue **Medida no Probada**,
+  ahora sobre `X_c`.

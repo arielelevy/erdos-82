@@ -1163,3 +1163,14 @@ paper/arxiv/             ← paquete de envío + checklist
   Gaps: dimensión (escalar → vector) y escala (`Θ(n) → ω(log n)`). **Accionable #1: leer su
   §10 (rango robusto con partición) contra `B_spec-defl` — puede subirla de Medida a Probada.**
   Y citar KSSS en toda salida escrita de la línea.
+  ⚠ **§10 LEÍDA EL MISMO DÍA — la expectativa era FALSA y queda declarada**
+  (`KSSS_s10_2026-08-20.md`): la Lemma 10.1 es la dirección OPUESTA (cola de σ GRANDE =
+  anti-estructura; `B_spec-defl` pide tope CHICO = pseudoaleatoriedad) ⟹ **`B_spec-defl`
+  sigue Medida, sin atajo externo — EL condicional de la línea**. Lo que la §10 SÍ regala:
+  (i) **anti-degeneración ROBUSTA Probada** (10.1 con `r=2` + 10.4: un C-Ramsey está
+  `Ω(m²)`-lejos en edición de los degenerados de los Lemas 9/10); (ii) una **arquitectura
+  de 4 pasos para (M4-j3)** (violación ⟹ colisiones de XORs de pares en bolas de Hamming ⟹
+  [ESLABÓN ABIERTO: colisiones→estructura en régimen de energía RALA, `m²h` de `m³`, BSG
+  clásico no aplica — Ruzsa en bolas] ⟹ Prop 10.2+10.4 ⟹ contradice 10.1); los `j3_*`
+  saturan exactamente el nivel `h = O(1)` permitido ✓. (iii) segunda fuente de la ventana
+  débil (su Thm 4.1 = ES).

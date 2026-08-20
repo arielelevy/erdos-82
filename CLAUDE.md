@@ -1110,3 +1110,17 @@ paper/arxiv/             ← paquete de envío + checklist
   endgame `1,4·m^{2/3}` ya medido robusto. Abiertos: atómico general (⟸ ventana de
   densidad de la clase — la MISMA pieza de siempre), Banaszczyk formal con masa fija,
   y `B_spec-defl` (Medida). `codigo/seleccion_cuadratica.py`.
+- **★★ LA VENTANA DE DENSIDAD, MEDIDA ADVERSARIALMENTE: NO SE APLANA (20/08)** —
+  `ventana_densidad_2026-08-20.md`. La pieza compartida por los tres consumidores, atacada
+  con recocido de `min-hom` EXACTO (CP-SAT, sólo óptimos) a densidad fija, `m = 64`.
+  ⚠ La v1 (swaps ciegos) NO tenía poder y el criterio prefijado (D-1) la mató sin leerse;
+  ✅ la v2 (movimientos dirigidos a testigos: borrar arista del clique máximo + agregar
+  dentro del independiente máximo) baja `q=½` a `hom = 6` ≈ mínimo Ramsey (poder ✓).
+  **La curva: `6 / 9 / 12 / 17` en `q = 0,5/0,65/0,75/0,85`** — el adversario afeita `~2`
+  puntos ADITIVOS uniformes y **no puede aplanar** (ratio `0,75/0,5 = 2,00 ≥ 1,8`,
+  monotonía ✓). ⚠ Salvedades: son cotas SUPERIORES de `min-hom` (testigos certificados);
+  y la ventana es BLANDA a `m` chico (el afeite `2 = 0,33·log₂64` mete densidad `¾` en la
+  clase `C=2,5` a este tamaño — la evidencia fuerte es la FORMA aditiva, la confirmación
+  cuantitativa pide `m ≥ 256` UNSAT = VM). ⚠ **La dicotomía greedy elemental NO alcanza**
+  para el lema (tope `¼·log₂s`, declarado): el lema afilado es **leer las curvas
+  `K(q)`/GNNW de (RAM) al revés** — empalme con maquinaria propia, Abierto con dueño.

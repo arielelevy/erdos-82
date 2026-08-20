@@ -535,6 +535,14 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
   `B_spec-defl`). Fase 1 ensamblada (Esquema, `p ≈ 2–2,4` para `s ≥ √m·polylog`); Fase 2 =
   endgame `1,4·m^{2/3}` medido robusto. Abiertos: atómico general (⟸ ventana de densidad),
   Banaszczyk con masa fija, `B_spec-defl`.
+  ★★ **Y LA VENTANA DE DENSIDAD, MEDIDA (20/08)** — `ventana_densidad_2026-08-20.md`:
+  recocido de `min-hom` exacto a densidad fija (`m=64`, poder certificado: `q=½` baja a
+  `hom=6` ≈ mínimo Ramsey): curva `6/9/12/17` en `q = 0,5..0,85` — **el adversario afeita
+  ~2 aditivos y NO APLANA** (ratio `2,00 ≥ 1,8`, criterios D-1..3 prefijados: pasan).
+  Salvedades: cotas superiores de `min-hom`; ventana blanda a `m` chico (densidad `¾` con
+  `hom = 2log₂64` entra en clase a este tamaño — la señal fuerte es la FORMA aditiva).
+  La dicotomía elemental NO alcanza para el lema (tope `¼log₂s`, declarado): el lema
+  afilado = **leer las curvas `K(q)`/GNNW al revés** — empalme con maquinaria de (RAM).
 
 ## 4. Cerrado — NO REABRIR (línea y dónde está su prueba)
 

@@ -518,6 +518,13 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
   la moneda del repo («bajar `F` cuesta spread») dice que ésta es la coordenada que gobierna.
   **Los dos experimentos decisivos quedaron especificados en la nota §4 y NUNCA se corrieron**
   (retención adversarial a más `m`; `F` adversarial sobre spread 1 a más `m`).
+  ★★ **EL PRIMERO SE CORRIÓ EL 20/08 Y SOBREVIVE** (`retencion_paso_2026-08-20.md`): retención
+  adversarial `0,750` a `m = 32` Y `m = 36` (serie completa `0,70/0,71/0,75/0,75/0,75`,
+  asentada sobre `2^{−1/2}`), margen `50 %` sobre el umbral — con salvedades declaradas
+  (no convergido a 36, sin control de poder formal, `m` chico). Y la misma nota entierra con
+  medición las rutas LINEALES para probar el paso (random da `p = 1` exacto; Spencer mejora
+  el término equivocado; el tilt lineal se cancela — assortatividad `≈ 0` en `gnp` Y `aks`)
+  ⟹ **el contenido del paso es SELECCIÓN CUADRÁTICA** — la familia del steering/(A)/(B).
 
 ## 4. Cerrado — NO REABRIR (línea y dónde está su prueba)
 

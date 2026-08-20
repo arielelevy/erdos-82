@@ -1085,4 +1085,12 @@ paper/arxiv/             ← paquete de envío + checklist
   retención de un halving **medida adversarialmente en `r = 0,70–0,75`** (pendiente
   `p ≈ 1,9`; daría `f ≳ n^{0,32}`) y la triple coincidencia `r → 2^{−1/2}`. Conexión
   nueva: es un problema de SELECCIÓN-DISCREPANCIA — el género del steering de bloques.
-  Sus dos experimentos decisivos (nota §4) siguen sin correr.
+  ★★ **Su primer experimento decisivo SE CORRIÓ el 20/08 y SOBREVIVE**
+  (`retencion_paso_2026-08-20.md`): retención adversarial `0,750` a `m = 32` y `36` —
+  serie `0,70/0,71/0,75/0,75/0,75`, asentada sobre `2^{−1/2}`, margen `50 %` sobre el
+  umbral (salvedades: no convergido a 36, sin control de poder formal, `m` chico). Y la
+  nota entierra con medición las rutas LINEALES del paso `(ρ,θ)` (random da `p = 1`
+  exacto; el tilt lineal se CANCELA: assortatividad `≈ 0` en `gnp` Y `aks`) ⟹ **el
+  contenido del paso es SELECCIÓN CUADRÁTICA** — la familia del steering/(A)/(B); la
+  retención re-expresa la dificultad de R1 en la coordenada del spread, con blanco más
+  débil y margen adversarial medido. Falta: `F` adversarial sobre spread 1 a más `m`.

@@ -13,9 +13,14 @@
 
 ## 1. Lema SEL (selección balanceada con masa fija)
 
-> **Lema.** Sea `X ∈ R^{m×m}` con `σ_max(X) ≤ σ`, `B ⊆ [m]`, `ρ ∈ (0,1)`. Existe `S ⊆ B` con
-> `||S| − ρ|B|| ≤ D` y, para **todo** `u ∈ [m]`,
-> `|Σ_{v∈S} X_uv − ρ·Σ_{v∈B} X_uv| ≤ D`, donde `D = C₀·σ·√(log m)`.
+> **Lema** *(enunciado corregido por el gate 20/08)*. Sea `X ∈ R^{m×m}` con
+> `σ_max(X) ≤ σ` y **entradas `|X_uv| ≤ 1`** (hipótesis necesaria para el paso de masa,
+> antes implícita), `B ⊆ [m]`, `ρ ∈ (0,1)`. Existe `S ⊆ B` con `||S| − ρ|B|| ≤ D` y, para
+> **todo** `u ∈ [m]`, `|Σ_{v∈S} X_uv − ρ·Σ_{v∈B} X_uv| ≤ D`, donde
+> **`D = C₀·max(σ, 1)·√(log m)`** — el `max(σ,1)` porque la fila de masa `1ᵀ` sube la
+> norma de columna a `√(σ²+1)` (con `σ` chico el enunciado original era falso:
+> `X = 0` daría `D = 0` y masa exacta imposible). En el régimen de uso (`σ ≍ √m ≫ 1`)
+> el `max` es inocuo.
 
 *Prueba (esquema con los pasos no triviales explícitos).*
 (i) Las columnas de `X[·,B]` tienen `‖X_{·,v}‖₂ = ‖Xe_v‖₂ ≤ σ`.
@@ -35,7 +40,21 @@ es `≤ D`. Total `O(σ√(log m))`. ∎
 constantes, no el orden). ⚠ El paso (iv) con entradas acotadas es donde la masa fija se paga:
 declarado, y es `O(D)`.
 
-## 2. Teorema (paso suave, caso aditivo)
+## 2. ~~Teorema~~ **ESQUEMA** (paso suave, caso aditivo) — degradado por el gate 20/08
+
+> ⚠⚠ **La prueba de cuatro líneas NO entrega el error `O(σ√log m)`** — omite dos términos
+> que bajo `σ_max(X) ≤ σ` sola son `Θ(σ√m)` (un factor `√(m/log m)` peor): (i) la
+> conversión banda-en-`deg` → rango-en-`g` (la coordenada de `(X𝟙)_u` puede valer `σ√m`);
+> (ii) el rango sobre `u ∈ S` de `ρ·f_u(B)` (las sumas parciales de fila de `X` sobre
+> `B`), que el Lema SEL no toca. En la demo del gate ambos términos se CANCELAN — señal de
+> que la contabilidad aditiva no es la correcta, pero la cancelación general no está
+> probada. **Reparaciones identificadas**: (a) definir `M` como el AJUSTE ADITIVO por
+> grados (mínimos cuadrados) ⟹ `X𝟙 = 0` exacto ⟹ el término (i) desaparece; (b) el
+> término (ii) pide deslocalización de sumas parciales de fila — el género `R1_deloc`.
+> Hasta cerrarlas: **Esquema**, no Teorema. Y ⚠ la banda con pendiente 2 para GRAPHONS
+> Lipschitz ya estaba probada en `teorema_pendiente_2026-08-07.md` §3.1 (Lema 2) — esta
+> nota la re-derivó sin citarla; lo nuevo de acá es el intento no-graphon vía `σ_max`,
+> que es justo lo que quedó en Esquema.
 
 > **Teorema.** Sea `A = M + X` con `M_{uv} = g(u) + g(v)` (aditivo; la familia AKS/DM),
 > perfil `β`-suave (la banda central de masa `β` de `d(u)` tiene ancho `≤ β·s`), y
@@ -43,8 +62,12 @@ declarado, y es `O(D)`.
 >
 > `spread(G[S]) ≤ ρβ²·s·(1+o(1)) + O(σ·√(log m))`
 >
-> En particular, con `s ≥ σ·√(log m)/η`: un paso `(ρβ, ρβ²(1+O(η)))` — **pendiente
-> `p = log(1/ρβ²)/log(1/ρβ) → 2` con margen** (y `> 2` eligiendo `ρ`).
+> En particular, con `s ≥ σ·√(log m)/η`: un paso `(ρβ, ρβ²(1+O(η)))` con pendiente
+> `p = log(1/ρβ²)/log(1/ρβ)`. ⚠ *(gate 20/08)*: **`p < 2` ESTRICTO para todo
+> `ρ ∈ (0,1)`** (`p = (a+2b)/(a+b)` con `a,b > 0`; barrido numérico: máx `1,9998`) —
+> se alcanza `2` sólo en el límite `ρ → 1`. El «(y `> 2` eligiendo `ρ`)» original era
+> FALSO. Consecuencia: el proxy de §3 (`p = 2,46` en `aks`) rinde POR ENCIMA de lo que
+> banda+SEL garantiza — explota algo más que este mecanismo.
 
 *Prueba.* Banda central `B` (retención `β`, ancho estructural `βs`); dentro de `B`, Lema SEL
 con las formas `f_u(S) = Σ_{v∈S}X_uv` ⟹ fluctuación `≤ D` uniforme; la parte aditiva:

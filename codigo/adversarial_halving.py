@@ -2,7 +2,7 @@
 
 La reduccion (nota_reduccion_retencion §2) necesita: todo grafo G tiene un inducido H con
 |H| >= r*|G| y spread(H) <= spread(G)/2, con r > 1/2. Iterado log2(n) veces da
-f(n) >= n^{1+log2 r}, y por Dyson-McKay r <= 0.7071.
+f(n) >= n^{1+log2 r}, prediccion del mecanismo r ~ 0.7071; techo condicional 0.841 (gamma=2/3 Medido) — gate 20/08.
 
 ⚠ NO confundir con adversarial_retencion.py, que mide la contraccion COMPLETA (a spread 1
 de un tiro) — esa version quedo REFUTADA con certificado (m=20: 0.45m). El halving es
@@ -98,7 +98,7 @@ def main():
         print("el inicial no certifico: subir --ilp-time")
         return
     print(f"m={m}: retencion de UN halving (aleatorio) = {cur:.3f}  "
-          f"[spread {s0} -> <= {obj}]   umbral 0.500   techo DM 0.707", flush=True)
+          f"[spread {s0} -> <= {obj}]   umbral 0.500   pred. mecanismo 0.707 / techo cond. 0.841", flush=True)
     mejor, mejor_adj, mejor_info = cur, list(adj), (s0, obj)
     aceptados = descartados = 0
     t0 = time.time()
@@ -134,7 +134,7 @@ def main():
                          for i in range(m) for j in range(i + 1, m)],
                "segundos": round(time.time() - t0, 1)})
     print(f"\nFINAL m={m}: retencion adversarial de un halving = {mejor:.4f}   "
-          f"(umbral 0.5 para que la reduccion resuelva #82; techo 0.707 por DM)",
+          f"(umbral 0.5; pred. mecanismo 0.707; techo condicional 0.841 — gate 20/08)",
           flush=True)
 
 

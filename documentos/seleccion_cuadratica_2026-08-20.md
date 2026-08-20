@@ -29,10 +29,18 @@ dm12 (escalera D–M)    418      0,495        0,725        ← EL ENEMIGO del r
 gnp                    113      0,496        0,770
 ```
 
-- **El mecanismo da `θ ≈ β²` en los tres**, incluida la escalera de 12 tipos que es la familia
-  que el recocido de retención redescubrió como enemigo. El control aleatorio da `θ ≈ ρ`
-  (pendiente 1), exactamente como la derivación de `retencion_paso` §1. **La separación
-  banda/aleatorio es el contenido cuadrático hecho números.**
+- **El mecanismo da `θ ≈ β²` en los DOS hosts aditivos** (`aks`, `dm12` — la escalera
+  enemiga); el control aleatorio da `θ ≈ ρ` (pendiente 1). ⚠⚠ *(gate 20/08, dos
+  correcciones)*: (a) **la fila `gnp` NO es diente del mecanismo** — su banda central de
+  masa `β` tiene ancho `0,292·s` (no `β·s`); el mecanismo predice `θ ≈ 0,20` ahí y el
+  `0,496` observado es fluctuación residual dominante: la coincidencia con `β²` era
+  numérica, a un `m` donde `s ≈ √(m·log m)` está en el borde del régimen. (b) el factor
+  `β` del lado `v` (`deg_S(u) ≈ β·deg(u)`, regresión `0,708–0,721`) está verificado
+  **sólo en kernels aditivos** (los tres hosts son la familia `P = (t_u+t_v)/2`); para un
+  perfil `β`-suave general ese factor NO está derivado. ★ Y la banda con pendiente 2 para
+  graphons Lipschitz ya estaba PROBADA en `teorema_pendiente_2026-08-07.md` §3.1 (Lema
+  2) — esta nota la re-midió sin citarla; lo nuevo es el intento no-graphon, que quedó
+  en Esquema (ver `paso_suave_teorema` corregido).
 
 ## 2. Mecanismo BORRADO DIRIGIDO (perfiles atómicos): el piso `0,75`, derivado
 

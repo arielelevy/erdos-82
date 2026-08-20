@@ -11,13 +11,16 @@
 
 ---
 
-## 1. El baseline aleatorio da pendiente EXACTAMENTE 1 — no más
+## 1. El baseline aleatorio garantiza sólo `p ≥ 1 − o(1)` *(corregido por el gate 20/08)*
 
 `S` uniforme de tamaño `ρm`: `deg_S(u) = ρ·deg(u) ± O(√(m log m))` ⟹
-`spread(G[S]) ≤ ρ·s + O(√(m log m))` ⟹ `θ = ρ + O(√(m log m)/s)` ⟹ **`p = 1 − o(1)`** para
-`s ≫ √(m log m)`. Consistente con lo que la nota del 07/08 ya decía («la selección aleatoria
-da exactamente el umbral»). El paso que resuelve #82 pide `p > 1` **estricto**: hay que
-GANARLE al azar multiplicativamente, no aditivamente.
+`spread(G[S]) ≤ ρ·s + O(√(m log m))` ⟹ `θ ≤ ρ + O(√(m log m)/s)`. ⚠ **Esto es sólo la
+cota SUPERIOR** — «pendiente EXACTAMENTE 1» (la versión original de esta sección) pedía
+además `spread(G[S]) ≥ ρs − o(·)`, que es **FALSA por host**: si el spread lo realiza un
+outlier único, el azar lo excluye con probabilidad `1−ρ` y comprime de más. Lo correcto:
+en perfiles **suaves** el azar da pendiente exactamente `1`; en general, `≥ 1 − o(1)` sin
+garantía de más. La lectura operativa no cambia: **el azar no ENTREGA `p > 1` uniforme**,
+que es lo que el paso necesita.
 
 ## 2. Spencer/Beck–Fiala tampoco: mejora el término equivocado
 
@@ -46,8 +49,13 @@ aks             −0,129            −2,03              −0,006
 
 **Cero en los dos** — y en `aks`, el enemigo canónico heterogéneo, también (mi especulación
 de que su construcción `p_i + p_j` daría assortatividad explotable era falsa: medido,
-levemente negativa). ⟹ **ninguna selección lineal de vértices puede dar `p > 1`**; ruta
-lineal enterrada con medición.
+levemente negativa). ⟹ **ninguna selección afín EN EL GRADO puede dar `p > 1`**.
+⚠ *(alcance corregido por el gate 20/08)*: la versión original decía «ninguna selección
+lineal de vértices», que es MÁS de lo derivado — una selección `x_v` afín en OTRO
+estadístico por vértice (p.ej. la propia assortatividad `g_v = D_v − d̄·deg(v)`) sí
+comprime (+0,30 medido en el gate). Pero `g_v` es información **cuadrática** del grafo ⟹
+el hallazgo REFUERZA la tesis de la nota (el contenido del paso es cuadrático), sólo que
+la frase enterraba de más. Enterrado con medición: **lo afín en el grado**.
 
 ## 4. ⟹ dónde vive el paso, y por qué esto ordena
 
@@ -72,21 +80,36 @@ Criterios (R-1)–(R-3) prefijados antes de correr (`< 0,5` mata; `≥ 0,65` sob
 tendencia vs la serie vieja):
 
 ```
-m                20      24      28      32      36        umbral 0,5 · techo DM 0,707
-retención adv.  0,700   0,708   0,750   0,750   0,750      (32/36: corridos hoy, LOCAL)
+m                20      24      28      32      36     umbral 0,5 · predicción mecanismo
+retención adv.  0,700   0,708   0,750   0,750   0,750   0,7071 · techo condicional 0,841
 ```
 
+⚠ *(gate 20/08)*: la tabla original decía «techo DM 0,707» — **error doble**: el `0,707`
+como techo fue retirado el mismo 07/08 (el condicional es `0,841` vía `γ = 2/3`), y con
+el rótulo viejo los propios datos (`0,750`) habrían VIOLADO el techo sin que nadie lo
+note. El `0,7071` vigente es la **predicción del mecanismo**, no un techo.
+
 - **(R-1)** ✓ los iniciales certifican. **(R-2)** ✓ `0,75 ≥ 0,65`: **sobrevive con margen
-  del 50 % sobre el umbral**. **(R-3)** ✓ la serie es estable/creciente, asentada justo
-  encima de `2^{−1/2} = 0,7071` — la triple coincidencia (graphon, core, medición) se
-  consolida con dos puntos más.
+  del 50 % sobre el umbral**. **(R-3)** ✓ la serie es estable/creciente por encima de
+  `2^{−1/2}`. ⚠ *(gate 20/08 — tensión declarada)*: la lectura original («la triple
+  coincidencia `2^{−1/2}` se consolida») está en tensión con la §2 de
+  `seleccion_cuadratica`: la serie asienta en **`0,75 = ¾`, que es la aritmética EXACTA
+  del mecanismo de borrado dirigido** — si ese es el asintótico del recocido, la serie
+  es evidencia de `¾`, no de `2^{−1/2}`. Cuál de las dos constantes es el `r*` verdadero
+  queda abierto (y `¾ > 2^{−1/2}`: mejor para la reducción).
 - ⚠ **Salvedades**: (i) ~~`m = 36` no convergido~~ **RESUELTO el mismo día**: el resume
   (`adversarial_halving_resume.py`, 400 pasos más a temperatura baja desde el mejor grafo)
   no encontró NINGUNA mejora — **`0,7500` es estable a 650 pasos totales** ✓; (ii) el
   recocido no tiene control de poder formal (regla del repo) — sí muestra poder empírico
   (bajó `0,906 → 0,750` y `0,917 → 0,750` establemente); (iii) `m ≤ 36` es chico: la
   lección «`Θ(log m)` y `m^ε` indistinguibles a `m ≤ 40`» aplica — esto NO prueba la
-  asintótica, mide que el adversario chico no encuentra el contraejemplo.
+  asintótica, mide que el adversario chico no encuentra el contraejemplo; (iv) *(gate
+  20/08)* `m=32` corrió 300 pasos contra 400 de `m=20..28` — la serie no es homogénea en
+  presupuesto; (v) *(gate)* el «650 pasos totales» de `m=36` tiene el prefijo `250+`
+  HARDCODEADO en el resume (no leído del JSON, que además se sobreescribe) — la
+  procedencia del 650 no es verificable desde los artefactos; (vi) *(gate)* hay UNA sola
+  semilla y UN recocido por tamaño (`seed=82`; resume `99`) — el defecto que
+  `R1_B_adversario_propio` ya catalogó, distinto del control de poder y también ausente.
 - ★ **Y el `0,75` dejó de ser un número misterioso el mismo día**: es la aritmética exacta
   del mecanismo de BORRADO DIRIGIDO sobre el host de dos átomos
   (`seleccion_cuadratica_2026-08-20.md` §2) — el recocido encontró el extremal de ese

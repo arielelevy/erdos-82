@@ -1080,26 +1080,40 @@ paper/arxiv/             ← paquete de envío + checklist
   asintótica pide `m ≥ 1024` (VM caída).
 - **★★ HALLAZGO DE MAPA (20/08): la REDUCCIÓN POR RETENCIÓN estaba viva y FUERA del mapa**
   desde el 08/08 — (RAM) la desplazó sin entierro; no estaba ni en `MAPA.md` ni en
-  `PARA_EL_QUE_SIGA.md`. **Restaurada** (MAPA §3). Lo que es: **#82 ⟸ un paso `(ρ,θ)` de
-  contracción de spread con pendiente `p > 1`** (Probado, 07/08), NO capeada, con la
-  retención de un halving **medida adversarialmente en `r = 0,70–0,75`** (pendiente
-  `p ≈ 1,9`; daría `f ≳ n^{0,32}`) y la triple coincidencia `r → 2^{−1/2}`. Conexión
-  nueva: es un problema de SELECCIÓN-DISCREPANCIA — el género del steering de bloques.
+  `PARA_EL_QUE_SIGA.md`. **Restaurada** (MAPA §3). Lo que es *(forma corregida por el
+  GATE del 20/08)*: **#82 ⟸ un paso `(ρ,θ)` con constantes UNIFORMES y `p > 1`, MÁS el
+  endgame `γ > 0` en spread ≤ 1** — dos hipótesis: el endgame es condición, no decorado
+  (sin él la cadena da `c·log n`, no #82), y la cuantificación uniforme es obligatoria
+  (con el existencial adentro la hipótesis es VACUA — bloqueante del gate, confirmado).
+  Probado como implicación; NO capeada. Retención de un halving **medida adversarialmente
+  en `r = 0,70–0,75`** (pendiente `p ≈ 1,9`; daría `f ≳ n^{0,32}` CON `γ = 2/3`).
+  ⚠ El techo es CONDICIONAL: `r ≤ 2^{−1+1/(2γ)}` (`γ=2/3` ⟹ `0,841`; `γ=½` ⟹ SIN techo)
+  y **el soporte de `γ = 2/3` es débil**: caso duro certificado sólo a `m ≤ 28` con
+  `F = ⌊m/2⌋` exacto (no separa exponentes), pendiente adversarial de 3 puntos `0,536`
+  ≈ `√m`. ⚠ La serie asienta en `¾` = la aritmética del borrado dirigido — en TENSIÓN
+  con `2^{−1/2}` como asintótico (cuál es `r*`: abierto). Conexión nueva: es un problema
+  de SELECCIÓN-DISCREPANCIA — el género del steering de bloques.
   ★★ **Su primer experimento decisivo SE CORRIÓ el 20/08 y SOBREVIVE**
   (`retencion_paso_2026-08-20.md`): retención adversarial `0,750` a `m = 32` y `36` —
-  serie `0,70/0,71/0,75/0,75/0,75`, asentada sobre `2^{−1/2}`, margen `50 %` sobre el
-  umbral. El `0,750` de `m=36` quedó **CONVERGIDO** (resume: 400 pasos más desde el mejor
-  grafo, cero mejoras, 650 pasos totales). Salvedades: sin control de poder formal, `m`
-  chico (no prueba asintótica). Y la nota entierra con medición las rutas LINEALES del
+  serie `0,70/0,71/0,75/0,75/0,75`, margen `50 %` sobre el umbral (⚠ asienta en `¾`, no
+  en `2^{−1/2}` — la tensión de arriba). El `0,750` de `m=36` quedó **CONVERGIDO**
+  (resume: 400 pasos más desde el mejor grafo, cero mejoras). Salvedades (ampliadas por
+  el gate): sin control de poder formal, `m` chico, `m=32` con 300 pasos (serie no
+  homogénea), semilla ÚNICA por tamaño, y el «650 totales» con el prefijo `250+`
+  hardcodeado en el resume (procedencia no verificable desde artefactos). Y la nota entierra con medición las rutas LINEALES del
   paso `(ρ,θ)` (random da `p = 1` exacto; el tilt lineal se CANCELA: assortatividad `≈ 0`
   en `gnp` Y `aks`) ⟹ **el contenido del paso es SELECCIÓN CUADRÁTICA**.
   Falta: `F` adversarial sobre spread 1 a más `m`.
 - **★★★ LOS DOS MECANISMOS DE LA SELECCIÓN CUADRÁTICA, MEDIDOS — y las dos constantes
   DERIVADAS (20/08)** — `seleccion_cuadratica_2026-08-20.md`. **(1) BANDA** (perfiles
   suaves): `S` = banda central por rango de grado, retención `β` ⟹ `θ ≈ β²` —
-  **pendiente 2, medida**: a `β = 0,71`, `θ = 0,484/0,495/0,496` en `aks`/`dm12`(¡la
-  escalera enemiga!)/`gnp`, contra `0,70–0,77` del control aleatorio (pendiente 1). Y
-  `θ = ½ ⟺ β = 2^{−1/2}`: **la CUARTA derivación de la constante**. **(2) BORRADO
+  **pendiente 2, medida en los DOS hosts aditivos**: a `β = 0,71`, `θ = 0,484/0,495` en
+  `aks`/`dm12` (¡la escalera enemiga!), contra `0,70–0,77` del control aleatorio.
+  ⚠ *(gate 20/08)*: la fila `gnp` NO es diente (ancho de banda real `0,292·s`, el `0,496`
+  es fluctuación residual — coincidencia numérica con `β²`), y el factor `β` del lado `v`
+  sólo está verificado en kernels ADITIVOS; la banda p=2 para graphons ya estaba probada
+  en `teorema_pendiente` §3.1 (citar). Y `θ = ½ ⟺ β = 2^{−1/2}` — ⚠ en TENSIÓN con el
+  `¾` del borrado como asintótico del recocido (cuál es `r*`: abierto). **(2) BORRADO
   DIRIGIDO** (atómicos): borrar `m/4` de adentro del bloque denso de `2com` halvea el gap
   de medias EXACTO (`128 → 65` medido) con retención `¾` ⟹ **el piso adversarial `0,75`
   es la aritmética de este mecanismo** — el recocido encontró su extremal. La fluctuación
@@ -1140,15 +1154,20 @@ paper/arxiv/             ← paquete de envío + checklist
   exógena y compartida como `δ*` lo era para (RAM); cualquier mejora biased-Ramsey
   transfiere directo a los tres consumidores. Segunda lección «es escritura»-es-una-
   afirmación en dos días (la primera: `R1_A_no_es_elemental`).
-- **★★ EL PASO SUAVE, CON TEOREMA (20/08)** — `paso_suave_teorema_2026-08-20.md`. **Lema SEL**
-  (selección balanceada con masa fija): columnas de `X` con `‖·‖₂ ≤ σ_max` + Banaszczyk 1998 +
-  LSV (`lindisc ≤ 2·herdisc`) + corrección de masa con entradas acotadas ⟹ existe `S ⊆ B` con
-  masa `ρ|B| ± O(σ√log m)` y TODAS las fluctuaciones `|Σ_{v∈S}X_uv − ρΣ_B| ≤ O(σ√log m)` —
-  Probado módulo dos clásicos citados. **Teorema (paso suave, caso aditivo)**: `A = M_ad + X`,
-  perfil `β`-suave, `σ_max(X) ≤ σ` ⟹ paso `(ρβ, ρβ²(1+o(1)))` para `s ≫ σ√log m`: **pendiente
-  → 2, Probado condicional a `B_spec-defl`** — cubre la familia extremal AKS/DM. Rank-r general:
-  Reducción (banda por celda). Medido: el proxy greedy del balanceo sube la pendiente efectiva
-  `2,12 → 2,46` en `aks` (θ `0,484 → 0,334` a retención 0,64).
+- **★★ EL PASO SUAVE (20/08) — ⚠ DEGRADADO A ESQUEMA POR EL GATE** —
+  `paso_suave_teorema_2026-08-20.md`. **Lema SEL** (selección balanceada con masa fija):
+  Banaszczyk 1998 + LSV + masa — Probado módulo clásicos, **con enunciado corregido**:
+  `D = C₀·max(σ,1)·√log m` (con `σ` chico el original era falso) y la hipótesis
+  `|X_uv| ≤ 1` explícita. **El «Teorema» del paso suave NO entrega `O(σ√log m)`**
+  (bloqueante confirmado): omite dos términos `Θ(σ√m)` — la coordenada de `(X𝟙)_u` en la
+  conversión banda→`g`, y el rango de `f_u(B)` que SEL no toca. Reparaciones
+  identificadas: `M` = ajuste aditivo por grados (⟹ `X𝟙 = 0` mata el primero) +
+  deslocalización de sumas parciales (género `R1_deloc`) para el segundo. ⚠ Y
+  `p = log(1/ρβ²)/log(1/ρβ) < 2` ESTRICTO (el «> 2 eligiendo ρ» era falso); el proxy
+  medido `2,46` rinde MÁS que banda+SEL ⟹ explota otra cosa. ★ La banda p=2 para
+  graphons Lipschitz ya estaba PROBADA en `teorema_pendiente_2026-08-07.md` §3.1 —
+  citar, no re-derivar; lo genuinamente nuevo (no-graphon vía `σ_max`) es lo que quedó
+  en Esquema.
 - **★★★ KSSS TRANSPORTA — corrección de alcance de `R1_LLT_no_transporta` (20/08)** —
   `KSSS_transporta_2026-08-20.md`. El paper de Erdős–McKay (Kwan–Sah–Sauermann–Sawhney,
   arXiv:2208.02874) **no estaba en el chequeo del 17/08 y trabaja en EL espacio de R1**:

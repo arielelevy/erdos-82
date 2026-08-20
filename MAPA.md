@@ -506,35 +506,42 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
   codegrees (sd 0,160). Archivo del MAPA §4octies/§5.
 - **★★ LA REDUCCIÓN POR RETENCIÓN — RESTAURADA AL MAPA el 20/08** (estaba viva y FUERA del
   mapa desde el 08/08: la desplazó (RAM) sin entierro; sólo quedó en `historia/`).
-  `nota_reduccion_retencion_2026-08-07.md` + `teorema_pendiente_2026-08-07.md`:
-  **#82 ⟸ un paso `(ρ,θ)` con pendiente `p = log(1/θ)/log(1/ρ) > 1`** (Probado, bifase con
-  endgame `m^{2/3}`); **NO capeada** (el certificado es un regular por contracción de spread,
-  no `ω`/`α`). **Medido adversarial (certificado, 07/08)**: retención de UN halving
-  `r = 0,70–0,75` a `m = 20–28` — pendiente medida `p ≈ 1,9 > 1`, ⟹ daría `f ≳ n^{0,32}`;
-  la versión de un tiro está refutada (0,45–0,50) y la serie `F ≈ 1,4·m^{2/3}` en spread 1
-  es robusta al adversario. Coincidencia triple: `r → 2^{−1/2}` (graphon, core, medido).
+  `nota_reduccion_retencion_2026-08-07.md` + `teorema_pendiente_2026-08-07.md`
+  *(forma corregida por el GATE del 20/08 — `GATE_paperA_2026-08-20.md`)*:
+  **#82 ⟸ un paso `(ρ,θ)` con constantes UNIFORMES y `p > 1`, MÁS el endgame `γ > 0` en
+  spread ≤ 1** — DOS hipótesis (la uniformidad es obligatoria: con el existencial adentro
+  la hipótesis es vacua — bloqueante confirmado; y sin endgame polinomial la cadena da
+  `c·log n`, no #82). Probado como implicación; **NO capeada**. **Medido adversarial
+  (certificado)**: retención de un halving `r = 0,70–0,75` a `m = 20–36` — pendiente
+  `p ≈ 1,9`, daría `f ≳ n^{0,32}` CON `γ = 2/3`. ⚠ Techo CONDICIONAL `r ≤ 2^{−1+1/(2γ)}`
+  (`γ=2/3` ⟹ 0,841; `γ=½` ⟹ sin techo), y el soporte de `γ = 2/3` es DÉBIL (caso duro
+  certificado sólo `m ≤ 28` con `F = ⌊m/2⌋`; pendiente adversarial de 3 puntos `0,536` ≈
+  `√m`). ⚠ La serie asienta en `¾` (aritmética del borrado), en tensión con `2^{−1/2}`.
   ★ **Conexión nueva (20/08)**: elegir `ρm` vértices que contraigan el spread es un problema
   de SELECCIÓN-DISCREPANCIA — el mismo género (Spencer/steering) del ensamble por bloques; y
   la moneda del repo («bajar `F` cuesta spread») dice que ésta es la coordenada que gobierna.
   **Los dos experimentos decisivos quedaron especificados en la nota §4 y NUNCA se corrieron**
   (retención adversarial a más `m`; `F` adversarial sobre spread 1 a más `m`).
   ★★ **EL PRIMERO SE CORRIÓ EL 20/08 Y SOBREVIVE** (`retencion_paso_2026-08-20.md`): retención
-  adversarial `0,750` a `m = 32` Y `m = 36` (serie completa `0,70/0,71/0,75/0,75/0,75`,
-  asentada sobre `2^{−1/2}`), margen `50 %` sobre el umbral; el `m=36` **convergido** por
-  resume (650 pasos, cero mejoras en los últimos 400). Salvedades: sin control de poder
-  formal, `m` chico. Y la misma nota entierra con medición las rutas LINEALES para probar
-  el paso (random da `p = 1` exacto; Spencer mejora el término equivocado; el tilt lineal
-  se cancela — assortatividad `≈ 0` en `gnp` Y `aks`) ⟹ **el contenido del paso es
+  adversarial `0,750` a `m = 32` Y `m = 36` (serie completa `0,70/0,71/0,75/0,75/0,75` —
+  ⚠ asienta en `¾`, la aritmética del borrado, en tensión con `2^{−1/2}`), margen `50 %`
+  sobre el umbral; `m=36` **convergido** por resume (cero mejoras en 400 pasos más).
+  Salvedades (ampliadas por el gate): sin control de poder formal, `m` chico, `m=32` con
+  300 pasos, semilla ÚNICA por tamaño, «650» con prefijo hardcodeado. Y la nota entierra
+  las rutas lineales (⚠ alcance corregido: lo enterrado es lo afín EN EL GRADO — random
+  garantiza sólo `θ ≤ ρ + o(1)`, exactamente 1 en suaves) ⟹ **el contenido del paso es
   SELECCIÓN CUADRÁTICA** — la familia del steering/(A)/(B).
-  ★★★ **Y LOS DOS MECANISMOS ESTÁN MEDIDOS, con las dos constantes DERIVADAS (20/08)** —
+  ★★★ **Y LOS DOS MECANISMOS ESTÁN MEDIDOS (20/08, con las correcciones del gate)** —
   `seleccion_cuadratica_2026-08-20.md`: **BANDA** (suaves): `θ ≈ β²`, pendiente 2 medida
-  (`0,484/0,495/0,496` en `aks`/`dm12`/`gnp` a `β = 0,71`, control aleatorio `0,70–0,77`),
-  y `2^{−1/2}` = cuarta derivación; **BORRADO DIRIGIDO** (atómicos): halvea el gap de
-  medias exacto con retención `¾` ⟹ **el piso `0,75` del recocido es la aritmética de este
-  mecanismo**. La fluctuación queda para discrepancia vectorial (Banaszczyk sobre el `X` de
-  `B_spec-defl`). Fase 1 ensamblada (Esquema, `p ≈ 2–2,4` para `s ≥ √m·polylog`); Fase 2 =
-  endgame `1,4·m^{2/3}` medido robusto. Abiertos: atómico general (⟸ ventana de densidad),
-  Banaszczyk con masa fija, `B_spec-defl`.
+  **en los dos hosts ADITIVOS** (`0,484/0,495` en `aks`/`dm12`; ⚠ `gnp` NO es diente —
+  su `0,496` es fluctuación residual, coincidencia numérica; y la banda p=2 para graphons
+  ya estaba PROBADA en `teorema_pendiente` §3.1); **BORRADO DIRIGIDO** (atómicos): halvea
+  el gap de medias exacto con retención `¾` ⟹ **el piso `0,75` del recocido es la
+  aritmética de este mecanismo**. La fluctuación queda para discrepancia vectorial —
+  ⚠ cuyo «Teorema del paso suave» quedó DEGRADADO A ESQUEMA por el gate (dos términos
+  `Θ(σ√m)` sin acotar; `p < 2` estricto; reparaciones identificadas en la nota). Fase 1:
+  Esquema; Fase 2 = endgame, con el soporte de `γ = 2/3` DÉBIL (ver arriba). Abiertos:
+  atómico general (⟸ ventana de densidad), el Esquema del paso suave, `B_spec-defl`.
   ★★ **Y LA VENTANA DE DENSIDAD, MEDIDA (20/08)** — `ventana_densidad_2026-08-20.md`:
   recocido de `min-hom` exacto a densidad fija (`m=64`, poder certificado: `q=½` baja a
   `hom=6` ≈ mínimo Ramsey): curva `6/9/12/17` en `q = 0,5..0,85` — **el adversario afeita

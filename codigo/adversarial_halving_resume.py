@@ -76,7 +76,7 @@ def main():
                           for i in range(m) for j in range(i + 1, m)],
                 "segundos": round(time.time() - t0, 1)})
     print(f"\nFINAL RESUME m={m}: retencion adversarial = {mejor:.4f}  "
-          f"(umbral 0.5, techo 0.707)", flush=True)
+          f"(umbral 0.5; pred. mecanismo 0.707; techo cond. 0.841)", flush=True)
 
 
 if __name__ == "__main__":

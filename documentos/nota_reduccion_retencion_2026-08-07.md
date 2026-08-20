@@ -1,4 +1,12 @@
-# La reducción por retención: #82 ⟸ una constante en `(0.5, 0.707]`
+# La reducción por retención: #82 ⟸ el paso uniforme + el endgame de spread ≤ 1
+
+> ⚠⚠ **TÍTULO Y RANGO CORREGIDOS por el gate del 2026-08-20** (el original decía «una
+> constante en `(0.5, 0.707]`»): (a) el `0.707` como techo fue retirado por la corrección
+> de §2 del MISMO día y nunca llegó al título/§3/§5 — el techo vigente es **condicional**:
+> `r ≤ 2^{−1+1/(2γ)}` con `γ` el exponente del endgame (Medido `2/3` ⟹ `0.841`; si fuera
+> `½`, sin techo); (b) la reducción tiene DOS hipótesis, no una: el paso `(ρ,θ)` con
+> constantes **uniformes** y el endgame `γ > 0` — que es #82 restringido a spread `≤ 1`.
+> Disposición completa: `documentos/GATE_paperA_2026-08-20.md`.
 
 **2026-08-07.** Reemplaza a toda la familia (H)/(H′)/(H″)/(H‴), cerrada abajo con su razón
 estructural. Etiquetas: **Probado / Medido / Abierto**.
@@ -24,14 +32,16 @@ Ninguna variante de prescripción de grados puede dar la escalera. **Familia cer
 
 ## 2. La reducción por retención (Probado, dos renglones)
 
-> **Definición.** Un *paso de contracción con retención `r`* es: todo grafo `G` tiene un
-> inducido `H` con `|H| ≥ r·|G|` y `spread(H) ≤ spread(G)/2`
-> (`spread = Δ − δ`).
+> **Definición.** Un *paso de contracción con retención `r`* es: **para una constante
+> `r` fija (uniforme sobre todos los grafos — ⚠ cuantificación precisada por el gate del
+> 20/08: sin uniformidad la hipótesis es vacua)**, todo grafo `G` tiene un inducido `H`
+> con `|H| ≥ r·|G|` y `spread(H) ≤ spread(G)/2` (`spread = Δ − δ`).
 
-> **Proposición.** Si existe un paso de contracción con retención `r`, entonces
-> `f(n) ≥ n^{1+log₂ r}·(1−o(1))`.
-> *Prueba.* Iterar `log₂ n` veces: el spread cae de `< n` a `< 1`, o sea a 0 (regular), y
-> el tamaño queda `≥ n·r^{log₂ n} = n^{1+log₂ r}`. ∎
+> **Proposición.** Si existe un paso de contracción con retención constante `r`, entonces
+> `f(n) ≳ n^{1+log₂ r}` (el `≳` absorbe un factor constante `r^{O(1)}` por el redondeo
+> del número de pasos — ⚠ el `(1−o(1))` original era incorrecto, gate 20/08).
+> *Prueba.* Iterar `⌈log₂ n⌉` veces: el spread cae de `< n` a `< 1`, o sea a 0 (regular),
+> y el tamaño queda `≥ n·r^{⌈log₂ n⌉} ≥ r·n^{1+log₂ r}`. ∎
 
 > **Corolario 1 (#82).** `r > 1/2` ⟹ `f(n) ≥ n^{δ}`, `δ = 1+log₂ r > 0` ⟹ **#82 resuelto**.
 
@@ -45,17 +55,22 @@ Ninguna variante de prescripción de grados puede dar la escalera. **Familia cer
 > ⟹ f(n) ≳ n^{(1−1/p)·(2/3)}
 > ```
 >
-> Sobrevive intacto: **`r > 1/2` (equivalentemente `p > 1`) ⟹ #82 resuelto**, y la
-> selección aleatoria da exactamente el umbral. **Cambia el techo**: con el endgame
-> contabilizado, `f ≤ 4.26√n` fuerza `r ≤ 2^{−1/4} ≈ 0.841` (no 0.707).
+> Sobrevive con las DOS hipótesis explícitas *(gate 20/08)*: **`r > 1/2` uniforme
+> (equivalentemente `p > 1`) MÁS el endgame `γ > 0` ⟹ #82** — el endgame no es
+> decorado: si en spread `≤ 1` sólo valiera Ramsey (`F = Ω(log m)`), la cadena da
+> `c·log n` y no resuelve #82. La selección aleatoria no supera el umbral (`θ ≤ ρ + o(1)`;
+> exactamente `1` en perfiles suaves). **El techo es CONDICIONAL a `γ`**: `f ≤ C√n`
+> fuerza `r ≤ 2^{−1+1/(2γ)}` — con `γ = 2/3` (Medido): `0.841`; con `γ = 1/2`: sin techo.
 
-⟹ **#82 se reduce a una única constante `r ∈ (0.5, 0.841]`.** Enunciado finitario, con
-umbral explícito y techo demostrado.
+⟹ **#82 se reduce a: el paso uniforme `r > ½` + #82 restringido a spread `≤ 1`.**
+Enunciado finitario con umbral incondicional; el techo `0.841` es condicional al `γ`
+Medido *(«techo demostrado» era etiqueta superior al estado — gate 20/08)*.
 
 ## 3. Lo que dicen nuestros datos, y la tensión que los delata
 
 - **Medido (certificado, 2026-08-06):** ventana 1 con target constante a retención
-  **0.546 (`G(36,½)`) y 0.568 (`G(44,¼)`)** — *dentro* de la ventana viable `(0.5, 0.707]`.
+  **0.546 (`G(36,½)`) y 0.568 (`G(44,¼)`)** — *dentro* de la ventana viable
+  (`(0.5, 0.841]` con el techo corregido — gate 20/08).
 - **Medido (certificado):** en spread 1 (aleatorios), `F ≈ 1.4·m^{2/3}`.
 
 ⚠ **Los dos juntos son imposibles como enunciados universales**: componer "spread 1 a
@@ -123,6 +138,7 @@ ventana 1 (¿existe un grafo donde ningún inducido de tamaño `0.51m` tenga spr
 
 - La escalera vuelve a estar **viva y bien planteada**, pero no por prescripción de grados
   sino por **contracción de spread con retención**.
-- El objetivo cuantitativo es único y acotado: `r ∈ (0.5, 0.707]`.
+- El objetivo cuantitativo: `r ∈ (0.5, 0.841]` (techo condicional a `γ = 2/3` Medido;
+  gate 20/08) — MÁS el endgame `γ > 0`, que es la segunda hipótesis, no un detalle.
 - Los dos experimentos de §4 deciden si nuestros datos favorables sobreviven al caso
   adversarial. Requieren cómputo (VM o local con paciencia); ninguna teoría nueva.

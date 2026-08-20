@@ -998,3 +998,25 @@ paper/arxiv/             ← paquete de envío + checklist
   ⚠ `hom` de `2com` sin certificar (VM caída) y el segundo momento sin deflactar **parece sano a
   `m ≤ 1024`** (`1,07`) porque `16c⁴m` recién domina a `m` grande — el contraejemplo se estableció
   por el AUTOVALOR, no por el segundo momento. Trampa del `m` chico, y van siete.
+- **★★★ LA DUALIDAD DE MOMENTOS: momento y nivel son la MISMA escalera (19/08)** —
+  `R1_dualidad_tensor_2026-08-19.md`. Tres lemas Probados, verificados con error **exactamente 0**
+  (int64): **Lema D (dualidad)** `Σ_{i⃗}T_j^p = Σ_{v⃗}T_p^j` (3 líneas; el caso (3,2) es la
+  identidad ya verificada, el (3,4) es nuevo: `ΣT₃⁴ = Σ T₄³`); **Lema C (coincidencias)**
+  `ΣT₃⁴ = (3m−2)m⁴ + (6m−8)(ΣT₃²−m⁴) + D` con `D = 24Σ_{|W|=4}(mf_W)³` CON SIGNO ⟹ todo lo que
+  no es `D` es maquinaria `j=2` (`|Σ'ρ³| ≤ Σ'ρ² ≤ σ_max²`) ⟹ **(M4-j3) ⟺ Σ_{|W|=4}f_W³ =
+  O(m²polylog), de UN SOLO LADO** (`ΣT₃⁴ ≥ 0` regala el otro); **Lema S (Schur nivel 2)**
+  `σ_max(H)² ≤ m·σ_max(M)²` — la `B_spec` de los productos de Hadamard de pares sale GRATIS de la
+  de filas (cociente medido `0,17–0,58`).
+  ★★ **DIENTES**: el 100,0 % de la inflación de los `j3_*` vive en `D` (matricial `2,97–3,02` =
+  `gnp`); la predicción prefijada de `explotado` (matricial `8,97`, gemelos = visibles a `j=2`)
+  acertó a tres cifras (`8,964`); `advb_p5000` da `D = 249` (el objeto más tensorial del repo);
+  `2com` es mayormente matricial (`4,0` vs `D = 1,1`) — comunidades = espectro, como debía.
+  ⚠⚠ **La versión con VALOR ABSOLUTO del blanco es FALSA hasta en `gnp`**: `Σ|f|³ = Θ(m^{5/2})`
+  (medido `0,066m^{5/2}` = exacto el gaussiano `E|N|³/24`); `gnp` cancela `1400×` con signo y los
+  adversariales NO cancelan (`0,91`) y SATURAN el blanco en `2,6m²` = la ley `64m^{j−2}/j!` de
+  `R1_j4_refuta` leída acá (`64/4! = 2,67`) ⟹ el abierto es de **anti-alineación** (masa `f>0` =
+  casi-dependencia F₂ de 4 filas del lado alineado), género (CASI-GEMELOS) pero en `j=4`.
+  ⚠ Y la dualidad ENTIERRA «subir el momento»: `M(j,p) = M(p,j)` ⟹ Markov con momentos más altos
+  recorre la jerarquía, no la esquiva — es la versión teorema del «cada nivel un factor `m` peor».
+  Las herramientas `j=2` en nivel 2 topan en `m^{1/2}–m` de pérdida (la MISMA pared de las cuatro
+  rutas de (P-2)). **(M4-j3) sigue Abierto** — aislado, reducido y con el peso correcto.

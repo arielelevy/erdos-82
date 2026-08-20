@@ -317,7 +317,12 @@ ya habían medido. **La pared de `C4` no está en el camino de (E).**
 **►► Lo accionable, y ahora es UNA sola cosa**: **(B) sobre hosts de la clase** — a `k=1`,
 *cuántos `w` tienen un patrón COMPLETO prescrito sobre un `(y−1)`-conjunto de spread `≤ 1`*, que
 es `(LOW-W)` con `j = k`. El Lema 2 (Turán) es el mismo `j` pero para un **grado**, no para un
-patrón: **ahí está el salto.** ⚠ Y (A) baja a escritura elemental (una cota binomial de ventana).
+patrón: **ahí está el salto.** ⚠⚠ **CORREGIDO 19/08**: (A) **NO** es escritura elemental — es
+anti-concentración CONJUNTA de `y` grados dependientes en host fijo, el género que
+`R1_LLT_no_transporta` cerró (palomar/Chebyshev/descenso fallan los tres) ⟹ **la ruta de
+switchings tiene DOS abiertos, no uno**. Medido: la heterogeneidad cuesta un corrimiento
+constante en el exponente (`+0,08–0,12` contra presupuesto `2,7–3,3`): pagable.
+`R1_A_no_es_elemental_2026-08-19.md`.
 
 **★★★ Y (P-2) NO SE PUEDE ACOTAR: ES UN LLT (17/08)** — `R1_p2_es_LLT_2026-08-17.md`. Con el
 radio arreglado, el blanco es `p_eq ≈ y^{−y/2}`, superpolinomialmente chico en `m` en toda la
@@ -413,12 +418,34 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
   mientras `2cliques`/`umbral` (excluidos por la hipótesis) dan `δ ≈ +1` ⟹ el observable tiene
   dientes. ⟹ **re-derivar la cadena de casi-gemelos con doble centrado** (es el «empalme con
   `(F-recentrado)` F.4», que deja de ser prolijidad).
+  ⚠⚠⚠ **SUPERADO POR LA TANDA DEL 19/08 — tres pasos, cada uno corrige al anterior:**
+  (1) el doble centrado **FALLA** contra estructura multiplicativa (cruce derivado y medido en
+  `m ≈ 4400`; el centrado correcto es el por PRODUCTO de (RAM)) — `R1_empalme_producto_2026-08-19.md`;
+  (2) reescrita en la convención de producto, el objeto **es la MODULARIDAD** y el empalme con
+  B.1/B.2 queda HECHO (identidad exacta a `2,4e−15`, 21/21) — `R1_casigem_producto_2026-08-19.md`;
+  (3) ⚠⚠ **`B_spec` global sobre esa matriz es FALSA dentro de la clase** (contraejemplo `2com`:
+  comunidades con densidades distintas, `λ = m/18`, C-Ramsey, CERO casi-gemelos) y la reparación
+  es **DEFLACIÓN** (= el Lema F.1 de (RAM)): quitar top-`r` autovectores mata la estructura y
+  RETIENE los gemelos (`explotado` conserva `ρ̃_max = 0,99`) — `R1_bspec_falsa_en_clase_2026-08-19.md`.
+  ⟹ **(P-3) cuantitativo ⟸ (B_spec-defl) + deslocalización del top-r + p₀** (dos hipótesis de
+  host donde había una; Medidas, no Probadas).
 - **★★★ LA FAMILIA ÚNICA, ESCRITA (17/08)**: `Σ_v (−1)^{⊕_{i∈W}A_{iv}} = m − 2·wt(⊕_{i∈W}r_i)`
   ⟹ todo lo abierto de R1 es la **distribución de pesos del código `F₂` de las filas**, con
   `j=1` = Lema 2 (PROBADO), `j=2` = (CASI-GEMELOS), `j≥3` = el hueco. **Lema (paridad inducida)**:
   `⊕r = 0 ⟹ G[W] par`; su `j=2` **es** el Lema 3 del repo. Y explica el hueco: a `j=2` hay
   relación de equivalencia (⟹ clase ⟹ independiente ⟹ `hom` acota), a `j≥3` **no** ⟹ el hueco es
   **cualitativo**. ⚠ El rango `F₂` es ruta vacía. ⟹ `documentos/R1_familia_unica_2026-08-17.md`
+- **★★★ EL HUECO `j≥3` ES UN TENSOR, Y LA DUALIDAD LO AÍSLA (19/08)**: `j=3` pide el 4º momento
+  del 3-tensor `T₃` (`R1_tensor_j3_2026-08-19.md`: los adversariales `j3_*` tienen 2º momento
+  EXACTAMENTE genérico y 4º inflado `21×` ⟹ invisibles a `B_spec`). Y la tanda de la dualidad
+  (`R1_dualidad_tensor_2026-08-19.md`, tres lemas Probados con error 0): `Σ T_j^p = Σ T_p^j`
+  (momento ⇄ nivel: la MISMA escalera ⟹ «subir el momento» enterrado), la descomposición
+  `ΣT₃⁴ = matricial(j=2, ⟸ σ_max) + D` con `D = 24Σ_{|W|=4}(mf_W)³`, y Schur nivel 2
+  (`σ_max(pares)² ≤ m·σ_max(filas)²`, gratis). El 100 % de la inflación adversarial vive en `D`.
+  ⟹ **(M4-j3) ⟺ `Σ_{|W|=4} f_W³ = O(m²polylog)`, con signo y de UN SOLO LADO** — los
+  adversariales lo saturan en `2,6m²` sin romperlo; la versión con valor absoluto es FALSA hasta
+  en `gnp` (`Θ(m^{5/2})`). El abierto queda como **anti-alineación F₂ a `j=4`** (género
+  (CASI-GEMELOS), un nivel más arriba). **Sigue Abierto.**
 - **★★ C4 EN LA BANDA, medido (17/08)**: `k=3` da **100 % (8/8)** a `m=256, y=17`, con mediana
   **7 pasos** contra 6 a `m=40` ⟹ **el descenso sobrevive a la banda y los pasos NO crecen**; lo
   que crece con `m` es el **`k` necesario** (`k=2`: 77 % → 75 % → 33 % a `m=40/256/512`, con el

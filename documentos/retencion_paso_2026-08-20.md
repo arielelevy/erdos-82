@@ -80,13 +80,17 @@ retención adv.  0,700   0,708   0,750   0,750   0,750      (32/36: corridos hoy
   del 50 % sobre el umbral**. **(R-3)** ✓ la serie es estable/creciente, asentada justo
   encima de `2^{−1/2} = 0,7071` — la triple coincidencia (graphon, core, medición) se
   consolida con dos puntos más.
-- ⚠ **Salvedades**: (i) `m = 36` seguía encontrando mínimas al paso 228 de 250 ⟹ el valor
-  es cota NO convergida del adversario (podría bajar algo; para matar la ruta tendría que
-  caer a `0,5`, a `2,7×` de distancia de lo observado); (ii) el recocido no tiene control
-  de poder formal (regla del repo) — sí muestra poder empírico (bajó `0,906 → 0,750` y
-  `0,917 → 0,750` establemente); (iii) `m ≤ 36` es chico: la lección «`Θ(log m)` y `m^ε`
-  indistinguibles a `m ≤ 40`» aplica — esto NO prueba la asintótica, mide que el adversario
-  chico no encuentra el contraejemplo.
+- ⚠ **Salvedades**: (i) ~~`m = 36` no convergido~~ **RESUELTO el mismo día**: el resume
+  (`adversarial_halving_resume.py`, 400 pasos más a temperatura baja desde el mejor grafo)
+  no encontró NINGUNA mejora — **`0,7500` es estable a 650 pasos totales** ✓; (ii) el
+  recocido no tiene control de poder formal (regla del repo) — sí muestra poder empírico
+  (bajó `0,906 → 0,750` y `0,917 → 0,750` establemente); (iii) `m ≤ 36` es chico: la
+  lección «`Θ(log m)` y `m^ε` indistinguibles a `m ≤ 40`» aplica — esto NO prueba la
+  asintótica, mide que el adversario chico no encuentra el contraejemplo.
+- ★ **Y el `0,75` dejó de ser un número misterioso el mismo día**: es la aritmética exacta
+  del mecanismo de BORRADO DIRIGIDO sobre el host de dos átomos
+  (`seleccion_cuadratica_2026-08-20.md` §2) — el recocido encontró el extremal de ese
+  mecanismo. Las dos constantes medidas (`2^{−1/2}` y `0,75`) quedan **derivadas**.
 
 **Siguiente instrumento si se persigue**: el steering de bloques adaptado a SELECCIÓN
 (elegir qué borrar, no qué construir) — mismo género, código pariente del pipeline.

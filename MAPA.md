@@ -520,11 +520,21 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
   (retención adversarial a más `m`; `F` adversarial sobre spread 1 a más `m`).
   ★★ **EL PRIMERO SE CORRIÓ EL 20/08 Y SOBREVIVE** (`retencion_paso_2026-08-20.md`): retención
   adversarial `0,750` a `m = 32` Y `m = 36` (serie completa `0,70/0,71/0,75/0,75/0,75`,
-  asentada sobre `2^{−1/2}`), margen `50 %` sobre el umbral — con salvedades declaradas
-  (no convergido a 36, sin control de poder formal, `m` chico). Y la misma nota entierra con
-  medición las rutas LINEALES para probar el paso (random da `p = 1` exacto; Spencer mejora
-  el término equivocado; el tilt lineal se cancela — assortatividad `≈ 0` en `gnp` Y `aks`)
-  ⟹ **el contenido del paso es SELECCIÓN CUADRÁTICA** — la familia del steering/(A)/(B).
+  asentada sobre `2^{−1/2}`), margen `50 %` sobre el umbral; el `m=36` **convergido** por
+  resume (650 pasos, cero mejoras en los últimos 400). Salvedades: sin control de poder
+  formal, `m` chico. Y la misma nota entierra con medición las rutas LINEALES para probar
+  el paso (random da `p = 1` exacto; Spencer mejora el término equivocado; el tilt lineal
+  se cancela — assortatividad `≈ 0` en `gnp` Y `aks`) ⟹ **el contenido del paso es
+  SELECCIÓN CUADRÁTICA** — la familia del steering/(A)/(B).
+  ★★★ **Y LOS DOS MECANISMOS ESTÁN MEDIDOS, con las dos constantes DERIVADAS (20/08)** —
+  `seleccion_cuadratica_2026-08-20.md`: **BANDA** (suaves): `θ ≈ β²`, pendiente 2 medida
+  (`0,484/0,495/0,496` en `aks`/`dm12`/`gnp` a `β = 0,71`, control aleatorio `0,70–0,77`),
+  y `2^{−1/2}` = cuarta derivación; **BORRADO DIRIGIDO** (atómicos): halvea el gap de
+  medias exacto con retención `¾` ⟹ **el piso `0,75` del recocido es la aritmética de este
+  mecanismo**. La fluctuación queda para discrepancia vectorial (Banaszczyk sobre el `X` de
+  `B_spec-defl`). Fase 1 ensamblada (Esquema, `p ≈ 2–2,4` para `s ≥ √m·polylog`); Fase 2 =
+  endgame `1,4·m^{2/3}` medido robusto. Abiertos: atómico general (⟸ ventana de densidad),
+  Banaszczyk con masa fija, `B_spec-defl`.
 
 ## 4. Cerrado — NO REABRIR (línea y dónde está su prueba)
 

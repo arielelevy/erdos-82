@@ -1088,9 +1088,25 @@ paper/arxiv/             ← paquete de envío + checklist
   ★★ **Su primer experimento decisivo SE CORRIÓ el 20/08 y SOBREVIVE**
   (`retencion_paso_2026-08-20.md`): retención adversarial `0,750` a `m = 32` y `36` —
   serie `0,70/0,71/0,75/0,75/0,75`, asentada sobre `2^{−1/2}`, margen `50 %` sobre el
-  umbral (salvedades: no convergido a 36, sin control de poder formal, `m` chico). Y la
-  nota entierra con medición las rutas LINEALES del paso `(ρ,θ)` (random da `p = 1`
-  exacto; el tilt lineal se CANCELA: assortatividad `≈ 0` en `gnp` Y `aks`) ⟹ **el
-  contenido del paso es SELECCIÓN CUADRÁTICA** — la familia del steering/(A)/(B); la
-  retención re-expresa la dificultad de R1 en la coordenada del spread, con blanco más
-  débil y margen adversarial medido. Falta: `F` adversarial sobre spread 1 a más `m`.
+  umbral. El `0,750` de `m=36` quedó **CONVERGIDO** (resume: 400 pasos más desde el mejor
+  grafo, cero mejoras, 650 pasos totales). Salvedades: sin control de poder formal, `m`
+  chico (no prueba asintótica). Y la nota entierra con medición las rutas LINEALES del
+  paso `(ρ,θ)` (random da `p = 1` exacto; el tilt lineal se CANCELA: assortatividad `≈ 0`
+  en `gnp` Y `aks`) ⟹ **el contenido del paso es SELECCIÓN CUADRÁTICA**.
+  Falta: `F` adversarial sobre spread 1 a más `m`.
+- **★★★ LOS DOS MECANISMOS DE LA SELECCIÓN CUADRÁTICA, MEDIDOS — y las dos constantes
+  DERIVADAS (20/08)** — `seleccion_cuadratica_2026-08-20.md`. **(1) BANDA** (perfiles
+  suaves): `S` = banda central por rango de grado, retención `β` ⟹ `θ ≈ β²` —
+  **pendiente 2, medida**: a `β = 0,71`, `θ = 0,484/0,495/0,496` en `aks`/`dm12`(¡la
+  escalera enemiga!)/`gnp`, contra `0,70–0,77` del control aleatorio (pendiente 1). Y
+  `θ = ½ ⟺ β = 2^{−1/2}`: **la CUARTA derivación de la constante**. **(2) BORRADO
+  DIRIGIDO** (atómicos): borrar `m/4` de adentro del bloque denso de `2com` halvea el gap
+  de medias EXACTO (`128 → 65` medido) con retención `¾` ⟹ **el piso adversarial `0,75`
+  es la aritmética de este mecanismo** — el recocido encontró su extremal. La fluctuación
+  no se borra sola (spread total `0,63`): ese es el paso de DISCREPANCIA VECTORIAL
+  (Banaszczyk sobre el residuo `X` de `B_spec-defl`, filas `‖X_u‖ ≤ σ_max`).
+  ⟹ **Fase 1 ensamblada (Esquema)**: WLOG C-Ramsey ⟹ rank-bajo + espectral ⟹ dicotomía
+  suave/atómico ⟹ paso `(ρ,θ)` con `p ≈ 2–2,4` para `s ≥ √m·polylog`; la Fase 2 es el
+  endgame `1,4·m^{2/3}` ya medido robusto. Abiertos: atómico general (⟸ ventana de
+  densidad de la clase — la MISMA pieza de siempre), Banaszczyk formal con masa fija,
+  y `B_spec-defl` (Medida). `codigo/seleccion_cuadratica.py`.

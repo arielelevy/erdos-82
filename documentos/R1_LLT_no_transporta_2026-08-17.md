@@ -9,6 +9,17 @@
 >
 > Etiquetas: **Verificado (literatura) / Derivado / Abierto**.
 
+> ⚠⚠ **CORREGIDO EN ALCANCE el 20/08 — `KSSS_transporta_2026-08-20.md`.** El chequeo de esta
+> nota cubrió MW90/LW/Hyp4.1/Sah–Sawhney (aleatoriedad en ARISTAS) y lo que dice de ellos
+> sigue en pie. Pero **KSSS (arXiv:2208.02874, la prueba de Erdős–McKay) no estaba en la
+> lista y SÍ transporta el espacio**: grafo C-Ramsey FIJO + subconjunto de vértices
+> aleatorio, con **cota inferior puntual** `Pr[e(G[U]) = x] ≥ κn^{−3/2}` en el bulk (Thm 1.2)
+> — el teorema local de un lado existe PROBADO para el ESCALAR `e(G[U])` a escala `Θ(n)`.
+> Los gaps que quedan para R1: dimensión (escalar → vector de grados) y escala
+> (`Θ(n) → ω(log n)`). Y sus herramientas son la arquitectura de R1 (buckets = clases de
+> patrón, rango robusto = B_spec-defl, CW-rango≤2 = Lemas 9/10, **switchings promediados
+> por momentos = R1_switch_matriz**).
+
 ---
 
 ## 1. El enunciado que hace falta ya está escrito — en el paper de este repo

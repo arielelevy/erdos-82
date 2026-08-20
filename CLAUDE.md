@@ -1140,3 +1140,26 @@ paper/arxiv/             ← paquete de envío + checklist
   exógena y compartida como `δ*` lo era para (RAM); cualquier mejora biased-Ramsey
   transfiere directo a los tres consumidores. Segunda lección «es escritura»-es-una-
   afirmación en dos días (la primera: `R1_A_no_es_elemental`).
+- **★★ EL PASO SUAVE, CON TEOREMA (20/08)** — `paso_suave_teorema_2026-08-20.md`. **Lema SEL**
+  (selección balanceada con masa fija): columnas de `X` con `‖·‖₂ ≤ σ_max` + Banaszczyk 1998 +
+  LSV (`lindisc ≤ 2·herdisc`) + corrección de masa con entradas acotadas ⟹ existe `S ⊆ B` con
+  masa `ρ|B| ± O(σ√log m)` y TODAS las fluctuaciones `|Σ_{v∈S}X_uv − ρΣ_B| ≤ O(σ√log m)` —
+  Probado módulo dos clásicos citados. **Teorema (paso suave, caso aditivo)**: `A = M_ad + X`,
+  perfil `β`-suave, `σ_max(X) ≤ σ` ⟹ paso `(ρβ, ρβ²(1+o(1)))` para `s ≫ σ√log m`: **pendiente
+  → 2, Probado condicional a `B_spec-defl`** — cubre la familia extremal AKS/DM. Rank-r general:
+  Reducción (banda por celda). Medido: el proxy greedy del balanceo sube la pendiente efectiva
+  `2,12 → 2,46` en `aks` (θ `0,484 → 0,334` a retención 0,64).
+- **★★★ KSSS TRANSPORTA — corrección de alcance de `R1_LLT_no_transporta` (20/08)** —
+  `KSSS_transporta_2026-08-20.md`. El paper de Erdős–McKay (Kwan–Sah–Sauermann–Sawhney,
+  arXiv:2208.02874) **no estaba en el chequeo del 17/08 y trabaja en EL espacio de R1**:
+  grafo C-Ramsey FIJO, subconjunto de vértices aleatorio. **Thm 1.2: cota inferior PUNTUAL**
+  `Pr[e(G[U])=x] ≥ κn^{−3/2}` en el bulk — el teorema local de un lado EXISTE probado para el
+  escalar a escala `Θ(n)`. **Seis correspondencias estructurales** con lo que R1 construyó
+  independiente: buckets de grados = clases de patrón · rango robusto de Ramsey (su Lemma
+  10.1) = `B_spec-defl` · CW cuadrático con excepción rango ≤ 2 (Thm 1.6) = la degeneración
+  de los Lemas 9/10 (¡rank 2 ⟺ 2cliques/bipartito!) · **switchings promediados por momentos
+  (§1.2.4) = `R1_switch_matriz`** · two-scale/spike = mod 4 · su contraejemplo tamaño-fijo
+  `G(n,¼)⊔G(n,¾)` = `2com`. ⟹ la arquitectura de R1 tiene template PROBADO en el escalar.
+  Gaps: dimensión (escalar → vector) y escala (`Θ(n) → ω(log n)`). **Accionable #1: leer su
+  §10 (rango robusto con partición) contra `B_spec-defl` — puede subirla de Medida a Probada.**
+  Y citar KSSS en toda salida escrita de la línea.

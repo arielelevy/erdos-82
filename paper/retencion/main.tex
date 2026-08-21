@@ -10,6 +10,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1.1in]{geometry}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -510,13 +511,42 @@ best adversarial retention & $0.700$ & $0.708$ & $0.714$ & $0.750$ & $0.750$\\
 \end{center}
 
 Every value is a certified witness, i.e.\ an \emph{upper bound} on the adversarial
-minimum; no lower bound on the true constant $r^*$ is claimed. The series stays far
+minimum; no lower bound on the true constant $r^*$ is claimed. See
+Figure~\ref{fig:retention}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{fig_retention}
+\caption{Certified adversarial one-halving retention at orders $20 \le m \le 36$
+(three seeds per order; grey points are individual seeds, squares the minima). All
+values are upper bounds on the adversarial minimum. Reference lines: the threshold
+$\tfrac12$ of Problem~\ref{prob:P}, the two mechanism constants $2^{-1/2}$ and
+$\tfrac34$, and the conditional ceiling $2^{-1/4}$ of Theorem~\ref{thm:ceiling}
+(for $\gamma = \tfrac23$).}
+\label{fig:retention}
+\end{figure} The series stays far
 above the threshold $\tfrac12$ of Problem~\ref{prob:P} and within the conditional
 ceiling of Theorem~\ref{thm:ceiling}. Two constants compete as its apparent limit:
 $2^{-1/2} \approx 0.707$ (the band mechanism at $\theta = \tfrac12$, also the graphon
 and core-peeling value) and $\tfrac34$ (the exact arithmetic of the atomic deletion
 mechanism); the minimum $0.714$ at $m=28$ leans toward the former at small orders.
 Which constant is the true $r^*$ is open.
+
+The slope-$2$ separation between the type-band mechanism and random selection is
+directly visible in measurement: at $m = 1024$ and $\beta = 0.71$, the band achieves
+$\theta = 0.484$ (AKS kernel) and $0.495$ (a $12$-type ladder) against $0.704$ and
+$0.725$ for random subsets of the same size --- i.e.\ $\theta \approx \beta^2$ versus
+$\theta \approx \beta$ (Figure~\ref{fig:band}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.45\textwidth]{fig_band}
+\caption{Measured contraction $\theta$ of the type band (Theorem~\ref{thm:band})
+versus uniformly random selection of the same mass $\beta = 0.71$, on two genuinely
+heterogeneous hosts at $m = 1024$. The band lands at $\beta^2$ (slope $2$), random
+selection at $\beta$ (slope $1$).}
+\label{fig:band}
+\end{figure}
 
 \emph{Declared limitations.} Orders $m \le 36$ cannot separate asymptotics; annealing
 is a lower-bound-type search and its failure to descend is not a proof of absence;

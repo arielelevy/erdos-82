@@ -113,6 +113,11 @@ libre del cap y con precedente acá (Lemas 9/10). ⚠ Y el barrido de R2–R6 de
   que el objeto medido sea el objeto del enunciado (falló cuatro veces).
 - ⚠ **Trampa del `m` chico: SIETE veces.** Antes de concluir de una curva plana, derivar
   dónde estaría el cruce y medir ahí.
+- ⚠⚠ **SIMPSON: antes de correlacionar dos cantidades que ambas crecen con el tamaño,
+  ESTRATIFICAR por tamaño.** En la grilla certificada de R5, `rho(F, spread)` pooled da
+  **`+0,278`** y estratificado por `m` da **`−0,625` (6/6)** — signo opuesto, porque `m` sube
+  `F` y sube el spread. Género nuevo: un confusor que corre en la misma dirección que las dos
+  variables. `documentos/R5_frontera_2026-08-22.md` §2.
 - **Una corrección no está hecha hasta que llega a los documentos que se leen PRIMERO**
   (`CLAUDE.md`, `MAPA.md`, el plan) — y se cierra con un `grep` de la afirmación vieja.
 

@@ -133,8 +133,13 @@ del paper A/B        el paso suave no-graphon (Esquema: dos términos Theta(sigm
   libre del cap, y produce teorema aunque #82 no cierre.
 - ⚠⚠ **Y el barrido de las rutas R2–R6 del brainstorm dejó TRES huecos** (22/08,
   `PLAN_unificado_2026-08-22.md` §3bis) — se repite el patrón del 20/08:
-  **R5** (la frontera `h*(m)`) sigue textualmente *«datos ya disponibles, sin leer»*, y es lo
-  más barato del tablero con destino directo al manuscrito · **R2** (`F`
+  ✅ **R5 LEÍDA (22/08)** — `documentos/R5_frontera_2026-08-22.md`. Tres resultados: la
+  pregunta original (`h*(m)`) es **ILEGIBLE** a `m ≤ 48` (las tres escalas dentro de `1,3×`)
+  y pide `m ≳ 100` certificado = VM; la ley que el paper necesita **SÍ está y ahora tiene
+  número** (`rho(F,spread) < 0` en 6/6 órdenes, media `−0,625`, `p = 0,016`, pendiente
+  `−0,241` vértices de `F` por unidad de spread) y **entró al manuscrito** (§5.2 nuevo);
+  y ⚠ el spread **empata con `h`** (3/6, `|rho|` 0,625 vs 0,606) ⟹ la coordenada la sostiene
+  el argumento estructural, no esta grilla · **R2** (`F`
   super-multiplicativa) tiene el test decisivo **sin correr**: lo medido es en hosts sanos y
   el propio índice lo marca circular; falta en los minimizadores certificados. ⚠ Y es el
   MISMO esquema de composición del Teorema 2.2 del paper A pero en la coordenada `F`, que el

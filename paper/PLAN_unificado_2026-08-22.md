@@ -187,9 +187,14 @@ el paso suave no-graphon   Esquema (dos términos Θ(σ√m) sin acotar)
 ## 5. Orden de trabajo
 
 ```
-0. ★ R5: leer la grilla (m,h) certificada 108/108 como FRONTERA h*(m). Cuesta leer un JSON
-   que ya está commiteado, y produce F >= φ(spread) -- que es la coordenada del paper.
-   Es lo más barato del tablero con destino directo al manuscrito.        LOCAL
+0. ✅ R5 HECHA (22/08, documentos/R5_frontera_2026-08-22.md). La frontera h*(m) es ILEGIBLE
+   a m <= 48 (pide m >~ 100 certificado = VM, ítem 5). Lo que salió y ENTRÓ al manuscrito
+   (§5.2): la ley F vs spread a m fijo, 6/6 órdenes, rho medio −0,625, p = 0,016, pendiente
+   −0,241 vértices de F por unidad de spread. ⚠ Y una salvedad que hay que respetar en la
+   intro: el spread EMPATA con h en esta grilla (3/6) ⟹ la elección de coordenada la
+   sostiene el argumento estructural (h no existe para un grafo general), NO los
+   experimentos. ⚠⚠ Trampa nueva declarada: el pooled da rho = +0,278, signo OPUESTO
+   (Simpson vía m).
 1. ★ REESCRIBIR la parte matricial de §6: la cadena |Σ'ρ³| <= Σ'ρ² <= σ_max² usa la matriz
    ±1 CRUDA, y el gate la tumbó. ★ Matiz a favor que nadie evaluó: retirado el contraejemplo
    a B_spec global (gate §1a), la cadena podría cerrarse con B_spec CRUDA. LOCAL, es álgebra.

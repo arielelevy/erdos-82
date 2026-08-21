@@ -122,8 +122,13 @@ Es la **tercera vez** que el mismo umbral aparece, y siempre por densidad:
 ```
 §6 (matricial)     matricial = O(m⁵)          ⟺  |1−2q| = O(m^{−1/6})
 §6 (el blanco)     Σf³ = O(m²polylog)         ⟺  |1−2q| = O(m^{−1/4})
-§7 (la clase)      lo que C-Ramsey ENTREGA:      |1−2q| ≤ 2^{1−2/C} − 1  = CONSTANTE
+§7 (la clase)      lo que C-Ramsey ADMITE:       |1−2q| hasta 2^{1−2/C} − 1 = CONSTANTE
 ```
+
+⚠ **«ADMITE», no «entrega» (corregido 22/08).** El enunciado de §7 es de **achievability**
+(existe un `C`-Ramsey que llega a esa constante), y es justo la dirección que hace falta acá:
+para mostrar que §6 no se puede aplicar en la clase hay que **exhibir** un miembro con la
+densidad lejos de `½`. `documentos/R1_cap_worstcase_2026-08-22.md` §6.
 
 ⟹ los dos primeros piden que la densidad se clave a `o(1)` de `½`; el tercero sólo ofrece una
 constante, que **crece** con `C`. **La brecha no es un detalle de constantes: es un exponente

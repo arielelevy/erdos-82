@@ -102,8 +102,11 @@ def main():
     # ¿kappa_max == semiancho del cap?  (la ley que la tabla de la nota insinuaba)
     prueba = [(C, s, k) for C, s, k in filas if s > 1e-9]
     err = max(abs(k - s) / s for _, s, k in prueba)
-    print(f"[L1] kappa_max == semiancho (2^-2/C - 1/2)?  error relativo max = {100*err:.2f}%"
-          f"  -> {'IDENTIDAD (en esta grilla)' if err < 0.02 else 'NO es identidad'}")
+    # ⚠ 22/08: el grid maximiza kappa sobre la region ADMISIBLE POR ACHIEVABILITY, asi que su
+    #    maximo es una COTA INFERIOR de kappa_max, no una identidad. El «<=» pediria la
+    #    direccion de restriccion (Erdos-Szemeredi). Ver R1_cap_worstcase_2026-08-22.md.
+    print(f"[L1] kappa_max >= semiancho (2^-2/C - 1/2)?  error relativo max = {100*err:.2f}%"
+          f"  -> {'ALCANZADO (en esta grilla)' if err < 0.02 else 'NO se alcanza'}")
 
     # [L2] y la identidad tiene PRUEBA de dos lineas -- la esquina que el grid siempre elige.
     #      beta = 1/2, p1 = p2 = lo =: p,  pc = hi =: q.  Entonces

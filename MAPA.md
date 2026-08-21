@@ -94,14 +94,22 @@ pasos/arista a `m ≥ 32` (VM).
    hueco `w≥3` es EL frente» RETIRADO: el frente es el balance.
    `KSSS_s41_richness_2026-08-21.md`.
 3. ✅ **El WLOG C-Ramsey: el cap en `C` está RESUELTO (21/08), y es un resultado.**
-   No hay que extrapolar la tabla `κ_max = 0/0,074/0,130`: **es identidad exacta**
-   `κ_max(C) = 2^{−2/C} − ½` (prueba de dos líneas + grid exhaustivo a error 0,00 %) ⟹
+   No hay que extrapolar la tabla `κ_max = 0/0,074/0,130`: hay **forma cerrada**
+   `κ_max(C) ≥ 2^{−2/C} − ½` (rincón anti-comunidad + grid exhaustivo a error 0,00 %) ⟹
    el mecanismo de deslocalización se **vacía en `C₀ = −2ln2/ln(κ*+½) = 4,546`**, y #82
    pide `C → ∞`. ⚠ Toca **una** rama de las ocho de R1 (la D), re-encuadra dos (E, F) y
    **no toca las otras cinco** — la recomendada por `R1_RAMAS` (B, estabilidad a `j=3`) es
    libre del cap. `documentos/R1_cap_en_C_2026-08-21.md`.
    ⚠ Y corrige código: `R1_deloc.py` usa el cap **débil** `2^{−1/C}` (que su propia nota
    declara equivocado) y el umbral `0,1768` (`η̃=0,5`) donde la nota usa `0,2372`.
+   ⚠⚠ **Corrección de DIRECCIÓN, 22/08** (`R1_cap_worstcase_2026-08-22.md`): el enunciado es de
+   **achievability** («existe un `C`-Ramsey que llega al borde»), no de **restricción** («todo
+   `C`-Ramsey está dentro»); la brecha entre las dos crece como `log C` (razón `2,13 → 8,15`).
+   §7 usa sólo la achievability ⟹ **intacta**, y el worst-case (Erdős–Szemerédi) **sale del
+   camino crítico**. ★ Y el rincón quedó **certificado a `m` finito**: CP-SAT **UNSAT en las
+   dos direcciones** a `m = 128, 256`, con `κ₁` medido `> κ*` — 6/6 filas; los testigos con
+   margen real son `C = 6` y `8` (23 % y 44 %). ⟹ abierto nuevo: **tierra de nadie
+   `2 < C < 4,55`**, donde el mecanismo no está ni probado muerto ni probado vivo.
 
 ## 5. Enterrado con certificado — NO REABRIR
 

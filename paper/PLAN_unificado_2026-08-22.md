@@ -41,9 +41,14 @@
             matricial/m⁵ = 3 + 18mu + 6m·mu³,  mu = (1-2q)²
             ⟹ es O(m⁵) SI Y SOLO SI |1-2q| = O(m^{-1/6}).  El baseline 3 que la nota
             reportaba como número empírico queda DERIVADO.                [NUEVO 22/08]
-      (b) EL PINNING DE DENSIDAD de la hipótesis Ramsey: la ventana es
-          |1-2q| <= 2^{1-2/C} - 1, una CONSTANTE que CRECE con C; y kappa_max(C) =
-          2^{-2/C} - 1/2 EXACTO ⟹ la deslocalización se vacía en C₀ = 4,546. [NUEVO 21/08]
+      (b) EL PINNING DE DENSIDAD de la hipótesis Ramsey: la clase ADMITE |1-2q| hasta
+          2^{1-2/C} - 1, una CONSTANTE que CRECE con C; y kappa_max(C) >= 2^{-2/C} - 1/2
+          ⟹ la deslocalización se vacía en C₀ = 4,546. [NUEVO 21/08]
+          ★ y CERTIFICADO a m finito (22/08): el rincón anti-comunidad tiene hom <= C log2 m
+            por CP-SAT UNSAT en las DOS direcciones a m = 128 y 256, con kappa_1 medido por
+            encima del umbral de escape -- 6/6 filas. R1_cap_worstcase_2026-08-22.md
+          ⚠ el enunciado es de ACHIEVABILITY («existe»), no de restricción («todo»): la
+            dirección de restricción pide Erdős-Szemerédi y NO hace falta acá.
       ★★ (a) y (b) SE ENCUENTRAN: (a) pide |1-2q| = O(m^{-1/6}) -> 0 y (b) sólo ofrece una
       constante ⟹ igualando, la cadena matricial entrega O(m⁵) SOLO en C ↓ 2, el mismo punto
       donde la ventana de (b) colapsa al punto 1/2. Y #82 pide C → infinito.
@@ -87,11 +92,13 @@ ahora hay **un** enunciado con un umbral, y #82 vive del otro lado.
                          O(m² polylog) de un lado · EL HECHO MEDIDO: el 2º momento es
                          ciego a los adversariales de j=3 (100,0 % de la inflación en D)
                          [PROBADO (Lemas D, C, S; error 0 en int64) + MEDIDO — de B]
-§7  ★ La MISMA, vía C    el pinning de densidad: κ_max(C) = 2^{-2/C} - 1/2 EXACTO
-    (el pinning)         (prueba de 2 líneas + grid exhaustivo a error 0,00 %)
+§7  ★ La MISMA, vía C    el pinning de densidad: κ_max(C) >= 2^{-2/C} - 1/2, alcanzado en el
+    (el pinning)         rincón anti-comunidad (primer momento, 3 líneas + grid exhaustivo)
                          ⟹ C₀ = -2ln2/ln(κ*+1/2) = 4,546, y #82 pide C → ∞
+                         + el CERTIFICADO a m finito (CP-SAT UNSAT en las dos direcciones,
+                           m = 128 y 256, kappa_1 > kappa*, 6/6)
                          + el CLASIFICADOR: qué ramas de R1 toca y qué ramas no
-                         [PROBADO — NUEVO, 21/08]
+                         [PROBADO — NUEVO, 21/08; enunciado corregido a achievability 22/08]
 §8  Deslocalización      Lemas E1/E2 (gratis / sin hipótesis a λ <= m^{3/4})
                          [PROBADO — de B]
 §9  Mapa negativo        los entierros con certificado que el gate B no tumbó (B13) +
@@ -102,6 +109,9 @@ ahora hay **un** enunciado con un umbral, y #82 vive del otro lado.
                          (el análogo VECTORIAL de su control puntual)
 §12 Open problems        (P) · (Q) · los dos lemas ventana · el balance de clases ·
                          ★ y la ruta viva: estabilidad a j=3 (rama B), libre del cap
+                         ★ NUEVO: la ventana de densidad WORST-CASE de la clase C-Ramsey
+                           (la tierra de nadie 2 < C < 4,55; pide sacarle el log(1/q) a
+                           Erdős-Szemerédi) · y (RANK-R)
 ```
 
 ## 3. ⚠⚠ Las ocho ramas de R1 se CONSERVAN — ninguna se descarta
@@ -221,10 +231,21 @@ el paso suave no-graphon   Esquema (dos términos Θ(σ√m) sin acotar)
    blanco es estrictamente mas fuerte y la ventana entre los dos (que se ENSANCHA con m) es
    el contraejemplo del gate, ahora con formula en vez de con un host. Tercera aparicion del
    mismo umbral por densidad => refuerza que §6 y §7 son UNA obstruccion.
-3. ★ el enunciado worst-case del cap de §7: hoy el cap p <= 2^{-2/C} es para bloques
-   ALEATORIOS (primer momento). El worst-case es Erdős-Szemerédi cuantitativa / biased-
-   Ramsey. ⚠ Sólo puede ENSANCHAR la ventana ⟹ empeorar el C₀ ⟹ la conclusión de §7 es
-   robusta, pero el enunciado hay que escribirlo con el cuantificador correcto.  LOCAL
+3. ✅ HECHO (22/08, documentos/R1_cap_worstcase_2026-08-22.md), y el resultado NO fue el
+   esperado: no hacía falta el worst-case, hacía falta INVERTIR la dirección. «La ventana de
+   densidad» son DOS enunciados —achievability (existe un C-Ramsey que llega al borde) y
+   restricción (todo C-Ramsey está dentro)— y la brecha entre ellos CRECE como log C (razón
+   q_IN/q_ES de 2,13 a 8,15). El repo escribió la restricción y probó la achievability.
+   ★ §7 y la unión §6+§7 usan SOLO la achievability ⟹ intactas, y el residuo worst-case SALE
+   del camino crítico (el paper ya no depende de ES cuantitativa ni de biased-Ramsey).
+   ★★ Y §7 deja de ser asintótica: el rincón está CERTIFICADO a m = 128 y 256 (CP-SAT UNSAT
+   en las dos direcciones) con kappa_1 medido por encima de kappa* -- 6/6. Los testigos con
+   margen real son C = 6 y C = 8 (23 % y 44 %); a C = 4,546 el margen es 1,7 %, dentro de la
+   fluctuación de tamaño finito.
+   ⟹ a §12 entra un abierto NUEVO con número: la TIERRA DE NADIE 2 < C < 4,55, donde el
+   mecanismo no está ni probado muerto ni probado vivo, y cerrarla pide sacarle el log(1/q)
+   a Erdős-Szemerédi. Y a corregir: 3 enunciados del corpus (los 4 restantes, intactos, son
+   todos los que el paper usa como conclusión).
 4. ★ rama B: ARRANCADA (22/08, documentos/R1_ramaB_rango_2026-08-22.md). El hueco j>=3 es
    el RANGO F2: conteo = C(m,j)/2^r, el adversario colapsa r a ~2log2m - 6, y con ese unico
    parametro se derivan seis mediciones que estaban separadas (0,6-3,5 %). La rama B pasa a

@@ -69,11 +69,20 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
    llega ahí (`ρ^{w−2} ≥ m/n` compra `w` contra tamaño).
    `documentos/KSSS_s41_richness_2026-08-21.md`.
 3. ✅ **El cap en `C` del WLOG C-Ramsey: RESUELTO (21/08), y es un RESULTADO del paper.**
-   `κ_max(C) = 2^{−2/C} − ½` es **identidad exacta** (2 líneas + grid exhaustivo a error
-   0,00 %) ⟹ la deslocalización se **vacía en `C₀ = 4,546`** y #82 pide `C → ∞`. Toca **una**
-   de las ocho ramas de R1 (la D), re-encuadra dos (E, F), **no toca cinco**.
+   `κ_max(C) ≥ 2^{−2/C} − ½` (rincón anti-comunidad, 3 líneas + grid exhaustivo) ⟹ la
+   deslocalización se **vacía en `C₀ = 4,546`** y #82 pide `C → ∞`. Toca **una** de las ocho
+   ramas de R1 (la D), re-encuadra dos (E, F), **no toca cinco**.
    `documentos/R1_cap_en_C_2026-08-21.md`. ⚠ Corrige código: `R1_deloc.py` usa el cap débil
    `2^{−1/C}` y el umbral `0,1768` (`η̃=0,5`) donde la nota usa `0,2372`.
+   ⚠⚠ **Enunciado CORREGIDO 22/08: era `=` y es `≥`.** «La ventana de densidad» son DOS
+   enunciados —**achievability** (existe un `C`-Ramsey que llega al borde `h(C)`) y
+   **restricción** (todo `C`-Ramsey está dentro)— y la brecha entre ellos **crece como
+   `log C`**. El repo escribía la restricción y probaba la achievability. ★ §7 y la unión
+   §6+§7 usan **sólo** la achievability ⟹ intactas, y el residuo worst-case (ES cuantitativa)
+   **sale del camino crítico**. ★★ Y §7 deja de ser asintótica: el rincón está **certificado a
+   `m = 128` y `256`** (CP-SAT **UNSAT en las dos direcciones**) con `κ₁ > κ*`, 6/6 filas.
+   ⟹ abierto nuevo con número: la **tierra de nadie `2 < C < 4,55`**.
+   `documentos/R1_cap_worstcase_2026-08-22.md`.
 
 ## Decisión de Ariel sobre el paper (21/08, reafirmada 22/08)
 

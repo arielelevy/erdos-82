@@ -591,9 +591,14 @@ selection at $\beta$ (slope $1$).}
 
 \emph{Declared limitations.} Orders $m \le 36$ cannot separate asymptotics; annealing
 is a lower-bound-type search and its failure to descend is not a proof of absence;
-step budgets per order range over $300$--$650$ and are not homogeneous, and the
-$650$-step total at $m=36$ includes a $250$-step prefix from a resumed run whose
-per-step log was not retained.
+step budgets per order are not homogeneous when measured against the size of the
+search space, and this matters: at a fixed budget of about one accepted move per pair
+the series is flat at $0.750$ for $m \in \{28,32,36,44\}$, whereas the lower values
+$0.700$ and $0.708$ occur at $m = 20, 24$, which received $1.5$--$2$ times more moves
+per pair. Accordingly the series should not be read as a trend in $m$, and the evidence
+does not separate the two candidate limits $	frac34$ and $2^{-1/2}$; what it supports
+is $r^* \ge 0.70$ at the orders measured. (The $650$-step total at $m=36$ also includes
+a $250$-step prefix from a resumed run whose per-step log was not retained.)
 
 \subsection{The endgame exponent}
 

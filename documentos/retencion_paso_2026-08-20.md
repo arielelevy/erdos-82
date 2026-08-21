@@ -138,6 +138,27 @@ el `0,750` de `m ≥ 28` puede ser el techo del instrumento, no del problema. La
 `r*` sigue abierta, ahora con la sospecha invertida.
 ✅ **Control correcto, corriendo**: presupuesto escalado a `≈1` paso/arista (`m=40`: 800
 pasos; `m=44`: 950) — si con eso `m=40` baja de `0,800`, queda confirmado el artefacto.
+✅ **CONTROL CERRADO (21/08) — y el cuadro queda más limpio de lo esperado**:
+
+```
+m                        20     24     28     32     36     40     44
+retención (presup. bajo)  ·      ·      ·      ·      ·    0,800  0,796
+pasos por arista          2,11   1,45   1,06   0,91   0,71   0,38   0,11
+retención a ~1/arista   (0,700)(0,708) 0,750  0,750  0,750  0,775  0,750
+```
+
+⟹ **a presupuesto comparable (`≈1` paso/arista) la serie es PLANA en `0,750 = ¾`**
+(`m = 28,32,36,44`; `0,775` a `m=40`), y los valores más bajos (`0,700` y `0,708`) son los
+de `m = 20,24`, que corrieron con `1,5–2×` MÁS presupuesto por arista. ⟹ el artefacto era
+real —`m=44` bajó de `0,796` a `0,750` al escalar el presupuesto— **pero a presupuesto
+igualado la meseta en `¾` REAPARECE**, y lo que separa a `0,70` de `0,75` es cuánto
+presupuesto se le da, no `m`.
+**La lectura honesta, entonces**: la evidencia **no separa** `¾` de `2^{−1/2}`; lo único
+robusto es `r* ≥ 0,70` en los tamaños medidos, con `¾` como el valor que el instrumento
+alcanza a presupuesto uniforme y `0,70` como el que alcanza cuando se le da más. La tensión
+sigue abierta, y el experimento que la decidiría es presupuesto `≥ 2` pasos/arista a
+`m ≥ 32` (VM).
+
 ★ **Lección de método**: comparar valores de un optimizador entre tamaños exige normalizar
 el presupuesto por el tamaño del espacio de búsqueda. La serie del 20/08 no lo hacía, y
 la conclusión que se apoyaba en su forma (no en su piso) era frágil. Sexta vez que el

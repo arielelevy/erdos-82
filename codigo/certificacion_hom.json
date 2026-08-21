@@ -1,0 +1,13 @@
+{
+ "ref_gnp256_p45.txt": {
+  "m": 256,
+  "omega": 11,
+  "alpha": 13,
+  "hom": 13,
+  "umbral": 20.0,
+  "exacto": false,
+  "estado_w": "OPTIMO",
+  "estado_a": "PISO(timeout)",
+  "dentro_de_la_clase": true
+ }
+}

@@ -118,6 +118,31 @@ note. El `0,7071` vigente es la **predicción del mecanismo**, no un techo.
 **Siguiente instrumento si se persigue**: el steering de bloques adaptado a SELECCIÓN
 (elegir qué borrar, no qué construir) — mismo género, código pariente del pipeline.
 
+## ⚠⚠ 5bis. LA SERIE NO ERA COMPARABLE ENTRE ÓRDENES — artefacto de presupuesto (21/08)
+
+Al extender a `m = 40, 44` apareció el defecto: el presupuesto **relativo** cae
+monótonamente y correlaciona con la «serie creciente».
+
+```
+m                 20     24     28     32     36     40     44
+retención       0,700  0,708  0,750  0,750  0,750  0,800  0,796
+pasos/arista     2,11   1,45   1,06   0,91   0,71   0,39   0,11
+```
+
+⟹ **la lectura «la serie crece y asienta en `¾`» es probablemente sub-optimización, no
+señal**: los pasos por arista bajan `20×` de `m=20` a `m=44` y la retención sube en el
+mismo orden. Lo que la evidencia sostiene es **`r*` no baja de `≈0,70` donde la búsqueda
+tiene poder** (`m ≤ 24`, presupuesto `≥ 1,4` pasos/arista) — y NADA sobre una tendencia.
+⚠⚠ Esto desactiva la lectura de `¾` como asintótico (§6) **en la dirección de `2^{−1/2}`**:
+el `0,750` de `m ≥ 28` puede ser el techo del instrumento, no del problema. La tensión
+`r*` sigue abierta, ahora con la sospecha invertida.
+✅ **Control correcto, corriendo**: presupuesto escalado a `≈1` paso/arista (`m=40`: 800
+pasos; `m=44`: 950) — si con eso `m=40` baja de `0,800`, queda confirmado el artefacto.
+★ **Lección de método**: comparar valores de un optimizador entre tamaños exige normalizar
+el presupuesto por el tamaño del espacio de búsqueda. La serie del 20/08 no lo hacía, y
+la conclusión que se apoyaba en su forma (no en su piso) era frágil. Sexta vez que el
+instrumento, y no el objeto, explica la forma de una curva en este repo.
+
 ## 6. ★ Addendum (20/08, tarde): multi-semilla — NUEVO MÍNIMO a `m=28`, y la tensión se re-abre
 
 Las corridas pre-LaTeX del gate (3 semillas por tamaño; `m=32` canónico extendido a 450

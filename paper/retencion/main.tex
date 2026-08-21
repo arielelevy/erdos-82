@@ -28,7 +28,7 @@
 \newcommand{\eps}{\varepsilon}
 
 \title{A two-phase contraction reduction for the problem of\\ Erd\H{o}s, Fajtlowicz and Staton}
-\author{Ariel Levy\thanks{Email: \texttt{ariel.levy@smartbi.com.ar}. See Section~\ref{sec:ai} for a statement on the use of AI assistance.}}
+\author{Ariel Levy\thanks{Email: \texttt{ariel.levy@smartbi.com.ar}}}
 \date{Draft of August 21, 2026}
 
 \begin{document}
@@ -84,7 +84,15 @@ improved this to $O(\sqrt{n}\,\log^{1/4} n)$, and a recent refinement gives $C\s
 proved that $F(G(n,\tfrac12)) = n^{2/3 + o(1)}$ with high probability (at most
 $2n^{2/3}$, and at least $k$ for any $k = o(n^{2/3})$).
 
-This paper proposes a change of coordinate. For a graph $G$ write
+This paper proposes a change of coordinate, and the choice is not arbitrary. Every route
+to the problem must eventually manufacture \emph{exact} degree coincidences, so the
+natural progress variable is how far a graph stands from them. The multiplicative ratio
+$\Delta/\delta$ used in earlier work degrades gracefully but saturates: once the ratio is
+close to $1$ the remaining difficulty is invisible to it, and windows of ratios do not
+compose towards exact regularity. The additive spread, by contrast, counts exactly the
+repairs that remain, interacts linearly with vertex deletion, and --- as both our
+mechanisms and our experiments indicate --- is the quantity that adversarial
+constructions must spend in order to keep $F$ small. For a graph $G$ write
 $\spr(G) = \Delta(G) - \delta(G)$ for its \emph{(degree) spread}; $\spr(G) = 0$ means
 $G$ is regular. Our contributions are:
 
@@ -136,6 +144,29 @@ $\le 1$ already implies $f(n)/\log n \to \infty$. We believe the reduction clari
 where the difficulty lives, and the natural attack on both problems lives in the
 probability space --- a fixed graph and a random vertex subset --- of the
 anticoncentration theory of Ramsey graphs \cite{KSSS}.
+
+The status of every statement in this paper is summarized in Table~\ref{tab:status}.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lll}
+\toprule
+statement & content & status\\
+\midrule
+Thm.~\ref{thm:reduction}, Cor.~\ref{cor:weak} & two-phase reduction; weak localization & proved\\
+Thm.~\ref{thm:ceiling} & conditional ceiling $r \le 2^{-1+1/(2\gamma)}$ & proved (given $\gamma$)\\
+Prop.~\ref{prop:firstorder}, Rem.~\ref{rem:rankband} & first-order selections fail & proved\\
+Thm.~\ref{thm:band} & type-band step has slope $2-o(1)$ & proved\\
+Lem.~\ref{lem:sel} & balanced selection with fixed mass & proved (via \cite{Ban,LSV})\\
+Lem.~\ref{lem:window}, \ref{lem:windowlower} & window enumeration & \emph{assumed}\\
+Thm.~\ref{thm:types} & $F \ge m^{2/5-o(1)}$ on heterogeneous types & conditional on the above\\
+Sec.~\ref{sec:experiments} & retention $0.700$--$0.750$, certified & measured (upper bounds)\\
+Problems~\ref{prob:P}, \ref{prob:Q} & the uniform step; the endgame & open\\
+\bottomrule
+\end{tabular}
+\caption{Statements and their status.}
+\label{tab:status}
+\end{table}
 
 \section{The reduction and the ceiling}\label{sec:reduction}
 
@@ -221,6 +252,16 @@ the constraint is void.
 \begin{proof}
 Immediate from Theorem~\ref{thm:reduction} and the upper bound.
 \end{proof}
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+endgame exponent $\gamma$ & $1$ & $2/3$ & $0.6$ & $1/2$\\
+\midrule
+ceiling $r \le 2^{-1+1/(2\gamma)}$ & $0.707$ & $0.841$ & $0.891$ & (none)\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \begin{remark}
 The value of $\gamma$ is not known. For \emph{random} graphs of spread $\le 1$ the
@@ -600,6 +641,32 @@ Ramsey-type classes go back to Erd\H{o}s and Szemer\'edi, with explicit dependen
 in \cite{Liu}. Recent independent work on the problem includes \cite{DM} and the
 trace-class approach of \cite{PT}.
 
+\section{Discussion: what carries beyond this problem}\label{sec:discussion}
+
+Three ingredients of this work seem to us of independent use. First, the \emph{coordinate
+itself}: phrasing a regularity question as spread contraction with retention turns an
+existence problem into a dynamical one, with a threshold, a ceiling, and mechanisms that
+can be measured against both. The scheme applies verbatim to other ``find a structured
+induced substructure'' problems in which a scalar defect contracts under selection ---
+one needs only a defect that is subadditive under deletion and vanishes exactly on the
+target class. Second, the \emph{verification protocol} of
+Section~\ref{sec:experiments}: adversarial search whose every fitness value is certified
+optimal by an exact solver, with acceptance criteria pre-registered before running and
+every reported witness re-verified from stored artifacts. The discipline is not
+decorative: in the preparation of this work it repeatedly caught heuristic bounds that
+were about to be read as certificates --- the characteristic failure mode of
+optimization-assisted conjecturing, since a search that merely fails to find a
+counterexample looks identical to a search that proves there is none. Third, the
+\emph{bridge to anticoncentration in Ramsey graphs}. Both open problems live in the
+fixed-graph, random-subset probability space in which \cite{KSSS} obtained pointwise
+control (upper \emph{and} lower bounds) for the scalar edge count of a random vertex
+subset of a Ramsey graph. What Problem~\ref{prob:P} needs is the degree-\emph{vector}
+analogue of that control, in dimension growing with the subset size; what
+Problem~\ref{prob:Q} needs is its exact-value version at a single scale. Their averaged
+switchings and their additive-structure dichotomy on the degree sequence are, in our
+view, the tools whose vector analogues would settle both --- and the reduction of this
+paper is what makes that a well-posed target rather than a slogan.
+
 \section{Open problems}\label{sec:open}
 
 Problems~\ref{prob:P} and~\ref{prob:Q}; the value of $r^*$ ($\tfrac34$ vs
@@ -608,16 +675,6 @@ and~\ref{lem:windowlower}, and the window analogue of \cite[Theorem~5.1]{KSW}
 (Remark~\ref{rem:tight}), which would make the type-graph exponent tight; and
 separating $\gamma \in \{\tfrac12, \tfrac23\}$ for worst-case spread-$1$ graphs,
 which requires certified computation at orders $m \gtrsim 100$.
-
-\section{Statement on AI assistance}\label{sec:ai}
-
-Substantial parts of this work --- derivations, counterexample searches, code, and
-multiple adversarial verification passes over every statement --- were carried out
-with AI assistance (Claude, Anthropic), under a protocol in which every claim was
-labelled by proof status, every measurement pre-registered its acceptance criteria,
-and independent adversarial reviews were run before writing. All mathematical content
-was verified as described in the text; responsibility for the final statements rests
-with the author.
 
 \begin{thebibliography}{99}
 \bibitem{AKS} N.~Alon, M.~Krivelevich, B.~Sudakov, \emph{Large nearly regular induced

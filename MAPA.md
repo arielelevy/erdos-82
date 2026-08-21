@@ -5,7 +5,7 @@ cuando cambia el estado; no se apila. El MAPA previo (591 líneas, con todo el d
 (RAM) y R1 hasta el 20/08) quedó verbatim en `historia/mapa_archivo_2026-08-21.md`; el
 anterior en `historia/mapa_archivo_2026-08-15.md`.
 
-**Orden de lectura**: `CLAUDE.md` → `paper/PLAN_unificado_2026-08-21.md` → esto →
+**Orden de lectura**: `CLAUDE.md` → `paper/PLAN_unificado_2026-08-22.md` → esto →
 `PARA_EL_QUE_SIGA.md` (los entierros con certificado) →
 `historia/claude_jornada_2026-08-20_21.md`.
 
@@ -18,14 +18,19 @@ LÍNEA               ESTADO                                        QUÉ FALTA
 (RAM)               CERRADA 16/08 — capeada por hom <= 2log2 n    sólo la vara (VM) para T2
 paper A (spread)    LISTO, gateado 2 veces, 11 pp                 decisión de envío de Ariel
 paper B (R1/Ramsey) SUSPENDIDO por su gate (17 bloqueantes)        reescribir el marco
-paper unificado     PLAN escrito, pero su APUESTA se cayó         re-decidir el eje (§2)
-R1 (marco C-Ramsey) vivo como fuente de material, no como paper    el BALANCE de clases
+paper unificado     EJE RE-DECIDIDO 22/08: A + B + R1, dos       escribir §6 y §7; rama B
+                    obstrucciones. PLAN_unificado_2026-08-22
+R1 (marco C-Ramsey) ENTRA al paper. Cuantificador en C RESUELTO   la rama B (estabilidad j=3)
 ```
 
-**La decisión del 21/08 (Ariel)**: unificar A y B en un solo paper e ir por lo inédito
-aunque lleve más tiempo. El hilo: *el problema se reduce a una contracción de spread; la
-contracción exige segundo orden; el segundo orden funciona en los extremales conocidos y
-tiene una obstrucción identificada (matriz → tensor) en el caso general.*
+**La decisión de Ariel (21/08, reafirmada 22/08)**: **no publicar papers intermedios** — un
+paper potente unificando A con B **y R1**, aunque lleve tiempo. El hilo:
+*el problema se reduce a una contracción; la contracción exige segundo orden; el segundo
+orden funciona en los extremales conocidos; y en el caso general el objeto es una
+anti-concentración conjunta a nivel `j=3` cuyas DOS palancas naturales están acotadas —el
+espectro es ciego (medido, con dientes) y el pinning de densidad de Ramsey se vacía en
+`C₀ = 4,546` (identidad exacta)*.
+⟹ el paper A **no se envía solo**. Su §2/§3 son la parte positiva del unificado.
 
 ## 2. El frente activo: el Lema L2.2-ventana — ⚠ REEVALUADO EL 21/08 (tarde)
 
@@ -80,8 +85,15 @@ pasos/arista a `m ≥ 32` (VM).
 2. **`(ND-w)` de tamaño resuelto por richness de KSSS**; el Lema 2 (Turán) dominado. «El
    hueco `w≥3` es EL frente» RETIRADO: el frente es el balance.
    `KSSS_s41_richness_2026-08-21.md`.
-3. **El WLOG C-Ramsey tiene cap potencial en `C`** (las constantes degradan: `κ_max` 0 →
-   0,074 → 0,130 a `C` = 2 → 2,5 → 3 contra escape 0,237).
+3. ✅ **El WLOG C-Ramsey: el cap en `C` está RESUELTO (21/08), y es un resultado.**
+   No hay que extrapolar la tabla `κ_max = 0/0,074/0,130`: **es identidad exacta**
+   `κ_max(C) = 2^{−2/C} − ½` (prueba de dos líneas + grid exhaustivo a error 0,00 %) ⟹
+   el mecanismo de deslocalización se **vacía en `C₀ = −2ln2/ln(κ*+½) = 4,546`**, y #82
+   pide `C → ∞`. ⚠ Toca **una** rama de las ocho de R1 (la D), re-encuadra dos (E, F) y
+   **no toca las otras cinco** — la recomendada por `R1_RAMAS` (B, estabilidad a `j=3`) es
+   libre del cap. `documentos/R1_cap_en_C_2026-08-21.md`.
+   ⚠ Y corrige código: `R1_deloc.py` usa el cap **débil** `2^{−1/C}` (que su propia nota
+   declara equivocado) y el umbral `0,1768` (`η̃=0,5`) donde la nota usa `0,2372`.
 
 ## 5. Enterrado con certificado — NO REABRIR
 
@@ -114,6 +126,21 @@ del paper A/B        el paso suave no-graphon (Esquema: dos términos Theta(sigm
 - **`k`-swaps / C4**: el descenso local sobrevive a la banda (`k=3` da 100 % a `m=256,
   y=17`); la enumeración completa topa en `k=4`.
 - **(BOOT′ v2) / T1-RLCD**: retomables. Archivo del MAPA §4octies/§5.
+- ★★ **Las ocho ramas de R1 (A–H) se CONSERVAN** — decisión de Ariel (22/08): no descartar
+  las alternativas. Clasificadas por el cap en `C` en `R1_cap_en_C_2026-08-21.md` §6, y con
+  su perfil de riesgo en `R1_RAMAS_2026-08-17.md`. **La ruta viva es la B** (estabilidad /
+  containers a `j=3`): sin certificado de entierro, con precedente de éxito acá (Lemas 9/10),
+  libre del cap, y produce teorema aunque #82 no cierre.
+- ⚠⚠ **Y el barrido de las rutas R2–R6 del brainstorm dejó TRES huecos** (22/08,
+  `PLAN_unificado_2026-08-22.md` §3bis) — se repite el patrón del 20/08:
+  **R5** (la frontera `h*(m)`) sigue textualmente *«datos ya disponibles, sin leer»*, y es lo
+  más barato del tablero con destino directo al manuscrito · **R2** (`F`
+  super-multiplicativa) tiene el test decisivo **sin correr**: lo medido es en hosts sanos y
+  el propio índice lo marca circular; falta en los minimizadores certificados. ⚠ Y es el
+  MISMO esquema de composición del Teorema 2.2 del paper A pero en la coordenada `F`, que el
+  repo ya descartó por mesetas ⟹ lo más probable es que `α > 1` uniforme sea falso, y el
+  contraejemplo es el resultado · **R3** (Motzkin–Straus regularizado) quedó abandonada por
+  **falla de instrumento**, no por matemática.
 
 ## 7. Reglas de este archivo
 

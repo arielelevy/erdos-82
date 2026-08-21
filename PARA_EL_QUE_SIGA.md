@@ -10,7 +10,7 @@
 > paper A          LISTO y gateado dos veces: paper/retencion/ + RESUMEN_envio_2026-08-21.md
 >                  la reducción bifase por SPREAD (no capeada; conclusión POLINOMIAL)
 > paper B (R1)     SUSPENDIDO por su gate: 17 bloqueantes, falla el marco
-> plan vigente     paper/PLAN_unificado_2026-08-21.md  (A+B en uno)
+> plan vigente     paper/PLAN_unificado_2026-08-22.md  (A+B en uno)
 > frente activo    el Lema L2.2-ventana. ⚠ su «paso 1 PROBADO el 21/08» es FALSO
 >                  (aritmética: k²w² = kL², no L²) ⟹ cuesta e^{O(kL²)}, por vértice.
 >                  Llega al Lema 4.6, NO al 4.5 ⟹ el Thm 4.8 sigue condicional en pleno.
@@ -21,7 +21,7 @@
 >                  (Turán) DOMINADO; (c) el WLOG C-Ramsey tiene cap potencial en C
 > ```
 >
-> **Orden de lectura hoy**: `CLAUDE.md` → `paper/PLAN_unificado_2026-08-21.md` → `MAPA.md`
+> **Orden de lectura hoy**: `CLAUDE.md` → `paper/PLAN_unificado_2026-08-22.md` → `MAPA.md`
 > → este documento (para los entierros, que siguen siendo lo más valioso).
 > Lo que sigue es el documento del 16/08, con sus enunciados intactos salvo las correcciones
 > marcadas.

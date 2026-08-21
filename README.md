@@ -30,7 +30,7 @@ cota superior             f(n) <= C·sqrt(n)                  Dyson-McKay (arXiv
 | **R1** — C-Ramsey como hipótesis | vivo como material, no como paper | el **balance** de clases |
 
 **Entrada obligatoria**: [`CLAUDE.md`](CLAUDE.md) →
-[`paper/PLAN_unificado_2026-08-21.md`](paper/PLAN_unificado_2026-08-21.md) →
+[`paper/PLAN_unificado_2026-08-22.md`](paper/PLAN_unificado_2026-08-22.md) →
 [`MAPA.md`](MAPA.md) → [`PARA_EL_QUE_SIGA.md`](PARA_EL_QUE_SIGA.md) (los entierros con
 certificado — el material que ahorra meses) →
 [`historia/claude_jornada_2026-08-20_21.md`](historia/claude_jornada_2026-08-20_21.md).
@@ -99,7 +99,7 @@ Detalle: [`documentos/L22ventana_paso1_2026-08-21.md`](documentos/L22ventana_pas
 
 ```
 CLAUDE.md · MAPA.md · README.md      entrada, mapa de decisión, estado
-paper/PLAN_unificado_2026-08-21.md   el plan vigente
+paper/PLAN_unificado_2026-08-22.md   el plan vigente
 paper/retencion/                     paper A (tex, pdf, figuras, resumen de envío)
 paper/publicados/ · paper/ram/ · paper/r1b/
 documentos/                          notas técnicas (las del 19-21/08 son las vivas)

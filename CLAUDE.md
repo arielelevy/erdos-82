@@ -18,7 +18,7 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 
 ```
 1. este archivo
-2. paper/PLAN_unificado_2026-08-21.md      ← EL PLAN VIGENTE (paper A+B unificado)
+2. paper/PLAN_unificado_2026-08-22.md      ← EL PLAN VIGENTE (paper A+B unificado)
 3. MAPA.md                                  ← mapa de decisión, sólo vigente
 4. PARA_EL_QUE_SIGA.md                      ← LOS ENTIERROS con certificado (lo que
                                                ahorra meses: 16 herramientas y 4
@@ -41,7 +41,7 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 - **PAPER B: SUSPENDIDO por su gate** (17 bloqueantes, 43 graves, 14/14 confirmados).
   Falla el marco, no la redacción. `documentos/GATE_paperB_2026-08-21.md`.
 - **DECISIÓN 21/08 (Ariel): unificar A y B en un paper, e ir por lo inédito aunque lleve
-  más tiempo.** Plan: `paper/PLAN_unificado_2026-08-21.md`.
+  más tiempo.** Plan: `paper/PLAN_unificado_2026-08-22.md`.
 - ⚠⚠⚠ **EL FRENTE ACTIVO SE DESINFLÓ (21/08 tarde).** El «paso 1 PROBADO: el cambio de
   medida cuesta `e^{O(L²)}`, constante en `k`» **es FALSO**: el paso `k²w²/8 = L²/8` usa
   `kw = L` y la hipótesis del lema es `w√k ≤ L` ⟹ el costo es `e^{O(kL²)}`, **constante por
@@ -68,9 +68,23 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
    `w≥3` es EL frente» RETIRADO; el frente es el **balance**, no el tamaño. Richness no
    llega ahí (`ρ^{w−2} ≥ m/n` compra `w` contra tamaño).
    `documentos/KSSS_s41_richness_2026-08-21.md`.
-3. **El WLOG C-Ramsey tiene cap potencial en `C`**: #82 pide `F ≥ K log n` para todo `K` y
-   las constantes del corpus degradan con `C` (`κ_max = 0/0,074/0,130` a `C = 2/2,5/3`
-   contra escape `0,237`). El pitch «R1 no capea nada» necesita el cuantificador.
+3. ✅ **El cap en `C` del WLOG C-Ramsey: RESUELTO (21/08), y es un RESULTADO del paper.**
+   `κ_max(C) = 2^{−2/C} − ½` es **identidad exacta** (2 líneas + grid exhaustivo a error
+   0,00 %) ⟹ la deslocalización se **vacía en `C₀ = 4,546`** y #82 pide `C → ∞`. Toca **una**
+   de las ocho ramas de R1 (la D), re-encuadra dos (E, F), **no toca cinco**.
+   `documentos/R1_cap_en_C_2026-08-21.md`. ⚠ Corrige código: `R1_deloc.py` usa el cap débil
+   `2^{−1/C}` y el umbral `0,1768` (`η̃=0,5`) donde la nota usa `0,2372`.
+
+## Decisión de Ariel sobre el paper (21/08, reafirmada 22/08)
+
+**NO publicar papers intermedios.** Un paper potente unificando A con **B y R1**, aunque
+lleve tiempo. ⟹ el paper A **no se envía solo**; su §2/§3 son la parte positiva del
+unificado. Plan: `paper/PLAN_unificado_2026-08-22.md`. **Las ocho ramas de R1 se conservan**
+(no descartar alternativas); la ruta viva es la **rama B**, estabilidad/containers a `j=3`,
+libre del cap y con precedente acá (Lemas 9/10). ⚠ Y el barrido de R2–R6 dejó tres huecos:
+**R5** (`h*(m)`, «datos disponibles sin leer» — lo más barato con destino al manuscrito),
+**R2** (test decisivo sin correr, y es el esquema del Thm 2.2 en la coordenada `F`) y **R3**
+(abandonada por instrumento). `PLAN_unificado_2026-08-22.md` §3bis.
 
 ## Reglas de trabajo
 
@@ -190,7 +204,7 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 README.md                ← estado vigente completo (ES)
 CLAUDE.md                ← este archivo (operativo, corto)
 MAPA.md                  ← mapa de decisión vigente
-paper/PLAN_unificado_2026-08-21.md   ← EL PLAN
+paper/PLAN_unificado_2026-08-22.md   ← EL PLAN
 paper/retencion/         ← paper A (tex, pdf, figuras, resumen de envío)
 paper/publicados/        ← arXiv previos (type-based) + gist_108
 paper/ram/               ← esqueleto, gates y validaciones de (RAM)

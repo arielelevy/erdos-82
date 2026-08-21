@@ -39,7 +39,7 @@ Erd\H{o}s, Fajtlowicz and Staton}
 Let $f(n)$ denote the largest integer such that every $n$-vertex graph contains an
 induced regular subgraph on at least $f(n)$ vertices. An old problem of Erd\H{o}s,
 Fajtlowicz and Staton asks whether $f(n)/\log n \to \infty$; the known bounds are
-$f(n) = \Omega(\log n)$ (Ramsey) and $f(n) = O(\sqrt{n}\,\log^{1/4} n)$ (Alon,
+$f(n) = \Omega(\log n)$ (Ramsey) and $f(n) = O(n^{1/2}\log^{3/4} n)$ (Alon,
 Krivelevich and Sudakov), recently refined to $C\sqrt n$ by Dyson and McKay. We
 introduce the \emph{spread} coordinate $\spr(G) = \Delta(G) - \delta(G)$ and prove a
 two-phase reduction: if (i) there exist constants $\rho,\theta \in (0,1)$ with slope
@@ -63,21 +63,24 @@ seven orders the certified minima are $\tfrac34$ up to integer granularity, matc
 arithmetic of the deletion mechanism, and all of them stay far above the threshold
 $\tfrac12$.
 
-In the general case the Ramsey hypothesis $\hom(G) \le C\log_2 n$ is free, and we prove
-that in that frame the second-order requirement becomes joint anticoncentration of a
-family indexed by vertex subsets, whose levels form a single two-parameter object
-$M(j,p) = \sum T_j^p$ that is \emph{symmetric} in $(j,p)$ --- so raising the moment and
-raising the level are the same operation, and no higher-moment argument evades the
-hierarchy. At the first open level $j = 3$ we prove an exact decomposition isolating the
-tensorial content in one term, show that the spectral machinery is blind to it (on the
-hosts certified to lie in the class, $100\%$ of the adversarial mass sits in that term
-while every level-$2$ statistic stays at its generic value), and give the matricial part
-in closed form, from which the machinery requires the density pinned to $\tfrac12$ within
-$O(m^{-1/6})$. We then show that the class supplies only a constant window
-$|1-2q| \le 2^{1-2/C}-1$, which \emph{grows} with $C$: the two facts meet at
-$C \downarrow 2$, whereas the conjecture requires $C \to \infty$. The obstruction is
-therefore one phenomenon seen twice, it is certified at finite order by exact
-infeasibility, and it is quantified by an explicit threshold $C_0 = 4.546$. The
+In the general case the Ramsey hypothesis $\hom(G) \le C\log_2 n$ is free, and we identify
+the second-order object in that frame: the pattern classes of a vertex set, the Fourier
+coefficients of its neighbourhoods and the entries of a correlation tensor are the same
+data, so joint control of $w$ induced degrees becomes a statement about a single family
+indexed by vertex subsets. Its levels form one two-parameter object
+$M(j,p) = \sum T_j^p$, and this object is \emph{symmetric} in $(j,p)$ --- so raising the
+moment and raising the level are the same operation, and no higher-moment argument evades
+the hierarchy. At level $j = 3$, the first level open in every form, we prove an exact
+decomposition isolating the tensorial content in one term, and show that the spectral
+machinery is blind to it: on hosts certified to lie in the class, $100\%$ of the
+adversarial mass sits in that term while every level-$2$ statistic stays at its generic
+value. A measured closed form for the matricial part shows that the machinery needs the
+density pinned to $\tfrac12$ within $O(m^{-1/6})$, whereas the class already
+\emph{admits} hosts with $|1-2q|$ as large as $2^{1-2/C}-1$, a constant that
+\emph{grows} with $C$: the two facts meet at $C \downarrow 2$, whereas the conjecture
+requires $C \to \infty$. The obstruction is therefore one phenomenon seen twice, it is
+certified at finite order by exact infeasibility, and it is quantified by an explicit
+threshold $C_0 = 4.546$. The
 reduction localizes the full problem into two clean statements in the spread coordinate;
 the natural attack on both lives in the fixed-graph, random-subset probability space of
 the anticoncentration theory of Ramsey graphs of Kwan, Sah, Sauermann and Sawhney.
@@ -97,7 +100,7 @@ factor (to $(\tfrac12+\eps)\log_2 n$, by the breakthrough of Campos, Griffiths, 
 and Sahasrabudhe \cite{CGMS} on diagonal Ramsey numbers), and no bound of order
 $\omega(\log n)$ is known. In the other direction, Bollob\'as (unpublished, see
 \cite{AKS}) showed $f(n) \le n^{1/2+\eps}$, Alon, Krivelevich and Sudakov \cite{AKS}
-improved this to $O(\sqrt{n}\,\log^{1/4} n)$, and a recent refinement gives $C\sqrt{n}$
+improved this to $O(n^{1/2}\log^{3/4} n)$, and a recent refinement gives $C\sqrt{n}$
 \cite{DM}. For the \emph{typical} graph, Krivelevich, Sudakov and Wormald \cite{KSW}
 proved that $F(G(n,\tfrac12)) = n^{2/3 + o(1)}$ with high probability (at most
 $2n^{2/3}$, and at least $k$ for any $k = o(n^{2/3})$).
@@ -109,7 +112,7 @@ $\Delta/\delta$ used in earlier work degrades gracefully but saturates: once the
 close to $1$ the remaining difficulty is invisible to it, and windows of ratios do not
 compose towards exact regularity. The additive spread, by contrast, counts exactly the
 repairs that remain, interacts linearly with vertex deletion, and --- as both our
-mechanisms and our experiments indicate --- is the quantity that adversarial
+mechanisms indicate --- is the quantity that adversarial
 constructions must spend in order to keep $F$ small. For a graph $G$ write
 $\spr(G) = \Delta(G) - \delta(G)$ for its \emph{(degree) spread}; $\spr(G) = 0$ means
 $G$ is regular. Our contributions are:
@@ -150,26 +153,29 @@ $G$ is regular. Our contributions are:
   fails to push the one-halving retention constant below $0.70$ at orders
   $20 \le m \le 44$: the certified minima ($0.700$--$0.775$, upper bounds on the
   adversarial minimum) sit far above the threshold $\tfrac12$ and are consistent
-  with the arithmetic of the two second-order mechanisms.
-\item \textbf{The Ramsey frame, and one object at three levels
-  (Section~\ref{sec:frame}).} The hypothesis $\hom \le C\log_2 n$ is free
-  (Lemma~\ref{lem:free}) but its strength decreases in $C$, and the conjecture needs
-  every $C$ (Remark~\ref{rem:quantifier}); in that frame the pattern classes of a
-  vertex set, the Fourier coefficients of its neighbourhoods and the entries of a
-  correlation tensor are the same data (Lemma~\ref{lem:identify}).
+  with the arithmetic of the atomic deletion mechanism ($\tfrac34$ up to integer
+  granularity).
+\item \textbf{The Ramsey frame, and its quantifier (Section~\ref{sec:frame}).} The
+  hypothesis $\hom \le C\log_2 n$ is free (Lemma~\ref{lem:free}) but its strength
+  decreases in $C$, and the conjecture needs every $C$
+  (Remark~\ref{rem:quantifier}); we also record where each level of the resulting
+  hierarchy stands, which is not uniform: $j = 2$ is settled for exact twins and open
+  for the near-twin band, and $j = 3$ is open in both forms.
 \item \textbf{A two-sided obstruction at level $j=3$ (Sections~\ref{sec:obstruction}
-  and~\ref{sec:pinning}).} Moment duality $M(j,p) = M(p,j)$
-  (Lemma~\ref{lem:dual}) rules out higher-moment routes; an exact decomposition
+  and~\ref{sec:pinning}).} Moment duality $M(j,p) = M(p,j)$ (Lemma~\ref{lem:dual};
+  elementary, and likely folklore in some guise --- we include the two-line proof and
+  use it as a tool) rules out higher-moment routes; an exact decomposition
   (Lemma~\ref{lem:decomp}) isolates the tensorial content in a single term to which
   every level-$2$ statistic is blind (Table~\ref{tab:tensor}); the matricial part in
-  closed form (Proposition~\ref{prop:matricial}) needs the density pinned within
-  $O(m^{-1/6})$; and the class supplies only a constant window that grows with $C$
+  closed form, measured (Remark~\ref{prop:matricial}), needs the density pinned within
+  $O(m^{-1/6})$; and the class already admits a constant window, one that grows with $C$
   (Lemma~\ref{lem:corner}), voiding the mechanism for $C \ge C_0 = 4.546$
   (Corollary~\ref{cor:C0}) and certified at finite order by exact infeasibility
   (Remark~\ref{rem:certC}). The two halves close on each other at $C \downarrow 2$.
 \item \textbf{A negative map with certificates (Section~\ref{sec:negative}).} Six routes
-  closed by proof or verified witness rather than by unsuccessful search, including the
-  failure over $\mathbb{F}_2$ of the twin pigeonhole that works over $\mathbb{R}$.
+  closed by proof, by verified witness, or by certified measurement --- rather than by
+  unsuccessful search --- including the failure over $\mathbb{F}_2$ of the twin
+  pigeonhole that works over $\mathbb{R}$.
 \end{enumerate}
 
 Statements are labelled with their exact status; measured quantities are never used as
@@ -200,7 +206,7 @@ Thm.~\ref{thm:types} & $F \ge m^{2/5-o(1)}$ on heterogeneous types & conditional
 Lem.~\ref{lem:free}, Rem.~\ref{rem:quantifier} & the free dichotomy; its quantifier & proved\\
 Lem.~\ref{lem:identify} & classes $=$ Fourier $=$ tensor level & proved (exact)\\
 Lem.~\ref{lem:dual}, \ref{lem:decomp}, \ref{lem:schur} & duality; decomposition; Schur & proved (exact)\\
-Prop.~\ref{prop:matricial} & matricial part $= 3 + 18\mu + 6m\mu^3$ & computed; verified to $3.3\%$\\
+Rem.~\ref{prop:matricial} & matricial part $= 3 + 18\mu + 6m\mu^3$ & computed; verified to $3.3\%$\\
 Table~\ref{tab:tensor} & the level-$2$ machinery is blind & measured (certified hosts)\\
 Lem.~\ref{lem:corner}, Cor.~\ref{cor:C0} & the class admits $\kappa \ge 2^{-2/C}-\tfrac12$; $C_0 = 4.546$ & proved\\
 Rem.~\ref{rem:certC} & the same, at $m = 128, 256$ & certified (\textsc{unsat})\\
@@ -284,7 +290,7 @@ since $\log M/\log n \to 1 - 1/p > 0$.
 Assume hypothesis (ii) of Theorem~\ref{thm:reduction} holds with exponent $\gamma$,
 and let $r$ be any constant such that every graph with $\spr > 1$ admits an
 $(r, \tfrac12)$-step (``one halving''). Since $f(n) = O(\sqrt n)$ \cite{DM} (the
-weaker bound $O(\sqrt n \log^{1/4} n)$ of \cite{AKS} yields the same exponent
+weaker bound $O(n^{1/2}\log^{3/4} n)$ of \cite{AKS} yields the same exponent
 constraint),
 \[
   \Bigl(1 - \tfrac{1}{p}\Bigr)\gamma \le \tfrac12,
@@ -642,6 +648,11 @@ lies in class $s$; expanding the product and summing over $v$ gives the first id
 and the second is Fourier inversion on $\mathbb{F}_2^w$.
 \end{proof}
 
+Lemma~\ref{lem:identify} is a change of basis, and in the language of Boolean functions it
+is the classical correspondence between balance of the $2^w$ cells and vanishing of the
+Walsh coefficients of order $\le w$ \cite{XM}; we state it because it is what makes the
+three vocabularies used below interchangeable, not because the identity is new.
+
 Lemma~\ref{lem:identify} is why the second-order requirement of
 Section~\ref{sec:second} --- joint control of $w$ induced degrees at once --- becomes, on
 a Ramsey host, a statement about the family $\{f_W\}$. The hierarchy that Sections
@@ -651,10 +662,26 @@ a Ramsey host, a statement about the family $\{f_W\}$. The hierarchy that Sectio
   \#\Bigl\{\,W \subseteq [m] \;:\; |W| = j,\ \ |f_W| \ge 1 - 2/y \,\Bigr\}
   \;=\; O\bigl(m\cdot \mathrm{polylog}\, m\bigr),
 \end{equation}
-one instance per level $j$, with $y$ in the relevant band. Level $j=1$ is Tur\'an's
-bound, level $j=2$ is free because near-equality of two rows is an equivalence relation
-and its classes are independent sets, and $j = 3$ is the first genuinely open case. The
-next two sections prove that it is also obstructed, and that the two obstructions are one.
+one instance per level $j$, with $y$ in the relevant band. The levels are not on an equal
+footing, and it is worth saying exactly where each stands, because the framing of the rest
+of the paper depends on it.
+
+Level $j = 1$ is a degree statement, and inside the class it is dominated by the
+\emph{richness} of \cite[\S4.1]{KSSS} rather than by Tur\'an's bound. At level $j = 2$ the
+\emph{exact} case is free: exact twins form an equivalence relation and a twin class is
+homogeneous, hence of size at most $\hom(G)$. The \emph{near}-twin band of
+\eqref{eq:loww}, however, is not free, and not merely for want of effort: near-equality of
+rows is \textbf{not transitive}, so the pigeonhole that settles the exact case does not
+apply. What is known at $j = 2$ is the diversity lemma of Bukh and Sudakov
+\cite[Lemma~2.2]{BS} --- every $C$-Ramsey graph contains a linear-sized induced subgraph in
+which every vertex has at most $m^{1/5}$ near-twins --- whose proof uses the quantitative
+Erd\H{o}s--Szemer\'edi theorem and an iterated block construction. That is a bound of
+$O(m^{6/5})$ near-twin pairs, weaker than the $O(m\,\mathrm{polylog}\,m)$ that
+\eqref{eq:loww} asks for; within this paper the near-twin band at $j=2$ is reduced to a
+spectral hypothesis on the \emph{uncentred} sign matrix, which fails in the class at any
+density bounded away from $\tfrac12$. So $j = 2$ is settled in the exact form and open in
+the band form, and $j = 3$ is open in both. The next two sections show that $j=3$ is
+moreover \emph{obstructed}, and that the two obstructions are one.
 
 \section{The obstruction at level three: the spectrum is blind}\label{sec:obstruction}
 
@@ -677,8 +704,12 @@ Both sides expand to $\sum_{\vec\imath, \vec v} \prod_{a \le j}\prod_{t \le p} x
 factoring the inner sums over the $i_a$ gives the left side and over the $v_t$ the right.
 \end{proof}
 
-So $M(j,p) := \sum T_j^p$ is symmetric in $(j,p)$: \emph{raising the moment at a fixed
-level is the same operation as raising the level at a fixed moment}. No combination of
+The identity is elementary --- both sides are the weighted homomorphism count of the
+complete bipartite graph $K_{j,p}$ into the sign matrix, and $K_{j,p} \cong K_{p,j}$ ---
+and is presumably folklore in one guise or another; we claim no novelty for it, only for
+the use we make of it. That use is the following reading. $M(j,p) := \sum T_j^p$ is
+symmetric in $(j,p)$: \emph{raising the moment at a fixed level is the same operation as
+raising the level at a fixed moment}. No combination of
 higher moments evades the hierarchy \eqref{eq:loww}; it traverses it. This derives, from
 algebra, the empirical ``one factor of $m$ worse per level'' that motivated
 \eqref{eq:loww} in the first place. The case $(j,p) = (3,4)$ is the one we need: the
@@ -710,23 +741,31 @@ identity, the distinct tuples contributing $24\sum_{|W|=4} T_4(W)^3 = D$.
 
 Everything except $D$ is level-$2$ data: the matricial part is a function of the Gram
 matrix of the rows, and is therefore controlled by exactly the spectral machinery that
-closes $j = 2$. This is what makes the decomposition a diagnostic rather than a
-bookkeeping step, and it comes with a closed form.
+handles the exact case at $j = 2$. This is what makes the decomposition a diagnostic
+rather than a bookkeeping step, and the matricial part can be computed.
 
-\begin{proposition}[the matricial part, in closed form]\label{prop:matricial}
-In the independent-edge model of density $q$, writing $\mu = (1-2q)^2$, one has
-$\sum_{v\ne v'}\rho^3 = m^2(\mu^3 + 3\mu/m) + O(m)$ and hence
+\begin{remark}[the matricial part: a measured closed form]\label{prop:matricial}
+In the independent-edge model of density $q$, write $\rho_{\mathrm{off}} = \mu + \xi$ with
+$\mu = (1-2q)^2$ the offset that the density spike puts into the correlation and
+$\mathrm{Var}(\xi) \approx 1/m$. Then $\mathbb{E}[\rho^3] = \mu^3 + 3\mu\,\mathrm{Var}(\xi)$
+gives $\sum_{v \ne v'}\rho^3 \approx m^2(\mu^3 + 3\mu/m)$ and hence
 \[
-  \frac{\text{matricial part}}{m^5} \;=\; 3 \;+\; 18\mu \;+\; 6m\,\mu^3 \;+\; O(1/m).
+  \frac{\text{matricial part}}{m^5} \;\approx\; 3 \;+\; 18\mu \;+\; 6m\,\mu^3 .
 \]
-Consequently the matricial part is $O(m^5)$ \emph{if and only if}
-$|1 - 2q| = O(m^{-1/6})$.
-\end{proposition}
+We emphasize that this is a computation in that model together with a numerical
+verification, not a theorem: it is verified to $3.3\%$ at $m = 1024$ at the three
+densities $q = 0.55, 0.60, 0.70$ (nine cells in all, the $m = 256$ cells sitting
+$14$--$18\%$ low and converging), and at $q = \tfrac12$ it returns exactly the generic
+baseline $3$, against the measured $2.974$ and $2.998$ at $m = 128, 256$ in
+Table~\ref{tab:tensor}. Read off the law, the chain delivers $O(m^5)$ only when
+$6m\mu^3 = O(1)$, i.e.\ when $|1-2q| = O(m^{-1/6})$; it is this reading, and not a proved
+equivalence, that Section~\ref{sec:pinning} confronts with the class. On hosts with
+communities or a heterogeneous degree profile the formula captures only the density term:
+the AKS-kernel and two-community rows of Table~\ref{tab:tensor} read $3.41$ and $4.02$
+against the value $3$ at $\mu \approx 0$.
+\end{remark}
 
-At $q = \tfrac12$ the formula gives exactly $3$, which is the generic baseline; the
-measurements below give $2.974$ and $2.998$ at $m = 128, 256$, and the closed form is
-verified to $3.3\%$ at $m = 1024$ across nine densities. We record the level-$2$ input
-for the pair spectrum, which is free.
+We record the level-$2$ input for the pair spectrum, which is classical.
 
 \begin{lemma}[the level-$2$ spectrum is Schur-dominated]\label{lem:schur}
 Let $H$ be the $m \times m(m-1)$ matrix whose columns are the Hadamard products
@@ -736,9 +775,15 @@ $R = M^2/m$.
 \end{lemma}
 
 \begin{proof}
-$J \succeq 0$ and $R$ is positive semidefinite with unit diagonal, so the Schur product
-theorem gives $\lambda_{\max}(R\circ R) \le \lambda_{\max}(R)\max_i R_{ii}$.
+$J \succeq 0$ and $R$ is positive semidefinite with unit diagonal, so the standard
+corollary of Schur's product theorem \cite[\S5.5]{HJ} gives
+$\lambda_{\max}(R\circ R) \le \lambda_{\max}(R)\max_i R_{ii}$.
 \end{proof}
+
+The content of Lemma~\ref{lem:schur} is Schur's theorem; what is ours is only the
+observation that the pair spectrum of a Ramsey graph is the object to which it applies.
+\emph{The spectrum of pairs is controlled by the spectrum of rows} --- which is precisely
+why the level-$2$ machinery cannot see past it.
 
 \paragraph{What is measured, and it has teeth.}
 Table~\ref{tab:tensor} reports the decomposition on a family of hosts, computed in exact
@@ -799,6 +844,14 @@ for how it must be phrased: the absolute-value version is false already for the 
 host, where $\sum |f_W|^3 = \Theta(m^{5/2})$ (measured $0.0660\,m^{5/2}$ against the
 Gaussian prediction $0.0665$), and only the upper bound is needed, since
 $\sum T_3^4 \ge 0$ makes the lower bound automatic.
+
+A limitation of the table, stated here rather than left to the reader: every row sits at
+$m \le 256$. By the counting law of Section~\ref{sec:negative}(6) and the crossing computed
+in Problem~\ref{prob:rank}, minimum-$\mathbb{F}_2$-rank hosts and the class are compatible
+below $m \approx 512$. So these orders establish that the level-$2$ machinery is blind on
+in-class hosts \emph{at these orders}, and cannot by themselves settle the asymptotic
+statement; two of the nine rows are in the class only at the order measured (footnotes to
+Table~\ref{tab:tensor}), which is the same finite-size lesson seen from another side.
 \end{remark}
 
 Writing $(\mathrm{M4}\text{-}j3)$ for the statement that $M_4(j{=}3) = O(\mathrm{polylog})$,
@@ -810,18 +863,24 @@ Lemma~\ref{lem:decomp} gives
 \]
 and the implication is genuinely one-directional: the two sides carry \emph{different}
 density thresholds, $|1-2q| = O(m^{-1/6})$ for the left by
-Proposition~\ref{prop:matricial} against $O(m^{-1/4})$ for the right, so the target is
+Remark~\ref{prop:matricial} against $O(m^{-1/4})$ for the right, so the target is
 strictly the stronger statement and the window between the two thresholds widens with
 $m$.
 
 \section{The same obstruction, seen through \texorpdfstring{$C$}{C}}\label{sec:pinning}
 
-Proposition~\ref{prop:matricial} says the level-$2$ machinery needs the density pinned to
+Remark~\ref{prop:matricial} says the level-$2$ machinery needs the density pinned to
 $\tfrac12$ within $O(m^{-1/6})$. This section computes what the Ramsey hypothesis actually
 pins, and the answer explains the blindness of Section~\ref{sec:obstruction}
 quantitatively. Throughout, for a graph $G$ on $m$ vertices with degree vector $d$ and
-$2e = \sum_i d_i$, let $B = A - d\,d^{\mathsf T}/(2e)$ be its modularity matrix and
-$\kappa(G) = \|B\|_{\mathrm{op}}/m$.
+$2e = \sum_i d_i$, let $B = A - d\,d^{\mathsf T}/(2e)$ be its \emph{modularity matrix} in
+the sense of Newman \cite{New1,New2}, and $\kappa(G) = \|B\|_{\mathrm{op}}/m$.
+Both ingredients of the next lemma are classical: the first-moment threshold is the
+inversion of the classical clique-number asymptotics $\omega(G(n,p)) \sim
+2\log n/\log(1/p)$ \cite{Mat,BE}, and the leading modularity eigenvalue of a two-block
+stochastic block model is the formula of Nadakuditi and Newman \cite{NN}. What is new is
+their combination: the largest modularity a graph is \emph{allowed} to have while
+remaining $C$-Ramsey, and the threshold in $C$ that comes out of it.
 
 \begin{lemma}[what the class admits]\label{lem:corner}
 Let $C > 2$ and $h = h(C) := 2^{-2/C}$. Let $G$ be the random graph on
@@ -849,9 +908,10 @@ $h > \tfrac12$ for $C > 2$), and the fluctuation of $B$ around its expectation i
 $O(\sqrt m)$.
 \end{proof}
 
-The proof is three lines, but the corner is not an arbitrary point of the two-block
-family: it is the unique place where the clique bound and the independent-set bound
-saturate \emph{simultaneously} at $C\log_2 m$, which is why it maximizes $\kappa$. An
+The proof is three lines, and the corner is the disassortative or ``anti-community''
+extreme of the two-block family; it is not an arbitrary point of it, but the unique place
+where the clique bound and the independent-set bound saturate \emph{simultaneously} at
+$C\log_2 m$, which is why it maximizes $\kappa$. An
 exhaustive grid over the family (all densities in the admissible window on a $41^3$ grid,
 ten values of $\beta$) attains $h - \tfrac12$ and does not exceed it, with relative error
 $0.00\%$ at twelve values of $C$.
@@ -917,8 +977,9 @@ proved applicable.
 \end{remark}
 
 \paragraph{The two obstructions are one.}
-Proposition~\ref{prop:matricial} requires $|1-2q| = O(m^{-1/6})$, a quantity tending to
-$0$; Lemma~\ref{lem:corner} shows the class supplies only $|1-2q| \le 2^{1-2/C} - 1$, a
+Remark~\ref{prop:matricial} requires $|1-2q| = O(m^{-1/6})$, a quantity tending to
+$0$; Lemma~\ref{lem:corner} shows the class already \emph{admits} hosts with
+$|1-2q|$ up to $2^{1-2/C} - 1$, a
 constant, and one that \emph{grows} with $C$. Equating the two,
 \[
   2^{1-2/C} - 1 \;=\; O(m^{-1/6})
@@ -977,9 +1038,10 @@ $\kappa$ at which a flat macroscopic eigenvector contributes $(1-\theta)T$ per e
 
 \section{A negative map, with certificates}\label{sec:negative}
 
-The following routes are closed, each with a proof or a verified witness rather than a
-failure to find one. We list them because in a problem of this age the set of blind
-alleys is part of the information.
+The following routes are closed, each by a proof, a verified witness, or a certified
+measurement, rather than by a failure to find one; the label is attached to each item. We
+list them because in a problem of this age the set of blind alleys is part of the
+information.
 
 \begin{enumerate}
 \item \textbf{Ramsey as a floor is capped.} Erd\H{o}s' bound gives graphs with
@@ -988,22 +1050,27 @@ alleys is part of the information.
 \item \textbf{Higher moments do not evade the hierarchy.} Lemma~\ref{lem:dual}:
   $M(j,p) = M(p,j)$, so raising the moment is raising the level.
 \item \textbf{The absolute-value form of the level-$4$ target is false}, already for the
-  generic host, where $\sum|f_W|^3 = \Theta(m^{5/2})$ (Remark~\ref{rem:blind}); the
-  statement must be signed, or one-sided.
+  generic host, where $\sum|f_W|^3 = \Theta(m^{5/2})$ --- measured as $0.0660\,m^{5/2}$
+  against the exact Gaussian value $0.0665$ (Remark~\ref{rem:blind}); the statement must
+  be signed, or one-sided. \emph{(Measured, against an exact prediction.)}
 \item \textbf{First-order selections fail} (Proposition~\ref{prop:firstorder}), and
   degree-rank bands fail on two-atom profiles (Remark~\ref{rem:rankband}).
 \item \textbf{The twin pigeonhole is vacuous over $\mathbb{F}_2$.} Over $\mathbb{R}$, a
   twin-free graph on $m$ vertices has rank $\ge 2\log_2 m - O(1)$ \cite{KL}, giving
   $O(2^{r/2})$ twin classes and hence $\alpha \ge m 2^{-r/2}$. Over $\mathbb{F}_2$ this
-  fails: the minimum $\mathbb{F}_2$-rank of a twin-free graph of order $2^n$ is $n$ for
-  $n$ even and $n+1$ for $n$ odd, both tight \cite{F2rank}, and we exhibit a $C$-Ramsey
-  host of order $128$ with $\mathbb{F}_2$-rank $8$ and all $128$ rows distinct, so the
-  pigeonhole yields $\alpha \ge 1$.
+  fails: the $\mathbb{F}_2$-rank of an adjacency matrix is always even, and every
+  twin-free graph without isolated vertices of rank $2r$ is an induced subgraph of the
+  symplectic graph $\mathrm{Sp}(2r)$ \cite[Thm.~8.10.1]{GR}, from which the minimum
+  $\mathbb{F}_2$-rank of a twin-free graph of order $2^n$ is $n$ for $n$ even and $n+1$
+  for $n$ odd, both tight \cite{F2rank}. We exhibit a $C$-Ramsey host of order $128$ with
+  $\mathbb{F}_2$-rank $8$ and all $128$ rows distinct, so the pigeonhole yields
+  $\alpha \ge 1$: vacuous.
 \item \textbf{The counting form of \eqref{eq:loww} is refuted for $j \ge 4$.} The count of
   low-weight $j$-sets obeys $\binom{m}{j}2^{-\mathrm{rank}_{\mathbb{F}_2}(A)}$ (verified
   to $0.6$--$3.5\%$ in four cells), which is $\Theta(m^{j-2})$ on the adversarial hosts,
   against a budget of $m\,\mathrm{polylog}$. What survives is the signed, weighted form of
-  Section~\ref{sec:obstruction}.
+  Section~\ref{sec:obstruction}. \emph{(Measured on two certified in-class hosts, at
+  $m = 128$ and $256$, together with the derived counting law; not proved.)}
 \end{enumerate}
 
 \section{Certified adversarial computation}\label{sec:experiments}
@@ -1047,8 +1114,8 @@ check. Code and JSON artifacts accompany this paper as ancillary files.
 
 We ran simulated annealing over the space of graphs of order $m$ (edge flips),
 minimizing the certified retention
-$\max\{|S| : \spr(G[S]) \le \lfloor \spr(G)/2\rfloor\}/m$, with three seeds per
-order:
+$\max\{|S| : \spr(G[S]) \le \lfloor \spr(G)/2\rfloor\}/m$, with three seeds per order at
+$20 \le m \le 36$ and, at $m = 40, 44$, a single seed run at two budget levels:
 
 \begin{center}
 \begin{tabular}{lccccccc}
@@ -1127,10 +1194,14 @@ $\theta \approx \beta$ (Figure~\ref{fig:band}).
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.45\textwidth]{fig_band}
-\caption{Measured contraction $\theta$ of the type band (Theorem~\ref{thm:band})
-versus uniformly random selection of the same mass $\beta = 0.71$, on two genuinely
-heterogeneous hosts at $m = 1024$. The band lands at $\beta^2$ (slope $2$), random
-selection at $\beta$ (slope $1$).}
+\caption{Measured contraction $\theta$ of the central \emph{degree-rank} band versus
+uniformly random selection of the same mass $\beta = 0.71$, on two genuinely
+heterogeneous \emph{additive-kernel} hosts at $m = 1024$, where degree rank and latent
+type coincide --- so that on these hosts the selection is the type band of
+Theorem~\ref{thm:band} in practice; on general hosts the two differ, see
+Remark~\ref{rem:rankband}. The band lands at $\beta^2$ (slope $2$), random selection at
+$\beta$ (slope $1$). The $\beta$ factor on the neighbour side is verified only for
+additive kernels.}
 \label{fig:band}
 \end{figure}
 
@@ -1187,9 +1258,24 @@ the natural attack on Problems~\ref{prob:P} and \ref{prob:Q} lives in exactly th
 probability space, and we regard their averaged switchings and their
 additive-structure dichotomy on the degree sequence (implemented via degree buckets)
 as the natural toolkit for future progress on both. Quantitative density windows for
-Ramsey-type classes go back to Erd\H{o}s and Szemer\'edi, with explicit dependencies
-in \cite{Liu}. Recent independent work on the problem includes \cite{DM} and the
-trace-class approach of \cite{PT}.
+Ramsey-type classes go back to Erd\H{o}s and Szemer\'edi \cite{ESz}, with explicit
+dependencies in \cite{Liu}.
+
+Sections~\ref{sec:frame}--\ref{sec:negative} sit inside a second line of work, on the
+structure that the Ramsey hypothesis forces. Bukh and Sudakov \cite{BS} introduced
+\emph{diversity} and proved the near-twin lemma that we quote at level $j=2$; Kwan and
+Sudakov \cite{KSu} used it to show that Ramsey graphs induce subgraphs of many distinct
+sizes; Kwan and Sauermann \cite{KSa} proved that the adjacency matrix of a Ramsey graph
+robustly has high real rank, which is the real-field form of Problem~\ref{prob:rank}; and
+\cite{KSSS} obtained the pointwise anticoncentration and the \emph{richness} property that
+dominates our level $j=1$. Our contribution to that line is the pair
+(Lemma~\ref{lem:decomp}, Table~\ref{tab:tensor}) together with Lemma~\ref{lem:corner} and
+Corollary~\ref{cor:C0}: an obstruction, at the level where these tools stop, with a
+threshold in $C$. We are not aware of a previously published barrier for this problem.
+
+Finally, \cite{DM} determines $N_k$ and $N_{\ge k}$ and exact values for small $k$ rather
+than addressing $f(n)/\log n \to \infty$, and \cite{PT} explicitly does not claim to
+improve the general lower bound; the small-order values originate in \cite{FMRS}.
 
 \section{Discussion: what carries beyond this problem}\label{sec:discussion}
 
@@ -1242,9 +1328,9 @@ $s$ vertices of density $q$ satisfy $\hom > C \log_2 s$? Achievability
 (Lemma~\ref{lem:corner}) gives $q$ down to $\Theta(1/C)$ and the quantitative
 Erd\H{o}s--Szemer\'edi theorem \cite{ESz,Liu} forbids only $q = o(1/(C\log C))$; by
 Remark~\ref{rem:direction} the mechanism of Corollary~\ref{cor:C0} is void for
-$C \ge 4.55$ and applicable only for $C \lesssim 2$, and the interval between is
-undecided. Closing it amounts to removing the factor $\log(1/q)$ from
-Erd\H{o}s--Szemer\'edi.
+$C \ge 4.55$ and applicable only for $C \lesssim 2c$, where $c$ is the
+Erd\H{o}s--Szemer\'edi constant, and the interval between is undecided. Closing it
+amounts to removing the factor $\log(1/q)$ from Erd\H{o}s--Szemer\'edi.
 \end{problem}
 
 \begin{problem}[the rank of a Ramsey graph]\label{prob:rank}
@@ -1252,13 +1338,21 @@ Does the hypothesis $\hom \le C\log_2 m$ force
 $\mathrm{rank}_{\mathbb{F}_2}(A) - \log_2 m \to \infty$? By the counting law of
 Section~\ref{sec:negative}(6) the answer decides \eqref{eq:loww} at $j = 3$ in opposite
 directions: rank $\log_2 m + O(1)$ makes the count $\Theta(m^2)$ and refutes it, while
-$2\log_2 m - O(1)$ makes it $\Theta(m)$ and sustains it. The extremal graphs of minimum
-$\mathbb{F}_2$-rank \cite{F2rank} are the symplectic graphs, which have
-$\alpha = \sqrt m$ exactly and hence leave the class at $m = 1024$ while lying inside it
-for $m \le 256$ ($\hom = 8$ and $16$, certified optimal); so the crossing point is
-$m \approx 512$ and no host of order at most $256$ can separate the two behaviours. We
-note that this is not the published rank-Ramsey problem \cite{BLS}, which concerns the
-real rank of the complement under a clique hypothesis alone.
+$2\log_2 m - O(1)$ makes it $\Theta(m)$ and sustains it (the dichotomy must respect the
+parity of the rank). By \cite[Thm.~8.10.1]{GR} the extremal graphs of minimum
+$\mathbb{F}_2$-rank are the symplectic graphs, which have $\alpha = \sqrt m$ exactly and
+hence leave the class at $m = 1024$ while lying inside it for $m \le 256$
+($\hom = 8$ and $16$, certified optimal); so the crossing point is $m \approx 512$ and no
+host of order at most $256$ can separate the two behaviours.
+
+Two remarks on the state of the art. Over $\mathbb{R}$ the corresponding question is
+settled in the strong sense: Kwan and Sauermann \cite{KSa} show that the adjacency matrix
+of a $C$-Ramsey graph \emph{robustly} has high rank, containing $\Omega(n^{2r})$
+invertible $r\times r$ submatrices for every fixed $r$. That argument gives nothing over
+$\mathbb{F}_2$, where the rank can drop to $\log_2 m$, which is exactly why the
+$\mathbb{F}_2$ version is the open one. And this is not the published rank-Ramsey problem
+\cite{BLS}, which concerns the real rank of the \emph{complement} under a clique
+hypothesis alone.
 \end{problem}
 
 \begin{thebibliography}{99}
@@ -1272,16 +1366,35 @@ problem \#82 (accessed August 2026).
 exponential improvement for diagonal Ramsey}, arXiv:2303.09521 (2023).
 \bibitem{DM} P.~W.~Dyson, B.~D.~McKay, \emph{Ramsey numbers for regular induced
 subgraphs}, arXiv:2604.08215 (2026).
+\bibitem{BE} B.~Bollob\'as, P.~Erd\H{o}s, \emph{Cliques in random graphs}, Math. Proc.
+Cambridge Philos. Soc. 80 (1976), 419--427.
 \bibitem{BLS} G.~Beniamini, N.~Linial, A.~Shraibman, \emph{The rank-Ramsey problem and
 the log-rank conjecture}, arXiv:2405.07337 (2024).
+\bibitem{BS} B.~Bukh, B.~Sudakov, \emph{Induced subgraphs of Ramsey graphs with many
+distinct degrees}, J. Combin. Theory Ser. B 97 (2007), 612--619.
 \bibitem{Erdos} P.~Erd\H{o}s, \emph{On some of my favourite problems in various
 branches of combinatorics}, in: Fourth Czechoslovakian Symposium on Combinatorics,
 Graphs and Complexity (1992).
 \bibitem{ESz} P.~Erd\H{o}s, E.~Szemer\'edi, \emph{On a Ramsey type theorem}, Period.
-Math. Hungar. 2 (1972), 295--299.
-\bibitem{F2rank} \emph{The $\mathbb{F}_2$-rank and size of graphs}, arXiv:2206.11625.
+Math. Hungar. 2 (1972), 295--299 (Collection of articles dedicated to the memory of
+Alfr\'ed R\'enyi, I).
+\bibitem{FMRS} S.~Fajtlowicz, T.~McColgan, T.~Reid, W.~Staton, \emph{Ramsey numbers for
+induced regular subgraphs}, Ars Combin. 39 (1995), 149--154.
+\bibitem{F2rank} G.~Beniamini, A.~Etgar, Y.~Kirkpatrick, \emph{The $\mathbb{F}_2$-rank
+and size of graphs}, arXiv:2206.11625 (2022).
+\bibitem{GR} C.~Godsil, G.~Royle, \emph{Algebraic Graph Theory}, Graduate Texts in
+Mathematics 207, Springer, 2001.
+\bibitem{HJ} R.~A.~Horn, C.~R.~Johnson, \emph{Topics in Matrix Analysis}, Cambridge
+University Press, 1991 (\S5.5).
 \bibitem{KL} A.~Kotlov, L.~Lov\'asz, \emph{The rank and size of graphs}, J. Graph
 Theory 23 (1996), 185--189.
+\bibitem{KSa} M.~Kwan, L.~Sauermann, \emph{An algebraic inverse theorem for the
+quadratic Littlewood--Offord problem, and an application to Ramsey graphs}, Discrete
+Anal. 2020:12; arXiv:1909.02089.
+\bibitem{KSu} M.~Kwan, B.~Sudakov, \emph{Ramsey graphs induce subgraphs of many
+different sizes}, Combinatorica 40 (2020), 283--305; arXiv:1711.02937.
+\bibitem{Mat} D.~W.~Matula, \emph{The largest clique size in a random graph}, Tech.\
+Rep.\ CS 7608, Southern Methodist University, 1976.
 \bibitem{KSW} M.~Krivelevich, B.~Sudakov, N.~Wormald, \emph{Regular induced subgraphs
 of a random graph}, Random Structures Algorithms 38 (2011), 235--250; arXiv:0808.2023.
 \bibitem{KSSS} M.~Kwan, A.~Sah, L.~Sauermann, M.~Sawhney, \emph{Anticoncentration in
@@ -1293,8 +1406,16 @@ arXiv:2602.03865 (2026).
 systems and matrices}, European J. Combin. 7 (1986), 151--160.
 \bibitem{LW} A.~Liebenau, N.~Wormald, \emph{Asymptotic enumeration of graphs by degree
 sequence, and the degree sequence of a random graph}, arXiv:1702.08373.
+\bibitem{New1} M.~E.~J.~Newman, \emph{Modularity and community structure in networks},
+Proc. Natl. Acad. Sci. USA 103 (2006), 8577--8582.
+\bibitem{New2} M.~E.~J.~Newman, \emph{Finding community structure in networks using the
+eigenvectors of matrices}, Phys. Rev. E 74 (2006), 036104.
+\bibitem{NN} R.~R.~Nadakuditi, M.~E.~J.~Newman, \emph{Graph spectra and the detectability
+of community structure in networks}, Phys. Rev. Lett. 108 (2012), 188701.
 \bibitem{PT} A.~F.~Ramos, D.~Barros Hulak, R.~J.~G.~B.~de Queiroz, \emph{Pair-trace
 absorption certificates for regular induced subgraphs}, arXiv:2604.23882 (2026).
+\bibitem{XM} G.-Z.~Xiao, J.~L.~Massey, \emph{A spectral characterization of
+correlation-immune combining functions}, IEEE Trans. Inform. Theory 34 (1988), 569--571.
 \end{thebibliography}
 
 \end{document}

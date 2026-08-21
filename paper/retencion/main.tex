@@ -38,7 +38,7 @@
 Let $f(n)$ denote the largest integer such that every $n$-vertex graph contains an
 induced regular subgraph on at least $f(n)$ vertices. An old problem of Erd\H{o}s,
 Fajtlowicz and Staton asks whether $f(n)/\log n \to \infty$; the known bounds are
-$f(n) = \Omega(\log n)$ (Ramsey) and $f(n) = O(\sqrt{n}\,\log^{1/4} n)$ (Alon,
+$f(n) = \Omega(\log n)$ (Ramsey) and $f(n) = O(n^{1/2}\log^{3/4} n)$ (Alon,
 Krivelevich and Sudakov), recently refined to $C\sqrt n$ by Dyson and McKay. We
 introduce the \emph{spread} coordinate $\spr(G) = \Delta(G) - \delta(G)$ and prove a
 two-phase reduction: if (i) there exist constants $\rho,\theta \in (0,1)$ with slope
@@ -80,7 +80,7 @@ factor (to $(\tfrac12+\eps)\log_2 n$, by the breakthrough of Campos, Griffiths, 
 and Sahasrabudhe \cite{CGMS} on diagonal Ramsey numbers), and no bound of order
 $\omega(\log n)$ is known. In the other direction, Bollob\'as (unpublished, see
 \cite{AKS}) showed $f(n) \le n^{1/2+\eps}$, Alon, Krivelevich and Sudakov \cite{AKS}
-improved this to $O(\sqrt{n}\,\log^{1/4} n)$, and a recent refinement gives $C\sqrt{n}$
+improved this to $O(n^{1/2}\log^{3/4} n)$, and a recent refinement gives $C\sqrt{n}$
 \cite{DM}. For the \emph{typical} graph, Krivelevich, Sudakov and Wormald \cite{KSW}
 proved that $F(G(n,\tfrac12)) = n^{2/3 + o(1)}$ with high probability (at most
 $2n^{2/3}$, and at least $k$ for any $k = o(n^{2/3})$).
@@ -239,7 +239,7 @@ since $\log M/\log n \to 1 - 1/p > 0$.
 Assume hypothesis (ii) of Theorem~\ref{thm:reduction} holds with exponent $\gamma$,
 and let $r$ be any constant such that every graph with $\spr > 1$ admits an
 $(r, \tfrac12)$-step (``one halving''). Since $f(n) = O(\sqrt n)$ \cite{DM} (the
-weaker bound $O(\sqrt n \log^{1/4} n)$ of \cite{AKS} yields the same exponent
+weaker bound $O(n^{1/2}\log^{3/4} n)$ of \cite{AKS} yields the same exponent
 constraint),
 \[
   \Bigl(1 - \tfrac{1}{p}\Bigr)\gamma \le \tfrac12,

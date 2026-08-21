@@ -56,7 +56,7 @@ parámetro con su evidencia y su debilidad declarada).
 ## 1. Introducción
 
 - #82 (Erdős–Fajtlowicz–Staton ~1980): `f(n)/log n → ∞`. Estado: `Ω(log n)` trivial
-  (Ramsey), techo `O(√n·log^{1/4}n)` (AKS, mejorando a Bollobás) y `C√n` (arXiv:2604.08215).
+  (Ramsey), techo `O(n^{1/2}·log^{3/4}n)` (AKS, mejorando a Bollobás) y `C√n` (arXiv:2604.08215).
 - **La contribución en una frase**: una reducción que LOCALIZA #82 en la coordenada del
   spread — el problema entero equivale a (P) un paso de contracción uniforme con
   pendiente > 1, más (Q) el problema restringido a grafos de spread ≤ 1 — junto con la

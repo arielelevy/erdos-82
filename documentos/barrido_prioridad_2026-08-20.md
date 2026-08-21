@@ -35,7 +35,7 @@ Definición: c-nearly regular  ⟺  ∆(G) ≤ c·δ(G)          ← RATIO multi
 Prop 1.1    f(n,K) ≥ n^{1−b/K}  (K ≥ 2,1)
 Thm 1.2     densidad ≥ p ⟹ inducido (1+ε)-nearly-regular de ≥ 0,5(ε/6)^{144/(ε²ln(1/p))}·n
 Thm 1.3     f(n, 1+ε) ≥ n^{ε²/(250·ln(1/ε))}
-Thm 1.4     f(n,1) ≤ O(n^{1/2}·log^{1/4}n)               ← mejora de Bollobás
+Thm 1.4     f(n,1) ≤ O(n^{1/2}·log^{3/4}n)               ← mejora de Bollobás
 y declaran: "We are unable to prove or disprove this conjecture" (f(n,1)/ln n → ∞)
 ```
 
@@ -55,7 +55,7 @@ hacia exacto         Thm 1.3: n^{ε²/250ln(1/ε)}     f ≥ n^{(1−1/p)(2/3)} 
 ```
 
 **Ninguna búsqueda encontró una reducción del tipo umbral/techo para #82.** Además el
-techo del paper debe citar Thm 1.4 de AKS (`O(n^{1/2}log^{1/4}n)`) junto a la mejora
+techo del paper debe citar Thm 1.4 de AKS (`O(n^{1/2}log^{3/4}n)`) junto a la mejora
 `C·√n` del type-based reciente.
 
 ## 3. Los demás enunciados

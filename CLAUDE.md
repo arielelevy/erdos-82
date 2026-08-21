@@ -10,7 +10,7 @@
 **Erdős #82** (Erdős–Fajtlowicz–Staton, ~1980). `F(G) = max{|U| : G[U] regular}` (inducido),
 `f(n) = min{F(G) : |V|=n}`. Probar `f(n)/log n → ∞`. Abierto desde ~1980. Es **#82**, no #81.
 Cotas: `f = Ω(log n)` (Ramsey; la constante mejoró a `(½+ε)log₂n` por CGMS 2023),
-`f = O(√n·log^{1/4}n)` (AKS), refinado a `C√n` (Dyson–McKay, arXiv:2604.08215).
+`f = O(n^{1/2}·log^{3/4}n)` (AKS, Thm 1.4), refinado a `C√n` (Dyson–McKay, arXiv:2604.08215).
 
 Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 

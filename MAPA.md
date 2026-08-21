@@ -427,6 +427,11 @@ la arquitectura `(P-1)+(P-2′)` no afirma nada (blanco vacío, no falso).
   comunidades con densidades distintas, `λ = m/18`, C-Ramsey, CERO casi-gemelos) y la reparación
   es **DEFLACIÓN** (= el Lema F.1 de (RAM)): quitar top-`r` autovectores mata la estructura y
   RETIENE los gemelos (`explotado` conserva `ρ̃_max = 0,99`) — `R1_bspec_falsa_en_clase_2026-08-19.md`.
+  ⚠⚠⚠ **RETIRADO 21/08 (gate B)**: el contraejemplo `2com` estaba MAL CONSTRUIDO (bug:
+  era `G(m,0.75)` homogéneo) y, bien construido, está **FUERA de clase con certificado**
+  (clique 26 > cap 25). Dentro del cap de densidad `κ ≤ 0,044 ≪ 0,237` ⟹ **no hay
+  contraejemplo conocido a `B_spec` global en clase**; la cadena vuelve a UNA hipótesis.
+  `GATE_paperB_2026-08-21.md` §1a. El texto que sigue queda como registro.
   ⟹ **(P-3) cuantitativo ⟸ (B_spec-defl) + deslocalización del top-r + p₀** (dos hipótesis de
   host donde había una; Medidas, no Probadas).
   ★★ **Y la deslocalización quedó CUANTIFICADA Y ACHICADA el mismo día**

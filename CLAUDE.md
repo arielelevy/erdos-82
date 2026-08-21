@@ -980,6 +980,18 @@ paper/arxiv/             ← paquete de envío + checklist
   de producto gana contra estructura multiplicativa y pierde contra umbral (las dos fuera de clase).
   ⚠ Sin poder para la versión fina (`#cerca = 0` en clase), y `B_spec` sigue **Medida no Probada**,
   ahora sobre `X_c`.
+- **⚠⚠⚠ RETIRADO EL 21/08 POR EL GATE B — `B_spec` global NO está refutada en clase**
+  (`GATE_paperB_2026-08-21.md` §1a). Dos hallazgos independientes tumban el contraejemplo:
+  (i) **BUG de código propio**: `R1_deloc.py comunidades(m,[0.75])` tomaba `k=1` ⟹ el host
+  llamado `2com` era un **`G(m,0.75)` HOMOGÉNEO** (verificado; corregido); (ii) el `2com`
+  bien construido está **FUERA de clase con certificado** (testigo CP-SAT: clique de 26
+  verificado a mano contra el cap `2,5log₂1024 = 25`; primer momento `ω ≈ 43` en el bloque
+  denso). Y con `p_in` dentro del cap de densidad (`2^{−2/C} = 0,574`) la modularidad da
+  `κ = 0,044/0,031/0,024` a `m = 512/1024/2048` — **muy por debajo del escape `0,237`** y
+  decreciendo. ⟹ **la cadena de casi-gemelos vuelve a colgar de UNA hipótesis (`B_spec`,
+  Medida) en vez de tres**; deflación y deslocalización quedan como robustez, no necesidad.
+  ⚠ No prueba `B_spec` en clase: dice que su refutación no valía. Lo que sigue abajo queda
+  como registro histórico de esa refutación retirada.
 - **⚠⚠⚠ `B_spec` GLOBAL ES FALSA DENTRO DE LA CLASE — y la reparación es DEFLACIÓN = el F.1 de
   (RAM) (19/08)** — `R1_bspec_falsa_en_clase_2026-08-19.md`. Al ver el centrado de (RAM) como
   **modularidad** apareció el contraejemplo: **`2com`** (mitad con densidad interna `¾`, resto `½`)

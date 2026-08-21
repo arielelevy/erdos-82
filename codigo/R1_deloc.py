@@ -85,9 +85,13 @@ def explotado(m, seed):
 
 
 def comunidades(m, dens, seed):
-    """bloques iguales con densidades internas dens y cross 1/2."""
+    """bloques iguales con densidades internas dens y cross 1/2.
+    ⚠ BUG CORREGIDO (gate B, 21/08): con len(dens)=1 el codigo viejo hacia k=1 => h=m =>
+    P[0:m,0:m]=dens[0], o sea un G(m,p) HOMOGENEO en vez de dos comunidades. La fila '2com'
+    de R1_deloc_cuantificada §5 midio ese host equivocado. Ahora el numero de bloques es
+    len(dens)+1 cuando se pasa una sola densidad (el resto queda a 1/2)."""
     r = np.random.default_rng(seed)
-    k = len(dens)
+    k = max(2, len(dens))
     h = m // k
     P = np.full((m, m), 0.5)
     for i, p in enumerate(dens):

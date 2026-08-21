@@ -1,4 +1,15 @@
-# ⚠⚠ `B_spec` GLOBAL ES FALSA DENTRO DE LA CLASE — y la reparación es DEFLACIÓN (= F.1 de RAM)
+# ⚠⚠⚠ NOTA RETIRADA (21/08, gate B) — el contraejemplo estaba mal construido y está fuera de clase
+
+> **ESTA NOTA QUEDA COMO REGISTRO HISTÓRICO. Su conclusión no vale.**
+> (1) BUG propio: `R1_deloc.py comunidades(m,[0.75])` construía un `G(m,0.75)` HOMOGÉNEO,
+> no dos comunidades (verificado y corregido el 21/08). (2) El `2com` bien construido NO
+> está en la clase: testigo CP-SAT de clique 26 verificado a mano contra el cap 25 a
+> `m=1024` (primer momento: `ω ≈ 43` en el bloque denso). (3) Con `p_in` dentro del cap de
+> densidad de la clase, `κ = λ/m ≤ 0,044` y decreciendo, contra el escape `0,237`.
+> ⟹ **`B_spec` global NO está refutada dentro de la clase.** Detalle:
+> `GATE_paperB_2026-08-21.md` §1a.
+
+# (histórico) `B_spec` GLOBAL ES FALSA DENTRO DE LA CLASE — y la reparación es DEFLACIÓN (= F.1 de RAM)
 
 > **Qué es esto.** Al identificar el centrado de (RAM) con la **modularidad**
 > (`R1_casigem_producto`) apareció el contraejemplo: **dos comunidades aleatorias con densidades

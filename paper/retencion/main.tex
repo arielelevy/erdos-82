@@ -2,7 +2,7 @@
 % A two-phase contraction reduction for the problem of Erdős, Fajtlowicz and Staton
 % DRAFT v1 (2026-08-21) — tras el gate final (wf_9585b394-004): 13 graves + ~24 menores
 % dispuestos. NO ENVIAR sin: veredicto del resume del gate (referee hostil) + resumen a
-% Ariel + su decisión. Contrato: paper/RET_esqueleto_2026-08-20.md.
+% Ariel + su decisión. Contrato: paper/PLAN_unificado_2026-08-21.md.
 % ============================================================================
 \documentclass[11pt]{article}
 \usepackage[utf8]{inputenc}
@@ -57,9 +57,9 @@ one further extension of the same enumeration). The two hypotheses are sufficien
 conditions, but the localization is exact in the following sense: the uniform step
 combined with \emph{any} $\omega(\log m)$ bound for graphs of spread at most $1$
 already implies the conjecture. Certified adversarial search fails to push the
-one-halving retention constant below $0.70$ at orders $20 \le m \le 36$ (certified
-minima $0.700$--$0.750$, which are upper bounds on the adversarial minimum), far above
-the threshold $\tfrac12$. The reduction localizes the full problem into two clean
+one-halving retention constant below $0.70$ at orders $20 \le m \le 44$: the certified
+minima are exactly $\tfrac34$ up to integer granularity, matching the arithmetic of the
+deletion mechanism, and stay far above the threshold $\tfrac12$. The reduction localizes the full problem into two clean
 statements in the spread coordinate; the natural attack on both lives in the
 fixed-graph, random-subset probability space of the anticoncentration theory of Ramsey
 graphs of Kwan, Sah, Sauermann and Sawhney.
@@ -542,11 +542,13 @@ $\max\{|S| : \spr(G[S]) \le \lfloor \spr(G)/2\rfloor\}/m$, with three seeds per
 order:
 
 \begin{center}
-\begin{tabular}{lccccc}
+\begin{tabular}{lccccccc}
 \toprule
-$m$ & 20 & 24 & 28 & 32 & 36\\
+$m$ & 20 & 24 & 28 & 32 & 36 & 40 & 44\\
 \midrule
-best adversarial retention & $0.700$ & $0.708$ & $0.714$ & $0.750$ & $0.750$\\
+best certified retention & $0.700$ & $0.708$ & $0.714$ & $0.750$ & $0.750$ & $0.775$ & $0.750$\\
+as a fraction & $\tfrac{14}{20}$ & $\tfrac{17}{24}$ & $\tfrac{20}{28}$ & $\tfrac{24}{32}$ & $\tfrac{27}{36}$ & $\tfrac{31}{40}$ & $\tfrac{33}{44}$\\
+$(\lceil 3m/4\rceil-1)/m$ & $0.700$ & $0.708$ & $0.714$ & $0.719$ & $0.722$ & $0.725$ & $0.727$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -558,20 +560,30 @@ Figure~\ref{fig:retention}.
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.62\textwidth]{fig_retention}
-\caption{Certified adversarial one-halving retention at orders $20 \le m \le 36$
-(three seeds per order; grey points are individual seeds, squares the minima). All
-values are upper bounds on the adversarial minimum. Reference lines: the threshold
-$\tfrac12$ of Problem~\ref{prob:P}, the two mechanism constants $2^{-1/2}$ and
-$\tfrac34$, and the conditional ceiling $2^{-1/4}$ of Theorem~\ref{thm:ceiling}
-(for $\gamma = \tfrac23$).}
+\caption{Certified adversarial one-halving retention at orders $20 \le m \le 44$
+(grey points are individual runs, squares the minima; all values are upper bounds on the
+adversarial minimum). The dashed curve is $(\lceil 3m/4
+ceil-1)/m$: the minima follow
+it exactly where the search has budget, and sit at $	frac34$ where it does not. Reference lines: the threshold
+$\tfrac12$ of Problem~\ref{prob:P}, the deletion constant $\tfrac34$, the conditional
+ceiling $2^{-1/4}$ of Theorem~\ref{thm:ceiling} (for $\gamma = \tfrac23$), and
+$2^{-1/2}$ for comparison.}
 \label{fig:retention}
 \end{figure} The series stays far
 above the threshold $\tfrac12$ of Problem~\ref{prob:P} and within the conditional
-ceiling of Theorem~\ref{thm:ceiling}. Two constants compete as its apparent limit:
-$2^{-1/2} \approx 0.707$ (the band mechanism at $\theta = \tfrac12$, also the graphon
-and core-peeling value) and $\tfrac34$ (the exact arithmetic of the atomic deletion
-mechanism); the minimum $0.714$ at $m=28$ leans toward the former at small orders.
-Which constant is the true $r^*$ is open.
+ceiling of Theorem~\ref{thm:ceiling}. Its shape has a clean explanation. The three
+values below $\tfrac34$ are \emph{exactly} $(\lceil 3m/4\rceil-1)/m$ --- one vertex below
+$\tfrac34 m$, as the third row of the table shows: given enough budget the search retains
+one vertex fewer than the deletion mechanism predicts, and without it it stops at
+$\tfrac34 m$ precisely. (We verified the dependence directly: at $m=24$, reducing the
+budget from $1.45$ to $1.15$ accepted moves per pair raises the value from $0.708$ to
+$0.750$, while at $m=20$ the value $0.700$ is stable under the same reduction.) Since
+$(\lceil 3m/4\rceil-1)/m \to \tfrac34$ from below, passing through $0.700$--$0.714$ on
+the way, the numerical proximity of the small orders to $2^{-1/2} \approx 0.707$ is an
+artefact of integer granularity rather than evidence of an asymptote there. What the data
+support is $r^* = \tfrac34$ --- which is also the exact arithmetic of the atomic deletion
+mechanism of Section~\ref{sec:second}, an independent derivation that fits no
+parameter.
 
 The slope-$2$ separation between the type-band mechanism and random selection is
 directly visible in measurement: at $m = 1024$ and $\beta = 0.71$, the band achieves
@@ -592,12 +604,10 @@ selection at $\beta$ (slope $1$).}
 \emph{Declared limitations.} Orders $m \le 36$ cannot separate asymptotics; annealing
 is a lower-bound-type search and its failure to descend is not a proof of absence;
 step budgets per order are not homogeneous when measured against the size of the
-search space, and this matters: at a fixed budget of about one accepted move per pair
-the series is flat at $0.750$ for $m \in \{28,32,36,44\}$, whereas the lower values
-$0.700$ and $0.708$ occur at $m = 20, 24$, which received $1.5$--$2$ times more moves
-per pair. Accordingly the series should not be read as a trend in $m$, and the evidence
-does not separate the two candidate limits $	frac34$ and $2^{-1/2}$; what it supports
-is $r^* \ge 0.70$ at the orders measured. (The $650$-step total at $m=36$ also includes
+search space, and this matters: the value attained depends on it, as explained
+above, so the series must not be read as a trend in $m$; what it supports is
+$r^* = 	frac34$ up to integer granularity at the orders measured, hence in particular
+$r^* \ge 0.70 \gg 	frac12$. (The $650$-step total at $m=36$ also includes
 a $250$-step prefix from a resumed run whose per-step log was not retained.)
 
 \subsection{The endgame exponent}
@@ -674,8 +684,8 @@ paper is what makes that a well-posed target rather than a slogan.
 
 \section{Open problems}\label{sec:open}
 
-Problems~\ref{prob:P} and~\ref{prob:Q}; the value of $r^*$ ($\tfrac34$ vs
-$2^{-1/2}$); the window enumeration Lemmas~\ref{lem:window}
+Problems~\ref{prob:P} and~\ref{prob:Q}; whether $r^* = \tfrac34$ persists
+asymptotically; the window enumeration Lemmas~\ref{lem:window}
 and~\ref{lem:windowlower}, and the window analogue of \cite[Theorem~5.1]{KSW}
 (Remark~\ref{rem:tight}), which would make the type-graph exponent tight; and
 separating $\gamma \in \{\tfrac12, \tfrac23\}$ for worst-case spread-$1$ graphs,

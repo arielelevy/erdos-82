@@ -1,0 +1,26 @@
+{
+ "m": 1024,
+ "beta": 0.71,
+ "banda": [
+  {
+   "host": "aks",
+   "etiqueta": "AKS kernel",
+   "s": 314.0,
+   "theta_banda": 0.4840764331210191,
+   "theta_azar": 0.7038216560509554
+  },
+  {
+   "host": "dm12",
+   "etiqueta": "12-type ladder",
+   "s": 418.0,
+   "theta_banda": 0.49521531100478466,
+   "theta_azar": 0.7248803827751196
+  }
+ ],
+ "borrado": {
+  "retencion": 0.75,
+  "gap0": 128.27734375,
+  "gap1": 65.447265625,
+  "theta_total": 0.631578947368421
+ }
+}

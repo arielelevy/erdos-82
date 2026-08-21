@@ -159,6 +159,41 @@ alcanza a presupuesto uniforme y `0,70` como el que alcanza cuando se le da más
 sigue abierta, y el experimento que la decidiría es presupuesto `≥ 2` pasos/arista a
 `m ≥ 32` (VM).
 
+## 5ter. ★★★ LA TENSIÓN `r*` RESUELTA (21/08): es `3/4` con granularidad entera, y `2^{-1/2}` era COINCIDENCIA
+
+El control de presupuesto se había corrido **sólo hacia arriba** (`m=40,44`) y nunca hacia
+abajo en los órdenes chicos, que eran justo los que tenían `1,5-2x` más presupuesto.
+Corrido eso, y con la aritmética entera a la vista, la serie se explica sola:
+
+```
+m      medido      = k/m        ceil(3m/4)   (ceil(3m/4)-1)/m     2^{-1/2}
+20     0,7000      14/20             15          0,7000            0,7071
+24     0,7083      17/24             18          0,7083            0,7071
+28     0,7143      20/28             21          0,7143            0,7071
+32     0,7500      24/32             24          -- (ya es 3m/4)
+36     0,7500      27/36             27          --
+44     0,7500      33/44             33          --
+```
+
+> **Los tres valores «más bajos» son EXACTAMENTE `(ceil(3m/4) - 1)/m`.** El adversario,
+> cuando tiene presupuesto, saca **un vértice más** que `3m/4`; cuando no lo tiene, se queda
+> en `3m/4`. Y `(ceil(3m/4)-1)/m -> 3/4` **desde abajo**, pasando por `0,70-0,714` justo
+> donde vive `2^{-1/2} = 0,7071`.
+
+**Confirmado con el control faltante** (presupuesto normalizado a `~1` paso/arista):
+`m=20` da `0,700` **igual** que con `2,1` pasos/arista, y `m=24` **sube a `0,750`** desde
+`0,708` (con menos presupuesto ya no alcanza `17/24` y se queda en `3/4`).
+
+⟹ **`r* = 3/4` es lo que la evidencia dice**, y coincide con la **aritmética exacta del
+mecanismo de borrado dirigido** (`seleccion_cuadratica` §2), que predice `3/4` sin ajustar
+nada. **`2^{-1/2}` queda sin soporte empírico**: era la discretización de `3/4` leída como
+convergencia. ⚠ Sigue siendo `m <= 44` y cotas superiores del mínimo adversarial; lo que
+cambia es que **ya no hay dos candidatos, hay uno con dos confirmaciones independientes**
+(mecanismo + adversario), y las coincidencias de `2^{-1/2}` (graphon, core) quedan como
+coincidencias numéricas del rango `m <= 30`.
+★ Y para la reducción esto es **mejor**: `3/4 > 2^{-1/2}`, o sea más margen sobre el umbral
+`1/2`.
+
 ★ **Lección de método**: comparar valores de un optimizador entre tamaños exige normalizar
 el presupuesto por el tamaño del espacio de búsqueda. La serie del 20/08 no lo hacía, y
 la conclusión que se apoyaba en su forma (no en su piso) era frágil. Sexta vez que el

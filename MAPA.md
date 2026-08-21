@@ -134,6 +134,26 @@ del paper A/B        el paso suave no-graphon (Esquema: dos términos Theta(sigm
 - **`k`-swaps / C4**: el descenso local sobrevive a la banda (`k=3` da 100 % a `m=256,
   y=17`); la enumeración completa topa en `k=4`.
 - **(BOOT′ v2) / T1-RLCD**: retomables. Archivo del MAPA §4octies/§5.
+- ★★★ **RAMA B, 22/08 (tarde): el CRUCE, y por que los datos de j=3 del repo son ILEGIBLES.**
+  El extremal de rango F2 minimo es explicito (el grafo SIMPLECTICO, `A_uv = B(u,v)` con `B`
+  simplectica sobre `F2^n`): rango `= n = log2 m` exacto, twin-free, y `hom` certificado
+  OPTIMO `8` a `m=64` y `16` a `m=256`, o sea **EN CLASE**. ⚠ Pero su `alpha = 2^{n/2} = √m`
+  es TEOREMA, y `√m > 2,5log₂m` desde `m = 1024` ⟹ **la familia sale de la clase en 1024**.
+  ⟹ **el cruce cae en `m ~ 512`, y TODOS los datos de `j=3` del repo estan a `m <= 256`**, o
+  sea en el regimen donde rango-minimo y C-Ramsey son compatibles y los dos modelos
+  (`r = log₂m + O(1)`, que REFUTA (LOW-W) a `j=3`, contra `r = 2log₂m − O(1)`, que la
+  sostiene) son ambos realizables ⟹ **ninguno de esos datos puede distinguirlos.**
+  ★ Predicción falsable para la VM: a `m = 1024` un grafo EN CLASE no deberia poder llegar a
+  `rank_F2 = 10`. Si el recocido lo consigue, (LOW-W) a `j=3` esta refutada; si se estanca en
+  `~20`, (RANK-R) gana evidencia por primera vez.
+  `documentos/R1_simplectico_2026-08-22.md`
+- ⚠ **Y el posicionamiento en literatura, hecho** (`R1_ramaB_rango_LITERATURA_2026-08-22.md`):
+  el «rank-Ramsey» publicado (Beniamini-Linial-Shraibman, arXiv:2405.07337) es rango **REAL**
+  del **COMPLEMENTO** con solo `omega` chico ⟹ **no es nuestro objeto**. Y el puente que yo
+  esperaba (`rank -> #filas distintas -> hom`, analogo de Kotlov-Lovasz) esta **MUERTO**: sobre
+  `F2` no vale (teorema, arXiv:2206.11625: el minimo twin-free a `m=2^n` es `n` si `n` par y
+  `n+1` tight si impar) y lo refuta el propio `j3_m128_d9` (rango 8, 128 filas distintas).
+  ⟹ el palomar de gemelos da `alpha >= 1`: vacio, como `R1_familia_unica` §5 ya decia.
 - ★★★ **RAMA B, 22/08: el «hueco j >= 3» es el RANGO F2.** El conteo de (LOW-W) a nivel
   j es C(m,j)/2^r con r = rank_F2(A), y el adversario en clase lo maximiza colapsando el rango
   a r ~ 2log2(m) - 6 (medido 8 a m=128 y 10 a m=256, exacto). Con ese único parámetro se

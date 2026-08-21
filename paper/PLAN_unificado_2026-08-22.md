@@ -229,7 +229,15 @@ el paso suave no-graphon   Esquema (dos términos Θ(σ√m) sin acotar)
    el RANGO F2: conteo = C(m,j)/2^r, el adversario colapsa r a ~2log2m - 6, y con ese unico
    parametro se derivan seis mediciones que estaban separadas (0,6-3,5 %). La rama B pasa a
    ser UN ESCALAR: (RANK-R) cuan bajo puede ser rank_F2(A) en un C-Ramsey.
-   ⚠ Proximo movimiento: LEER la literatura rank-Ramsey (Beniamini-Nisan), no computar.
+   ✅ LITERATURA LEIDA (R1_ramaB_rango_LITERATURA_2026-08-22.md): el rank-Ramsey publicado
+   (arXiv:2405.07337) es rango REAL del COMPLEMENTO con solo omega chico => NO es nuestro
+   objeto; y el puente rank->hom esta MUERTO sobre F2 (arXiv:2206.11625 + contraejemplo
+   propio) => el palomar de gemelos es vacio.
+   ✅ Y EL TEST DECISIVO, CORRIDO (R1_simplectico_2026-08-22.md): el simplectico tiene rango
+   F2 minimo y esta EN CLASE a m=64 y 256 (hom 8 y 16, CP-SAT OPTIMO), pero su alpha = sqrt(m)
+   es teorema y cruza el cap en m=1024 => el CRUCE cae en m~512 y TODOS los datos de j=3 del
+   repo (m<=256) viven debajo => no pueden distinguir los dos modelos. Queda una PREDICCION
+   falsable para la VM: a m=1024 un grafo en clase no deberia alcanzar rank_F2 = 10.
    ⚠ Y §6 tiene que dejar de citar advb_j3_m256: esta FUERA de clase (testigo verificado).
 5. VM: hom certificados de los hosts que §6, §7 y §10 citan (2com/4com/mult2 a m >= 1024);
    re-medir las filas 2com de R1_deloc con el host CORREGIDO y el cap FUERTE; el pipeline

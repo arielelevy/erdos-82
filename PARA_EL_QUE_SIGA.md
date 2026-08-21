@@ -11,7 +11,11 @@
 >                  la reducción bifase por SPREAD (no capeada; conclusión POLINOMIAL)
 > paper B (R1)     SUSPENDIDO por su gate: 17 bloqueantes, falla el marco
 > plan vigente     paper/PLAN_unificado_2026-08-21.md  (A+B en uno)
-> frente activo    el Lema L2.2-ventana, paso 1 PROBADO el 21/08
+> frente activo    el Lema L2.2-ventana. ⚠ su «paso 1 PROBADO el 21/08» es FALSO
+>                  (aritmética: k²w² = kL², no L²) ⟹ cuesta e^{O(kL²)}, por vértice.
+>                  Llega al Lema 4.6, NO al 4.5 ⟹ el Thm 4.8 sigue condicional en pleno.
+>                  El paper NO está afectado: siempre dijo «per-vertex». Detalle:
+>                  documentos/L22ventana_paso1_2026-08-21.md
 > lo que cambió    (a) «B_spec global es falsa en clase» RETIRADA (bug + fuera de clase);
 >                  (b) `(ND-w)` de TAMAÑO resuelto por richness de KSSS §4.1 y el Lema 2
 >                  (Turán) DOMINADO; (c) el WLOG C-Ramsey tiene cap potencial en C

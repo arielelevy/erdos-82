@@ -172,8 +172,18 @@ m      medido      = k/m        ceil(3m/4)   (ceil(3m/4)-1)/m     2^{-1/2}
 28     0,7143      20/28             21          0,7143            0,7071
 32     0,7500      24/32             24          -- (ya es 3m/4)
 36     0,7500      27/36             27          --
+40     0,7750      31/40             30          -- ⚠ UN VERTICE ARRIBA de 3m/4
 44     0,7500      33/44             33          --
 ```
+
+⚠⚠ **El `m=40` estaba OMITIDO de esta tabla** (relectura 21/08, tarde): es el único de los
+siete órdenes que **no** cae en `3m/4` ni un vértice abajo — cae un vértice **arriba**,
+`31/40`, y con presupuesto comparable al de `m=44` (`800/780` contra `950/946` pasos por
+par, y ambos con un movimiento descartado por timeout). No lo explica el presupuesto y no
+tengo explicación. Queda declarado como medido en el paper (§5 y limitaciones). ⟹ la lectura
+«los tres valores bajos son `(ceil(3m/4)-1)/m` y el resto se queda en `3m/4`» vale para
+**seis de siete**, no para los siete; `r* = 3/4` sigue siendo lo que la evidencia sostiene
+mejor, con un punto en contra declarado en vez de omitido.
 
 > **Los tres valores «más bajos» son EXACTAMENTE `(ceil(3m/4) - 1)/m`.** El adversario,
 > cuando tiene presupuesto, saca **un vértice más** que `3m/4`; cuando no lo tiene, se queda

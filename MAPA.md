@@ -18,7 +18,7 @@ LÍNEA               ESTADO                                        QUÉ FALTA
 (RAM)               CERRADA 16/08 — capeada por hom <= 2log2 n    sólo la vara (VM) para T2
 paper A (spread)    LISTO, gateado 2 veces, 11 pp                 decisión de envío de Ariel
 paper B (R1/Ramsey) SUSPENDIDO por su gate (17 bloqueantes)        reescribir el marco
-paper unificado     PLAN escrito, es el destino                   el paso 2 del lema ventana
+paper unificado     PLAN escrito, pero su APUESTA se cayó         re-decidir el eje (§2)
 R1 (marco C-Ramsey) vivo como fuente de material, no como paper    el BALANCE de clases
 ```
 
@@ -27,21 +27,31 @@ aunque lleve más tiempo. El hilo: *el problema se reduce a una contracción de 
 contracción exige segundo orden; el segundo orden funciona en los extremales conocidos y
 tiene una obstrucción identificada (matriz → tensor) en el caso general.*
 
-## 2. El frente activo: el Lema L2.2-ventana
+## 2. El frente activo: el Lema L2.2-ventana — ⚠ REEVALUADO EL 21/08 (tarde)
 
-`documentos/L22ventana_paso1_2026-08-21.md`. Es el único abierto del paper A y **el de
-mayor valor esperado del tablero**: si sale, el teorema de tipos deja de ser condicional
-⟹ *«#82 vale con cota polinomial para toda la familia de construcciones extremales
-conocidas»*, y además paga el condicional del paper type-based ya enviado.
+`documentos/L22ventana_paso1_2026-08-21.md`. Sigue siendo el único abierto del paper A,
+pero **dejó de ser «el de mayor valor esperado del tablero»**: el paso 1 no es lo que la
+nota de la mañana decía.
 
 ```
-PASO 1  el cambio de medida ventana -> homogéneo cuesta e^{O(L^2)}     PROBADO 21/08
-        (kernel aditivo: de (f_u+f_v)^2 sólo 2 f_u f_v no es aditivo,
-         y |sum A_uv f_u f_v| <= k^2 w^2/8 = L^2/8)
-        verificado exhaustivo k=5,6: residuo/L^2 = 0,009-0,031, no crece con k
-PASO 2  max_d [ e^{g(d)} Pr_q[deg=d] ] <= C k^{O(1)} p_k(q)            ABIERTO, aislado
-        cuenta gruesa favorable: el exponente neto es cuadrático en ||delta||_2 con
-        coeficiente principal NEGATIVO, máximo O(L^2) => debería ser lectura de LW + álgebra
+PASO 1  ⚠⚠ el «cuesta e^{O(L^2)}, CONSTANTE en k» es FALSO. Cuesta e^{O(k L^2)}.
+        El error: k^2 w^2/8 = L^2/8 pide k*w = L; la hipótesis es w*sqrt(k) <= L,
+        con la cual k^2 w^2 = k*L^2.                            (aritmética, Probado)
+        MEDIDO con script versionado (codigo/l22ventana_paso1.py, exhaustivo,
+        2^C(k,2) grafos, k=5,6,7): res/L^2 = 0,0171/0,0200/0,0244 a L=0,5
+        => ley c*k^{0,87-1,04}, ajuste al 2,7 % = LINEAL en k, no constante.
+        La tabla vieja (k=5,6, «idéntico») no reproduce y tenía la tendencia al revés.
+        SOBREVIVE: la estructura (la no-aditividad está toda en f^T A f) y el
+        diagnóstico de la pérdida (la cota NO usa el centrado sum f = 0; para A
+        completo el costo sí es O(L^2), pero el PEOR A de la fibra cuesta Theta(k L^2)).
+        LLEGA al Lema 4.6 (inferior: ya tolera e^{-C k}) — NO al 4.5 (superior:
+        pide C independiente de k) => el Teorema 4.8 sigue condicional EN PLENO,
+        y esto NO paga el condicional del paper type-based.
+PASO 2  max_d [ e^{g(d)} Pr_q[deg=d] ] <= C k^{O(1)} p_k(q)            ABIERTO, sin cambios
+        pero ya no es «la mitad que falta»: con el paso 1 en e^{O(k L^2)}, cerrarlo
+        deja el producto en e^{O(k L^2)} => no cierra 4.5.
+LO QUE  un argumento que explote el centrado UNIFORMEMENTE sobre la fibra, o que
+FALTA   restrinja la clase de d. Es una idea nueva, no álgebra ni lectura de LW.
 ALCANCE vale para kernels ADITIVOS (= AKS, Dyson-McKay = el modelo del teorema de tipos);
         para W Lipschitz general el término no aditivo no es sólo f_u f_v
 ```

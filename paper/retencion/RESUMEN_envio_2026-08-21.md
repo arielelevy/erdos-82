@@ -11,26 +11,28 @@
 ```
 Theorem 2.2   reducción bifase: paso (ρ,θ) UNIFORME p>1 + endgame γ>0     PROBADO
               ⟹ f(n) ≳ n^{(1−1/p)γ}                                       (prueba de ½ pág)
-Corollary 2.3 localización débil: paso uniforme + F = ω(log m) en          PROBADO
+Corollary 2.4 localización débil: paso uniforme + F = ω(log m) en          PROBADO
               spread ≤ 1 ⟹ LA CONJETURA — lo que legitima "reduction"     (3 líneas)
-Theorem 2.4   techo condicional r ≤ 2^{−1+1/(2γ)} (0,841 si γ=2/3;        PROBADO como
+Theorem 2.5   techo condicional r ≤ 2^{−1+1/(2γ)} (0,841 si γ=2/3;        PROBADO como
               sin techo si γ=½)                                            implicación
 Prop 3.2      azar: sólo θ ≤ ρ+o(1) (exacto en suaves, DEFINIDO);          PROBADO
               afín-en-grado se cancela (identidad)                         (alcance fino)
 Remark 3.3    banda por rango: retiene ≤ ½ en dos-átomos (EN el umbral)    aritmética
 Theorem 4.1   banda por TIPO con pendiente 2, CON hipótesis de             PROBADO
               heterogeneidad genuina en el enunciado, prueba inline        (Chernoff+Bernstein)
-Lemma 4.4     SEL: selección balanceada masa fija, max(σ,1)√log m          PROBADO módulo
+Lemma 4.3     SEL: selección balanceada masa fija, max(σ,1)√log m          PROBADO módulo
                                                                            Banaszczyk+LSV
-Lemmas 4.6/4.7 los DOS lemas ventana (enumeración sup + punto inf)         ASUMIDOS, exactos,
+Lemmas 4.5/4.6 los DOS lemas ventana (enumeración sup + punto inf)         ASUMIDOS, exactos,
               con paridad correcta y estado de LW/KSW preciso              con fuente esperada
-Theorem 4.8   tipos: F ≥ m^{2/5−o(1)} módulo 4.6/4.7 ⟹ la conjetura       CONDICIONAL
+Theorem 4.8   tipos: F ≥ m^{2/5−o(1)} módulo 4.5/4.6 ⟹ la conjetura       CONDICIONAL
               vale para TODAS las construcciones extremales conocidas      (2 supuestos)
 Remark 4.9    con la 3ª extensión (Thm 5.1-ventana de KSW): ½, tight       declarado NO asumido
-§5            serie adversarial certificada 0,700–0,750 (cotas             MEDIDO, criterios
-              SUPERIORES del mínimo; 3 semillas × 5 órdenes; TODAS         prefijados, testigos
-              las limitaciones declaradas, γ agnóstico, serie              re-verificados
-              spread-1 de 3 puntos con pendiente 0,536 reportada)
+§5            serie adversarial certificada 0,700–0,775 (cotas             MEDIDO, criterios
+              SUPERIORES del mínimo; 3 semillas en m=20..36, 2 corridas    prefijados, testigos
+              en m=40,44; TODAS las limitaciones declaradas —incluido      re-verificados
+              el m=40 = 31/40, un vértice ARRIBA de 3m/4, sin
+              explicación—, γ agnóstico, serie spread-1 de 3 puntos
+              con pendiente 0,536 reportada)
 §6            related work con la DEFENSA CUANTITATIVA vs AKS Thm 1.2      cuenta verificada
               (su pendiente en spread < 4·10⁻⁴; iterado da exactamente 1)  (3,95e−4 en ε=0,665)
 §8            declaración de uso de IA con el protocolo descrito           estilo Alexeev–Mixon

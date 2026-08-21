@@ -57,9 +57,10 @@ one further extension of the same enumeration). The two hypotheses are sufficien
 conditions, but the localization is exact in the following sense: the uniform step
 combined with \emph{any} $\omega(\log m)$ bound for graphs of spread at most $1$
 already implies the conjecture. Certified adversarial search fails to push the
-one-halving retention constant below $0.70$ at orders $20 \le m \le 44$: the certified
-minima are exactly $\tfrac34$ up to integer granularity, matching the arithmetic of the
-deletion mechanism, and stay far above the threshold $\tfrac12$. The reduction localizes the full problem into two clean
+one-halving retention constant below $0.70$ at orders $20 \le m \le 44$: at six of the
+seven orders the certified minima are $\tfrac34$ up to integer granularity, matching the
+arithmetic of the deletion mechanism, and all of them stay far above the threshold
+$\tfrac12$. The reduction localizes the full problem into two clean
 statements in the spread coordinate; the natural attack on both lives in the
 fixed-graph, random-subset probability space of the anticoncentration theory of Ramsey
 graphs of Kwan, Sah, Sauermann and Sawhney.
@@ -130,7 +131,7 @@ $G$ is regular. Our contributions are:
   Simulated annealing over the space of graphs, with every fitness evaluation
   certified optimal by a CP-SAT solver and all acceptance criteria pre-registered,
   fails to push the one-halving retention constant below $0.70$ at orders
-  $20 \le m \le 36$: the certified minima ($0.700$--$0.750$, upper bounds on the
+  $20 \le m \le 44$: the certified minima ($0.700$--$0.775$, upper bounds on the
   adversarial minimum) sit far above the threshold $\tfrac12$ and are consistent
   with the arithmetic of the two second-order mechanisms.
 \end{enumerate}
@@ -160,7 +161,7 @@ Thm.~\ref{thm:band} & type-band step has slope $2-o(1)$ & proved\\
 Lem.~\ref{lem:sel} & balanced selection with fixed mass & proved (via \cite{Ban,LSV})\\
 Lem.~\ref{lem:window}, \ref{lem:windowlower} & window enumeration & \emph{assumed}\\
 Thm.~\ref{thm:types} & $F \ge m^{2/5-o(1)}$ on heterogeneous types & conditional on the above\\
-Sec.~\ref{sec:experiments} & retention $0.700$--$0.750$, certified & measured (upper bounds)\\
+Sec.~\ref{sec:experiments} & retention $0.700$--$0.775$, certified & measured (upper bounds)\\
 Problems~\ref{prob:P}, \ref{prob:Q} & the uniform step; the endgame & open\\
 \bottomrule
 \end{tabular}
@@ -562,9 +563,10 @@ Figure~\ref{fig:retention}.
 \includegraphics[width=0.62\textwidth]{fig_retention}
 \caption{Certified adversarial one-halving retention at orders $20 \le m \le 44$
 (grey points are individual runs, squares the minima; all values are upper bounds on the
-adversarial minimum). The dashed curve is $(\lceil 3m/4
-ceil-1)/m$: the minima follow
-it exactly where the search has budget, and sit at $	frac34$ where it does not. Reference lines: the threshold
+adversarial minimum). The dashed curve is $(\lceil 3m/4\rceil-1)/m$: the minima follow
+it exactly where the search has budget, sit at $\tfrac34 m$ where it does not, and
+overshoot it by one vertex at the single order ($m=40$) where neither happens.
+Reference lines: the threshold
 $\tfrac12$ of Problem~\ref{prob:P}, the deletion constant $\tfrac34$, the conditional
 ceiling $2^{-1/4}$ of Theorem~\ref{thm:ceiling} (for $\gamma = \tfrac23$), and
 $2^{-1/2}$ for comparison.}
@@ -575,7 +577,10 @@ ceiling of Theorem~\ref{thm:ceiling}. Its shape has a clean explanation. The thr
 values below $\tfrac34$ are \emph{exactly} $(\lceil 3m/4\rceil-1)/m$ --- one vertex below
 $\tfrac34 m$, as the third row of the table shows: given enough budget the search retains
 one vertex fewer than the deletion mechanism predicts, and without it it stops at
-$\tfrac34 m$ precisely. (We verified the dependence directly: at $m=24$, reducing the
+$\tfrac34 m$ precisely (orders $32$, $36$ and $44$). The one exception is $m = 40$, where
+the best certified value is $31/40$ --- one vertex \emph{above} $\tfrac34 m$ --- at a
+budget comparable to that of $m = 44$; we report it as measured and do not have an
+explanation for it. (We verified the budget dependence directly: at $m=24$, reducing the
 budget from $1.45$ to $1.15$ accepted moves per pair raises the value from $0.708$ to
 $0.750$, while at $m=20$ the value $0.700$ is stable under the same reduction.) Since
 $(\lceil 3m/4\rceil-1)/m \to \tfrac34$ from below, passing through $0.700$--$0.714$ on
@@ -601,14 +606,16 @@ selection at $\beta$ (slope $1$).}
 \label{fig:band}
 \end{figure}
 
-\emph{Declared limitations.} Orders $m \le 36$ cannot separate asymptotics; annealing
+\emph{Declared limitations.} Orders $m \le 44$ cannot separate asymptotics; annealing
 is a lower-bound-type search and its failure to descend is not a proof of absence;
 step budgets per order are not homogeneous when measured against the size of the
 search space, and this matters: the value attained depends on it, as explained
 above, so the series must not be read as a trend in $m$; what it supports is
-$r^* = 	frac34$ up to integer granularity at the orders measured, hence in particular
-$r^* \ge 0.70 \gg 	frac12$. (The $650$-step total at $m=36$ also includes
-a $250$-step prefix from a resumed run whose per-step log was not retained.)
+$r^* = \tfrac34$ up to integer granularity at six of the seven orders measured (the
+seventh, $m = 40$, sits one vertex above), hence in particular
+$r^* \ge 0.70 \gg \tfrac12$. (The $650$-step total at $m=36$ also includes
+a $250$-step prefix from a resumed run whose per-step log was not retained; the runs at
+$m = 40$ and $m = 44$ each discarded one move to a solver timeout.)
 
 \subsection{The endgame exponent}
 

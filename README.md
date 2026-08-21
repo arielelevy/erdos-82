@@ -26,7 +26,7 @@ cota superior             f(n) <= C·sqrt(n)                  Dyson-McKay (arXiv
 | **(RAM)** — Ramsey como piso | **CERRADA** (16/08): capeada por `hom ≤ 2log₂n` | sólo la vara (cómputo) para T2 |
 | **paper A** — reducción por spread | **LISTO**, gateado dos veces, 11 pp | decisión de envío |
 | **paper B** — R1/Ramsey | **SUSPENDIDO** por su gate (17 bloqueantes) | reescribir el marco |
-| **paper unificado** | **PLAN escrito** — es el destino | el paso 2 del lema ventana |
+| **paper unificado** | **PLAN escrito**, pero su apuesta (el lema ventana) se cayó el 21/08 | re-decidir el eje |
 | **R1** — C-Ramsey como hipótesis | vivo como material, no como paper | el **balance** de clases |
 
 **Entrada obligatoria**: [`CLAUDE.md`](CLAUDE.md) →
@@ -42,24 +42,38 @@ Fajtlowicz and Staton*. La coordenada es el **spread** `Δ − δ`.
 
 | enunciado | contenido | estado |
 |---|---|---|
-| Teorema 2.2 + Cor. 2.3 | paso `(ρ,θ)` uniforme con `p>1` + endgame `γ>0` ⟹ `f ≥ n^{(1−1/p)γ}`; y con la forma débil del endgame, la conjetura | **probado** |
-| Teorema 2.4 | techo condicional `r ≤ 2^{−1+1/(2γ)}` (`γ=2/3` ⟹ 0,841; `γ=½` ⟹ sin techo) | **probado** (dado `γ`) |
+| Teorema 2.2 + Cor. 2.4 | paso `(ρ,θ)` uniforme con `p>1` + endgame `γ>0` ⟹ `f ≥ n^{(1−1/p)γ}`; y con la forma débil del endgame, la conjetura | **probado** |
+| Teorema 2.5 | techo condicional `r ≤ 2^{−1+1/(2γ)}` (`γ=2/3` ⟹ 0,841; `γ=½` ⟹ sin techo) | **probado** (dado `γ`) |
 | Prop. 3.2 + Rem. 3.3 | ningún método de primer orden entrega el paso (azar, afín-en-grado, banda por rango) | **probado** |
 | Teorema 4.1 | banda por tipo con pendiente 2 en hosts genuinamente heterogéneos | **probado** |
-| Lema 4.4 | selección balanceada con masa fija (Banaszczyk + LSV) | **probado** |
-| Lemas 4.6/4.7 | enumeración en ventana casi homogénea | **asumidos** (paso 1 probado el 21/08) |
+| Lema 4.3 | selección balanceada con masa fija (Banaszczyk + LSV) | **probado** |
+| Lemas 4.5/4.6 | enumeración en ventana casi homogénea | **asumidos** (el «paso 1» del 21/08 se cayó — ver abajo) |
 | Teorema 4.8 | tipos: `F ≥ m^{2/5−o(1)}` ⟹ la conjetura vale para todos los extremales conocidos | **condicional** |
-| §5 | retención adversarial `0,700–0,750` certificada por CP-SAT, criterios prefijados | **medido** |
-| Problemas 2.6 / 2.7 | (P) el paso uniforme · (Q) el endgame en spread ≤ 1 | **abiertos** = el problema |
+| §5 | retención adversarial `0,700–0,775` certificada por CP-SAT, criterios prefijados | **medido** |
+| Problemas 2.7 / 2.8 | (P) el paso uniforme · (Q) el endgame en spread ≤ 1 | **abiertos** = el problema |
 
-## El frente activo: el Lema L2.2-ventana
+⚠ La numeración es la del `main.aux` compilado (verificada). El `m = 40` da `0,775` — un
+vértice **arriba** de `3m/4`, el único de los siete órdenes que no cae en `3m/4` ni un
+vértice abajo; queda declarado como medido y sin explicación en §5 del paper.
 
-El único abierto del paper A y el de mayor valor del tablero. **Paso 1 probado el 21/08**:
-el cambio de medida ventana→homogéneo cuesta `e^{O(L²)}` — una constante en `k`, no un
-factor exponencial (en un kernel aditivo el único término no aditivo de `(f_u+f_v)²` es
-`2f_uf_v`, y su suma está acotada por `L²/8`; verificado exhaustivo a `k = 5,6`). El paso 2
-está aislado con cuenta gruesa favorable. Si sale: el Teorema 4.8 deja de ser condicional,
-y además paga el condicional del paper type-based ya enviado.
+## El frente activo: el Lema L2.2-ventana — ⚠ el paso 1 se cayó el 21/08
+
+Sigue siendo el único abierto del paper A. **Pero el «paso 1 probado» de la mañana del
+21/08 es falso**: afirmaba que el cambio de medida ventana→homogéneo cuesta `e^{O(L²)}`
+—*una constante en `k`*— y el paso `k²w²/8 = L²/8` requiere `kw = L`, mientras que la
+hipótesis del lema es `w√k ≤ L`; con ella `k²w² = kL²`, o sea **`e^{O(kL²)}`: constante por
+vértice, no global**. Medido con script versionado y exhaustivo
+([`codigo/l22ventana_paso1.py`](codigo/l22ventana_paso1.py), `k = 5,6,7`): `res/L²` sigue
+una ley `c·k^{0,87–1,04}` con ajuste al 2,7 % — **lineal en `k`**, que es la cota corregida
+y no la afirmada (y la tabla de la mañana no reproduce: tenía la tendencia en `k` invertida).
+
+Lo que sobrevive: la **estructura** (en un kernel aditivo toda la no-aditividad está en la
+forma cuadrática `f^T A f`) y el diagnóstico de dónde está la pérdida (la cota no usa el
+centrado `Σf = 0`; para `A` completo el costo sí es `O(L²)`, pero el **peor `A` de la
+fibra** cuesta `Θ(kL²)`). Con la constante corregida el paso 1 llega al **Lema 4.6** —el
+inferior, que ya tolera `e^{−Ck}`— y **no al 4.5**, el superior, que pide `C` independiente
+de `k`. ⟹ **el Teorema 4.8 sigue condicional en pleno, y esto no paga el condicional del
+paper type-based.**
 Detalle: [`documentos/L22ventana_paso1_2026-08-21.md`](documentos/L22ventana_paso1_2026-08-21.md).
 
 ## Correcciones del 21/08 (importan antes de usar el corpus)

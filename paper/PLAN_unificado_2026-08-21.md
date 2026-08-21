@@ -133,11 +133,31 @@ después — y lo que lo desbloquearía es el balance, no más marco.
 6. LaTeX unificado → gate final (formato de los dos anteriores) → resumen → decisión
 ```
 
-## 5. La apuesta, dicha
+## 5. La apuesta, dicha — ⚠⚠⚠ Y PERDIDA EL MISMO DÍA (21/08, tarde)
 
-El paper A solo es publicable ya. **La apuesta de unificar es que el paso 2 del lema
-ventana salga**: con él, la sección 4 deja de ser condicional y el paper afirma
+El paper A solo es publicable ya. **La apuesta de unificar era que el paso 2 del lema
+ventana saliera**: con él, la sección 4 dejaba de ser condicional y el paper afirmaba
 *«la conjetura de Erdős–Fajtlowicz–Staton vale, con cota polinomial, para toda la familia
-de construcciones extremales conocidas»* — que es un resultado, no un programa. Si el paso
-2 no sale, el paper sigue en pie con §4 condicional y §5 como contribución parcial
-(el paso 1 ya es un lema con valor propio: *el costo de la ventana es constante*).
+de construcciones extremales conocidas»* — un resultado, no un programa. El respaldo de esa
+apuesta era el paso 1 («el costo de la ventana es constante»).
+
+> ⚠⚠⚠ **El paso 1 es falso** (`documentos/L22ventana_paso1_2026-08-21.md`, corregido el
+> 21/08 a la tarde): `k²w²/8 = L²/8` pide `kw = L` y la hipótesis es `w√k ≤ L`, con la cual
+> `k²w² = kL²` ⟹ el costo es `e^{O(kL²)}`, constante **por vértice**. Verificado exhaustivo
+> y versionado: la ley medida es lineal en `k` (`k^{0,87–1,04}`, ajuste al 2,7 %).
+> ⟹ el paso 1 llega al Lema 4.6 (inferior, que ya tolera `e^{−Ck}`) y **no al 4.5**
+> (superior, que pide `C` independiente de `k`). **El Teorema 4.8 sigue condicional en
+> pleno.** Y cerrar el paso 2 tampoco alcanza: con el paso 1 en `e^{O(kL²)}` el producto
+> queda en `e^{O(kL²)}`.
+
+**⟹ el §5 del paper unificado, tal como está en el §2 de este plan, no tiene contenido**, y
+el orden de trabajo del §4 (ítem 1: «PASO 2 del lema ventana — LOCAL, es álgebra + lectura
+de LW») está mal priorizado: lo que falta no es álgebra ni lectura de LW, es un argumento
+que explote el centrado `Σf = 0` uniformemente sobre la fibra, o una restricción de la clase
+de `d`. Es una idea nueva.
+
+**Lo que queda en pie del plan**: §2 §3 (la reducción y el primer orden, PROBADOS, gateados
+dos veces), §4 (segundo orden, condicional a 4.5/4.6 como siempre lo fue), §6 §7 (la
+obstrucción tensorial y E1/E2, que el gate B dejó en pie), §8 §9 (mapa negativo y evidencia).
+**Lo que hay que re-decidir es el eje del paper**: si sigue siendo «reducción + obstrucción»
+(publicable, sin la pieza estelar) o si hay otro frente que valga la espera.

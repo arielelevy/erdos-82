@@ -42,11 +42,17 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   Falla el marco, no la redacción. `documentos/GATE_paperB_2026-08-21.md`.
 - **DECISIÓN 21/08 (Ariel): unificar A y B en un paper, e ir por lo inédito aunque lleve
   más tiempo.** Plan: `paper/PLAN_unificado_2026-08-21.md`.
-- **EL FRENTE ACTIVO: el Lema L2.2-ventana.** Paso 1 PROBADO el 21/08 (el cambio de medida
-  cuesta `e^{O(L²)}`, constante en `k`); paso 2 aislado y con cuenta gruesa favorable.
-  `documentos/L22ventana_paso1_2026-08-21.md`. Si sale: el teorema de tipos deja de ser
-  condicional ⟹ «#82 vale con cota polinomial para todos los extremales conocidos», y
-  además paga el condicional del paper type-based.
+- ⚠⚠⚠ **EL FRENTE ACTIVO SE DESINFLÓ (21/08 tarde).** El «paso 1 PROBADO: el cambio de
+  medida cuesta `e^{O(L²)}`, constante en `k`» **es FALSO**: el paso `k²w²/8 = L²/8` usa
+  `kw = L` y la hipótesis del lema es `w√k ≤ L` ⟹ el costo es `e^{O(kL²)}`, **constante por
+  VÉRTICE**. Medido con script versionado (`codigo/l22ventana_paso1.py`, exhaustivo
+  `k=5,6,7`): `res/L² ∝ k^{0,87–1,04}`, ajuste al 2,7 % — la ley corregida, no la afirmada.
+  ⟹ el paso 1 llega al **Lema 4.6** (el inferior, que ya tolera `e^{−Ck}`) y **no al 4.5**
+  (el superior, que pide `C` independiente de `k`) ⟹ **el Teorema 4.8 sigue condicional en
+  pleno y esto NO paga el condicional del paper type-based.** Sobrevive la estructura (la
+  no-aditividad está toda en `f^T A f`) y el diagnóstico de dónde está la pérdida (la cota
+  no usa el centrado `Σf = 0`; el peor `A` de la fibra cuesta `Θ(kL²)`).
+  `documentos/L22ventana_paso1_2026-08-21.md`.
 - **Abiertos que son el problema**: (P) el paso uniforme `r > ½`; (Q) el endgame en
   spread ≤ 1 (= #82 localizado); y el balance de clases (`(M4-j3)` / `(LOW-W)`).
 
@@ -110,6 +116,12 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   commit van SIEMPRE por heredoc (`git commit -F - <<'EOF'`).
 - ⚠ Bash se come los backticks en `python -c "..."`: para contenido con backticks, escribir
   un `.py` con Write y ejecutarlo por ruta. Barrido de slots vacíos antes de entregar.
+- ⚠⚠⚠ **NUNCA escribir LaTeX por bash**: los escapes se interpretan y **compila limpio con
+  el texto roto**. El commit `bfacd63` metió `\rceil → CR+"ceil"` y `\tfrac → TAB+"frac"` en
+  cuatro lugares de `main.tex`; 0 errores, 0 overfulls, y el PDF decía `(⌈3m/4ceil−1)/m` y
+  «sit at *frac34*». El `.tex` va **siempre** por Write/Edit. ⟹ **regla nueva: verificar el
+  PDF RENDERIZADO** (extraer texto con pypdf y grepear `frac`/`ceil`/`tfrac` sueltos), nunca
+  sólo el `.log` — un `.log` limpio no dice nada sobre escapes comidos.
 
 ## Infraestructura — trampas ya pagadas
 
@@ -158,7 +170,6 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   **Gurobi** queda sólo para `computeIIS`.
 - ⚠ Trampas chicas ya pagadas: `secretos/storage.txt` **tiene BOM** (`az` falla con
   `Failed to parse`; hay que sacarle el BOM con `tr -d` antes de usarlo) · `scp` con varias rutas
-`)) · `scp` con varias rutas
   remotas entre comillas falla (bajar de a una) · `rng.integers(0, 1 << C(m,2))` **crashea**
   en `m ≥ 12` (usar moneda por par) · `refute_half` corta en la primera instancia que
   refuta, así que su índice **no** es el 0 (comparar índice por índice).

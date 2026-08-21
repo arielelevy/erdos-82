@@ -20,9 +20,23 @@ VIEJAS = [
     ("T2 = 0,521 (sin el 4)",           r"0,521·log₂n|f\(n\) ≥ 0,521\b"),
 ]
 
-VIVOS = ['CLAUDE.md', 'MAPA.md', 'README.md']
-VIVOS += [f for f in glob.glob('documentos/*.md')]
-VIVOS += [f for f in glob.glob('paper/*.md')]
+# ⚠⚠ GUARD (21/08): los globs son RELATIVOS al cwd. Corrido desde codigo/ no encontraba
+# NINGUN archivo y reportaba "TOTAL sin marcar: 0" — un falso OK silencioso, que es el peor
+# modo de falla para un detector. Ahora se ancla al repo y ABORTA si no lo ve.
+_AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.dirname(_AQUI)
+if not os.path.isfile(os.path.join(RAIZ, 'CLAUDE.md')):
+    raise SystemExit(f"pasada_en_frio: no encuentro la raiz del repo desde {_AQUI}")
+os.chdir(RAIZ)
+
+VIVOS = ['CLAUDE.md', 'MAPA.md', 'README.md', 'PARA_EL_QUE_SIGA.md']
+VIVOS += glob.glob('documentos/*.md')
+# ⚠ antes era solo 'paper/*.md', que se salteaba paper/retencion/, paper/ram/ y paper/r1b/
+# — o sea los manuscritos y los resumenes de envio, justo lo que hay que auditar.
+VIVOS += glob.glob('paper/*.md') + glob.glob('paper/*/*.md')
+VIVOS += glob.glob('divulgacion/*.md')
+if not VIVOS or len(VIVOS) < 10:
+    raise SystemExit(f"pasada_en_frio: solo {len(VIVOS)} archivos vivos, algo esta mal")
 
 print("PASADA EN FRIO — afirmaciones superadas que siguen vivas")
 print("=" * 78)

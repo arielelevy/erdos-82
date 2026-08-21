@@ -71,7 +71,7 @@ B6   La familia F₂: coef. de Fourier del perfil = m − 2wt(⊕r);    Probado
 B7   Dualidad de momentos Σ T_j^p = Σ T_p^j; descomposición       Probado (error 0, int64)
      ΣT₃⁴ = matricial(σ_max) + D, D = 24Σ_{|W|=4}(mf_W)³;
      Schur nivel 2 (σ_max(pares)² ≤ m·σ_max(filas)²)
-B8   ⟹ (M4-j3) ⟺ Σ_{|W|=4} f_W³ = O(m²polylog), UN SOLO LADO     Probado (la reducción);
+B8   ⟹ (M4-j3) ⟸ Σ_{|W|=4} f_W³ = O(m²polylog), UN SOLO LADO     Probado (la reducción);
                                                                    el blanco: ABIERTO
 B9   Deslocalización: E1 (λ²v(u)² ≤ (B²)_uu) y E2 (λ ≤ m^{3/4}    Probado
      ⟹ conteo de pares escondibles O(m·polylog) sin hipótesis)

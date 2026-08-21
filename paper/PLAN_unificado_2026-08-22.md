@@ -215,7 +215,12 @@ el paso suave no-graphon   Esquema (dos términos Θ(σ√m) sin acotar)
    2,00 al doblar m contra 1,41 de sqrt(m)), sin necesidad de comunidades. Y no es la cota:
    es el OBJETO, con ley cerrada Sum'rho^3/m^2 = mu^3 + 3mu/m verificada a 3,3 % a m=1024.
    De ahí la forma cerrada de la parte matricial y la unión con §7 (ver §1(7) de este plan).
-2. degradar el <=> de (M4-j3) a <== en todos los lugares donde está escrito.       LOCAL
+2. HECHO (22/08, documentos/R1_b8_dos_umbrales_2026-08-22.md). Degradado y cerrado con
+   grep en 5 documentos + 1 script. Y salio la RAZON en forma cerrada: son DOS UMBRALES de
+   densidad -- (M4-j3) pide |1-2q| = O(m^{-1/6}) y el blanco pide O(m^{-1/4}) -- asi que el
+   blanco es estrictamente mas fuerte y la ventana entre los dos (que se ENSANCHA con m) es
+   el contraejemplo del gate, ahora con formula en vez de con un host. Tercera aparicion del
+   mismo umbral por densidad => refuerza que §6 y §7 son UNA obstruccion.
 3. ★ el enunciado worst-case del cap de §7: hoy el cap p <= 2^{-2/C} es para bloques
    ALEATORIOS (primer momento). El worst-case es Erdős-Szemerédi cuantitativa / biased-
    Ramsey. ⚠ Sólo puede ENSANCHAR la ventana ⟹ empeorar el C₀ ⟹ la conclusión de §7 es

@@ -15,7 +15,9 @@ y T_j(i_1..i_j) = sum_v prod_a x_{i_a v}:
       con  D = sum_{v1..v4 DISTINTOS} T4^3 = 24 sum_{W: |W|=4} (m f_W)^3
       y f_W = 1 - 2 wt(xor_{i in W} r_i)/m  (la familia F2 del repo, nivel j=4).
       ⟹ TODO salvo D es maquinaria j=2: |sum T3^2 - m^4| = m^3|sum' rho^3| <= m^3 sigma_max^2
-      ⟹ (M4-j3)  <=>  D = O(m^5 polylog)  <=>  sum_{|W|=4} f_W^3 = O(m^2 polylog)  [CON SIGNO]
+      ⟹ (M4-j3)  <==  D = O(m^5 polylog)  <=>  sum_{|W|=4} f_W^3 = O(m^2 polylog)  [CON SIGNO]
+        (el 2o <=> es identidad exacta por el Lema C; el 1o es solo <== -- gate B8, y la
+         razon son dos umbrales de densidad distintos: m^{-1/4} contra m^{-1/6})
 
   LEMA S (Schur nivel 2): H = matriz m x m(m-1) de columnas x_v o x_w (Hadamard, v != w)
       ⟹ H H^T = T2 o T2 - m J  ⟹  sigma_max(H)^2 <= m^2 lambda_max(R o R) <= m sigma_max(M)^2

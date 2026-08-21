@@ -61,7 +61,9 @@ D     =  Σ_{v⃗ distintos} T₄(v⃗)³  =  24·Σ_{|W|=4} (m·f_W)³        [
 
 ```
 parte matricial  ≤  3m⁵ + 6m⁴·σ_max²   =  O(m⁵)  bajo B_spec           PROBADO
-⟹  (M4-j3)  ⟺  D = O(m⁵·polylog)  ⟺  Σ_{|W|=4} f_W³ = O(m²·polylog)
+⟹  (M4-j3)  ⟸  D = O(m⁵·polylog)  ⟺  Σ_{|W|=4} f_W³ = O(m²·polylog)
+     (el 2º ⟺ es IDENTIDAD por el Lema C: D = 24m³Σf³. El 1º es sólo ⟸, y el
+      contraejemplo del gate son los DOS UMBRALES: ver R1_b8_dos_umbrales_2026-08-22)
 ```
 
 ⚠ Con la salvedad de siempre: `σ_max` es el del objeto **centrado/deflactado** cuando el host
@@ -132,7 +134,9 @@ el álgebra lo que `R1_tensor_j3` midió: `j=3` no es «más de lo mismo» — e
 ## 4. La forma final del abierto, y por qué es mejor que las anteriores
 
 ```
-(M4-j3)  ⟺  Σ_{|W|=4} f_W³  ≤  C·m²·polylog          f_W = 1 − 2·wt(⊕_{i∈W} r_i)/m
+(M4-j3)  ⟸  Σ_{|W|=4} f_W³  ≤  C·m²·polylog          f_W = 1 − 2·wt(⊕_{i∈W} r_i)/m
+           ⚠ ⟸, NO ⟺ (gate B8). El blanco es ESTRICTAMENTE más fuerte: pide
+             |1−2q| = O(m^{−1/4}) contra el O(m^{−1/6}) que pide (M4-j3).
 ```
 
 - **Es del nivel `j=4` de la familia F₂** — el mismo objeto de `R1_familia_unica` — pero con el

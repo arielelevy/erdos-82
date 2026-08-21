@@ -1,0 +1,46 @@
+{
+ "j3_m128_d9.txt": {
+  "m": 128,
+  "omega": 9,
+  "alpha": 13,
+  "hom": 13,
+  "umbral": 17.5,
+  "exacto": true,
+  "estado_w": "OPTIMO",
+  "estado_a": "OPTIMO",
+  "dentro_de_la_clase": true
+ },
+ "j3_m128_d19.txt": {
+  "m": 128,
+  "omega": 10,
+  "alpha": 10,
+  "hom": 10,
+  "umbral": 17.5,
+  "exacto": true,
+  "estado_w": "OPTIMO",
+  "estado_a": "OPTIMO",
+  "dentro_de_la_clase": true
+ },
+ "j3_m256_d11.txt": {
+  "m": 256,
+  "omega": 11,
+  "alpha": 20,
+  "hom": 20,
+  "umbral": 20.0,
+  "exacto": true,
+  "estado_w": "OPTIMO",
+  "estado_a": "OPTIMO",
+  "dentro_de_la_clase": true
+ },
+ "advb_j3_m256_piso5000.txt": {
+  "m": 256,
+  "omega": 9,
+  "alpha": 24,
+  "hom": 24,
+  "umbral": 20.0,
+  "exacto": true,
+  "estado_w": "OPTIMO",
+  "estado_a": "OPTIMO",
+  "dentro_de_la_clase": false
+ }
+}

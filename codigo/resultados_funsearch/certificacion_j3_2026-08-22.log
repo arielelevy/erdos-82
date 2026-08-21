@@ -1,0 +1,7 @@
+j3_m128_d9.txt: m=128 omega=9(OPTIMO) alpha=13(OPTIMO) hom=13 umbral=17.5 -> DENTRO de la clase
+j3_m128_d19.txt: m=128 omega=10(OPTIMO) alpha=10(OPTIMO) hom=10 umbral=17.5 -> DENTRO de la clase
+j3_m256_d11.txt: m=256 omega=11(OPTIMO) alpha=20(OPTIMO) hom=20 umbral=20.0 -> DENTRO de la clase
+advb_j3_m256_piso5000.txt: m=256 omega=9(OPTIMO) alpha=24(OPTIMO) hom=24 umbral=20.0 -> VIOLA C-Ramsey
+
+escrito certificacion_hom.json
+EXIT=0

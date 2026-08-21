@@ -134,6 +134,18 @@ del paper A/B        el paso suave no-graphon (Esquema: dos términos Theta(sigm
 - **`k`-swaps / C4**: el descenso local sobrevive a la banda (`k=3` da 100 % a `m=256,
   y=17`); la enumeración completa topa en `k=4`.
 - **(BOOT′ v2) / T1-RLCD**: retomables. Archivo del MAPA §4octies/§5.
+- ★★★ **RAMA B, 22/08: el «hueco j >= 3» es el RANGO F2.** El conteo de (LOW-W) a nivel
+  j es C(m,j)/2^r con r = rank_F2(A), y el adversario en clase lo maximiza colapsando el rango
+  a r ~ 2log2(m) - 6 (medido 8 a m=128 y 10 a m=256, exacto). Con ese único parámetro se
+  derivan SEIS mediciones que el repo tenía separadas: el extremal a j=3, el conteo a j=4 que
+  refutó (LOW-W), su exponente 2,03, la ley 64m^{j-2}/j!, el «factor m por nivel» y la
+  saturación Sum f^3 ~ 2,6m^2 — todo a 0,6-3,5 %.
+  => **la rama B cambia de pregunta y la nueva es UN ESCALAR**: (RANK-R) ¿cuán bajo puede ser
+  rank_F2(A) en un C-Ramsey? ⚠ Primer movimiento: **LEER** — la línea *rank-Ramsey*
+  (Beniamini-Nisan y otros) parece tener el objeto. documentos/R1_ramaB_rango_2026-08-22.md
+  ⚠⚠ Y dos correcciones al estado: advb_j3_m256 está **FUERA de clase** (alpha>=24 vs cap 20,
+  testigo verificado) y es el host estrella de §6; y CLAUDE.md afirmaba que j3/advb estaban
+  certificados y no lo estaban (ahora j3_m128_* sí, y están DENTRO).
 - ★★ **Las ocho ramas de R1 (A–H) se CONSERVAN** — decisión de Ariel (22/08): no descartar
   las alternativas. Clasificadas por el cap en `C` en `R1_cap_en_C_2026-08-21.md` §6, y con
   su perfil de riesgo en `R1_RAMAS_2026-08-17.md`. **La ruta viva es la B** (estabilidad /

@@ -225,7 +225,12 @@ el paso suave no-graphon   Esquema (dos términos Θ(σ√m) sin acotar)
    ALEATORIOS (primer momento). El worst-case es Erdős-Szemerédi cuantitativa / biased-
    Ramsey. ⚠ Sólo puede ENSANCHAR la ventana ⟹ empeorar el C₀ ⟹ la conclusión de §7 es
    robusta, pero el enunciado hay que escribirlo con el cuantificador correcto.  LOCAL
-4. ★ rama B (estabilidad a j=3): el ataque. Es la ruta viva y la que da §12 con dientes.
+4. ★ rama B: ARRANCADA (22/08, documentos/R1_ramaB_rango_2026-08-22.md). El hueco j>=3 es
+   el RANGO F2: conteo = C(m,j)/2^r, el adversario colapsa r a ~2log2m - 6, y con ese unico
+   parametro se derivan seis mediciones que estaban separadas (0,6-3,5 %). La rama B pasa a
+   ser UN ESCALAR: (RANK-R) cuan bajo puede ser rank_F2(A) en un C-Ramsey.
+   ⚠ Proximo movimiento: LEER la literatura rank-Ramsey (Beniamini-Nisan), no computar.
+   ⚠ Y §6 tiene que dejar de citar advb_j3_m256: esta FUERA de clase (testigo verificado).
 5. VM: hom certificados de los hosts que §6, §7 y §10 citan (2com/4com/mult2 a m >= 1024);
    re-medir las filas 2com de R1_deloc con el host CORREGIDO y el cap FUERTE; el pipeline
    en banda real; la ventana de densidad a m=256 UNSAT; presupuesto >= 2 pasos/arista del

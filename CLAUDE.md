@@ -197,10 +197,20 @@ libre del cap y con precedente acá (Lemas 9/10). ⚠ Y el barrido de R2–R6 de
 
 ```
 1. hom certificados por CP-SAT de los hosts que el paper unificado cita
-   (2com/4com/mult2 a m >= 1024; los j3/advb/B_adv ya están certificados)
-2. presupuesto >= 2 pasos/arista del halving adversarial a m = 32..44  (decide r*: 3/4 vs 2^{-1/2})
-3. el pipeline de bloques en banda real (m >= 1024) y la ventana de densidad a m=256 UNSAT
-4. la vara de (RAM): la DFT a w >= 2 (lo único que reabriría T2)
+   (2com/4com/mult2 a m >= 1024). ⚠⚠ CORREGIDO 22/08: «los j3/advb/B_adv ya están
+   certificados» era FALSO para j3/advb — no estaban en ningún archivo. Certificados
+   ahora: j3_m128_d9 (hom=13 ÓPTIMO, DENTRO) y j3_m128_d19 (hom=10, DENTRO).
+   ⚠ advb_j3_m256 está FUERA DE CLASE (alpha>=24 vs cap 20, testigo verificado) y es el
+   host estrella de §6 => esa fila no es evidencia en clase. j3_m256_d11 sin decidir (VM).
+2. ★ rama B: adversario que MINIMICE rank_F2(A) con hom certificado, a m = 512, 1024.
+   Es lo que decide (RANK-R), y (RANK-R) es toda la jerarquía (LOW-W).
+   documentos/R1_ramaB_rango_2026-08-22.md
+3. presupuesto >= 2 pasos/arista del halving adversarial a m = 32..44 (ahora para explicar
+   el m=40 = 31/40, no para decidir r*, que quedó en 3/4)
+4. el pipeline de bloques en banda real (m >= 1024) y la ventana de densidad a m=256 UNSAT
+5. la vara de (RAM): la DFT a w >= 2 (lo único que reabriría T2)
+6. la ley del blanco de B8 (Sum f^3 ~ eps^4 m^3/8) a eps <= 0,2: su piso de fluctuación la
+   tapa a m <= 96
 ```
 
 ## Estructura

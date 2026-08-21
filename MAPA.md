@@ -6,6 +6,7 @@ cuando cambia el estado; no se apila. El MAPA previo (591 líneas, con todo el d
 anterior en `historia/mapa_archivo_2026-08-15.md`.
 
 **Orden de lectura**: `CLAUDE.md` → `paper/PLAN_unificado_2026-08-21.md` → esto →
+`PARA_EL_QUE_SIGA.md` (los entierros con certificado) →
 `historia/claude_jornada_2026-08-20_21.md`.
 
 ---
@@ -80,7 +81,9 @@ del proyecto viejo   cruce modular (techo rho ~ 1) · N_{>=7} >= 31 · Fourier L
                      ruta algorítmica · 13+2 herramientas clásicas
 de (RAM)             DRC e incremento de densidad · cancelación de signos ·
                      pivotes+increment como palanca de techo · bancos para subir delta* ·
-                     quitar gemelos de T1 vía bancos · matar a Schur · Chuffed
+                     quitar gemelos de T1 vía bancos · matar a Schur · Chuffed ·
+                     subir l/y (no alcanzable) · re-derivación barata de (TD) (tres rutas
+                     -> m^{c-1/2}: delta y la cancelación son la misma moneda)
 de R1                (P-2) por Fourier (4 rutas, pérdida exponencial en y) · familia
                      SECUENCIAL (pinch de bits + holgura y^{3/2} => pide f >= N^{2/3}) ·
                      no-hay-local (gadgets 2^{-ky}) · método polinomial (Chevalley-Warning:

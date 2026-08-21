@@ -31,7 +31,9 @@ cota superior             f(n) <= C·sqrt(n)                  Dyson-McKay (arXiv
 
 **Entrada obligatoria**: [`CLAUDE.md`](CLAUDE.md) →
 [`paper/PLAN_unificado_2026-08-21.md`](paper/PLAN_unificado_2026-08-21.md) →
-[`MAPA.md`](MAPA.md) → [`historia/claude_jornada_2026-08-20_21.md`](historia/claude_jornada_2026-08-20_21.md).
+[`MAPA.md`](MAPA.md) → [`PARA_EL_QUE_SIGA.md`](PARA_EL_QUE_SIGA.md) (los entierros con
+certificado — el material que ahorra meses) →
+[`historia/claude_jornada_2026-08-20_21.md`](historia/claude_jornada_2026-08-20_21.md).
 
 ## El paper A, en una tabla
 

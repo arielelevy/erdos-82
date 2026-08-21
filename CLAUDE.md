@@ -20,7 +20,10 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 1. este archivo
 2. paper/PLAN_unificado_2026-08-21.md      ← EL PLAN VIGENTE (paper A+B unificado)
 3. MAPA.md                                  ← mapa de decisión, sólo vigente
-4. historia/claude_jornada_2026-08-20_21.md ← qué pasó en la última jornada
+4. PARA_EL_QUE_SIGA.md                      ← LOS ENTIERROS con certificado (lo que
+                                               ahorra meses: 16 herramientas y 4
+                                               obstrucciones descartadas con prueba)
+5. historia/claude_jornada_2026-08-20_21.md ← qué pasó en la última jornada
 (el estado histórico de (RAM) vive en documentos/estado_2026-08-09.md; (RAM) está CERRADA)
 ```
 
@@ -136,8 +139,29 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   disco no se lee.
 - ⚠ `certificar_hom.py` tiene `num_search_workers = 8` HARDCODEADO: en `erdos2` deja 72
   cores ociosos.
-- ⚠ En la VM, `setsid nohup ... &` dentro de un `ssh` no siempre sobrevive; y la VM se
-  puede desalocar desde otro cliente (mirar `~/.azure/commands/`, no el activity log).
+- ⚠⚠ **Procesos largos en la VM**: `setsid nohup ... &` dentro de un `ssh` **no siempre
+  sobrevive** (si muere la tarea local que lanzó el ssh, cae con ella) y la VM se puede
+  desalocar **desde otro cliente** (diagnóstico: `~/.azure/commands/`, no el activity log).
+  ⟹ salidas: `systemd-run --user --scope`, o primer plano en ventanas `< 110 s`, o partir
+  el trabajo en celdas cortas — **siempre** con salida incremental + `~/subir.sh` por celda.
+- ⚠⚠ **`erdos` tiene auto-shutdown de DevTest Labs a las 19:00 (UTC−3)**: toda corrida sin
+  guardado incremental que cruce esa hora **se pierde entera** (costó siete corridas de
+  4–7 h el 16/08). Antes de lanzar largo: posponer el schedule o agregar guardado por celda.
+- ⚠ **Nunca editar un script de bash mientras bash lo está ejecutando** (lee por offset):
+  matar y relanzar.
+- ⚠ **Julia**: no admite `cond && f()` con `@__FILE__` al top level, ni `x = ...` en soft
+  scope dentro de un `for` al top level ⟹ envolver en `if ... end` y en funciones.
+  ★ Para validar un port contra Python con tolerancia 0: **replicar el RNG** (MT19937 de
+  CPython — `pyrandom.jl`, 20/20 validado) o grabar los sorteos y consumirlos desde Julia.
+- Solvers, comparados: **CP-SAT** es el mejor (paraleliza solo); **HiGHS se queda sin RAM
+  antes que sin tiempo**; **Chuffed** gana 1,47× en UNSAT pero pierde 3,16× en SAT;
+  **Gurobi** queda sólo para `computeIIS`.
+- ⚠ Trampas chicas ya pagadas: `secretos/storage.txt` **tiene BOM** (`az` falla con
+  `Failed to parse`; hay que sacarle el BOM con `tr -d` antes de usarlo) · `scp` con varias rutas
+`)) · `scp` con varias rutas
+  remotas entre comillas falla (bajar de a una) · `rng.integers(0, 1 << C(m,2))` **crashea**
+  en `m ≥ 12` (usar moneda por par) · `refute_half` corta en la primera instancia que
+  refuta, así que su índice **no** es el 0 (comparar índice por índice).
 
 ## Qué correr cuando vuelva la VM (22/08)
 

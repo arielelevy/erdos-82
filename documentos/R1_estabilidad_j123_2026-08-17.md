@@ -1,5 +1,10 @@
 # ESTABILIDAD por nivel: `j=1` probado, `j=2` cerrado, y `j=3` reducido al CUARTO MOMENTO
 
+> ⚠ **La identificación `M₄(j=3)` ↔ `tr(X⁴)` es sólo APROXIMADA** (`R1_tensor_j3_2026-08-19.md`
+> §3): la razón llega a `1,32` en `aks` y `1,14` en `B_adv`, fuera del 10 % que el criterio
+> declaraba, y el error es mayor justo donde las filas están correlacionadas. El «ya probado
+> por (RAM)» no transfiere sin esa salvedad.
+
 > **Qué es esto.** El ataque a la rama de **estabilidad** (`R1_RAMAS` §B). Resultado: el nivel `j`
 > del enunciado se controla con el **momento `2(j−1)`** de los coeficientes de Fourier del código,
 > y eso explica por qué `j=2` salió y dice exactamente qué falta en `j=3`.

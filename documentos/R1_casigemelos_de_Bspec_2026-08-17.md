@@ -1,5 +1,14 @@
 # ★★★ (CASI-GEMELOS) se sigue de `B_spec` — en dos líneas
 
+> ⚠⚠ **NOTA SUPERADA (19/08, dos veces).** (i) `R1_empalme_producto_2026-08-19.md`: el doble
+> centrado **FALLA** contra estructura multiplicativa (cruce derivado y medido en `m ≈ 4400`);
+> el centrado correcto es el **por PRODUCTO** de (RAM) (= la matriz de modularidad).
+> (ii) `R1_casigem_producto_2026-08-19.md` reescribe la cadena en esa convención con identidad
+> exacta a `2,4e−15` (21/21). ⚠ Y su §4 declara estado GLOBAL («(P-2) es la única pieza
+> abierta»), lo que la regla del repo reserva a `CLAUDE.md`/`MAPA.md` — y era falso el mismo
+> día (`R1_bspec_no_es_gratis`). Queda como registro de la idea (Markov + Gram), no de la
+> convención ni del estado.
+
 > **Qué es esto.** (CASI-GEMELOS) era **el** enunciado abierto de `(P-3)` cuantitativo: *un
 > `C`-Ramsey tiene `O(m·polylog)` pares a distancia de Hamming `≤ m/log m`*. Sobrevivió el
 > ataque adversarial (la ley `Q(hom)`), y nadie lo había atacado por prueba.

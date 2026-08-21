@@ -1,5 +1,11 @@
 # El LEMA de casi-gemelos, escrito — y cierra con un lema que (RAM) ya tiene probado
 
+> ⚠⚠ **NOTA SUPERADA (19/08).** Su §5 instruye reescribir «en la convención del doble
+> centrado», y eso quedó **descartado**: `R1_empalme_producto_2026-08-19.md` muestra que el
+> doble centrado falla contra estructura multiplicativa y que la convención correcta es la
+> **de producto** (modularidad), en la que `R1_casigem_producto_2026-08-19.md` reescribió la
+> cadena. ⚠ Etiqueta: «Probado módulo `B_spec`» debe leerse **Condicional**, no Probado.
+
 > **Qué es esto.** Los ítems 2 y 1 del plan, en ese orden porque **2 cambia el enunciado de 1**:
 > primero optimizar el par `(umbral, presupuesto)`, después escribir el lema con las constantes
 > que salieron. Resultado: **la cadena cierra con `tr(X⁴) ≤ λ²m²`, que es el lema B.1/B.2 de

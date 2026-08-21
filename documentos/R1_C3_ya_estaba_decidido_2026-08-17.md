@@ -1,5 +1,8 @@
 # C3 no había que correrlo: **estaba decidido desde el 11/08**, y en negativo
 
+> ⚠ **Etiqueta**: esta nota es una **lectura documental** (qué se corrió y cuándo), no un
+> resultado matemático; su «Probado» debe leerse como *verificado en el registro*.
+
 > **Qué es esto.** El paso siguiente era correr `C3`, que `MAPA.md`, `CLAUDE.md`, `README.md`,
 > `SUBIR_la_cota_2026-08-16.md` y `PARA_EL_QUE_SIGA.md` describen como *«binario y sin
 > correr»* — y que **yo mismo propagué hoy** a cuatro documentos como «el experimento de mayor

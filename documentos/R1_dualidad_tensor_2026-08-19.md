@@ -1,5 +1,15 @@
 # La DUALIDAD DE MOMENTOS: subir el momento y subir el nivel son la MISMA escalera
 
+> ⚠⚠ **DOS CORRECCIONES DEL GATE (21/08, `documentos/GATE_paperB_2026-08-21.md`).** (1) La cadena de la parte matricial
+> —`|Σ'ρ³| ≤ Σ'ρ² ≤ σ_max²`— usa dos propiedades de la matriz `±1` **CRUDA** (`|ρ| ≤ 1` y
+> `‖M‖_F² = m²`), así que **sustituir `σ_max` por el del objeto centrado no es válido**: la
+> «salvedad de siempre» del §1 hay que reescribirla, no aplicarla. ★ Y hay un matiz nuevo a
+> favor que nadie evaluó: como el contraejemplo a `B_spec` global quedó retirado el mismo día
+> (§1a del gate), la cadena podría cerrarse con `B_spec` **cruda** sin refutación conocida.
+> (2) El **`⟺` de `(M4-j3)` es FALSO en clase** (contraejemplo medido): queda `⟸`.
+> **Lo que sobrevive**: el Lema D (dualidad, error 0), el Lema C como descomposición
+> (identidad exacta), el Lema S (Schur nivel 2) y los dientes medidos.
+
 > **Qué es esto.** El paso siguiente de `R1_tensor_j3`. Tres lemas nuevos —los tres Probados y
 > verificados con error **exactamente 0** en aritmética entera— que (i) convierten el cuarto
 > momento del 3-tensor en el **tercer momento del 4-tensor**, (ii) aíslan el contenido tensorial

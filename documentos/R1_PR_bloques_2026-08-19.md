@@ -1,5 +1,11 @@
 # La grieta de P–R: EL ENSAMBLE POR BLOQUES — un ataque que ningún entierro cubre
 
+> ⚠⚠ **«REEMPLAZA EL INGREDIENTE (A)» ES FALSO (21/08, `documentos/GATE_paperB_2026-08-21.md`, hallazgo A1).** El consumidor
+> (el switching) pide un **CONTEO** (`|L_0| ≥ |L_j|·frac/max_b`) y la arquitectura entrega una
+> **EXISTENCIA**. Ya está listado como enterrado en `MAPA.md` §5.
+> **Lo que sobrevive**: la primitiva medida (sumas vs bits, 100/100 contra 0/10 del control),
+> la auditoría contra los cinco certificados de entierro, y el steering como mecanismo.
+
 > **Qué es esto.** La grieta de Prömel–Rödl («la libertad `2^{C(y,2)}y^{−y/2}` es real, el cap de
 > P–R es información, no obstrucción») era *«única ruta sin capear ni amurallar; **sin
 > instrumento**»*. Esta nota le pone el primer instrumento: una **arquitectura nueva** que no

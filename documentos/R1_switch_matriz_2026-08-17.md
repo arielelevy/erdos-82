@@ -1,5 +1,9 @@
 # La matriz de transiciones: UN salto, y el precio del switching es `ln2/ln(m/y)` → 0
 
+> ⚠ **§8 CORREGIDO (además de la marca del §1)**: «(A) es escritura elemental» es FALSO
+> (`R1_A_no_es_elemental_2026-08-19.md`): es anti-concentración CONJUNTA, y la ruta tiene DOS
+> abiertos. ⚠ Y la arquitectura de bloques **no** lo reemplaza (gate 21/08, A1).
+
 > **Qué es esto.** La medición que `R1_switchings §4/§5` dejó especificada como «la que decide»:
 > la matriz `E(j→j')` en vez de dos columnas agregadas. Resultado en una línea:
 >

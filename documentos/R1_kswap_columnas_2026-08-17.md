@@ -1,5 +1,8 @@
 # El último paso del switching: SUMAS DE COLUMNA + SPREAD, y por qué `k` NO tiene que crecer
 
+> ⚠ **§6 CORREGIDO (además de la marca del §2)**: «(A) es elemental» es FALSO
+> (`R1_A_no_es_elemental_2026-08-19.md`).
+
 > **Qué es esto.** El lema de patrón prescrito (`R1_switch_matriz` §5) generalizado a `k`-swaps,
 > y la reconciliación con el `c_k` de `C4`. Tres resultados:
 >

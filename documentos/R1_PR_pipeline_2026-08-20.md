@@ -1,5 +1,10 @@
 # El pipeline del ensamble, corrido de punta a punta: la nube y el steering VALIDAN; el cierre exacto topa en la pared `c_k` conocida
 
+> ⚠ **Corrección de alcance (21/08, `documentos/GATE_paperB_2026-08-21.md` A1)**: la arquitectura **no reemplaza (A)** — pide
+> conteo y entrega existencia. Las mediciones de esta nota (nube 60+/pasado, steerabilidad
+> 1,00, spread 2 en la puerta del switching) siguen valiendo como lo que son: evidencia sobre
+> los insumos de host, no sobre el consumidor.
+
 > **Qué es esto.** La corrida completa de la arquitectura de `R1_PR_bloques`: nube de candidatos
 > → pipeline con steering → endgame. **Los dos insumos de host de la arquitectura quedan medidos
 > y pasan** (abundancia y steerabilidad, en `gnp` Y en el adversarial certificado), y la fórmula

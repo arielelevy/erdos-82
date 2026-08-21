@@ -1,5 +1,12 @@
 # R1 — El (LLT) no transporta; y R1 sólo necesita una COTA INFERIOR
 
+> ⚠⚠ **SEGUNDA CAPA DE CORRECCIÓN (21/08)**: la marca de esta nota apunta a
+> `KSSS_transporta_2026-08-20.md` («KSSS SÍ transporta»), y el gate (`documentos/GATE_paperB_2026-08-21.md`, A2) mostró que su
+> afirmación de «espacio de probabilidad IDÉNTICO» **es falsa en las dos coordenadas**. La
+> lectura correcta: el espacio de KSSS es **pariente** del de R1 (grafo fijo, subconjunto
+> aleatorio) y su cota inferior puntual es para el **ESCALAR** a escala `Θ(n)`; los dos gaps
+> (dimensión y escala) siguen abiertos.
+
 > **Qué es esto.** La nota anterior identificó `(P-2)` como un teorema local y re-priorizó la
 > línea (LLT) a camino crítico. El paso obligatorio era leer los enunciados exactos y decidir
 > si la tecnología transporta. **No transporta**, y falla en el eje que más importa. Pero al

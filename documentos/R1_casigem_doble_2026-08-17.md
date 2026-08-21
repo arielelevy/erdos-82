@@ -1,5 +1,11 @@
 # La cadena de casi-gemelos, re-derivada con DOBLE centrado — y cierra
 
+> ⚠⚠ **CONCLUSIÓN SUPERADA (19/08, el mismo día).** «La cadena cierra con doble centrado» es
+> falso: `R1_empalme_producto_2026-08-19.md` deriva y mide el cruce (`m ≈ 4400`) donde el
+> doble centrado se despega, y la convención correcta es la **de producto** (modularidad) —
+> `R1_casigem_producto_2026-08-19.md`. Las identidades verificadas de esta nota siguen siendo
+> correctas *en su convención*; lo que no vale es la conclusión de que ésa sea la buena.
+
 > **Qué es esto.** `R1_bspec_no_es_gratis` mostró que el centrado por filas es falso para `aks`.
 > Acá está la cadena re-derivada en la convención buena, con las identidades **verificadas a
 > error exactamente `0`**.

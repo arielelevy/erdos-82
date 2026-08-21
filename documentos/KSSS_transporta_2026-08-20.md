@@ -1,5 +1,15 @@
 # ⚠⚠ KSSS TRANSPORTA: el teorema local de un lado en el espacio de R1 EXISTE — para el escalar
 
+> ⚠⚠ **DOS ELEMENTOS DE ESTA NOTA SON FALSOS (21/08, `documentos/GATE_paperB_2026-08-21.md`, hallazgos A2).** (i) La
+> **correspondencia #2** de la tabla de §2 (rango robusto de KSSS Lemma 10.1 ↔ `B_spec-defl`)
+> **es falsa** — y la refutó nuestra propia nota del mismo día (`KSSS_s10_2026-08-20.md`: 10.1
+> va en la dirección OPUESTA, es anti-estructura, no pseudoaleatoriedad). (ii) «espacio de
+> probabilidad IDÉNTICO» **es falso en las dos coordenadas**: KSSS Thm 1.2 es `p`-binomial con
+> `p` constante, y su único teorema de tamaño fijo (Thm 1.5) no tiene cota inferior.
+> **Lo que sobrevive**: que KSSS trabaja con grafo FIJO y subconjunto aleatorio (el espacio
+> es *pariente*, no idéntico), que su Thm 1.2 da una cota inferior puntual para el ESCALAR, y
+> las correspondencias restantes — con los dos gaps (dimensión y escala) intactos.
+
 > **Qué es esto.** El ítem «(B) sin VM»: reconocimiento profundo del paper de Kwan–Sah–
 > Sauermann–Sawhney, *Anticoncentration in Ramsey graphs and a proof of the Erdős–McKay
 > conjecture* (arXiv:2208.02874; Forum of Math Pi), leído contra los abiertos de R1.

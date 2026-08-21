@@ -1,5 +1,10 @@
 # La contabilidad del ensamble por bloques: steering `Θ(√ω)` y endgame en `½ln b`
 
+> ⚠ **El consumidor de esta contabilidad cambió (21/08, `documentos/GATE_paperB_2026-08-21.md` A1)**: la arquitectura **no
+> reemplaza el ingrediente (A)** (pide conteo, entrega existencia). La contabilidad de
+> exponentes sigue siendo correcta *dado* que se resuelva qué la consume. ⚠ Y el equilibrio
+> del steering (`Φ* = n²σ₁²/8lnN`) es una **heurística de valor extremo**, no un teorema.
+
 > **Qué es esto.** El ítem 3 del plan de `R1_PR_bloques` §6: la contabilidad completa de
 > exponentes de la arquitectura `(N1)+(N2)+(N3)`, ANTES de invertir en pruebas. Resultado: **los
 > exponentes cierran con el mismo margen `log m/log log m` de la ruta de switchings**, el error

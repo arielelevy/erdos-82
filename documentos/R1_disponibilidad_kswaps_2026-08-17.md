@@ -1,5 +1,9 @@
 # La disponibilidad de `k`-swaps tiene FORMA CERRADA — y reorienta el problema
 
+> ⚠ **§6 desactualizado (21/08)**: «todo lo abierto de R1 se apoya en una sola familia» ya no
+> vale — `R1_j4_refuta` mostró que el conteo crudo falla a `j ≥ 4`, `R1_pesos_por_nivel` que
+> el objeto correcto es el promedio, y el gate del 21/08 retiró `(ND-w)` de tamaño del mapa.
+
 > **Qué es esto.** La ruta de cota inferior de R1 quedó apoyada en el descenso por `k`-swaps
 > (`R1_LLT_no_transporta` §4), y `C4_en_la_banda` lo midió adentro: `k=3` da `100 %` en los dos
 > puntos de la banda accesibles. Lo que faltaba era entender **qué gobierna** eso, porque la

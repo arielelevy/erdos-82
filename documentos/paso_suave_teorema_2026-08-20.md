@@ -1,5 +1,9 @@
 # El paso suave, con teorema: banda + selección balanceada (Banaszczyk/LSV con masa fija)
 
+> ⚠ **ETIQUETA ÚNICA (21/08)**: este documento contiene un **ESQUEMA**, no un teorema. El
+> §2 ya lo dice; la cabecera y el §4 que hablan de «Teorema» o «Probado condicional» quedan
+> corregidos por esto. El **Lema SEL** del §1 sí es *Probado módulo Banaszczyk + LSV*.
+
 > **Qué es esto.** El ítem 1 de la cola: formalizar la Fase 1 de la retención para el caso
 > suave. Dos piezas: el **Lema SEL** (selección con discrepancia vectorial y masa fija — la
 > aplicación de Banaszczyk+LSV, escrita con el paso de masa explícito) y el **Teorema del

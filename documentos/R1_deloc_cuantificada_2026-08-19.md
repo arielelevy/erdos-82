@@ -1,5 +1,15 @@
 # La deslocalización del top-r, CUANTIFICADA: dos lemas la achican y lo que queda es DENSIDAD
 
+> ⚠⚠ **LAS TABLAS DE §4–§5 USAN UN HOST MAL CONSTRUIDO (21/08, `documentos/GATE_paperB_2026-08-21.md` §1a).** La fila `2com`
+> se midió con `codigo/R1_deloc.py::comunidades(m,[0.75])`, que por un bug (`k = len(dens) =
+> 1`) construía un **`G(m,0.75)` HOMOGÉNEO** en vez de dos comunidades. El bug está corregido
+> en el código; **las filas `2com` de estas tablas hay que re-medir**. ⚠ Y el encuadre cambia:
+> como el `2com` bien construido está **fuera de clase con certificado** (clique 26 vs cap
+> 25) y dentro del cap de densidad da `κ ≤ 0,044 ≪ 0,237`, la deflación y la deslocalización
+> **pierden su motivación como necesidad** y quedan como robustez.
+> **Lo que sobrevive**: los Lemas E1 y E2 (Probados, no dependen del host), el grid del
+> quotient 2×2, y el certificado de `bip_cap` fuera de clase.
+
 > **Qué es esto.** El ataque a la hipótesis nueva que `R1_bspec_falsa_en_clase` dejó colgando
 > («deslocalización del top-r», sin cuantificador). Resultado: la hipótesis **no desaparece pero
 > cambia de especie** — dos lemas probados la eliminan para `λ ≤ m^{3/4}` y descartan la

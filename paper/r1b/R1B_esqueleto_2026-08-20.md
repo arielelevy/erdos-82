@@ -1,5 +1,36 @@
 # ESQUELETO — Paper B: «Regular induced subgraphs of Ramsey graphs»
 
+> ⛔⛔ **SUSPENDIDO POR EL GATE B (21/08) — `documentos/GATE_paperB_2026-08-21.md`.**
+> 17 bloqueantes, 43 graves, 14/14 verificaciones confirmadas y ninguna refutada. **Lo que
+> falla es el MARCO, no la redacción**: B2 está dominado por KSSS §4.1 (richness), B3 es
+> falso como identificación (hay que reescribirlo sobre el preorden vicinal clásico, que no
+> es nuestro), B5 sólo vale a `y=3`, B5' aplica KSSS 10.1 fuera de sus hipótesis, el `⟺` de
+> B8 es falso, A1 confunde conteo con existencia, y «espacio de probabilidad idéntico» (A2)
+> es falso en las dos coordenadas.
+>
+> **Lo que SOBREVIVE y podría ser un paper MUCHO más chico** (género «obstrucción
+> identificada», 8–10 pp, y con reescrituras pendientes):
+> ```
+> la dualidad de momentos  Sigma T_j^p = Sigma T_p^j                      Probado (elemental)
+> la descomposicion        Sigma T3^4 = matricial + D                      Probado (conteo)
+>                          ⚠ la parte matricial hay que REESCRIBIRLA: la cadena
+>                          |Sigma' rho^3| <= sigma_max^2 usa la matriz CRUDA
+> (M4-j3) reducido         <== Sigma_{|W|=4} f_W^3 = O(m^2 polylog), UN lado
+>                          ⚠ el <=> es FALSO (contraejemplo medido); queda <==
+> Schur nivel 2            sigma_max(pares)^2 <= m sigma_max(filas)^2       Probado
+> Lemas E1/E2              deslocalizacion gratis / sin hipotesis a lambda <= m^{3/4}
+> EL HALLAZGO MEDIDO       el 2o momento es CIEGO a los adversariales de j=3 (2o exactamente
+>                          generico, 4o inflado 21x) => ninguna herramienta espectral los ve
+> el mapa negativo         los entierros con certificado que el gate NO tumbo
+> ```
+> **Antes de re-planear B, en orden**: (1) leer KSSS §4.1 completa —puede reordenar el mapa
+> entero, porque `(ND-w)` en su forma de tamaño parece resuelto ahí—; (2) reescribir las
+> piezas tumbadas; (3) recién entonces decidir si hay paper y sobre qué eje.
+> **Mientras tanto el esfuerzo va al paper A (listo) y a la matemática abierta.**
+> Lo que sigue queda como REGISTRO de lo que se planeaba antes del gate.
+
+# (pre-gate) ESQUELETO — Paper B
+
 > **Estado: esqueleto v0 (2026-08-20), construido del corpus R1 del 16–20/08.** ⚠ A
 > diferencia del paper A, **B NO tiene gate de unidad todavía** (las notas fuente pasaron
 > criterios prefijados y varios gates parciales, pero no la pasada enunciado-por-enunciado

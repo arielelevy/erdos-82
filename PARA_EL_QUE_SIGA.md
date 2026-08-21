@@ -1,4 +1,27 @@
-# Para el que siga con Erdős #82 — lo que esta línea deja, y por qué lo más útil son los entierros
+# Para el que siga con Erdős #82 — lo que las líneas dejan, y por qué lo más útil son los entierros
+
+> ⚠⚠ **ACTUALIZADO EL 2026-08-21.** El documento original cerraba (RAM) el 16/08 y decía que
+> la única puerta no capeada era `k`-swaps. Eso quedó **superado por cinco días de trabajo**:
+> apareció una segunda puerta no capeada (la **reducción por spread**, que se volvió el
+> paper A), R1 se desarrolló y se auditó, y tres afirmaciones de este documento cambiaron.
+> **Lo nuevo, en cinco líneas:**
+>
+> ```
+> paper A          LISTO y gateado dos veces: paper/retencion/ + RESUMEN_envio_2026-08-21.md
+>                  la reducción bifase por SPREAD (no capeada; conclusión POLINOMIAL)
+> paper B (R1)     SUSPENDIDO por su gate: 17 bloqueantes, falla el marco
+> plan vigente     paper/PLAN_unificado_2026-08-21.md  (A+B en uno)
+> frente activo    el Lema L2.2-ventana, paso 1 PROBADO el 21/08
+> lo que cambió    (a) «B_spec global es falsa en clase» RETIRADA (bug + fuera de clase);
+>                  (b) `(ND-w)` de TAMAÑO resuelto por richness de KSSS §4.1 y el Lema 2
+>                  (Turán) DOMINADO; (c) el WLOG C-Ramsey tiene cap potencial en C
+> ```
+>
+> **Orden de lectura hoy**: `CLAUDE.md` → `paper/PLAN_unificado_2026-08-21.md` → `MAPA.md`
+> → este documento (para los entierros, que siguen siendo lo más valioso).
+> Lo que sigue es el documento del 16/08, con sus enunciados intactos salvo las correcciones
+> marcadas.
+
 
 **Cierre: 2026-08-16.** La línea (RAM) se cierra acá. Este documento es **lo que hay que
 leer primero** si se vuelve a #82 por otro camino — incluido yo mismo dentro de seis meses.

@@ -1,4 +1,22 @@
-# El `⟺` de B8, degradado a `⟸` — y la razón es que son DOS UMBRALES DE DENSIDAD, `m^{−1/4}` contra `m^{−1/6}`
+# ⚠⚠⚠ El `⟺` de B8, degradado a `⟸` — y la «razón» (DOS UMBRALES) está REFUTADA: es UNO
+
+> ⚠⚠⚠ **LA CONCLUSIÓN CENTRAL DE ESTA NOTA ES FALSA (22/08 tarde, gate multi-agente).**
+> La tesis «son DOS umbrales de densidad, `m^{−1/6}` para `(M4-j3)` y `m^{−1/4}` para el
+> blanco, y la ventana entre los dos se ENSANCHA con `m`» **es falsa**. El `m^{−1/6}` es el
+> umbral de la **parte matricial sola**, no de `(M4-j3)`. Como `D/m⁵ = m²ε¹² + 3mε⁴` con
+> `ε = |1−2q|`, el término `3mε⁴` obliga a `ε = O(m^{−1/4})` **también** del lado de
+> `(M4-j3)` ⟹ **los dos lados están clavados en el MISMO umbral `m^{−1/4}` y la ventana es
+> VACÍA.**
+> Verificado por mí (`codigo/gate_verificar_puente.py` [V-4]): a `ε = m^{−1/5}`, *dentro* de
+> la supuesta ventana, la parte matricial se queda acotada (`6,9 → 4,5` de `m=256` a `8192`)
+> pero `D/m⁵` **crece** como `3mε⁴ = 3m^{1/5}` (`9,2 → 18,2`). Se caen juntos.
+>
+> **Sobrevive**: la degradación `⟺ → ⟸` (venía de un contraejemplo medido del gate) y el
+> hecho de que hacen falta **las dos** hipótesis —`matricial = O(m⁵)` **y**
+> `Σf³ = O(m²polylog)`— para concluir `(M4-j3)`.
+> **Se cae**: la «razón en forma cerrada», o sea el §2 de esta nota, y el §5 (la tabla de los
+> tres umbrales y el «tercera vez que aparece el mismo umbral»).
+> El paper unificado ya está corregido. Detalle: `documentos/gate_unificado_2026-08-22.md`.
 
 > **Qué es esto.** El ítem 2 del plan unificado: degradar el `⟺` de `(M4-j3)` a `⟸` donde
 > esté escrito. Al hacerlo salió *por qué* falla, con forma cerrada: los dos lados piden que
@@ -133,7 +151,9 @@ densidad lejos de `½`. `documentos/R1_cap_worstcase_2026-08-22.md` §6.
 ⟹ los dos primeros piden que la densidad se clave a `o(1)` de `½`; el tercero sólo ofrece una
 constante, que **crece** con `C`. **La brecha no es un detalle de constantes: es un exponente
 contra una constante**, y por eso ninguna elección de `C` la cierra. Refuerza exactamente la
-lectura de `R1_matricial_cruda` §5: §6 y §7 son una obstrucción, no dos.
+lectura de `R1_matricial_cruda` §5. ⚠⚠ RETIRADO 22/08: ese «§6 y §7 son una obstrucción,
+no dos» es justamente lo que el gate refutó (densidad GLOBAL vs de BLOQUE). Son DOS, con el
+mismo cap. `documentos/gate_unificado_2026-08-22.md`.
 
 ## 6. Código
 

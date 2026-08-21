@@ -49,27 +49,37 @@
             encima del umbral de escape -- 6/6 filas. R1_cap_worstcase_2026-08-22.md
           ⚠ el enunciado es de ACHIEVABILITY («existe»), no de restricción («todo»): la
             dirección de restricción pide Erdős-Szemerédi y NO hace falta acá.
-      ★★ (a) y (b) SE ENCUENTRAN: (a) pide |1-2q| = O(m^{-1/6}) -> 0 y (b) sólo ofrece una
-      constante ⟹ igualando, la cadena matricial entrega O(m⁵) SOLO en C ↓ 2, el mismo punto
-      donde la ventana de (b) colapsa al punto 1/2. Y #82 pide C → infinito.
-(8) ⟹ NO son dos obstrucciones paralelas: la maquinaria de 2º momento funciona exactamente
-    donde el pinning de densidad de Ramsey es apretado, y ese pinning se afloja monótonamente
-    con C hasta desaparecer. §7 es LA RAZÓN CUANTITATIVA de por qué §6 se degrada.
+      ⚠⚠⚠ EL «(a) y (b) SE ENCUENTRAN» ESTABA MAL (gate 22/08, gate_unificado_2026-08-22.md):
+      confundía densidad GLOBAL (la q de (a)) con densidad de BLOQUE (la h de (b)). El rincón
+      de (b) tiene q_global = 1/2 EXACTA ⟹ CUMPLE el pinning de (a). Medido: |1-2q| <= 0,003
+      contra m^{-1/6} = 0,32, y matricial/m^5 = 2,3-3,0, o sea el baseline.
+      ⟹ hacen falta DOS hosts: G(m,1-h) para la densidad (pero su kappa = 0,03 << kappa*) y
+      el rincón para la modularidad (pero su |1-2q| = 0). Lo común es el CAP, no el grafo.
+(8) ⟹ EL ENUNCIADO CORRECTO, y es más fuerte: cada mecanismo pide un escalar clavado en 1/2
+    a o(1) —la densidad global para el 2º momento, la modularidad para la deslocalización— y
+    el cap de primer momento h(C) = 2^{-2/C} no clava NINGUNO de los dos: deja una constante
+    en cada uno, y la constante CRECE con C. Y con el host de un bloque:
+    ★★★ TEOREMA NUEVO: (M4-j3) es FALSO bajo Ramsey sola para todo C > 2, con testigo
+    G(m,1-h) explícito (Σf_W³ = Θ(m⁴); medido 8,8 -> 26,3 -> 89,4 en clase a m=256..1024).
+    ⟹ la ruta de 2º orden a j=3 no está «obstruida»: está REFUTADA, y le falta una hipótesis
+    de densidad que la clase no da. Un abierto se convirtió en teorema.
     Y el camino que NO está capeado queda señalado: estabilidad a j=3 (rama B).
 ```
 
 **El paper cuenta una sola historia**: *el problema se reduce a una contracción; la
 contracción exige segundo orden; el segundo orden funciona en los extremales conocidos; y en
 el caso general el objeto es una anti-concentración conjunta a nivel `j=3` que la maquinaria
-espectral no ve — y la razón cuantitativa de por qué no la ve es que esa maquinaria necesita
-la densidad clavada en `½`, mientras la hipótesis Ramsey sólo la clava en una ventana que se
-ensancha con `C` hasta desaparecer.*
+espectral no ve — y esa maquinaria necesita la densidad clavada en `½` a `o(1)`, mientras la
+hipótesis Ramsey deja una ventana de ancho CONSTANTE que además se ensancha con `C`, lo que
+alcanza para exhibir un `C`-Ramsey donde la maquinaria FALLA.*
 
-⟹ **la pieza nueva, y la que vuelve esto un teorema y no una colección de negativos, es que
-las dos mitades se cierran una sobre la otra con un parámetro**: `§6` pide
-`|1−2q| = O(m^{−1/6})`, `§7` sólo ofrece `2^{1−2/C} − 1`, e igualando sale `C ↓ 2`. Antes había
-dos negativos sueltos («el 2º momento no ve el objeto» y «las constantes degradan con `C`»);
-ahora hay **un** enunciado con un umbral, y #82 vive del otro lado.
+⟹ **la pieza nueva, y la que vuelve esto un teorema y no una colección de negativos** (y
+quedó más fuerte después del gate del 22/08): no es que el segundo momento «no vea» el
+objeto — es que **`(M4-j3)` es FALSO en la clase, con testigo explícito, para todo `C > 2`**.
+La ruta de segundo orden a `j=3` está **refutada**, no obstruida, y le falta una hipótesis de
+densidad que la clase no entrega. El segundo negativo —la deslocalización vaciada en
+`C₀ = 4,546`— es **independiente** y tiene su propio testigo. ⚠ Lo que NO se puede decir, y se
+decía: que sea **un** fenómeno visto dos veces. Son dos, con el mismo cap.
 
 ## 2. Qué entra, con su etiqueta
 
@@ -92,15 +102,23 @@ ahora hay **un** enunciado con un umbral, y #82 vive del otro lado.
                          O(m² polylog) de un lado · EL HECHO MEDIDO: el 2º momento es
                          ciego a los adversariales de j=3 (100,0 % de la inflación en D)
                          [PROBADO (Lemas D, C, S; error 0 en int64) + MEDIDO — de B]
-§7  ★ La MISMA, vía C    el pinning de densidad: κ_max(C) >= 2^{-2/C} - 1/2, alcanzado en el
-    (el pinning)         rincón anti-comunidad (primer momento, 3 líneas + grid exhaustivo)
-                         ⟹ C₀ = -2ln2/ln(κ*+1/2) = 4,546, y #82 pide C → ∞
+§7  ★ El cap, y sus DOS  el cap de primer momento h(C) = 2^{-2/C} con sus DOS testigos:
+    consecuencias        (a) G(m,1-h) da |1-2q| = 2^{1-2/C}-1 constante
+                         (b) el rincón anti-comunidad da kappa >= 2^{-2/C} - 1/2
+                         ⚠ y son testigos DISTINTOS: (a) tiene kappa ~ 0,03, (b) tiene
+                           |1-2q| ~ 0 (Remark: los dos testigos son necesariamente distintos)
+                         ★★★ TEOREMA: (M4-j3) es FALSO en la clase para todo C > 2 [de (a)]
+                         ⟹ COROLARIO: la deslocalización se vacía en C₀ = 4,546 [de (b)]
                          + el CERTIFICADO a m finito (CP-SAT UNSAT en las dos direcciones,
                            m = 128 y 256, kappa_1 > kappa*, 6/6)
                          + el CLASIFICADOR: qué ramas de R1 toca y qué ramas no
-                         [PROBADO — NUEVO, 21/08; enunciado corregido a achievability 22/08]
-§8  Deslocalización      Lemas E1/E2 (gratis / sin hipótesis a λ <= m^{3/4})
-                         [PROBADO — de B]
+                         [PROBADO — reescrito entero tras el gate del 22/08]
+§8  Deslocalización      Lemas E1/E2, con la hipótesis de CASI-REGULARIDAD declarada
+                         (|B_uw| <= 1/2; la estrella K_{1,m-1} es contraejemplo sin ella)
+                         y el umbral libre HONESTO: √m, no m^{3/4} (el m^{3/4} escondía un
+                         factor r³) ⟹ §8 ya no confina la hipótesis a O(√m) autovectores;
+                         lo que sobrevive y usa el Corolario es el extremo macroscópico
+                         [PROBADO con hipótesis — degradado por el gate del 22/08]
 §9  Mapa negativo        los entierros con certificado que el gate B no tumbó (B13) +
                          las cuatro familias enterradas de R1_RAMAS
 §10 Evidencia certif.    el protocolo + la serie de retención + los hosts con hom
@@ -230,7 +248,8 @@ el paso suave no-graphon   Esquema (dos términos Θ(σ√m) sin acotar)
    densidad -- (M4-j3) pide |1-2q| = O(m^{-1/6}) y el blanco pide O(m^{-1/4}) -- asi que el
    blanco es estrictamente mas fuerte y la ventana entre los dos (que se ENSANCHA con m) es
    el contraejemplo del gate, ahora con formula en vez de con un host. Tercera aparicion del
-   mismo umbral por densidad => refuerza que §6 y §7 son UNA obstruccion.
+   mismo umbral por densidad => reforzaba que §6 y §7 eran UNA obstruccion. ⚠⚠ RETIRADO
+   22/08: ni el umbral doble ni la unificacion se sostienen. Ver gate_unificado_2026-08-22.
 3. ✅ HECHO (22/08, documentos/R1_cap_worstcase_2026-08-22.md), y el resultado NO fue el
    esperado: no hacía falta el worst-case, hacía falta INVERTIR la dirección. «La ventana de
    densidad» son DOS enunciados —achievability (existe un C-Ramsey que llega al borde) y
@@ -271,7 +290,8 @@ el paso suave no-graphon   Esquema (dos términos Θ(σ√m) sin acotar)
      §6  Lemas dualidad / descomposición / Schur + Prop. forma cerrada + la tabla con
          COLUMNA DE ESTADO DE CLASE + el Rem. de la ceguera (el absoluto es falso, un lado)
      §7  Lema del rincón (achievability) + Cor. C0 = 4,546 + Rem. certificado a m finito
-         + Rem. de la dirección del cuantificador + «las dos obstrucciones son una»
+         + Rem. de la dirección del cuantificador + ⚠ «las dos obstrucciones son una»
+           (RETIRADO por el gate: son DOS, con el mismo cap)
      §8  Lemas E1/E2 y la definición de kappa*
      §9  el mapa negativo: seis rutas cerradas con prueba o testigo
      §12 tres abiertos nuevos: (M4-j3) firmado, la ventana worst-case, (RANK-R)
@@ -289,7 +309,11 @@ el paso suave no-graphon   Esquema (dos términos Θ(σ√m) sin acotar)
    «out of class» sin testigo, y está DENTRO (alpha = 20 = el cap exacto).
    ⟹ [VM-1] y [VM-2] CERRADOS; quedan [VM-3], [VM-4], [VM-5], todos mejoras de rango o
    experimentos nuevos, ninguno una dependencia del argumento.
-   FALTA: gate final multi-agente (LANZADO, cuatro lentes) -> resumen a Ariel -> decisión.
+   ✅ GATE CORRIDO (cuatro lentes): 6 BLOQUEANTES, ~18 graves. Dispuestos todos, y el
+   central reescribió §7 entero: «las dos obstrucciones son una» era FALSO (densidad
+   GLOBAL vs de BLOQUE) y el mismo error convirtió prob:M4 en TEOREMA de refutación.
+   documentos/gate_unificado_2026-08-22.md
+   FALTA: SEGUNDO gate sobre el texto corregido -> resumen a Ariel -> decisión de envío.
 ```
 
 ## 6. La apuesta, dicha de nuevo

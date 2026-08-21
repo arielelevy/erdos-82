@@ -84,6 +84,24 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
    ⟹ abierto nuevo con número: la **tierra de nadie `2 < C < 4,55`**.
    `documentos/R1_cap_worstcase_2026-08-22.md`.
 
+4. ⚠⚠⚠ **GATE DEL UNIFICADO (22/08 tarde): 6 bloqueantes, y el peor mató la conclusión
+   estrella.** `documentos/gate_unificado_2026-08-22.md`. **(a)** «las dos obstrucciones son
+   UNA» era FALSO: confundía densidad **global** (§6) con densidad de **bloque** (§7) — el
+   rincón anti-comunidad tiene `q_global = ½` exacta, o sea **cumple** el pinning que
+   supuestamente violaba (medido: `|1−2q| ≤ 0,003` contra `m^{−1/6} = 0,32`). Hacen falta
+   **DOS hosts**: `G(m,1−h)` para la densidad (`κ ≈ 0,03 ≪ κ*`) y el rincón para la
+   modularidad (`|1−2q| ≈ 0`). Lo común es el **cap**, no el grafo. **(b) ★ Y el mismo error
+   convierte un abierto en TEOREMA**: `(M4-j3)` es **FALSO** bajo Ramsey sola para todo
+   `C > 2`, con testigo `G(m,1−h)` (`Σf⁴³ = Θ(m⁴)`, medido `8,8 → 89,4` en clase) ⟹ la ruta
+   de 2º orden a `j=3` no está obstruida: está **refutada**. **(c)** `R1_b8_dos_umbrales`
+   (nota mía del 22/08) está **refutada**: es UN umbral (`m^{−1/4}`), no dos, y la ventana es
+   vacía. **(d)** el Lema E1 es falso sin casi-regularidad (contraejemplo: la estrella);
+   **(e)** el Lema E2 escondía un factor `r³` y el umbral libre honesto es `√m`, no `m^{3/4}`;
+   **(f)** `r* ≥ 0,70` invierte el cuantificador (es cota SUPERIOR) y pasó los dos gates.
+   ⚠ Cita: el techo de AKS es **`O(n^{1/2}log^{3/4}n)`**, verificado contra el abstract.
+   ⟹ el paper quedó corregido (24 pp, limpio) **pero pide un SEGUNDO gate**: §7 se reescribió
+   entero y §8 perdió su encuadre.
+
 ## Decisión de Ariel sobre el paper (21/08, reafirmada 22/08)
 
 **NO publicar papers intermedios.** Un paper potente unificando A con **B y R1**, aunque

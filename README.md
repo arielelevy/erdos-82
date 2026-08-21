@@ -1,24 +1,99 @@
-# Erdős Problem #82 — estado vigente: (RAM) cerrada, **R1** abierta
+# Erdős Problem #82 — estado vigente: (RAM) cerrada · paper A listo · plan unificado
 
-> **Este README dice el estado vigente y nada más.** No hay registro de jornada acá: el
-> histórico está en [`historia/`](historia/) y en las notas fechadas de
-> [`documentos/`](documentos/). Última reescritura: **2026-08-17**.
+> **Este README dice el estado vigente y nada más.** El registro histórico está en
+> [`historia/`](historia/) (la versión previa de este archivo:
+> `historia/readme_archivo_2026-08-21.md`) y en las notas fechadas de
+> [`documentos/`](documentos/). Última reescritura: **2026-08-21**.
 
-**El problema.** Sea `F(G) = max{|U| : G[U] es regular}` (mayor subgrafo *inducido*
-regular) y `f(n) = min{F(G) : |V(G)| = n}`. Erdős, Fajtlowicz y Staton (~1980)
-conjeturaron `f(n)/log n → ∞`. Abierto desde ~1980 (~46 años).
+**El problema.** Sea `F(G) = max{|U| : G[U] es regular}` (mayor subgrafo *inducido* regular)
+y `f(n) = min{F(G) : |V(G)| = n}`. Erdős, Fajtlowicz y Staton (~1980) conjeturaron
+`f(n)/log n → ∞`. Abierto desde ~1980.
 
 ```
-cota inferior heredada    f(n) ≥ (0,51929 − o(1))·log₂n     Ramsey diagonal (GNNW 2024)
-techo de TODA ruta Ramsey lo mejor alcanzable es 2·log₂n    Erdős 1947 (hom = max(ω,α))
-cota superior             f(n) ≤ (√(2e)+o(1))·√n = 2,3316√n Dyson–McKay v3 (2026)
+cota inferior conocida    f(n) >= (1/2 + eps)·log2 n        Ramsey diagonal (CGMS 2023)
+techo de TODA ruta Ramsey lo mejor alcanzable es 2·log2 n    Erdos 1947 (hom = max(omega,alpha))
+cota superior             f(n) <= C·sqrt(n)                  Dyson-McKay (arXiv:2604.08215)
 ```
 
-**Toda la dificultad está en la cota inferior**, y ahí es donde trabaja este repo.
+**Toda la dificultad está en la cota inferior**, y ahí trabaja este repo.
 
 ---
 
-## ►►► MAPA DEL REPO — cinco ramas, dos manuscritos, y lo que vale aparte
+## Dónde está el proyecto (21/08/2026)
+
+| línea | estado | qué falta |
+|---|---|---|
+| **(RAM)** — Ramsey como piso | **CERRADA** (16/08): capeada por `hom ≤ 2log₂n` | sólo la vara (cómputo) para T2 |
+| **paper A** — reducción por spread | **LISTO**, gateado dos veces, 11 pp | decisión de envío |
+| **paper B** — R1/Ramsey | **SUSPENDIDO** por su gate (17 bloqueantes) | reescribir el marco |
+| **paper unificado** | **PLAN escrito** — es el destino | el paso 2 del lema ventana |
+| **R1** — C-Ramsey como hipótesis | vivo como material, no como paper | el **balance** de clases |
+
+**Entrada obligatoria**: [`CLAUDE.md`](CLAUDE.md) →
+[`paper/PLAN_unificado_2026-08-21.md`](paper/PLAN_unificado_2026-08-21.md) →
+[`MAPA.md`](MAPA.md) → [`historia/claude_jornada_2026-08-20_21.md`](historia/claude_jornada_2026-08-20_21.md).
+
+## El paper A, en una tabla
+
+`paper/retencion/main.tex` — *A two-phase contraction reduction for the problem of Erdős,
+Fajtlowicz and Staton*. La coordenada es el **spread** `Δ − δ`.
+
+| enunciado | contenido | estado |
+|---|---|---|
+| Teorema 2.2 + Cor. 2.3 | paso `(ρ,θ)` uniforme con `p>1` + endgame `γ>0` ⟹ `f ≥ n^{(1−1/p)γ}`; y con la forma débil del endgame, la conjetura | **probado** |
+| Teorema 2.4 | techo condicional `r ≤ 2^{−1+1/(2γ)}` (`γ=2/3` ⟹ 0,841; `γ=½` ⟹ sin techo) | **probado** (dado `γ`) |
+| Prop. 3.2 + Rem. 3.3 | ningún método de primer orden entrega el paso (azar, afín-en-grado, banda por rango) | **probado** |
+| Teorema 4.1 | banda por tipo con pendiente 2 en hosts genuinamente heterogéneos | **probado** |
+| Lema 4.4 | selección balanceada con masa fija (Banaszczyk + LSV) | **probado** |
+| Lemas 4.6/4.7 | enumeración en ventana casi homogénea | **asumidos** (paso 1 probado el 21/08) |
+| Teorema 4.8 | tipos: `F ≥ m^{2/5−o(1)}` ⟹ la conjetura vale para todos los extremales conocidos | **condicional** |
+| §5 | retención adversarial `0,700–0,750` certificada por CP-SAT, criterios prefijados | **medido** |
+| Problemas 2.6 / 2.7 | (P) el paso uniforme · (Q) el endgame en spread ≤ 1 | **abiertos** = el problema |
+
+## El frente activo: el Lema L2.2-ventana
+
+El único abierto del paper A y el de mayor valor del tablero. **Paso 1 probado el 21/08**:
+el cambio de medida ventana→homogéneo cuesta `e^{O(L²)}` — una constante en `k`, no un
+factor exponencial (en un kernel aditivo el único término no aditivo de `(f_u+f_v)²` es
+`2f_uf_v`, y su suma está acotada por `L²/8`; verificado exhaustivo a `k = 5,6`). El paso 2
+está aislado con cuenta gruesa favorable. Si sale: el Teorema 4.8 deja de ser condicional,
+y además paga el condicional del paper type-based ya enviado.
+Detalle: [`documentos/L22ventana_paso1_2026-08-21.md`](documentos/L22ventana_paso1_2026-08-21.md).
+
+## Correcciones del 21/08 (importan antes de usar el corpus)
+
+1. **«`B_spec` global es falsa en clase» RETIRADA**: su contraejemplo tenía un bug de
+   construcción y, bien construido, está fuera de clase con certificado ⟹ la cadena de
+   casi-gemelos vuelve a **una** hipótesis.
+2. **`(ND-w)` de tamaño resuelto** por el *richness lemma* de KSSS; el Lema 2 (Turán)
+   dominado. El frente es el **balance**, no el tamaño.
+3. **El WLOG C-Ramsey tiene cap potencial en `C`** — las constantes degradan con `C`.
+
+## Método (lo que hace confiables los números de este repo)
+
+- Cada valor de fitness de una búsqueda adversarial es un **óptimo certificado** por CP-SAT;
+  un timeout **descarta** el movimiento, nunca se lee como valor chico.
+- **Criterios de aceptación prefijados** antes de correr, y **control de poder** (corrida sin
+  la restricción) en todo recocido.
+- Cada testigo se **re-verifica** desde el artefacto guardado.
+- **Gates adversariales multi-agente** antes de cualquier salida: los tres de agosto
+  encontraron 13, 16 y 17 hallazgos bloqueantes que las revisiones a mano no vieron.
+
+## Estructura
+
+```
+CLAUDE.md · MAPA.md · README.md      entrada, mapa de decisión, estado
+paper/PLAN_unificado_2026-08-21.md   el plan vigente
+paper/retencion/                     paper A (tex, pdf, figuras, resumen de envío)
+paper/publicados/ · paper/ram/ · paper/r1b/
+documentos/                          notas técnicas (las del 19-21/08 son las vivas)
+codigo/ · codigo/resultados_funsearch/   experimentos y datos
+historia/                            archivado
+```
+
+---
+
+# (histórico, pre-21/08) ## ►►► MAPA DEL REPO — cinco ramas, dos manuscritos, y lo que vale aparte
 
 Este repo no es una línea sola: son **ramas con estatus distinto**, y confundirlas es el
 error más caro que se puede cometer al entrar. Primero el diagrama; después, las tablas con

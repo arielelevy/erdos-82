@@ -276,14 +276,20 @@ el paso suave no-graphon   Esquema (dos términos Θ(σ√m) sin acotar)
      §9  el mapa negativo: seis rutas cerradas con prueba o testigo
      §12 tres abiertos nuevos: (M4-j3) firmado, la ventana worst-case, (RANK-R)
    ⚠⚠ Y ESCRIBIR DESTAPÓ EL HUECO QUE FALTABA: la afirmación estrella de §6 («el 100 % de
-   la inflación vive en D») descansa en UN solo host certificado en clase, `j3_m128_d9`
-   a m=128 -- `advb` está fuera de clase, `j3_m256_d11` sin decidir y `aks`/`2com` sin
-   certificar. Está dicho así en la tabla y en su caption (columna «class status», y las
-   filas no certificadas declaradas «used for no claim»), pero es UN orden, no dos.
-   ⟹ el slot [VM-2] es el que más importa de los cinco.
-   Los cinco slots de la VM están marcados en el .tex como comentario [VM-1]..[VM-5]
-   dentro de §10, cada uno con la afirmación que toca.
-   FALTA: gate final multi-agente -> resumen a Ariel -> decisión de envío.
+   la inflación vive en D») descansaba en UN solo host certificado en clase.
+   ✅ CERRADO EL MISMO DÍA, EN LOCAL, Y NO HACÍA FALTA LA VM (ver la nota
+   `documentos/certificacion_modo_decision_2026-08-22.md`): la pregunta estaba MAL
+   FORMULADA. «¿Está en clase?» es `hom <= cap`, una DECISIÓN con umbral, no el valor de
+   omega/alpha. En modo decisión («¿existe clique o independiente de tamaño floor(cap)+1?»,
+   UNSAT en las dos = DENTRO por infactibilidad) las SEIS filas que faltaban cerraron entre
+   0,1 s y 60,6 s. ⟹ **las nueve filas de la tabla del §6 están certificadas EN CLASE**, o
+   sea el clasificador es interno a la hipótesis, que es más fuerte que lo que estaba
+   escrito. Y la afirmación estrella tiene DOS órdenes (m = 128 y 256).
+   ⚠ De paso corrigió un error MÍO que el gate habría cazado: la fila `explotado` decía
+   «out of class» sin testigo, y está DENTRO (alpha = 20 = el cap exacto).
+   ⟹ [VM-1] y [VM-2] CERRADOS; quedan [VM-3], [VM-4], [VM-5], todos mejoras de rango o
+   experimentos nuevos, ninguno una dependencia del argumento.
+   FALTA: gate final multi-agente (LANZADO, cuatro lentes) -> resumen a Ariel -> decisión.
 ```
 
 ## 6. La apuesta, dicha de nuevo

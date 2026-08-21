@@ -162,6 +162,14 @@ libre del cap y con precedente acá (Lemas 9/10). ⚠ Y el barrido de R2–R6 de
   Windows, OK en Linux.
 - CP-SAT es el backend más rápido (10–300× vs Gurobi en SAT). `F` exacto barato: preguntar
   «¿existe inducido `d`-regular de tamaño ≥ k?» en vez de maximizar.
+- ⚠⚠⚠ **Y lo mismo vale para `hom`, y costó CINCO DÍAS DE COLA DE VM (22/08).** «¿Está en
+  clase?» es `hom ≤ cap`, o sea **una decisión con umbral**, no el valor de `ω`/`α`:
+  preguntar «¿existe clique o independiente de tamaño `⌊cap⌋+1`?» y leer **UNSAT en las dos
+  direcciones** como certificado. `j3_m256_d11` estuvo «sin decidir → VM» desde el 17/08
+  porque se lo atacaba **maximizando** `α` (greedy 19 contra cap 20, y el solver tenía que
+  cerrar el gap); en modo decisión cerró en **1,6 s y 5,0 s** en local. Mismo host, mismo
+  solver, misma máquina. ⟹ **antes de mandar algo a la VM, chequear que la pregunta sea la
+  del enunciado y no una más fuerte.** `codigo/certificar_clase.py`.
 - Grafos casi-regulares son el **peor caso** del ILP de `F`: a `m ≥ 36` no certifica en
   local con presupuestos de minutos.
 - `pkill` no existe en este Git Bash: `Stop-Process -Id <pid> -Force`.
@@ -210,7 +218,8 @@ libre del cap y con precedente acá (Lemas 9/10). ⚠ Y el barrido de R2–R6 de
    certificados» era FALSO para j3/advb — no estaban en ningún archivo. Certificados
    ahora: j3_m128_d9 (hom=13 ÓPTIMO, DENTRO) y j3_m128_d19 (hom=10, DENTRO).
    ⚠ advb_j3_m256 está FUERA DE CLASE (alpha>=24 vs cap 20, testigo verificado) y es el
-   host estrella de §6 => esa fila no es evidencia en clase. j3_m256_d11 sin decidir (VM).
+   host estrella de §6 => esa fila no es evidencia en clase.
+   ✅ j3_m256_d11 RESUELTO EN LOCAL (22/08): DENTRO, UNSAT en las dos direcciones.
 2. ★ rama B: adversario que MINIMICE rank_F2(A) con hom certificado, a m = 512, 1024.
    Es lo que decide (RANK-R), y (RANK-R) es toda la jerarquía (LOW-W).
    documentos/R1_ramaB_rango_2026-08-22.md

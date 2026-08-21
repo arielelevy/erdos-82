@@ -1,0 +1,13 @@
+[
+ {
+  "host": "j3_m256_d11.txt",
+  "m": 256,
+  "cap": 20.0,
+  "k": 21,
+  "omega": "UNSAT",
+  "omega_s": 1.6,
+  "alpha": "UNSAT",
+  "alpha_s": 5.0,
+  "veredicto": "DENTRO de la clase (certificado por infactibilidad)"
+ }
+]

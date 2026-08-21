@@ -157,12 +157,21 @@ La línea *«los j3/advb/B_adv ya están certificados»* es cierta para `B_adv` 
 j3_m128_d9    omega=9 (OPTIMO)  alpha=13 (OPTIMO)  hom=13  <= 17,5   DENTRO de la clase
 j3_m128_d19   omega=10(OPTIMO)  alpha=10 (OPTIMO)  hom=10  <= 17,5   DENTRO de la clase
 advb_m256     alpha >= 24 (testigo verificado)              > 20     FUERA
-j3_m256_d11   alpha >= 19 (greedy)                          vs 20    SIN DECIDIR -> VM
+j3_m256_d11   omega,alpha >= 21 ambos UNSAT (CP-SAT)         <= 20    DENTRO  ✅ 22/08
 ```
 
 ★ Y el `j3_m128_d9` es, por sí solo, un objeto interesante: **rango `F₂` = 8 sobre `m = 128`
 vértices y `hom = 13` certificado óptimo**. O sea rango `F₂` casi mínimo **es compatible con
 `C`-Ramsey** — que es justo lo que hace que `(RANK-R)` sea una pregunta y no un corolario.
+
+★★ **Y el `j3_m256_d11` quedó DENTRO, en local, el 22/08 — y la lección es de instrumento.**
+Estaba «sin decidir → VM» desde el 17/08 porque se lo atacaba **maximizando** `α` (greedy
+daba 19 contra el cap 20, y CP-SAT tenía que cerrar el gap hasta el óptimo). Pero la pregunta
+de clase no necesita el valor: necesita el **umbral**. En modo **decisión** —*¿existe clique o
+independiente de tamaño 21?*— dio **UNSAT en las dos direcciones en 1,6 s y 5,0 s**. Cinco
+días de cola de VM por una pregunta mal formulada. `codigo/certificar_clase.py`.
+⟹ con esto la afirmación estrella del §6 del paper (*el 100 % de la inflación adversarial vive
+en `D`*) tiene **dos órdenes certificados**, `m = 128` y `256`, en vez de uno.
 
 ## 6. Alcance, dicho
 

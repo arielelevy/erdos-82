@@ -748,7 +748,9 @@ generic host cancels: $|D|/m^5 \le 0.012$, as the odd moment must. The host buil
 carry twin structure puts its mass in the matricial part, as predicted before running.
 And the hosts built adversarially against level $3$ put \emph{all} of it in $D$: the
 matricial part stays at $2.97$--$3.02$, indistinguishable from generic, while $D/m^5$
-reaches $61$--$64$.
+reaches $61$--$64$. Every host in the table is certified to lie in the class, so the
+separation is internal to it: the decomposition is a classifier \emph{within} the
+hypothesis, not a comparison between graphs that satisfy it and graphs that do not.
 
 \begin{table}[t]
 \centering\small
@@ -758,22 +760,29 @@ host & $m$ & $\sum T_3^4/m^5$ & matricial$/m^5$ & $D/m^5$ & class status\\
 \midrule
 generic $G(m,\tfrac12)$ & 128 & $2.974$ & $2.986$ & $-0.012$ & in class, certified\\
 generic $G(m,\tfrac12)$ & 256 & $2.998$ & $2.992$ & $0.007$ & in class, certified\\
-AKS kernel & 256 & $4.006$ & $3.410$ & $0.596$ & not certified\\
-blown-up (twins) & 256 & $11.895$ & $8.964$ & $2.931$ & out of class\\
-two communities & 256 & $5.127$ & $4.017$ & $1.110$ & not certified\\
+AKS kernel & 256 & $4.006$ & $3.410$ & $0.596$ & in class, certified\\
+blown-up (twins)$^\dagger$ & 256 & $11.895$ & $8.964$ & $2.931$ & in class, certified\\
+two communities$^\ddagger$ & 256 & $5.127$ & $4.017$ & $1.110$ & in class, certified\\
 level-2 adversary & 128 & $13.989$ & $8.220$ & $5.769$ & in class, certified\\
 level-2 adversary & 256 & $7.952$ & $6.193$ & $1.759$ & in class, certified\\
 \textbf{level-3 adversary} & \textbf{128} & $\mathbf{64.342}$ & $\mathbf{2.973}$ & $\mathbf{61.369}$ & \textbf{in class, certified}\\
-level-3 adversary & 256 & $67.346$ & $3.020$ & $64.327$ & undecided\\
+\textbf{level-3 adversary} & \textbf{256} & $\mathbf{67.346}$ & $\mathbf{3.020}$ & $\mathbf{64.327}$ & \textbf{in class, certified}\\
 \bottomrule
 \end{tabular}
-\caption{The decomposition of Lemma~\ref{lem:decomp}. ``In class, certified'' means
-$\hom \le 2.5\log_2 m$ with both $\omega$ and $\alpha$ certified optimal by CP-SAT and
-the witness re-verified edge by edge; ``out of class'' likewise carries a verified
-witness. The two uncertified rows and the undecided row are reported for completeness
-and are used for no claim. The bold row is the one certified in-class host carrying
-adversarial inflation: on it, $61.37$ of the $61.34$ total inflation over the generic
-baseline lies in $D$, i.e.\ $100.0\%$.}
+\caption{The decomposition of Lemma~\ref{lem:decomp}. Every row is \emph{certified} to lie
+in the class: $\hom \le 2.5\log_2 m$, established by CP-SAT \emph{infeasibility} of both
+``$\omega \ge \lfloor\text{cap}\rfloor + 1$'' and
+``$\alpha \ge \lfloor\text{cap}\rfloor + 1$'' --- for an upper bound on $\hom$ a witness
+is useless, so infeasibility is the only admissible certificate. The bold rows are the
+hosts built adversarially against level $3$: on them $61.37$ of the $61.34$ and $64.33$
+of the $64.35$ total inflation over the generic baseline lies in $D$, i.e.\ $100.0\%$ at
+both orders, while the matricial part stays within $1\%$ of its generic value.
+$^\dagger$ The $2$-blow-up is in the class at this order, with $\alpha = 20$ exactly
+equal to the cap, but the family leaves it: $\alpha$ of a $2$-blow-up is
+$2\alpha(G(m/2,\tfrac12)) \sim 4\log_2 m$ against a cap $2.5\log_2 m$.
+$^\ddagger$ Likewise the two-community host is in the class at $m = 256$ and out of it at
+$m = 1024$, where a clique of size $26$ against the cap $25$ is exhibited and verified
+edge by edge.}
 \label{tab:tensor}
 \end{table}
 
@@ -1009,15 +1018,21 @@ check. Code and JSON artifacts accompany this paper as ancillary files.
 % ⚠⚠ SLOTS PENDIENTES DE LA VM (item 5 del plan). NO ENVIAR sin cerrarlos o sin
 % declararlos en el texto. Cada slot dice qué afirmación del paper toca.
 %
-% [VM-1]  hom certificado de las dos filas «not certified» de la Tabla tab:tensor
-%         (AKS kernel y two communities, m=256). Hoy están marcadas y no se usan
-%         para ninguna afirmación => el paper es correcto sin esto, pero la tabla
-%         queda con dos huecos. codigo/certificar_hom.py 300 <host>.txt
-% [VM-2]  hom certificado de j3_m256_d11 (fila «undecided»). alpha >= 19 por greedy
-%         contra el cap 20 => local no decide. ★ ES EL SLOT QUE MÁS IMPORTA: sin él,
-%         la afirmación «100% de la inflación vive en D» descansa en UN solo host
-%         certificado en clase (j3_m128_d9, m=128), o sea un solo orden. Con él son
-%         dos órdenes y se puede decir «en los dos órdenes certificados».
+% [VM-1]  ✅ CERRADO EN LOCAL (22/08) y tampoco hacía falta la VM: las CINCO filas que
+%         faltaban de tab:tensor (gnp x2, aks, explotado, 2com, a m = 128 y 256) están
+%         DENTRO de la clase, UNSAT en las dos direcciones, entre 0,1 s y 60,6 s.
+%         codigo/certificar_clase_tabla6.py · codigo/certificacion_clase_tabla6.json
+%         ⚠ Y de paso corrigió un error MÍO: la fila `explotado` decía «out of class» y
+%           está DENTRO (alpha = 20 = el cap exacto). El caption ahora lo dice con el
+%           número y con la razón por la que la FAMILIA sí sale (4log2m vs 2,5log2m).
+% [VM-2]  ✅ CERRADO EN LOCAL (22/08), y NO hacía falta la VM: el host j3_m256_d11 está
+%         DENTRO de la clase, certificado por infactibilidad (UNSAT en las dos
+%         direcciones, 1,6 s y 5,0 s). Estaba «sin decidir desde el 17/08» porque se lo
+%         atacaba MAXIMIZANDO alpha (19 por greedy contra el cap 20); en modo DECISIÓN
+%         («¿existe uno de 21?») cierra en segundos.
+%         codigo/certificar_clase.py · codigo/j3_m256_d11_clase.json
+%         ⟹ la afirmación «100% de la inflación vive en D» ahora tiene DOS órdenes
+%           certificados (m = 128 y 256), no uno.
 % [VM-3]  la serie de retención a m >= 48 (hoy 20 <= m <= 44) y el presupuesto
 %         >= 2 pasos/arista a m = 32..44, para el m=40 = 31/40 que hoy se reporta
 %         como medido y sin explicación.

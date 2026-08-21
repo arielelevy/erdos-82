@@ -1,0 +1,62 @@
+[
+ {
+  "host": "gnp",
+  "m": 128,
+  "cap": 17.5,
+  "k": 18,
+  "densidad": 0.4931,
+  "omega": "UNSAT",
+  "omega_s": 0.1,
+  "alpha": "UNSAT",
+  "alpha_s": 0.1,
+  "veredicto": "DENTRO (certificado por infactibilidad)"
+ },
+ {
+  "host": "gnp",
+  "m": 256,
+  "cap": 20.0,
+  "k": 21,
+  "densidad": 0.4968,
+  "omega": "UNSAT",
+  "omega_s": 5.2,
+  "alpha": "UNSAT",
+  "alpha_s": 6.6,
+  "veredicto": "DENTRO (certificado por infactibilidad)"
+ },
+ {
+  "host": "aks",
+  "m": 256,
+  "cap": 20.0,
+  "k": 21,
+  "densidad": 0.496,
+  "omega": "UNSAT",
+  "omega_s": 12.2,
+  "alpha": "UNSAT",
+  "alpha_s": 12.4,
+  "veredicto": "DENTRO (certificado por infactibilidad)"
+ },
+ {
+  "host": "explotado",
+  "m": 256,
+  "cap": 20.0,
+  "k": 21,
+  "densidad": 0.4912,
+  "omega": "UNSAT",
+  "omega_s": 0.2,
+  "alpha": "UNSAT",
+  "alpha_s": 12.7,
+  "veredicto": "DENTRO (certificado por infactibilidad)"
+ },
+ {
+  "host": "2com",
+  "m": 256,
+  "cap": 20.0,
+  "k": 21,
+  "densidad": 0.5586,
+  "omega": "UNSAT",
+  "omega_s": 60.6,
+  "alpha": "UNSAT",
+  "alpha_s": 3.1,
+  "veredicto": "DENTRO (certificado por infactibilidad)"
+ }
+]

@@ -229,6 +229,8 @@ README.md                ← estado vigente completo (ES)
 CLAUDE.md                ← este archivo (operativo, corto)
 MAPA.md                  ← mapa de decisión vigente
 paper/PLAN_unificado_2026-08-22.md   ← EL PLAN
+paper/unificado/         ← ★ EL PAPER UNIFICADO A+B+R1 (borrador completo, 20 pp, 12 §§;
+                           §10 tiene los slots [VM-1]..[VM-5] marcados en comentario)
 paper/retencion/         ← paper A (tex, pdf, figuras, resumen de envío)
 paper/publicados/        ← arXiv previos (type-based) + gist_108
 paper/ram/               ← esqueleto, gates y validaciones de (RAM)

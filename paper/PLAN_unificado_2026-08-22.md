@@ -264,7 +264,26 @@ el paso suave no-graphon   Esquema (dos términos Θ(σ√m) sin acotar)
    re-medir las filas 2com de R1_deloc con el host CORREGIDO y el cap FUERTE; el pipeline
    en banda real; la ventana de densidad a m=256 UNSAT; presupuesto >= 2 pasos/arista del
    halving a m=32..44 (ahora para explicar el m=40 = 31/40, no para decidir r*)
-6. LaTeX unificado -> gate final multi-agente -> resumen a Ariel -> decisión de envío
+6. ✅ LaTeX UNIFICADO: BORRADOR COMPLETO (22/08, `paper/unificado/main.tex`, 20 pp, 0
+   errores / 0 overfulls / 0 refs indefinidas, PDF renderizado verificado con pypdf).
+   Las doce secciones del §2 de este plan, con §5-§9 escritas de cero:
+     §5  Lema free dichotomy + Rem. del cuantificador + Lema «clases = Fourier = tensor»
+     §6  Lemas dualidad / descomposición / Schur + Prop. forma cerrada + la tabla con
+         COLUMNA DE ESTADO DE CLASE + el Rem. de la ceguera (el absoluto es falso, un lado)
+     §7  Lema del rincón (achievability) + Cor. C0 = 4,546 + Rem. certificado a m finito
+         + Rem. de la dirección del cuantificador + «las dos obstrucciones son una»
+     §8  Lemas E1/E2 y la definición de kappa*
+     §9  el mapa negativo: seis rutas cerradas con prueba o testigo
+     §12 tres abiertos nuevos: (M4-j3) firmado, la ventana worst-case, (RANK-R)
+   ⚠⚠ Y ESCRIBIR DESTAPÓ EL HUECO QUE FALTABA: la afirmación estrella de §6 («el 100 % de
+   la inflación vive en D») descansa en UN solo host certificado en clase, `j3_m128_d9`
+   a m=128 -- `advb` está fuera de clase, `j3_m256_d11` sin decidir y `aks`/`2com` sin
+   certificar. Está dicho así en la tabla y en su caption (columna «class status», y las
+   filas no certificadas declaradas «used for no claim»), pero es UN orden, no dos.
+   ⟹ el slot [VM-2] es el que más importa de los cinco.
+   Los cinco slots de la VM están marcados en el .tex como comentario [VM-1]..[VM-5]
+   dentro de §10, cada uno con la afirmación que toca.
+   FALTA: gate final multi-agente -> resumen a Ariel -> decisión de envío.
 ```
 
 ## 6. La apuesta, dicha de nuevo

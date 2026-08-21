@@ -77,6 +77,47 @@ A1/A2 (bloques y KSSS)       A1 confunde conteo con existencia; «espacio idént
 el paso suave no-graphon     Esquema (dos términos Θ(σ√m) sin acotar)
 ```
 
+## 3bis. ¿Y R1? — toca la cota inferior, y entra en TRES capas distintas
+
+**¿R1 toca la cota inferior?** Sí, y es la única línea del repo que apunta a ella **sin
+cap**: su forma débil —*todo `C`-Ramsey tiene un regular inducido de tamaño
+`y = ω(log m)`*— **ES** #82, y su techo medido (`y* ~ m^{0,51–0,67}`) dice que si cerrara
+daría `f(n) = n^{Ω(1)}`, no una constante. Comparar con (RAM), que movía la constante
+(`0,5224` contra `0,5`) y estaba capeada en `2·log₂n` por construcción.
+⚠ Pero hoy **R1 no tiene ningún teorema de cota inferior propio**: tiene una arquitectura
+—(P-1) hecha y auditada (Medido), (P-3) reducida a casi-gemelos ⟸ `B_spec` (Medida; su
+refutación quedó retirada el 21/08), (P-2) abierta y concentrando todo— más el cap
+potencial en `C` que el gate B señaló. O sea: **apunta a la cota inferior, no la mueve.**
+
+**¿Se puede incorporar al paper unificado?** Sí, en tres capas, y conviene no mezclarlas:
+
+```
+CAPA 1 — ENTRA como matemática (ya en el plan, §2 §6 §7):
+         la dualidad de momentos · la descomposición ΣT₃⁴ = matricial + D ·
+         (M4-j3) ⟸ Σf_W³ = O(m²polylog) de un lado · Schur nivel 2 · E1/E2 ·
+         el hecho medido de que el 2º momento es CIEGO a los adversariales de j=3
+         ⟹ es la SECCIÓN DE OBSTRUCCIÓN: por qué la palanca de segundo orden que la
+         reducción exige es dura. Encaja en el hilo, no lo diluye.
+
+CAPA 2 — ENTRA como marco, pero SÓLO en Discussion/Open problems (1–2 páginas):
+         «el mismo problema con la hipótesis C-Ramsey (gratis por F ≥ max(ω,α)) se vuelve
+         un problema de conteo cuya obstrucción cuantitativa es el objeto tensorial de la
+         sección anterior; y ese espacio de probabilidad es el de KSSS» — que es el puente
+         que el paper ya tiene. Sin la arquitectura completa (P-1)+(P-2)+(P-3).
+
+CAPA 3 — NO ENTRA: la arquitectura de R1 como programa con sus enunciados.
+         Razones: (i) el gate B tumbó su marco (Lema 2 dominado por richness, Lema 3 falso,
+         B5/B5' inválidos, dos correspondencias con KSSS falsas); (ii) sus piezas cargan
+         condicionales propios (B_spec Medida, (P-1) Medido) que multiplicarían la
+         superficie de ataque de un paper que hoy tiene UN hilo limpio; (iii) el WLOG
+         necesita el cuantificador en C y eso hay que resolverlo antes de publicarlo.
+         ⟹ si R1 avanza (el balance de clases), es el PAPER SIGUIENTE, no una sección.
+```
+
+**La regla operativa**: en el unificado, R1 aporta *por qué la pieza que falta es dura*
+(capa 1) y *dónde vive el problema general* (capa 2). El programa completo queda para
+después — y lo que lo desbloquearía es el balance, no más marco.
+
 ## 4. Orden de trabajo (el largo, sin apuro)
 
 ```

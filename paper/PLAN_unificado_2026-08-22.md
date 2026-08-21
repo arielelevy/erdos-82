@@ -33,30 +33,43 @@
     ⟹ subir el momento y subir el nivel son la misma escalera: ningún momento más alto
     esquiva la jerarquía, la recorre                                            [de B]
 (7) j=1 es Turán, j=2 sale gratis (los gemelos son una equivalencia), y j=3 es el primer
-    caso genuinamente abierto. Ahí probamos DOS OBSTRUCCIONES, y son las dos únicas fuentes
-    naturales de palanca:
-      (a) ESPECTRAL/2º MOMENTO: ΣT₃⁴ = matricial + D, y el 100,0 % de la inflación
-          adversarial vive en D, al que el 2º momento es CIEGO (medido, con dientes)  [B]
-      (b) EL PINNING DE DENSIDAD de la hipótesis Ramsey: κ_max(C) = 2^{-2/C} - 1/2
-          EXACTO ⟹ se vacía en C₀ = 4,546, y #82 necesita C → ∞               [NUEVO 21/08]
-(8) ⟹ la dificultad tiene nombre, nivel, y las dos palancas disponibles tienen cota
-    demostrada. Y el camino que NO está capeado queda señalado: estabilidad a j=3.
+    caso genuinamente abierto. Ahí probamos la obstrucción, y ★★ resulta ser UNA SOLA vista
+    dos veces, con un parámetro (C) que la gobierna:
+      (a) ESPECTRAL/MATRICIAL: ΣT₃⁴ = matricial + D, el 100,0 % de la inflación adversarial
+          vive en D, y el 2º momento es CIEGO a D (medido, con dientes).           [B]
+          ★ Y la parte matricial tiene FORMA CERRADA (22/08):
+            matricial/m⁵ = 3 + 18mu + 6m·mu³,  mu = (1-2q)²
+            ⟹ es O(m⁵) SI Y SOLO SI |1-2q| = O(m^{-1/6}).  El baseline 3 que la nota
+            reportaba como número empírico queda DERIVADO.                [NUEVO 22/08]
+      (b) EL PINNING DE DENSIDAD de la hipótesis Ramsey: la ventana es
+          |1-2q| <= 2^{1-2/C} - 1, una CONSTANTE que CRECE con C; y kappa_max(C) =
+          2^{-2/C} - 1/2 EXACTO ⟹ la deslocalización se vacía en C₀ = 4,546. [NUEVO 21/08]
+      ★★ (a) y (b) SE ENCUENTRAN: (a) pide |1-2q| = O(m^{-1/6}) -> 0 y (b) sólo ofrece una
+      constante ⟹ igualando, la cadena matricial entrega O(m⁵) SOLO en C ↓ 2, el mismo punto
+      donde la ventana de (b) colapsa al punto 1/2. Y #82 pide C → infinito.
+(8) ⟹ NO son dos obstrucciones paralelas: la maquinaria de 2º momento funciona exactamente
+    donde el pinning de densidad de Ramsey es apretado, y ese pinning se afloja monótonamente
+    con C hasta desaparecer. §7 es LA RAZÓN CUANTITATIVA de por qué §6 se degrada.
+    Y el camino que NO está capeado queda señalado: estabilidad a j=3 (rama B).
 ```
 
 **El paper cuenta una sola historia**: *el problema se reduce a una contracción; la
 contracción exige segundo orden; el segundo orden funciona en los extremales conocidos; y en
-el caso general el objeto es una anti-concentración conjunta a nivel `j=3` cuyas dos palancas
-naturales —el espectro y el pinning de densidad de Ramsey— están **ambas** acotadas, con
-certificado y con número.*
+el caso general el objeto es una anti-concentración conjunta a nivel `j=3` que la maquinaria
+espectral no ve — y la razón cuantitativa de por qué no la ve es que esa maquinaria necesita
+la densidad clavada en `½`, mientras la hipótesis Ramsey sólo la clava en una ventana que se
+ensancha con `C` hasta desaparecer.*
 
-⟹ **§7(b) es la pieza que cierra la simetría del argumento** y es nueva. Sin ella el paper
-dice «el 2º momento no ve el objeto»; con ella dice «y la otra palanca tampoco, y acá está el
-`C₀`». Eso es lo que lo vuelve un teorema de obstrucción y no una colección de negativos.
+⟹ **la pieza nueva, y la que vuelve esto un teorema y no una colección de negativos, es que
+las dos mitades se cierran una sobre la otra con un parámetro**: `§6` pide
+`|1−2q| = O(m^{−1/6})`, `§7` sólo ofrece `2^{1−2/C} − 1`, e igualando sale `C ↓ 2`. Antes había
+dos negativos sueltos («el 2º momento no ve el objeto» y «las constantes degradan con `C`»);
+ahora hay **un** enunciado con un umbral, y #82 vive del otro lado.
 
 ## 2. Qué entra, con su etiqueta
 
 ```
-§1  Intro: el problema, el arte, la coordenada spread, y el mapa de las dos obstrucciones
+§1  Intro: el problema, el arte, la coordenada spread, y el mapa de la obstrucción
 §2  La reducción         Thm bifase · Cor localización débil · Thm techo condicional
                          [PROBADO — de A, gateado dos veces]
 §3  Primer orden no basta Prop (azar/afín) · Rem (banda por rango) · defensa vs AKS 1.2
@@ -68,12 +81,13 @@ dice «el 2º momento no ve el objeto»; con ella dice «y la otra palanca tampo
                          identificación arcos = clases de patrón = nivel del tensor
                          [PROBADO (la dicotomía) + PROBADO (la identificación, álgebra
                           exacta en el máximo) — de R1]
-§6  ★ Obstrucción I      dualidad de momentos M(j,p)=M(p,j) · descomposición
-    (el espectro)        ΣT₃⁴ = matricial + D · Schur nivel 2 · (M4-j3) <== Σf_W³ =
+§6  ★ La obstrucción     dualidad de momentos M(j,p)=M(p,j) · descomposición
+    (el espectro)        ΣT₃⁴ = matricial + D · Schur nivel 2 · la parte matricial en
+                         FORMA CERRADA (3 + 18mu + 6m mu^3) · (M4-j3) <== Σf_W³ =
                          O(m² polylog) de un lado · EL HECHO MEDIDO: el 2º momento es
                          ciego a los adversariales de j=3 (100,0 % de la inflación en D)
                          [PROBADO (Lemas D, C, S; error 0 en int64) + MEDIDO — de B]
-§7  ★ Obstrucción II     el pinning de densidad: κ_max(C) = 2^{-2/C} - 1/2 EXACTO
+§7  ★ La MISMA, vía C    el pinning de densidad: κ_max(C) = 2^{-2/C} - 1/2 EXACTO
     (el pinning)         (prueba de 2 líneas + grid exhaustivo a error 0,00 %)
                          ⟹ C₀ = -2ln2/ln(κ*+1/2) = 4,546, y #82 pide C → ∞
                          + el CLASIFICADOR: qué ramas de R1 toca y qué ramas no
@@ -195,9 +209,12 @@ el paso suave no-graphon   Esquema (dos términos Θ(σ√m) sin acotar)
    sostiene el argumento estructural (h no existe para un grafo general), NO los
    experimentos. ⚠⚠ Trampa nueva declarada: el pooled da rho = +0,278, signo OPUESTO
    (Simpson vía m).
-1. ★ REESCRIBIR la parte matricial de §6: la cadena |Σ'ρ³| <= Σ'ρ² <= σ_max² usa la matriz
-   ±1 CRUDA, y el gate la tumbó. ★ Matiz a favor que nadie evaluó: retirado el contraejemplo
-   a B_spec global (gate §1a), la cadena podría cerrarse con B_spec CRUDA. LOCAL, es álgebra.
+1. ✅ HECHO (22/08, documentos/R1_matricial_cruda_2026-08-22.md). La cadena en CRUDO es
+   válida (|rho|<=1 y ||M||_F^2 = m^2, exactos). El matiz «a favor» del gate es FALSO:
+   B_spec cruda FALLA en clase por DENSIDAD sola (sigma_max/m -> |1-2q| a tres cifras, razón
+   2,00 al doblar m contra 1,41 de sqrt(m)), sin necesidad de comunidades. Y no es la cota:
+   es el OBJETO, con ley cerrada Sum'rho^3/m^2 = mu^3 + 3mu/m verificada a 3,3 % a m=1024.
+   De ahí la forma cerrada de la parte matricial y la unión con §7 (ver §1(7) de este plan).
 2. degradar el <=> de (M4-j3) a <== en todos los lugares donde está escrito.       LOCAL
 3. ★ el enunciado worst-case del cap de §7: hoy el cap p <= 2^{-2/C} es para bloques
    ALEATORIOS (primer momento). El worst-case es Erdős-Szemerédi cuantitativa / biased-

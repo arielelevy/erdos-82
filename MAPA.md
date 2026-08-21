@@ -18,8 +18,8 @@ LÍNEA               ESTADO                                        QUÉ FALTA
 (RAM)               CERRADA 16/08 — capeada por hom <= 2log2 n    sólo la vara (VM) para T2
 paper A (spread)    LISTO, gateado 2 veces, 11 pp                 decisión de envío de Ariel
 paper B (R1/Ramsey) SUSPENDIDO por su gate (17 bloqueantes)        reescribir el marco
-paper unificado     EJE RE-DECIDIDO 22/08: A + B + R1, dos       escribir §6 y §7; rama B
-                    obstrucciones. PLAN_unificado_2026-08-22
+paper unificado     EJE RE-DECIDIDO 22/08: A + B + R1, UNA        escribir §6 y §7; rama B
+                    obstruccion con parametro C. PLAN_..._08-22
 R1 (marco C-Ramsey) ENTRA al paper. Cuantificador en C RESUELTO   la rama B (estabilidad j=3)
 ```
 
@@ -27,9 +27,12 @@ R1 (marco C-Ramsey) ENTRA al paper. Cuantificador en C RESUELTO   la rama B (est
 paper potente unificando A con B **y R1**, aunque lleve tiempo. El hilo:
 *el problema se reduce a una contracción; la contracción exige segundo orden; el segundo
 orden funciona en los extremales conocidos; y en el caso general el objeto es una
-anti-concentración conjunta a nivel `j=3` cuyas DOS palancas naturales están acotadas —el
-espectro es ciego (medido, con dientes) y el pinning de densidad de Ramsey se vacía en
-`C₀ = 4,546` (identidad exacta)*.
+anti-concentración conjunta a nivel `j=3` que el espectro no ve — y la razón cuantitativa es
+que la maquinaria matricial necesita la densidad clavada en `½` (`|1−2q| = O(m^{−1/6})`)
+mientras la hipótesis Ramsey sólo la clava en una ventana constante que se ensancha con `C`
+hasta desaparecer ⟹ la cadena cierra sólo en `C ↓ 2`, y #82 pide `C → ∞`*.
+★ 22/08: **§6 y §7 no son dos obstrucciones paralelas, son UNA con un parámetro** — el
+hallazgo que le da al paper un umbral en vez de dos negativos sueltos.
 ⟹ el paper A **no se envía solo**. Su §2/§3 son la parte positiva del unificado.
 
 ## 2. El frente activo: el Lema L2.2-ventana — ⚠ REEVALUADO EL 21/08 (tarde)
@@ -69,7 +72,12 @@ ALCANCE vale para kernels ADITIVOS (= AKS, Dyson-McKay = el modelo del teorema d
 (Q)  el endgame: todo grafo de spread <= 1 en m vértices tiene F = omega(log m)?
      (= #82 localizado; con gamma > 0 polinomial la reducción da f >= n^c)
 (bal) el BALANCE de clases de patrón: (M4-j3) <== sum_{|W|=4} f_W^3 = O(m^2 polylog),
-     de un solo lado. Es el núcleo de R1 y el objeto que ninguna herramienta espectral ve
+     de un solo lado. Es el núcleo de R1 y el objeto que ninguna herramienta espectral ve.
+     ★ 22/08: la parte matricial de esa descomposicion tiene FORMA CERRADA
+     (matricial/m^5 = 3 + 18mu + 6m mu^3, mu = (1-2q)^2) => es O(m^5) SI Y SOLO SI
+     |1-2q| = O(m^{-1/6}), y la ventana que la clase C-Ramsey da es una CONSTANTE que
+     crece con C => la cadena cierra solo en C -> 2. §6 y §7 del paper son la MISMA
+     obstruccion vista dos veces. documentos/R1_matricial_cruda_2026-08-22.md
 ```
 
 ⚠ **`r*` está sin decidir**: a presupuesto normalizado (~1 paso/arista) la serie adversarial

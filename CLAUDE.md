@@ -56,6 +56,26 @@ C3/C4 ya fijados**.
 **No reabrir** la optimización de la constante: el techo `δ* = 0,0356` es **externo**
 (envolvente de Ramsey off-diagonal, mínimo plano, cinco confirmaciones).
 
+## ⚠⚠ 21/08 — RICHNESS DE KSSS REORDENA R1: `(ND-w)` de TAMAÑO está resuelto
+
+`KSSS_s41_richness_2026-08-21.md` (Def. 4.3 + Lema 4.4 de arXiv:2208.02874, leídas con su
+prueba). **Dos cosas salen del mapa de abiertos**: (i) el **Lema 2 (Turán)** queda
+DOMINADO en los dos parámetros —richness con `W = V` da `min(deg, m−1−deg) > ρm` salvo
+`m^{1/5}` vértices: umbral LINEAL contra `Ω(m/log m)` y excepciones subpolinomiales contra
+`Θ(m)`— y se cita en su lugar; (ii) **`(ND-w)` para `w` constante con clases `Ω_C(m)` SALE
+por richness iterado** ⟹ el rótulo «el hueco `w ≥ 3` es EL frente» queda **RETIRADO**, y
+con él los Lemas 4 y 5 (innecesarios: richness los da sin `(H1)`).
+★ Bonus citable: el `α` de richness es libre ⟹ «todos salvo `m^ε` vértices tienen grado en
+banda» es un lema externo con excepciones subpolinomiales.
+⚠ **Pero el frente NO era ése, y richness no lo alcanza** (aritmética exacta en la nota):
+la restricción `ρ^{w−2} ≥ m/n` compra `w` contra tamaño de clase — `w = Θ(log n)` sólo con
+clases `m^{1−c}`, y `w = ω(log m)` con clases `Ω(m)` **no sale** (`ρ^w m` se hunde). Y lo
+que R1 necesita no es TAMAÑO de clases sino **BALANCE** (anti-concentración conjunta: los
+arcos de orden `w`, `(M4-j3)`, `(LOW-W)`) — sobre lo que richness no dice nada.
+⟹ **un abierto menos, el frente mejor localizado, y nada de esto toca el paper A.**
+⚠ Todo consumidor debe aceptar pasar a un inducido de tamaño `ρn` y constantes que
+degradan con `C` (la observación (c) del gate B sigue en pie).
+
 ## ►►► LÍNEA NUEVA VIVA: **R1** — leer `documentos/R1_INDICE_2026-08-17.md` (índice único)
 
 **Abierta el 2026-08-16.** Reencuadre: `F ≥ max(ω,α)` ⟹ si `hom = ω(log n)` ya está,

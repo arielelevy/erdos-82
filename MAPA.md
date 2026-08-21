@@ -221,7 +221,11 @@ ley Q(hom)        ★ MEDIDA 17/08 con hom certificado por CP-SAT: Q ~ 4,2-4,6 e
                   Q = 0,1m cuesta hom ~ 0,3 m: LINEAL contra el O(log m) de la clase.
                   ⟹ (CASI-GEMELOS) sobrevive el ataque. Verificado, NO Probado.
 abierto           la forma débil ES #82; y (CASI-GEMELOS)
-★ (ND-w) w >= 3   RE-PRIORIZADO 17/08: ya no es un flanco, es EL frente. La jerarquia de
+★ (ND-w) w >= 3   ⚠⚠ RETIRADO 21/08 (KSSS_s41_richness): (ND-w) de TAMAÑO para w
+                  constante SALE de richness iterado (KSSS Lema 4.4) y el Lema 2 queda
+                  DOMINADO; el frente real es el BALANCE (arcos/(M4-j3)/(LOW-W)), que
+                  richness no toca. Lo de abajo queda como registro.
+                  (pre-21/08) RE-PRIORIZADO 17/08: ya no es un flanco, es EL frente. La jerarquia de
                   ARCOS de (P-2) es la jerarquia de CLASES DE PATRON (el arco |W|=w mide la
                   anti-concentracion conjunta de w grados: w=1 es el Lema 2 / Turan, w=2 el
                   Lema 3 / anidacion) ⟹ (P-2) y (P-3) cuantitativo son la MISMA pieza,

@@ -1,7 +1,8 @@
 % ============================================================================
 % A two-phase contraction reduction for the problem of Erdős, Fajtlowicz and Staton
-% DRAFT v0 (2026-08-20) — post-gate. NO ENVIAR sin: gate adversarial final sobre este
-% LaTeX + resumen a Ariel + su decisión. Enunciados según paper/RET_esqueleto_2026-08-20.md.
+% DRAFT v1 (2026-08-21) — tras el gate final (wf_9585b394-004): 13 graves + ~24 menores
+% dispuestos. NO ENVIAR sin: veredicto del resume del gate (referee hostil) + resumen a
+% Ariel + su decisión. Contrato: paper/RET_esqueleto_2026-08-20.md.
 % ============================================================================
 \documentclass[11pt]{article}
 \usepackage[utf8]{inputenc}
@@ -27,7 +28,7 @@
 
 \title{A two-phase contraction reduction for the problem of\\ Erd\H{o}s, Fajtlowicz and Staton}
 \author{Ariel Levy\thanks{Email: \texttt{ariel.levy@smartbi.com.ar}. See Section~\ref{sec:ai} for a statement on the use of AI assistance.}}
-\date{Draft of August 20, 2026}
+\date{Draft of August 21, 2026}
 
 \begin{document}
 \maketitle
@@ -36,42 +37,47 @@
 Let $f(n)$ denote the largest integer such that every $n$-vertex graph contains an
 induced regular subgraph on at least $f(n)$ vertices. An old problem of Erd\H{o}s,
 Fajtlowicz and Staton asks whether $f(n)/\log n \to \infty$; the known bounds are
-$f(n) = \Omega(\log n)$ (Ramsey) and $f(n) = O(\sqrt{n}\,\log^{3/4} n)$ (Alon,
-Krivelevich and Sudakov). We introduce the \emph{spread} coordinate
-$\spr(G) = \Delta(G) - \delta(G)$ and prove a two-phase reduction: if (i) there exist
-constants $\rho,\theta \in (0,1)$ with slope $p = \log(1/\theta)/\log(1/\rho) > 1$ such
-that every graph $G$ with $\spr(G) > 1$ has an induced subgraph $H$ with
-$|H| \ge \rho|G|$ and $\spr(H) \le \theta\,\spr(G)$, and (ii) every graph of spread at
-most $1$ on $m$ vertices contains an induced regular subgraph on $c\,m^{\gamma}$
-vertices for some $\gamma > 0$, then $f(n) \ge c'\, n^{(1-1/p)\gamma}$ --- far stronger
-than the conjecture. We show that no first-order selection rule (uniformly random
-subsets, degree bands, or selection weights affine in the degree) can supply the
-contraction step, and that second-order mechanisms do supply it with slope $2$ on the
-graphon-type hosts that include all known extremal constructions; as a consequence,
-modulo a single enumeration lemma in a nearly-homogeneous window, the
-Erd\H{o}s--Fajtlowicz--Staton conjecture holds for all such hosts with room to spare
-($F \ge m^{1/2-o(1)}$). Certified adversarial computation places the one-halving
-contraction constant in $[0.71, 0.75]$ for small orders, well above the threshold
-$\tfrac12$. The reduction localizes the full problem into two clean statements in the
-spread coordinate, and we connect its remaining difficulty to the anticoncentration
-theory of Ramsey graphs of Kwan, Sah, Sauermann and Sawhney.
+$f(n) = \Omega(\log n)$ (Ramsey) and $f(n) = O(\sqrt{n}\,\log^{1/4} n)$ (Alon,
+Krivelevich and Sudakov), recently refined to $C\sqrt n$ by Dyson and McKay. We
+introduce the \emph{spread} coordinate $\spr(G) = \Delta(G) - \delta(G)$ and prove a
+two-phase reduction: if (i) there exist constants $\rho,\theta \in (0,1)$ with slope
+$p = \log(1/\theta)/\log(1/\rho) > 1$ such that every graph $G$ with $\spr(G) > 1$ has
+an induced subgraph $H$ with $|H| \ge \rho|G|$ and $\spr(H) \le \theta\,\spr(G)$, and
+(ii) every graph of spread at most $1$ on $m$ vertices contains an induced regular
+subgraph on $c\,m^{\gamma}$ vertices for some $\gamma > 0$, then
+$f(n) \ge c'\, n^{(1-1/p)\gamma}$ --- far stronger than the conjecture. We show that
+uniformly random subsets and selection rules affine in the degree cannot supply the
+contraction step, whereas a second-order mechanism does supply it with slope $2$ on
+genuinely heterogeneous graphon-type hosts --- a family containing all known extremal
+constructions; as a consequence, modulo two enumeration lemmas in a nearly-homogeneous
+window, the Erd\H{o}s--Fajtlowicz--Staton conjecture holds for all such hosts with room
+to spare ($F \ge m^{1/2-o(1)}$). Certified adversarial search fails to push the
+one-halving retention constant below $0.70$ at orders $20 \le m \le 36$ (certified
+minima $0.700$--$0.750$, which are upper bounds on the adversarial minimum), far above
+the threshold $\tfrac12$. The reduction localizes the full problem into two clean
+statements in the spread coordinate; the natural attack on both lives in the
+fixed-graph, random-subset probability space of the anticoncentration theory of Ramsey
+graphs of Kwan, Sah, Sauermann and Sawhney.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
 For a graph $G$, let $F(G)$ denote the maximum number of vertices of an induced regular
 subgraph of $G$, and let $f(n) = \min\{F(G) : |V(G)| = n\}$. Erd\H{o}s, Fajtlowicz and
-Staton (see \cite{ErdosProblems, KSW}) asked around 1980 whether
+Staton (see \cite{Erdos,Bloom,KSW}) asked around 1980 whether
 \[
   f(n)/\log n \;\longrightarrow\; \infty .
 \]
 Since cliques and independent sets are regular, Ramsey's theorem gives
-$f(n) \ge (\tfrac12 - o(1))\log_2 n$, and this trivial bound has never been improved.
-In the other direction, Bollob\'as (unpublished, see \cite{AKS}) showed
-$f(n) \le n^{1/2+\eps}$, Alon, Krivelevich and Sudakov \cite{AKS} improved this to
-$O(\sqrt{n}\,\log^{3/4} n)$, and a recent refinement gives $C\sqrt{n}$ \cite{DM}.
-For the \emph{typical} graph, Krivelevich, Sudakov and Wormald \cite{KSW} proved that
-$F(G(n,\tfrac12)) = \Theta(n^{2/3})$ with high probability.
+$f(n) \ge (\tfrac12 - o(1))\log_2 n$; this bound has been improved only in the constant
+factor (to $(\tfrac12+\eps)\log_2 n$, by the breakthrough of Campos, Griffiths, Morris
+and Sahasrabudhe \cite{CGMS} on diagonal Ramsey numbers), and no bound of order
+$\omega(\log n)$ is known. In the other direction, Bollob\'as (unpublished, see
+\cite{AKS}) showed $f(n) \le n^{1/2+\eps}$, Alon, Krivelevich and Sudakov \cite{AKS}
+improved this to $O(\sqrt{n}\,\log^{1/4} n)$, and a recent refinement gives $C\sqrt{n}$
+\cite{DM}. For the \emph{typical} graph, Krivelevich, Sudakov and Wormald \cite{KSW}
+proved that $F(G(n,\tfrac12)) = n^{2/3 + o(1)}$ with high probability (at most
+$2n^{2/3}$, and at least $k$ for any $k = o(n^{2/3})$).
 
 This paper proposes a change of coordinate. For a graph $G$ write
 $\spr(G) = \Delta(G) - \delta(G)$ for its \emph{(degree) spread}; $\spr(G) = 0$ means
@@ -88,34 +94,38 @@ $G$ is regular. Our contributions are:
   $r \le 2^{-1+1/(2\gamma)}$, where $\gamma$ is the true spread-$1$ exponent; for
   $\gamma = 2/3$ this reads $r \le 2^{-1/4} \approx 0.841$.
 \item \textbf{First-order selections do not suffice
-  (Proposition~\ref{prop:firstorder}).} Random subsets achieve slope at most
-  $1 + o(1)$; classical discrepancy improves only the additive error; and any
-  selection rule affine in the degree cancels at first order, its leverage being an
-  assortativity functional that is quadratic in the graph.
-\item \textbf{Second-order mechanisms achieve slope 2 on type graphs
-  (Theorem~\ref{thm:band} and Theorem~\ref{thm:types}).} On graphon-type hosts ---
-  a family containing all known extremal constructions --- the degree-band step has
-  slope $2$, and iterating it yields $F \ge m^{1/2 - o(1)}$, modulo one enumeration
-  lemma (Lemma~\ref{lem:window}) whose homogeneous case is the theorem of Liebenau
-  and Wormald \cite{LW}. In particular, \emph{the conjecture holds, with a polynomial
-  bound, for every known extremal construction}.
+  (Proposition~\ref{prop:firstorder} and Remark~\ref{rem:rankband}).} Uniformly random
+  subsets certify no slope above $1$; classical discrepancy improves only the additive
+  error; any selection rule affine in the degree cancels at first order, its leverage
+  being an assortativity functional that is quadratic in the graph; and degree-rank
+  bands fail on two-atom degree profiles.
+\item \textbf{A second-order mechanism achieves slope 2 on genuinely heterogeneous
+  type graphs (Theorem~\ref{thm:band} and Theorem~\ref{thm:types}).} On
+  graphon-type hosts with genuinely heterogeneous degree function --- a family
+  containing all known extremal constructions --- the type-band step has slope $2$,
+  and iterating it yields $F \ge m^{1/2 - o(1)}$, modulo two enumeration lemmas
+  (Lemmas~\ref{lem:window} and~\ref{lem:windowlower}) whose homogeneous,
+  nearly-regular case follows from the theorem of Liebenau and Wormald \cite{LW}
+  combined with the bootstrapping argument of \cite[Lemma~2.2]{KSW}. In particular,
+  \emph{modulo those two lemmas, the conjecture holds, with a polynomial bound, for
+  every known extremal construction}.
 \item \textbf{A balanced-selection tool (Lemma~\ref{lem:sel}).} A fixed-mass version
   of vector balancing (via Banaszczyk's theorem and the Lov\'asz--Spencer--Vesztergombi
   transference) tailored to controlling all induced degrees at once.
 \item \textbf{Certified adversarial evidence (Section~\ref{sec:experiments}).}
-  Simulated annealing over graphs, with every fitness evaluation certified optimal by
-  a CP-SAT solver and all acceptance criteria pre-registered, fails to push the
-  one-halving retention below $0.71$--$0.75$ at orders $20 \le m \le 36$: the measured
-  constant sits far above the threshold $\tfrac12$ and matches the exact arithmetic of
-  the two second-order mechanisms.
+  Simulated annealing over the space of graphs, with every fitness evaluation
+  certified optimal by a CP-SAT solver and all acceptance criteria pre-registered,
+  fails to push the one-halving retention constant below $0.70$ at orders
+  $20 \le m \le 36$: the certified minima ($0.700$--$0.750$, upper bounds on the
+  adversarial minimum) sit far above the threshold $\tfrac12$ and match the exact
+  arithmetic of the two second-order mechanisms.
 \end{enumerate}
 
 Statements are labelled with their exact status; measured quantities are never used as
 theorems. Two open problems, (P) and (Q) below, concentrate the full difficulty of the
-conjecture; we believe the reduction clarifies where that difficulty lives, and we
-relate it to the anticoncentration theory of Ramsey graphs \cite{KSSS} --- whose
-probability space (a fixed graph and a random vertex subset) is exactly the one in
-which both open problems are stated.
+conjecture; we believe the reduction clarifies where that difficulty lives, and the
+natural attack on both problems lives in the probability space --- a fixed graph and a
+random vertex subset --- of the anticoncentration theory of Ramsey graphs \cite{KSSS}.
 
 \section{The reduction and the ceiling}\label{sec:reduction}
 
@@ -140,21 +150,23 @@ Then $f(n) \ge c\,\rho^{O(1)}\, n^{(1-1/p)\gamma}$ for all $n$.
 
 \begin{remark}\label{rem:uniform}
 The uniformity of $(\rho,\theta)$ in (i) is essential and not cosmetic: if the pair is
-allowed to depend on the graph, the hypothesis is vacuous (a single vertex is an
+allowed to depend on the graph, the hypothesis is vacuous --- a single vertex is an
 induced subgraph with $|H| = 1 \ge \rho|G|$ for $\rho = 1/|G|$ and $\spr(H) = 0 \le
-\theta\,\spr(G)$ for $\theta = \rho^{p}$, realizing any slope), and the ``theorem''
-would then contradict the upper bound $f(n) = O(\sqrt n)$. Likewise, hypothesis (ii)
-is a genuine second input: if graphs of spread at most $1$ only satisfied the Ramsey
-bound $F = \Omega(\log m)$, the two phases would compose to $f(n) = \Omega(\log n)$
-and nothing more. Hypothesis (ii) is precisely the original problem \emph{localized to
-spread at most $1$}.
+\theta\,\spr(G)$ for $\theta = \rho^{p}$, realizing any prescribed slope --- so the
+non-uniform ``hypothesis'' holds for every graph and every $p$, and (for $\gamma >
+\tfrac12$) the resulting conclusion would even contradict the upper bound
+$f(n) = O(\sqrt n)$. Likewise, hypothesis (ii) is a genuine second input: if graphs of
+spread at most $1$ only satisfied the Ramsey bound $F = \Omega(\log m)$, the two phases
+would compose to $f(n) = \Omega(\log n)$ and nothing more. Hypothesis (ii) is precisely
+the original problem \emph{localized to spread at most $1$}.
 \end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:reduction}]
-Let $G_0 = G$ with $|V(G)| = n$ and $s_0 = \spr(G_0) \le n - 1$. While
-$\spr(G_t) > 1$, apply (i) to obtain $G_{t+1} \subseteq G_t$ induced with
-$|G_{t+1}| \ge \rho|G_t|$ and $\spr(G_{t+1}) \le \theta\,\spr(G_t)$; the hypothesis is
-universal and the constants are uniform, so the step applies at every level. After
+Let $G_0 = G$ with $|V(G)| = n$. If $\spr(G_0) \le 1$, apply (ii) directly. Otherwise
+let $s_0 = \spr(G_0) \le n - 1$ and, while $\spr(G_t) > 1$, apply (i) to obtain
+$G_{t+1} \subseteq G_t$ induced with $|G_{t+1}| \ge \rho|G_t|$ and
+$\spr(G_{t+1}) \le \theta\,\spr(G_t)$; the hypothesis is universal and the constants
+are uniform, so the step applies at every level. After at most
 $k = \lceil \log s_0 / \log(1/\theta) \rceil \le \lceil \log n/\log(1/\theta)\rceil$
 steps the spread is at most $1$ and the order is at least
 \[
@@ -169,7 +181,9 @@ $\rho^{O(1)}$.
 \begin{theorem}[conditional ceiling]\label{thm:ceiling}
 Assume hypothesis (ii) of Theorem~\ref{thm:reduction} holds with exponent $\gamma$,
 and let $r$ be any constant such that every graph with $\spr > 1$ admits an
-$(r, \tfrac12)$-step (``one halving''). Since $f(n) = O(\sqrt n)$ \cite{AKS,DM},
+$(r, \tfrac12)$-step (``one halving''). Since $f(n) = O(\sqrt n)$ \cite{DM} (the
+weaker bound $O(\sqrt n \log^{1/4} n)$ of \cite{AKS} yields the same exponent
+constraint),
 \[
   \Bigl(1 - \tfrac{1}{p}\Bigr)\gamma \le \tfrac12,
   \qquad p = \frac{\log 2}{\log(1/r)},
@@ -194,8 +208,10 @@ treat $\gamma$ as a parameter throughout.
 The two hypotheses are recorded as the open problems of this paper.
 
 \begin{problem}[(P): the uniform step]\label{prob:P}
-Do there exist constants $\rho > \tfrac12$ (equivalently, a slope $p>1$ pair) such
-that every graph of spread $> 1$ admits a $(\rho, \tfrac12)$-step?
+Do there exist constants $\rho > \tfrac12$ such that every graph of spread $> 1$
+admits a $(\rho, \tfrac12)$-step? (For the halving pair $\theta = \tfrac12$, the
+condition $\rho > \tfrac12$ is exactly slope $p > 1$; more generally, any uniform pair
+of slope $p > 1$ suffices for Theorem~\ref{thm:reduction}.)
 \end{problem}
 
 \begin{problem}[(Q): the endgame]\label{prob:Q}
@@ -204,19 +220,26 @@ contains an induced regular subgraph on $\Omega(m^{\gamma})$ vertices?
 \end{problem}
 
 By Theorem~\ref{thm:reduction}, a positive answer to both implies
-$f(n) \ge n^{\Omega(1)}$. Both statements live in the fixed-graph, random-subset
-probability space of \cite{KSSS}.
+$f(n) \ge n^{\Omega(1)}$.
 
 \section{First-order selections do not suffice}\label{sec:firstorder}
 
+\begin{definition}[$\beta$-smooth profile]\label{def:smooth}
+A graph $G$ with spread $s$ has a \emph{$\beta$-smooth degree profile} if, for every
+interval $I$ of length $\beta s$, the number of vertices with degree in $I$ is
+$\beta m (1+o(1))$; equivalently, the empirical degree distribution is close to
+uniform on its range at scale $\beta$.
+\end{definition}
+
 \begin{proposition}\label{prop:firstorder}
-Let $G$ have $m$ vertices and spread $s$.
+Let $G$ have $m$ vertices and spread $s \gg \sqrt{m\log m}$.
 \begin{itemize}
 \item[(a)] For $S$ a uniformly random subset of size $\rho m$, with high probability
-  $\spr(G[S]) \le \rho s + O(\sqrt{m \log m})$; hence random selection guarantees
-  slope at most $1 + o(1)$ whenever $s \gg \sqrt{m\log m}$, and on hosts with a
-  smooth degree profile the slope is exactly $1$. Random selection does not supply
-  a slope $p > 1$ uniform step.
+  $\spr(G[S]) \le \rho s + O(\sqrt{m \log m})$; thus random selection certifies only
+  $\theta \le \rho + o(1)$. On hosts with a $\beta$-smooth degree profile a matching
+  lower bound $\spr(G[S]) \ge \rho s - o(s)$ holds with high probability, so there the
+  slope is exactly $1$. Consequently no slope $p > 1$ can be certified by random
+  selection uniformly over hosts.
 \item[(b)] Any fractional selection rule of the form
   $x_v = \rho + \alpha\,(\bar d - \deg v)/s$ (affine in the degree) satisfies, for
   every vertex $u$,
@@ -226,19 +249,35 @@ Let $G$ have $m$ vertices and spread $s$.
     \qquad D_u = \sum_{v\in N(u)} \deg(v),
   \]
   so its compressive leverage is the assortativity functional
-  $D_u - \bar d\deg(u)$ --- a quantity quadratic in the graph, which moreover
-  vanishes in expectation on independent-edge hosts.
+  $D_u - \bar d\deg(u)$ --- a quantity quadratic in the graph. On independent-edge
+  hosts its conditional expectation given $\deg(u)$ is of order $\deg(u)$, uniformly
+  across vertices at leading order, so it provides no first-order compression of the
+  profile; its across-vertex variation is measured to be negligible on the hosts of
+  Section~\ref{sec:experiments}.
 \end{itemize}
 \end{proposition}
 
 \begin{proof}[Proof sketch]
-(a) is a union bound over hypergeometric tails, giving the upper estimate on the
-spread; on smooth profiles a matching lower estimate holds because every degree level
-retains representatives. We do not claim the matching lower bound in general: on hosts
-whose spread is realized by isolated outliers, random selection may compress more.
-(b) is a two-line computation. Both leave open, deliberately, selections driven by
-quadratic information; see Section~\ref{sec:second}.
+(a) The upper estimate is a union bound over hypergeometric tails. On $\beta$-smooth
+profiles, every degree level of width $o(s)$ retains $\Theta(m)$ representatives whose
+induced degrees concentrate at $\rho\deg(\cdot) \pm O(\sqrt{m\log m})$, giving the
+matching lower bound; we do not claim it in general --- on hosts whose spread is
+realized by isolated outliers, random selection may compress more, which only
+reinforces the conclusion that no \emph{uniform} slope above $1$ is certified.
+(b) is a two-line computation; the conditional expectation claim on $G(m,p)$-type
+hosts is $\mathbb E[D_u - \bar d \deg u \mid \deg u] = (1-p)\deg(u)(1+o(1))$. Both
+items leave open, deliberately, selections driven by quadratic information; see
+Section~\ref{sec:second}.
 \end{proof}
+
+\begin{remark}[degree-rank bands]\label{rem:rankband}
+Selecting the central $\beta m$ vertices \emph{by degree rank} also fails in general:
+on a two-atom profile (say $m/2$ vertices of degree $d$ and $m/2$ of degree $d+s$),
+any rank band of mass $\beta > \tfrac12$ contains both atoms in linear proportion, so
+its degree width is the full $s$ and no compression beyond Proposition
+\ref{prop:firstorder}(a) occurs. This is a different object from the \emph{type} band
+of Theorem~\ref{thm:band}, which selects by latent type, not by degree rank.
+\end{remark}
 
 Classical discrepancy does not change this picture: balancing the neighbourhoods
 (Spencer-type bounds) improves the additive term $O(\sqrt{m\log m})$ but not the
@@ -247,37 +286,70 @@ genuinely second-order.
 
 \section{Second-order mechanisms}\label{sec:second}
 
-\subsection{The band step on type graphs has slope 2}
+\subsection{The type-band step on heterogeneous type graphs has slope 2}
 
 Let $W : [0,1]^2 \to [p_0, 1-p_0]$ be symmetric and $L$-Lipschitz, let $x_1, \dots,
 x_m$ be i.i.d.\ uniform types, and connect $i \sim j$ independently with probability
-$W(x_i, x_j)$. This family contains all known extremal constructions for $f(n)$
-(the heterogeneous models of \cite{AKS} and \cite{DM}).
+$W(x_i, x_j)$. Write $g_W(x) = \int_0^1 W(x,y)\,dy$ for the degree function. This
+family contains all known extremal constructions for $f(n)$: the model of \cite{AKS}
+is the additive kernel $W(x,y) = \tfrac12(p(x) + p(y))$ with $p(x) = \tfrac14 +
+\tfrac{x}{2}$ (Lipschitz, values in $[\tfrac14,\tfrac34]$, $g_W$ of range
+$\tfrac14$), and the model of \cite{DM} is a logistic-profile kernel of the same
+genre.
 
-\begin{theorem}[band step]\label{thm:band}
-Let $B = \{i : x_i \in [c, c+w]\}$. For $w \gg ((\log m)/m)^{1/4}$, with high
-probability the band is a $(\rho,\theta)$-step with $\rho = w(1+o(1))$ and
-$\theta = w^2(1+o(1))$: slope $2$.
+\begin{theorem}[type-band step]\label{thm:band}
+Assume in addition that $W$ is \emph{genuinely heterogeneous}: the degree function
+$g_W$ has range at least $\eta L$ for some constant $\eta > 0$ (equivalently,
+$\spr(G) = \Theta_\eta(Lm)$ with high probability). Let
+$B = \{i : x_i \in [c, c+w]\}$. For $w \gg ((\log m)/m)^{1/4}$, with high probability
+the band is a $(\rho,\theta)$-step with $\rho = w(1+o(1))$ and
+$\theta = O_\eta(w^2)$: slope $2 - o(1)$.
 \end{theorem}
 
 \begin{proof}
-As in \cite[Section 3.1]{Rep-teorema-pendiente}: for $v \in B$,
-$\mathbb E[\deg_B(v)] = wm\, g(x_v) + o(\cdot)$ with
-$g(x) = w^{-1}\int_c^{c+w} W(x,y)\,dy$, and $g$ varies by at most $Lw$ on the band, so
-$\spr(G[B]) \le Lmw^2 + O(\sqrt{m\log m})$ while $\spr(G) = Lm(1+o(1))$ under genuine
-heterogeneity.
+By a Chernoff bound, $|B| = wm(1+o(1))$ with high probability. For $v \in B$,
+conditionally on the types,
+\[
+  \mathbb E[\deg_B(v)] \;=\; \sum_{u \in B, u\neq v} W(x_v, x_u)
+  \;=\; wm\, g_{W,B}(x_v) + O(1),
+  \qquad g_{W,B}(x) := \frac{1}{w}\int_c^{c+w} W(x,y)\,dy ,
+\]
+and since $W$ is $L$-Lipschitz in its first argument and $x_v$ ranges over an interval
+of length $w$, the function $g_{W,B}$ varies by at most $Lw$ over $B$. Bernstein's
+inequality and a union bound over $B$ give
+$\deg_B(v) = \mathbb E[\deg_B(v)] \pm O(\sqrt{wm\log m})$ for all $v \in B$
+simultaneously, hence
+\[
+  \spr(G[B]) \;\le\; wm\cdot Lw + O(\sqrt{wm \log m}) \;=\; L m w^2\,(1+o(1))
+\]
+for $w \gg ((\log m)/m)^{1/4}$. By genuine heterogeneity,
+$\spr(G) \ge \eta L m\,(1-o(1))$ with high probability (the degree of vertex $i$
+concentrates at $m\,g_W(x_i) \pm O(\sqrt{m\log m})$, and $g_W$ attains values $\eta L$
+apart on sets of positive measure). Therefore
+$\theta \le (L m w^2/(\eta L m))(1+o(1)) = O_\eta(w^2)$.
 \end{proof}
+
+\begin{remark}
+Some heterogeneity hypothesis is necessary: for $W$ with constant degree function
+(e.g.\ $W \equiv q$, or $W(x,y) = \tfrac12 + \tfrac14\cos 2\pi(x-y)$), the spread of
+$G$ is pure fluctuation $\Theta(\sqrt{m\log m})$ and the band achieves only
+$\theta \approx \sqrt w$. Such hosts, however, are not an obstruction to the program:
+when the degree function is (nearly) constant the host is (nearly) degree-homogeneous
+and the direct second-moment count of \cite{KSW} applies to it without any contraction
+phase.
+\end{remark}
 
 \subsection{The atomic mechanism}
 
-Band selection by degree rank fails on two-atom degree profiles. There the correct
-move is \emph{deletion inside the dense side}: in the two-community host with inner
-density $\tfrac34$ on half the vertices and $\tfrac12$ elsewhere, deleting $x$
-vertices inside the dense community changes the mean-degree gap by $x/4$; halving the
-gap costs $x = m/4$, i.e.\ \emph{retention exactly $\tfrac34$}. This is the arithmetic
-behind the adversarial plateau observed in Section~\ref{sec:experiments}. What
-deletion does not remove is the fluctuation part of the spread; controlling it is a
-vector-balancing problem, for which we record the following tool.
+Type bands fail on two-atom degree profiles (Remark~\ref{rem:rankband} applies to them
+as well when the atoms are types). There the correct move is \emph{deletion inside the
+dense side}: in the two-community host with inner density $\tfrac34$ on half the
+vertices and $\tfrac12$ elsewhere, deleting $x$ vertices inside the dense community
+changes the mean-degree gap by $x/4$; halving the gap costs $x = m/4$, i.e.\
+\emph{retention exactly $\tfrac34$}. This is the arithmetic behind the adversarial
+plateau observed in Section~\ref{sec:experiments}. What deletion does not remove is
+the fluctuation part of the spread; controlling it is a vector-balancing problem, for
+which we record the following tool.
 
 \begin{lemma}[balanced selection with fixed mass]\label{lem:sel}
 Let $X \in \mathbb R^{m\times m}$ with $\sigma_{\max}(X) \le \sigma$ and
@@ -292,12 +364,12 @@ $S \subseteq B$ with $\bigl||S| - \rho|B|\bigr| \le D$ and
 
 \begin{proof}[Proof sketch]
 The columns of $X[\cdot, B]$ have Euclidean norm at most $\sigma$; append the all-ones
-mass row (norms become $\sqrt{\sigma^2+1} \le \sqrt2\max(\sigma,1)$). Banaszczyk's
-theorem \cite{Ban} bounds the $\ell_\infty$ signed discrepancy of any subsystem by
+mass row (norms become $\le \sqrt2\max(\sigma,1)$). Banaszczyk's theorem \cite{Ban}
+bounds the $\ell_\infty$ signed discrepancy of any subsystem by
 $O(\max(\sigma,1)\sqrt{\log m})$, hence the hereditary discrepancy; the
 Lov\'asz--Spencer--Vesztergombi transference \cite{LSV} rounds the fractional point
 $\rho\,\mathbf 1_B$ within twice that bound. Exact mass, if desired, costs moving at
-most $D$ vertices, at $\le 1$ per form per vertex by the entry bound.
+most $D$ vertices, each changing each linear form by at most $1$ by the entry bound.
 \end{proof}
 
 \begin{remark}
@@ -309,52 +381,71 @@ in-band variation of the partial row sums) that the lemma does not control. Clos
 this gap is an interesting problem in itself.
 \end{remark}
 
-\subsection{The conjecture on type graphs, modulo one enumeration lemma}
+\subsection{The conjecture on type graphs, modulo two enumeration lemmas}
 
-Iterating Theorem~\ref{thm:band} and finishing with a second-moment count inside an
-almost homogeneous block yields:
+For $q \in (0,1)$ and $k \in \mathbb N$, let $d^\ast(k,q)$ denote an integer degree
+nearest to $q(k-1)$ with $k\,d^\ast$ even (there are at most two candidates; fix,
+say, the smallest), and let
+\[
+  p_k(q) \;=\; \Pr\bigl[\,G(k,q)\ \text{is}\ d^\ast(k,q)\text{-regular}\,\bigr] .
+\]
 
-\begin{theorem}[types]\label{thm:types}
-Assume Lemma~\ref{lem:window} below. Then for every graphon-type host as above, with
-high probability $F(G) \ge m^{1/2 - o(1)}$. In particular the
-Erd\H{o}s--Fajtlowicz--Staton conjecture holds, with a polynomial bound, for every
-known extremal construction, and combined with the $O(\sqrt n)$ upper bound of
-\cite{DM} (whose construction is of this type) the exponent $\tfrac12$ is tight for
-this family.
-\end{theorem}
-
-\begin{proof}[Proof outline]
-Iterate the band (Theorem~\ref{thm:band}) down to order $M = m^{3/4}$, where the
-window of edge probabilities has width $w = L\,m^{-1/4}$; note $w\sqrt y = O(1)$ for
-$y = m^{1/2}$, i.e.\ the window sits exactly at the scale where per-vertex drift and
-degree fluctuation balance. Then run the second-moment argument of
-\cite[Section 3]{KSW} for the number of $d$-regular $y$-subsets: the expectation
-survives the window at a cost $e^{-O(L^2)}$ \emph{per vertex}; the per-vertex factors
-in the correlation bound are Poisson--binomial anticoncentration (Rogozin); and the
-bootstrapping proof of \cite[Lemma 2.2]{KSW} is model-generic. The single
-non-generic ingredient is the central enumeration estimate, isolated as
-Lemma~\ref{lem:window}.
-\end{proof}
-
-\begin{lemma}[window enumeration --- assumed]\label{lem:window}
+\begin{lemma}[window enumeration, upper --- assumed]\label{lem:window}
 Fix $L > 0$ and $p_0 \in (0,\tfrac12)$. Consider the independent-edge model on $k$
 vertices with probabilities $p_{uv} \in [q - w/2,\, q + w/2]$, where
 $q \in [p_0, 1-p_0]$ and $w\sqrt k \le L$. Then for every degree sequence $d$,
 \[
-  \Pr[\text{degree sequence} = d] \;\le\; C(L, p_0)\, k^{O(1)}\, p_k(q),
+  \Pr[\text{degree sequence} = d] \;\le\; C(L, p_0)\, k^{O(1)}\, p_k(q).
 \]
-where $p_k(q)$ is the probability that $G(k, q)$ is $\lfloor q(k-1)\rfloor$-regular.
 \end{lemma}
 
-\begin{remark}
-The homogeneous case ($w = 0$) of Lemma~\ref{lem:window} follows for \emph{all}
-densities from the theorem of Liebenau and Wormald \cite{LW} (the Binomial
-Approximation Conjecture), which is why no density restriction appears in
-Theorem~\ref{thm:types}. The window case is a perturbative extension of the
-McKay--Wormald--Liebenau enumeration in the regime of constant total tilt
-($w\sqrt k = O(1)$); we expect it to follow from the methods of \cite{LW} and state
-it as the single assumed ingredient rather than claim it.
+\begin{lemma}[window point probability, lower --- assumed]\label{lem:windowlower}
+In the setting of Lemma~\ref{lem:window}, with $d^\ast = d^\ast(k,q)$,
+\[
+  \Pr[\text{the graph is } d^\ast\text{-regular}] \;\ge\; e^{-C(L,p_0)\,k}\; p_k(q).
+\]
+\end{lemma}
+
+\begin{remark}\label{rem:lwstatus}
+For $w = 0$ and \emph{nearly-regular} degree sequences, Lemma~\ref{lem:window} follows
+--- at all densities $q \in [p_0, 1-p_0]$ --- from the enumeration theorem of Liebenau
+and Wormald \cite{LW} (the Binomial Approximation Conjecture); the reduction from
+arbitrary degree sequences to nearly-regular ones is the exposure bootstrap of
+\cite[Lemma~2.2]{KSW}, which is model-generic (it consumes only binomial-type tails
+and the nearly-regular case). The genuinely open content of both lemmas is the
+\emph{window} $w\sqrt k \le L$ --- a perturbative extension of the
+McKay--Wormald--Liebenau enumeration in the regime of constant total tilt. We expect
+it to follow from the methods of \cite{LW} and state both lemmas as the assumed
+ingredients rather than claim them. Lemma~\ref{lem:windowlower} is consistent with
+our measurements: the per-vertex cost of the window on the point probability is
+observed to be $e^{-\Theta(1)}$ per vertex, not more.
 \end{remark}
+
+\begin{theorem}[types]\label{thm:types}
+Assume Lemmas~\ref{lem:window} and~\ref{lem:windowlower}. Then for every genuinely
+heterogeneous graphon-type host as in Theorem~\ref{thm:band}, with high probability
+$F(G) \ge m^{1/2 - o(1)}$. Combined with the $O(\sqrt n)$ upper bound of \cite{DM}
+(whose construction is of this type), the exponent $\tfrac12$ is tight for this
+family; and for hosts with nearly constant degree function the bound
+$F \ge m^{2/3 - o(1)}$ holds unconditionally on those lemmas by \cite{KSW}-type
+counting at homogeneous density.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Iterate the type-band step within its regime (e.g.\ two rounds of bands of width
+$m^{-1/8}$, each satisfying $w \gg ((\log m)/m)^{1/4}$) down to order $M = m^{3/4}$;
+at that point the types lie in a window where edge probabilities have width
+$w' = O(L\,m^{-1/4})$, and $w'\sqrt y = O(L)$ for $y = m^{1/2}$: the window sits
+exactly at the scale where per-vertex drift and degree fluctuation balance. Now run
+the second-moment argument of \cite[Section 3]{KSW} for the number of
+$d^\ast$-regular $y$-subsets: the first moment is bounded below via
+Lemma~\ref{lem:windowlower} (a per-vertex cost $e^{-O(L^2)}$, absorbed by the
+$\omega(1)^y$ growth of the homogeneous expectation); the per-vertex factors in the
+correlation bound are Poisson--binomial anticoncentration (Rogozin); and the
+bootstrapping proof of \cite[Lemma 2.2]{KSW} is model-generic, consuming
+Lemma~\ref{lem:window} as its central case. The variance computation then follows
+\cite{KSW} line by line, and Chebyshev concludes.
+\end{proof}
 
 \section{Certified adversarial computation}\label{sec:experiments}
 
@@ -362,35 +453,39 @@ All computations follow three pre-registered rules: (1) every fitness value is a
 \emph{optimal, certified} value from a CP-SAT solver (a timeout discards the move ---
 never read as a small value); (2) all acceptance thresholds are fixed before running;
 (3) every reported witness is re-verified from the stored artifact by an independent
-check. Code and JSON artifacts are available with this paper.
+check. Code and JSON artifacts accompany this paper as ancillary files.
 
 \subsection{The one-halving retention constant}
 
-We ran simulated annealing over all graphs of order $m$ (edge flips), minimizing the
-certified retention
-$\max\{|S| : \spr(G[S]) \le \lfloor \spr(G)/2\rfloor\}/m$, with three seeds per order:
+We ran simulated annealing over the space of graphs of order $m$ (edge flips),
+minimizing the certified retention
+$\max\{|S| : \spr(G[S]) \le \lfloor \spr(G)/2\rfloor\}/m$, with three seeds per
+order:
 
 \begin{center}
 \begin{tabular}{lccccc}
 \toprule
 $m$ & 20 & 24 & 28 & 32 & 36\\
 \midrule
-best adversarial retention & $0.700$ & $0.708$ & $\mathbf{0.714}$ & $0.750$ & $0.750$\\
+best adversarial retention & $0.700$ & $0.708$ & $0.714$ & $0.750$ & $0.750$\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Every value is a certified witness (upper bound on the adversarial minimum). The
-series stays far above the threshold $\tfrac12$ of Problem~\ref{prob:P} and within
-the conditional ceiling of Theorem~\ref{thm:ceiling}. Two constants compete as its
-apparent limit: $2^{-1/2} \approx 0.707$ (the band mechanism at $\theta = \tfrac12$,
-also the graphon and core-peeling value) and $\tfrac34$ (the exact arithmetic of the
-atomic deletion mechanism); the new minimum $0.714$ at $m=28$ leans toward the
-former at small orders. Which constant is the true $r^*$ is open.
+Every value is a certified witness, i.e.\ an \emph{upper bound} on the adversarial
+minimum; no lower bound on the true constant $r^*$ is claimed. The series stays far
+above the threshold $\tfrac12$ of Problem~\ref{prob:P} and within the conditional
+ceiling of Theorem~\ref{thm:ceiling}. Two constants compete as its apparent limit:
+$2^{-1/2} \approx 0.707$ (the band mechanism at $\theta = \tfrac12$, also the graphon
+and core-peeling value) and $\tfrac34$ (the exact arithmetic of the atomic deletion
+mechanism); the minimum $0.714$ at $m=28$ leans toward the former at small orders.
+Which constant is the true $r^*$ is open.
 
 \emph{Declared limitations.} Orders $m \le 36$ cannot separate asymptotics; annealing
 is a lower-bound-type search and its failure to descend is not a proof of absence;
-budgets per order are not homogeneous (300--650 steps).
+step budgets per order range over $300$--$650$ and are not homogeneous, and the
+$650$-step total at $m=36$ includes a $250$-step prefix from a resumed run whose
+per-step log was not retained.
 
 \subsection{The endgame exponent}
 
@@ -399,35 +494,37 @@ $m = 28$, where $F = \lfloor m/2\rfloor$ exactly; on such short series the expon
 $\gamma = 2/3$ and $\gamma = \tfrac12$ are indistinguishable (both fit with free
 constants), and adversarial minimization at order $36$ already exceeds local
 certification budgets. We therefore present $\gamma$ agnostically throughout; any
-improvement on Problem~\ref{prob:Q} feeds Theorem~\ref{thm:reduction} directly.
+progress on Problem~\ref{prob:Q} feeds Theorem~\ref{thm:reduction} directly.
 
 \section{Related work}\label{sec:related}
 
 Alon, Krivelevich and Sudakov \cite{AKS} work in the multiplicative coordinate
 (``$c$-nearly regular'': $\Delta \le c\,\delta$), proving
-$f(n, 1+\eps) \ge n^{\eps^2/(250\ln(1/\eps))}$ via a single step to a ratio window,
-without composing to exact regularity. Our reduction differs in the coordinate
-(additive spread), in the form (an iterated scheme with an explicit threshold and
-ceiling for the constant), and in the target (exact regularity via the two-phase
-composition). Krivelevich, Sudakov and Wormald \cite{KSW} determine
-$F(G(n,\tfrac12))$; their second-moment machinery is the engine of
-Theorem~\ref{thm:types}, with \cite{LW} removing the density restriction of the older
-enumeration. The degenerate rank-2 structures relevant to regular-subgraph counts are
-classical two-graph theory (Seidel \cite{Seidel}); we use them only as cited facts.
+$f(n, 1+\eps) \ge n^{\eps^2/(250\ln(1/\eps))}$ via a one-shot passage to a ratio
+window (their argument iterates a density increment internally, but lands once in the
+$(1+\eps)$-window and does not compose windows toward exact regularity). Our reduction
+differs in the coordinate (additive spread), in the form (an iterated scheme with an
+explicit threshold and a conditional ceiling for the constant), and in the target
+(exact regularity via the two-phase composition). Krivelevich, Sudakov and Wormald
+\cite{KSW} determine $F(G(n,\tfrac12))$ up to $n^{o(1)}$; their second-moment
+machinery is the engine of Theorem~\ref{thm:types}, with \cite{LW} removing the
+density restriction of the older enumeration for the nearly-regular central case.
 Kwan, Sah, Sauermann and Sawhney \cite{KSSS} prove pointwise anticoncentration
 (including lower bounds) for edge counts of random vertex subsets of Ramsey graphs;
-their probability space is exactly that of Problems~\ref{prob:P} and \ref{prob:Q},
-and we regard their ``averaged switchings'' and degree-bucket dichotomy as the
-natural toolkit for future progress on both. Quantitative density windows for
+the natural attack on Problems~\ref{prob:P} and \ref{prob:Q} lives in exactly that
+probability space, and we regard their averaged switchings and their
+additive-structure dichotomy on the degree sequence (implemented via degree buckets)
+as the natural toolkit for future progress on both. Quantitative density windows for
 Ramsey-type classes go back to Erd\H{o}s and Szemer\'edi, with explicit dependencies
 in \cite{Liu}.
 
 \section{Open problems}\label{sec:open}
 
 Problems~\ref{prob:P} and~\ref{prob:Q}; the value of $r^*$ ($\tfrac34$ vs
-$2^{-1/2}$); the window enumeration Lemma~\ref{lem:window}; and separating
-$\gamma \in \{\tfrac12, \tfrac23\}$ for worst-case spread-$1$ graphs, which requires
-certified computation at orders $m \gtrsim 100$.
+$2^{-1/2}$); the window enumeration Lemmas~\ref{lem:window}
+and~\ref{lem:windowlower}; and separating $\gamma \in \{\tfrac12, \tfrac23\}$ for
+worst-case spread-$1$ graphs, which requires certified computation at orders
+$m \gtrsim 100$.
 
 \section{Statement on AI assistance}\label{sec:ai}
 
@@ -439,30 +536,31 @@ and independent adversarial reviews were run before writing. All mathematical co
 was verified as described in the text; responsibility for the final statements rests
 with the author.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{AKS} N.~Alon, M.~Krivelevich, B.~Sudakov, \emph{Large nearly regular induced
-subgraphs}, SIAM J. Discrete Math. 22 (2008).
+subgraphs}, SIAM J. Discrete Math. 22 (2008), 1325--1337; arXiv:0710.2106.
 \bibitem{Ban} W.~Banaszczyk, \emph{Balancing vectors and Gaussian measures of
-$n$-dimensional convex bodies}, Random Structures Algorithms 12 (1998).
-\bibitem{DM} F.~Dyson, R.~McKay, \emph{Ramsey numbers for regular induced subgraphs},
-arXiv:2604.08215 (2026).
-\bibitem{ErdosProblems} P.~Erd\H{o}s, \emph{Some of my favourite problems on graphs},
-and \texttt{erdosproblems.com}, problem \#82.
+$n$-dimensional convex bodies}, Random Structures Algorithms 12 (1998), 351--360.
+\bibitem{Bloom} T.~Bloom, \emph{Erd\H{o}s problems}, \texttt{erdosproblems.com},
+problem \#82 (accessed August 2026).
+\bibitem{CGMS} M.~Campos, S.~Griffiths, R.~Morris, J.~Sahasrabudhe, \emph{An
+exponential improvement for diagonal Ramsey}, arXiv:2303.09521 (2023).
+\bibitem{DM} P.~W.~Dyson, B.~D.~McKay, \emph{Ramsey numbers for regular induced
+subgraphs}, arXiv:2604.08215 (2026).
+\bibitem{Erdos} P.~Erd\H{o}s, \emph{On some of my favourite problems in various
+branches of combinatorics}, in: Fourth Czechoslovakian Symposium on Combinatorics,
+Graphs and Complexity (1992).
 \bibitem{KSW} M.~Krivelevich, B.~Sudakov, N.~Wormald, \emph{Regular induced subgraphs
-of a random graph}, Random Structures Algorithms 38 (2011); arXiv:0808.2023.
+of a random graph}, Random Structures Algorithms 38 (2011), 235--250; arXiv:0808.2023.
 \bibitem{KSSS} M.~Kwan, A.~Sah, L.~Sauermann, M.~Sawhney, \emph{Anticoncentration in
-Ramsey graphs and a proof of the Erd\H{o}s--McKay conjecture}, Forum Math. Pi (2023);
-arXiv:2208.02874.
+Ramsey graphs and a proof of the Erd\H{o}s--McKay conjecture}, Forum Math. Pi 11
+(2023); arXiv:2208.02874.
 \bibitem{Liu} D.~Liu, \emph{Remarks on a theorem of Erd\H{o}s and Szemer\'edi},
 arXiv:2602.03865 (2026).
 \bibitem{LSV} L.~Lov\'asz, J.~Spencer, K.~Vesztergombi, \emph{Discrepancy of set
-systems and matrices}, European J. Combin. 7 (1986).
+systems and matrices}, European J. Combin. 7 (1986), 151--160.
 \bibitem{LW} A.~Liebenau, N.~Wormald, \emph{Asymptotic enumeration of graphs by degree
 sequence, and the degree sequence of a random graph}, arXiv:1702.08373.
-\bibitem{Seidel} J.~J.~Seidel, \emph{A survey of two-graphs}, Proc. Intern. Coll.
-Teorie Combinatorie (Rome, 1973).
-\bibitem{Rep-teorema-pendiente} A.~Levy, project repository notes (2026), companion
-material to this paper.
 \end{thebibliography}
 
 \end{document}

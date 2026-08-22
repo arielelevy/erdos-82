@@ -1,0 +1,57 @@
+[
+ {
+  "m": 18,
+  "s": 8,
+  "exacto": 0.0,
+  "n_regulares": 12,
+  "razon_L6": 10.8,
+  "lasserre2": -0.21572981603083824,
+  "estado": "optimal",
+  "ve": "n/a (hay regular)",
+  "segundos": 32.2
+ },
+ {
+  "m": 18,
+  "s": 9,
+  "exacto": 0.0,
+  "n_regulares": 1,
+  "razon_L6": 12.0,
+  "lasserre2": -0.05496300790646505,
+  "estado": "optimal",
+  "ve": "n/a (hay regular)",
+  "segundos": 44.1
+ },
+ {
+  "m": 18,
+  "s": 10,
+  "exacto": 0.15999999999999998,
+  "n_regulares": 0,
+  "razon_L6": 10.8,
+  "lasserre2": 0.07323051613471607,
+  "estado": "optimal",
+  "ve": "SI",
+  "segundos": 88.9
+ },
+ {
+  "m": 18,
+  "s": 11,
+  "exacto": 0.14876033057851237,
+  "n_regulares": 0,
+  "razon_L6": 7.9,
+  "lasserre2": 0.14875764558611915,
+  "estado": "optimal",
+  "ve": "SI",
+  "segundos": 118.7
+ },
+ {
+  "m": 18,
+  "s": 12,
+  "exacto": 0.25,
+  "n_regulares": 0,
+  "razon_L6": 4.6,
+  "lasserre2": 0.24999527051075793,
+  "estado": "optimal",
+  "ve": "SI",
+  "segundos": 32.5
+ }
+]

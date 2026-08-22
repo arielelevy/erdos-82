@@ -1909,10 +1909,30 @@ $[\Omega(1/\log m),\, 1-\Omega(1/\log m)]$, and the Erd\H{o}s--Szemer\'edi bound
 affirmative answer must use the regularity hypothesis itself and not merely its Ramsey
 consequence.
 
-Two pieces of evidence suggest the answer is yes. The first is a symmetry: since
-$F(G) = F(\bar G)$, a host of density $q$ and its complement, of density $1-q$, achieve
-exactly the same value, so the extremal problem is invariant under $q \mapsto 1-q$ and an
-optimizer that is unique in distribution must be self-complementary, forcing $q = \tfrac12$.
+Two pieces of evidence suggest the answer is yes. The first is a symmetry, and it is
+sharper than $F(G) = F(\bar G)$: the entire \emph{count} is complement-invariant, degree by
+degree. Write $N_{k,d}(G)$ for the number of $k$-subsets inducing a $d$-regular subgraph.
+The same bijection that gives $F(G) = F(\bar G)$ --- a $k$-set induces a $d$-regular
+subgraph of $G$ exactly when it induces a $(k{-}1{-}d)$-regular subgraph of $\bar G$ ---
+gives the stronger identity
+\begin{equation}\label{eq:palindrome}
+  N_{k,d}(G) \;=\; N_{k,\,k-1-d}(\bar G),
+  \qquad\text{hence}\qquad
+  N_k(G) \;=\; N_k(\bar G),
+\end{equation}
+the second by summing over $d$ and reindexing. So the profile of $\bar G$ is the profile of
+$G$ reversed, and the total number of regular induced $k$-sets --- the quantity every
+counting argument for this problem seeks to bound below --- is exactly invariant under
+complementation. Consequently the extremal problem is invariant under $q \mapsto 1-q$; an
+optimizer unique in distribution must be self-complementary, forcing $q = \tfrac12$; and
+$\tfrac12$ is the unique complement-fixed density, so its appearance below is not a
+coincidence of the particular constructions. Two further consequences are worth recording.
+First, \eqref{eq:palindrome} is a free consistency check: any counting bound for $N_k$ that
+is not symmetric under $q \mapsto 1-q$ is in error. Second, and less happily, it says the
+complement is a \emph{fixed point} of this problem rather than a lever: for $\alpha$ and
+$\omega$, passing to $\bar G$ exchanges two different quantities and that exchange is what
+Ramsey's theorem exploits, whereas here it returns the same quantity, so no argument can
+gain from treating $G$ and $\bar G$ together.
 The second is that the known constructions do exactly that. Computing the global density of
 the kernels of Section~\ref{sec:second}: the multiplicative kernel of \cite{AKS}, which loses
 a factor $\log^{3/4} n$, has $q = \tfrac14$; whereas the additive and truncated-logistic

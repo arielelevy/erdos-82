@@ -144,3 +144,47 @@ que no se sabe hacer, y es el único que la medición ve.
 codigo/escalera_modular.py   M_q exacto por CP-SAT con verificacion a mano del conjunto,
                              criterios (L-1)..(L-5) prefijados, estratificado por n.
 ```
+
+---
+
+# ⚠⚠⚠ REFUTADA EL MISMO DÍA (22/08, gate 3) — la ventana `[√2, 2)` es VACÍA
+
+**La aritmética de esta nota usa la iteración DÉBIL** (los `log₂ n` peldaños completos), y por
+eso da `f ≥ n^{1−log₂C}/2`. Pero el criterio terminal que la propia nota enuncia —`M_q = F` en
+cuanto `q > Δ`— permite **parar mucho antes**: el ascenso se detiene cuando el módulo supera
+el orden del subgrafo actual, o sea en `2^k ≈ (n/2)C^{−k}`, y eso da
+
+```
+k ≈ log2(n/2)/(1+x)        y        f(n) = Omega(n^{1/(1+x)}),   x = log2 C
+```
+
+que es **estrictamente mejor** que `n^{1−x}` para todo `x > 0`. Y calibrando contra
+`f = O(√n)`: `1/(1+x) ≤ ½` ⟹ `x ≥ 1` ⟹ **`C ≥ 2`**.
+
+⟹ **la hipótesis `C < 2` contradice la cota superior conocida: es FALSA, y la ventana
+`[√2, 2)` de esta nota es vacía.** El «`C = √2` da `f = Θ(√n)`» es directamente incompatible:
+`C = √2` daría `Ω(n^{2/3})`, por encima del techo.
+
+★ Y el control que no crucé: **mi propio argumento de `K_n`** (en la nota LITERATURA) ya daba
+`c(q) ≥ q`, o sea `C ≥ 2`. **Dos derivaciones independientes del mismo número, y no las
+comparé.**
+
+## ⚠⚠ Y dos entierros que reabrí sin mirar
+
+- **`MAPA.md` §5 «Enterrado con certificado — NO REABRIR»** lista textualmente **«cruce
+  modular (techo ρ ~ 1)»** y **«lift de Gallai»**. Las dos cosas que abrí hoy.
+- **La escalera es el marco condicional PUBLICADO de `arXiv:2604.23882`** (Ramos–Hulak–de
+  Queiroz), que el paper ya citaba para otra cosa, y que `MEMORY.md` tenía marcado como
+  solapamiento desde antes.
+
+⟹ **regla nueva, y es la que faltaba**: *antes de abrir un frente, grepear `MAPA.md` §5 y el
+corpus propio — no sólo la literatura externa.* Hoy leí Caro–Krasikov–Roditty y Scott, y no
+leí mi propia lista de entierros.
+
+## Lo que SÍ sobrevive, y quedó en el paper
+
+Como **resultado negativo** en el §9 (el mapa negativo), no como problema abierto: la
+hipótesis de cociente uniforme es **insatisfacible** para `C < 2`, con las dos derivaciones,
+y con la atribución a `\cite[Thm.~4.1]{PT}` del marco condicional. Lo que queda vivo es la
+forma **no uniforme** (el gap del cruce `C*(n)`), cuyo techo medido en el corpus viejo es
+`ρ ≲ 1,6`.

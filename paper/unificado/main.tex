@@ -184,7 +184,7 @@ $G$ is regular. Our contributions are:
   $C > C_0 = 4.546$ (Corollary~\ref{cor:C0}), the second exhibited at finite order with
   CP-SAT certificates (Remark~\ref{rem:certC}). The two conclusions share the cap but need
   different witnesses (Remark~\ref{rem:twohosts}).
-\item \textbf{A negative map with certificates (Section~\ref{sec:negative}).} Six routes
+\item \textbf{A negative map with certificates (Section~\ref{sec:negative}).} Seven routes
   closed by proof, by verified witness, or by certified measurement --- rather than by
   unsuccessful search --- including the failure over $\mathbb{F}_2$ of the twin
   pigeonhole that works over $\mathbb{R}$.
@@ -252,8 +252,8 @@ Lem.~\ref{lem:E1}, \ref{lem:E2} & delocalization free below $\sqrt m$ & proved, 
 Sec.~\ref{sec:experiments} & retention $0.700$--$0.775$, certified & measured (upper bounds)\\
 Problems~\ref{prob:P}, \ref{prob:Q} & the uniform step; the endgame & open\\
 Problems~\ref{prob:M4}, \ref{prob:window} & level $3$ under density; the density window & open\\
-Problems~\ref{prob:fdens}, \ref{prob:mod}, \ref{prob:rank} & what the reduction loses; the ladder; the rank & open\\
-Sec.~\ref{sec:negative} & six closed routes & proved / witnessed / measured\\
+Problems~\ref{prob:fdens}, \ref{prob:rank} & what the free reduction loses; the rank & open\\
+Sec.~\ref{sec:negative} & seven closed routes & proved / witnessed / measured\\
 \S\ref{sec:discussion}, $f(n) \ge 0.5224\log_2 n$ & the Ramsey route, refined & conditional; proof not included\\
 \bottomrule
 \end{tabular}
@@ -1017,7 +1017,7 @@ random graphs on $m$ vertices, all edges independent:
 \end{enumerate}
 Then with high probability both are $C$-Ramsey, and
 \[
-  |1-2q(G_1)| \;=\; 2h-1 \;=\; 2^{1-2/(C-\eps)}-1 ,
+  |1-2q(G_1)| \;=\; 2h-1 \;=\; 2^{1-2/C}-1 ,
   \qquad
   \kappa(G_2) \;=\; h - \tfrac12 - o(1) ,
 \]
@@ -1110,7 +1110,7 @@ We turn to the modularity half. The witness $G_2$ is the disassortative, or
 ``anti-community'', extreme of the two-block family, and it is the point at which the
 two \emph{first-moment} bounds, for cliques and for independent sets, coincide to leading
 order in $m$, both at
-$(C-\eps)\log_2 m$. Numerically it is also where $\kappa$ is largest: an exhaustive grid
+$C\log_2 m$. Numerically it is also where $\kappa$ is largest: an exhaustive grid
 over the family (all densities in the admissible window on a $41^3$ grid, ten values of the
 block ratio) attains $h - \tfrac12$ and does not exceed it, with relative error $0.00\%$ at
 twelve values of $C$. We use only the achievability, so this maximality --- which is
@@ -1363,6 +1363,24 @@ information.
   for $n$ odd, both tight \cite{F2rank}. We exhibit a $C$-Ramsey host of order $128$ with
   $\mathbb{F}_2$-rank $8$ and all $128$ rows distinct, so the pigeonhole yields
   $\alpha \ge 1$: vacuous.
+\item \textbf{The uniform modular ladder cannot beat the pigeonhole.} For $q \ge 2$ let
+  $M_q(G)$ be the largest $|U|$ with all degrees of $G[U]$ congruent modulo $q$; then
+  $M_q \ge F$, $M_q = F$ once $q > \Delta$, and $M_2 \ge n/2$ by Gallai's theorem
+  \cite{Gallai}. Lifting dyadically from $q$ to $2q$ is the conditional reduction of
+  \cite[Thm.~4.1]{PT}, whose per-level hypotheses are left unproven there. Suppose the
+  uniform form: $M_{2q}(G) \ge M_q(G)/C$ for every $G$ and every dyadic $q$, and write
+  $x = \log_2 C$. Climbing stops as soon as the modulus exceeds the order of the current
+  subgraph, i.e.\ at $2^k \approx (n/2)C^{-k}$, giving $k \approx \log_2(n/2)/(1+x)$ and
+  \[
+    f(n) \;=\; \Omega\bigl(n^{1/(1+x)}\bigr).
+  \]
+  Calibrating against $f(n) = O(\sqrt n)$ forces $1/(1+x) \le \tfrac12$, i.e.\ $x \ge 1$:
+  \emph{the hypothesis is unsatisfiable for any $C < 2$}, and $C = 2$ is exactly the trivial
+  pigeonhole. A second, independent derivation gives the same threshold: in $K_n$ a class of
+  a partition into subgraphs with degrees divisible by $q$ has size $\equiv 1 \bmod q$, so
+  $n \equiv c \bmod q$ and the number of classes satisfies $c(q) \ge q$, which is
+  $C \ge 2$ again. \emph{(Proved; the route survives only in a non-uniform form.)}
+
 \item \textbf{The counting form of \eqref{eq:loww} fails for $j \ge 4$ on the measured
   hosts.} On the level-$3$ adversaries the three thresholds
   $y \in \{4, \log_2 m, 15\}$ give the \emph{same} count, and the minimum weight is $0$: the
@@ -1697,7 +1715,7 @@ and~\ref{lem:windowlower}, and the window analogue of \cite[Theorem~5.1]{KSW}
 (Remark~\ref{rem:tight}), which would make the type-graph exponent tight; and
 separating $\gamma \in \{\tfrac12, \tfrac23\}$ for worst-case spread-$1$ graphs,
 which requires certified computation at orders $m \gtrsim 100$. The second half of the
-paper adds five.
+paper adds four.
 
 \begin{problem}[level three, given density]\label{prob:M4}
 By Theorem~\ref{thm:m4false}, the bound
@@ -1814,34 +1832,6 @@ cannot be settled by exhibiting graphs, so it is a question about the structure 
 hypothetical counterexamples. Empirically it is also out of reach at present: every host in
 our certified grid has $F \ge m/2$, with $F/\log_2 m$ increasing in $m$, so the regime the
 hypothesis describes is not represented in any data we know of.
-\end{problem}
-
-\begin{problem}[the modular ladder]\label{prob:mod}
-For a graph $G$ and $q \ge 2$, let $M_q(G)$ be the largest $|U|$ such that all degrees of
-$G[U]$ are congruent to one another modulo $q$. Then $M_q \ge F$ always, and $M_q = F$ once
-$q > \Delta$, while at the bottom of the ladder $M_2 \ge n/2$ by Gallai's theorem \cite{Gallai}. Is there
-a constant $C < 2$ with $M_{2q}(G) \ge M_q(G)/C$ for every graph and every dyadic $q$?
-
-Iterating over the $\log_2 n$ rungs would give
-$F \ge (n/2)\,n^{-\log_2 C} = n^{1-\log_2 C}/2$, hence a polynomial bound, so the threshold
-is exactly $C < 2$ --- and $C = 2$ is precisely the trivial pigeonhole, ``keep the more
-popular of the two new residue classes''. In the other direction $f(n) = O(\sqrt n)$ forces
-$\log_2 C \ge \tfrac12$, so the whole route lives in $\sqrt2 \le C < 2$, with the left
-endpoint giving exactly $f(n) = \Theta(\sqrt n)$.
-
-Three remarks on why this is harder than it looks, which we record because they are what we
-learned by trying. \emph{(i)} The bottom rung is a characteristic-$2$ phenomenon and not the
-first case of a family: writing $x$ for the indicator of one side of Gallai's partition, the
-requirement is $(A+D)x = d$ over $\mathbb{F}_2$ with $d = \mathrm{diag}(A+D)$, so the theorem
-reduces to ``$\mathrm{diag}(M) \in \mathrm{rowspace}(M)$ for symmetric $M$ over
-$\mathbb{F}_2$'', whose three-line proof uses $2x=0$ and $y^2=y$ --- and over
-$\mathbb{Z}/4$ both fail, as $M = \binom{0\ 2}{2\ 1}$ shows. \emph{(ii)} The first rung
-$2 \to 4$ is therefore a weakening of the question of Caro, Krasikov and Roditty
-\cite{CKR}, open for $q \ge 3$. \emph{(iii)} And the route through partitions is closed: if a graph is partitioned
-into $c$ classes each inducing degrees divisible by $q$, then in $K_n$ a class of size $t$
-forces $t \equiv 1 \pmod q$, so $n \equiv c \pmod q$ and $c(q) \ge q$, which makes the
-pigeonhole bound $M_q \ge n/c(q)$ vacuous at $q \approx n$. Any modular attack has to work
-with $M_q$ directly.
 \end{problem}
 
 \begin{problem}[the rank of a Ramsey graph]\label{prob:rank}

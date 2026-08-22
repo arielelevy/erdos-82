@@ -195,3 +195,11 @@ B5     cor:C0 vale para C > C_0, no C >= C_0.
   dos umbrales — `0 hits` las cuatro.
 - **`lem:window`/`lem:windowlower`**: el «paso 1» refutado el 21/08 **no** se coló.
 - **PDF renderizado**: sin escapes comidos.
+
+---
+
+# ✅ CERRADO POR COMPLETO (22/08 noche)
+
+Los **5 bloqueantes**, los **17 graves** y los **25 menores** están cerrados. El manuscrito
+queda en 31 pp, 0 errores, 0 overfulls, 0 refs indefinidas, PDF renderizado verificado.
+Falta el **tercer gate** sobre el texto resultante y el resumen para Ariel.

@@ -18,7 +18,9 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 
 ```
 1. este archivo
-2. paper/PLAN_unificado_2026-08-22.md      ← EL PLAN VIGENTE (paper A+B unificado)
+2. PLAN_2026-08-22.md                       ← ★ EL PLAN VIGENTE (objetivo: #82 o lo inédito;
+                                               el paper es el vehículo, no la meta)
+2b. paper/PLAN_unificado_2026-08-22.md      ← el CONTRATO del manuscrito (qué entra, etiqueta)
 3. MAPA.md                                  ← mapa de decisión, sólo vigente
 4. PARA_EL_QUE_SIGA.md                      ← LOS ENTIERROS con certificado (lo que
                                                ahorra meses: 16 herramientas y 4

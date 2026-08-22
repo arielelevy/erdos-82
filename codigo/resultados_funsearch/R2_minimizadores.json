@@ -1,0 +1,200 @@
+[
+ {
+  "m": 28,
+  "h": 0.12,
+  "F": 10,
+  "mitad": 14,
+  "minF": 5,
+  "minF_aleatorio": 6,
+  "alpha": 2.0,
+  "poder": 1,
+  "segundos": 15.3
+ },
+ {
+  "m": 28,
+  "h": 0.05,
+  "F": 11,
+  "mitad": 14,
+  "minF": 6,
+  "minF_aleatorio": 6,
+  "alpha": 1.8333,
+  "poder": 0,
+  "segundos": 16.4
+ },
+ {
+  "m": 28,
+  "h": 0.2,
+  "F": 11,
+  "mitad": 14,
+  "minF": 6,
+  "minF_aleatorio": 6,
+  "alpha": 1.8333,
+  "poder": 0,
+  "segundos": 17.2
+ },
+ {
+  "m": 32,
+  "h": 0.4,
+  "F": 10,
+  "mitad": 16,
+  "minF": 6,
+  "minF_aleatorio": 6,
+  "alpha": 1.6667,
+  "poder": 0,
+  "segundos": 16.3
+ },
+ {
+  "m": 32,
+  "h": 0.4,
+  "F": 10,
+  "mitad": 16,
+  "minF": 6,
+  "minF_aleatorio": 6,
+  "alpha": 1.6667,
+  "poder": 0,
+  "segundos": 17.7
+ },
+ {
+  "m": 32,
+  "h": 0.0,
+  "F": 12,
+  "mitad": 16,
+  "minF": 6,
+  "minF_aleatorio": 6,
+  "alpha": 2.0,
+  "poder": 0,
+  "segundos": 23.0
+ },
+ {
+  "m": 36,
+  "h": 0.4,
+  "F": 12,
+  "mitad": 18,
+  "minF": 6,
+  "minF_aleatorio": 6,
+  "alpha": 2.0,
+  "poder": 0,
+  "segundos": 25.4
+ },
+ {
+  "m": 36,
+  "h": 0.4,
+  "F": 12,
+  "mitad": 18,
+  "minF": 6,
+  "minF_aleatorio": 7,
+  "alpha": 2.0,
+  "poder": 1,
+  "segundos": 50.7
+ },
+ {
+  "m": 36,
+  "h": 0.05,
+  "F": 13,
+  "mitad": 18,
+  "minF": 7,
+  "minF_aleatorio": 8,
+  "alpha": 1.8571,
+  "poder": 1,
+  "segundos": 58.2
+ },
+ {
+  "m": 40,
+  "h": 0.4,
+  "F": 12,
+  "mitad": 20,
+  "minF": 8,
+  "minF_aleatorio": 8,
+  "alpha": 1.5,
+  "poder": 0,
+  "segundos": 37.2
+ },
+ {
+  "m": 40,
+  "h": 0.4,
+  "F": 13,
+  "mitad": 20,
+  "minF": 8,
+  "minF_aleatorio": 8,
+  "alpha": 1.625,
+  "poder": 0,
+  "segundos": 83.7
+ },
+ {
+  "m": 40,
+  "h": 0.4,
+  "F": 13,
+  "mitad": 20,
+  "minF": 7,
+  "minF_aleatorio": 7,
+  "alpha": 1.8571,
+  "poder": 0,
+  "segundos": 95.7
+ },
+ {
+  "m": 44,
+  "h": 0.3,
+  "F": 14,
+  "mitad": 22,
+  "minF": 8,
+  "minF_aleatorio": 8,
+  "alpha": 1.75,
+  "poder": 0,
+  "segundos": 282.6
+ },
+ {
+  "m": 44,
+  "h": 0.3,
+  "F": 14,
+  "mitad": 22,
+  "minF": 7,
+  "minF_aleatorio": 8,
+  "alpha": 2.0,
+  "poder": 1,
+  "segundos": 140.2
+ },
+ {
+  "m": 44,
+  "h": 0.4,
+  "F": 14,
+  "mitad": 22,
+  "minF": 8,
+  "minF_aleatorio": 8,
+  "alpha": 1.75,
+  "poder": 0,
+  "segundos": 286.3
+ },
+ {
+  "m": 48,
+  "h": 0.4,
+  "F": 14,
+  "mitad": 24,
+  "minF": 8,
+  "minF_aleatorio": 9,
+  "alpha": 1.75,
+  "poder": 1,
+  "segundos": 519.0
+ },
+ {
+  "m": 48,
+  "h": 0.4,
+  "F": 14,
+  "mitad": 24,
+  "minF": 8,
+  "minF_aleatorio": 8,
+  "alpha": 1.75,
+  "poder": 0,
+  "segundos": 396.6
+ },
+ {
+  "m": 48,
+  "h": 0.3,
+  "F": 15,
+  "mitad": 24,
+  "minF": 8,
+  "minF_aleatorio": 8,
+  "alpha": 1.875,
+  "poder": 0,
+  "segundos": 444.1
+ }
+]

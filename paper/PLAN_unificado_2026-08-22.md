@@ -208,6 +208,19 @@ sea entra al §2/§4 en vez de quedar como rama suelta. **R2 segundo**, porque s
 real es el negativo (cuánto se pierde por ronda), y para eso hay que correr CP-SAT sobre los
 minimizadores. **R3 tercero**, que es rehacer un instrumento.
 
+> ✅ **HECHO (22/08): R5 y R2 cerradas. Queda R3 sola.**
+> - **R5** → `documentos/R5_frontera_2026-08-22.md`, y su ley entró al manuscrito (§5.2).
+> - **R2** → `documentos/R2_minimizadores_2026-08-22.md`. ⚠ **El pronóstico de arriba estaba
+>   equivocado en la dirección**: no es que «`α > 1` uniforme sea falso». `α > 1` es
+>   **cierto y equivalente a la conjetura** — la ruta es una reformulación, no una
+>   reducción (`α ≤ f(n)/f(n/2)`, dos líneas). Lo que falla es la **iteración**: medido
+>   `α = 1,82` en 18/18 minimizadores contra el `√2` sostenible. El «cuánto se pierde por
+>   ronda» que el plan pedía **existe y es `1,82` contra `1,41`**, ~19 % confirmado por dos
+>   instrumentos independientes. Va al mapa negativo del §9 del paper.
+> - ★ Subproducto: `α_min` cruza `√2` en **`m ≈ 268`** — el objetivo computacional más
+>   cercano que quedó en el mapa, muy por debajo de los `m ≈ 570` y `m ≥ 1024` de las otras
+>   preguntas abiertas.
+
 ## 4. Qué queda AFUERA, y por qué
 
 ```

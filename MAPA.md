@@ -187,13 +187,23 @@ del paper A/B        el paso suave no-graphon (Esquema: dos términos Theta(sigm
   número** (`rho(F,spread) < 0` en 6/6 órdenes, media `−0,625`, `p = 0,016`, pendiente
   `−0,241` vértices de `F` por unidad de spread) y **entró al manuscrito** (§5.2 nuevo);
   y ⚠ el spread **empata con `h`** (3/6, `|rho|` 0,625 vs 0,606) ⟹ la coordenada la sostiene
-  el argumento estructural, no esta grilla · **R2** (`F`
-  super-multiplicativa) tiene el test decisivo **sin correr**: lo medido es en hosts sanos y
-  el propio índice lo marca circular; falta en los minimizadores certificados. ⚠ Y es el
-  MISMO esquema de composición del Teorema 2.2 del paper A pero en la coordenada `F`, que el
-  repo ya descartó por mesetas ⟹ lo más probable es que `α > 1` uniforme sea falso, y el
-  contraejemplo es el resultado · **R3** (Motzkin–Straus regularizado) quedó abandonada por
-  **falla de instrumento**, no por matemática.
+  el argumento estructural, no esta grilla ·
+  ✅ **R2 CERRADA (22/08)** — `documentos/R2_minimizadores_2026-08-22.md`, y el resultado
+  **no es el que el plan esperaba**. (a) La ventana es `1 < α ≤ √2` (el borde derecho lo
+  fuerza `f = O(√n)`), y **no se colapsa**: crucé el control de parada temprana que mató a
+  la escalera modular y el exponente no mejora. (b) ★ Pero la ruta es **CIRCULAR**: si el
+  esquema vale con `α`, entonces `α ≤ f(n)/f(n/2)` (dos líneas, usando que `f` es no
+  decreciente) ⟹ su conclusión nunca supera lo que `f` ya es. **R2 es una reformulación
+  EQUIVALENTE de #82, no una reducción**, y `α > 1` no es falso: es *equivalente* a la
+  conjetura. (c) Medido en 18 minimizadores certificados con `F` exacto: `α = 1,82` medio,
+  **`> √2` en 18/18** ⟹ si valiera uniformemente daría `f ≥ n^{0,86}`, imposible ⟹ **la
+  ganancia de un paso NO ES ITERABLE**, y el déficit es `1,82` contra `1,41`. Control
+  independiente: la pendiente log-log global de `F` da `2^{0,614} = 1,53`, el mismo exceso
+  del ~19 %. ⟹ va al **mapa negativo del §9**, no se reabre. ★ Y deja el objetivo
+  computacional **más cercano** del mapa: `α_min` cruza `√2` en `m ≈ 268` (contra `m ≈ 570`
+  del simpléctico y `m ≥ 1024` de (RANK-R)) ·
+  **R3** (Motzkin–Straus regularizado) queda abandonada por **falla de instrumento**, no por
+  matemática, y es ahora **la única de las tres que sigue abierta**.
 
 ## 7. Reglas de este archivo
 

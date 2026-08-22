@@ -32,8 +32,9 @@ Cs = [2.0 + 0.01 * i for i in range(1, 1001)]
 dens = [2 ** (1 - 2 / C) - 1 for C in Cs]        # |1-2q| que la clase ADMITE
 kap = [2 ** (-2 / C) - 0.5 for C in Cs]          # kappa que la clase ADMITE
 
-ax.plot(Cs, dens, color="k", lw=1.4, label=r"density freedom $|1-2q|\leq 2^{1-2/C}-1$")
-ax.plot(Cs, kap, color="k", lw=1.4, ls="--", label=r"modularity $\kappa\leq 2^{-2/C}-\frac{1}{2}$")
+ax.plot(Cs, dens, color="k", lw=1.4, label=r"density attained: $|1-2q| = 2^{1-2/C}-1$")
+ax.plot(Cs, kap, color="k", lw=1.4, ls="--",
+        label=r"modularity attained: $\kappa = 2^{-2/C}-\frac{1}{2}$")
 ax.axhline(KAPPA, color="0.45", lw=0.9, ls=":")
 ax.axvline(C0, color="0.45", lw=0.9, ls=":")
 ax.plot([C0], [KAPPA], "o", color="k", ms=3.5)
@@ -60,7 +61,7 @@ print("fig_cap.pdf   C0 =", round(C0, 3))
 # ---------------------------------------------------------------- fig_bound
 fig, ax = plt.subplots(figsize=(4.6, 3.0))
 hitos = [
-    (1947, 4.0, "Erdős–Szekeres"),
+    (1935, 4.0, "Erdős–Szekeres"),
     (2023, 3.992, "CGMS"),
     (2024, 3.8, "GNNW"),
 ]
@@ -80,13 +81,13 @@ ax.annotate("", xy=(2020, 3.00), xytext=(2020, 2.15),
             arrowprops=dict(arrowstyle="->", lw=1.1, color="k"))
 
 ax.annotate("every proved bound lives here:\n"
-            r"$0.5000$ (1947) $\to$ $0.5007$ (CGMS) $\to$ $0.5192$ (GNNW)"
-            "\n77 years, $+0.019$",
-            xy=(2000, 0.53), xytext=(1946, 1.00), fontsize=8, color="0.2",
+            r"$0.5000$ (1935) $\to$ $0.5007$ (CGMS) $\to$ $0.5192$ (GNNW)"
+            "\n89 years, $+0.019$",
+            xy=(2000, 0.53), xytext=(1933, 1.00), fontsize=8, color="0.2",
             arrowprops=dict(arrowstyle="->", lw=0.7, color="0.55",
                             connectionstyle="arc3,rad=-0.15"))
 
-ax.set_xlim(1940, 2033)
+ax.set_xlim(1928, 2033)
 ax.set_ylim(0, 3.05)
 ax.set_xlabel("year")
 ax.set_ylabel(r"proved constant $c$ in $f(n)\geq c\log_2 n$")

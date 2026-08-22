@@ -85,7 +85,7 @@ conclusion of the conjecture on that host. We show moreover that no witness-base
 for this problem can avoid weakening the hypothesis, since exhibiting a family with $F$
 logarithmic would refute the conjecture outright. A second consequence of the same cap
 is that the class admits modularity up to $2^{-2/C}-\tfrac12$, which voids the
-delocalization mechanism for $C \ge C_0 = 4.546$ --- and by an explicit computation the two
+delocalization mechanism for $C > C_0 = 4.546$ --- and by an explicit computation the two
 statements require \emph{different} witnesses, so what unifies them is the cap and its
 monotone loosening in $C$, not a single host. Both facts are certified at finite order by
 exact infeasibility. The
@@ -179,7 +179,7 @@ $G$ is regular. Our contributions are:
   $O(m^{-1/6})$; and the class already admits a constant window, one that grows with $C$
   (Lemma~\ref{lem:corner}), which \emph{refutes} the level-$3$ fourth moment in the class
   outright (Theorem~\ref{thm:m4false}) and voids the delocalization mechanism for
-  $C \ge C_0 = 4.546$ (Corollary~\ref{cor:C0}), both certified at finite order by exact
+  $C > C_0 = 4.546$ (Corollary~\ref{cor:C0}), both certified at finite order by exact
   infeasibility (Remark~\ref{rem:certC}). The two conclusions share the cap but need
   different witnesses (Remark~\ref{rem:twohosts}).
 \item \textbf{A negative map with certificates (Section~\ref{sec:negative}).} Six routes
@@ -243,7 +243,7 @@ Rem.~\ref{prop:matricial} & matricial part $= 3 + 18\mu + 6m\mu^3$ & computed; v
 Table~\ref{tab:tensor} & the level-$2$ machinery is blind & measured, $m \le 256$\\
 Lem.~\ref{lem:corner} & the class admits $|1-2q|$, $\kappa$ up to the cap & proved\\
 Thm.~\ref{thm:m4false} & $(\mathrm{M4}\text{-}j3)$ is false in the class & proved\\
-Cor.~\ref{cor:C0} & delocalization void for $C \ge C_0 = 4.546$ & proved\\
+Cor.~\ref{cor:C0} & delocalization void for $C > C_0 = 4.546$ & proved\\
 Rem.~\ref{rem:certC} & the same, at $m = 128, 256$ & certified (\textsc{unsat})\\
 Lem.~\ref{lem:E1}, \ref{lem:E2} & delocalization free below $\sqrt m$ & proved (near-regular)\\
 Sec.~\ref{sec:experiments} & retention $0.700$--$0.775$, certified & measured (upper bounds)\\
@@ -1006,7 +1006,7 @@ For every $C > 2$ there are $C$-Ramsey graphs on $m$ vertices, for all large $m$
 \[
   \sum_{|W| = 4} f_W^3 \;=\; \Theta(m^4)
   \qquad\text{and}\qquad
-  M_4(j{=}3) \;=\; \Omega(m^2) .
+  M_4(j{=}3) \;=\; \Theta(m^2) .
 \]
 In particular $(\mathrm{M4}\text{-}j3)$ is false under the Ramsey hypothesis alone, for
 every $C > 2$.
@@ -1018,28 +1018,26 @@ $\eps_0 = 2h-1 \in (0,1)$, a constant.
 
 \emph{The sum.} For $|W| = 4$ and $v \notin W$ the four signs $x_{iv}$, $i \in W$, are
 independent with mean $\eps_0$, so $\mathbb{E}[f_W] = \eps_0^4 + O(1/m)$ and, expanding the
-third moment of a sum of $m$ independent bounded terms,
+third moment of a sum of $m$ bounded terms,
 $\mathbb{E}\bigl[\sum_{|W|=4} f_W^3\bigr]
-= \binom{m}{4}\bigl(\eps_0^{12} + 3\eps_0^4/m + O(m^{-2})\bigr) = \Theta(m^4)$.
+= \binom{m}{4}\bigl(\eps_0^{12} + 3\eps_0^4(1-\eps_0^8)/m + O(m^{-2})\bigr) = \Theta(m^4)$.
 For concentration, view $\sum_{|W|=4}f_W^3$ as a function of the $\binom m2$ independent
-edge indicators. Flipping one edge $\{i,v\}$ changes $x_{iv}$ only, hence changes $f_W$ by
-at most $2/m$ for each of the $\binom{m-1}{3}$ sets $W \ni i$ and leaves the others fixed;
-since $|f_W| \le 1$, each term $f_W^3$ moves by at most $6/m$, so the total moves by at
-most $c\,m^2$. McDiarmid's inequality then gives deviations $O(m^{3}\sqrt{\log m})$, which
-is $o(m^4)$.
+edge indicators. Flipping one edge $\{i,v\}$ changes $x_{iv} = x_{vi}$, hence moves $f_W$
+by at most $4/m$ for each of the $2\binom{m-1}{3}$ sets $W$ containing $i$ or $v$ and
+leaves the others fixed; since $|f_W| \le 1$, each term $f_W^3$ moves by at most $12/m$, so
+the total moves by at most $c_1 m^2$. McDiarmid's inequality then gives deviations
+$O(m^{3}\sqrt{\log m})$, which is $o(m^4)$.
 
 \emph{The moment.} By Lemma~\ref{lem:decomp}, $\sum T_3^4 = \text{matricial} + D$ with
-$D = 24m^3\sum_{|W|=4}f_W^3$. The matricial part equals
-$(3m-2)m^4 + (6m-8)\,m^3\sum_{v \ne v'}\rho^3$, and on $G_1$ we have
-$\mathbb{E}[\rho(v,v')] = \eps_0^2 > 0$ for $v \ne v'$ with the same concentration
-argument, so $\sum_{v\ne v'}\rho^3 > 0$ and the matricial part is positive whp. Hence
-$\sum T_3^4 \ge D = \Theta(m^7)$, i.e.\ $M_4(j{=}3) = \Omega(m^2)$.
+$D = 24m^3\sum_{|W|=4}f_W^3 = \Theta(m^7)$. The matricial part equals
+$(3m-2)m^4 + (6m-8)\,m^3\sum_{v \ne v'}\rho^3$, and $|\rho| \le 1$ gives
+$|\text{matricial}| \le 3m^5 + 6m^6 = O(m^6) = o(m^7)$ with no further input. Hence
+$\sum T_3^4 = \Theta(m^7)$, i.e.\ $M_4(j{=}3) = \Theta(m^2)$.
 \end{proof}
 
 The matricial part is in fact $\Theta(m^6)$ here, by Remark~\ref{prop:matricial} with
-$\mu = \eps_0^2$; we do not use this, since positivity is all the argument needs, and
-Remark~\ref{prop:matricial} is a computation rather than a theorem. It is visible in the
-measurements below.
+$\mu = \eps_0^2$; the proof does not use it --- the trivial bound above suffices --- which
+is what keeps the theorem independent of a statement we have only computed.
 
 The three growth rates are measured on $G_1$ at $m = 256, 512, 1024$: the sum
 $\sum f_W^3/m^2$ reads $8.8$, $26.3$, $89.4$ at $C = 6$ and $35.6$, $124.4$, $463.6$ at
@@ -1062,7 +1060,7 @@ numerical, not proved --- is not needed below.
 Let $\kappa^* = \sqrt{(1-\theta)\tilde\eta}/4$ be the escape threshold defined at the end
 of Section~\ref{sec:deloc}. Then for every
 \[
-  C \;\ge\; C_0 \;:=\; \frac{-2\ln 2}{\ln(\kappa^* + \tfrac12)}
+  C \;>\; C_0 \;:=\; \frac{-2\ln 2}{\ln(\kappa^* + \tfrac12)}
   \;=\; 4.546 \qquad (\tilde\eta = 0.9,\ \theta \to 0)
 \]
 the class of $C$-Ramsey graphs contains hosts whose macroscopic modularity exceeds
@@ -1124,9 +1122,11 @@ proved applicable.
 \centering
 \includegraphics[width=0.62\textwidth]{fig_cap}
 \caption{The two consequences of the first-moment cap $h(C) = 2^{-2/C}$, as functions of
-$C$. Solid: the density freedom $|1-2q| \le 2^{1-2/C}-1$ the class admits
-(Lemma~\ref{lem:corner}(a)); dashed: the modularity $\kappa \le 2^{-2/C}-\tfrac12$ it admits
-(Lemma~\ref{lem:corner}(b)). Both are constants, and both increase. The second-moment chain
+$C$. Solid: the density $|1-2q| = 2^{1-2/C}-1$ the class \emph{attains}
+(Lemma~\ref{lem:corner}(a)); dashed: the modularity $\kappa = 2^{-2/C}-\tfrac12$ it attains
+(Lemma~\ref{lem:corner}(b)). These are lower bounds on what the class admits; the matching
+restriction is open and probably false (Remark~\ref{rem:direction},
+Problem~\ref{prob:window}). Both are constants, and both increase. The second-moment chain
 of Section~\ref{sec:obstruction} needs the first to tend to $0$; the delocalization argument
 needs the second to stay below $\kappa^\ast$, which fails from $C_0 = 4.546$ on. By
 Remark~\ref{rem:quantifier} the conjecture lives at $C \to \infty$, the right-hand edge of
@@ -1148,7 +1148,7 @@ The first-moment cap $h(C) = 2^{-2/C}$ pins neither: by Lemma~\ref{lem:corner} t
 admits $|1-2q|$ up to $2^{1-2/C}-1$ and $\kappa$ up to $2^{-2/C}-\tfrac12$, both
 \emph{constants}, and both increasing in $C$. Setting either against its requirement gives
 the same verdict --- the second-moment chain is not merely obstructed but refuted
-(Theorem~\ref{thm:m4false}), and the delocalization chain is void for $C \ge C_0 = 4.546$
+(Theorem~\ref{thm:m4false}), and the delocalization chain is void for $C > C_0 = 4.546$
 (Corollary~\ref{cor:C0}) --- and by Remark~\ref{rem:quantifier} the conjecture lives in the
 regime $C \to \infty$, where the cap says nothing at all.
 
@@ -1190,43 +1190,58 @@ hypotheses is real --- which is Problem~\ref{prob:fdens}.
 
 For completeness we record where the top of the spectrum can be handled without any
 hypothesis on the host beyond near-regularity, which delimits the region in which
-Corollary~\ref{cor:C0} bites. Throughout this section we assume
-$|B_{uw}| \le \tfrac12$ for all $u,w$ --- equivalently $d_ud_w \le e$ --- which holds for
-hosts of density bounded away from $0$ and $1$ with degrees within a constant factor, and
-which is \emph{not} implied by the Ramsey hypothesis: the star $K_{1,m-1}$ has
-$B_{cc} = -(m-1)/2$ and both lemmas below fail on it. Fix a near-twin threshold
+Corollary~\ref{cor:C0} bites. Throughout this section we assume the two bounds the proofs
+actually consume,
+\[
+  (B^2)_{uu} \;=\; \sum_w B_{uw}^2 \;\le\; c\,m \quad\text{for every } u,
+  \qquad
+  \|B\|_F^2 \;\le\; c\,m^2 ,
+\]
+for an absolute constant $c$. Both hold for hosts whose density is bounded away from $0$
+and $1$ and whose degrees are within a constant factor of each other; on
+$G(m,\tfrac12)$ at $m = 256$ we measure $\max_u (B^2)_{uu} = 65.0$ against $m/4 = 64$.
+Neither is implied by the Ramsey hypothesis: the star $K_{1,m-1}$ has $d_c = m-1$ and
+$2e = 2(m-1)$, so $B_{cc} = -(m-1)/2$ and $(B^2)_{cc} = \Theta(m^2)$, and both lemmas below
+fail on it. Fix a near-twin threshold
 $T = \tilde\eta m/16$, in the units of $(B^2)_{uv}$, at which two rows are declared close
 enough to be counted by the level-$2$ argument; $\tilde\eta \in (0,1)$ is the constant of
 that argument, and we need $(1-\theta)\tilde\eta < 4$ below.
 
 \begin{lemma}[$L^\infty$ delocalization]\label{lem:E1}
-Assume $|B_{uw}| \le \tfrac12$. For every unit eigenvector $(\lambda, v)$ of $B$ and every
-vertex $u$, $\lambda^2 v(u)^2 \le (B^2)_{uu} \le m/4$, hence $v(u)^2 \le m/(4\lambda^2)$.
+For every unit eigenvector $(\lambda, v)$ of $B$ and every vertex $u$,
+$\lambda^2 v(u)^2 \le (B^2)_{uu} \le c\,m$, hence $v(u)^2 \le c\,m/\lambda^2$.
 \end{lemma}
 
 \begin{proof}
-$(B^2)_{uu} = \sum_i \lambda_i^2 v_i(u)^2 \ge \lambda^2 v(u)^2$, and
-$(B^2)_{uu} = \sum_w B_{uw}^2 \le m/4$.
+$(B^2)_{uu} = \sum_i \lambda_i^2 v_i(u)^2 \ge \lambda^2 v(u)^2$, and the standing
+hypothesis bounds $(B^2)_{uu} = \sum_w B_{uw}^2$.
 \end{proof}
 
 In particular an eigenvector localized on $O(1)$ coordinates is impossible for
 $\lambda \gg \sqrt m$: mass per coordinate decays with the eigenvalue.
 
 \begin{lemma}[no hypothesis is needed below $\sqrt m$]\label{lem:E2}
-Assume $|B_{uw}| \le \tfrac12$ and fix $\theta \in (0,1)$, and write
-$c = (1-\theta)\tilde\eta$. For every $r$, the number of pairs $(u,v)$ for which the
-top-$r$ part of $B$ contributes at least $(1-\theta)T$ to $(B^2)_{uv}$ is at most
+Fix $\theta \in (0,1)$ and write $c_\theta = (1-\theta)\tilde\eta$. For every $r$, the
+number of pairs $(u,v)$ for which the top-$r$ part of $B^2$, namely
+$P_{uv} = \sum_{i \le r}\lambda_i^2 v_i(u)v_i(v)$, satisfies $|P_{uv}| \ge (1-\theta)T$ is
+at most
 \[
-  \frac{256}{c^2m^2}\sum_{i \le r}\lambda_i^4 \;\le\; \frac{64\,m^{3/2}}{c^2}\,
-  \max_{i \le r}\frac{\lambda_i^2}{m^{3/2}} .
+  \frac{256}{c_\theta^2 m^2}\sum_{i \le r}\lambda_i^4
+  \;\le\;
+  \frac{256\,c}{c_\theta^2}\,\max_{i \le r}\lambda_i^2 .
 \]
 In particular if $\lambda_i \le \sqrt m/\mathrm{polylog}$ for all $i \le r$, this is
 $O(m/\mathrm{polylog})$ and is absorbed by the budget with no further assumption.
 \end{lemma}
 
 \begin{proof}
-Markov applied to $\sum_u v_i(u)^2 = 1$ for each eigenvector, summed over $i \le r$ using
-$\sum_i \lambda_i^2 = \|B\|_F^2 \le m^2/4$.
+The eigenvectors are orthonormal, so
+$\sum_{u,v} P_{uv}^2 = \sum_{i \le r}\lambda_i^4$. Chebyshev at level
+$(1-\theta)T = c_\theta m/16$ gives
+$\#\{(u,v) : |P_{uv}| \ge c_\theta m/16\} \le (16/(c_\theta m))^2\sum_{i\le r}\lambda_i^4$,
+which is the first bound; the second follows from
+$\sum_{i \le r}\lambda_i^4 \le \max_{i\le r}\lambda_i^2 \cdot \|B\|_F^2$ and the standing
+hypothesis $\|B\|_F^2 \le c\,m^2$.
 \end{proof}
 
 \begin{remark}[what this costs]\label{rem:E2cost}
@@ -1492,7 +1507,17 @@ robustly has high real rank, which is the real-field form of Problem~\ref{prob:r
 dominates our level $j=1$. Our contribution to that line is the pair
 (Lemma~\ref{lem:decomp}, Table~\ref{tab:tensor}) together with Lemma~\ref{lem:corner} and
 Corollary~\ref{cor:C0}: an obstruction, at the level where these tools stop, with a
-threshold in $C$. We are not aware of a previously published barrier for this problem.
+threshold in $C$.
+
+Two remarks on our own earlier work. The type-graph bound of Section~\ref{sec:second}
+should be read against \cite{Levy26}, where a stronger exponent $n^{1/2-\eps}$ is obtained
+on the same family under a different pair of hypotheses; the present
+Theorem~\ref{thm:types} is weaker in exponent and rests on the two enumeration lemmas
+instead, and we include it because it is what the contraction scheme of
+Section~\ref{sec:reduction} delivers on that family. That paper also contains a barrier,
+but of a different kind: it delimits the family for which its own argument applies. What we
+are not aware of is a previously published barrier for the \emph{lower-bound} routes to
+this problem in the Ramsey class.
 
 Finally, \cite{DM} determines $N_k$ and $N_{\ge k}$ and exact values for small $k$ rather
 than addressing $f(n)/\log n \to \infty$, and \cite{PT} explicitly does not claim to
@@ -1549,7 +1574,7 @@ not in the constant.
 \includegraphics[width=0.62\textwidth]{fig_bound}
 \caption{Every proved lower bound for $f(n)$, as the constant $c$ in
 $f(n) \ge c\log_2 n$. Each step is an improvement to the diagonal Ramsey base $B$ in
-$R(k,k) \le B^{k+o(k)}$, read through $F \ge \hom$: $B = 4$ (Erd\H{o}s--Szekeres),
+$R(k,k) \le B^{k+o(k)}$, read through $F \ge \hom$: $B = 4$ (Erd\H{o}s--Szekeres, 1935),
 $B = 4-2^{-7}$ \cite{CGMS}, $B = 3.8$ \cite{GNNW}. The dashed line is the ceiling of the
 entire route: Erd\H{o}s' 1947 probabilistic construction gives graphs with
 $\hom \le 2\log_2 n$, so no argument concluding a bound on $\hom$ can pass it, for any $B$.
@@ -1763,6 +1788,8 @@ different sizes}, Combinatorica 40 (2020), 283--305; arXiv:1711.02937.
 Rep.\ CS 7608, Southern Methodist University, 1976.
 \bibitem{KSW} M.~Krivelevich, B.~Sudakov, N.~Wormald, \emph{Regular induced subgraphs
 of a random graph}, Random Structures Algorithms 38 (2011), 235--250; arXiv:0808.2023.
+\bibitem{Levy26} A.~Levy, \emph{Regular induced subgraphs and a type-based upper bound},
+arXiv:2608.08169 (2026).
 \bibitem{KSSS} M.~Kwan, A.~Sah, L.~Sauermann, M.~Sawhney, \emph{Anticoncentration in
 Ramsey graphs and a proof of the Erd\H{o}s--McKay conjecture}, Forum Math. Pi 11
 (2023); arXiv:2208.02874.

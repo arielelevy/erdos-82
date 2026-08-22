@@ -1,0 +1,67 @@
+[
+ {
+  "host": "j3_m128_d19",
+  "m": 128,
+  "piso": 14.0,
+  "m23": 25.4,
+  "F": 12,
+  "d": 8,
+  "d_sobre_k": 0.667,
+  "F_sobre_piso": 0.857,
+  "en_clase": true,
+  "veredicto": "compat piso",
+  "segundos": 22.1
+ },
+ {
+  "host": "j3_m128_d9",
+  "m": 128,
+  "piso": 14.0,
+  "m23": 25.4,
+  "F": 18,
+  "d": 12,
+  "d_sobre_k": 0.667,
+  "F_sobre_piso": 1.286,
+  "en_clase": true,
+  "veredicto": "INDECISO",
+  "segundos": 30.1
+ },
+ {
+  "host": "j3_m256_d11",
+  "m": 256,
+  "piso": 16.0,
+  "m23": 40.3,
+  "F": 16,
+  "d": 8,
+  "d_sobre_k": 0.5,
+  "F_sobre_piso": 1.0,
+  "en_clase": true,
+  "veredicto": "compat piso",
+  "segundos": 29.8
+ },
+ {
+  "host": "G(128,1/2) [control]",
+  "m": 128,
+  "piso": 14.0,
+  "m23": 25.4,
+  "F": 15,
+  "d": 8,
+  "d_sobre_k": 0.533,
+  "F_sobre_piso": 1.071,
+  "en_clase": true,
+  "veredicto": "compat piso",
+  "segundos": 33.5
+ },
+ {
+  "host": "G(256,1/2) [control]",
+  "m": 256,
+  "piso": 16.0,
+  "m23": 40.3,
+  "F": 12,
+  "d": 7,
+  "d_sobre_k": 0.583,
+  "F_sobre_piso": 0.75,
+  "en_clase": true,
+  "veredicto": "compat piso",
+  "segundos": 37.1
+ }
+]

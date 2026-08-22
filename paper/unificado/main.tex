@@ -50,7 +50,7 @@ subgraph on $c\,m^{\gamma}$ vertices for some $\gamma > 0$, then
 $f(n) \ge c'\, n^{(1-1/p)\gamma}$ --- far stronger than the conjecture. We show that
 uniformly random subsets and selection rules affine in the degree cannot supply the
 contraction step, whereas a second-order mechanism does supply it with slope $2$ on
-genuinely heterogeneous graphon-type hosts --- a family containing all known extremal
+genuinely heterogeneous graphon-type hosts --- a family containing, at fixed parameters, all known extremal
 constructions; as a consequence, modulo two enumeration lemmas in a nearly-homogeneous
 window, the Erd\H{o}s--Fajtlowicz--Staton conjecture holds for all such hosts with a
 polynomial bound ($F \ge m^{2/5-o(1)}$, improving to the optimal $m^{1/2-o(1)}$ under
@@ -145,14 +145,14 @@ $G$ is regular. Our contributions are:
 \item \textbf{A second-order mechanism achieves slope 2 on genuinely heterogeneous
   type graphs (Theorem~\ref{thm:band} and Theorem~\ref{thm:types}).} On
   graphon-type hosts with genuinely heterogeneous degree function --- a family
-  containing all known extremal constructions --- the type-band step has slope $2$,
+  containing, at fixed parameters, all known extremal constructions --- the type-band step has slope $2$,
   and combining it with a second-moment count yields $F \ge m^{2/5 - o(1)}$, modulo
   two enumeration lemmas (Lemmas~\ref{lem:window} and~\ref{lem:windowlower}) whose
   homogeneous, nearly-regular case follows from the theorem of Liebenau and Wormald
   \cite{LW} combined with the bootstrapping argument of \cite[Lemma~2.2]{KSW}; a
   window analogue of \cite[Theorem~5.1]{KSW} would lift the exponent to the optimal
   $\tfrac12$. In particular, \emph{modulo those two lemmas, the conjecture holds,
-  with a polynomial bound, for every known extremal construction}.
+  with a polynomial bound, for every known extremal construction at fixed parameters}.
 \item \textbf{A balanced-selection tool (Lemma~\ref{lem:sel}).} A fixed-mass version
   of vector balancing (via Banaszczyk's theorem and the Lov\'asz--Spencer--Vesztergombi
   transference) tailored to controlling all induced degrees at once.
@@ -451,12 +451,29 @@ genuinely second-order.
 
 Let $W : [0,1]^2 \to [p_0, 1-p_0]$ be symmetric and $L$-Lipschitz, let $x_1, \dots,
 x_m$ be i.i.d.\ uniform types, and connect $i \sim j$ independently with probability
-$W(x_i, x_j)$. Write $g_W(x) = \int_0^1 W(x,y)\,dy$ for the degree function. This
-family contains all known extremal constructions for $f(n)$: the model of \cite{AKS}
-is the additive kernel $W(x,y) = \tfrac12(p(x) + p(y))$ with $p(x) = \tfrac14 +
-\tfrac{x}{2}$ (Lipschitz, values in $[\tfrac14,\tfrac34]$, $g_W$ of range
-$\tfrac14$), and the model of \cite{DM} is a logistic-profile kernel of the same
-genre.
+$W(x_i, x_j)$. Write $g_W(x) = \int_0^1 W(x,y)\,dy$ for the degree function.
+
+This family contains, \emph{at each fixed choice of its parameters}, every known extremal
+construction for $f(n)$. The model of \cite{AKS} is the \emph{multiplicative} kernel
+$W(x,y) = p(x)p(y)$ with $p(x) = \tfrac14 + \tfrac x2$: Lipschitz with $L = \tfrac38$,
+values strictly between $\tfrac1{16}$ and $\tfrac9{16}$, and $g_W = p/2$ of range
+$\tfrac14$, so $\eta = \tfrac23$. (Their types are the equispaced grid
+$p_i = \tfrac14 + \tfrac{i}{2n}$ rather than i.i.d.\ uniform, which only sharpens the
+concentration used below.) The simplified model of \cite[\S2]{DM} is the additive kernel
+$W(x,y) = \tfrac12(p(x)+p(y))$ with $p$ uniform on $[\alpha,1-\alpha]$, $\alpha = 0.191$,
+giving $L = \tfrac{1-2\alpha}{2}$ and $\eta = 1$; it already attains the order $\sqrt n$.
+Their main model \cite[\S3]{DM} is the truncated-logistic kernel
+$W_T(x,y) = \sigma(x+y)$, $\sigma(t) = e^t/(1+e^t)$, on types of density
+$\operatorname{sech}^2 x/(2\tanh T)$ on $[-T,T]$; for each fixed truncation $T$ it lies in
+the family, with $p_0 = (1+e^{2T})^{-1}$, $L = \Theta(e^{2T})$ and
+$\eta = \Theta(e^{-2T})$.
+
+\emph{The uniformity has to be stated}, since it is where our conclusions stop:
+\cite{DM} extract their optimal constant in the limit $T \to \infty$, along which
+$p_0 \to 0$, $L \to \infty$ and $\eta \to 0$ simultaneously, so no single triple
+$(p_0,L,\eta)$ covers that sequence. The bounds below hold at each fixed $T$, with
+constants depending on it, and are not uniform along the limit that realizes the constant
+of \cite{DM}.
 
 \begin{theorem}[type-band step]\label{thm:band}
 Assume in addition that $W$ is \emph{genuinely heterogeneous}: the degree function
@@ -1639,7 +1656,7 @@ conjecture requires a mechanism which, in the worst case, has never been used.
 This paper is an attempt to say what that mechanism has to be, and to measure what stands in
 its way. It must be second order: Section~\ref{sec:firstorder} makes the failure of every
 first-order selection a theorem rather than an impression. It exists, with slope $2$, on the
-class containing every extremal construction known
+class containing, at fixed parameters, every extremal construction known
 (Section~\ref{sec:second}). And in the general case the standard first move --- the free
 passage to $C$-Ramsey hosts, which is exactly what yields the only bound anyone has --- is
 what destroys it: the level-$3$ estimate the mechanism needs is false in that class

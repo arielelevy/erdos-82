@@ -1,8 +1,8 @@
 % ============================================================================
 % A two-phase contraction reduction for the problem of Erdős, Fajtlowicz and Staton
-% DRAFT v1 (2026-08-21) — tras el gate final (wf_9585b394-004): 13 graves + ~24 menores
-% dispuestos. NO ENVIAR sin: veredicto del resume del gate (referee hostil) + resumen a
-% Ariel + su decisión. Contrato: paper/PLAN_unificado_2026-08-21.md.
+% DRAFT (2026-08-22) — tras TRES gates. Contrato: PLAN_2026-08-22.md
+% NO ENVIAR sin: cierre de los hallazgos del gate 3 + resumen a
+% Ariel + su decisión.
 % ============================================================================
 \documentclass[11pt]{article}
 \usepackage[utf8]{inputenc}
@@ -52,7 +52,8 @@ uniformly random subsets and selection rules affine in the degree cannot supply 
 contraction step, whereas a second-order mechanism does supply it with slope $2$ on
 genuinely heterogeneous graphon-type hosts --- a family containing, at fixed parameters, all known extremal
 constructions; as a consequence, modulo two enumeration lemmas in a nearly-homogeneous
-window, the Erd\H{o}s--Fajtlowicz--Staton conjecture holds for all such hosts with a
+window, the Erd\H{o}s--Fajtlowicz--Staton conjecture holds with high probability for all
+such hosts with a
 polynomial bound ($F \ge m^{2/5-o(1)}$, improving to the optimal $m^{1/2-o(1)}$ under
 one further extension of the same enumeration). The two hypotheses are sufficient
 conditions, but the localization is exact in the following sense: the uniform step
@@ -72,9 +73,9 @@ $M(j,p) = \sum T_j^p$, and this object is \emph{symmetric} in $(j,p)$ --- so rai
 moment and raising the level are the same operation, and no higher-moment argument evades
 the hierarchy. At level $j = 3$, the first level open in every form, we prove an exact
 decomposition isolating the tensorial content in one term, and show that the spectral
-machinery is blind to it: on hosts certified to lie in the class, $100\%$ of the
-adversarial mass sits in that term while every level-$2$ statistic stays at its generic
-value. A measured closed form for the matricial part shows that the machinery needs the
+machinery is blind to it: on nine hosts certified to lie in the class at $m = 128, 256$,
+essentially all of the adversarial inflation ($100.0\%$ and $99.97\%$) sits in that term
+while the matricial part stays within $1\%$ of its generic value. A measured closed form for the matricial part shows that the machinery needs the
 density pinned to $\tfrac12$ within $o(1)$, and we then prove that the class does not
 supply this: for every $C > 2$ there are $C$-Ramsey graphs with $|1-2q| = 2^{1-2/C}-1$, a
 constant that \emph{grows} with $C$, on which the level-$3$ fourth moment is $\Theta(m^2)$.
@@ -85,7 +86,8 @@ conclusion of the conjecture on that host. We show moreover that no witness-base
 for this problem can avoid weakening the hypothesis, since exhibiting a family with $F$
 logarithmic would refute the conjecture outright. A second consequence of the same cap
 is that the class admits modularity up to $2^{-2/C}-\tfrac12$, which voids the
-delocalization mechanism for $C > C_0 = 4.546$ --- and by an explicit computation the two
+delocalization mechanism for all $C$ above a finite threshold $C_0 < 4.82$ --- and by an
+explicit computation the two
 statements require \emph{different} witnesses, so what unifies them is the cap and its
 monotone loosening in $C$, not a single host. The second is exhibited at finite order with
 CP-SAT certificates; the first is asymptotic, its witness being $C$-Ramsey with high
@@ -153,7 +155,8 @@ $G$ is regular. Our contributions are:
   \cite{LW} combined with the bootstrapping argument of \cite[Lemma~2.2]{KSW}; a
   window analogue of \cite[Theorem~5.1]{KSW} would lift the exponent to the optimal
   $\tfrac12$. In particular, \emph{modulo those two lemmas, the conjecture holds,
-  with a polynomial bound, for every known extremal construction at fixed parameters}.
+  with a polynomial bound and with high probability, for every known extremal construction
+  at fixed parameters}.
 \item \textbf{A balanced-selection tool (Lemma~\ref{lem:sel}).} A fixed-mass version
   of vector balancing (via Banaszczyk's theorem and the Lov\'asz--Spencer--Vesztergombi
   transference) tailored to controlling all induced degrees at once.
@@ -181,7 +184,7 @@ $G$ is regular. Our contributions are:
   $O(m^{-1/6})$; and the class already admits a constant window, one that grows with $C$
   (Lemma~\ref{lem:corner}), which \emph{refutes} the level-$3$ fourth moment in the class
   outright (Theorem~\ref{thm:m4false}) and voids the delocalization mechanism for
-  $C > C_0 = 4.546$ (Corollary~\ref{cor:C0}), the second exhibited at finite order with
+  $C > C_0 < 4.82$ (Corollary~\ref{cor:C0}), the second exhibited at finite order with
   CP-SAT certificates (Remark~\ref{rem:certC}). The two conclusions share the cap but need
   different witnesses (Remark~\ref{rem:twohosts}).
 \item \textbf{A negative map with certificates (Section~\ref{sec:negative}).} Seven routes
@@ -246,9 +249,9 @@ Rem.~\ref{prop:matricial} & matricial part$/m^5 \approx 3 + 18\mu + 6m\mu^3$ & c
 Table~\ref{tab:tensor} & the level-$2$ machinery is blind & measured, $m \le 256$\\
 Lem.~\ref{lem:corner} & the class admits $|1-2q|$, $\kappa$ up to the cap & proved\\
 Thm.~\ref{thm:m4false} & $(\mathrm{M4}\text{-}j3)$ is false in the class & proved\\
-Cor.~\ref{cor:C0} & delocalization void for $C > C_0 = 4.546$ & proved\\
-Rem.~\ref{rem:certC} & the same, at $m = 128, 256$ & certified (\textsc{unsat})\\
-Lem.~\ref{lem:E1}, \ref{lem:E2} & delocalization free below $\sqrt m$ & proved, given $(B^2)_{uu} = O(m)$\\
+Cor.~\ref{cor:C0} & delocalization void for $C > C_0(\tilde\eta) < 4.82$ & proved\\
+Rem.~\ref{rem:certC} & in-class hosts with $\kappa > \kappa^*$, $m = 128, 256$ & certified (\textsc{unsat})\\
+Lem.~\ref{lem:E1}, \ref{lem:E2} & delocalization free below $\sqrt m$ & proved, given near-regularity\\
 Sec.~\ref{sec:experiments} & retention $0.700$--$0.775$, certified & measured (upper bounds)\\
 Problems~\ref{prob:P}, \ref{prob:Q} & the uniform step; the endgame & open\\
 Problems~\ref{prob:M4}, \ref{prob:window} & level $3$ under density; the density window & open\\
@@ -692,15 +695,29 @@ quantitative constant below must be tracked in $C$. Sections~\ref{sec:obstructio
 and~\ref{sec:pinning} do exactly that, and the outcome is an obstruction.
 \end{remark}
 
-\begin{remark}[the hypothesis works against the goal]\label{rem:against}
-There is a published result that should be read alongside the free dichotomy, because it
-points the other way. Bukh and Sudakov \cite{BS} prove that every $C$-Ramsey graph contains
-an induced subgraph with $\Omega(\sqrt n)$ \emph{distinct} degrees. The hypothesis one
-obtains for free is thus \emph{provably} a hypothesis that pushes the host away from
-regularity --- which is the target. We do not know how to turn this into a formal obstruction,
-and we do not claim it is one; but it is independent evidence for the reading of
-Section~\ref{sec:pinning}, that the passage to $C$-Ramsey hosts is not the harmless
-normalization it appears to be.
+\begin{remark}[a tempting reading of the diversity results, and why it fails]\label{rem:against}
+There is a published result that invites being read alongside the free dichotomy as though
+it pointed the other way, and we record it together with the reason it does not. Bukh and
+Sudakov \cite{BS}, answering a conjecture of Erd\H{o}s, Faudree and S\'os, prove that every
+$C$-Ramsey graph contains an induced subgraph with $\Omega_C(n^{1/2})$ \emph{distinct}
+degrees; Jenssen, Keevash, Long and Yepremyan \cite{JKLY} improved this to
+$\Omega_C(n^{2/3})$, tight up to the constant. It is tempting to read this as saying that
+the hypothesis one gets for free provably pushes the host away from regularity, which is
+the target. That reading is wrong on two counts, and both are worth naming because the
+same slip is available elsewhere.
+
+First the quantifier: the theorem produces \emph{one} induced subgraph with many distinct
+degrees, while $F$ asks for \emph{one} induced subgraph that is regular. These need not be
+the same subgraph, and nothing in either statement makes them interact. Second, and
+decisively, the archetypal host realises both at the same exponent: $G(n,\tfrac12)$
+attains the tight $\Theta(n^{2/3})$ distinct degrees and has
+$F = n^{2/3+o(1)}$ \cite{KSW}. Degree diversity at that scale is therefore compatible with
+$F$ at that same scale --- so diversity cannot, by itself, be an obstruction to $F$.
+
+What survives is weaker and we state only that: the diversity results show the $C$-Ramsey
+class is not degree-homogeneous, so a proof cannot treat the passage to it as a
+normalization that has already made the host near-regular. Section~\ref{sec:pinning} makes
+that concrete in the coordinate where it bites.
 \end{remark}
 
 We next record that the three natural second-order objects on a Ramsey graph --- Fourier
@@ -759,22 +776,32 @@ of the paper depends on it.
 
 Level $j = 1$ is a degree statement, and inside the class it is dominated by the
 \emph{richness} of \cite[\S4.1]{KSSS} rather than by Tur\'an's bound. At level $j = 2$ the
-\emph{exact} case is free: exact twins form an equivalence relation and a twin class is
-homogeneous, hence of size at most $\hom(G)$. The \emph{near}-twin band of
+\emph{exact} case is free, and for both halves of the band, which is worth spelling out
+since \eqref{eq:loww} is stated for $|f_W|$. At $|W| = 2$ the value $f_W = +1$ means
+$r_i = r_j$ (twins) and $f_W = -1$ means $r_i \oplus r_j = \mathbf{1}$ (anti-twins); since
+$r_i$ has a $0$ in position $i$, twins are non-adjacent and anti-twins adjacent. Anti-twinship
+alone is not transitive --- two vertices anti-twin to a common third are twins of each other
+--- but $\{\mathbf{0},\mathbf{1}\}$ is a subgroup of $\mathbb{F}_2^m$, so
+$r_i \oplus r_j \in \{\mathbf{0},\mathbf{1}\}$ \emph{is} an equivalence relation. Each of
+its classes is the union of two twin classes, each independent, with every edge between
+them present: a complete bipartite graph, hence of size at most $2\alpha \le 2\hom(G)$. The
+factor $2$ is tight, as $K_{a,a}$ shows. The \emph{near}-twin band of
 \eqref{eq:loww}, however, is not free, and not merely for want of effort: near-equality of
 rows is \textbf{not transitive}, so the pigeonhole that settles the exact case does not
 apply. What is known at $j = 2$ is the diversity lemma of Bukh and Sudakov
 \cite[Lemma~2.2]{BS}: every $C$-Ramsey graph on $n$ vertices contains an induced subgraph
-on $8^{-K}n$ vertices, $K = \lceil c_2C\log(C+1)\rceil$, in which every vertex has at most
-$m^{\eps}$ vertices at symmetric difference below $m/K$, for any fixed $\eps > 0$ and $m$
-the order of that subgraph. Its proof uses the quantitative Erd\H{o}s--Szemer\'edi theorem
+on $m = 8^{-K}n$ vertices, $K = \lceil c_2C\log(C+1)\rceil$, that is \emph{$c$-diverse} with
+$c = 1/K$: every vertex has at most $m^{1/5}$ vertices at symmetric difference below $cm$.
+Its proof uses the quantitative Erd\H{o}s--Szemer\'edi theorem
 and an iterated block construction. Two features of it matter here, and both are
 $C$-dependencies of the kind Remark~\ref{rem:quantifier} insists on tracking: the
 ``linear'' fraction is $8^{-\Theta(C\log C)}$, which collapses in the regime
 $C \to \infty$ that the conjecture requires; and the lemma delivers the count at the single
 band value $y = K = \Theta(C\log C)$ rather than throughout the band of
-\eqref{eq:loww}. Even at that value it gives $O(m^{1+\eps})$ pairs for every fixed
-$\eps>0$, short of the $O(m\,\mathrm{polylog}\,m)$ that \eqref{eq:loww} asks for. So $j = 2$
+\eqref{eq:loww}. And the exponent $1/5$ is a fixed constant of that proof, not an
+arbitrarily small $\eps$: even at the single band value it gives $O(m^{6/5})$ pairs, short
+of the $O(m\,\mathrm{polylog}\,m)$ that \eqref{eq:loww} asks for by a genuine power of $m$,
+not by an $\eps$. So $j = 2$
 is settled in the exact form and open in the band form, and $j = 3$ is open in both. The next two sections show that $j=3$ is
 moreover \emph{refuted} under the Ramsey hypothesis alone, and that the same first-moment
 cap voids a second, independent mechanism.
@@ -953,7 +980,8 @@ $2\sqrt{2/\pi}/24 = 0.0665$ approached from below. Only the upper bound is neede
 $\sum T_3^4 \ge 0$ makes the lower bound automatic.
 
 A limitation of the table, stated here rather than left to the reader: every row sits at
-$m \le 256$. By the counting law of Section~\ref{sec:negative}(6) and the crossing computed
+$m \le 256$. By the heuristic counting law of Section~\ref{sec:negative}(7) --- verified at
+four cells, not proved --- and the crossing computed
 in Problem~\ref{prob:rank}, minimum-$\mathbb{F}_2$-rank hosts and the class are compatible
 below $m \approx 512$. So these orders establish that the level-$2$ machinery is blind on
 in-class hosts \emph{at these orders}, and cannot by themselves settle the asymptotic
@@ -1071,10 +1099,18 @@ Take $G_1 = G(m,1-h)$ from Lemma~\ref{lem:corner}, which is $C$-Ramsey whp, and 
 $\eps_0 = 2h-1 \in (0,1)$, a constant.
 
 \emph{The sum.} For $|W| = 4$ and $v \notin W$ the four signs $x_{iv}$, $i \in W$, are
-independent with mean $\eps_0$, so $\mathbb{E}[f_W] = \eps_0^4 + O(1/m)$ and, expanding the
-third moment of a sum of $m$ bounded terms,
-$\mathbb{E}\bigl[\sum_{|W|=4} f_W^3\bigr]
-= \binom{m}{4}\bigl(\eps_0^{12} + 3\eps_0^4(1-\eps_0^8)/m + O(m^{-2})\bigr) = \Theta(m^4)$.
+independent with mean $\eps_0$; for the four $v \in W$ one factor is $x_{vv} = +1$ and the
+mean is $\eps_0^3$. Hence $\mathbb{E}[f_W] = \eps_0^4 + 4\eps_0^3(1-\eps_0)/m$ exactly, and
+expanding the third moment of a sum of $m$ bounded terms,
+\[
+  \mathbb{E}\Bigl[\sum_{|W|=4} f_W^3\Bigr]
+  = \binom{m}{4}\Bigl(\eps_0^{12}
+      + \frac{12\eps_0^{11}(1-\eps_0) + 3\eps_0^{4}(1-\eps_0^{8})}{m}
+      + O(m^{-2})\Bigr) = \Theta(m^4).
+\]
+Both $1/m$ terms are present: the first from the diagonal $v \in W$ through
+$\mathbb{E}[f_W]^3$, the second from $3\,\mathbb{E}[f_W]\mathrm{Var}(f_W)$. Only the leading
+term is used below.
 For concentration, view $\sum_{|W|=4}f_W^3$ as a function of the $\binom m2$ independent
 edge indicators. Flipping one edge $\{i,v\}$ changes $x_{iv} = x_{vi}$, hence moves $f_W$
 by at most $4/m$ for each of the $2\binom{m-1}{3}$ sets $W$ containing $i$ or $v$ and
@@ -1097,7 +1133,7 @@ The three growth rates are measured on $G_1$ at $m = 256, 512, 1024$: the sum
 $\sum f_W^3/m^2$ reads $8.8$, $26.3$, $89.4$ at $C = 6$ and $35.6$, $124.4$, $463.6$ at
 $C = 8$, against the two-term prediction
 $\binom{m}{4}\bigl(\eps_0^{12} + 3\eps_0^4(1-\eps_0^8)/m\bigr)/m^2$ of $8.2$, $25.6$, $88.2$
-and $33.3$, $121.9$, $464.4$ --- agreement to $7\%$, $3\%$, $1\%$ and $6\%$, $2\%$, $0\%$.
+and $33.3$, $121.9$, $464.4$ --- agreement to $7\%$, $3\%$, $1\%$ and $7\%$, $2\%$, $0\%$.
 (The leading term alone would read $4.5$, $18.2$, $73.3$ and $26.9$, $108.9$, $438.2$: it
 takes over only for $m \gg \eps_0^{-8}$, which is $71$ at $C=6$ and $21$ at $C=8$, and the
 correction is still visible at these orders.) The matricial part reads $23$, ---, $78$ at
@@ -1107,10 +1143,12 @@ second-order route at level $3$ needs is therefore not available from the Ramsey
 by itself: it requires a density hypothesis, and the class does not supply one.
 
 We turn to the modularity half. The witness $G_2$ is the disassortative, or
-``anti-community'', extreme of the two-block family, and it is the point at which the
-two \emph{first-moment} bounds, for cliques and for independent sets, coincide to leading
-order in $m$, both at
-$C\log_2 m$. Numerically it is also where $\kappa$ is largest: an exhaustive grid
+``anti-community'', extreme of the two-block family: it sits at the edge of the density
+window, where the \emph{binding} first-moment bound --- the clique one, at
+$2\log_{1/h}m = C\log_2 m$ --- is saturated exactly. The other bound is slack there, and
+increasingly so: at $C = 4.546$ the independent-set first moment permits only
+$1.04\log_2 m$, against the clique bound's $4.55\log_2 m$, and the two agree only at
+$C = 2$, where $h = \tfrac12$. Numerically $G_2$ is also where $\kappa$ is largest: an exhaustive grid
 over the family (all densities in the admissible window on a $41^3$ grid, ten values of the
 block ratio) attains $h - \tfrac12$ and does not exceed it, with relative error $0.00\%$ at
 twelve values of $C$. We use only the achievability, so this maximality --- which is
@@ -1120,15 +1158,29 @@ numerical, not proved --- is not needed below.
 Let $\kappa^* = \sqrt{(1-\theta)\tilde\eta}/4$ be the escape threshold defined at the end
 of Section~\ref{sec:deloc}. Then for every
 \[
-  C \;>\; C_0 \;:=\; \frac{-2\ln 2}{\ln(\kappa^* + \tfrac12)}
-  \;=\; 4.546 \qquad (\tilde\eta = 0.9,\ \theta \to 0)
+  C \;>\; C_0(\tilde\eta,\theta) \;:=\; \frac{-2\ln 2}{\ln(\kappa^* + \tfrac12)}
 \]
 the class of $C$-Ramsey graphs contains hosts whose macroscopic modularity exceeds
 $\kappa^*$, so no argument whose only leverage on the macroscopic structure is the density
 pinning of the Ramsey hypothesis can apply to the whole class. Since $\kappa^*$ is fixed
 and $h(C) - \tfrac12 \nearrow \tfrac12$, no choice of $\tilde\eta$ or $\theta$ changes
-this: it moves $C_0$ only.
+this: it moves $C_0$ only, and $\kappa^* \le \tfrac14$ gives
+$C_0 < -2\ln 2/\ln\tfrac34 = 4.82$ for every admissible pair.
 \end{corollary}
+
+\begin{remark}[the value of $C_0$, and what it depends on]\label{rem:C0value}
+$\tilde\eta$ is the constant of the level-$2$ near-twin argument, which we do not reproduce
+here, so the numerical value of $C_0$ is not determined by anything in this paper. It ranges
+over
+\[
+  \tilde\eta = 0.1,\ 0.5,\ 0.9,\ 0.99
+  \quad\longmapsto\quad
+  C_0 = 2.54,\ 3.55,\ 4.55,\ 4.79 \qquad (\theta \to 0),
+\]
+with supremum $4.82$. What is determined, and is all the argument uses, is that $C_0$ is
+\emph{finite} for every admissible $\tilde\eta$ --- and the conjecture requires
+$C \to \infty$. Where we quote $4.546$ below it is for $\tilde\eta = 0.9$, $\theta \to 0$.
+\end{remark}
 
 By Remark~\ref{rem:quantifier} the conjecture needs every $C$, so
 Corollary~\ref{cor:C0} is not a loss of constants; it is a cap. And unlike the
@@ -1159,8 +1211,9 @@ $26\%$ and $44\%$ at $m=256$; at $C = 4.546$ it is $1.7\%$, within finite-size f
 
 What these rows do \emph{not} do is locate $C_0$, and the reason is instructive. The
 measured $\hom$, computed exactly by CP-SAT (all \textsc{optimal}), sits at
-$2.00$--$3.38$ times $\log_2 m$, i.e.\ the hosts are in the class with a slack of
-$2.0$--$3.0$ against the cap they were built for. That is the second-order term
+$2.00$--$3.38$ times $\log_2 m$, i.e.\ the hosts are in the class with room to spare: the
+measured $\hom$ falls short of the cap it was built for by a \emph{factor} of $2.02$ to
+$2.95$ across the six rows. That is the second-order term
 $-2\log_b\log_b m$ of the first-moment threshold, which is large at these orders. So each
 row exhibits an in-class host with $\kappa > \kappa^*$ --- which is what
 Corollary~\ref{cor:C0} needs --- but read as finite-order evidence for the \emph{value} of
@@ -1185,7 +1238,7 @@ those two numbers, carries information. All statements of this paper use
 achievability only --- the cap of Corollary~\ref{cor:C0} asks us to \emph{exhibit} a host,
 not to forbid one --- so the restriction direction is not on our critical path. It does
 leave a gap in the opposite direction, recorded as
-Problem~\ref{prob:window}: for $2 < C < 4.55$ the mechanism is neither proved void nor
+Problem~\ref{prob:window}: for $2 < C < C_0$ the mechanism is neither proved void nor
 proved applicable.
 \end{remark}
 
@@ -1196,10 +1249,10 @@ proved applicable.
 $C$. Solid: the density $|1-2q| = 2^{1-2/C}-1$ the class \emph{attains}
 (Lemma~\ref{lem:corner}(a)); dashed: the modularity $\kappa = 2^{-2/C}-\tfrac12$ it attains
 (Lemma~\ref{lem:corner}(b)). These are lower bounds on what the class admits; the matching
-restriction is open and probably false (Remark~\ref{rem:direction},
-Problem~\ref{prob:window}). Both are constants, and both increase. The second-moment chain
+restriction is open, and the best available bound falls short of it by a factor
+$\log(1/q)$ (Remark~\ref{rem:direction}, Problem~\ref{prob:window}). Both are constants, and both increase. The second-moment chain
 of Section~\ref{sec:obstruction} needs the first to tend to $0$; the delocalization argument
-needs the second to stay below $\kappa^\ast$, which fails from $C_0 = 4.546$ on. By
+needs the second to stay below $\kappa^\ast$, which fails from $C_0$ on. By
 Remark~\ref{rem:quantifier} the conjecture lives at $C \to \infty$, the right-hand edge of
 this picture, where the hypothesis constrains neither.}
 \label{fig:cap}
@@ -1219,7 +1272,7 @@ The first-moment cap $h(C) = 2^{-2/C}$ pins neither: by Lemma~\ref{lem:corner} t
 admits $|1-2q|$ up to $2^{1-2/C}-1$ and $\kappa$ up to $2^{-2/C}-\tfrac12$, both
 \emph{constants}, and both increasing in $C$. Setting either against its requirement gives
 the same verdict --- the second-moment chain is not merely obstructed but refuted
-(Theorem~\ref{thm:m4false}), and the delocalization chain is void for $C > C_0 = 4.546$
+(Theorem~\ref{thm:m4false}), and the delocalization chain is void for $C > C_0 < 4.82$
 (Corollary~\ref{cor:C0}) --- and by Remark~\ref{rem:quantifier} the conjecture lives in the
 regime $C \to \infty$, where the cap says nothing at all.
 
@@ -1262,20 +1315,48 @@ Problem~\ref{prob:fdens}.
 \section{Delocalization: what is free, and what is not}\label{sec:deloc}
 
 For completeness we record where the top of the spectrum can be handled without any
-hypothesis on the host beyond near-regularity, which delimits the region in which
-Corollary~\ref{cor:C0} bites. Throughout this section we assume the two bounds the proofs
-actually consume,
+hypothesis on the host beyond what the class already supplies, which delimits the region in
+which Corollary~\ref{cor:C0} bites. The two bounds the proofs consume are
 \[
   (B^2)_{uu} \;=\; \sum_w B_{uw}^2 \;\le\; c\,m \quad\text{for every } u,
   \qquad
   \|B\|_F^2 \;\le\; c\,m^2 ,
 \]
-for an absolute constant $c$. Both hold for hosts whose density is bounded away from $0$
-and $1$ and whose degrees are within a constant factor of each other; on
-$G(m,\tfrac12)$ at $m = 256$ we measure $\max_u (B^2)_{uu} = 65.0$ against $m/4 = 64$.
-Neither is implied by the Ramsey hypothesis: the star $K_{1,m-1}$ has $d_c = m-1$ and
-$2e = 2(m-1)$, so $B_{cc} = -(m-1)/2$ and $(B^2)_{cc} = \Theta(m^2)$, and both lemmas below
-fail on it. Fix a near-twin threshold
+and, in contrast to the rest of this paper, here the Ramsey hypothesis pays for them.
+
+\begin{lemma}[the standing bounds are free in class]\label{lem:E0}
+Let $G$ have $m$ vertices, global density $q$ and $2e = qm(m-1)$ edge-endpoints. Then for
+every $u$,
+\[
+  (B^2)_{uu} \;\le\; 2d_u + \frac{2d_u^2\Delta}{2e} \;\le\; 2m + \frac{2m}{q},
+  \qquad
+  \|B\|_F^2 \;\le\; 2m^2 + \frac{2m^2}{q}.
+\]
+If moreover $\hom(G) \le C\log_2 m$, then $\min(q,1-q) = \Omega(1/(C\log C))$ by the
+quantitative Erd\H{o}s--Szemer\'edi theorem \cite{ESz,Liu}, so both bounds hold with
+$c = O(C\log C)$.
+\end{lemma}
+
+\begin{proof}
+Since $B_{uw} = A_{uw} - d_ud_w/2e$, we have
+\[
+  (B^2)_{uu} \;\le\; 2\sum_w A_{uw}^2 + 2(d_u/2e)^2\sum_w d_w^2
+  \;=\; 2d_u + 2(d_u/2e)^2\sum_w d_w^2 ,
+\]
+and $\sum_w d_w^2 \le \Delta\sum_w d_w = \Delta\cdot 2e$, giving the first display with
+$d_u,\Delta \le m$. Summing over $u$ gives the second. For the last clause: if
+$q \ge \tfrac12$ the bound is already $O(m)$; otherwise
+$\hom \ge c\log m/(q\log(1/q))$ forces $q\log_2(1/q) \ge c/C$, i.e.\
+$q = \Omega(1/(C\log C))$.
+\end{proof}
+
+So this section is unconditional inside the class; only the dependence of $c$ on $C$ is
+inherited, and Remark~\ref{rem:quantifier} already requires tracking it. The bound is not
+merely sufficient but the right shape: on $G(m,\tfrac12)$ at $m = 96$ we measure
+$\max_u (B^2)_{uu} = 25.0 = 0.26m$, while the star $K_{1,m-1}$ --- which has $q = 2/m$ and
+therefore is \emph{not} in the class, its independence number being $m-1$ --- realises the
+bound at $\Theta(m^2)$. It is the density, and nothing else, that separates the two.
+Fix a near-twin threshold
 $T = \tilde\eta m/16$, in the units of $(B^2)_{uv}$, at which two rows are declared close
 enough to be counted by the level-$2$ argument; $\tilde\eta \in (0,1)$ is the constant of
 that argument, and we need $(1-\theta)\tilde\eta < 4$ below.
@@ -1321,7 +1402,7 @@ hypothesis $\|B\|_F^2 \le c\,m^2$.
 An earlier form of Lemma~\ref{lem:E2} was stated with the free threshold $m^{3/4}$; that
 version applied a pigeonhole over $i \le r$ and so carried a hidden factor $r^3$, which is
 $O(m\,\mathrm{polylog})$ only for $r = O(\mathrm{polylog})$ and vacuous for the whole
-sub-$m^{3/4}$ spectrum. The Markov form above is valid for every $r$, and the honest free
+sub-$m^{3/4}$ spectrum. The Markov form above is valid for every $r$, and the true free
 threshold it gives is $\sqrt m$, not $m^{3/4}$. Consequently the eigenvalues that still
 require a hypothesis are those above $\sqrt m$, of which Frobenius allows up to $m/4$
 rather than $\sqrt m/4$: the section no longer confines the hypothesis to $O(\sqrt m)$
@@ -1360,7 +1441,7 @@ information.
   twin-free graph without isolated vertices of rank $2r$ is an induced subgraph of the
   symplectic graph $\mathrm{Sp}(2r)$ \cite[Thm.~8.10.1]{GR}, from which the minimum
   $\mathbb{F}_2$-rank of a twin-free graph of order $2^n$ is $n$ for $n$ even and $n+1$
-  for $n$ odd, both tight \cite{F2rank}. We exhibit a $C$-Ramsey host of order $128$ with
+  for $n$ odd, both tight \cite{F2rank}. We exhibit a $2.5$-Ramsey host of order $128$ with
   $\mathbb{F}_2$-rank $8$ and all $128$ rows distinct, so the pigeonhole yields
   $\alpha \ge 1$: vacuous.
 \item \textbf{The uniform modular ladder cannot beat the pigeonhole.} For $q \ge 2$ let
@@ -1374,12 +1455,24 @@ information.
   \[
     f(n) \;=\; \Omega\bigl(n^{1/(1+x)}\bigr).
   \]
-  Calibrating against $f(n) = O(\sqrt n)$ forces $1/(1+x) \le \tfrac12$, i.e.\ $x \ge 1$:
-  \emph{the hypothesis is unsatisfiable for any $C < 2$}, and $C = 2$ is exactly the trivial
-  pigeonhole. A second, independent derivation gives the same threshold: in $K_n$ a class of
-  a partition into subgraphs with degrees divisible by $q$ has size $\equiv 1 \bmod q$, so
-  $n \equiv c \bmod q$ and the number of classes satisfies $c(q) \ge q$, which is
-  $C \ge 2$ again. \emph{(Proved; the route survives only in a non-uniform form.)}
+  Calibrating against $f(n) = O(\sqrt n)$ forces $1/(1+x) \le \tfrac12$, i.e.\ $x \ge 1$, so
+  no $C < 2$ is admissible. In fact the hypothesis fails earlier and by a finite witness: the
+  graph on $12$ vertices with adjacency lists
+  \[
+  \begin{array}{llll}
+    0{:}\ 2,7,11 & 1{:}\ 2,5,9 & 2{:}\ 0,1,3,4,5,6,7,9,10 & 3{:}\ 2,6,11\\
+    4{:}\ 2,7,8,9,10 & 5{:}\ 1,2,6,7,9,10,11 & 6{:}\ 2,3,5,9,11 & 7{:}\ 0,2,4,5,8,9,11\\
+    8{:}\ 4,7,10 & 9{:}\ 1,2,4,5,6,7,11 & 10{:}\ 2,4,5,8,11 & 11{:}\ 0,3,5,6,7,9,10
+  \end{array}
+  \]
+  has all degrees odd, so $M_2 = 12$, while an exhaustive search over all $2^{12}-1$ subsets
+  gives $M_4 = 4$ (witness $\{0,1,3,4\}$): the ratio is $3$. So the uniform hypothesis is
+  false for every $C < 3$, with no appeal to the upper bound.
+  We note also what the ladder does \emph{not} have: there is no trivial pigeonhole at
+  $C = 2$. Passing from $U$ to the more popular of its two residue classes mod $2q$ changes
+  the induced degrees --- the edges into $U \setminus U'$ are subtracted --- so the naive
+  argument does not exist at any $C$. \emph{(Proved by witness; the route survives only in a
+  non-uniform form.)}
 
 \item \textbf{The counting form of \eqref{eq:loww} fails for $j \ge 4$ on the measured
   hosts.} On the level-$3$ adversaries the three thresholds
@@ -1428,9 +1521,9 @@ check. Code and JSON artifacts accompany this paper as ancillary files.
 %         como medido y sin explicación.
 % [VM-4]  gamma en spread <= 1 a m >~ 100 certificado: separaría 1/2 de 2/3
 %         (Problema prob:Q y la Sección de gamma agnóstico).
-% [VM-5]  el adversario que MINIMICE rank_F2(A) con hom certificado a m = 512, 1024.
-%         Decide prob:rank. Predicción falsable: un grafo en clase no debería
-%         alcanzar rank_F2 = 10 a m = 1024.
+% [VM-5]  ⚠ RECLASIFICADO 22/08: NO es «correr cuando vuelva la VM». Certificar hom
+%         explota entre m=256 (5 s) y m=512 (>1800 s), y el cruce esta en m~512
+%         ⟹ hace falta un INSTRUMENTO nuevo. documentos/RANKR_no_es_computable.
 % ===========================================================================
 
 \subsection{The one-halving retention constant}
@@ -1646,22 +1739,22 @@ paper is what makes that a well-posed target rather than a slogan.
 Before drawing the conclusion, we record the measurement that produced it, because the
 argument below would otherwise be an opinion. In work not presented here we pursued the
 Ramsey route directly, refining the passage from $\hom$ to a bound on $f$ rather than
-waiting for a better $R(k,k)$. That line yields
-\[
-  f(n) \;\ge\; 0.5224\log_2 n ,
-\]
-against the $0.5192$ that follows from $B = 3.8$ \cite{GNNW} --- \emph{conditional}, on a
-statement asserting that a certain Fourier-analytic quantity attached to the construction
-stays below an explicit threshold, which we verified numerically at small orders and, in a
-model computation, over a further range, but did not prove. We do not include the proof or
-the statement, because the point is not the theorem: it is the size of the excess. It is
+waiting for a better $R(k,k)$. That line yields a bound of the form $f(n) \ge c\log_2 n$
+with $c = 0.5224$, against the $c = 0.5192$ that follows from $B = 3.8$ \cite{GNNW} --- but
+only \emph{conditionally}, on a statement asserting that a certain Fourier-analytic
+quantity attached to the construction stays below an explicit threshold, which we verified
+numerically at small orders and, in a model computation, over a further range, but did not
+prove. We state it as a number and not as a theorem, and do not display it, precisely
+because it is not one: neither the conditional statement nor its proof is included here,
+and nothing elsewhere in this paper depends on it. We report it because the point is not
+the theorem but the size of the excess. It is
 $\Delta = 0.0032$, and the bound stops contributing altogether once the Ramsey base
 improves to $B \le 2^{1/0.5224} = 3.769$ --- an improvement of $0.81\%$, where the most
 recent step in that sequence \cite{CGMS,GNNW} was $4.8\%$, six times larger. A year of work
 on the mechanism is worth less than one sixth of one increment on $R(k,k)$, and is erased
 by the next one.
 
-That is the honest yield of the route, and it is what convinced us that the difficulty is
+That is the yield of the route, and it is what convinced us that the difficulty is
 not in the constant.
 
 \begin{figure}[t]
@@ -1740,7 +1833,7 @@ in-class hosts with $q$ as low as $1 - 2^{-2/C} = \Theta(1/C)$, and the quantita
 Erd\H{o}s--Szemer\'edi theorem \cite{ESz,Liu} forbids only $q = o(1/(C\log C))$; the ratio
 between the two grows like $\log(1/q)$, so closing the gap amounts to removing that factor
 from Erd\H{o}s--Szemer\'edi. The consequence for the delocalization mechanism is that
-Corollary~\ref{cor:C0} makes it void for $C \ge 4.55$, while establishing that it
+Corollary~\ref{cor:C0} makes it void for $C > C_0$, while establishing that it
 \emph{applies} for any given $C$ would need the restriction direction, which the present
 tools supply only for $C \lesssim 2c$ with $c$ the Erd\H{o}s--Szemer\'edi constant: the
 interval between is undecided. A further gap, which we do not know how to close: the
@@ -1769,8 +1862,8 @@ conjecture\\
 the one we would pursue}; see below\\
 Regularized Motzkin--Straus & none & untouched; the instrument needs rebuilding\\
 Delocalization of the top eigenvectors & modularity pinning & \textbf{capped}, at
-$C_0 = 4.546$ (Corollary~\ref{cor:C0})\\
-Second moment at level $3$ & density pinning & \textbf{refuted} (Theorem~\ref{thm:m4false})\\
+$C_0 < 4.82$ (Corollary~\ref{cor:C0})\\
+Second moment at level $3$ & density pinning & \textbf{refuted} as a consequence of the Ramsey hypothesis alone (Theorem~\ref{thm:m4false})\\
 Existence of $C$-Ramsey hosts of density $o(1)$ in $m$ & \emph{is} a density question &
 unchanged for fixed $C$, where Erd\H{o}s--Szemer\'edi forbids $o(1)$; what
 Lemma~\ref{lem:corner} adds is that the constant floor is $\Theta(1/C)$, so it degenerates
@@ -1788,10 +1881,17 @@ computation, and the instrument is calibrated\\
 The line we would take is the second. It asks for structure from absence --- \emph{if $G$
 has no regular induced set of size $y$, then $G$ is forced into a configuration with large
 $\hom$} --- rather than for a count, so it does not consume the density that
-Section~\ref{sec:pinning} shows the class does not supply. It has a precedent in this
-problem: the mod-$2$ shadow of the regularity condition was settled exactly this way, by
-showing that degeneracy at level $y$ forces $\hom \ge \lceil m/2\rceil$; what is open is the
-passage from the shadow to integer regularity. And unlike the first line it yields partial
+Section~\ref{sec:pinning} shows the class does not supply. We claim no precedent for it
+\emph{inside} this problem, and it is worth saying why, since the mod-$2$ relaxation looks
+like one and is not. That relaxation is indeed settled: by Gallai's theorem \cite{Gallai}
+every graph splits into two parts each inducing all-even degrees, so the largest vertex set
+whose induced degrees are all congruent mod $2$ has size at least $\lceil m/2\rceil$. But
+it is settled by linear algebra over $\mathbb{F}_2$, not by structure from absence, and the
+proof does not survive the passage to $\mathbb{Z}/q$ for $q \ge 3$, which is not a field;
+item 6 of Section~\ref{sec:negative} records that the uniform ladder built on it is in fact
+unsatisfiable. So the mod-$2$ case is evidence that the target is reachable in a
+degenerate characteristic, and nothing more. Unlike the first line, though, the stability
+route yields partial
 theorems on its own --- a bound of the form ``graphs with no regular structure at level
 $j=3$ have $\hom \ge \cdots$'' is a result whether or not the conjecture follows. Its first
 genuinely open case is the one this paper has been about, and
@@ -1818,11 +1918,15 @@ the kernels of Section~\ref{sec:second}: the multiplicative kernel of \cite{AKS}
 a factor $\log^{3/4} n$, has $q = \tfrac14$; whereas the additive and truncated-logistic
 kernels of \cite{DM}, which attain the order $\sqrt n$, both have $q = \tfrac12$
 \emph{exactly}, and satisfy $W(x,y) + W(1-x,1-y) = 1$ --- a multiplicative kernel cannot.
-We stress that $q = \tfrac12$ is not near-regularity: the degree functions of all three have
-range $0.25$ to $0.87$, so these hosts are genuinely heterogeneous with global density at
-$\tfrac12$, which is what the question asks for. Two constructions are of course two
+We stress that $q = \tfrac12$ is not near-regularity: the degree functions have ranges
+between $0.25$ and $0.87$ across these kernels, so the two $q = \tfrac12$ hosts are genuinely
+heterogeneous while their global density sits at $\tfrac12$, which is what the question asks
+for. Two constructions are of course two
 constructions, and the improvement of \cite{DM} over \cite{AKS} may be due to the shape of
-the kernel rather than to the density; the two move together here.
+the kernel rather than to the density; the two move together here. And both sit at
+$q = 	frac12$ \emph{exactly}, so this evidence bears on the qualitative statement
+$|1-2q| = o(1)$ and says nothing about the rate --- and it is the rate that decides the
+scope below.
 
 The question decides the scope of our own results. A rate $|1-2q| = O(m^{-1/4})$ would put
 the witness of Theorem~\ref{thm:m4false} outside the true hypothesis and revive
@@ -1836,21 +1940,27 @@ hypothesis describes is not represented in any data we know of.
 
 \begin{problem}[the rank of a Ramsey graph]\label{prob:rank}
 Does the hypothesis $\hom \le C\log_2 m$ force
-$\mathrm{rank}_{\mathbb{F}_2}(A) - \log_2 m \to \infty$? By the counting law of
-Section~\ref{sec:negative}(6) the answer decides \eqref{eq:loww} at $j = 3$ in opposite
+$\mathrm{rank}_{\mathbb{F}_2}(A) - \log_2 m \to \infty$? By the heuristic counting law of
+Section~\ref{sec:negative}(7), which is verified at four cells and not proved, the answer would decide \eqref{eq:loww} at $j = 3$ in opposite
 directions: rank $\log_2 m + O(1)$ makes the count $\Theta(m^2)$ and refutes it, while
 $2\log_2 m - O(1)$ makes it $\Theta(m)$ and sustains it (the dichotomy must respect the
 parity of the rank; an intermediate rate such as $1.5\log_2 m$ is not covered by either
 branch and would answer the question affirmatively). By \cite[Thm.~8.10.1]{GR} every
 twin-free graph of $\mathbb{F}_2$-rank $2r$ is an induced subgraph of the symplectic graph
-$\mathrm{Sp}(2r)$; the symplectic graph on $m$ vertices itself has
-$\alpha = \sqrt{m+1} - 1$, so it lies in the class precisely while
-$\sqrt{m+1}-1 \le C\log_2 m$. At $C = 2.5$, the value at which our
-certificates are computed ($\hom = 8$ at $m = 64$ and $16$ at $m = 256$, both optimal),
-that crossing is at $m \approx 512$, and no host of order at most $256$ can separate the
-two behaviours; for larger $C$ the crossing moves out as the solution of
-$\sqrt m = C\log_2 m$, e.g.\ to $m \approx 2^{14}$ at $C = 10$, so the computation that
-would settle the question moves with $C$ as well. We note that one construction at the
+$\mathrm{Sp}(2r)$; that graph has $m = 4^r - 1$ vertices and
+$\alpha = 2^r - 1 = \sqrt{m+1} - 1$, so it lies in the class precisely while
+$\sqrt{m+1}-1 \le C\log_2 m$. At $C = 2.5$ the crossing is at $m \approx 570$. Since the
+family is only defined at $m = 4^r-1$, the two orders that bracket it are $m = 255$, where
+$\alpha = 15$ against a cap of $19.99$ and the graph is in the class, and $m = 1023$, where
+$\alpha = 31$ against a cap of $25.0$ and it is not: no host of order at most $255$ can
+separate the two behaviours, and the first order that could is $1023$. For larger $C$ the
+crossing moves out as the solution of $\sqrt m = C\log_2 m$, e.g.\ to $m \approx 2\cdot10^4$
+at $C = 10$, so the computation that would settle the question moves with $C$ as well.
+Certifying $\hom$ is itself the obstruction here: the decision instance is solved in seconds
+at $m = 256$ and does not close in half an
+hour at $m = 512$, so settling this by search would need a different certificate for $\hom$
+--- spectral, Lov'asz theta, or a family with $\alpha$ in closed form. We note that one
+construction at the
 minimum rank does not classify the extremal behaviour: the symplectic graph pays $\sqrt m$,
 and whether every minimum-rank construction must is itself open.
 
@@ -1873,8 +1983,6 @@ $n$-dimensional convex bodies}, Random Structures Algorithms 12 (1998), 351--360
 problem \#82 (accessed August 2026).
 \bibitem{CGMS} M.~Campos, S.~Griffiths, R.~Morris, J.~Sahasrabudhe, \emph{An
 exponential improvement for diagonal Ramsey}, arXiv:2303.09521 (2023).
-\bibitem{CKR} Y.~Caro, I.~Krasikov, Y.~Roditty, \emph{On induced subgraphs of trees with
-restricted degrees}, Discrete Math. 125 (1994), 101--106.
 \bibitem{Gallai} T.~Gallai, see e.g.\ L.~Lov\'asz, \emph{Combinatorial Problems and
 Exercises}, North-Holland, 1979, Problem 5.17.
 \bibitem{DM} P.~W.~Dyson, B.~D.~McKay, \emph{Ramsey numbers for regular induced
@@ -1901,6 +2009,8 @@ bound on Ramsey numbers}, arXiv:2407.19026 (2024).
 Mathematics 207, Springer, 2001.
 \bibitem{HJ} R.~A.~Horn, C.~R.~Johnson, \emph{Topics in Matrix Analysis}, Cambridge
 University Press, 1991 (\S5.5).
+\bibitem{JKLY} M.~Jenssen, P.~Keevash, E.~Long, L.~Yepremyan, \emph{Distinct degrees in
+induced subgraphs}, Proc. Amer. Math. Soc. 148 (2020), 3835--3846; arXiv:1910.01361.
 \bibitem{KL} A.~Kotlov, L.~Lov\'asz, \emph{The rank and size of graphs}, J. Graph
 Theory 23 (1996), 185--189.
 \bibitem{KSa} M.~Kwan, L.~Sauermann, \emph{An algebraic inverse theorem for the

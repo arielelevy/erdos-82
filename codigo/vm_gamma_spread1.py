@@ -85,41 +85,43 @@ def spread1_graph(m, d, seed, sweeps=40):
     return A
 
 
-def _modelo(A, k, dd):
+def _modelo(A, k):
+    """UN modelo: d es VARIABLE. Antes se resolvia un modelo por cada d en 0..d+1,
+    o sea hasta 39 solves de 45 s para decidir un solo k -- y por eso el ascenso se
+    frenaba por PRESUPUESTO y no por F (la cota inferior salio NO MONOTONA en m:
+    19, 19, 18 a m = 48, 64, 80, que F de un spread-1 tipico no puede hacer)."""
     from ortools.sat.python import cp_model
     m = A.shape[0]
     mod = cp_model.CpModel()
     x = [mod.NewBoolVar(f"x{i}") for i in range(m)]
+    D = mod.NewIntVar(0, k - 1, "D")
     mod.Add(sum(x) == k)
     for i in range(m):
         vec = [x[j] for j in range(m) if j != i and A[i, j]]
-        if vec:
-            mod.Add(sum(vec) == dd).OnlyEnforceIf(x[i])
-        elif dd != 0:
-            mod.Add(x[i] == 0)
-    return mod, x
+        gi = mod.NewIntVar(0, len(vec), f"g{i}")
+        mod.Add(gi == sum(vec)) if vec else mod.Add(gi == 0)
+        mod.Add(gi == D).OnlyEnforceIf(x[i])
+    return mod, x, D
 
 
 def hay_testigo(A, k, dmax, limite, workers):
-    """¿existe inducido regular de tamano k?  Devuelve (True/False/None, d).
-    None = timeout en algun d (no se puede concluir que NO exista)."""
+    """existe inducido regular de tamano k?  (True/False/None, d).
+    None = timeout: NUNCA se lee como «no existe» (V-2)."""
     from ortools.sat.python import cp_model
     m = A.shape[0]
-    incierto = False
-    for dd in range(0, min(k - 1, dmax) + 1):
-        mod, x = _modelo(A, k, dd)
-        s = cp_model.CpSolver()
-        s.parameters.max_time_in_seconds = limite
-        s.parameters.num_search_workers = workers
-        est = s.Solve(mod)
-        if est in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-            U = [i for i in range(m) if s.Value(x[i])]
-            ds = [sum(1 for u in U if u != v and A[v, u]) for v in U]
-            assert len(set(ds)) == 1 and len(U) == k, "testigo INVALIDO"
-            return True, dd
-        if est == cp_model.UNKNOWN:
-            incierto = True
-    return (None if incierto else False), None
+    mod, x, D = _modelo(A, k)
+    s = cp_model.CpSolver()
+    s.parameters.max_time_in_seconds = limite
+    s.parameters.num_search_workers = workers
+    est = s.Solve(mod)
+    if est in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        U = [i for i in range(m) if s.Value(x[i])]
+        ds = [sum(1 for u in U if u != v and A[v, u]) for v in U]
+        assert len(set(ds)) == 1 and len(U) == k, "testigo INVALIDO"
+        return True, ds[0]
+    if est == cp_model.INFEASIBLE:
+        return False, None
+    return None, None
 
 
 def celda(arg):
@@ -159,12 +161,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ns", default="24,32,48,64,80,100,120")
     ap.add_argument("--muestras", type=int, default=4)
-    ap.add_argument("--limite", type=float, default=45.0)
+    ap.add_argument("--limite", type=float, default=300.0)
     ap.add_argument("--procesos", type=int, default=10)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--techo", type=int, default=10**9)
     ap.add_argument("--seed", type=int, default=82)
-    ap.add_argument("--out", default="gamma_spread1_vm.json")
+    ap.add_argument("--out", default="gamma_spread1_vm2.json")
     a = ap.parse_args()
 
     tareas = []

@@ -138,6 +138,12 @@ libre del cap y con precedente acá (Lemas 9/10). ⚠ Y el barrido de R2–R6 de
 - **Dirección del solver**: un timeout DESCARTA el movimiento; nunca se lee como valor
   chico. Para maximizar `F` un testigo alcanza; para minimizar hace falta infactibilidad
   certificada.
+- ⚠⚠ **Si una cota INFERIOR certificada no es MONÓTONA en el tamaño, la explicación por
+  defecto es el PRESUPUESTO, no el objeto.** La corrida `gamma` v1 dio `19, 19, 18` a
+  `m = 48, 64, 80` porque `hay_testigo` resolvía un modelo por cada `d` (hasta 39 solves ×
+  45 s **para un solo `k`**). Con `d` como **variable del modelo** (`D = IntVar`,
+  `deg_i == D` bajo `OnlyEnforceIf`) es UN solve por `k`: cierra `F` exacto a `m = 32`
+  donde la v1 no cerró ni un intervalo. `documentos/GATE3_cerrado_2026-08-22.md` §3.
 - ⚠ **Antes de leer un barrido, verificar que no esté saturado por el techo del host**, y
   que el objeto medido sea el objeto del enunciado (falló cuatro veces).
 - ⚠ **Trampa del `m` chico: SIETE veces.** Antes de concluir de una curva plana, derivar
@@ -233,9 +239,32 @@ libre del cap y con precedente acá (Lemas 9/10). ⚠ Y el barrido de R2–R6 de
   en `m ≥ 12` (usar moneda por par) · `refute_half` corta en la primera instancia que
   refuta, así que su índice **no** es el 0 (comparar índice por índice).
 
+## Gate 3: CERRADO (22/08) — `documentos/GATE3_cerrado_2026-08-22.md`
+
+2 bloqueantes + 7 graves + 8 menores. El paper compila 0/0 (33 pp) y el **PDF renderizado**
+está verificado. **Tres arreglos son resultado nuevo, no corrección de texto:**
+- **§8 dejó de ser condicional**: las dos cotas (`(B²)_uu ≤ cm`, `‖B‖_F² ≤ cm²`) **se siguen
+  de Ramsey** vía `q = Ω(1/(C log C))` de Erdős–Szemerédi (Lema `lem:E0`, dos líneas). El
+  estrella `K_{1,m-1}` no las refutaba: **está fuera de clase** y la misma cota lo explica.
+- **la banda de `(LOW-W)` es `|f_W|`**, o sea incluye **anti-gemelos**, que el argumento
+  viejo no cubría. `r_i ⊕ r_j ∈ {0,1}` sí es equivalencia ⟹ clase = bipartito completo
+  ⟹ `≤ 2α`. Gratis igual, factor 2 **ajustado** (`K_{a,a}`).
+- **Bukh–Sudakov Lemma 2.2**: el exponente es **`1/5` FIJO** (leído del PDF), no `m^ε` como
+  yo había escrito ⟹ el conteo es `O(m^{6/5})` y la banda a `j=2` está abierta **por una
+  potencia de `m`, no por un `ε`** — más fuerte que lo que decía el paper.
+
+⚠ Correcciones que tocan números citados: `C_0` es `C_0(η̃,θ)` y lo limpio es **`C_0 < 4,82`**
+(el `4,546` es sólo `η̃ = 0,9`) · el cruce simpléctico es **`m ≈ 570`**, no 512, y `Sp(2r)`
+sólo existe a `m = 4^r − 1` (255 DENTRO, 1023 FUERA) · la ley de conteo es el **item (7)** de
+§9 y es **heurística** · el precedente «sombra mod 2 / two-graphs de Seidel» **no existe**:
+lo real es Gallai, y por álgebra lineal sobre `F₂`, que no sobrevive a `Z/q` con `q ≥ 3`.
+
 ## Qué correr cuando vuelva la VM (22/08)
 
 ```
+0. ⏳ CORRIENDO en erdos2: gamma en spread 1, v2 (d como variable). m = 24..160, 4 muestras,
+   600 s/decisión, 20x4 = 80 cores. ⚠ La v1 era ARTEFACTO DE PRESUPUESTO (ver la regla
+   nueva arriba); quedó archivada en ~/gamma_v1_ARTEFACTO.json y NO se lee.
 1. hom certificados por CP-SAT de los hosts que el paper unificado cita
    (2com/4com/mult2 a m >= 1024). ⚠⚠ CORREGIDO 22/08: «los j3/advb/B_adv ya están
    certificados» era FALSO para j3/advb — no estaban en ningún archivo. Certificados

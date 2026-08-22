@@ -23,7 +23,7 @@ plt.rcParams.update({
     "ytick.direction": "in",
 })
 
-KAPPA = 0.2372
+KAPPA = math.sqrt(0.9) / 4          # = 0,2371708...  (no hardcodear el redondeo)
 C0 = -2 * math.log(2) / math.log(KAPPA + 0.5)
 
 # ------------------------------------------------------------------ fig_cap

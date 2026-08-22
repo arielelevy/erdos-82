@@ -105,8 +105,9 @@ Staton (see \cite{Erdos,Bloom,KSW}) asked around 1980 whether
 \]
 Since cliques and independent sets are regular, Ramsey's theorem gives
 $f(n) \ge (\tfrac12 - o(1))\log_2 n$; this bound has been improved only in the constant
-factor (to $(\tfrac12+\eps)\log_2 n$, by the breakthrough of Campos, Griffiths, Morris
-and Sahasrabudhe \cite{CGMS} on diagonal Ramsey numbers), and no bound of order
+factor: the breakthrough of Campos, Griffiths, Morris and Sahasrabudhe \cite{CGMS} on
+diagonal Ramsey numbers gives $(\tfrac12+\eps)\log_2 n$, and the subsequent optimization of
+\cite{GNNW} brings the constant to $0.519$. No bound of order
 $\omega(\log n)$ is known. In the other direction, Bollob\'as (unpublished, see
 \cite{AKS}) showed $f(n) \le n^{1/2+\eps}$, Alon, Krivelevich and Sudakov \cite{AKS}
 improved this to $O(n^{1/2}\log^{3/4} n)$, and a recent refinement gives $C\sqrt{n}$
@@ -241,7 +242,7 @@ Thm.~\ref{thm:types} & $F \ge m^{2/5-o(1)}$ on heterogeneous types & conditional
 Lem.~\ref{lem:free}, Rem.~\ref{rem:quantifier} & the free dichotomy; its quantifier & proved\\
 Lem.~\ref{lem:identify} & classes $=$ Fourier $=$ tensor level & proved (exact)\\
 Lem.~\ref{lem:dual}, \ref{lem:decomp}, \ref{lem:schur} & duality; decomposition; Schur & proved (exact)\\
-Rem.~\ref{prop:matricial} & matricial part $= 3 + 18\mu + 6m\mu^3$ & computed; verified to $3.3\%$\\
+Rem.~\ref{prop:matricial} & matricial part$/m^5 \approx 3 + 18\mu + 6m\mu^3$ & computed; verified to $3.3\%$\\
 Table~\ref{tab:tensor} & the level-$2$ machinery is blind & measured, $m \le 256$\\
 Lem.~\ref{lem:corner} & the class admits $|1-2q|$, $\kappa$ up to the cap & proved\\
 Thm.~\ref{thm:m4false} & $(\mathrm{M4}\text{-}j3)$ is false in the class & proved\\
@@ -410,10 +411,15 @@ Let $G$ have $m$ vertices and spread $s \gg \sqrt{m\log m}$.
   $D_u - \bar d\deg(u)$ --- a quantity quadratic in the graph. On independent-edge
   hosts its conditional expectation given $\deg(u)$ is of order $\deg(u)$, uniformly
   across vertices at leading order, so it provides no first-order compression of the
-  profile; its across-vertex variation is measured to be negligible on the hosts of
-  Section~\ref{sec:experiments}.
+  profile.
 \end{itemize}
 \end{proposition}
+
+\begin{remark}
+The across-vertex variation of the assortativity functional in (b) is measured to be
+negligible on independent-edge and AKS-kernel hosts at $m = 1024$; that measurement is
+evidence, not part of the proposition.
+\end{remark}
 
 \begin{proof}[Proof sketch]
 (a) The upper estimate is a union bound over hypergeometric tails. On $\beta$-smooth
@@ -536,7 +542,7 @@ $S \subseteq B$ with $\bigl||S| - \rho|B|\bigr| \le D$ and
 \[
   \Bigl| \sum_{v \in S} X_{uv} - \rho \sum_{v\in B} X_{uv} \Bigr| \;\le\; D
   \quad\text{for every } u \in [m],
-  \qquad D = C_0 \max(\sigma, 1)\sqrt{\log m}.
+  \qquad D = c_{\mathrm{B}} \max(\sigma, 1)\sqrt{\log m}.
 \]
 \end{lemma}
 
@@ -645,7 +651,7 @@ It is worth saying at the outset what the object of study is, because the vocabu
 changes here and the object does not. Problem~\ref{prob:P} asks for a selection that
 contracts the spread by a constant factor while retaining a constant fraction of the
 vertices. The spread of the selected subgraph is a functional of the \emph{joint}
-distribution of the induced degrees, so the step exists exactly when the induced degrees
+distribution of the induced degrees, so the step exists when the induced degrees
 of a random selection fail to spread out --- that is, when many degrees can be pinned into
 a narrow window simultaneously. Sections~\ref{sec:obstruction}--\ref{sec:deloc} study that
 joint anticoncentration, in the frame in which it is tractable; the tensors, the modularity
@@ -666,7 +672,8 @@ Cliques and independent sets are regular, so $F \ge \hom$.
 \end{proof}
 
 Call $G$ \emph{$C$-Ramsey} if $\hom(G) \le C\log_2 |V(G)|$. Lemma~\ref{lem:free} says that
-in proving a bound of the form $f(n) \ge K \log n$ one may assume the host is $K$-Ramsey:
+in proving a bound of the form $f(n) \ge K \log_2 n$ one may assume the host is
+$K$-Ramsey:
 the hypothesis is free. It is worth being explicit about what this does and does not buy,
 because the quantifier is where the danger sits.
 
@@ -675,7 +682,8 @@ The conjecture asks for $f(n) \ge K\log n$ for \emph{every} $K$. By
 Lemma~\ref{lem:free} this reduces to proving, for every $C$, that $C$-Ramsey graphs
 contain large induced regular subgraphs. The hypothesis therefore comes as a
 \emph{family} whose strength decreases as $C$ grows, and a theorem valid only for
-$C \le C_0$ yields $f(n) \ge \min(C_0\log_2 n,\, \cdot) = C_0 \log_2 n$: a constant
+$C \le C_0$ yields no more than $f(n) \ge C_0 \log_2 n$, since the free dichotomy caps
+the other branch there: a constant
 factor, not $\omega(\log n)$. Since Erd\H{o}s' 1947 bound gives graphs with
 $\hom \le 2\log_2 n$, any route whose conclusion is a bound on $\hom$ is capped at
 $2\log_2 n$ from the outset. Consequently the interesting content of a statement about
@@ -915,8 +923,8 @@ hosts built adversarially against level $3$: relative to the generic row at the 
 the total inflation is $64.342 - 2.974 = 61.368$ at $m = 128$ and
 $67.346 - 2.998 = 64.348$ at $m = 256$, of which $D$ carries $61.369$ and $64.327$, i.e.\
 $100.0\%$ and $99.97\%$, while the matricial part stays within $1\%$ of its generic value.
-$^\dagger$ The $2$-blow-up is in the class at this order, with $\alpha = 20$ exactly
-equal to the cap, but the family leaves it: $\alpha$ of a $2$-blow-up is
+$^\dagger$ The $2$-blow-up is in the class at this order, with $\alpha \le 20$, the cap,
+certified; but the family leaves it: $\alpha$ of a $2$-blow-up is
 $2\alpha(G(m/2,\tfrac12)) \sim 4\log_2 m$ against a cap $2.5\log_2 m$.
 $^\ddagger$ Likewise the two-community host is in the class at $m = 256$ and out of it at
 $m = 1024$, where a clique of size $26$ against the cap $25$ is exhibited and verified
@@ -977,8 +985,10 @@ nothing.)
 
 \section{The first-moment cap, and its two consequences}\label{sec:pinning}
 
-Remark~\ref{prop:matricial} says the level-$2$ machinery needs the density pinned to
-$\tfrac12$ within $O(m^{-1/6})$. This section computes what the Ramsey hypothesis actually
+Remark~\ref{prop:matricial} says the matricial part alone needs the density pinned to
+$\tfrac12$ within $O(m^{-1/6})$; the binding condition for $(\mathrm{M4}\text{-}j3)$ is the
+tighter $O(m^{-1/4})$ established at the end of Section~\ref{sec:obstruction}, and it is
+that one the class must supply. This section computes what the Ramsey hypothesis actually
 pins, and the answer explains the blindness of Section~\ref{sec:obstruction}
 quantitatively. Throughout, for a graph $G$ on $m$ vertices with degree vector $d$ and
 $2e = \sum_i d_i$, let $B = A - d\,d^{\mathsf T}/(2e)$ be its \emph{modularity matrix} in
@@ -1026,13 +1036,13 @@ second-order term is negative, so for all large $m$ both counts are $o(1)$ at
 $k = \lceil C\log_2 m\rceil$ and $\hom \le C\log_2 m$ with no loss in $C$. The density of
 $G_1$ is $1-h$ by construction. For
 $\kappa(G_2)$, the expected modularity is the $2\times2$ quotient with $\beta = \tfrac12$,
-$d_1 = d_2 = \tfrac12$, whose entries are $\pm\tfrac12\bigl((1-h)-h\bigr)$; its
+$d_1 = d_2 = \tfrac12$, whose entries are $\pm\tfrac12\bigl(h - \tfrac12\bigr)$; its
 eigenvalues are $0$ and $\tfrac12-h$, so its operator norm is $h-\tfrac12$ (recall
 $h > \tfrac12$), and the fluctuation of $B$ around its expectation is $O(\sqrt m)$.
 \end{proof}
 
 \begin{remark}[the two witnesses are necessarily different]\label{rem:twohosts}
-$G_2$ has global density exactly $\tfrac12$: half of its pairs lie inside blocks, at
+$G_2$ has global density $\tfrac12 + O(1/m)$: half of its pairs lie inside blocks, at
 density $1-h$, and half across, at density $h$. Measured at $m = 1024$ it has
 $|1-2q| \le 0.003$ and matricial part $2.35$--$3.00$, i.e.\ \emph{it satisfies} the density
 pinning of Remark~\ref{prop:matricial} rather than violating it. Conversely $G_1$ has
@@ -1098,7 +1108,8 @@ by itself: it requires a density hypothesis, and the class does not supply one.
 
 We turn to the modularity half. The witness $G_2$ is the disassortative, or
 ``anti-community'', extreme of the two-block family, and it is the point at which the
-clique bound and the independent-set bound saturate \emph{simultaneously} at
+two \emph{first-moment} bounds, for cliques and for independent sets, coincide to leading
+order in $m$, both at
 $(C-\eps)\log_2 m$. Numerically it is also where $\kappa$ is largest: an exhaustive grid
 over the family (all densities in the admissible window on a $41^3$ grid, ten values of the
 block ratio) attains $h - \tfrac12$ and does not exceed it, with relative error $0.00\%$ at
@@ -1344,7 +1355,7 @@ information.
   degree-rank bands fail on two-atom profiles (Remark~\ref{rem:rankband}).
 \item \textbf{The twin pigeonhole is vacuous over $\mathbb{F}_2$.} Over $\mathbb{R}$, a
   twin-free graph on $m$ vertices has rank $\ge 2\log_2 m - O(1)$ \cite{KL}, giving
-  $O(2^{r/2})$ twin classes and hence $\alpha \ge m 2^{-r/2}$. Over $\mathbb{F}_2$ this
+  $O(2^{r/2})$ twin classes and hence $\alpha = \Omega(m 2^{-r/2})$. Over $\mathbb{F}_2$ this
   fails: the $\mathbb{F}_2$-rank of an adjacency matrix is always even, and every
   twin-free graph without isolated vertices of rank $2r$ is an induced subgraph of the
   symplectic graph $\mathrm{Sp}(2r)$ \cite[Thm.~8.10.1]{GR}, from which the minimum
@@ -1517,10 +1528,12 @@ $m = 40$ and $m = 44$ each discarded one move to a solver timeout.)
 \subsection{The endgame exponent}
 
 For graphs of spread $\le 1$, certified hard-case minima ($d \approx m/2$) reach only
-$m = 28$, where $F = \lfloor m/2\rfloor$ exactly; on such short series the exponents
-$\gamma = 2/3$ and $\gamma = \tfrac12$ are indistinguishable (both fit with free
-constants). Adversarial minimization over the degree class (double edge swaps, exact
-certified $F$) yields the three-point series $F = 12, 13, 14$ at $m = 24, 28, 32$,
+$m = 28$, where the exhaustive grid gives $F = \lfloor m/2\rfloor$ exactly; on such short
+series the exponents $\gamma = 2/3$ and $\gamma = \tfrac12$ are indistinguishable (both fit
+with free constants). A separate experiment --- adversarial minimization over the degree
+class by double edge swaps, with $F$ certified exactly at each step, which searches a
+smaller space than the grid and so can land below it --- yields the three-point series
+$F = 12, 13, 14$ at $m = 24, 28, 32$,
 with log-log slope $0.536$ --- closer to $\sqrt m$ than to $m^{2/3}$, though three
 points at these orders carry no asymptotic weight; larger orders exceed local
 certification budgets. We therefore present $\gamma$ agnostically throughout; any
@@ -1693,7 +1706,8 @@ By Theorem~\ref{thm:m4false}, the bound
 \]
 is \emph{false} under the Ramsey hypothesis alone. Does it hold for $C$-Ramsey graphs of
 density
-$|1-2q| = O(m^{-1/4})$, the threshold at which, by Section~\ref{sec:pinning}, both sides of
+$|1-2q| = O(m^{-1/4})$, the threshold at which, by the end of
+Section~\ref{sec:obstruction}, both sides of
 Lemma~\ref{lem:decomp} become admissible? By Remark~\ref{rem:blind} this asks for
 anti-alignment, not for a sharper estimate: the generic host satisfies it with two orders
 of magnitude of sign cancellation to spare, and the level-$3$ adversaries of
@@ -1745,6 +1759,10 @@ Lemma~\ref{lem:corner} adds is that the constant floor is $\Theta(1/C)$, so it d
 as $C\to\infty$\\
 Weak (Frieze--Kannan) regularity & density, not degrees & suspect for the same reason;
 we have not examined it\\
+Choosing the window parameter $y$ adaptively & none & untouched; a visible ceiling of its
+own, since simultaneous Diophantine approximation aligns $O(1)$ degree classes, not $m$\\
+Scaling the count of Section~\ref{sec:obstruction} to more orders & none & untouched; pure
+computation, and the instrument is calibrated\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1832,10 +1850,12 @@ $\mathrm{rank}_{\mathbb{F}_2}(A) - \log_2 m \to \infty$? By the counting law of
 Section~\ref{sec:negative}(6) the answer decides \eqref{eq:loww} at $j = 3$ in opposite
 directions: rank $\log_2 m + O(1)$ makes the count $\Theta(m^2)$ and refutes it, while
 $2\log_2 m - O(1)$ makes it $\Theta(m)$ and sustains it (the dichotomy must respect the
-parity of the rank). By \cite[Thm.~8.10.1]{GR} the extremal graphs of minimum
-$\mathbb{F}_2$-rank of order $2^n$ is an induced subgraph of the symplectic graph
-$\mathrm{Sp}(n)$; the symplectic graph itself has $\alpha = \sqrt m$ exactly, so it lies in
-the class precisely while $\sqrt m \le C\log_2 m$. At $C = 2.5$, the value at which our
+parity of the rank; an intermediate rate such as $1.5\log_2 m$ is not covered by either
+branch and would answer the question affirmatively). By \cite[Thm.~8.10.1]{GR} every
+twin-free graph of $\mathbb{F}_2$-rank $2r$ is an induced subgraph of the symplectic graph
+$\mathrm{Sp}(2r)$; the symplectic graph on $m$ vertices itself has
+$\alpha = \sqrt{m+1} - 1$, so it lies in the class precisely while
+$\sqrt{m+1}-1 \le C\log_2 m$. At $C = 2.5$, the value at which our
 certificates are computed ($\hom = 8$ at $m = 64$ and $16$ at $m = 256$, both optimal),
 that crossing is at $m \approx 512$, and no host of order at most $256$ can separate the
 two behaviours; for larger $C$ the crossing moves out as the solution of

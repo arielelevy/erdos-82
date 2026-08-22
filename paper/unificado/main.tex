@@ -78,8 +78,12 @@ value. A measured closed form for the matricial part shows that the machinery ne
 density pinned to $\tfrac12$ within $o(1)$, and we then prove that the class does not
 supply this: for every $C > 2$ there are $C$-Ramsey graphs with $|1-2q| = 2^{1-2/C}-1$, a
 constant that \emph{grows} with $C$, on which the level-$3$ fourth moment is $\Theta(m^2)$.
-So the second-order route at level $3$ is not merely obstructed but \emph{refuted} under
-the Ramsey hypothesis alone. A second, independent consequence of the same first-moment cap
+So the level-$3$ machinery is not merely obstructed but \emph{refuted} under the Ramsey
+hypothesis --- with the scope stated: the witness is an independent-edge host, whose $F$ is
+polynomial, so what fails is the derivation of the estimate from that hypothesis, not the
+conclusion of the conjecture on that host. We show moreover that no witness-based barrier
+for this problem can avoid weakening the hypothesis, since exhibiting a family with $F$
+logarithmic would refute the conjecture outright. A second consequence of the same cap
 is that the class admits modularity up to $2^{-2/C}-\tfrac12$, which voids the
 delocalization mechanism for $C \ge C_0 = 4.546$ --- and by an explicit computation the two
 statements require \emph{different} witnesses, so what unifies them is the cap and its
@@ -193,6 +197,29 @@ $\le 1$ already implies $f(n)/\log n \to \infty$. We believe the reduction clari
 where the difficulty lives, and the natural attack on both problems lives in the
 probability space --- a fixed graph and a random vertex subset --- of the
 anticoncentration theory of Ramsey graphs \cite{KSSS}.
+
+\paragraph{The thesis.}
+Two claims about the problem organize everything below, and we state them here because
+the results are otherwise a sequence of separate facts.
+
+\emph{First: exact regularity is a second-order phenomenon.} The target is a coincidence
+of degrees, not an inequality between them, so the progress variable is an additive
+defect and the object that moves it is the joint fluctuation of many induced degrees at
+once. Section~\ref{sec:firstorder} makes this a theorem rather than a slogan: every
+selection rule that is affine in the degree cancels at first order, and its leverage is
+an assortativity functional quadratic in the graph. Section~\ref{sec:second} shows the
+second-order mechanism does deliver, with slope $2$, on every known extremal family.
+
+\emph{Second: the standard first move loses the problem.} Because $F \ge \hom$, one may
+assume the host is $C$-Ramsey at no cost, and every treatment of this problem does. But
+the hypothesis actually available is $F \le K\log n$, which is strictly stronger, and the
+weakening is not free: we prove that the level-$3$ machinery the contraction needs is
+\emph{false} in the $C$-Ramsey class (Theorem~\ref{thm:m4false}), while the class contains
+hosts whose $F$ is polynomial. The convenient reduction discards precisely the information
+the argument requires --- and Sections~\ref{sec:obstruction}--\ref{sec:pinning} are a
+measurement of how much. Whether the stronger hypothesis restores what the weaker one
+loses is Problem~\ref{prob:fdens}, and it is, in our view, the question this paper leaves
+behind.
 
 The status of every statement in this paper is summarized in Table~\ref{tab:status}.
 
@@ -591,7 +618,22 @@ the exponent $\tfrac12$ would be tight for this family. We do not assume it here
 
 Sections~\ref{sec:reduction}--\ref{sec:second} located the problem in two statements and
 supplied the second-order mechanism that settles them on type graphs. We now turn to the
-general case, and the first move is a normalization that costs nothing.
+general case.
+
+It is worth saying at the outset what the object of study is, because the vocabulary
+changes here and the object does not. Problem~\ref{prob:P} asks for a selection that
+contracts the spread by a constant factor while retaining a constant fraction of the
+vertices. The spread of the selected subgraph is a functional of the \emph{joint}
+distribution of the induced degrees, so the step exists exactly when the induced degrees
+of a random selection fail to spread out --- that is, when many degrees can be pinned into
+a narrow window simultaneously. Sections~\ref{sec:obstruction}--\ref{sec:deloc} study that
+joint anticoncentration, in the frame in which it is tractable; the tensors, the modularity
+and the $\mathbb{F}_2$ counting below are all statistics of it. The spread coordinate has
+not been abandoned: it is what these statistics are about, and we return to it explicitly
+at the end of Section~\ref{sec:pinning}.
+
+The first move in the general case is a normalization that costs nothing --- and, as the
+rest of the paper shows, that is not the same as costing nothing.
 
 \begin{lemma}[the free dichotomy]\label{lem:free}
 Let $\hom(G) = \max(\omega(G), \alpha(G))$. For every $K > 0$ and every $n$-vertex graph
@@ -1084,6 +1126,35 @@ one host carries both extremes: by Remark~\ref{rem:twohosts} the density witness
 modularity and the modularity witness has density exactly $\tfrac12$. The unification is at
 the level of the cap, not of the graph.
 
+\paragraph{Back to the coordinate, and the scope of the above.}
+Read in the terms of Section~\ref{sec:frame}, what has been established is a statement
+about Problem~\ref{prob:P}: the joint anticoncentration that the contraction step requires
+cannot be obtained at level $3$ from the Ramsey hypothesis, because that hypothesis leaves
+a constant of freedom in the very parameter --- the density --- on which the level-$3$
+estimate depends, and the freedom grows with $C$.
+
+Two limitations of this conclusion have to be stated, and together they say exactly how far
+it reaches. First, the witness $G_1$ of Theorem~\ref{thm:m4false} is an independent-edge
+graph, and for such hosts $F$ is polynomial: $F(G(n,\tfrac12)) = n^{2/3+o(1)}$ by
+\cite{KSW}, and the direct second-moment count applies to $G_1$ with no contraction at all
+(Section~\ref{sec:second}). So $G_1$ is an \emph{easy} instance of the conjecture, and what
+Theorem~\ref{thm:m4false} refutes is that $(\mathrm{M4}\text{-}j3)$ follows from the Ramsey
+hypothesis alone --- not that a proof may not use it after splitting on the density.
+Second, and this is why the first limitation is not repairable by working harder:
+
+\begin{remark}[why a barrier here must weaken the hypothesis]\label{rem:meta}
+The hypothesis genuinely available is $F(G) \le K\log n$, which implies $C$-Ramsey and is
+strictly stronger. A witness-based barrier under \emph{that} hypothesis would require
+exhibiting an infinite family with $F(G_m) \le K\log m$ --- which is precisely
+$f(m) = O(\log m)$, the negation of the conjecture. Hence no barrier for this problem that
+proceeds by exhibiting a host can be stated under the hypothesis one actually has; it must
+be stated under a weakening, and the Ramsey hypothesis is the weakening everyone already
+uses. In that sense Theorem~\ref{thm:m4false} and Corollary~\ref{cor:C0} are the strongest
+form a witness-based barrier can take for this problem, and the residual question is not
+whether they can be strengthened by a better witness, but whether the gap between the two
+hypotheses is real --- which is Problem~\ref{prob:fdens}.
+\end{remark}
+
 \section{Delocalization: what is free, and what is not}\label{sec:deloc}
 
 For completeness we record where the top of the spectrum can be handled without any
@@ -1461,6 +1532,28 @@ interval between is undecided. A further gap, which we do not know how to close:
 modularity of a block depends on its \emph{crossing} density as well, and
 Erd\H{o}s--Szemer\'edi bounds only induced densities, so the restriction direction for
 $\kappa$ would need a bipartite Ramsey-type input.
+\end{problem}
+
+\begin{problem}[how much does the free reduction lose?]\label{prob:fdens}
+Is there a constant $K$ such that every graph on $m$ vertices with $F(G) \le K\log m$ has
+edge density $q$ with $|1-2q| = o(1)$, and at what rate? The hypothesis is invariant under
+complementation, since $F(G) = F(\bar G)$ --- an induced $d$-regular subgraph on $k$
+vertices is an induced $(k-1-d)$-regular subgraph of the complement --- so $|1-2q|$ is the
+right statistic. What is free gives nothing here: $F \ge \alpha \ge m/(1+q(m-1))$ and the
+same in the complement leave $q$ anywhere in
+$[\Omega(1/\log m),\, 1-\Omega(1/\log m)]$, and the Erd\H{o}s--Szemer\'edi bound
+\cite{ESz,Liu} applied through $F \ge \hom$ gives only $q = \Omega(1/(K\log K))$. So an
+affirmative answer must use the regularity hypothesis itself and not merely its Ramsey
+consequence.
+
+The question decides the scope of our own results. A rate $|1-2q| = O(m^{-1/4})$ would put
+the witness of Theorem~\ref{thm:m4false} outside the true hypothesis and revive
+$(\mathrm{M4}\text{-}j3)$ restricted to $F$-small hosts as a live target; a negative answer
+promotes Theorem~\ref{thm:m4false} to the strong hypothesis. By Remark~\ref{rem:meta} it
+cannot be settled by exhibiting graphs, so it is a question about the structure of
+hypothetical counterexamples. Empirically it is also out of reach at present: every host in
+our certified grid has $F \ge m/2$, with $F/\log_2 m$ increasing in $m$, so the regime the
+hypothesis describes is not represented in any data we know of.
 \end{problem}
 
 \begin{problem}[the rank of a Ramsey graph]\label{prob:rank}

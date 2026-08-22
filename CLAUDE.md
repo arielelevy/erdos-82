@@ -291,7 +291,22 @@ lo real es Gallai, y por álgebra lineal sobre `F₂`, que no sobrevive a `Z/q` 
 3. presupuesto >= 2 pasos/arista del halving adversarial a m = 32..44 (ahora para explicar
    el m=40 = 31/40, no para decidir r*, que quedó en 3/4)
 4. el pipeline de bloques en banda real (m >= 1024) y la ventana de densidad a m=256 UNSAT
-5. la vara de (RAM): la DFT a w >= 2 (lo único que reabriría T2)
+5. ⚠ OBSOLETO, CORREGIDO 22/08: "la vara: la DFT a w >= 2" YA SE HIZO el 16/08 y esta
+   entrada desactualizada me hizo equivocar DOS VECES hoy. Estado real de la vara:
+   - la especializacion de TD-F' a w=2 esta VALIDADA (exacto_w2.jl, control contra
+     p1_puro digito por digito) y la "tension w=2" de vara_w2_tension quedo RESUELTA esa
+     misma noche: mi prediccion estaba dada vuelta. documentos/exacto_w2_2026-08-16.md
+   - la DFT de w=2 esta validada por discrepancia ACOTADA (no coincidencia: la DFT es un
+     MODELO) y es tan buena como la de w=1. documentos/DFT_franja_media_2026-08-16.md
+   - franja media medida: rho_eff = 0,0873 / 0,0886 / 0,0864 a k = 12/16/24, PLANO,
+     contra la vara 0,910 -- un ORDEN DE MAGNITUD de margen. BigFloat confirma k=24.
+   - w=1 y w=2 cruzan la vara, pero son REGALABLES (Lambda_w <= 1 esta probado).
+   LO UNICO PENDIENTE: BigFloat a k = 32, 48 para la tendencia. Corre en LOCAL, es Julia
+   stdlib, "horas". NO hace falta VM.
+   ⚠⚠ Y LO QUE NO CIERRA CON MAS COMPUTO: esto entrega EVIDENCIA MEDIDA, no un teorema.
+   T2 sigue CONDICIONAL. Para incondicional hay que PROBAR la cota puntual de Lambda_w en
+   la franja media -- la version EN MEDIA ya esta probada, y pasar de media a puntual es
+   matematica, no CPU.
 6. la ley del blanco de B8 (Sum f^3 ~ eps^4 m^3/8) a eps <= 0,2: su piso de fluctuación la
    tapa a m <= 96
 ```

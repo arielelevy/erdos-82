@@ -84,11 +84,17 @@ def lasserre2(A, s, solver="SCS", verbose=False):
     y = cp.Variable(len(idx4))
 
     # matriz de momentos: M[S,T] = y_{S union T}
+    # ⚠ la version con y[plano] (indexado fancy de cvxpy) DENSIFICA una seleccion de
+    #   N^2 x #vars: a m=22 son 64516 x 9109 = 588M entradas -> CLARABEL pidio 10 GB y
+    #   reviento. Con una seleccion SPARSE explicita son N^2 no-ceros.
+    from scipy.sparse import csr_matrix
     plano = np.zeros(N * N, dtype=np.int64)
     for a, S in enumerate(lst2):
         for b, T in enumerate(lst2):
             plano[a * N + b] = idx4[tuple(sorted(set(S) | set(T)))]
-    M = cp.reshape(y[plano], (N, N), order="C")
+    Sel = csr_matrix((np.ones(N * N), (np.arange(N * N), plano)),
+                     shape=(N * N, len(idx4)))
+    M = cp.reshape(Sel @ y, (N, N), order="C")
 
     # objetivo: (1/s) T1 - (1/s^2) T2, como funcional lineal de y
     coef = np.zeros(len(idx4))
@@ -102,12 +108,17 @@ def lasserre2(A, s, solver="SCS", verbose=False):
         for (i2, j2) in ar:
             coef[idx4[tuple(sorted({i1, j1, i2, j2}))]] -= 4.0 / (s * s)
 
-    cons = [M >> 0, y[idx4[()]] == 1, y >= 0]
-    # localizantes de  sum_v x_v = s  contra todo monomio de grado <= 3
+    # localizantes de  sum_v x_v = s  contra todo monomio de grado <= 3, en UNA matriz
+    filas, cols, dat = [], [], []
+    r = 0
     for t in range(0, 4):
         for S in itertools.combinations(range(m), t):
-            cons.append(cp.sum([y[idx4[tuple(sorted(set(S) | {v}))]]
-                                for v in range(m)]) == s * y[idx4[S]])
+            for v in range(m):
+                filas.append(r); cols.append(idx4[tuple(sorted(set(S) | {v}))]); dat.append(1.0)
+            filas.append(r); cols.append(idx4[S]); dat.append(-float(s))
+            r += 1
+    Loc = csr_matrix((dat, (filas, cols)), shape=(r, len(idx4)))
+    cons = [M >> 0, y[idx4[()]] == 1, y >= 0, Loc @ y == 0]
     pr = cp.Problem(cp.Minimize(coef @ y), cons)
     try:
         pr.solve(solver=solver, verbose=verbose)

@@ -134,6 +134,29 @@ del paper A/B        el paso suave no-graphon (Esquema: dos términos Theta(sigm
 
 ## 6. Otras líneas vivas (sin trabajo asignado)
 
+- ★★ **EL PERFIL POR GRADO (22/08), y la reformulación que sale de él.**
+  `documentos/perfil_por_grado_2026-08-22.md`. Descomponer `F = max_d F_d` grado por grado
+  —que el repo nunca hizo— separa las dos familias con el discriminante prefijado:
+  en `G(m,½)` el medio aporta `R = 1,67..2,12` (6/6) y **en los minimizadores no aporta
+  nada** (`R = 1,25 / 1,11 / 1,20 / 1,20`, PLANO en cuatro órdenes; a `m=32`, `α = 9` y
+  `F = 10`). ⭐ Lectura: **toda herramienta capeada del repo es de grado EXTREMO**
+  (homogeneidad, Ramsey, gemelos, palomar, escalera modular, Prömel–Rödl) y el único
+  resultado polinomial (KSW, `n^{2/3}`) vive en el MEDIO, que el 2º momento no ve (§6/§7).
+  ⇒ **#82 reformulado: ¿puede un `C`-Ramsey ser POBRE EN EL MEDIO**, o sea tener
+  `max_d F_d = O(log m)`? Enunciado falsable y nuevo; su negación es la conjetura.
+  ★ Y de ahí una relectura de un entierro propio: `R1_no_hay_local` enterró absorción/RRS
+  porque **no hay gadgets aditivos unitarios** en la banda, y anotó que los de
+  **desplazamiento uniforme** (que SÍ abundan) «no arreglan nada». Eso vale para REPARAR y
+  **es falso para CRECER**: un desplazamiento uniforme es justo lo que agranda un regular.
+  ⇒ absorción como reparación sigue enterrada; **como crecimiento la pregunta nunca se
+  hizo**, y es de grado medio (`C_s` tiene tamaño `~ m/√k` por TLC local).
+  ⚠ Obstrucción dicha de entrada: pide `W` internamente regular **y** uniformemente adjunto
+  —la primera sola es #82 sobre `G[C_s]`, o sea **puede ser circular como R2**.
+  ⚠ Alcance: `m ≤ 40`, minimizadores DE LA GRILLA, no globales.
+  ⛔ Descartados en el camino, con razón: **blow-ups/sustituciones** (multiplican `hom`, salen
+  de clase por un `log`) y **matchings inducidos** (`G(n,½)` los tiene `Θ(log n)`: mismo cap
+  de Erdős; medido `F_1 ≈ F_0` en 10/10).
+
 - **La vara de (RAM)** (`(H_w-cond)`): lo único que reabriría T2 a incondicional. Cómputo:
   la DFT de la transferencia a `w ≥ 2`. VM.
 - **La arquitectura de bloques P–R**: primitiva validada 100/100 (sumas vs bits), steering

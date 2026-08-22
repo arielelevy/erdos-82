@@ -251,7 +251,7 @@ Lem.~\ref{lem:E1}, \ref{lem:E2} & delocalization free below $\sqrt m$ & proved, 
 Sec.~\ref{sec:experiments} & retention $0.700$--$0.775$, certified & measured (upper bounds)\\
 Problems~\ref{prob:P}, \ref{prob:Q} & the uniform step; the endgame & open\\
 Problems~\ref{prob:M4}, \ref{prob:window} & level $3$ under density; the density window & open\\
-Problems~\ref{prob:fdens}, \ref{prob:rank} & what the free reduction loses; the rank & open\\
+Problems~\ref{prob:fdens}, \ref{prob:mod}, \ref{prob:rank} & what the reduction loses; the ladder; the rank & open\\
 Sec.~\ref{sec:negative} & six closed routes & proved / witnessed / measured\\
 \S\ref{sec:discussion}, $f(n) \ge 0.5224\log_2 n$ & the Ramsey route, refined & conditional; proof not included\\
 \bottomrule
@@ -682,6 +682,17 @@ $2\log_2 n$ from the outset. Consequently the interesting content of a statement
 $C$-Ramsey graphs lies entirely in its behaviour as $C \to \infty$, and every
 quantitative constant below must be tracked in $C$. Sections~\ref{sec:obstruction}
 and~\ref{sec:pinning} do exactly that, and the outcome is an obstruction.
+\end{remark}
+
+\begin{remark}[the hypothesis works against the goal]\label{rem:against}
+There is a published result that should be read alongside the free dichotomy, because it
+points the other way. Bukh and Sudakov \cite{BS} prove that every $C$-Ramsey graph contains
+an induced subgraph with $\Omega(\sqrt n)$ \emph{distinct} degrees. The hypothesis one
+obtains for free is thus \emph{provably} a hypothesis that pushes the host away from
+regularity --- which is the target. We do not know how to turn this into a formal obstruction,
+and we do not claim it is one; but it is independent evidence for the reading of
+Section~\ref{sec:pinning}, that the passage to $C$-Ramsey hosts is not the harmless
+normalization it appears to be.
 \end{remark}
 
 We next record that the three natural second-order objects on a Ramsey graph --- Fourier
@@ -1673,7 +1684,7 @@ and~\ref{lem:windowlower}, and the window analogue of \cite[Theorem~5.1]{KSW}
 (Remark~\ref{rem:tight}), which would make the type-graph exponent tight; and
 separating $\gamma \in \{\tfrac12, \tfrac23\}$ for worst-case spread-$1$ graphs,
 which requires certified computation at orders $m \gtrsim 100$. The second half of the
-paper adds four.
+paper adds five.
 
 \begin{problem}[level three, given density]\label{prob:M4}
 By Theorem~\ref{thm:m4false}, the bound
@@ -1762,6 +1773,21 @@ $[\Omega(1/\log m),\, 1-\Omega(1/\log m)]$, and the Erd\H{o}s--Szemer\'edi bound
 affirmative answer must use the regularity hypothesis itself and not merely its Ramsey
 consequence.
 
+Two pieces of evidence suggest the answer is yes. The first is a symmetry: since
+$F(G) = F(\bar G)$, a host of density $q$ and its complement, of density $1-q$, achieve
+exactly the same value, so the extremal problem is invariant under $q \mapsto 1-q$ and an
+optimizer that is unique in distribution must be self-complementary, forcing $q = \tfrac12$.
+The second is that the known constructions do exactly that. Computing the global density of
+the kernels of Section~\ref{sec:second}: the multiplicative kernel of \cite{AKS}, which loses
+a factor $\log^{3/4} n$, has $q = \tfrac14$; whereas the additive and truncated-logistic
+kernels of \cite{DM}, which attain the order $\sqrt n$, both have $q = \tfrac12$
+\emph{exactly}, and satisfy $W(x,y) + W(1-x,1-y) = 1$ --- a multiplicative kernel cannot.
+We stress that $q = \tfrac12$ is not near-regularity: the degree functions of all three have
+range $0.25$ to $0.87$, so these hosts are genuinely heterogeneous with global density at
+$\tfrac12$, which is what the question asks for. Two constructions are of course two
+constructions, and the improvement of \cite{DM} over \cite{AKS} may be due to the shape of
+the kernel rather than to the density; the two move together here.
+
 The question decides the scope of our own results. A rate $|1-2q| = O(m^{-1/4})$ would put
 the witness of Theorem~\ref{thm:m4false} outside the true hypothesis and revive
 $(\mathrm{M4}\text{-}j3)$ restricted to $F$-small hosts as a live target; a negative answer
@@ -1770,6 +1796,34 @@ cannot be settled by exhibiting graphs, so it is a question about the structure 
 hypothetical counterexamples. Empirically it is also out of reach at present: every host in
 our certified grid has $F \ge m/2$, with $F/\log_2 m$ increasing in $m$, so the regime the
 hypothesis describes is not represented in any data we know of.
+\end{problem}
+
+\begin{problem}[the modular ladder]\label{prob:mod}
+For a graph $G$ and $q \ge 2$, let $M_q(G)$ be the largest $|U|$ such that all degrees of
+$G[U]$ are congruent to one another modulo $q$. Then $M_q \ge F$ always, and $M_q = F$ once
+$q > \Delta$, while at the bottom of the ladder $M_2 \ge n/2$ by Gallai's theorem \cite{Gallai}. Is there
+a constant $C < 2$ with $M_{2q}(G) \ge M_q(G)/C$ for every graph and every dyadic $q$?
+
+Iterating over the $\log_2 n$ rungs would give
+$F \ge (n/2)\,n^{-\log_2 C} = n^{1-\log_2 C}/2$, hence a polynomial bound, so the threshold
+is exactly $C < 2$ --- and $C = 2$ is precisely the trivial pigeonhole, ``keep the more
+popular of the two new residue classes''. In the other direction $f(n) = O(\sqrt n)$ forces
+$\log_2 C \ge \tfrac12$, so the whole route lives in $\sqrt2 \le C < 2$, with the left
+endpoint giving exactly $f(n) = \Theta(\sqrt n)$.
+
+Three remarks on why this is harder than it looks, which we record because they are what we
+learned by trying. \emph{(i)} The bottom rung is a characteristic-$2$ phenomenon and not the
+first case of a family: writing $x$ for the indicator of one side of Gallai's partition, the
+requirement is $(A+D)x = d$ over $\mathbb{F}_2$ with $d = \mathrm{diag}(A+D)$, so the theorem
+reduces to ``$\mathrm{diag}(M) \in \mathrm{rowspace}(M)$ for symmetric $M$ over
+$\mathbb{F}_2$'', whose three-line proof uses $2x=0$ and $y^2=y$ --- and over
+$\mathbb{Z}/4$ both fail, as $M = \binom{0\ 2}{2\ 1}$ shows. \emph{(ii)} The first rung
+$2 \to 4$ is therefore a weakening of the question of Caro, Krasikov and Roditty
+\cite{CKR}, open for $q \ge 3$. \emph{(iii)} And the route through partitions is closed: if a graph is partitioned
+into $c$ classes each inducing degrees divisible by $q$, then in $K_n$ a class of size $t$
+forces $t \equiv 1 \pmod q$, so $n \equiv c \pmod q$ and $c(q) \ge q$, which makes the
+pigeonhole bound $M_q \ge n/c(q)$ vacuous at $q \approx n$. Any modular attack has to work
+with $M_q$ directly.
 \end{problem}
 
 \begin{problem}[the rank of a Ramsey graph]\label{prob:rank}
@@ -1809,6 +1863,10 @@ $n$-dimensional convex bodies}, Random Structures Algorithms 12 (1998), 351--360
 problem \#82 (accessed August 2026).
 \bibitem{CGMS} M.~Campos, S.~Griffiths, R.~Morris, J.~Sahasrabudhe, \emph{An
 exponential improvement for diagonal Ramsey}, arXiv:2303.09521 (2023).
+\bibitem{CKR} Y.~Caro, I.~Krasikov, Y.~Roditty, \emph{On induced subgraphs of trees with
+restricted degrees}, Discrete Math. 125 (1994), 101--106.
+\bibitem{Gallai} T.~Gallai, see e.g.\ L.~Lov\'asz, \emph{Combinatorial Problems and
+Exercises}, North-Holland, 1979, Problem 5.17.
 \bibitem{DM} P.~W.~Dyson, B.~D.~McKay, \emph{Ramsey numbers for regular induced
 subgraphs}, arXiv:2604.08215 (2026).
 \bibitem{BE} B.~Bollob\'as, P.~Erd\H{o}s, \emph{Cliques in random graphs}, Math. Proc.

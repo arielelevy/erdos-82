@@ -198,8 +198,11 @@ libre del cap y con precedente acá (Lemas 9/10). ⚠ Y el barrido de R2–R6 de
   `ReadOnlyDisabledSubscription`. Diagnóstico: `az rest --method get --url
   ".../subscriptions/<id>?api-version=2020-01-01"` (el activity log NO lo registra).
   Aritmética: crédito ~US$150/mes contra US$6,544/h de `erdos2` ⟹ ~23 h/mes.
-  **★ Ariel dice que la VM vuelve el 22/08.** VMs: `erdos2` (F80as_v7, 80 cores,
-  `ERDOS_SCUS`/southcentralus, IP <IP-RETIRADA>) y `erdos` (F16als_v7, 16 cores,
+  **★ Ariel dice que la VM vuelve el 22/08.** VMs: `erdos2` (F80als_v7, 80 cores,
+  `ERDOS_WUS2`/**westus2**, IP **<IP-RETIRADA>**, suscripcion **Visual Studio Enterprise**
+  del tenant innerBI — ⚠ NO la MPN; refrescar con `az account list --refresh`, el cache
+  miente. Reconstruida: **sin ortools ni Julia**, Ubuntu 24.04 sin pip ⟹ hace falta
+  `apt install python3-venv` + venv) y `erdos` (F16als_v7, 16 cores,
   `ERDOSGROUP`/eastus2, IP <IP-RETIRADA>, **auto-shutdown 19:00**). Clave
   `secretos/erdos_key.pem`, usuario `azureuser`.
 - **Blob vigente: `arieliastorage` / `erdos-resultados`** (RG `ariel_ia_rg`). En la VM:

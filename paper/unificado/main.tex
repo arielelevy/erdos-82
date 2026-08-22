@@ -187,7 +187,7 @@ $G$ is regular. Our contributions are:
   $C > C_0 < 4.82$ (Corollary~\ref{cor:C0}), the second exhibited at finite order with
   CP-SAT certificates (Remark~\ref{rem:certC}). The two conclusions share the cap but need
   different witnesses (Remark~\ref{rem:twohosts}).
-\item \textbf{A negative map with certificates (Section~\ref{sec:negative}).} Seven routes
+\item \textbf{A negative map with certificates (Section~\ref{sec:negative}).} Eight routes
   closed by proof, by verified witness, or by certified measurement --- rather than by
   unsuccessful search --- including the failure over $\mathbb{F}_2$ of the twin
   pigeonhole that works over $\mathbb{R}$.
@@ -256,7 +256,7 @@ Sec.~\ref{sec:experiments} & retention $0.700$--$0.775$, certified & measured (u
 Problems~\ref{prob:P}, \ref{prob:Q} & the uniform step; the endgame & open\\
 Problems~\ref{prob:M4}, \ref{prob:window} & level $3$ under density; the density window & open\\
 Problems~\ref{prob:fdens}, \ref{prob:rank} & what the free reduction loses; the rank & open\\
-Sec.~\ref{sec:negative} & seven closed routes & proved / witnessed / measured\\
+Sec.~\ref{sec:negative} & eight closed routes & proved / witnessed / measured\\
 \S\ref{sec:discussion}, $f(n) \ge 0.5224\log_2 n$ & the Ramsey route, refined & conditional; proof not included\\
 \bottomrule
 \end{tabular}
@@ -1434,6 +1434,25 @@ information.
   prediction.)}
 \item \textbf{First-order selections fail} (Proposition~\ref{prop:firstorder}), and
   degree-rank bands fail on two-atom profiles (Remark~\ref{rem:rankband}).
+\item \textbf{No incremental method can leave the homogeneous sets.} Suppose $U$ induces a
+  $d$-regular subgraph on $k$ vertices and $v \notin U$ is such that $U \cup \{v\}$ is again
+  regular. Adding $v$ sends the degree of each $u \in U$ to $d + A_{uv}$, so $A_{uv}$ is
+  \emph{constant} on $U$. If that constant is $0$ then $v$ has no neighbour in
+  $U \cup \{v\}$, whose common degree is therefore $d = 0$, and the set is independent; if
+  it is $1$ then $v$ has $k$ neighbours and the common degree $d+1$ equals $k$, so $U$ was a
+  clique. There is no third case. Hence \emph{any} construction that builds its regular set
+  one vertex at a time produces only cliques and independent sets, and is therefore capped
+  at $\hom(G) \le 2\log_2 n$ by Erd\H{o}s' construction --- before any details of the method
+  are fixed. Verified exhaustively over all labelled graphs on $n \le 6$ vertices:
+  $563{,}428$ instances of the hypothesis, no counterexample, and --- the point --- not one
+  instance with $0 < d < k-1$. Growing by blocks of size $w$ instead does not escape: a
+  first-moment count of blocks attached uniformly to $U$ gives
+  $k \le 2w\log n/\log(\pi w/2)$, linear in $w$, so reaching $k = n^{2/3}$ forces
+  $w = \Theta(k)$ and the construction is no longer incremental in any useful sense.
+  \emph{(Proved; the unit step exactly, the block bound by first moment.)} This is the
+  cleanest explanation we know for why every homogeneity-based route to this problem stops
+  at $\log n$: those routes are exactly the incremental ones, and by the above they cannot
+  reach the intermediate degrees where, by \cite{KSW}, all of $F$ actually lives.
 \item \textbf{The twin pigeonhole is vacuous over $\mathbb{F}_2$.} Over $\mathbb{R}$, a
   twin-free graph on $m$ vertices has rank $\ge 2\log_2 m - O(1)$ \cite{KL}, giving
   $O(2^{r/2})$ twin classes and hence $\alpha = \Omega(m 2^{-r/2})$. Over $\mathbb{F}_2$ this

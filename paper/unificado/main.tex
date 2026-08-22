@@ -1103,6 +1103,20 @@ Problem~\ref{prob:window}: for $2 < C < 4.55$ the mechanism is neither proved vo
 proved applicable.
 \end{remark}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{fig_cap}
+\caption{The two consequences of the first-moment cap $h(C) = 2^{-2/C}$, as functions of
+$C$. Solid: the density freedom $|1-2q| \le 2^{1-2/C}-1$ the class admits
+(Lemma~\ref{lem:corner}(a)); dashed: the modularity $\kappa \le 2^{-2/C}-\tfrac12$ it admits
+(Lemma~\ref{lem:corner}(b)). Both are constants, and both increase. The second-moment chain
+of Section~\ref{sec:obstruction} needs the first to tend to $0$; the delocalization argument
+needs the second to stay below $\kappa^\ast$, which fails from $C_0 = 4.546$ on. By
+Remark~\ref{rem:quantifier} the conjecture lives at $C \to \infty$, the right-hand edge of
+this picture, where the hypothesis constrains neither.}
+\label{fig:cap}
+\end{figure}
+
 \paragraph{One cap, two features.}
 The two halves of this section have the same source and different witnesses, and it is
 worth stating the common structure precisely, because the tempting stronger formulation is
@@ -1493,6 +1507,67 @@ switchings and their additive-structure dichotomy on the degree sequence are, in
 view, the tools whose vector analogues would settle both --- and the reduction of this
 paper is what makes that a well-posed target rather than a slogan.
 
+\paragraph{We walked that route ourselves.}
+Before drawing the conclusion, we record the measurement that produced it, because the
+argument below would otherwise be an opinion. In work not presented here we pursued the
+Ramsey route directly, refining the passage from $\hom$ to a bound on $f$ rather than
+waiting for a better $R(k,k)$. Conditional on one statement that we verified numerically
+across the relevant range but did not prove, that line yields
+\[
+  f(n) \;\ge\; 0.5224\log_2 n ,
+\]
+against the $0.5192$ that follows from $B = 3.8$ \cite{GNNW}. We do not include the proof,
+because the point is not the theorem: it is the size of the excess. It is
+$\Delta = 0.0031$, and the statement stops contributing altogether once the Ramsey base
+improves to $B \le 2^{1/0.5224} = 3.769$ --- an improvement of $0.79\%$, where the most
+recent step in that sequence \cite{CGMS,GNNW} was $4.8\%$, six times larger. A year of work
+on the mechanism is worth less than one sixth of one increment on $R(k,k)$, and is erased
+by the next one.
+
+That is the honest yield of the route, and it is what convinced us that the difficulty is
+not in the constant.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{fig_bound}
+\caption{Every proved lower bound for $f(n)$, as the constant $c$ in
+$f(n) \ge c\log_2 n$. Each step is an improvement to the diagonal Ramsey base $B$ in
+$R(k,k) \le B^{k+o(k)}$, read through $F \ge \hom$: $B = 4$ (Erd\H{o}s--Szekeres),
+$B = 4-2^{-7}$ \cite{CGMS}, $B = 3.8$ \cite{GNNW}. The dashed line is the ceiling of the
+entire route: Erd\H{o}s' 1947 probabilistic construction gives graphs with
+$\hom \le 2\log_2 n$, so no argument concluding a bound on $\hom$ can pass it, for any $B$.
+The conjecture asks for the constant to be unbounded.}
+\label{fig:bound}
+\end{figure}
+
+\paragraph{Why the bound has not moved.}
+We close by stating plainly what the arithmetic of the lower bound is, because it explains
+the shape of everything above; Figure~\ref{fig:bound} is the same statement as a picture. Every lower bound known for $f(n)$ --- from the original
+$(\tfrac12 - o(1))\log_2 n$ to the present constant, which simply tracks the best diagonal
+Ramsey estimate --- is the inequality $F \ge \hom$ combined with a bound on $R(k,k)$. To our
+knowledge, no worst-case lower bound for $f(n)$ has ever exhibited an induced regular
+subgraph that is neither a clique nor an independent set. And that route is capped, not
+temporarily but permanently: Erd\H{o}s' 1947 argument produces graphs with
+$\hom \le 2\log_2 n$, so no argument whose conclusion is a bound on $\hom$ can reach
+$\omega(\log n)$, whatever happens to Ramsey numbers.
+
+The four decades during which the order of $f(n)$ has not moved are therefore not evidence
+that the constant is hard to improve. The constant \emph{has} been improved, more than once;
+but that is a question about $R(k,k)$, not about this problem. They are evidence that the
+conjecture requires a mechanism which, in the worst case, has never been used.
+
+This paper is an attempt to say what that mechanism has to be, and to measure what stands in
+its way. It must be second order: Section~\ref{sec:firstorder} makes the failure of every
+first-order selection a theorem rather than an impression. It exists, with slope $2$, on the
+class containing every extremal construction known
+(Section~\ref{sec:second}). And in the general case the standard first move --- the free
+passage to $C$-Ramsey hosts, which is exactly what yields the only bound anyone has --- is
+what destroys it: the level-$3$ estimate the mechanism needs is false in that class
+(Theorem~\ref{thm:m4false}), while the class contains hosts whose $F$ is polynomial. The
+instrument that supplies the lower bound is the instrument that prevents its improvement,
+and Problem~\ref{prob:fdens} asks whether the loss is real or an artifact of taking the free
+hypothesis instead of the true one.
+
 \section{Open problems}\label{sec:open}
 
 Problems~\ref{prob:P} and~\ref{prob:Q}; whether $r^* = \tfrac34$ persists
@@ -1611,6 +1686,8 @@ Alfr\'ed R\'enyi, I).
 induced regular subgraphs}, Ars Combin. 39 (1995), 149--154.
 \bibitem{F2rank} G.~Beniamini, A.~Etgar, Y.~Kirkpatrick, \emph{The $\mathbb{F}_2$-rank
 and size of graphs}, arXiv:2206.11625 (2022).
+\bibitem{GNNW} P.~Gupta, N.~Ndiaye, S.~Norin, L.~Wei, \emph{Optimizing the CGMS upper
+bound on Ramsey numbers}, arXiv:2407.19026 (2024).
 \bibitem{GR} C.~Godsil, G.~Royle, \emph{Algebraic Graph Theory}, Graduate Texts in
 Mathematics 207, Springer, 2001.
 \bibitem{HJ} R.~A.~Horn, C.~R.~Johnson, \emph{Topics in Matrix Analysis}, Cambridge

@@ -219,9 +219,10 @@ libre del cap y con precedente acá (Lemas 9/10). ⚠ Y el barrido de R2–R6 de
   `apt install python3-venv` + venv) y `erdos` (F16als_v7, 16 cores,
   `ERDOSGROUP`/eastus2, IP <IP-RETIRADA>, **auto-shutdown 19:00**). Clave
   `secretos/erdos_key.pem`, usuario `azureuser`.
-- **Blob vigente: `arieliastorage` / `erdos-resultados`** (RG `ariel_ia_rg`). En la VM:
-  `~/subir.sh` y `~/vigia_blob.sh`. **Todo resultado va al blob**: con la VM apagada el
-  disco no se lee.
+- **Blob vigente: `arieliastorage` / `erdos-resultados`** (RG `ariel_ia_rg`).
+  ⚠⚠ **`~/subir.sh` y `~/vigia_blob.sh` NO EXISTEN en la `erdos2` reconstruida** (22/08):
+  hay que bajar por `scp` a mano o recrearlos. Con la VM apagada el disco no se lee, asi que
+  **todo resultado se baja ANTES de desalocar**.
 - ⚠ `certificar_hom.py` tiene `num_search_workers = 8` HARDCODEADO: en `erdos2` deja 72
   cores ociosos.
 - ⚠⚠ **Procesos largos en la VM**: `setsid nohup ... &` dentro de un `ssh` **no siempre
@@ -270,12 +271,13 @@ lo real es Gallai, y por álgebra lineal sobre `F₂`, que no sobrevive a `Z/q` 
 ## Qué correr cuando vuelva la VM (22/08)
 
 ```
-0. ⏸ gamma en spread 1: DETENIDA (22/08). La v1 se frena por presupuesto y la v2
-   (d variable) es PEOR — ver la regla nueva arriba. Datos en la VM: ~/gamma_spread1_vm.json
-   (v1, 20 celdas, 8 exactas) y ~/gamma_spread1_vm2.json (v2, 9 celdas, 8 exactas).
-   Los dos coinciden EXACTO a m = 24 y 32: lo = 14,12,13,13 y 16,14,14,15.
-   ⟹ hay que decidir el diseño ANTES de volver a gastar cores:
-   codigo/gamma_diseno_comparado.py compara todo-d / ventana ±3 / d-variable.
+0. ✅ gamma en spread 1: CERRADO Y DECLARADO (22/08). `documentos/gamma_spread1_2026-08-22.md`.
+   `F >= 12, 14, 19` certificado por testigo a `m = 24, 32, 48`; pendiente log-log **0,669**
+   sobre TRES ordenes. ⚠ A `m = 64` el minimo BAJA a 18 => presupuesto, no `F`, y se corta
+   ahi por el criterio prefijado. NO separa 1/2 de 2/3, y el slot [VM-4] se declara asi.
+   ⚠ (V-5) sigue en pie: mide un spread-1 TIPICO, no el minimo adversarial que pide (Q).
+   erdos2 DESALOCADA. Datos en codigo/resultados_funsearch/gamma_spread1_vm_v3.json
+   (las v1 y v2 quedan archivadas y NO se leen).
 1. hom certificados por CP-SAT de los hosts que el paper unificado cita
    (2com/4com/mult2 a m >= 1024). ⚠⚠ CORREGIDO 22/08: «los j3/advb/B_adv ya están
    certificados» era FALSO para j3/advb — no estaban en ningún archivo. Certificados

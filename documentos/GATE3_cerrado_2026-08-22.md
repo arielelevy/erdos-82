@@ -137,21 +137,57 @@ en `m` — `19, 19, 18` a `m = 48, 64, 80`. `F` de un spread-1 típico no puede 
 **presupuesto**, no por `F`, y la pendiente `0,377` no medía nada. Es la trampa de
 «barrido saturado por el techo del host», y acá el techo era el mío.
 
-**Arreglo**: `d` pasa a ser **variable del modelo** (`D = IntVar`, `deg_i == D` bajo
-`OnlyEnforceIf(x_i)`): **un** solve por `k` en vez de `d+2`. Medido:
+**Arreglo propuesto**: `d` pasa a ser **variable del modelo** (`D = IntVar`, `deg_i == D`
+bajo `OnlyEnforceIf(x_i)`): **un** solve por `k` en vez de `d+2`.
+
+### ⚠⚠⚠ Y el arreglo es una REGRESIÓN. Comparado SEED A SEED, que es como había que mirarlo
 
 ```
-             v1 (d en bucle)             v2 (d variable)
-  m = 24     lo = 12, hi sin cerrar      lo = 13-14, hi cerrado, F EXACTO en 1-2 s
-  m = 32     lo = 14, hi sin cerrar      F EXACTO en las CUATRO muestras (14,14,15,16)
+    m    seed  v1 lo  v2 lo  v1 hi  v2 hi   v1 s   v2 s   veredicto
+   24   24082     14     14     15     15      1      1   igual
+   24   24083     12     12     13     13      1      1   igual
+   24   24084     13     13     14     14      1      1   igual
+   24   24085     13     13     14     14      1      1   igual
+   32   32082     16     16     17     17     19     47   igual, v2 2,5x mas LENTO
+   32   32083     14     14     15     15     27     52   igual, v2 2x mas LENTO
+   32   32084     15     15     16     16     26     70   igual, v2 2,7x mas LENTO
+   32   32085     14     14     15     15     23     51   igual, v2 2,2x mas LENTO
+   48   48083     19     18   None   None    890   1814   v2 PEOR, y 2x mas lento
+
+  intervalos cerrados:  v1  8/20     v2  8/11   (los MISMOS ocho)
 ```
 
-⟹ **la v1 subcertificaba, y no cerró un solo intervalo en toda la corrida**. Relanzada en
-`erdos2` con `--limite 600 --procesos 20 --workers 4` (80 cores) a `m = 24…160`. La v1 quedó
-archivada como `~/gamma_v1_ARTEFACTO.json`.
+⟹ **el diagnóstico (presupuesto) sigue en pie; mi arreglo no era el arreglo.** Fijar `d` le
+da al solver una propagación mucho más fuerte —cada vértice elegido tiene **exactamente**
+`d` vecinos en `U`—; con `d` libre el modelo es flojo y el espacio más grande. El costo de
+los `d+2` solves **se paga con creces en propagación**. Lo caro de la v1 no es fijar `d`:
+es **barrer los `d` imposibles**.
 
-**Regla que esto agrega**: *cuando una cota inferior certificada no es monótona en el
-tamaño, el presupuesto es la explicación por defecto — no el objeto.*
+### ⚠ Y el error de lectura que me llevó ahí, que es el que hay que no repetir
+
+Comparé el `lo` de la v2 contra el **mínimo sobre las cuatro muestras** de la v1
+(`m = 24`: v1 min = 12) y no contra **la misma semilla** (`24082`: v1 = 14, v2 = 14).
+De ahí salió el «la v1 subcertificaba por 2 unidades ya a `m = 24`», que es **falso**: son
+idénticos. También escribí que la v1 «no cerró ni un intervalo», y cerró **8 de 20** — los
+mismos ocho que la v2. Las dos afirmaciones estaban en el commit `5776204` y en `CLAUDE.md`,
+y quedan corregidas acá.
+
+> **Regla nueva: para comparar dos instrumentos, aparear por SEMILLA. Un mínimo sobre
+> muestras no se compara contra un valor.** Es la hermana de la regla de Simpson del 22/08:
+> las dos son «agregué antes de comparar».
+
+### El diseño que queda por decidir
+
+La hipótesis viva es que lo caro son los `d` imposibles: en un grafo de grados `{d, d+1}`
+un inducido de tamaño `k` tiene grado esperado `≈ kd/m`, así que un barrido en **ventana**
+alrededor de ese centro daría propagación fuerte **y** pocos solves.
+`codigo/gamma_diseno_comparado.py` mide los tres (todo-`d` / ventana ±3 / `d` variable)
+sobre el mismo grafo y el mismo `k`, criterios (D-1)…(D-5) prefijados. **La corrida en
+`erdos2` está DETENIDA hasta que eso decida** — no tiene sentido gastar 80 cores a
+US$6,5/h en el peor de los tres.
+
+**Y la regla que el diagnóstico sí agrega**: *cuando una cota inferior certificada no es
+monótona en el tamaño, el presupuesto es la explicación por defecto — no el objeto.*
 
 ## 4. Código
 

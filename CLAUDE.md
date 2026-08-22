@@ -140,10 +140,18 @@ libre del cap y con precedente acá (Lemas 9/10). ⚠ Y el barrido de R2–R6 de
   certificada.
 - ⚠⚠ **Si una cota INFERIOR certificada no es MONÓTONA en el tamaño, la explicación por
   defecto es el PRESUPUESTO, no el objeto.** La corrida `gamma` v1 dio `19, 19, 18` a
-  `m = 48, 64, 80` porque `hay_testigo` resolvía un modelo por cada `d` (hasta 39 solves ×
-  45 s **para un solo `k`**). Con `d` como **variable del modelo** (`D = IntVar`,
-  `deg_i == D` bajo `OnlyEnforceIf`) es UN solve por `k`: cierra `F` exacto a `m = 32`
-  donde la v1 no cerró ni un intervalo. `documentos/GATE3_cerrado_2026-08-22.md` §3.
+  `m = 48, 64, 80`, y `F` de un spread-1 típico no puede hacer eso.
+- ⚠⚠⚠ **Pero el diagnóstico correcto NO implica que el arreglo lo sea, y acá el mío fue una
+  REGRESIÓN.** Puse `d` como variable del modelo (un solve por `k` en vez de `d+2`) y la
+  comparación **seed a seed** contra la v1 dice: idénticos a `m = 24`, idénticos a `m = 32`
+  pero **2,5× más lento**, y a `m = 48` **PEOR** (`lo = 18` contra `19`) y 2× más lento.
+  Fijar `d` le da al solver una propagación mucho más fuerte (cada vértice elegido tiene
+  **exactamente** `d` vecinos en `U`); con `d` libre el modelo es flojo. ⟹ lo caro de la v1
+  no era fijar `d`: era **barrer los `d` imposibles**.
+  ⚠ Y el error de lectura que lo causó: comparé el `lo` de la v2 contra el **mínimo sobre
+  muestras** de la v1, no contra **la misma seed**. `documentos/GATE3_cerrado_2026-08-22.md`
+  §3. **Regla: para comparar dos instrumentos, aparear por semilla; un mínimo sobre muestras
+  no se compara con un valor.**
 - ⚠ **Antes de leer un barrido, verificar que no esté saturado por el techo del host**, y
   que el objeto medido sea el objeto del enunciado (falló cuatro veces).
 - ⚠ **Trampa del `m` chico: SIETE veces.** Antes de concluir de una curva plana, derivar
@@ -262,9 +270,12 @@ lo real es Gallai, y por álgebra lineal sobre `F₂`, que no sobrevive a `Z/q` 
 ## Qué correr cuando vuelva la VM (22/08)
 
 ```
-0. ⏳ CORRIENDO en erdos2: gamma en spread 1, v2 (d como variable). m = 24..160, 4 muestras,
-   600 s/decisión, 20x4 = 80 cores. ⚠ La v1 era ARTEFACTO DE PRESUPUESTO (ver la regla
-   nueva arriba); quedó archivada en ~/gamma_v1_ARTEFACTO.json y NO se lee.
+0. ⏸ gamma en spread 1: DETENIDA (22/08). La v1 se frena por presupuesto y la v2
+   (d variable) es PEOR — ver la regla nueva arriba. Datos en la VM: ~/gamma_spread1_vm.json
+   (v1, 20 celdas, 8 exactas) y ~/gamma_spread1_vm2.json (v2, 9 celdas, 8 exactas).
+   Los dos coinciden EXACTO a m = 24 y 32: lo = 14,12,13,13 y 16,14,14,15.
+   ⟹ hay que decidir el diseño ANTES de volver a gastar cores:
+   codigo/gamma_diseno_comparado.py compara todo-d / ventana ±3 / d-variable.
 1. hom certificados por CP-SAT de los hosts que el paper unificado cita
    (2com/4com/mult2 a m >= 1024). ⚠⚠ CORREGIDO 22/08: «los j3/advb/B_adv ya están
    certificados» era FALSO para j3/advb — no estaban en ningún archivo. Certificados

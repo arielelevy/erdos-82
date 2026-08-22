@@ -85,11 +85,24 @@ def spread1_graph(m, d, seed, sweeps=40):
     return A
 
 
-def _modelo(A, k):
-    """UN modelo: d es VARIABLE. Antes se resolvia un modelo por cada d en 0..d+1,
-    o sea hasta 39 solves de 45 s para decidir un solo k -- y por eso el ascenso se
-    frenaba por PRESUPUESTO y no por F (la cota inferior salio NO MONOTONA en m:
-    19, 19, 18 a m = 48, 64, 80, que F de un spread-1 tipico no puede hacer)."""
+def _modelo_d_fijo(A, k, dd):
+    from ortools.sat.python import cp_model
+    m = A.shape[0]
+    mod = cp_model.CpModel()
+    x = [mod.NewBoolVar(f"x{i}") for i in range(m)]
+    mod.Add(sum(x) == k)
+    for i in range(m):
+        vec = [x[j] for j in range(m) if j != i and A[i, j]]
+        if vec:
+            mod.Add(sum(vec) == dd).OnlyEnforceIf(x[i])
+        elif dd != 0:
+            mod.Add(x[i] == 0)
+    return mod, x
+
+
+def _modelo_d_libre(A, k):
+    """d como variable: mas flojo para BUSCAR, pero COMPLETO -- es el unico de los dos
+    cuyo INFEASIBLE prueba que no existe inducido regular de tamano k (con cualquier d)."""
     from ortools.sat.python import cp_model
     m = A.shape[0]
     mod = cp_model.CpModel()
@@ -98,30 +111,59 @@ def _modelo(A, k):
     mod.Add(sum(x) == k)
     for i in range(m):
         vec = [x[j] for j in range(m) if j != i and A[i, j]]
-        gi = mod.NewIntVar(0, len(vec), f"g{i}")
+        gi = mod.NewIntVar(0, max(1, len(vec)), f"g{i}")
         mod.Add(gi == sum(vec)) if vec else mod.Add(gi == 0)
         mod.Add(gi == D).OnlyEnforceIf(x[i])
-    return mod, x, D
+    return mod, x
 
 
-def hay_testigo(A, k, dmax, limite, workers):
-    """existe inducido regular de tamano k?  (True/False/None, d).
-    None = timeout: NUNCA se lee como «no existe» (V-2)."""
+def _correr(mod, x, A, k, limite, workers):
     from ortools.sat.python import cp_model
-    m = A.shape[0]
-    mod, x, D = _modelo(A, k)
     s = cp_model.CpSolver()
     s.parameters.max_time_in_seconds = limite
     s.parameters.num_search_workers = workers
     est = s.Solve(mod)
     if est in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-        U = [i for i in range(m) if s.Value(x[i])]
+        U = [i for i in range(A.shape[0]) if s.Value(x[i])]
         ds = [sum(1 for u in U if u != v and A[v, u]) for v in U]
-        assert len(set(ds)) == 1 and len(U) == k, "testigo INVALIDO"
+        assert len(U) == k and len(set(ds)) == 1, "testigo INVALIDO"
         return True, ds[0]
     if est == cp_model.INFEASIBLE:
         return False, None
     return None, None
+
+
+def hay_testigo(A, k, dgraf, limite, workers, ventana=3):
+    """COTA INFERIOR, la barata. Barre d en VENTANA alrededor de k*dgraf/m, que es el
+    grado inducido esperado, en orden de distancia creciente al centro.
+
+    ⚠ Un False de esta funcion NO prueba que no exista: prueba que no existe con d EN LA
+    VENTANA. Solo sirve para la direccion barata (testigo). Para la cara esta no_existe().
+
+    Medido a m=48 (codigo/gamma_diseno_comparado.py, criterios (D-1)..(D-5)): ventana 83 s
+    contra 476 s de barrer todo d y 100 s de d-variable, y encuentra testigo a k=19 donde
+    barrer-todo se queda en UNKNOWN tras 19 solves."""
+    m = A.shape[0]
+    centro = round(k * dgraf / m)
+    orden = sorted((d for d in range(0, min(k - 1, dgraf + 1) + 1)
+                    if abs(d - centro) <= ventana), key=lambda d: abs(d - centro))
+    incierto = False
+    for dd in orden:
+        mod, x = _modelo_d_fijo(A, k, dd)
+        r, di = _correr(mod, x, A, k, limite, workers)
+        if r is True:
+            return True, di
+        if r is None:
+            incierto = True
+    return (None if incierto else False), None
+
+
+def no_existe(A, k, limite, workers):
+    """COTA SUPERIOR, la cara. Usa el modelo COMPLETO (d libre): solo su INFEASIBLE
+    certifica. Un timeout se reporta como «sin cerrar», nunca como «no existe» (V-2)."""
+    mod, x = _modelo_d_libre(A, k)
+    r, _ = _correr(mod, x, A, k, limite, workers)
+    return r is False
 
 
 def celda(arg):
@@ -131,12 +173,11 @@ def celda(arg):
     gr = A.sum(axis=1)
     assert gr.max() - gr.min() == 1, f"(V-1) FALLA m={m}: spread {gr.max()-gr.min()}"
     assert set(np.unique(gr).tolist()) <= {d, d + 1}, f"(V-1) FALLA m={m}"
-    dmax = d + 1
     # --- cota INFERIOR por testigos, subiendo en pasos geometricos y luego finos
     lo = 1
     k = 4
     while k <= min(m, techo):
-        ok, _ = hay_testigo(A, k, dmax, limite, workers)
+        ok, _ = hay_testigo(A, k, d, limite, workers)
         if ok is True:
             lo = k
             k = int(k * 1.5) + 1
@@ -144,15 +185,14 @@ def celda(arg):
             break
     k = lo + 1
     while k <= min(m, techo):
-        ok, _ = hay_testigo(A, k, dmax, limite, workers)
+        ok, _ = hay_testigo(A, k, d, limite, workers)
         if ok is True:
             lo = k
             k += 1
         else:
             break
-    # --- cota SUPERIOR: infactibilidad en lo+1
-    ok, _ = hay_testigo(A, lo + 1, dmax, limite, workers)
-    hi = (lo + 1) if ok is False else None
+    # --- cota SUPERIOR: infactibilidad en lo+1, con el modelo COMPLETO
+    hi = (lo + 1) if no_existe(A, lo + 1, limite, workers) else None
     return {"m": m, "d": d, "seed": seed, "lo": lo, "hi": hi,
             "exacto": bool(hi == lo + 1), "segundos": round(time.time() - t0, 1)}
 
@@ -166,7 +206,7 @@ def main():
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--techo", type=int, default=10**9)
     ap.add_argument("--seed", type=int, default=82)
-    ap.add_argument("--out", default="gamma_spread1_vm2.json")
+    ap.add_argument("--out", default="gamma_spread1_vm3.json")
     a = ap.parse_args()
 
     tareas = []

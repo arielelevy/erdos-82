@@ -134,6 +134,32 @@ del paper A/B        el paso suave no-graphon (Esquema: dos términos Theta(sigm
 
 ## 6. Otras líneas vivas (sin trabajo asignado)
 
+- ★★★ **LA BARRERA DEL CRECIMIENTO INCREMENTAL (22/08)** —
+  `documentos/barrera_crecimiento_2026-08-22.md`. **Lema del Paso Unitario, PROBADO en dos
+  líneas**: si `U` es inducido `d`-regular y `U ∪ {v}` también es regular, entonces
+  `U ∪ {v}` es **homogéneo** (independiente o clique) — porque `A_uv` tiene que ser
+  constante sobre `U`, y las dos ramas dan `d = 0` o `d = k−1`. Verificado
+  **exhaustivamente** sobre todos los grafos etiquetados `n ≤ 6`: **563.428 casos, 0
+  contraejemplos, y 0 casos de grado medio**.
+  ★★ **Cierra el diagnóstico del perfil por grado**: todo método incremental construye
+  agregando de a un vértice ⇒ lo que construye es homogéneo ⇒ capeado por
+  `hom ≤ 2log₂n` ⇒ **no puede tocar el grado medio, que es donde vive toda la ganancia**.
+  ⇒ Ramsey no es una coincidencia del método: es el **techo exacto de toda una familia**,
+  identificada por una propiedad sintáctica. Es una barrera del §9, del tipo fuerte: se
+  aplica a métodos que ni se inventaron.
+  ★ **Y deja el filtro barato para juzgar ideas nuevas sin implementarlas**: *si el método
+  construye agregando de a un vértice, está capeado en `2log₂n` antes de empezar.*
+  ⛔ **Y mata la idea 3 de `ideas_ataque`** (el gadget de crecimiento): el cap por bloques de
+  tamaño `w` es `k ≤ 2w log n / log(πw/2)`, que crece **linealmente** en `w`, así que llegar a
+  `n^{2/3}` pide `w = Θ(k)` — no es crecimiento, es construir todo de una. Es el MISMO
+  primer momento que `R1_no_hay_local` ya tenía enterrado.
+  ⚠ El chequeo numérico de (C-2) es sólo de orden de magnitud (razón 0,61–3,79, conteos < 1);
+  lo que sostiene el argumento es el escalado, no esos números.
+  ⇒ de las tres ideas de `ideas_ataque_2026-08-22` sobreviven **§1 (dualidad tipo Tutte)** y
+  **§2 (el palíndromo `N_{k,d}(G) = N_{k,k−1−d}(Ḡ)`)**, y la §1 sale **reforzada**: si ningún
+  método incremental sirve, hay que ir a uno GLOBAL, y la dualidad es la única familia global
+  que el repo nunca tocó.
+
 - ★★ **EL PERFIL POR GRADO (22/08), y la reformulación que sale de él.**
   `documentos/perfil_por_grado_2026-08-22.md`. Descomponer `F = max_d F_d` grado por grado
   —que el repo nunca hizo— separa las dos familias con el discriminante prefijado:

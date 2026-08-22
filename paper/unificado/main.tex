@@ -1004,11 +1004,9 @@ The density half of the cap does more than obstruct: it refutes.
 \begin{theorem}[the level-3 fourth moment fails in the class]\label{thm:m4false}
 For every $C > 2$ there are $C$-Ramsey graphs on $m$ vertices, for all large $m$, with
 \[
-  \sum_{|W| = 4} f_W^3 \;=\; \Theta(m^4),
-  \qquad
-  \frac{\text{matricial part}}{m^5} \;=\; \Theta(m),
-  \qquad
-  M_4(j{=}3) \;=\; \Theta(m^2) .
+  \sum_{|W| = 4} f_W^3 \;=\; \Theta(m^4)
+  \qquad\text{and}\qquad
+  M_4(j{=}3) \;=\; \Omega(m^2) .
 \]
 In particular $(\mathrm{M4}\text{-}j3)$ is false under the Ramsey hypothesis alone, for
 every $C > 2$.
@@ -1016,13 +1014,32 @@ every $C > 2$.
 
 \begin{proof}
 Take $G_1 = G(m,1-h)$ from Lemma~\ref{lem:corner}, which is $C$-Ramsey whp, and write
-$\eps_0 = 2h-1$, a constant. For $|W| = 4$ and $v \notin W$ the four signs $x_{iv}$,
-$i \in W$, are independent with mean $\eps_0$, so $\mathbb{E}[f_W] = \eps_0^4 + O(1/m)$
-and $\sum_{|W|=4} f_W^3 = \binom{m}{4}\bigl(\eps_0^{12} + 3\eps_0^4/m\bigr)(1+o(1))
-= \Theta(m^4)$. The matricial part is $\Theta(m)$ after division by $m^5$ by
-Remark~\ref{prop:matricial} with $\mu = \eps_0^2$ a constant, and the two combine through
-Lemma~\ref{lem:decomp}.
+$\eps_0 = 2h-1 \in (0,1)$, a constant.
+
+\emph{The sum.} For $|W| = 4$ and $v \notin W$ the four signs $x_{iv}$, $i \in W$, are
+independent with mean $\eps_0$, so $\mathbb{E}[f_W] = \eps_0^4 + O(1/m)$ and, expanding the
+third moment of a sum of $m$ independent bounded terms,
+$\mathbb{E}\bigl[\sum_{|W|=4} f_W^3\bigr]
+= \binom{m}{4}\bigl(\eps_0^{12} + 3\eps_0^4/m + O(m^{-2})\bigr) = \Theta(m^4)$.
+For concentration, view $\sum_{|W|=4}f_W^3$ as a function of the $\binom m2$ independent
+edge indicators. Flipping one edge $\{i,v\}$ changes $x_{iv}$ only, hence changes $f_W$ by
+at most $2/m$ for each of the $\binom{m-1}{3}$ sets $W \ni i$ and leaves the others fixed;
+since $|f_W| \le 1$, each term $f_W^3$ moves by at most $6/m$, so the total moves by at
+most $c\,m^2$. McDiarmid's inequality then gives deviations $O(m^{3}\sqrt{\log m})$, which
+is $o(m^4)$.
+
+\emph{The moment.} By Lemma~\ref{lem:decomp}, $\sum T_3^4 = \text{matricial} + D$ with
+$D = 24m^3\sum_{|W|=4}f_W^3$. The matricial part equals
+$(3m-2)m^4 + (6m-8)\,m^3\sum_{v \ne v'}\rho^3$, and on $G_1$ we have
+$\mathbb{E}[\rho(v,v')] = \eps_0^2 > 0$ for $v \ne v'$ with the same concentration
+argument, so $\sum_{v\ne v'}\rho^3 > 0$ and the matricial part is positive whp. Hence
+$\sum T_3^4 \ge D = \Theta(m^7)$, i.e.\ $M_4(j{=}3) = \Omega(m^2)$.
 \end{proof}
+
+The matricial part is in fact $\Theta(m^6)$ here, by Remark~\ref{prop:matricial} with
+$\mu = \eps_0^2$; we do not use this, since positivity is all the argument needs, and
+Remark~\ref{prop:matricial} is a computation rather than a theorem. It is visible in the
+measurements below.
 
 The three growth rates are measured on $G_1$ at $m = 256, 512, 1024$: the sum
 $\sum f_W^3/m^2$ reads $8.8$, $26.3$, $89.4$ at $C = 6$ and $35.6$, $124.4$, $463.6$ at
@@ -1608,6 +1625,49 @@ modularity of a block depends on its \emph{crossing} density as well, and
 Erd\H{o}s--Szemer\'edi bounds only induced densities, so the restriction direction for
 $\kappa$ would need a bipartite Ramsey-type input.
 \end{problem}
+
+\paragraph{What the cap does and does not touch.}
+Since Section~\ref{sec:pinning} closes some approaches and not others, we set out the
+classification, both to say what we think remains and so that a reader can disagree with a
+specific line rather than with a mood. The question in each case is whether the approach
+draws its leverage from a scalar feature of the host being pinned near $\tfrac12$; those
+that do are subject to the cap, and those that do not are untouched by anything in this
+paper.
+
+\begin{center}\footnotesize
+\begin{tabular}{p{0.42\textwidth}p{0.16\textwidth}p{0.34\textwidth}}
+\toprule
+approach & leverage & status after Section~\ref{sec:pinning}\\
+\midrule
+Direct count of regular $y$-sets via switchings & joint anticoncentration & untouched in its
+core; its non-locality lemma does pass through density. All-or-nothing: it \emph{is} the
+conjecture\\
+\textbf{Stability / containers at level $j=3$} & structure from absence & \textbf{untouched, and
+the one we would pursue}; see below\\
+Regularized Motzkin--Straus & none & untouched; the instrument needs rebuilding\\
+Delocalization of the top eigenvectors & modularity pinning & \textbf{capped}, at
+$C_0 = 4.546$ (Corollary~\ref{cor:C0})\\
+Second moment at level $3$ & density pinning & \textbf{refuted} (Theorem~\ref{thm:m4false})\\
+Existence of $C$-Ramsey hosts of density $o(1)$ & \emph{is} a density question &
+reframed: by Lemma~\ref{lem:corner} the answer tends to ``yes, and unrestricted'' as
+$C\to\infty$\\
+Weak (Frieze--Kannan) regularity & density, not degrees & suspect for the same reason;
+we have not examined it\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The line we would take is the second. It asks for structure from absence --- \emph{if $G$
+has no regular induced set of size $y$, then $G$ is forced into a configuration with large
+$\hom$} --- rather than for a count, so it does not consume the density that
+Section~\ref{sec:pinning} shows the class does not supply. It has a precedent in this
+problem: the mod-$2$ shadow of the regularity condition was settled exactly this way, by
+showing that degeneracy at level $y$ forces $\hom \ge \lceil m/2\rceil$; what is open is the
+passage from the shadow to integer regularity. And unlike the first line it yields partial
+theorems on its own --- a bound of the form ``graphs with no regular structure at level
+$j=3$ have $\hom \ge \cdots$'' is a result whether or not the conjecture follows. Its first
+genuinely open case is the one this paper has been about, and
+Problem~\ref{prob:rank} is that case reduced to a single scalar.
 
 \begin{problem}[how much does the free reduction lose?]\label{prob:fdens}
 Is there a constant $K$ such that every graph on $m$ vertices with $F(G) \le K\log m$ has

@@ -895,3 +895,59 @@ exacto de §39. Misma estructura que el item 2.
 vara, tal como el aparato la consume, promedia sobre **celdas de un host**. Esa transferencia
 —`(1r)`— **no está hecha**, y es la misma brecha modelo-objeto que el repo ya arrastra para
 la DFT. Un enunciado honesto del teorema tendría que ser **sobre el ensemble**, y decirlo.
+
+---
+
+# (1r): un asidero estructural real, y un test mío mal diseñado
+
+## 42. ★ El signo factoriza PUNTUALMENTE, sin promediar sobre grafos
+
+De TD-F′, para un host **fijo**:
+
+```
+T(J₀,τ) = Σ_F η_F · Π_{u∈F∖J₀} χ_{J'}(u) ,      χ_{J'}(u) = (−1)^{|N(u)∩J'|}
+```
+
+★ y `ε_u := χ_{J'}(u)` es un **signo FIJO por vértice**, determinado por el host. Luego
+
+```
+T = Σ_F η_F · Π_{u∈F∖J₀} ε_u
+```
+
+**(R1-1) VERIFICADO: 0 fallas**, comprobando `Π ε_u` contra el signo directo de TD-F′ sobre
+**todos** los `F` en 60 hosts aleatorios (`k = 10`, `w = 2`).
+
+⟹ **el objeto por host tiene la MISMA estructura de carácter producto** que el del ensemble:
+lo que cambia es dónde vive la aleatoriedad —en `F`, no en el grafo—, y el parámetro pasa a
+ser `p = #{u ∉ J₀ : |N(u) ∩ J'| impar}`. Si `η_F` dependiera sólo de `|F|`, la suma interna
+sería el simétrico elemental `e_j(ε)`, o sea otra vez un Krawtchouk con parámetro `p`.
+
+**Eso es un asidero real para (1r)**: la brecha deja de ser «el modelo es otro objeto» y pasa
+a ser «hay que controlar `η_F`».
+
+## 43. ⚠ Y un test mío que no sirve, registrado
+
+Para medir el lado cuantitativo puse `η ≡ 1`. **Degenerado por construcción**:
+
+```
+Σ_F Π_{u∈F∖J₀} ε_u  =  Π_u (1 + ε_u)  =  0    en cuanto UN SOLO ε_u = −1
+```
+
+Por eso los 60 hosts dieron ratio `0,000000` y la correlación salió `nan`. El test no
+discrimina nada. (Y de paso: `max_j |K_j(p)|/C(M,j) = 1` siempre, porque `j = 0` da `K = C`.)
+
+⟹ **medir el lado cuantitativo de (1r) pide el `η_F` real**, que vive en `sigma_celda.jl` y
+no es un toy. No está hecho.
+
+## 44. Estado de (1r)
+
+```
+la estructura       ★ el signo factoriza PUNTUALMENTE como prod de signos fijos por
+                    vertice  --  VERIFICADO, 0 fallas, y es consecuencia directa de TD-F'
+el parametro        p = #{u fuera de J0 : |N(u) cap J'| impar}   -- bien definido por host
+lo que falta        controlar eta_F: si dependiera solo de |F| saldria un Krawtchouk en p
+                    y (1r) cerraria. No depende solo de |F|.
+mi test             ⚠ mal diseñado (eta = 1 lo vuelve identicamente 0). No se lee.
+```
+
+⟹ (1r) pasa de «brecha conceptual» a «una pregunta concreta sobre `η_F`». Sigue **abierta**.

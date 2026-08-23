@@ -603,3 +603,69 @@ cota.**
 ⟹ **quedan DOS ítems, los dos específicos y nombrados** — `8b` y el residuo `(1r)` — en vez
 de un problema abierto. Ninguno de los dos es la asintótica que parecía hacer falta al
 empezar.
+
+---
+
+# 8b resuelto (el peso `N` es irrelevante) — y aparece una condición nueva
+
+## 29. `N(n)` no cambia nada
+
+⚠ Mi argumento a favor de 8b era **falso como mecanismo**: dije que las esquinas son
+secuencias desbalanceadas con menos grafos y que `N` las suprimiría. Pero las tres clases
+tienen bases de grado **distintas** (`q, q−1, q−2`), así que `N` prefiere poner `S` en la
+clase de grado bajo — **empuja hacia una esquina, no en contra.**
+
+**Medido con el `N` verdadero** (`codigo/vara_paso8b.py`; contador por DP exacto sobre
+aristas, validado contra enumeración exhaustiva: **7477 secuencias, 0 discrepancias**):
+
+```
+  k     clases       m_j      E_p|κ| (N real)    tasa      (N = 1)     tasa    vs 0,941
+  8   [2, 2, 4]  [2, 2, 0]      1,000000e+00   1,0000   1,000e+00   1,0000  !! EXCEDE
+  9   [3, 3, 3]  [3, 1, 0]      4,412766e-01   0,8491   4,444e-01   0,8503     CUMPLE
+ 10   [3, 3, 4]  [3, 2, 0]      4,418887e-01   0,8493   4,444e-01   0,8503     CUMPLE
+ 11   [3, 3, 5]  [3, 2, 0]      4,581673e-01   0,8780   4,545e-01   0,8769     CUMPLE
+ 12   [4, 4, 4]  [4, 2, 0]      2,113790e-01   0,7718   2,121e-01   0,7723     CUMPLE
+```
+
+★★ **Las dos columnas coinciden a menos del 1 %.** El mecanismo que yo temía existe pero es
+**cuantitativamente despreciable**: la entropía domina. ⟹ **8b se responde, y a favor.**
+
+⚠ Y una nota de método: la primera versión del contador `N` memoizaba sobre grados
+**ordenados** y mezclaba etiquetados — falló su propio criterio (P8-1) con **69
+discrepancias**. El criterio de validación estaba puesto antes y lo cazó. La versión buena
+es un DP sobre aristas que no ordena nada.
+
+## 30. ⚠ Pero aparece una condición que no estaba: `J₀` no puede tragarse una clase
+
+El caso `k = 8` da tasa **exactamente `1,0000`**, y no es ruido. Ahí `m_j = M_j` en dos
+clases: **`J₀` contiene clases enteras**. Y si `J₀ ⊇` clase `j`,
+
+```
+K_n^{(M)}(M) = (−1)^n C(M,n)     ⟹     |κ_j| = 1  EXACTO
+```
+
+esa clase **no puede cancelar nada**, por construcción. No hay cota que lo arregle: es una
+identidad.
+
+⟹ **condición nueva para la cadena**: las clases que cargan el carácter tienen que ser
+**estrictamente mayores** que su intersección con `J₀`, con holgura. En el test aparece
+porque ordené las clases y tomé `J₀ = {1,…,w}`, que es el arreglo **más adverso**; con `J₀`
+fijo y `(a,b)` variando, los `m_j` se reparten. Pero **es un caso real y hay que excluirlo
+en el enunciado**, no barrerlo.
+
+## 31. La cadena, actualizada
+
+```
+1-6   algebra exacta, verificada exhaustivamente                     PROBADO
+7     el lema de la integral Beta, uniforme en n                     PROBADO
+(1)   el enlace Λ_w = E[s²] ⟹ basta cota puntual sobre s             VERIFICADO
+8a    p evita las esquinas de la clase que carga el caracter         MEDIDO, tasa <= 0,58
+8b    el peso N(n) no empuja a las esquinas                          RESUELTO: N es
+                                                                     irrelevante (<1 %)
+8c    ⚠ NUEVO: J0 no puede contener una clase entera                 CONDICION A EXCLUIR
+(1r)  del ensemble PURO a las celdas de un host real                 ABIERTO
+```
+
+⚠ Y las tasas medidas a `k = 9..12` son `0,85 / 0,85 / 0,88 / 0,77`: **cumplen la vara pero
+sin holgura grande, y no son monótonas**. A estos `k` las clases tienen 3 o 4 elementos, así
+que la granularidad domina. No se extrapola.

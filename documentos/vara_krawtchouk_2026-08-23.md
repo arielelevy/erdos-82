@@ -734,3 +734,87 @@ mismo mecanismo.
 
 ⟹ **la cadena está cerrada como argumento y medida en todo su rango; falta escribir el
 paso 8 con rigor y cerrar `(1r)`.**
+
+---
+
+# ★★★ El paso 8, cerrado como COTA — con un chequeo finito en `k ≤ 10`
+
+## 35. ITEM 1: `P(J₀ = unión de clases)`, en cerrado
+
+`J₀` es unión de clases ⟺ los valores de `a_i+b_i` en `J₀` y fuera son **disjuntos**. Con
+`a_i+b_i ∈ {0,1,2}` de probabilidades `(¼, ½, ¼)`, sumando sobre los seis subconjuntos
+propios `V ⊂ {0,1,2}`:
+
+```
+P(k,w) = Σ_V p_V^w (1 − p_V)^{k−w}
+```
+
+Con `w = k/2` domina `V = {1}` y `V = {0,2}` (`p = ½`), dando `2·2^{−k}`; los otros cuatro
+dan `(3/16)^{k/2} = 0,433^k`, menor. ⟹ **`P ≈ 2^{1−k}`, tasa `≈ ¼`.**
+
+**Verificado contra Monte Carlo:**
+```
+    k     cerrada       2^{1−k}      MonteCarlo      tasa
+   10   2,8801e-03   1,9531e-03    2,6900e-03     0,3104
+   12   6,6209e-04   4,8828e-04    6,5000e-04     0,2952
+   16   3,6628e-05   3,0518e-05    3,5000e-05     0,2789
+   20   2,1222e-06   1,9073e-06    5,0000e-06     0,2708
+```
+⟹ **item 1 PROBADO** (fórmula cerrada elemental), con tasa `≈ 0,28` contra la vara `0,941`.
+
+## 36. ITEM 2: la cota, y por qué no hay problema de esquinas
+
+Con `N = 1`, `p(n) = Π_j C(M_j,n_j)/C(k,s)`, así que **los binomiales se cancelan** contra
+los denominadores de `κ`:
+
+```
+E_p[|κ|] = (1/C(k,s)) · Σ_{n₀+n₁+n₂=s} Π_j |K_{n_j}^{(M_j)}(m_j)|
+         ≤ (s+1)² · Π_j B_j / C(k,s) ,        B_j = (2^{M_j}/π)·B((m_j+1)/2,(M_j−m_j+1)/2)
+```
+
+★ usando que el **Lema de §22 es uniforme en `n`**. **No hay problema de esquinas**: el lema
+no depende de `n`, así que el término de esquina se acota igual que los demás.
+
+```
+    k        clases          m_j     E exacto     cota lema   dom   tasa cota
+   12     [4, 4, 4]    [2, 2, 2]   2,1645e-02   4,2424e-01    si     0,8668
+   24     [8, 8, 8]    [4, 4, 4]   3,4170e-04   1,3499e-02    si     0,6985
+   48  [16, 16, 16]    [8, 8, 8]   8,3856e-08   6,6478e-06    si     0,6085
+   64  [21, 21, 22] [10, 10, 12]   4,0526e-10   3,7185e-08    si     0,5859
+```
+**Domina en todas, y la tasa decrece monótona `0,867 → 0,586`.**
+
+## 37. ⚠ Pero la cota falla en `k ≤ 10`, y hay que decir cómo se repara
+
+```
+    k      clases        m_j     E exacto      cota    tasa cota
+    6   [2, 2, 2]  [1, 1, 1]   0,0000e+00   1,65e+00     1,1820  !! EXCEDE
+    8   [2, 2, 4]  [1, 1, 2]   8,5714e-02   1,16e+00     1,0373  !! EXCEDE
+    9   [3, 3, 3]  [1, 1, 2]   9,5238e-02   9,71e-01     0,9941  !! EXCEDE
+   10   [3, 3, 4]  [2, 2, 1]   6,3492e-02   1,05e+00     1,0095  !! EXCEDE
+   11   [3, 3, 5]  [1, 1, 3]   4,7619e-02   6,10e-01     0,9209     CUMPLE
+```
+
+⚠ **Y el objeto exacto ahí está PERFECTO**: a `k = 6` da `0,0000` (cancelación total) y a
+`k = 8,9,10` las tasas exactas son `0,54 / 0,62 / 0,58`, muy debajo de `0,941`. **Es la cota
+la que es floja**, por el factor `(s+1)²` y porque el Beta es crudo cuando `M_j` vale 2 o 3.
+
+⟹ **reparación estándar: `k ≤ 10` es un CHEQUEO FINITO.** La cota cubre `k ≥ 11`; abajo se
+computa exacto. ⚠ Pero ese chequeo hay que hacerlo sobre **todas** las configuraciones
+`(M, m, s)` de esos `k`, **excluyendo** las malas de §35 — no sólo sobre la proporcional que
+está en la tabla. **No está hecho.**
+
+## 38. Estado del paso 8
+
+```
+item 1  P(J0 = union de clases) ~ 2^{1-k}, tasa 0,28       PROBADO (cerrado + MC)
+item 2  la cota (s+1)^2 prod B_j / C(k,s), sin esquinas    PROBADA para k >= 11
+        idem, k <= 10                                       ⚠ la cota no alcanza;
+                                                            el exacto SI, pero el chequeo
+                                                            finito no esta hecho
+8b      N = 1                                               medido <1 % a k <= 12, NO probado
+```
+
+⟹ **el paso 8 pasa de «medido» a «probado para `k ≥ 11`, con un chequeo finito pendiente
+abajo y la hipótesis `N = 1` sin probar».** Es la primera vez que hay una cota y no sólo una
+tabla.

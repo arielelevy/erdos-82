@@ -39,6 +39,30 @@ ordenes de magnitud.
 `t ≈ log m`** (el del teorema de estabilidad). Sigue siendo correcto y autonomo, pero su
 aplicabilidad es mas angosta de lo que yo dije.
 
+## ⚠⚠⚠ SEGUNDA CORRECCION, y es mayor: la CADENA ENTERA esta en TD_reparacion §3 (09/08)
+
+Al chequear si mi cadena duplicaba `TD_reparacion` §2 —como me correspondia hacer— resultó
+que está en **§3**, y completa:
+
+> **Lema TD-F (factorización del signo)** — *Probado, **0 fallas sobre 4348 tests exactos***:
+> `(−1)^{⟨J,π⟩} = ρ(J₀)·(−1)^{w(q_F+1)}·(−1)^{⟨τ,π⟩}·Π_{u∈F∖J₀} χ_{J₀}(u)`, con
+> `χ_{J₀}(u) = (−1)^{|N(u)∩J₀|}`.
+>
+> **Contraste de control (Probado, exacto)**: si la familia fuera libre,
+> `T = e_{k−w}(χ_{J'}|_Ω) = **K_{k−w}(N;|Ω|)**` con `N = #{u : χ_{J'}(u) = −1}`, y
+> `|T|/C(|Ω|,k−w) = |1−2N/|Ω||^{k−w}·(1+O((k−w)²/|Ω|))`.
+>
+> «**Krawtchouk otra vez, tercera aparición en esta nota**.»
+
+⇒ **todo lo estructural de esta nota estaba probado el 09/08**: la factorización del signo,
+el simétrico elemental = Krawtchouk, el parámetro como conteo de signos negativos, y hasta
+la forma `ρ^{k−w}` **con su término de error** (que es justo lo que yo «refuté» hoy sin ver
+que el error ya estaba escrito).
+
+**Lo que hice fue una REDERIVACION.** Tiene algún valor como validación independiente —mis
+verificaciones exhaustivas son nuevas y dan 0 fallas contra las suyas— pero **lo presenté
+como hallazgo y no lo es**.
+
 ## Que queda en pie de esta nota
 
 ```

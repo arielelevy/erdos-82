@@ -366,3 +366,80 @@ codigo/vara_paso6_lineales.py    agrupando por (L1,L2): 0,00 % con grupos NO tri
 codigo/vara_tres_krawtchouk.py   (T3-1) la identidad, exacta en enteros, 16/16
                                  (T3-2) la cota ingenua, vacua en 16/16
 ```
+
+---
+
+# La cota de silla: el `1/2` tiene derivación — y qué queda, exactamente
+
+## 19. Un intento fallido primero, y por qué falló
+
+Propuse `K_n^{(M)}(m)/C(M,n) ≈ (1−2n/M)^m` (cada elemento aporta `1−2η` casi
+independientemente) y de ahí `ratio ≈ |1−2s/k|^w`. **Refutado en los tres controles**
+(`codigo/vara_concentracion.py`):
+
+```
+(A) la asintotica     M=20 n=5 m=4:  exacto −0,001032  contra pred 0,0625   (102 %)
+                      M=20 n=10 m=2: exacto −0,052632  contra pred 0        (la pred es 0)
+(C) como COTA         |E_p[κ]| = 0,0786  contra  |1−2s/k|^w = 0,0204   -> la SUPERA 4×
+```
+
+⚠ **La falla es cualitativa, no de constante**: el Krawtchouk normalizado **oscila y cambia
+de signo**, y ninguna expresión de la forma `ρ^m` con `ρ = |1−2η|` puede describirlo.
+⚠ Y el control (B) de concentración **no dice nada** a `k = 7`: con clases de tamaño 2 y 3,
+`n_j/M_j ∈ {0, ½, 1}` y la desviación está forzada por granularidad.
+
+## 20. ★ La cota correcta es de PUNTO SILLA, y da el `1/2`
+
+```
+K_n^{(M)}(m)/C(M,n) = [z^n](1−z)^m(1+z)^{M−m} / [z^n](1+z)^M
+silla de (1−z)^m(1+z)^{M−m}z^{−n}:   −m/(1−z) + (M−m)/(1+z) − n/z = 0
+```
+
+★ Con `m = n = M/2` eso es `−1/(1−z) + 1/(1+z) − 1/z = 0` ⟹ **`z² = −1`, `z* = ±i`.**
+**La silla es imaginaria pura** — de ahí la oscilación, y de ahí que la ruta de §19 no
+pudiera funcionar. Y entonces `|(1−i)^{M/2}(1+i)^{M/2}| = 2^{M/2}` contra
+`C(M,M/2) ≈ 2^M/√M`:
+
+```
+        |K/C|  ≲  √M · 2^{−M/2}        ⟹      tasa  =  (2^{−M/2})^{2/M}  =  1/2
+```
+
+**Ése es el `1/2` de §2**, que hasta ahora era una tabla. Ahora es una cuenta.
+
+**Verificado** (`codigo/vara_silla_krawtchouk.py`, criterios (S-1)…(S-3)):
+```
+(S-1) la cota de silla DOMINA al exacto en 15/15 celdas
+(S-2) peor cociente cota/exacto: 32  (tipico 3-5) -> acotada, no explota
+(S-3) caso central: silla en z* = −i exacto; y sqrt(M)2^{-M/2} sigue al exacto:
+      M    |K|/C        sqrt(M)2^{-M/2}    tasa
+     16    5,44e-03      1,56e-02          0,521123
+     64    3,28e-10      1,86e-09          0,505383
+    256    4,15e-39      4,70e-38          0,501352   -> 1/2
+```
+
+## 21. La cadena completa, al cierre
+
+```
+1. el signo es la paridad del corte              PROBADO + exhaustivo (168.146 casos)
+2. d-regular exacto ⟹ cero cancelacion           PROBADO (dos lineas)
+3. el caracter es (-1)^{|J0∩S|}                  PROBADO
+4. en el ensemble COMPLETO factoriza en dos      PROBADO + exhaustivo (46.402, 0 fallas)
+5. condicionar saca el extra sin suponer nada    PROBADO (riguroso)
+6. identidad de los TRES Krawtchouks             PROBADO + exacto en enteros (16/16)
+7. cota de silla por Krawtchouk, y el 1/2        DERIVADA + verificada (domina 15/15)
+────────────────────────────────────────────────────────────────────────────────
+8. FALTA: |E_p[κ]| chico, o sea que p no ponga   ABIERTO. Es lo unico.
+   masa en las ESQUINAS n_j in {0, M_j}, donde
+   K/C = ±1 y no hay decaimiento
+```
+
+★ **La brecha se estrechó mucho**: de «probar `(H_w-cond)` puntual» a «`p` evita las
+esquinas». Y el mecanismo a favor es entrópico —el peso `Π_j C(M_j,n_j)` es máximo en el
+reparto proporcional, y las esquinas son exponencialmente improbables bajo ese factor—
+pero **no está probado**, y a `k ≤ 7` no se puede testear porque las clases tienen 2 o 3
+elementos.
+
+⚠ **Y una advertencia de método sobre todo lo anterior**: los pasos 1–6 son álgebra exacta
+verificada; el 7 es una cota derivada y verificada numéricamente, no una demostración
+escrita con sus términos de error. Para un paper habría que escribir el análisis de silla
+con rigor (los factores polinomiales), que es estándar pero no está hecho acá.

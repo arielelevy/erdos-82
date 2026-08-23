@@ -58,7 +58,47 @@ paso 7 predice en forma cerrada.
 
 ## 3. ★ Lo que falta: DOS enunciados
 
-### (A) `8b` — que el peso `N(n)` no cambie la tasa
+### (A) `8b` — CERRADO salvo cita: el mecanismo está identificado y verificado
+
+> **(8b)** `N_max/N_min ≤ k^{O(1)}` sobre la rebanada `{d = c + 1_S : |S| = s}`.
+
+★ **Sale de McKay–Wormald más una observación de dos líneas.** La fórmula asintótica da
+
+```
+log N(d) = f(Σd)  −  Σ_i (d_i − d̄)² / (2λ(1−λ)k)  +  …
+```
+
+y en la rebanada **`Σd` está FIJO** (vale `Σc + s`). Además `d_i = c_i + 1_{i∈S}` con
+`c_i ∈ {q−2,q−1,q}`, así que `|d_i − d̄| ≤ 4` y **`Σ(d_i−d̄)² ≤ 16k`**. Luego la variación
+de `log N` sobre la rebanada es
+
+```
+        ≤  16k / (2λ(1−λ)k)  =  8/(λ(1−λ))  =  O(1)        ⇒   N_max/N_min = O(1)
+```
+
+**independiente de `k`** — y `O(1)` es mucho más fuerte que el `k^{O(1)}` que hacía falta.
+
+**Verificado cuantitativamente** (`vara_paso8b.py`):
+
+```
+   k    clases     λ      max Σ(d−d̄)²   cota MW   log(N_max/N_min) MEDIDO
+   8  [2, 2, 4]  0,607        13,5         3,54            3,58
+   9  [3, 3, 3]  0,556        14,2         3,20            2,93
+  10  [3, 3, 4]  0,600        16,4         3,42            3,11
+  11  [3, 3, 5]  0,527        18,2         3,32            3,07
+  12  [4, 4, 4]  0,591        19,0         3,27            2,86
+```
+
+★ **La cota y la medición coinciden dentro de ~10 %**, y las dos son **constantes en `k`**.
+El mecanismo no es una conjetura: está identificado y verificado.
+
+⚠ **Lo que falta para que sea prueba**: MW es asintótico y a `k = 8` el medido (`3,58`)
+supera la cota de líder (`3,54`) por un 1 % — los términos de orden menor. Un enunciado
+riguroso pide **citar el teorema de McKay–Wormald con sus términos de error** (o
+Liebenau–Wormald para el rango completo), que es exactamente la tecnología de la que ya
+dependen los dos lemas ventana del paper unificado. **No es matemática nueva.**
+
+### (A-bis) el enunciado original de `8b`, para el registro
 
 Todo lo anterior usa `N = 1`. La cota rigurosa cruda es
 `tasa_conN ≤ tasa_sinN · (N_max/N_min)^{1/(k−w)}`, así que **basta**:

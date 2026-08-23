@@ -202,3 +202,88 @@ enumeración condicionada.** El objeto está identificado y es clásico.
 
 ⟹ **el paso 6 es todo lo que falta**, y el paso 7 dice que en el caso uniforme la respuesta
 es holgada. Lo que no está es el caso con ventanas desparejas.
+
+---
+
+# Paso 6, atacado: el objeto queda EXACTO, y aparece una obstrucción precisa a la ruta producto
+
+## 11. El objeto del paso 6, fijado sin aproximar
+
+Condicionado a `(a,b,q,p_a,p_b)`, la restricción `Σt_i + p_a + p_b = q+1` **fija**
+`|S| = s = k − q − 1 + p_a + p_b`. Con `c_i := q − a_i − b_i`:
+
+```
+E[(−1)^{|J₀∩S|}]  =  Σ_{|S|=s} (−1)^{|J₀∩S|} N(c + 1_S)  /  Σ_{|S|=s} N(c + 1_S)
+```
+
+con `N(d)` = número de grafos etiquetados con secuencia de grados `d`. **Si `N` fuera
+constante en `S`, esto es exactamente el Krawtchouk** de §1, que cumple la vara con tasa
+`→ 1/2`. Toda la dificultad está en la variación de `N`.
+
+## 12. La hipótesis estructural, y por qué era razonable
+
+```
+Σ_i (d_i − d̄)² = Σ c_i² + 2 Σ_{i∈S} c_i + s − const
+```
+
+⟹ la dependencia en `S` entra **sólo por `Σ_{i∈S} c_i`**, que es **lineal** en el indicador.
+Con la enumeración de McKay–Wormald `N(d) ≈ A·exp(−θ Σ(d_i−d̄)²/2)` eso daría
+`N(c+1_S) ≈ A'·exp(−θ' Σ_{i∈S}c_i)`: **una medida producto**, o sea `S` es un `s`-subconjunto
+con pesos `w_i = e^{−θ'c_i}` (hipergeométrica no central). Y entonces, por función
+generatriz,
+
+```
+E[(−1)^{|J₀∩S|}] = [z^s] ∏_{i∈J₀}(1 − w_i z) ∏_{i∉J₀}(1 + w_i z)  /  [z^s] ∏_i (1 + w_i z)
+```
+
+que decae como `∏_{i∈J₀}(1−w_i r*)/(1+w_i r*) = ρ^w` con `ρ < 1`. **La ruta cerraba.**
+
+## 13. ⚠ Pero (H6) no pasa el test — y la obstrucción es más filosa que «no vale»
+
+`codigo/vara_paso6.py`, `N` por enumeración completa, agrupando por `Σ_{i∈S}c_i`:
+
+```
+  k                c   s   w  #grupos  disp max   E exacto   Kraw unif
+  6 (2,2,2,2,2,2)      2   2        1    0,0000   −0,066667  −0,066667   <- CONTROL
+  6 (3,3,3,3,3,3)      2   2        1    0,0000   −0,066667  −0,066667   <- CONTROL
+  6 (1,2,2,3,3,3)      2   2        4    0,1000   −0,307692  −0,066667
+  7 (2,2,3,3,3,4,4)    3   2        5    0,0529   −0,133485  −0,142857
+  7 (1,2,2,3,3,4,4)    3   2        7    0,2000   −0,100429  −0,142857
+```
+
+**(H6-3) el control pasa**: con `c` uniforme la dispersión es **0 exacta** (ahí `N` depende
+sólo de `|S|` por simetría) ⟹ el test es sano. **(H6-2) con `c` desparejo la dispersión llega
+al 20 %.**
+
+★★ **Y acá está lo que importa, que no es el 20 %.** Escribiendo `N_S = P_S(1 + e_S)` con
+`P_S` la aproximación producto:
+
+```
+|Σ_S (−1)^{|J₀∩S|} N_S|  ≤  |Σ_S (−1)^{|J₀∩S|} P_S|  +  max|e_S| · Σ_S P_S
+                              ≈ ρ^w   EXPONENCIAL         ADITIVO, no exponencial
+```
+
+⟹ **un error aditivo acotado en la enumeración destruye la cancelación exponencial**, por
+chico que sea, salvo que el propio error **cancele**. Es exactamente el modo de falla que el
+repo ya documentó para la DFT: *«una discrepancia acotada preserva la clase de decaimiento»*
+— preserva la clase, **no la constante**, y acá la constante es todo.
+
+## 14. Dónde queda el paso 6
+
+```
+el objeto                        EXACTO y escrito (§11), sin aproximaciones
+la ruta producto + generatriz    DERIVADA y cerraria (§12), con rho^w
+(H6) medida producto             ⚠ NO pasa a k = 6,7 (20 % de dispersion)
+⚠ pero k = 6,7 NO decide          McKay-Wormald es ASINTOTICO; a estos k la aproximacion
+                                  cuadratica de log N es cruda. El test no puede
+                                  distinguir "falso" de "todavia no asintotico".
+LA OBSTRUCCION REAL, y es nueva  el error entra ADITIVO contra un termino EXPONENCIAL
+                                  ⟹ no alcanza con acotarlo: hay que probar que el error
+                                    TAMBIEN cancela contra (-1)^{|J0∩S|}
+```
+
+⟹ **el paso 6 no se cierra con una cota de error: pide una segunda cancelación.** Eso es un
+enunciado preciso y es lo que queda. No lo fuerzo.
+
+⚠ Dos filas de la tabla dan `nan` (`#grupos = 0`): esas combinaciones de `(c,s)` no admiten
+secuencia de grados válida por paridad. No son fallas, son celdas vacías.

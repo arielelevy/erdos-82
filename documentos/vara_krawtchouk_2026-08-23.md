@@ -525,3 +525,81 @@ probados** y **uno abierto**: que `p` no ponga masa en las esquinas `n_j ∈ {0,
 paso 8: en las esquinas el problema no es que la cota sea floja, es que `K_{0}^{(M)}(m) =
 C(M−m,0) = 1 = C(M,0)`, o sea el cociente vale `1` **exactamente**. Ninguna cota sobre `|K|`
 puede arreglar eso; hace falta que la **medida** evite esas configuraciones.
+
+---
+
+# (1) El ENLACE, resuelto — y (2) el paso 8, cerrado salvo un factor
+
+## 26. (1) `Λ_w = E[s²]`, y mi `ratio` ES `s`
+
+Yo venía **asumiendo** que el objeto que acoté es el que la vara restringe. Verificado en
+`codigo/verificar_TD_lambda.py`, que lo define:
+
+> *«la condición de cierre es `Σ = Σ_w C(k,w)√Λ_w` con **`Λ_w = E_ν[ρ^{2(k−w)}]`** y
+> **`ρ = (|C_J|/C_J^tri)^{1/(k−w)}`**. El `s` de P1 (`= |num|/den`, con `den` la cota
+> triangular) **ES** `|C_J|/C_J^tri`, o sea `Λ_1 = E[s²]`.»*
+
+Y `Σ|η|` **es** la cota triangular de `|T|`. Luego mi `ratio = |T|/Σ|η| = s`, y
+
+```
+        Λ_w = E[s²]     ⟹     √Λ_w = ‖s‖₂ ≤ sup s
+```
+
+★ **Una cota PUNTUAL sobre el `ratio` da directamente `√Λ_w`.** El enlace vale y va en la
+dirección favorable. (Y confirma por qué `Λ_w ≤ 1` sale de Cauchy–Schwarz: `s ≤ 1` puntual.)
+
+⚠ **Residuo declarado**: mi cota es sobre el `s` del **ensemble puro** (el que `exacto_w2`
+computa); la vara promedia sobre **celdas de un host real**. Es la misma brecha
+modelo-objeto que el repo ya documenta para la DFT.
+
+## 27. (2) El paso 8: no hace falta evitar TODAS las esquinas
+
+Primer criterio, y era **demasiado crudo**: pedí `P(alguna esquina)` chica. Con una clase de
+tamaño `2` eso vale `≈ 0,49` **siempre** (una clase de dos toca su esquina con probabilidad
+½), y la tasa `→ 1`: excede la vara. Pero eso **no rompe nada**, porque una clase con
+`M_j = 2` tiene `m_j ≤ 2` y aporta un factor `≤ 1`: el decaimiento lo dan las clases que
+**cargan el peso del carácter**.
+
+★ **Criterio correcto.** Como `Σ_j m_j = w`, la clase `j*` de mayor `m_j` cumple
+`m_{j*} ≥ w/3`, luego `M_{j*} ≥ w/3`: **es grande**. Y `|κ| ≤ |κ_{j*}|` porque los otros
+factores son `≤ 1`. Basta entonces que `p` evite las esquinas **de `j*`**.
+
+**Medido** (`codigo/vara_paso8_esquinas.py`, factor de entropía `Π_j C(M_j,n_j)`):
+
+```
+    k          clases        M_j*   P(esquina en j*)     tasa      vs 0,941
+   48    [16, 16, 16]          16      6,52e-07        0,5524     CUMPLE
+   48     [2, 23, 23]          23      1,55e-12        0,3221     CUMPLE
+  192    [64, 64, 64]          64      8,19e-27        0,5349     CUMPLE
+  384  [128, 128, 128]        128      2,38e-53        0,5320     CUMPLE
+  384    [2, 191, 191]        191     2,41e-112        0,2622     CUMPLE
+  192      [188, 2, 2]        188       0,00e+00       0,0000     CUMPLE
+```
+
+**Tasas de `0,26` a `0,58`, todas muy debajo de `0,941`, y DECRECIENDO con `k`** — incluidas
+las configuraciones adversas (una clase minúscula, o una clase que se come casi todo `k`).
+
+⚠⚠ **Y lo que falta, declarado**: esto es el factor de **entropía solo**. `p ∝ N(n)·Π_j
+C(M_j,n_j)` y el peso `N(n)` **no está acotado acá**. A favor: las esquinas son secuencias de
+grados muy desbalanceadas, que tienen **menos** grafos, así que `N` debería suprimirlas
+también — los dos factores empujan en la misma dirección. **Pero eso es un argumento, no una
+cota.**
+
+## 28. Estado final de la cadena
+
+```
+1-6   algebra exacta, verificada exhaustivamente                          PROBADO
+7     el lema de la integral Beta, uniforme en n                          PROBADO
+(1)   el enlace Λ_w = E[s²], asi que basta una cota puntual sobre s       VERIFICADO
+8a    p evita las esquinas de la clase que carga el caracter
+      -- factor de ENTROPIA                                              MEDIDO, tasa <= 0,58
+8b    el peso N(n) no empuja a las esquinas                              ABIERTO (argumento
+                                                                          a favor, sin cota)
+(1r)  transferir del ensemble PURO a las celdas de un host real          ABIERTO (la brecha
+                                                                          modelo-objeto que
+                                                                          el repo ya tenia)
+```
+
+⟹ **quedan DOS ítems, los dos específicos y nombrados** — `8b` y el residuo `(1r)` — en vez
+de un problema abierto. Ninguno de los dos es la asintótica que parecía hacer falta al
+empezar.

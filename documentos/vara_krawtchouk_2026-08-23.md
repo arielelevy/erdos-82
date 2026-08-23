@@ -76,7 +76,7 @@ las verificaciones exactas               validas (exhaustivas, y reproducen exac
 
 ---
 
-# ★★★ La vara es un KRAWTCHOUK: el carácter se reduce en forma cerrada, y en la franja media la tasa tiende a `1/2` contra una vara de `0,941`
+# ⚠ [REDERIVACION — ver las dos correcciones arriba] La vara como Krawtchouk: el carácter en forma cerrada y la tasa `1/2`
 
 > **Qué es esto.** Intento de resolver la cuenta que falta para hacer T2 incondicional. **No
 > la cierra**, pero identifica el mecanismo de cancelación en **forma cerrada** y localiza lo

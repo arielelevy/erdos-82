@@ -248,31 +248,30 @@ libre del cap y con precedente acá (Lemas 9/10). ⚠ Y el barrido de R2–R6 de
   en `m ≥ 12` (usar moneda por par) · `refute_half` corta en la primera instancia que
   refuta, así que su índice **no** es el 0 (comparar índice por índice).
 
-## ⚠ (RAM) / la vara — 23/08: EN BUENA PARTE REDESCUBRIMIENTO, leer la correccion primero.
-⚠⚠ «la vara es un Krawtchouk» y «la asintotica `ρ^t` falla» **YA ESTABAN** en
-`R1_teorema_estabilidad_2026-08-17.md` §3 y §5. Y `sigma_core.jl` ya tenia `kraw()` como
-control G2. **No grepeé `Krawtchouk` antes de anunciarlo.** Detalle y qué queda en pie:
-la cabecera de `documentos/vara_krawtchouk_2026-08-23.md`.
-## ★★★ (RAM) / la vara — avance grande del 23/08. `documentos/PARA_CERRAR_RAM_2026-08-23.md`
+## ⚠ (RAM) / la vara — 23/08: la jornada fue en buena parte REDERIVACION
 
-La vara es lo único de lo que T2 = `0,5224` depende, y quedó reducida a **DOS enunciados
-nombrados**. Cadena de ocho pasos, **siete PROBADOS** (dos con verificación exhaustiva, uno
-exacto en enteros):
-- el signo de TD-F' es la **paridad del corte** ⇒ con la ventana `{d,d+1}` el carácter es
-  `(−1)^{|J₀∩S|}` ⇒ y como `c_i = q−a_i−b_i` toma **sólo 3 valores**, la suma factoriza en
-  un producto de **TRES KRAWTCHOUKS** (exacto en enteros, 16/16).
-- ★ **Lema nuevo, autónomo y publicable**: `|K_n^{(M)}(m)| ≤ (2^M/π)B((m+1)/2,(M−m+1)/2)`,
-  **uniforme en `n`**, tres líneas (Cauchy en `|z|=1` + integral Beta), **ajustado** en el
-  caso central. Da tasa `→ 1/2` contra la vara `0,94143`, y **explica** la planitud que el
-  repo medía con horas de BigFloat.
-- el promedio sobre `(a,b)` se calcula **EXACTO sin muestreo** (dos multinomiales `(¼,½,¼)`):
-  tasas `0,6195 → 0,5571` a `k = 8..20`, decrecientes y con margen.
-**FALTAN DOS**: `(8b)` `N_max/N_min ≤ k^{O(1)}` en la rebanada — medido acotado (17–36, no
-crece) y con efecto real `<1 %`, **no probado**, y el DP no pasa de `k=12`; y `(1r)` controlar
-`η_F` para pasar del ensemble puro al host real — lo **estructural** ya está (el signo
-factoriza puntualmente como `Π ε_u`, verificado), falta lo cuantitativo.
-⚠ Y siguen los **seis ítems de escritura** de `ESTATUS_teoremas`.
+⚠⚠ Anuncié como hallazgos dos cosas que **ya estaban probadas en el repo**:
+- **«la vara es un Krawtchouk»** y **la factorización del signo** → `TD_reparacion_2026-08-09.md`
+  §3, **Lema TD-F, 0 fallas sobre 4348 tests**, incluyendo `T = e_{k−w}(χ) = K_{k−w}(N;|Ω|)`
+  y la forma `ρ^{k−w}` **con su término de error**.
+- **la refutación de `|K̂_t| ≤ |ρ|^t` punto a punto** → `R1_teorema_estabilidad_2026-08-17.md`
+  §5 («falla siempre en `k ≈ m/2`»). Y su §3 ya decía que es **el mismo Krawtchouk** que el de
+  `Σ^{1/k}`. Además `sigma_core.jl` tenía `kraw()` como **control G2, tolerancia cero**.
+⚠ **Causa raíz: no grepeé `Krawtchouk`** antes de anunciarlo — la regla del repo, aplicada
+cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: la cabecera de
+`documentos/vara_krawtchouk_2026-08-23.md` (dos correcciones).
 
+✓ **Lo que SÍ aporta la jornada** (poco, y real):
+- **(8b)**: `N_max/N_min = O(1)` en la rebanada, por McKay–Wormald más `Σ(d−d̄)² ≤ 16k`
+  — la cota predice el medido dentro del 10 %, y basta `k^{O(1)}`.
+- un **lema elemental** para el Krawtchouk binario: `|K_n^{(M)}(m)| ≤ (2^M/π)B(·,·)`, uniforme
+  en `n`, tres líneas (Cauchy en `|z|=1` + Beta), ajustado en el caso central.
+  ⛔ **Pero es inútil para el `M_t` del teorema de estabilidad** (ahí `t ≈ log m` y la cota
+  queda floja por órdenes de magnitud: `3,4e4` contra `0,33`). **Vale como ENTIERRO.**
+- verificaciones exhaustivas independientes, 0 fallas contra las del repo.
+
+⇒ **el estado de la vara NO cambió hoy**: sigue donde lo dejó `R1_teorema_estabilidad` el
+17/08, con `M_t(ε,m)` **medido** y no probado, y T2 condicional.
 ## Gate 3: CERRADO (22/08) — `documentos/GATE3_cerrado_2026-08-22.md`
 
 2 bloqueantes + 7 graves + 8 menores. El paper compila 0/0 (33 pp) y el **PDF renderizado**

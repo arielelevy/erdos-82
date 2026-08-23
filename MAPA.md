@@ -134,27 +134,28 @@ del paper A/B        el paso suave no-graphon (Esquema: dos términos Theta(sigm
 
 ## 6. Otras líneas vivas (sin trabajo asignado)
 
-- ★★★ **LA VARA ES UN KRAWTCHOUK (23/08)** — `documentos/vara_krawtchouk_2026-08-23.md`.
-  Cadena elemental, verificada EXHAUSTIVAMENTE (todos los grafos etiquetados `k ≤ 6`):
-  el signo de TD-F' es la **paridad del corte** `(−1)^{e(J₀,J₀ᶜ)}`; en un grafo
-  **exactamente `d`-regular** eso es CONSTANTE (cero cancelación) ⇒ toda la cancelación
-  viene de la ventana; con `S = {grado d+1}` el carácter es `(−1)^{|J₀ ∩ S|}`; y `S` es
-  **uniforme** entre los `s`-subconjuntos (simetría de relabeling, verificada) ⇒
-  `E[(−1)^{|J₀∩S|}] = K_s^{(k)}(w)/C(k,s)`, un **Krawtchouk normalizado**.
-  ★ En la franja media, **forma cerrada**: la tasa va `0,5411 → 0,5014` de `k=8` a `k=256`,
-  **tendiendo a `1/2`**, contra la vara `0,94143`. No es medición: se evalúa a cualquier `k`
-  sin BigFloat ni VM. ⇒ **explica la planitud** que el repo medía con horas de CPU, y
-  explica `Λ = 1` en los extremos y el valle en el medio.
-  ★ **Y evita el punto silla**: el objeto colapsa a un polinomio clásico antes de necesitar
-  análisis complejo con la silla desplazada.
-  ⚠⚠ **NO prueba la vara**: el ensemble de la nota es el casi-regular PURO; el de la vara
-  lleva además `a, b, p_a, p_b, τ` y los pesos `η_F`. Los números no coinciden con
-  `exacto_w2`. ★ Pero localiza lo que falta en UNA línea, y es **dominación, no asintótica
-  nueva**: el ensemble completo mide `ϱ_eff ≈ 0,088` contra `≈ 0,50` del modelo, o sea
-  **cancela MÁS**; si eso es general, el Krawtchouk es cota superior y la vara se sigue con
-  margen enorme (`1/2` contra `0,941`).
-  ⇒ **es el frente más prometedor que quedó abierto**, y no necesita cómputo.
-
+- ⚠ **(RAM) / la vara, 23/08: REDERIVACION, no hallazgo.** Leí
+  `documentos/vara_krawtchouk_2026-08-23.md` — y su cabecera lleva **dos correcciones
+  mayores**. Lo que anuncié como hallazgo («la vara es un Krawtchouk», «la asintótica
+  `ρ^t` falla») **ya estaba probado en el repo**:
+  • `TD_reparacion_2026-08-09.md` §3 — **Lema TD-F**, la factorización del signo, *0 fallas
+    sobre 4348 tests*; y el contraste de control con `T = e_{k−w}(χ) = K_{k−w}(N;|Ω|)`
+    **incluyendo** la forma `ρ^{k−w}` **con su término de error**.
+  • `R1_teorema_estabilidad_2026-08-17.md` §3 y §5 — «es el **mismo** Krawtchouk del lado de
+    `Σ^{1/k}`» y la refutación de `|K̂_t| ≤ |ρ|^t` punto a punto.
+  • `sigma_core.jl` ya tenía `kraw()` como **control G2, tolerancia cero**.
+  ⚠ **Causa raíz: no grepeé `Krawtchouk` antes de anunciarlo.** La regla del repo aplicada
+  cinco veces bien ese mismo día, salteada en lo más grande.
+  ✓ **Lo que SÍ aporta la jornada**, y es poco pero real:
+    • **(8b)** `N_max/N_min = O(1)` en la rebanada, vía McKay–Wormald más la observación
+      `Σ(d−d̄)² ≤ 16k` — la cota predice el medido dentro del 10 %.
+    • un **lema elemental** para el Krawtchouk binario (`|K_n^{(M)}(m)| ≤ (2^M/π)B(·,·)`,
+      uniforme en `n`, tres líneas) — correcto y autónomo, **pero ajustado sólo en
+      `t ≈ m/2`**, e **inútil para el `M_t` del teorema de estabilidad**, donde
+      `t ≈ log m`. ⛔ Eso vale como **entierro**: ahorra intentar por ahí.
+    • verificaciones exhaustivas independientes (0 fallas contra las del repo).
+  ⇒ **el estado real de la vara NO cambió hoy**: sigue donde lo dejó
+  `R1_teorema_estabilidad` el 17/08, con `M_t` **medido** y no probado.
 - ★★ **P16 (Lasserre/SOS) EJECUTADO (22/08)** — `documentos/P16_lasserre_2026-08-22.md`.
   Era un **activo dormido** con condición de activación («único mecanismo independiente del
   conteo; se activa si el frente central se atasca») y la condición se cumplió.

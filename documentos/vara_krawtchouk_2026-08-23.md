@@ -287,3 +287,82 @@ enunciado preciso y es lo que queda. No lo fuerzo.
 
 ⚠ Dos filas de la tabla dan `nan` (`#grupos = 0`): esas combinaciones de `(c,s)` no admiten
 secuencia de grados válida por paridad. No son fallas, son celdas vacías.
+
+---
+
+# ★★★ Paso 6, resuelto ESTRUCTURALMENTE: la identidad de los TRES KRAWTCHOUKS (exacta, sin error)
+
+La §13 dejaba el paso 6 bloqueado porque el error de la enumeración entraba **aditivo** contra
+un término exponencial. **Ese obstáculo desaparece: no hace falta aproximar nada.**
+
+## 15. Sólo hay TRES clases, y eso lo cambia todo
+
+`c_i = q − a_i − b_i` con `a_i, b_i ∈ {0,1}` ⟹ **`c_i ∈ {q−2, q−1, q}`: exactamente tres
+valores.** Partiendo `[k]` en las tres clases (`M_j` vértices en la clase `j`, `m_j = |J₀ ∩
+clase j|`, `n_j = |S ∩ clase j|`):
+
+**Lema.** *`N(c + 1_S)` depende de `S` sólo a través de `(n₀, n₁, n₂)`.*
+**Prueba.** `N(d)` es invariante por permutación de coordenadas (relabeling), luego depende
+sólo del **multiconjunto** de `d`. Y el multiconjunto de `c + 1_S` está determinado por
+cuántos elementos toma `S` de cada clase. ∎
+
+⟹ y entonces la suma del carácter **factoriza por clases**:
+
+```
+Σ_S (−1)^{|J₀∩S|} N_S  =  Σ_{n₀+n₁+n₂=s}  N(n) · Π_{j=0}^{2} K_{n_j}^{(M_j)}(m_j)
+Σ_S N_S                =  Σ_{n₀+n₁+n₂=s}  N(n) · Π_{j=0}^{2} C(M_j, n_j)
+```
+
+**(T3-1) VERIFICADO EXACTO** en aritmética entera, 16/16 casos (`k = 6, 7`, cuatro
+particiones de clases, dos `q`, dos `w`, dos `s`): numerador **y** denominador coinciden.
+
+★★ **Eso mata la obstrucción de §13**: la identidad es exacta, así que **no hay `e_S`, no hay
+error aditivo, no hace falta McKay–Wormald.** La ruta asintótica se vuelve innecesaria.
+
+⚠ Y explica el test de §13: agrupando por `(L₁, L₂)` la dispersión da **0,00 % con grupos de
+tamaño 3–5** — no por casualidad, sino porque `(s, L₁, L₂) ↔ (n₀,n₁,n₂)` es **Vandermonde**,
+un cambio de coordenadas invertible. (`codigo/vara_paso6_lineales.py`.)
+
+## 16. ⚠ Pero la cota ingenua que sale de la identidad es VACUA
+
+De la identidad sale la cota término a término
+`ratio ≤ max_n Π_j |K_{n_j}(m_j)| / C(M_j,n_j)`, y **da `1,00000` en 16/16**: el máximo se
+alcanza en un `n` donde el producto es trivial (`n_j = 0` da `K = C = 1`).
+
+⟹ **la cancelación no está dentro de cada término: está ENTRE los `n`.** Acotar término a
+término la tira entera.
+
+## 17. Dónde queda el paso 6 ahora — reformulado exacto, sin errores
+
+Con `p(n) := N(n)Π_j C(M_j,n_j) / Σ_n(...)` la distribución de los conteos por clase, y
+`κ(n) := Π_j K_{n_j}^{(M_j)}(m_j)/C(M_j,n_j)` el producto de Krawtchouks normalizados:
+
+```
+        ratio  =  | E_p[ κ(n) ] |          ← EXACTO, sin aproximar
+```
+
+```
+lo que hay      una identidad EXACTA: expectativa de un producto de TRES Krawtchouks
+                normalizados bajo la distribucion de conteos por clase
+lo que falta    que E_p[kappa] sea exponencialmente chica, o sea que p CONCENTRE donde
+                el producto de Krawtchouks es chico (n_j cerca de M_j/2)
+lo que ya NO    ⟹ error aditivo, McKay-Wormald, asintotica de enumeracion: TODO ESO SALIO
+hace falta
+```
+
+★ **El problema pasó de analítico a probabilístico**: ya no es acotar un error de
+enumeración, es una **concentración** de la distribución de conteos. Y `κ` es chico
+exactamente donde `p` debería concentrar (la franja media), que es la misma coincidencia
+favorable de §2.
+
+⚠ **No está probado.** Lo que está probado es la identidad (§15) y lo que está refutado es la
+cota ingenua (§16).
+
+## 18. Código
+
+```
+codigo/vara_paso6.py             (H6) agrupando solo por L1: falla, 20 %
+codigo/vara_paso6_lineales.py    agrupando por (L1,L2): 0,00 % con grupos NO triviales
+codigo/vara_tres_krawtchouk.py   (T3-1) la identidad, exacta en enteros, 16/16
+                                 (T3-2) la cota ingenua, vacua en 16/16
+```

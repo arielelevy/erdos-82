@@ -248,6 +248,11 @@ libre del cap y con precedente acá (Lemas 9/10). ⚠ Y el barrido de R2–R6 de
   en `m ≥ 12` (usar moneda por par) · `refute_half` corta en la primera instancia que
   refuta, así que su índice **no** es el 0 (comparar índice por índice).
 
+## ⚠ (RAM) / la vara — 23/08: EN BUENA PARTE REDESCUBRIMIENTO, leer la correccion primero.
+⚠⚠ «la vara es un Krawtchouk» y «la asintotica `ρ^t` falla» **YA ESTABAN** en
+`R1_teorema_estabilidad_2026-08-17.md` §3 y §5. Y `sigma_core.jl` ya tenia `kraw()` como
+control G2. **No grepeé `Krawtchouk` antes de anunciarlo.** Detalle y qué queda en pie:
+la cabecera de `documentos/vara_krawtchouk_2026-08-23.md`.
 ## ★★★ (RAM) / la vara — avance grande del 23/08. `documentos/PARA_CERRAR_RAM_2026-08-23.md`
 
 La vara es lo único de lo que T2 = `0,5224` depende, y quedó reducida a **DOS enunciados

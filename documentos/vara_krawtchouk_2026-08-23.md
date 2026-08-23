@@ -1,3 +1,57 @@
+# ⚠⚠⚠ CORRECCION MAYOR (23/08, al final de la jornada): ESTO ES EN BUENA PARTE UN REDESCUBRIMIENTO
+
+**Antes de leer nada de abajo.** El hallazgo central que esta nota anuncia —«la vara es un
+Krawtchouk»— **YA ESTABA EN EL REPO desde el 17/08**, en
+`documentos/R1_teorema_estabilidad_2026-08-17.md`:
+
+> §3: «★ La formula cerrada: es un **Krawtchouk** — **Probado**, verificado a `10⁻¹²`» …
+> «⚠ **Conecta con maquinaria que el repo ya tiene**: es el mismo Krawtchouk del lado de
+> `Σ^{1/k}` en la linea (RAM). **Mismo objeto, otro uso.**»
+>
+> §5: «⚠ **Refutacion registrada**: la cota multiplicativa `|K̂_t(k)| ≤ |ρ|^t` **es falsa**
+> punto a punto — falla siempre en `k ≈ m/2` (razon hasta `10⁶`) … El criterio estaba mal
+> planteado, no el teorema.»
+
+⇒ **las DOS cosas grandes de esta nota —que el objeto es un Krawtchouk, y que la asintotica
+`ρ^t` falla— son redescubrimientos.** Y el repo ya tenia `kraw()` en `sigma_core.jl` como
+control **G2 con tolerancia cero**, mas `val_kraw_puntual.jl`, `val_kraw_banda.jl` y
+`val_krawtchouk_estabilidad.jl`.
+
+**El error fue mio y es el que la regla del repo cubre**: grepeé `Lasserre`, `Tutte`,
+`palindromo`, `absorcion` — **y no grepeé `Krawtchouk`**, que era el termino central de mi
+propia afirmacion. La regla que funciono cinco veces hoy, la salteé justo en lo mas grande.
+
+## ⚠ Y el Lema de §22 tampoco paga donde el repo lo necesita
+
+`R1_teorema_estabilidad` §5 tiene `M_t(ε,m) = max_{|ρ|≤1−ε}|K̂_t(k)|` con `m·M_t ≤ 1`
+**MEDIDO**, y ese era el destinatario natural de mi lema. **No alcanza**: mi cota es
+**uniforme en `t`**, y ahi `t ≈ log m`, asi que al dividir por `C(m,t)` queda floja por
+ordenes de magnitud.
+
+```
+     m    t   M_t EXACTO   m*M_t exacto   mi cota M_t      m*cota
+    64    6   5,199e-03    3,327e-01      5,263e+02      3,368e+04
+   128    8   1,631e-03    2,088e-01      5,538e+09      7,089e+11
+   256    8   2,694e-03    6,897e-01      1,093e+30      2,797e+32
+```
+
+⇒ **mi lema es ajustado solo en el regimen `t ≈ m/2`** (el de mi cadena) y **inutil en
+`t ≈ log m`** (el del teorema de estabilidad). Sigue siendo correcto y autonomo, pero su
+aplicabilidad es mas angosta de lo que yo dije.
+
+## Que queda en pie de esta nota
+
+```
+la estructura Krawtchouk de la vara      YA ESTABA (17/08). Redescubierta y re-verificada.
+la refutacion de rho^t punto a punto     YA ESTABA (17/08). Redescubierta, mismo modo de falla.
+el Lema de la integral Beta              CORRECTO y autonomo, pero solo ajustado en t ~ m/2
+la cadena signo->corte->3 clases         derivacion propia; NO verifique si duplica
+                                         TD_reparacion §2. HAY QUE CHEQUEARLO.
+las verificaciones exactas               validas (exhaustivas, y reproducen exacto_w2)
+```
+
+---
+
 # ★★★ La vara es un KRAWTCHOUK: el carácter se reduce en forma cerrada, y en la franja media la tasa tiende a `1/2` contra una vara de `0,941`
 
 > **Qué es esto.** Intento de resolver la cuenta que falta para hacer T2 incondicional. **No

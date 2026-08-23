@@ -443,3 +443,85 @@ elementos.
 verificada; el 7 es una cota derivada y verificada numéricamente, no una demostración
 escrita con sus términos de error. Para un paper habría que escribir el análisis de silla
 con rigor (los factores polinomiales), que es estándar pero no está hecho acá.
+
+---
+
+# ★★★ El paso 7, con RIGOR: un lema elemental que evita el análisis de silla por completo
+
+El análisis de silla de §20 daba el `1/2` pero pedía escribir los factores polinomiales con
+sus términos de error. **No hace falta**: hay una cota rigurosa que sale de la desigualdad
+triangular y una integral Beta, sin asintótica de ningún tipo, y que además resulta
+**ajustada** en el caso que importa.
+
+## 22. El lema
+
+> **Lema (cota uniforme para el Krawtchouk binario).** Para todo `0 ≤ m ≤ M` y **todo** `n`,
+> ```
+>        | K_n^{(M)}(m) |  ≤  (2^M / π) · B( (m+1)/2 , (M−m+1)/2 )
+> ```
+> donde `B` es la función Beta. La cota **no depende de `n`**.
+
+**Demostración.** `K_n^{(M)}(m) = [z^n](1−z)^m(1+z)^{M−m}`. Por Cauchy sobre `|z| = 1`,
+```
+K_n^{(M)}(m) = (1/2π) ∫_{−π}^{π} (1−e^{iθ})^m (1+e^{iθ})^{M−m} e^{−inθ} dθ .
+```
+Sobre el círculo unidad, `|1−e^{iθ}| = 2|sin(θ/2)|` y `|1+e^{iθ}| = 2|cos(θ/2)|`. Por
+desigualdad triangular,
+```
+|K| ≤ (2^M/2π) ∫_{−π}^{π} |sin(θ/2)|^m |cos(θ/2)|^{M−m} dθ
+    = (2^{M+1}/π) ∫_0^{π/2} sin^m u · cos^{M−m} u · du            (u = θ/2, integrando par)
+    = (2^M/π) · B((m+1)/2, (M−m+1)/2) .                                                   ∎
+```
+
+**Tres líneas, sin punto silla, sin términos de error, y uniforme en `n`.**
+
+## 23. Verificación, y una sorpresa favorable
+
+`codigo/vara_lema_riguroso.py`, criterios (R-1)…(R-3), contra `|K|` exacto **maximizado sobre
+todos los `n`**:
+
+```
+   M    m       max_n |K|           cota     domina   cociente
+  12    2    8,400000e+01   8,400000e+01        si       1,00
+  12    6    2,000000e+01   2,000000e+01        si       1,00
+  24   12    9,240000e+02   9,240000e+02        si       1,00
+  32   16    1,287000e+04   1,287000e+04        si       1,00
+  32   31    6,513255e+07   8,544566e+07        si       1,31
+
+(R-1) domina en TODAS ✓        (R-2) peor cociente: 1,46
+```
+
+★ **No sólo es rigurosa: es AJUSTADA (cociente `1,00`) siempre que `m` es par y central** —
+ahí la fase del integrando es constante y la desigualdad triangular no pierde nada. El peor
+caso es `m = M−1`, y pierde un `31–46 %`.
+
+## 24. El corolario, y el `1/2`
+
+Dividiendo por `C(M, M/2)` en el caso central `m = n = M/2`, y por Stirling:
+
+```
+      M          cota / C(M,M/2)        tasa = (·)^{2/M}
+     16              5,4390e-03            0,521123
+     64              3,2799e-10            0,505383
+    256              4,1519e-39            0,501352
+   1024             1,0545e-154            0,500338
+```
+
+⟹ **la tasa de la COTA tiende a `1/2`**, contra la vara de T2 `0,94143`. Y esos números
+**son** los valores exactos de §2, porque ahí la cota es ajustada.
+
+## 25. Estado del paso 7: PROBADO
+
+```
+antes    "cota de silla, derivada y verificada numericamente, sin terminos de error"
+ahora    LEMA con demostracion elemental de tres lineas, uniforme en n, verificado
+         contra el exacto (domina 100 %, peor perdida 46 %, ajustado en el caso central)
+```
+
+⟹ el paso 7 sale de «derivado» y entra en **Probado**. La cadena queda con **siete pasos
+probados** y **uno abierto**: que `p` no ponga masa en las esquinas `n_j ∈ {0, M_j}`.
+
+⚠ Nótese que el lema es **uniforme en `n`**, y eso es justamente lo que **no** resuelve el
+paso 8: en las esquinas el problema no es que la cota sea floja, es que `K_{0}^{(M)}(m) =
+C(M−m,0) = 1 = C(M,0)`, o sea el cociente vale `1` **exactamente**. Ninguna cota sobre `|K|`
+puede arreglar eso; hace falta que la **medida** evite esas configuraciones.

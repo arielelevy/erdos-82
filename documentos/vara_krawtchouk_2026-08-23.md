@@ -818,3 +818,80 @@ item 2  la cota (s+1)^2 prod B_j / C(k,s), sin esquinas    PROBADA para k >= 11
 ⟹ **el paso 8 pasa de «medido» a «probado para `k ≥ 11`, con un chequeo finito pendiente
 abajo y la hipótesis `N = 1` sin probar».** Es la primera vez que hay una cota y no sólo una
 tabla.
+
+---
+
+# ★★★ Cierre: el chequeo finito hecho EXACTO, y 8b reducido a una estimación estándar
+
+## 39. El promedio sobre `(a,b)`, EXACTO y sin muestreo
+
+De `(a,b)` sólo importan `(m_j)` y `(r_j = M_j − m_j)`, y como `a_i+b_i` vale `0/1/2` con
+probabilidades `(¼,½,¼)` **independientes por vértice**:
+
+```
+(m₀,m₁,m₂) ~ Multinomial(w;   ¼,½,¼)
+(r₀,r₁,r₂) ~ Multinomial(k−w; ¼,½,¼)      e INDEPENDIENTES entre sí
+```
+
+⟹ el promedio es una suma sobre `C(w+2,2)·C(k−w+2,2)` términos — **4356 a `k = 20`,
+instantáneo**. No hace falta Monte Carlo ni enumerar `4^k`.
+
+```
+    k   w=s   #config      E exacto     tasa    masa mala   vs 0,941
+    8     4       225   1,4724e-01   0,6195   1,175e-02    CUMPLE
+   10     5       441   7,4672e-02   0,5952   2,756e-03    CUMPLE
+   12     6       784   4,1689e-02   0,5888   6,467e-04    CUMPLE
+   14     7      1296   2,0548e-02   0,5741   1,527e-04    CUMPLE
+   16     8      2025   1,1111e-02   0,5698   3,639e-05    CUMPLE
+   20    10      4356   2,8821e-03   0,5571   2,118e-06    CUMPLE
+```
+
+★ **Esto CIERRA el chequeo finito de `k ≤ 10`** que §37 dejaba pendiente: al ser exacto y
+cubrir **todas** las configuraciones con su peso, no queda nada aparte que verificar. Las
+tasas `0,6195 → 0,5571` decrecen y cumplen con margen, y la masa mala decae como `2^{1−k}`
+tal como predijo el item 1. (Valida además el Monte Carlo previo: `0,5888` exacto contra
+`0,5874` muestreado a `k = 12`.)
+
+## 40. 8b, reducido a una estimación polinomial
+
+La cota rigurosa cruda es `rate_conN ≤ rate_sinN · (N_max/N_min)^{1/(k−w)}`. Medido:
+
+```
+    k     clases    #n      N_min          N_max        razon   razon^{2/k}
+    8  [2, 2, 4]     9        282          10095        35,80      2,4460
+   10  [3, 3, 4]    14    1.106.418     24.706.923      22,33      1,8611
+   12  [4, 4, 4]    19  5,19e+10        9,04e+11        17,42      1,6100
+```
+
+`N_max/N_min` **no crece con `k`** (17–36) y el factor que importa **decrece hacia 1**.
+
+★★ ⟹ **basta `N_max/N_min ≤ k^{O(1)}`** —**polinomial**, no acotado— porque `k^{2C/k} → 1`.
+Eso es una estimación estándar de enumeración de grafos casi-regulares, no un teorema nuevo.
+Y el efecto **real** medido es `< 1 %`, mucho mejor que la cota cruda.
+
+⚠ Con la cota cruda el factor alcanza recién desde `k ≈ 14`; abajo lo cubre el cómputo
+exacto de §39. Misma estructura que el item 2.
+
+## 41. La cadena, al cierre de la jornada
+
+```
+1     el signo es la paridad del corte                    PROBADO + exhaustivo (168.146)
+2     d-regular exacto ⟹ cero cancelacion                 PROBADO
+3     el caracter es (-1)^{|J0∩S|}                        PROBADO
+4     en el ensemble COMPLETO factoriza en dos            PROBADO + exhaustivo (46.402)
+5     condicionar saca el caracter extra                  PROBADO (riguroso)
+6     identidad de los TRES Krawtchouks                   PROBADO + exacto en enteros (16/16)
+7     el lema de la integral Beta, uniforme en n          PROBADO (3 lineas)
+(1)   el enlace Λ_w = E[s²] ⟹ basta cota puntual          VERIFICADO en la fuente
+8-i1  P(J0 union de clases) ~ 2^{1-k}, tasa 0,28          PROBADO (cerrado + MC)
+8-i2  la cota (s+1)² Π B_j / C(k,s), sin esquinas         PROBADA para k >= 11
+8-fin el chequeo finito k <= 10                           HECHO, exacto (§39)
+8b    N = 1                                               REDUCIDO a N_max/N_min = k^{O(1)}
+────────────────────────────────────────────────────────────────────────────────────
+(1r)  del ensemble PURO a las celdas de un host real      ABIERTO — la unica brecha real
+```
+
+⚠⚠ **Y lo que hay que decir del alcance.** Todo esto acota el `s` del **ensemble puro**. La
+vara, tal como el aparato la consume, promedia sobre **celdas de un host**. Esa transferencia
+—`(1r)`— **no está hecha**, y es la misma brecha modelo-objeto que el repo ya arrastra para
+la DFT. Un enunciado honesto del teorema tendría que ser **sobre el ensemble**, y decirlo.

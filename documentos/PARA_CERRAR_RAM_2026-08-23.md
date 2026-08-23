@@ -153,3 +153,46 @@ variable · el contador de `N` por grados ordenados · la asintótica ingenua `(
 criterio de esquinas · y el test con `η = 1`. **Los seis los cazó un criterio prefijado.**
 Lo que hace confiable la cadena de siete pasos no es que yo acertara: es que los errores se
 detectaron solos.
+
+---
+
+## 7. Dos verificaciones finales, y la discrepancia que ES `(1r)`
+
+**(a) La cota es ajustada a factor 2.** Comparando lo que acoto con el objeto real
+(el valor absoluto va AFUERA, no adentro):
+
+```
+    k    E[|κ|] (mi cota)   tasa      |E[κ]| (el objeto)   tasa    factor
+    8      1,4724e-01     0,6195         8,5714e-02      0,5411    1,7×
+   10      7,4672e-02     0,5952         0,0000e+00      0,0000     —
+   12      4,1689e-02     0,5888         2,1645e-02      0,5279    1,9×
+   14      2,0548e-02     0,5741         0,0000e+00      0,0000     —
+   16      1,1111e-02     0,5698         5,4390e-03      0,5211    2,0×
+```
+
+★ Y **el promedio con signo sobre `(a,b)` da exactamente el Krawtchouk central de §2**
+(`8,5714e-02`, `2,1645e-02`, `5,4390e-03` a `k = 8,12,16` — los mismos números de la tabla
+del paso 3). La descomposición en tres clases y el Krawtchouk global **coinciden**: la cadena
+cierra consigo misma.
+
+★★ Y a `k ≡ 2 (mod 4)` el objeto con signo es **exactamente CERO**: cancelación perfecta.
+
+**(b) ⚠ Y la discrepancia que hay que decir.** Mi cómputo del ensemble da tasa **`0,52`**; el
+repo mide **`ϱ_eff ≈ 0,088`** en la franja media, sobre hosts, con el modelo DFT
+(`DFT_franja_media_2026-08-16.md`). **Las dos cumplen la vara** (`0,941`), pero **difieren**.
+
+⟹ **esa diferencia ES `(1r)` manifestándose numéricamente.** No es que una esté mal: son
+objetos distintos —el ensemble puro contra las celdas de un host vía el modelo DFT— y hasta
+que no se pruebe la transferencia, **las dos mediciones no son la misma cantidad**. Es
+exactamente lo que la nota del 16/08 ya declaraba para la DFT («una discrepancia acotada
+preserva la clase de decaimiento»), visto ahora desde el otro lado.
+
+## 8. Dónde termina lo que puedo hacer sin el formalismo TD
+
+`η_F` en la versión por host se define vía `Π(F)` del aparato TD (`sigma_celda.jl`), que no
+está transcrito en las notas que leí. **Sin eso no puedo ni medir ni acotar el lado
+cuantitativo de `(1r)`** — y el intento con `η ≡ 1` ya mostró que improvisar ahí produce
+tests degenerados.
+
+⟹ **el siguiente movimiento no es mío improvisando: es leer el formalismo TD y escribir
+`η_F` explícito.** Recién ahí `(1r)` se ataca.

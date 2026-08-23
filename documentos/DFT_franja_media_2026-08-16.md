@@ -117,3 +117,41 @@ desde `w=1` era que la vara falla asintóticamente. Ahora hay evidencia directa 
 zona que la prueba necesita— de que **la tasa vive un orden de magnitud debajo del umbral**.
 No es una prueba, y el rango numéricamente limpio es corto; pero es lo primero que se mide
 en la franja media, y apunta en la dirección buena.
+
+
+---
+
+# Ampliación 2026-08-22: `k = 32` en BigFloat — y el veredicto de «basura numérica» era demasiado conservador ahí
+
+La nota dejaba como pendiente *«re-correr en BigFloat para la tendencia»* y clasificaba
+`k ≥ 32` como ruido de redondeo. Corrido (`codigo/dft_bigfloat.jl`, 256 bits, local, Julia):
+
+```
+CONTROL   k = 12, 16   BigFloat vs Float64   err.rel = 0,0        (donde F64 es confiable)
+ k=12  w=6   ratio = 4,4185e-07   tasa = 0,0873   <= vara    (  43,5 s)
+ k=16  w=8   ratio = 3,7954e-09   tasa = 0,0886   <= vara    ( 131,5 s)
+ k=24  w=12  ratio = 1,7308e-13   tasa = 0,0864   <= vara    ( 621,4 s)
+ k=32  w=16  ratio = 1,7942e-17   tasa = 0,0898   <= vara    (1873,6 s)   <- NUEVO
+```
+
+★ **El rango numéricamente limpio se duplica de nuevo: ahora llega a `k = 32`.**
+
+```
+k:      12       16       24       32          vara de T1 = 0,90995
+tasa: 0,0873   0,0886   0,0864   0,0898        PLANO al cuadruplicar k
+```
+
+⚠ **Y una corrección a esta misma nota**: la §3 clasificaba `k = 32` como **«BASURA
+NUMÉRICA»** porque el ratio implicado (`1,79e−17`) cae debajo del épsilon de doble
+precisión. **BigFloat da `1,7942e−17` — el mismo valor.** O sea el Float64 acertó igual, y
+el veredicto era demasiado conservador en ese punto. Lo que sí sigue en pie es que un
+resultado de `1e−29` (`k = 60`) no puede salir de doubles: el criterio era correcto en
+espíritu y estricto de más en el borde.
+
+⚠⚠ **Y lo que esto NO cambia, dicho de nuevo porque es lo que importa**: la tasa está
+**medida** sobre un **modelo DFT**, con discrepancia acotada respecto del objeto verdadero.
+`(H_w-cond)` sigue **sin probar** en su forma puntual —la versión **en media** sí está
+probada— y por lo tanto **T2 sigue condicional**. Extender `k` fortalece la evidencia; no
+la convierte en teorema. Pasar de media a puntual es matemática, no CPU.
+
+`k = 48` corriendo (proyectado ~1,5–2 h por el escalado ~3× por salto).

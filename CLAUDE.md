@@ -248,6 +248,26 @@ libre del cap y con precedente acá (Lemas 9/10). ⚠ Y el barrido de R2–R6 de
   en `m ≥ 12` (usar moneda por par) · `refute_half` corta en la primera instancia que
   refuta, así que su índice **no** es el 0 (comparar índice por índice).
 
+## ★★★ (RAM) / la vara — avance grande del 23/08. `documentos/PARA_CERRAR_RAM_2026-08-23.md`
+
+La vara es lo único de lo que T2 = `0,5224` depende, y quedó reducida a **DOS enunciados
+nombrados**. Cadena de ocho pasos, **siete PROBADOS** (dos con verificación exhaustiva, uno
+exacto en enteros):
+- el signo de TD-F' es la **paridad del corte** ⇒ con la ventana `{d,d+1}` el carácter es
+  `(−1)^{|J₀∩S|}` ⇒ y como `c_i = q−a_i−b_i` toma **sólo 3 valores**, la suma factoriza en
+  un producto de **TRES KRAWTCHOUKS** (exacto en enteros, 16/16).
+- ★ **Lema nuevo, autónomo y publicable**: `|K_n^{(M)}(m)| ≤ (2^M/π)B((m+1)/2,(M−m+1)/2)`,
+  **uniforme en `n`**, tres líneas (Cauchy en `|z|=1` + integral Beta), **ajustado** en el
+  caso central. Da tasa `→ 1/2` contra la vara `0,94143`, y **explica** la planitud que el
+  repo medía con horas de BigFloat.
+- el promedio sobre `(a,b)` se calcula **EXACTO sin muestreo** (dos multinomiales `(¼,½,¼)`):
+  tasas `0,6195 → 0,5571` a `k = 8..20`, decrecientes y con margen.
+**FALTAN DOS**: `(8b)` `N_max/N_min ≤ k^{O(1)}` en la rebanada — medido acotado (17–36, no
+crece) y con efecto real `<1 %`, **no probado**, y el DP no pasa de `k=12`; y `(1r)` controlar
+`η_F` para pasar del ensemble puro al host real — lo **estructural** ya está (el signo
+factoriza puntualmente como `Π ε_u`, verificado), falta lo cuantitativo.
+⚠ Y siguen los **seis ítems de escritura** de `ESTATUS_teoremas`.
+
 ## Gate 3: CERRADO (22/08) — `documentos/GATE3_cerrado_2026-08-22.md`
 
 2 bloqueantes + 7 graves + 8 menores. El paper compila 0/0 (33 pp) y el **PDF renderizado**

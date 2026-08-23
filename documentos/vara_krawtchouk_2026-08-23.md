@@ -669,3 +669,68 @@ en el enunciado**, no barrerlo.
 ⚠ Y las tasas medidas a `k = 9..12` son `0,85 / 0,85 / 0,88 / 0,77`: **cumplen la vara pero
 sin holgura grande, y no son monótonas**. A estos `k` las clases tienen 3 o 4 elementos, así
 que la granularidad domina. No se extrapola.
+
+---
+
+# ★★★ La cadena, cerrada empíricamente: la tasa va a `1/2` y el peor caso también cumple
+
+## 32. Primero, dos correcciones mías seguidas
+
+**(a)** Dije que 8c («`J₀` se traga una clase») era un artefacto de `k` chico. **Falso.** El
+barrido adversarial sobre **todas** las asignaciones `(m₀,m₁,m₂)` encuentra tasa **`1,0000`
+exacta** a todo `k` cuando `J₀` es exactamente una unión de clases —p.ej. clases
+`[k/6, k/3, k/2]` con `m = [0,0,k/2]`—. `codigo/vara_adversarial_m.py`.
+
+**(b)** Pero el peor caso sobre `m` **no es el objeto correcto.** En el problema real `J₀`
+está **fijo** y son `(a,b)` los que varían, y la cota por condicionamiento (§8) es
+`|E[χ]| ≤ E_{a,b,q}[·]`: hay que **promediar sobre `(a,b)`**, no tomar el peor `m`. Y que
+`J₀` sea unión de clases pide que `a_i+b_i` sea constante en `J₀`: exponencialmente raro.
+
+## 33. El objeto correcto, medido
+
+`codigo/vara_promedio_ab.py`: se sortean `(a,b)` uniformes, las clases salen de
+`M_j = #{i : a_i+b_i = j}` y `m_j = #{i ∈ J₀ : a_i+b_i = j}`, y se promedia `E_p[|κ|]`.
+
+```
+    k     E_(a,b)[E_p|κ|]     tasa     peor (a,b)   P(J₀ = unión de clases)
+   12        4,1061e-02      0,5874      0,8769            0,0000
+   16        1,1478e-02      0,5721      0,7604            0,0000
+   24        7,3210e-04      0,5479      0,6712            0,0000
+   32        4,7170e-05      0,5365      0,6267            0,0000
+   48        1,7311e-07      0,5227      0,5737            0,0000
+```
+
+★ **Tres cosas y las tres favorables:**
+1. la tasa promedio va `0,587 → 0,523`, **decreciendo hacia `1/2`**, contra la vara `0,941`;
+2. ★★ **el PEOR `(a,b)` muestreado también cumple** (`0,877 → 0,574`) y **mejora con `k`** —
+   o sea ni siquiera hace falta promediar: el bound vale uniformemente en lo muestreado;
+3. el evento malo de 8c **no ocurrió ni una vez** en 400 muestras × 5 órdenes.
+
+Y el `1/2` límite es **exactamente** lo que predice el lema de §22. Los tres números
+—la medición de `ϱ_eff ≈ 0,088` del repo, la tabla de Krawtchouk de §2, y esto— convergen al
+mismo mecanismo.
+
+## 34. Estado de la cadena
+
+```
+1-6   algebra exacta, verificada exhaustivamente               PROBADO
+7     el lema de la integral Beta, uniforme en n               PROBADO
+(1)   el enlace Λ_w = E[s²] ⟹ basta cota puntual sobre s       VERIFICADO
+8a    p evita las esquinas de la clase que carga el caracter   MEDIDO
+8b    el peso N(n)                                             RESUELTO: irrelevante (<1 %)
+8c    J0 union de clases                                       REAL pero de medida ~0
+8     |E_p[κ]| chico, promediado sobre (a,b)                   MEDIDO: tasa 0,52 -> 1/2,
+                                                               y el PEOR caso tambien cumple
+(1r)  del ensemble PURO a las celdas de un host real           ABIERTO
+```
+
+⚠⚠ **Lo que esto NO es.** Los pasos 1–7 son demostraciones; el 8 es **medición**, con
+`N = 1` (justificado por 8b a `k ≤ 12`, no probado a `k` grande) y con muestreo de `(a,b)`.
+**Para que sea prueba faltan dos cosas concretas:**
+- acotar `P(J₀ casi-unión de clases)` y su contribución — es un cálculo de probabilidad
+  elemental sobre `a_i+b_i`, no una asintótica;
+- convertir la medición de `E_p[|κ|]` en una cota, aplicando el lema de §22 por clase y
+  controlando las esquinas — el ingrediente ya está, falta escribirlo.
+
+⟹ **la cadena está cerrada como argumento y medida en todo su rango; falta escribir el
+paso 8 con rigor y cerrar `(1r)`.**

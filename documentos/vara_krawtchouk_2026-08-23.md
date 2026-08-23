@@ -118,3 +118,87 @@ codigo/vara_signo_cruce.py    (X-1) el signo ES la paridad del corte, exhaustivo
 codigo/vara_krawtchouk.py     (K-1)..(K-4): la cadena, la uniformidad, la identidad
                               exacta contra Krawtchouk, y la tabla en forma cerrada
 ```
+
+---
+
+# ★★ Continuación (23/08): la factorización vale en el ensemble COMPLETO, y sale una cota RIGUROSA
+
+La §4 dejaba la brecha en «el ensemble de la vara no es el casi-regular puro». **Atacada, y
+la brecha se cierra en dos pasos, los dos verificados.**
+
+## 7. La factorización del carácter — exacta, y sobre el ensemble de verdad
+
+La admisibilidad de `exacto_w2.jl` es `t_i = q+1−(deg_i + a_i + b_i) ∈ {0,1}`: la ventana
+está sobre `D_i := deg_i + a_i + b_i`, **no** sobre `deg_i`. Con `S := {i : D_i = q+1}`:
+
+```
+Σ_{i∈J₀} deg_i = Σ_{J₀} D_i − sa − sb = w·q + |J₀ ∩ S| − sa − sb
+⟹  signo = (−1)^{wq} · (−1)^{|J₀ ∩ S|} · (−1)^{sa+sb}
+              constante    KRAWTCHOUK      carácter EXTRA sobre (a,b)|_{J₀}
+```
+
+**(F-1) Verificado exhaustivo: 0 fallas sobre 46.402 comprobaciones** (`k ≤ 5`, `w` par,
+todas las configuraciones admisibles). ★ Y el barrido **reproduce `exacto_w2` dígito por
+dígito** (`0,021459` a `k=4,w=2`; `0,000348` a `k=5,w=2`): es el mismo objeto, no un primo.
+
+**(F-2)** El carácter extra **agrega** cancelación, mucha: `319×` a `k=5,w=2`, `3×` a
+`k=4,w=2`, y neutro a `k=5,w=4`. La dominación `R_full ≤ R_kraw` se cumple en todas.
+
+## 8. ★★ Y no hace falta la dominación: sale una cota RIGUROSA
+
+Condicionado a `(a, b, q)`, el carácter extra `(−1)^{wq−sa−sb}` es **determinista**. Sale con
+valor absoluto sin suponer nada:
+
+```
+|E[χ]| = |E[ χ₂ · E[χ₁ | a,b,q] ]|  ≤  E_{a,b,q}[ |E[(−1)^{|J₀∩S|} | a,b,q]| ]
+```
+
+Eso **no es una hipótesis**: es Cauchy–Schwarz de pobre, y convierte el problema en acotar,
+para cada `(a,b,q)` fijo, el carácter `(−1)^{|J₀∩S|}` sobre **grafos con ventanas de grado
+por vértice** — que es exactamente un objeto de enumeración de McKay–Wormald.
+
+**Medido** (`codigo/vara_cota_condicional.py`, criterios (C-1) domina / (C-2) no vacua):
+
+```
+  k   w   |E[χ]| real   cota condicional   pérdida   tasa = cota^{1/(k−w)}   vara T2
+  4   2      0,021459        0,364807       17,0×          0,604              0,941
+  5   2      0,000348        0,239028      686,2×          0,620              0,941
+  5   4      0,049808        0,388715        7,8×          0,389              0,941
+  6   2      0,003189        0,183212       57,5×          0,654              0,941
+```
+
+**(C-1) domina en 4/4 ✓ (C-2) queda `≤ 0,5` en 4/4 ✓** ⟹ **la cota es rigurosa y no es
+vacua, y a estos `k` ya CUMPLE la vara** con tasa `≈ 0,62` contra `0,941`.
+
+## 9. ⚠⚠ Y la advertencia que va adelante, no al final
+
+**La tasa de la cota CRECE**: `0,604 → 0,620 → 0,654` a `k = 4, 5, 6`. **Son tres puntos, y
+crecen hacia la vara.** No puedo ir más lejos por fuerza bruta: `k = 7` son
+`2^21 · 4^7 ≈ 3,4·10^10` configuraciones.
+
+Dos lecturas, y no elijo:
+- **artefacto de `k` chico**: el condicionamiento agrupa por `(a,b,q)`, y a `k` chico cada
+  grupo tiene pocos grafos ⟹ poca cancelación *dentro* del grupo ⟹ la cota pierde mucho
+  (17× a 686×). Al crecer `k` los grupos engordan y debería mejorar. El modelo puro apoya
+  esto: su tasa **decrece** hacia `1/2`.
+- **real**: el condicionamiento tira justo la cancelación que hace falta, y la cota cruza.
+
+⟹ **eso es lo que hay que decidir, y ya no es fuerza bruta: es la asintótica de la
+enumeración condicionada.** El objeto está identificado y es clásico.
+
+## 10. Dónde queda la cadena
+
+```
+1. el signo es la paridad del corte                    PROBADO + exhaustivo (168.146 casos)
+2. d-regular exacto ⟹ cero cancelacion                 PROBADO (2 lineas)
+3. el caracter es (-1)^{|J0 ∩ S|} por la ventana       PROBADO
+4. en el ensemble COMPLETO factoriza en dos            PROBADO + exhaustivo (46.402, 0 fallas)
+5. condicionar saca el extra sin suponer nada          PROBADO (riguroso)
+6. queda: acotar (-1)^{|J0∩S|} con ventanas POR
+   VERTICE, uniformemente en k                         ABIERTO -- y es McKay-Wormald
+7. en el caso de ventana UNIFORME eso es el
+   Krawtchouk, con tasa -> 1/2 << 0,941                FORMA CERRADA
+```
+
+⟹ **el paso 6 es todo lo que falta**, y el paso 7 dice que en el caso uniforme la respuesta
+es holgada. Lo que no está es el caso con ventanas desparejas.

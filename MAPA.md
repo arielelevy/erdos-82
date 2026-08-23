@@ -134,6 +134,26 @@ del paper A/B        el paso suave no-graphon (Esquema: dos términos Theta(sigm
 
 ## 6. Otras líneas vivas (sin trabajo asignado)
 
+- ★★ **P16 (Lasserre/SOS) EJECUTADO (22/08)** — `documentos/P16_lasserre_2026-08-22.md`.
+  Era un **activo dormido** con condición de activación («único mecanismo independiente del
+  conteo; se activa si el frente central se atasca») y la condición se cumplió.
+  El objeto: `Var(deg_S)` es un **cuártico no negativo**, cero exactamente en los regulares
+  ⇒ #82 es minimizar un cuártico no negativo sobre el cubo, y el certificado de que el
+  mínimo es `> 0` **es un certificado SOS**.
+  **Resultado a `m = 22` (`F = 10`), cuatro celdas no vacuas:** el SDP **no certifica** en
+  `s = 11, 12` (da `−0,146` y `−0,007`) y **sí** en `s = 13, 14`, siendo **exacto** en 14.
+  ⇒ **brecha de ceguera = 2**: certifica desde `F+3`, la verdad empieza en `F+1`.
+  ★ La lectura no es «funciona» ni «es ciega»: **el nivel 2 certifica lo fácil y falla lo
+  difícil**, y falla exactamente en la franja que decide. ⚠ A `m = 18` la brecha era `0`,
+  pero esa corrida tenía **una sola celda no vacua** — dos puntos no son tendencia; medir a
+  `m = 26, 30`.
+  ⚠ Nivel 3 es `~m⁶` variables: inviable en local ya a `m = 14`. La vía realista es
+  **explotar la simetría** para reducir el SDP.
+  ⚠ Tres trampas de instrumento registradas: **(L-6) no-vacuidad** (a `m=10` el SDP daba el
+  óptimo exacto y era vacuo: más variables que puntos) · **CLARABEL fue 36× más lento que SCS
+  y peor** (mi plan de «más precisión» estaba al revés) · el indexado *fancy* de cvxpy
+  **densificaba** la matriz de momentos y pedía 10 GB (arreglado con `scipy.sparse`).
+
 - ★★★ **LA BARRERA DEL CRECIMIENTO INCREMENTAL (22/08)** —
   `documentos/barrera_crecimiento_2026-08-22.md`. **Lema del Paso Unitario, PROBADO en dos
   líneas**: si `U` es inducido `d`-regular y `U ∪ {v}` también es regular, entonces

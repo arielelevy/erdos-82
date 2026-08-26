@@ -272,6 +272,27 @@ cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: l
 
 ⇒ **el estado de la vara NO cambió hoy**: sigue donde lo dejó `R1_teorema_estabilidad` el
 17/08, con `M_t(ε,m)` **medido** y no probado, y T2 condicional.
+
+## ★ (1r) atacado el 26/08 — `documentos/vara_1r_eta_2026-08-26.md`
+
+- **Lema η± (NUEVO, Probado + gateado)**: `|Π(F)| ≤ 1` siempre (el `η = ±2` de la cota
+  a-priori NUNCA ocurre; lo mejor previo era `|Π| ≤ 2`). Sobre la compatible `η_F = ±1` con
+  signo constante en ≤ 4 sub-rebanadas `(Δ, π_a)` ⟹ `T = Σ σ·S` **sin `η`**, `Σ|η| = #𝔉`,
+  `R_Π = 1`. Prueba de 4 líneas; exhaustivo `k ≤ 5` + cruda independiente, 0 fallas, 5
+  anclas exactas. Cierra dos medidos-no-probados del repo (`P1_transferencia` `|η|=1`;
+  `ncl_max = 4` de `verificar_TD_salidab`). ⟹ **el «controlar `η_F`» de (1r) está DISUELTO**
+  y el bloqueo de `PARA_CERRAR_RAM` §8 no existía (`η_F` explícito = `exacto_w2.jl`).
+- **Identidad por host (0/809)**: por rebanada `sg_F = cte·(−1)^{|J₀∩S(F)|}` ⟹ **(1r′)**:
+  lo ÚNICO abierto es la equidistribución de la paridad del alto-set sobre la familia
+  ventaneada del host — mismas coordenadas que el ensemble (pasos 3–8).
+- **Primera medición de (1r) con `η` real** (`vara_1r_host.py`, `k = 6–8`, `m ≤ 44`):
+  gnp `0,74 → 0,66` decreciente, primer punto FUERA del piso a `m = 44` (`0,659` vs piso
+  `0,554`), twin separa (hasta `1,0000`); vara `0,94143` con margen. La tasa host (≈0,66) >
+  ensemble (≈0,52): es la discrepancia (1r) medida del lado host, y las dos cumplen.
+- **Eslabón 2 identificado (Abierto)**: 2-swap exacto por host ⟺ **cuádrupla aditiva de
+  filas restringida a `F`** ⟹ la disponibilidad de switching es energía aditiva del espacio
+  de filas — el objeto de rama B/(LOW-W). Twin = energía máxima = tasa 1 (el control);
+  la negación empuja a `χ_{J'}` casi-constante ⟹ rama boost.
 ## Gate 3: CERRADO (22/08) — `documentos/GATE3_cerrado_2026-08-22.md`
 
 2 bloqueantes + 7 graves + 8 menores. El paper compila 0/0 (33 pp) y el **PDF renderizado**

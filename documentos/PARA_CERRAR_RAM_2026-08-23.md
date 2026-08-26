@@ -172,6 +172,16 @@ casi-regulares; hay que probarla o citarla.**
 
 ### (B) `(1r)` — del ensemble puro al host real
 
+> ⚠⚠ **ACTUALIZADO 26/08: esta sección quedó en buena parte SUPERADA por
+> `documentos/vara_1r_eta_2026-08-26.md`.** El «hay que controlar `η_F`» está DISUELTO
+> (Lema η±, gateado: `|Π(F)| ≤ 1`, `η_F = ±1` con signo constante en ≤ 4 sub-rebanadas ⟹
+> `T = Σ σ·S` sin `η`), el bloqueo del §8 ya no existe (`η_F` explícito estaba en
+> `exacto_w2.jl`), y el lado cuantitativo está MEDIDO con el `η` real a `k = 6–8`,
+> `m ≤ 44`: gnp ≈ 0,66 decreciente contra vara 0,94143, control de gemelos discrimina.
+> Lo único abierto es (1r′): equidistribución de la paridad del alto-set sobre la familia
+> ventaneada del host (mismas coordenadas que el ensemble); herramienta identificada:
+> 2-swaps = cuádruplas aditivas de filas (rama B) + dicotomía boost.
+
 ★ **Lo estructural ya está**: de TD-F′, para un host **fijo**,
 `T = Σ_F η_F·Π_{u∈F∖J₀} ε_u` con `ε_u = (−1)^{|N(u)∩J'|}` **fijo por vértice** —verificado,
 0 fallas sobre todos los `F` en 60 hosts (`vara_1r_puntual.py`)—. O sea el objeto por host
@@ -241,7 +251,12 @@ que no se pruebe la transferencia, **las dos mediciones no son la misma cantidad
 exactamente lo que la nota del 16/08 ya declaraba para la DFT («una discrepancia acotada
 preserva la clase de decaimiento»), visto ahora desde el otro lado.
 
-## 8. Dónde termina lo que puedo hacer sin el formalismo TD
+## 8. Dónde termina lo que puedo hacer sin el formalismo TD — ⚠ OBSOLETO 26/08
+
+> **Este bloqueo ya no existe.** `η_F` explícito estaba en `codigo/exacto_w2.jl` (y el gate
+> verificó que su admisibilidad ES el `Π(F)` del Lema Π, bit a bit contra `perfiles()` y
+> `sigma_core.jl`). El lado cuantitativo de `(1r)` está medido con el `η` real:
+> `documentos/vara_1r_eta_2026-08-26.md`.
 
 `η_F` en la versión por host se define vía `Π(F)` del aparato TD (`sigma_celda.jl`), que no
 está transcrito en las notas que leí. **Sin eso no puedo ni medir ni acotar el lado

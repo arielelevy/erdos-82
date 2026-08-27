@@ -132,11 +132,15 @@ casi-bipartito-completas) es exp. rara           switching monotono en sigma + t
                                                  Gate HECHO 27/08, 3 agentes (1
                                                  bloqueante de enunciado —hipotesis t—
                                                  + 6 graves, corregidos;
-                                                 gate_sw2_2026-08-27.md). Residuos:
-                                                 (SW-2w) o la escritura de Ruta A
-                                                 (McKay 2011 LEIDO,
-                                                 vara_rutaA_mckay_2026-08-27.md) +
-                                                 fijar la cte beta de 1/P (S2 aca).
+                                                 gate_sw2_2026-08-27.md).
+                                                 ★★ 27/08 tarde: RUTA A ESCRITA — el
+                                                 lema de fibras entero con C < 4
+                                                 ABSOLUTA via McKay 2011 Thm 7
+                                                 (subgrafo inducido) + pinneo de filas
+                                                 salvajes; (SW-2w) DISUELTO y beta
+                                                 cosmetico. Residuos: gate de la
+                                                 composicion + los "..." del PDF.
+                                                 vara_rutaA_mckay_2026-08-27.md S2ter,
                                                  vara_sw2_probado_2026-08-27.md
 ```
 

@@ -269,19 +269,23 @@ supergeométrica de los niveles. El criterio (M-3) `≤ −k = −20` se supera 
                                                        corregidos acá;
                                                        gate_sw2_2026-08-27.md
 tests del mecanismo                                    PASADOS (§5)
-(SW-2w) rincón salvaje (overlaps con vértice fuera     ABIERTO, nombrado; sólo se consume
-de banda; lado salvaje GRANDE ⟹ clase vacía por        a t ≤ Θ(log k); spec UNIFICADO:
-presupuesto; lado chico: ruta parcial)                 e^{o(k/log k)} por flip (o θ ≤
-                                                       1/(2βc'²) explícito); k^{O(1)}
-                                                       sobra; la fracción salvaje NO
-                                                       ayuda — F_w cierra solo (§4)
-RUTA A (cita): McKay 2011 (arXiv:1002.3018) LEÍDO      vara_rutaA_mckay_2026-08-27.md —
-27/08 — da el lema de fibras entero con C absoluta,    escritura pendiente (4 pasos
-y su §3 esquematiza (SW-2w) con la misma cita          nombrados en esa nota §4)
+(SW-2w) rincón salvaje                                 ★ DISUELTO 27/08 tarde por la
+                                                       composición de Ruta A (pinneo de
+                                                       filas salvajes + cota trivial
+                                                       2^{bits}, base absorbida en C):
+                                                       vara_rutaA_mckay §2ter paso 2
+RUTA A: McKay 2011 Thm 7 (subgrafo INDUCIDO)           ESCRITA (27/08 tarde): lema de
+                                                       fibras con C < 4 ABSOLUTA, todo
+                                                       el rango; β baja a cosmético.
+                                                       ✅ Los «⋯» de Thm 7 LEÍDOS del
+                                                       PDF (todos o(1); Corollary 8 es
+                                                       la cita directa). Gate de la
+                                                       composición pendiente.
+                                                       vara_rutaA_mckay_2026-08-27.md
 ```
 
-⟹ **(n3) queda colgando de: [(SW-2w) ó la escritura de Ruta A] + [fijar β] + las
-escrituras menores señaladas (diccionario del consumidor, §3-cierre; (SW-1) sigue
-«elemental dado (SW-2)» sin escribir en n3 §3bis — no perderlo del árbol)**. Con eso el
-lema de fibras cierra, (n3) cierra, el puente típico queda probado, y toda la vara pende
-del término (3) (`termino3_arquitectura_2026-08-26.md`).
+⟹ **(n3) queda colgando de: [gate de la composición Ruta A §2ter] + las escrituras
+menores señaladas (diccionario del consumidor, §3-cierre; (SW-1) «elemental dado (SW-2)»
+sin escribir en n3 §3bis — no perderlo del árbol)**. Con eso el lema de fibras cierra,
+(n3) cierra, el puente típico queda probado, y toda la vara pende del término (3)
+(`termino3_arquitectura_2026-08-26.md`).

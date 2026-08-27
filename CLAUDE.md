@@ -347,11 +347,17 @@ cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: l
   presupuesto de grados; MCMC a `k=20` (cola −78 bits vs criterio −20; 0/989 sin
   forward). **Gate (3 agentes): 1 bloqueante de ENUNCIADO (faltaba la hipótesis `t ≤
   δ₂²q̄/16`; contraejemplo ejecutado) + 6 graves, todos corregidos** —
-  `documentos/gate_sw2_2026-08-27.md`. ★ Y la **Ruta A quedó LEÍDA**: McKay 2011
-  (arXiv:1002.3018, Thm 3–4; NO MW1990, que no admite pins) da el lema de fibras entero
-  con `C` absoluta, y banca pinnear filas enteras ⟹ esquema para (SW-2w) con la misma
-  cita: `documentos/vara_rutaA_mckay_2026-08-27.md`. Residuos de (n3): **(SW-2w) ó la
-  escritura de Ruta A** + fijar β + escrituras menores señaladas en el gate.
+  `documentos/gate_sw2_2026-08-27.md`. ★★ Y la **Ruta A quedó ESCRITA** (27/08 tarde):
+  el objeto exacto es el **Thm 7 (subgrafo INDUCIDO) de McKay 2011** (arXiv:1002.3018;
+  NO MW1990, que no admite pins), citado textual, y la composición (pinneo de filas
+  salvajes ≤ √k + cota trivial 2^{bits} + Thm 7 sobre la clase condicionada con Σd′
+  fijo) da **el lema de fibras con `C < 4` ABSOLUTA para todo el rango** ⟹ **(SW-2w) se
+  DISUELVE y fijar β baja a cosmético** (con C absoluta el régimen fino llega a Θ(k)).
+  `documentos/vara_rutaA_mckay_2026-08-27.md` §2ter. ⚠ Test de forma a k=7: criterio
+  (F-2) FALLADO — las correcciones de Thm 7 son Θ(1) a k chico y dominan; NO toca la
+  conclusión consumida (C^{t²}, test propio pasado). ✅ Los «⋯» de Thm 7 LEÍDOS del PDF
+  (archivado en paper/publicados/): todos o(1), y Corollary 8 da la cita directa.
+  Residuos de (n3): **gate de la composición §2ter** + encaje en (n3).
 - ★ **El término (3), partido en arquitectura (3a)+(3b)**
   (`documentos/termino3_arquitectura_2026-08-26.md`): `T = T_null + T_Δ`. **(3a)** `T_null`
   colapsa con la MISMA maquinaria (colapso MULTICLASE probado + 251/251 en enteros; falta

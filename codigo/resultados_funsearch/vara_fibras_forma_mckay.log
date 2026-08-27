@@ -1,0 +1,8 @@
+﻿celda 1: compat=9444  lambda_hat=0.476  pendiente medida=-0.187  predicha=-0.138  R2=0.027
+celda 2: compat=7012  lambda_hat=0.571  pendiente medida=-0.245  predicha=+0.415  R2=0.045
+celda 3: compat=15740  lambda_hat=0.476  pendiente medida=-0.063  predicha=-0.138  R2=0.007
+celda 4: compat=2352  lambda_hat=0.667  pendiente medida=+1.574  predicha=+1.000  R2=0.739
+celda 5: compat=9444  lambda_hat=0.476  pendiente medida=-0.073  predicha=-0.138  R2=0.008
+celda 6: compat=5358  lambda_hat=0.569  pendiente medida=-2.100  predicha=+0.403  R2=0.911
+celda 7: compat=2352  lambda_hat=0.667  pendiente medida=+0.323  predicha=+1.000  R2=0.110
+celda 8: compat=15501  lambda_hat=0.449  pendiente medida=+0.234  predicha=-0.293  R2=0.124

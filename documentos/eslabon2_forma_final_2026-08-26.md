@@ -71,6 +71,25 @@ género de cantidad que **`B_spec` / la banda central de `molienda` ya acotan en
 objeto nuevo**; lo abierto de verdad es la convergencia de los órdenes superiores de la
 expansión (el análogo host de En-K′), que es donde hay que trabajar.
 
+## 3ter. El null de perfiles, testeado POR CELDA — el instrumento del término (3) — **Medido (PC-1/2/3 prefijados)**
+
+`codigo/vara_1r_percelda.py`: para cada celda de un host fijo, `s_pred` usa SOLO los
+perfiles ancla reales del host (internos `G[R]` ensemble-uniformes — el null que el
+término (3) viola), sin parámetros; `s_med` es exacto. `k = 6, m = 96`, 24 celdas:
+
+```
+            mediana med/pred    corr(s_med, s_pred)    lectura
+   gnp           1,01                 0,901            (PC-1) ✓ el null explica el host
+                                                       sano CELDA A CELDA (0,90–1,15)
+   twin          1,21                 0,410            (PC-2) ✓ el null queda corto
+                                                       sistemático (hasta 1,44×):
+                                                       EL EXCESO ES EL TÉRMINO (3)
+```
+
+⟹ en hosts insesgados los órdenes ≥ 2 de la expansión son despreciables (medido), y el
+instrumento **ve** el término (3) exactamente en el host con estructura (H). La dicotomía
+de §2 tiene ahora su detector cuantitativo de cero parámetros.
+
 ## 4. El mapa de la vara, al cierre del 26/08
 
 ```

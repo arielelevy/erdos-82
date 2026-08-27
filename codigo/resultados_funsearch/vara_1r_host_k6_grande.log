@@ -1,0 +1,11 @@
+﻿(1r) por host con eta REAL: k=6 w=2, 8 J0/host, vara 0.94143
+
+      host    m   ratio_agg  tasa_agg    piso  #F med   V
+       gnp   48    0.126336    0.5962  0.4523     604   0
+      twin   48    0.285283    0.7308  0.4479     365   0
+       gnp   64    0.130069    0.6005  0.3840    2299   0
+      twin   64    0.182652    0.6537  0.4137    1030   0
+       gnp   96    0.115322    0.5827  0.2966   15302   0
+      twin   96    0.129663    0.6001  0.3209    9612   0
+
+guardado: D:\Apps\Teorema\codigo\resultados_funsearch\vara_1r_host_k6_grande.json

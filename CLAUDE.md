@@ -295,6 +295,21 @@ cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: l
   filas restringida a `F`** ⟹ la disponibilidad de switching es energía aditiva del espacio
   de filas — el objeto de rama B/(LOW-W). Twin = energía máxima = tasa 1 (el control);
   la negación empuja a `χ_{J'}` casi-constante ⟹ rama boost.
+- ★★★ **Segunda iteración (26/08): `documentos/vara_1r_tipico_2026-08-26.md`.**
+  **(a) 8b PROBADO con la cita leída** (MW1990 EJC 11 + LW Thm 1.4; `Σd` fijo ⟹ el lineal
+  cancela; `vara_8b_cita_2026-08-26.md`). **(b) Lema (1r-indep)**: condicionado a las filas
+  ancla, `X_R` es medible respecto de `G[R]` ⟹ cores disjuntos independientes. **(c) El
+  modelo de cero parámetros clava lo medido (0,7–5,9 %)** y su control refutó mi atribución:
+  el límite `m→∞` de la celda NO es la media firmada global — es la **media condicional al
+  ancla** (nivel 0,110 ⟹ tasa 0,576; el host midió 0,583). **(d) ★ LEMA DEL COLAPSO
+  (Probado, 2 líneas + 21.980/21.980 en enteros)**: `Σ_{Σn=s} Π_j K_{n_j}^{(M_j)}(m_j) =
+  K_s^{(k)}(w)` para TODA partición ⟹ bajo `N=1` la media condicional firmada es el
+  Krawtchouk global, independiente del ancla ⟹ **la advertencia de §9 de `vara_krawtchouk`
+  (tasa condicional «creciente» 0,604→0,654) está RESUELTA bajo `N=1`**: era el precio del
+  `|·|` adentro; franja media → ½, `w` chico polinomial = regalable (como ya sabía el repo).
+  ⟹ **(1r′) típico reducido a**: (n1) la suma firmada bajo el tilt suave de `N` real
+  (analítico, concreto) + (n3) segundo momento estándar género KSW. Adversarial: dicotomía
+  boost, con el término exacto nombrado.
 ## Gate 3: CERRADO (22/08) — `documentos/GATE3_cerrado_2026-08-22.md`
 
 2 bloqueantes + 7 graves + 8 menores. El paper compila 0/0 (33 pp) y el **PDF renderizado**

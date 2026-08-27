@@ -1,0 +1,7 @@
+﻿precomputando nu(key, anclas): 3876 x 32 ...
+listo. P>0 en 8264 de 124032 celdas (key,ancla)
+m=48: ratio_pred=0.122882  medido=0.130568  desvio=5.9%  (M-1) OK
+m=96: ratio_pred=0.115897  medido=0.115061  desvio=0.7%  (M-1) OK
+(M-2) pendiente log-log del MODELO 48->96: 0.107  (1/sqrt(m) seria 0.5)
+(M-3) CONTROL sin fluctuacion de perfiles: m=48 -> 0.113261, m=96 -> 0.110184
+      (debe ser << medido; si no, el termino (ii) no es lo que se mide)

@@ -250,6 +250,11 @@ vacua, y a estos `k` ya CUMPLE la vara** con tasa `≈ 0,62` contra `0,941`.
 
 ## 9. ⚠⚠ Y la advertencia que va adelante, no al final
 
+> ✅ **RESUELTA 26/08 bajo `N = 1`** (`vara_1r_tipico_2026-08-26.md` §5, Lema del colapso):
+> la suma firmada de los tres Krawtchouks es `K_s^{(k)}(w)` para toda partición ⟹ la media
+> condicional FIRMADA no crece — el crecimiento `0,604 → 0,654` era el precio del `|·|`
+> adentro de la cota condicional L¹, no del objeto. Queda el tilt de `N` real (n1).
+
 **La tasa de la cota CRECE**: `0,604 → 0,620 → 0,654` a `k = 4, 5, 6`. **Son tres puntos, y
 crecen hacia la vara.** No puedo ir más lejos por fuerza bruta: `k = 7` son
 `2^21 · 4^7 ≈ 3,4·10^10` configuraciones.

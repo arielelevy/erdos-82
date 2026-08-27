@@ -64,16 +64,69 @@ t=3     max ratio 3,871          max ratio 3,461        NO crece con k  ✓
 lema, y decreciente en `k`. (El `min ratio = 0` a `t=3` son fibras vacías: permitido —
 el lema es cota superior.)
 
+## 3bis. La prueba del switching, escrita (26/08 noche) — con sus dos sub-lemas aislados
+
+**Reducción a un flip.** Basta comparar fibras que difieren en UNA arista interna
+(`H′ = H ⊕ e₀`, `e₀ = (v₁,v₂)`): encadenando `≤ C(t,2)` flips sale `C₁^{C(t,2)} = C^{t²}`.
+
+**El mapa (un flip, `e₀` se agrega).** Tras agregar `e₀`, `deg(v_i)` sube 1. Tres casos,
+todos reparados por un **composite de `O(1)` aristas** que restituye ventana y el conteo
+`L = #bajos` (los `x, y, z` se eligen fuera de `S₀`, distintos, con las
+adyacencias/no-adyacencias requeridas):
+
+```
+(A) v₁, v₂ ambos ALTOS (quedan fuera de ventana):
+    borrar v₁–x₁ y v₂–x₂, agregar x₁–x₂            [deg x_i intactos; L intacto]
+(B) v₁, v₂ ambos BAJOS (quedan altos: L baja 2):
+    elegir y₁, y₂ ALTOS; borrar y₁–z₁, y₂–z₂, agregar z₁–z₂   [y_i pasan a bajos: L+2]
+(C) mixto (v₁ alto, v₂ bajo):
+    elegir y ALTO; borrar v₁–x₁ y y–z, agregar x₁–z            [v₁ reparado; y alto→bajo]
+```
+
+En los tres casos `Σd` queda igual, los vértices auxiliares conservan su grado, y la
+ventana de cada afectado queda dentro de `{γ_u, γ_u+1}`.
+
+**Conteo doble (agregado, género MW).** `Σ_{G∈𝒲_H} N_fwd(G) = Σ_{G′∈𝒲_{H′}} N_bwd(G′)`.
+`N_bwd(G′) ≤ c₂k²` siempre (los composites reversos se parametrizan por `≤ 2` aristas).
+Para `N_fwd ≥ c₁k²` hacen falta elecciones `Θ(k)` por auxiliar, y ahí están los dos
+sub-lemas, aislados:
+
+> **(SW-1) [conteo con obstrucciones]** Para `G` NO excepcional (déf. abajo), el número de
+> composites aplicables es `≥ c₁k²`: las obstrucciones (coincidencias con `S₀`,
+> adyacencias requeridas tipo `x₁ ≁ x₂`) descuentan `≤ e(N(v₁),N(v₂)) + O(tk)` pares, y
+> por no-excepcionalidad eso deja `≥ δ²k²/8`. *Elemental dado (SW-2).*
+>
+> **(SW-2) [la clase excepcional es exponencialmente rara]** `𝒲_H^{exc} := {G ∈ 𝒲_H :
+> e(N(v₁),N(v₂)) ≥ (1−δ)|N(v₁)||N(v₂)|}` (vecindades casi-bipartito-completas — la
+> estructura twin/`K_{a,a}` degenerada) cumple `|𝒲^{exc}_H| ≤ e^{−c₃k}·|𝒲_H| + ...`:
+> es un déficit entrópico estándar de enumeración (forzar `Θ(k²)` pares a arista cuesta
+> un factor `2^{−Θ(k²)}` contra la entropía de la clase ventana). **Es exactamente la
+> misma estructura degenerada que los hosts twin del control** — el instrumento la venía
+> señalando.
+
+Con (SW-1)+(SW-2): `|𝒲_H|(1−e^{−c₃k})·c₁k² ≤ |𝒲_{H′}|·c₂k²` ⟹ `|𝒲_H| ≤ C₁|𝒲_{H′}|`. ∎
+
+**Hipótesis del lema, explícitas**: rango MW (`ε₀k ≤ γ_u ≤ (1−ε₀)k`) y franja media del
+conteo (`min(#altos, #bajos) ≥ ε₀k`) — fuera de eso las rebanadas son regalables o van
+por la cota cruda. `t ≤ εk` (sobra: el ensamblaje sólo lo usa hasta `t = O(log m)`).
+
+**Estado del switching**: PROBADO modulo (SW-1) [elemental dado (SW-2)] y (SW-2)
+[déficit entrópico estándar, enunciado exacto arriba, sin escribir]. El test end-to-end
+del lema de fibras (§3, exhaustivo `k = 6,7`) ya valida la conclusión con `C ≈ 1,5–2`.
+Y (SW-2) tiene su propio test (`codigo/vara_sw2_excepcional.py`, exhaustivo `k = 7`,
+6 sorteos de `(a,b)`): fracción con densidad `≥ 0,9` entre `0` y `3,2 %`, mediana en el
+entorno entrópico — chico ya en el régimen donde la granularidad lo favorece.
+
 ## 4. Estado de (n3)
 
 ```
 el ensamblaje en dos regimenes con solape        CUENTA, completa (S2)
-el lema de fibras                                enunciado exacto + esquema de switching
-                                                 agregado + test exhaustivo PASADO (S3)
-lo que falta                                     la escritura MW del switching agregado
-                                                 (~2 pp: conteo adelante/atras con
-                                                 co-grados) — TECNICO clasico, sin idea
-                                                 nueva pero con bookkeeping real
+el lema de fibras                                enunciado exacto + test exhaustivo (S3)
+la prueba del switching                          ESCRITA (S3bis): casos (A)(B)(C) +
+                                                 conteo doble; queda modulo (SW-2)
+(SW-2) la clase excepcional (vecindades          ENUNCIADO exacto; deficit entropico
+casi-bipartito-completas) es exp. rara           estandar, SIN escribir — el unico
+                                                 residuo tecnico de (n3)
 ```
 
 ⟹ **(n3) queda reducido a UN lema con esquema clásico y test pasado.** Con (n3) escrito,

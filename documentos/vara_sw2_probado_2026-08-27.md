@@ -269,23 +269,30 @@ supergeométrica de los niveles. El criterio (M-3) `≤ −k = −20` se supera 
                                                        corregidos acá;
                                                        gate_sw2_2026-08-27.md
 tests del mecanismo                                    PASADOS (§5)
-(SW-2w) rincón salvaje                                 ★ DISUELTO 27/08 tarde por la
-                                                       composición de Ruta A (pinneo de
-                                                       filas salvajes + cota trivial
-                                                       2^{bits}, base absorbida en C):
-                                                       vara_rutaA_mckay §2ter paso 2
-RUTA A: McKay 2011 Thm 7 (subgrafo INDUCIDO)           ESCRITA (27/08 tarde): lema de
-                                                       fibras con C < 4 ABSOLUTA, todo
-                                                       el rango; β baja a cosmético.
-                                                       ✅ Los «⋯» de Thm 7 LEÍDOS del
-                                                       PDF (todos o(1); Corollary 8 es
-                                                       la cita directa). Gate de la
-                                                       composición pendiente.
+(SW-2w) rincón salvaje                                 ⚠ ABIERTO de nuevo (27/08 noche:
+                                                       el «DISUELTO por Ruta A» fue
+                                                       RETIRADO por el gate de esa
+                                                       composición — bloqueante de
+                                                       umbrales). Esquema nuevo SIN
+                                                       gate: mini-pinneo de las ≤ t
+                                                       filas de S₀∩W (sin Thm 3) +
+                                                       cota trivial base 2 + flips de
+                                                       RUTA B con extremos típicos:
+                                                       vara_rutaA_mckay §3. La
+                                                       β-independencia se recupera por
+                                                       la C absoluta del switching
+                                                       (t ≤ δ₂²q̄/16 = Θ(k)).
+RUTA A: McKay 2011 Thm 7 (subgrafo INDUCIDO)           GATEADA (1 bloqueante + 2 graves,
+                                                       correcciones aplicadas): vale
+                                                       como lema del caso TODO-MODERADO
+                                                       (C = 2, t ≤ k^{1/5}) y
+                                                       confirmación independiente; NO
+                                                       cubre el rincón salvaje. PDF
+                                                       archivado, «⋯» leídos.
                                                        vara_rutaA_mckay_2026-08-27.md
 ```
 
-⟹ **(n3) queda colgando de: [gate de la composición Ruta A §2ter] + las escrituras
-menores señaladas (diccionario del consumidor, §3-cierre; (SW-1) «elemental dado (SW-2)»
-sin escribir en n3 §3bis — no perderlo del árbol)**. Con eso el lema de fibras cierra,
-(n3) cierra, el puente típico queda probado, y toda la vara pende del término (3)
-(`termino3_arquitectura_2026-08-26.md`).
+⟹ **(n3) queda colgando de: [gate del esquema mini-pinneo + Ruta B (rutaA §3)] +
+[escribir (SW-1)] + las escrituras menores señaladas (diccionario del consumidor,
+§3-cierre)**. Con eso el lema de fibras cierra, (n3) cierra, el puente típico queda
+probado, y toda la vara pende del término (3) (`termino3_arquitectura_2026-08-26.md`).

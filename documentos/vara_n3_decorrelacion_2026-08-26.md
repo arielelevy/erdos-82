@@ -133,14 +133,18 @@ casi-bipartito-completas) es exp. rara           switching monotono en sigma + t
                                                  bloqueante de enunciado —hipotesis t—
                                                  + 6 graves, corregidos;
                                                  gate_sw2_2026-08-27.md).
-                                                 ★★ 27/08 tarde: RUTA A ESCRITA — el
-                                                 lema de fibras entero con C < 4
-                                                 ABSOLUTA via McKay 2011 Thm 7
-                                                 (subgrafo inducido) + pinneo de filas
-                                                 salvajes; (SW-2w) DISUELTO y beta
-                                                 cosmetico. Residuos: gate de la
-                                                 composicion + los "..." del PDF.
-                                                 vara_rutaA_mckay_2026-08-27.md S2ter,
+                                                 ⚠ 27/08 noche: la Ruta A fue GATEADA
+                                                 con 1 BLOQUEANTE — "(SW-2w) DISUELTO"
+                                                 RETIRADO (mezcla de umbrales: Thm 3
+                                                 exige spread n^{1/2+eps} en TODOS y
+                                                 ningun umbral repara pinneo+ruteo).
+                                                 Ruta A vale solo para cores
+                                                 TODO-MODERADOS (C=2, t <= k^{1/5}).
+                                                 La portadora es RUTA B; (SW-2w) tiene
+                                                 esquema nuevo (mini-pinneo de S0∩W +
+                                                 flips tipicos), SIN gate. Residuos:
+                                                 gate del esquema + escribir (SW-1).
+                                                 vara_rutaA_mckay_2026-08-27.md S3,
                                                  vara_sw2_probado_2026-08-27.md
 ```
 

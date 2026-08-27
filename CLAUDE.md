@@ -347,17 +347,21 @@ cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: l
   presupuesto de grados; MCMC a `k=20` (cola −78 bits vs criterio −20; 0/989 sin
   forward). **Gate (3 agentes): 1 bloqueante de ENUNCIADO (faltaba la hipótesis `t ≤
   δ₂²q̄/16`; contraejemplo ejecutado) + 6 graves, todos corregidos** —
-  `documentos/gate_sw2_2026-08-27.md`. ★★ Y la **Ruta A quedó ESCRITA** (27/08 tarde):
-  el objeto exacto es el **Thm 7 (subgrafo INDUCIDO) de McKay 2011** (arXiv:1002.3018;
-  NO MW1990, que no admite pins), citado textual, y la composición (pinneo de filas
-  salvajes ≤ √k + cota trivial 2^{bits} + Thm 7 sobre la clase condicionada con Σd′
-  fijo) da **el lema de fibras con `C < 4` ABSOLUTA para todo el rango** ⟹ **(SW-2w) se
-  DISUELVE y fijar β baja a cosmético** (con C absoluta el régimen fino llega a Θ(k)).
-  `documentos/vara_rutaA_mckay_2026-08-27.md` §2ter. ⚠ Test de forma a k=7: criterio
-  (F-2) FALLADO — las correcciones de Thm 7 son Θ(1) a k chico y dominan; NO toca la
-  conclusión consumida (C^{t²}, test propio pasado). ✅ Los «⋯» de Thm 7 LEÍDOS del PDF
-  (archivado en paper/publicados/): todos o(1), y Corollary 8 da la cita directa.
-  Residuos de (n3): **gate de la composición §2ter** + encaje en (n3).
+  `documentos/gate_sw2_2026-08-27.md`. ★ La **Ruta A** (McKay 2011 Thm 7, subgrafo
+  INDUCIDO, arXiv:1002.3018 — cita leída textual, PDF archivado, «⋯» verificados,
+  Corollary 8 como cita directa) quedó escrita y **GATEADA (27/08 noche): 1 BLOQUEANTE +
+  2 graves** — ⚠⚠ **«(SW-2w) DISUELTO» RETIRADO**: la composición mezclaba dos umbrales
+  de salvajismo (`Ω` a banda `εq̄` vs el spread `O(n^{1/2+ε})` que Thm 3 EXIGE en todos)
+  y el barrido de umbrales muestra que ninguno repara pinneo + ruteo a la vez
+  (`s·τ² ≤ k^{3/2+3ε}` vs `≫ k²log k`, incompatible para `ε < 1/6`); la banda
+  `(k^{1/2+ε}, εq̄]` quedaba sin ruta. Correcciones aplicadas: la Ruta A vale como lema
+  del caso TODO-MODERADO (`C = 2`, `t ≤ k^{1/5}`); la portadora es la **RUTA B**, y
+  (SW-2w) tiene ahora un **esquema combinado** (mini-pinneo de las `≤ t` filas de
+  `S₀∩W` — sin Thm 3 — + cota trivial base 2 + flips de Ruta B con extremos típicos),
+  por el que TAMBIÉN se recupera la β-independencia (`t₁ = Θ(k)` vía la C absoluta del
+  switching). `vara_rutaA_mckay_2026-08-27.md` §2ter′/§3. ⚠ Test de forma a k=7:
+  criterio (F-2) FALLADO y declarado (correcciones Θ(1) a k chico). Residuos de (n3):
+  **gate del esquema §3** + **escribir (SW-1)** + encaje en (n3).
 - ★ **El término (3), partido en arquitectura (3a)+(3b)**
   (`documentos/termino3_arquitectura_2026-08-26.md`): `T = T_null + T_Δ`. **(3a)** `T_null`
   colapsa con la MISMA maquinaria (colapso MULTICLASE probado + 251/251 en enteros; falta

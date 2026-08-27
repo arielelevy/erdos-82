@@ -325,6 +325,13 @@ cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: l
   el lado host: típico = (n3) 2º momento KSW (escritura); adversarial = el Walsh-tope de
   los conteos por traza `h ↦ N_h` (el puente «casi-regularidad ⊥ paridad» de TD_cierre =
   dicotomía boost) — **el único ítem de investigación restante**.
+- ★ **Forma final del eslabón 2** (`documentos/eslabon2_forma_final_2026-08-26.md`): mod 2,
+  `T = ±Σ_{F ventaneado}(−1)^{|F∩supp(x)|}` con **`x = ⊕_{i∈J₀} r_i`** ⟹ el objeto host es
+  la correlación de la familia ventaneada contra un carácter **(H_w) nativo del aparato**.
+  Tricotomía: (1) `x` sesgado ⟹ boost (construido, 8×) · (2) familia libre ⟹ Krawtchouk en
+  `N₋` (Probado, Contraste TD_reparacion) · (3) ventana ⊥ carácter — **lo ÚNICO abierto de
+  toda la vara**, con estrategia nombrada (expansión de la ventana en caracteres de
+  aristas: término libre = (2), correcciones = sesgos `(H_{w'})` ⟹ o vara o boost).
 ## Gate 3: CERRADO (22/08) — `documentos/GATE3_cerrado_2026-08-22.md`
 
 2 bloqueantes + 7 graves + 8 menores. El paper compila 0/0 (33 pp) y el **PDF renderizado**

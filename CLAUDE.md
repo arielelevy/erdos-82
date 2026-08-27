@@ -339,6 +339,13 @@ cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: l
   agregado MW, verificado exhaustivo a `k=6,7` (`max ratio 1,5/3,9` a `t=2/3`, NO crece
   con `k`). Falta la escritura MW del switching (~2 pp). Con eso el puente típico queda
   probado y TODA la vara pende del término (3).
+- ★ **El término (3), partido en arquitectura (3a)+(3b)**
+  (`documentos/termino3_arquitectura_2026-08-26.md`): `T = T_null + T_Δ`. **(3a)** `T_null`
+  colapsa con la MISMA maquinaria (colapso MULTICLASE probado + 251/251 en enteros; falta
+  el tilt de `W̄(c)`, análogo de n1); su degeneración ⟹ (H) ⟹ boost. **(3b)** `T_Δ` está
+  MEDIDO (gnp ≈ 0, twin = el excedente) y su blanco es la contracción de `|T_Δ|²` contra
+  las cotas `lem:E0` que Gate 3 §8 derivó DESDE RAMSEY — el corazón técnico restante.
+  ⟹ el ítem de investigación son ahora DOS lemas concretos con insumos nombrados.
 - ★ **Forma final del eslabón 2** (`documentos/eslabon2_forma_final_2026-08-26.md`): mod 2,
   `T = ±Σ_{F ventaneado}(−1)^{|F∩supp(x)|}` con **`x = ⊕_{i∈J₀} r_i`** ⟹ el objeto host es
   la correlación de la familia ventaneada contra un carácter **(H_w) nativo del aparato**.

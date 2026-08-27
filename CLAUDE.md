@@ -310,6 +310,17 @@ cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: l
   ⟹ **(1r′) típico reducido a**: (n1) la suma firmada bajo el tilt suave de `N` real
   (analítico, concreto) + (n3) segundo momento estándar género KSW. Adversarial: dicotomía
   boost, con el término exacto nombrado.
+- ★★ **Tercera iteración (26/08): (n1) CERRADO como reducción probada** —
+  `documentos/vara_n1_tilt_2026-08-26.md`. El tilt de MW es **producto por clases** (lineal
+  en `n`, §12) y el tilt común **cancela** entre numerador y denominador ⟹ sólo queda un
+  diferencial `1+O(1/k)`; el colapso tilteado lo acota el **Lema Beta-tilteado** (esquema
+  de 3 regiones, verificado plano en `k`, `C(c) ≤ 2,1` hasta `c=2`); y el error aditivo de
+  MW monta sobre la envolvente L¹ (tasa `0,557 → ½`) — **la obstrucción de §13 no aplica**
+  porque la envolvente ya cumple la vara. Punta a punta con `N` exacto a `k = 8,10,12`:
+  tasa firmada `0,51–0,58`, residuo del tilt `0,098 → 0,019` (decae como MW predice), cota
+  ensamblada domina. ⟹ `s_∞(ancla)` del ensemble puro con `N` real: **tasa `½+o(1)` en la
+  franja media**. Quedan (n2) puro→completo, (n3) 2º momento KSW (escritura), y lo
+  adversarial (dicotomía boost).
 ## Gate 3: CERRADO (22/08) — `documentos/GATE3_cerrado_2026-08-22.md`
 
 2 bloqueantes + 7 graves + 8 menores. El paper compila 0/0 (33 pp) y el **PDF renderizado**

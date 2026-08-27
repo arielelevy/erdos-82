@@ -310,7 +310,9 @@ cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: l
   ⟹ **(1r′) típico reducido a**: (n1) la suma firmada bajo el tilt suave de `N` real
   (analítico, concreto) + (n3) segundo momento estándar género KSW. Adversarial: dicotomía
   boost, con el término exacto nombrado.
-- ★★ **Tercera iteración (26/08): (n1) CERRADO como reducción probada** —
+- ★★ **Tercera iteración (26/08): (n1) CERRADO — y a la noche quedó PROBADO** (el Lema
+  Beta-tilteado escrito con constantes explícitas: `C(ε,c) = e^{c/(2σ)}+2+C₀`,
+  `σ = e^{−1/(2ε)}/2`; único insumo externo: la cita MW/LW de `vara_8b_cita`) —
   `documentos/vara_n1_tilt_2026-08-26.md`. El tilt de MW es **producto por clases** (lineal
   en `n`, §12) y el tilt común **cancela** entre numerador y denominador ⟹ sólo queda un
   diferencial `1+O(1/k)`; el colapso tilteado lo acota el **Lema Beta-tilteado** (esquema

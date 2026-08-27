@@ -337,8 +337,17 @@ cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: l
   regímenes QUE SE SOLAPAN (`t ≤ ln m/2lnC` por fibras; `t ≥ Θ(lnln m)` por la cruda), y
   el único insumo es el **lema de fibras** `P(compat|G[S₀]=H) ≤ C^{t²}·P` — switching
   agregado MW, verificado exhaustivo a `k=6,7` (`max ratio 1,5/3,9` a `t=2/3`, NO crece
-  con `k`). Falta la escritura MW del switching (~2 pp). Con eso el puente típico queda
-  probado y TODA la vara pende del término (3).
+  con `k`). Con eso el puente típico queda probado y TODA la vara pende del término (3).
+  ★★ **27/08: (SW-2) TÍPICO PROBADO + doble reducción de régimen**
+  (`documentos/vara_sw2_probado_2026-08-27.md`): (1) el lema de fibras sólo se consume a
+  `t ≤ Θ(log k)` (el crudo cubre el resto) con tolerancia `e^{Θ(k/log k)}` por flip ⟹
+  basta la forma DÉBIL de (SW-2); (2) igual quedó probada la FUERTE en el caso típico
+  (`e^{−Θ(δk²)}`), por switching monótono en `σ = e(N₁,N₂)`: inanición del backward
+  (factor `1/δ`) + presupuesto de grados en banda angosta; testeado por MCMC a `k=20`
+  (3 sub-fibras: cola −78 bits vs criterio −20; 0/989 sin forward; firmas exactas del
+  mecanismo). Residuos de (n3): **gate adversarial de la prueba** + **(SW-2w)** (overlaps
+  con vértice fuera de banda) **ó Ruta A** (leer si MW/LW admite aristas especificadas —
+  daría el lema entero de una).
 - ★ **El término (3), partido en arquitectura (3a)+(3b)**
   (`documentos/termino3_arquitectura_2026-08-26.md`): `T = T_null + T_Δ`. **(3a)** `T_null`
   colapsa con la MISMA maquinaria (colapso MULTICLASE probado + 251/251 en enteros; falta
@@ -408,9 +417,11 @@ lo real es Gallai, y por álgebra lineal sobre `F₂`, que no sobrevive a `Z/q` 
    - w=1 y w=2 cruzan la vara, pero son REGALABLES (Lambda_w <= 1 esta probado).
    LO UNICO PENDIENTE: BigFloat a k = 32, 48 para la tendencia. Corre en LOCAL, es Julia
    stdlib, "horas". NO hace falta VM.
-   ✅ 26/08: k=32 HECHO en BigFloat: rho_eff = 0,0898, PLANO (serie 0,0873/0,0886/0,0864/
-   0,0898 a k=12/16/24/32, control 0 err.rel). k=48 corriendo desacoplado
-   (resultados_funsearch/dft_bigfloat_32_48.log).
+   ✅ 27/08: k=32 Y k=48 HECHOS en BigFloat — el item quedo CERRADO. Serie completa:
+   rho_eff = 0,0873/0,0886/0,0864/0,0898/0,1043 a k=12/16/24/32/48 (control 0 err.rel).
+   ⚠ Lectura fina: los ultimos dos puntos SUBEN (0,0864→0,0898→0,1043); si escala como
+   k^θ, θ ≈ 0,27 y el cruce con la vara 0,910 quedaria a k astronomico — pero ya no se
+   declara "PLANO" a secas. Margen actual: 9×. dft_bigfloat_32_48.log.
    ⚠⚠ Y LO QUE NO CIERRA CON MAS COMPUTO: esto entrega EVIDENCIA MEDIDA, no un teorema.
    T2 sigue CONDICIONAL. Para incondicional hay que PROBAR la cota puntual de Lambda_w en
    la franja media -- la version EN MEDIA ya esta probada, y pasar de media a puntual es

@@ -124,9 +124,13 @@ el ensamblaje en dos regimenes con solape        CUENTA, completa (S2)
 el lema de fibras                                enunciado exacto + test exhaustivo (S3)
 la prueba del switching                          ESCRITA (S3bis): casos (A)(B)(C) +
                                                  conteo doble; queda modulo (SW-2)
-(SW-2) la clase excepcional (vecindades          ENUNCIADO exacto; deficit entropico
-casi-bipartito-completas) es exp. rara           estandar, SIN escribir — el unico
-                                                 residuo tecnico de (n3)
+(SW-2) la clase excepcional (vecindades          ✅ 27/08: caso TIPICO PROBADO por
+casi-bipartito-completas) es exp. rara           switching monotono en sigma + testeado
+                                                 a k=20; y DOBLE reduccion de regimen
+                                                 (solo t <= Θ(log k), tolerancia
+                                                 e^{Θ(k/log k)}). Residuos: gate de la
+                                                 prueba + (SW-2w) o Ruta A (MW con pins).
+                                                 vara_sw2_probado_2026-08-27.md
 ```
 
 ⟹ **(n3) queda reducido a UN lema con esquema clásico y test pasado.** Con (n3) escrito,

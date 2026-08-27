@@ -1,0 +1,10 @@
+﻿== CONTROL: BigFloat vs Float64 donde Float64 ES confiable (w = k/2) ==
+ k=12  F64=4.418e-7      Big=4.418e-7      err.rel=0.0
+ k=16  F64=3.8e-9        Big=3.8e-9        err.rel=0.0
+
+== ★ w = k/2 EN BigFloat — el rango que en Float64 era ruido ==
+ vara de T1 = 0.90995
+ k=12  w=6   ratio=4.4184714885520897e-7 tasa=0.0873   <= vara   (57.3 s)
+ k=16  w=8   ratio=3.79537897774813e-9 tasa=0.0886   <= vara   (155.5 s)
+ k=24  w=12  ratio=1.730798929269263e-13 tasa=0.0864   <= vara   (623.5 s)
+ k=32  w=16  ratio=1.794247770372116e-17 tasa=0.0898   <= vara   (1663.3 s)

@@ -52,6 +52,25 @@ Género de la evidencia ya en mano: hosts gnp miden tasa `≈ s_∞` (el valor d
 `½+o(1)` asintótico) y el único host que la infló (twin) tiene el sesgo (H) que la
 tricotomía predice — el control discrimina exactamente en la dirección de (1)/(3).
 
+### 3bis. La primera orden de la expansión, trabajada — y la controla maquinaria existente
+
+Con `R` uniforme sobre `(k−w)`-subconjuntos y `W(R) = W̄·(1 + Σ_{u∈R} φ_u + órdenes ≥ 2)`
+(`φ_u` = desviación local de propensión de ventana del vértice `u`, función afín de
+`(deg_G(u), a_u, b_u, x_u-vecindades)`):
+
+```
+E[χ·W]/E[W]  =  E[χ]_libre  +  c(k,M)·K′-factor · Σ_u ε_u φ_u / M  +  (órdenes ≥ 2)
+                 └ Krawtchouk(N₋),                └ EL ESTADÍSTICO DE PRIMER ORDEN
+                   Probado, chico
+```
+
+⟹ el estadístico de primer orden es **`Σ_u ε_u φ_u`** — una forma bilineal
+`x^T A·(pesos)`-tipo entre el carácter XOR y el campo de grados — es decir, exactamente el
+género de cantidad que **`B_spec` / la banda central de `molienda` ya acotan en clase**
+(y la corrección 1 del 21/08 devolvió `B_spec` a la cadena). ⟹ **el primer orden NO es un
+objeto nuevo**; lo abierto de verdad es la convergencia de los órdenes superiores de la
+expansión (el análogo host de En-K′), que es donde hay que trabajar.
+
 ## 4. El mapa de la vara, al cierre del 26/08
 
 ```

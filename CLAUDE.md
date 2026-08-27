@@ -338,16 +338,20 @@ cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: l
   el único insumo es el **lema de fibras** `P(compat|G[S₀]=H) ≤ C^{t²}·P` — switching
   agregado MW, verificado exhaustivo a `k=6,7` (`max ratio 1,5/3,9` a `t=2/3`, NO crece
   con `k`). Con eso el puente típico queda probado y TODA la vara pende del término (3).
-  ★★ **27/08: (SW-2) TÍPICO PROBADO + doble reducción de régimen**
+  ★★ **27/08: (SW-2) TÍPICO PROBADO Y GATEADO + doble reducción de régimen**
   (`documentos/vara_sw2_probado_2026-08-27.md`): (1) el lema de fibras sólo se consume a
-  `t ≤ Θ(log k)` (el crudo cubre el resto) con tolerancia `e^{Θ(k/log k)}` por flip ⟹
-  basta la forma DÉBIL de (SW-2); (2) igual quedó probada la FUERTE en el caso típico
-  (`e^{−Θ(δk²)}`), por switching monótono en `σ = e(N₁,N₂)`: inanición del backward
-  (factor `1/δ`) + presupuesto de grados en banda angosta; testeado por MCMC a `k=20`
-  (3 sub-fibras: cola −78 bits vs criterio −20; 0/989 sin forward; firmas exactas del
-  mecanismo). Residuos de (n3): **gate adversarial de la prueba** + **(SW-2w)** (overlaps
-  con vértice fuera de banda) **ó Ruta A** (leer si MW/LW admite aristas especificadas —
-  daría el lema entero de una).
+  `t ≤ Θ(log k)` (el crudo cubre el resto) con tolerancia `e^{o(k/log k)}` por flip
+  (⚠ NO `Θ` con constante libre — gate; y la cte exige FIJAR β, el `Θ` anónimo de `1/P`
+  en n3 §2) ⟹ basta la forma DÉBIL de (SW-2); (2) igual quedó probada la FUERTE en el
+  caso típico (`e^{−Θ(δk²)}`), por switching monótono en `σ`: inanición del backward +
+  presupuesto de grados; MCMC a `k=20` (cola −78 bits vs criterio −20; 0/989 sin
+  forward). **Gate (3 agentes): 1 bloqueante de ENUNCIADO (faltaba la hipótesis `t ≤
+  δ₂²q̄/16`; contraejemplo ejecutado) + 6 graves, todos corregidos** —
+  `documentos/gate_sw2_2026-08-27.md`. ★ Y la **Ruta A quedó LEÍDA**: McKay 2011
+  (arXiv:1002.3018, Thm 3–4; NO MW1990, que no admite pins) da el lema de fibras entero
+  con `C` absoluta, y banca pinnear filas enteras ⟹ esquema para (SW-2w) con la misma
+  cita: `documentos/vara_rutaA_mckay_2026-08-27.md`. Residuos de (n3): **(SW-2w) ó la
+  escritura de Ruta A** + fijar β + escrituras menores señaladas en el gate.
 - ★ **El término (3), partido en arquitectura (3a)+(3b)**
   (`documentos/termino3_arquitectura_2026-08-26.md`): `T = T_null + T_Δ`. **(3a)** `T_null`
   colapsa con la MISMA maquinaria (colapso MULTICLASE probado + 251/251 en enteros; falta

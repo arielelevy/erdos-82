@@ -128,8 +128,15 @@ la prueba del switching                          ESCRITA (S3bis): casos (A)(B)(C
 casi-bipartito-completas) es exp. rara           switching monotono en sigma + testeado
                                                  a k=20; y DOBLE reduccion de regimen
                                                  (solo t <= Θ(log k), tolerancia
-                                                 e^{Θ(k/log k)}). Residuos: gate de la
-                                                 prueba + (SW-2w) o Ruta A (MW con pins).
+                                                 e^{o(k/log k)} — NO Θ con cte libre).
+                                                 Gate HECHO 27/08, 3 agentes (1
+                                                 bloqueante de enunciado —hipotesis t—
+                                                 + 6 graves, corregidos;
+                                                 gate_sw2_2026-08-27.md). Residuos:
+                                                 (SW-2w) o la escritura de Ruta A
+                                                 (McKay 2011 LEIDO,
+                                                 vara_rutaA_mckay_2026-08-27.md) +
+                                                 fijar la cte beta de 1/P (S2 aca).
                                                  vara_sw2_probado_2026-08-27.md
 ```
 

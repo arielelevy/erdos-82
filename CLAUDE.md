@@ -319,8 +319,12 @@ cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: l
   porque la envolvente ya cumple la vara. Punta a punta con `N` exacto a `k = 8,10,12`:
   tasa firmada `0,51–0,58`, residuo del tilt `0,098 → 0,019` (decae como MW predice), cota
   ensamblada domina. ⟹ `s_∞(ancla)` del ensemble puro con `N` real: **tasa `½+o(1)` en la
-  franja media**. Quedan (n2) puro→completo, (n3) 2º momento KSW (escritura), y lo
-  adversarial (dicotomía boost).
+  franja media**. ★★ **Y (n2) cierra POR COMPOSICIÓN** (paso 5 riguroso + n1 puntual por
+  ancla) ⟹ **la cadena sobre el ENSEMBLE COMPLETO está completa como reducción probada**
+  — el enunciado honesto de §41 —, tasa `½+o(1)`, `w` chico regalable. De (1r′) queda SOLO
+  el lado host: típico = (n3) 2º momento KSW (escritura); adversarial = el Walsh-tope de
+  los conteos por traza `h ↦ N_h` (el puente «casi-regularidad ⊥ paridad» de TD_cierre =
+  dicotomía boost) — **el único ítem de investigación restante**.
 ## Gate 3: CERRADO (22/08) — `documentos/GATE3_cerrado_2026-08-22.md`
 
 2 bloqueantes + 7 graves + 8 menores. El paper compila 0/0 (33 pp) y el **PDF renderizado**

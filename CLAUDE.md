@@ -332,6 +332,13 @@ cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: l
   MW/LW leídos) con el mapa paso→lema→script completo. ⚠ Y una etiqueta corregida al
   testearla escribiendo: **(n3) NO es «escritura»** — la decorrelación de pares
   `P_t ≤ γ^t P²` pide MW con vértices anclados (TÉCNICO estándar, no rutina).
+- ★★ **(n3) REDUCIDO a un lema con esquema clásico y test pasado**
+  (`documentos/vara_n3_decorrelacion_2026-08-26.md`): el ensamblaje cierra en dos
+  regímenes QUE SE SOLAPAN (`t ≤ ln m/2lnC` por fibras; `t ≥ Θ(lnln m)` por la cruda), y
+  el único insumo es el **lema de fibras** `P(compat|G[S₀]=H) ≤ C^{t²}·P` — switching
+  agregado MW, verificado exhaustivo a `k=6,7` (`max ratio 1,5/3,9` a `t=2/3`, NO crece
+  con `k`). Falta la escritura MW del switching (~2 pp). Con eso el puente típico queda
+  probado y TODA la vara pende del término (3).
 - ★ **Forma final del eslabón 2** (`documentos/eslabon2_forma_final_2026-08-26.md`): mod 2,
   `T = ±Σ_{F ventaneado}(−1)^{|F∩supp(x)|}` con **`x = ⊕_{i∈J₀} r_i`** ⟹ el objeto host es
   la correlación de la familia ventaneada contra un carácter **(H_w) nativo del aparato**.

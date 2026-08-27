@@ -50,6 +50,32 @@ rango bajo ⟹ rama B/boost.
 verificar que los kernels que salen son los de `lem:E0`), y NO está hecho ni esbozado con
 constantes. Es el corazón técnico restante.
 
+### 3bis. (3b) avanzado (madrugada 27/08): la identidad simétrica exacta, y el residuo en su mínima expresión
+
+Promediando sobre celdas (`J₀` uniforme de tamaño `w`), para `D = RΔR′ ≠ ∅` y
+`s_i := (−1)^{⟨1_D, r_i⟩}` (signos por FILA del host):
+
+```
+E_{J₀}[χ(R)χ(R′)]  =  E[Π_{i∈J₀} s_i]  =  e_w(s)/C(m,w)  =  K_w(N_D; m)/C(m,w)
+```
+
+**EXACTO** — es el Contraste de `TD_reparacion` §3 (Probado) aplicado a las filas — con
+`|·| ≤ (|1−2N_D/m| + O(w²/m))^w`. Es decir: **el par `(R,R′)` entra suprimido por la
+`w`-ésima potencia del sesgo (H) del host en la frecuencia `D`**.
+
+⟹ si `Δ` no dependiera de `J₀`:
+`E_celdas[|T_Δ|²]/den² ≤ 2/den (diagonal = piso) + C²·max_{D≠∅}|1−2N_D/m|^{w−O(1)}`, y
+**bastaría `max_D |1−2N_D/m| ≤ 0,88`** — una cota `O(1)` de sesgo, MUCHO más débil que el
+umbral del boost (`t ≈ 0,1`): margen brutal para la dicotomía.
+
+⚠ **El residuo real, en su mínima expresión**: `Δ(R; J₀)` SÍ depende de `J₀`, pero SOLO a
+través de los conteos `(|N(u)∩J₀|)_u` (los grados hacia `J₀` — funciones SIMÉTRICAS de
+las filas de `J₀`), mientras el carácter es el XOR tope (antisimétrico). La estrategia:
+expandir `Δ` en la base de Krawtchouk/hipergeométrica de los conteos; cada coeficiente
+aparea el carácter tope contra momentos mixtos de filas ⟹ otra vez sesgos `f_D` con
+órdenes corridos. **El apareamiento «simétrico ⊥ tope» es el mismo objeto de siempre, una
+capa arriba, y ahora con la supresión `f^w` exacta ya ganada para la parte libre.**
+
 ## 4. Estado del término (3) tras esta nota
 
 ```
@@ -57,7 +83,12 @@ particion T = T_null + T_Δ                      DEFINIDA; medida (percelda: gnp
 (3a) colapso multiclase                         PROBADO + 251/251
 (3a) tilt de W̄(c) + envolvente                 ABIERTO — analogo de (n1), genero MW
 (3a) degeneracion => (H) => boost               IDENTIFICADO (rama construida)
-(3b) contraccion de |T_Δ|² contra lem:E0        ABIERTO — el corazon tecnico restante
+(3b) contraccion de |T_Δ|² contra lem:E0        AVANZADO (§3bis): la parte libre quedo
+                                                EXACTA (supresion K_w(N_D)/C = f_D^w, y
+                                                basta sesgo O(1) <= 0,88 — margen brutal
+                                                vs boost); residuo: la J₀-dependencia de
+                                                Δ via conteos (simetrico ⊥ tope, una
+                                                capa arriba). ABIERTO pero angosto.
 ```
 
 ⟹ el «único ítem de investigación» dejó de ser un enunciado monolítico: es **dos lemas

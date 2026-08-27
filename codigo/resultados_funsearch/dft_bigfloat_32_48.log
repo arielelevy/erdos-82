@@ -1,2 +1,4 @@
 == k = 32, 48 en BigFloat (w = k/2). vara de T1 = 0.90995 ==
  k=32 w=16 ratio=1.794247770372116e-17 tasa=0.0898 <= vara   (1670.0 s)
+ k=48 w=24 ratio=2.7766483680718177e-24 tasa=0.1043 <= vara   (9337.2 s)
+LISTO

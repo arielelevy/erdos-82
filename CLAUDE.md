@@ -327,6 +327,11 @@ cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: l
   el lado host: típico = (n3) 2º momento KSW (escritura); adversarial = el Walsh-tope de
   los conteos por traza `h ↦ N_h` (el puente «casi-regularidad ⊥ paridad» de TD_cierre =
   dicotomía boost) — **el único ítem de investigación restante**.
+- ★★★ **Consolidado (26/08 noche): `documentos/vara_teorema_ensemble_2026-08-26.md`** —
+  el Teorema T-ens (la vara sobre el ensemble, tasa `½+o(1)` en franja media, PROBADO dado
+  MW/LW leídos) con el mapa paso→lema→script completo. ⚠ Y una etiqueta corregida al
+  testearla escribiendo: **(n3) NO es «escritura»** — la decorrelación de pares
+  `P_t ≤ γ^t P²` pide MW con vértices anclados (TÉCNICO estándar, no rutina).
 - ★ **Forma final del eslabón 2** (`documentos/eslabon2_forma_final_2026-08-26.md`): mod 2,
   `T = ±Σ_{F ventaneado}(−1)^{|F∩supp(x)|}` con **`x = ⊕_{i∈J₀} r_i`** ⟹ el objeto host es
   la correlación de la familia ventaneada contra un carácter **(H_w) nativo del aparato**.

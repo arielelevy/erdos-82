@@ -263,7 +263,9 @@ cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: l
 
 ✓ **Lo que SÍ aporta la jornada** (poco, y real):
 - **(8b)**: `N_max/N_min = O(1)` en la rebanada, por McKay–Wormald más `Σ(d−d̄)² ≤ 16k`
-  — la cota predice el medido dentro del 10 %, y basta `k^{O(1)}`.
+  — la cota predice el medido dentro del 10 %, y basta `k^{O(1)}`. ✅ **CERRADO 26/08 con
+  la cita leída (MW1990 EJC 11 + LW Thm 1.4) y el paso clave explícito (`Σd` fijo ⟹ el
+  lineal cancela): `documentos/vara_8b_cita_2026-08-26.md`.**
 - un **lema elemental** para el Krawtchouk binario: `|K_n^{(M)}(m)| ≤ (2^M/π)B(·,·)`, uniforme
   en `n`, tres líneas (Cauchy en `|z|=1` + Beta), ajustado en el caso central.
   ⛔ **Pero es inútil para el `M_t` del teorema de estabilidad** (ahí `t ≈ log m` y la cota

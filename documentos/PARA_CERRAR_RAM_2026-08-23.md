@@ -112,7 +112,13 @@ paso 7 predice en forma cerrada.
 
 ## 3. ★ Lo que falta: DOS enunciados
 
-### (A) `8b` — CERRADO salvo cita: el mecanismo está identificado y verificado
+### (A) `8b` — ✅ CERRADO 26/08: cita leída y prueba escrita (`documentos/vara_8b_cita_2026-08-26.md`)
+
+> `N_max/N_min ≤ e^{8/(λ(1−λ))+o(1)} = e^{O(1)}` en la rebanada, de McKay–Wormald 1990
+> (EJC 11, 565–580; enunciado leído) + Liebenau–Wormald Thm 1.4 para `q` hasta polylog.
+> El paso clave que faltaba explicitar: **`Σd` fijo en la rebanada ⟹ el término lineal de
+> los binomios cancela exacto**; queda el cuadrático `≤ 8/(λ(1−λ))`. El borde ultra-ralo
+> va por masa (como el ítem 1). Lo de abajo queda como registro del estado 23/08.
 
 > **(8b)** `N_max/N_min ≤ k^{O(1)}` sobre la rebanada `{d = c + 1_S : |S| = s}`.
 

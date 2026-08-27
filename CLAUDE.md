@@ -387,6 +387,9 @@ lo real es Gallai, y por álgebra lineal sobre `F₂`, que no sobrevive a `Z/q` 
    - w=1 y w=2 cruzan la vara, pero son REGALABLES (Lambda_w <= 1 esta probado).
    LO UNICO PENDIENTE: BigFloat a k = 32, 48 para la tendencia. Corre en LOCAL, es Julia
    stdlib, "horas". NO hace falta VM.
+   ✅ 26/08: k=32 HECHO en BigFloat: rho_eff = 0,0898, PLANO (serie 0,0873/0,0886/0,0864/
+   0,0898 a k=12/16/24/32, control 0 err.rel). k=48 corriendo desacoplado
+   (resultados_funsearch/dft_bigfloat_32_48.log).
    ⚠⚠ Y LO QUE NO CIERRA CON MAS COMPUTO: esto entrega EVIDENCIA MEDIDA, no un teorema.
    T2 sigue CONDICIONAL. Para incondicional hay que PROBAR la cota puntual de Lambda_w en
    la franja media -- la version EN MEDIA ya esta probada, y pasar de media a puntual es

@@ -15,7 +15,9 @@ anterior en `historia/mapa_archivo_2026-08-15.md`.
 
 ```
 LÍNEA               ESTADO                                        QUÉ FALTA
-(RAM)               CERRADA 16/08 — capeada por hom <= 2log2 n    sólo la vara (VM) para T2
+(RAM)               REABIERTA 02/09 para CERRARLA. ⚠ "sólo la   K1 hueco de clase/escala (TEST),
+                    vara" era FALSO: pelicula_completa_RAM       K2 exponente E.2-B (TEST), K3 vara
+                    T2 es sobre la clase 𝒞 (H2)                  host; P1-P8; LaTeX (0 .tex)
 paper A (spread)    LISTO, gateado 2 veces, 11 pp                 decisión de envío de Ariel
 paper B (R1/Ramsey) SUSPENDIDO por su gate (17 bloqueantes)        reescribir el marco
 paper unificado     EJE RE-DECIDIDO 22/08: A + B + R1, UNA        escribir §6 y §7; rama B

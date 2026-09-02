@@ -31,10 +31,16 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 
 ## Estado en diez líneas (2026-08-21)
 
-- **(RAM): línea CERRADA** (16/08). Capeada por construcción: `hom ≤ 2log₂n` (Erdős 1947) ⟹
-  ninguna ruta Ramsey resuelve #82. Estado final: `T1 = 0,5356` condicional a (H1)+la vara,
-  `T2 = 0,5224` condicional a la vara. Detalle: `documentos/ESTATUS_teoremas_2026-08-16.md`.
-  Lo único que la reabriría es la vara (`(H_w-cond)`), que es cómputo (VM).
+- **(RAM): REABIERTA el 02/09 para cerrarla (decisión de Ariel).** ⚠⚠ **«T2 condicional a
+  la vara y a nada más» era FALSO** — tres auditorías adversariales del 02/09
+  (`documentos/pelicula_completa_RAM_2026-09-02.md`): T2 está enunciado sobre la CLASE `𝒞`
+  de hosts con (H2), y además de la vara tiene **E.2-B (núcleo analítico) en Reducción con
+  exponente sin fijar**, el **puente `Q(L∪F)` no escrito**, **LM4 sin enunciado**, R′(i)/(iii)
+  sobre el apretón refutado, el **hueco de clase por escala cerrado sólo por medición
+  (HG12, 5 celdas) contra HG4 que dice que el peel no alcanza**, la **re-entrada sin prueba**,
+  y cero `.tex`. Orden: **K1 (hueco de clase por escala) y K2 (exponente de E.2-B) se
+  TESTEAN primero** porque son baratos y pueden matar la arquitectura; después K3 (la vara,
+  lado host) y P1–P8. Capeada igual por `hom ≤ 2log₂n`: no resuelve #82.
 - **PAPER A: LISTO, gateado dos veces, esperando decisión de envío.**
   `paper/retencion/main.tex` (11 pp, compila limpio) + `RESUMEN_envio_2026-08-21.md`.
   Es la **reducción bifase por spread**: paso `(ρ,θ)` uniforme con `p>1` + endgame `γ>0`

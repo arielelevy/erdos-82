@@ -1,0 +1,2 @@
+[poder_m40_s1] paso 500 best lam=0.0325 tasa_lam=0.651607 | oos tasa_lam=0.622344 tasa_agg=0.615385 hom=7 (46.0 s)
+[poder_m40_s1] paso 1000 best lam=0.097881 tasa_lam=0.747889 | oos tasa_lam=0.638962 tasa_agg=0.623098 hom=7 (107.0 s)

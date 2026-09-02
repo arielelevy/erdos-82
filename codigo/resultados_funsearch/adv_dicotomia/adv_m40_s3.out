@@ -1,0 +1,3 @@
+semilla gnp: restricciones CUMPLE
+[adv_m40_s3] paso 500 best lam=0.026144 tasa_lam=0.634119 | oos tasa_lam=0.608603 tasa_agg=0.607978 hom=8 (198.0 s)
+[adv_m40_s3] paso 1000 best lam=0.032264 tasa_lam=0.651013 | oos tasa_lam=0.604471 tasa_agg=0.601266 hom=7 (385.0 s)

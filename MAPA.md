@@ -132,6 +132,25 @@ del paper A/B        el paso suave no-graphon (Esquema: dos términos Theta(sigm
                      A1 como reemplazo de (A) (confunde conteo con existencia)
 ```
 
+## 5bis. ★★ (RAM) / la vara — 01–02/09: TEST ADVERSARIAL de la dicotomía (`documentos/vara_adversario_dicotomia_2026-09-01.md`)
+
+```
+FRENTE REAL          el lema «alineación ⟹ sesgo (H_w)» sobre host FIJO (TD_cierre §4, desde 09/08)
+                     = término (3). La torre de switching del ensemble queda CONGELADA.
+TEST                 recocido sobre hosts (Julia, validado 16/16) maximizando (1r') con eta real,
+                     bajo en-clase + sesgos XOR gnp-nivel + densidad en rango + cores gnp-like.
+RESULTADO            grados libres: infla a m=28 (+0,09..+0,19) y m=32 (+0,03..+0,08), decreciente;
+                     palancas = DENSIDAD y HETEROGENEIDAD DE GRADOS, ambas fuera del host
+                     preprocesado (P1/P2). Con la ventana de grados: NADA (6 corridas, |gain| <= 0,02),
+                     y gemelos exactos solo +0,10. Sin contraejemplo chico; (P2) casi-regular pasa a
+                     HIPOTESIS ACTIVA del lema faltante. Alineación, cuando hay, es GLOBAL y viene con
+                     concentración de cores.
+ALCANCE              m <= 32, k = 6. A m >= 36 la SA de flips pierde poder: hace falta buscador de
+                     2-swaps (= el objeto del lema).
+PROXIMO (una decisión) escribir el lema host con la hipótesis casi-regular explícita; antes, v7 a
+                     m = 32, 36 con movimientos de 2-swap.
+```
+
 ## 6. Otras líneas vivas (sin trabajo asignado)
 
 - ⚠ **(RAM) / la vara, 23/08: REDERIVACION, no hallazgo.** Leí

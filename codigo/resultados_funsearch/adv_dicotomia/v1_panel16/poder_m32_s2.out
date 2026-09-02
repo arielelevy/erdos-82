@@ -1,0 +1,8 @@
+[poder_m32_s2] paso 500 best lam=0.066644 tasa_lam=0.712803 | oos tasa_lam=0.600008 tasa_agg=0.632526 hom=6 (19.0 s)
+[poder_m32_s2] paso 1000 best lam=0.27714 tasa_lam=0.8518 | oos tasa_lam=0.626096 tasa_agg=0.633246 hom=6 (37.0 s)
+[poder_m32_s2] paso 1500 best lam=0.323385 tasa_lam=0.86839 | oos tasa_lam=0.660948 tasa_agg=0.671962 hom=7 (55.0 s)
+[poder_m32_s2] paso 2000 best lam=0.445723 tasa_lam=0.903926 | oos tasa_lam=0.698125 tasa_agg=0.693514 hom=7 (71.0 s)
+[poder_m32_s2] paso 2500 best lam=0.69025 tasa_lam=0.95472 | oos tasa_lam=0.661103 tasa_agg=0.693815 hom=8 (91.0 s)
+[poder_m32_s2] paso 3000 best lam=0.985362 tasa_lam=0.998158 | oos tasa_lam=0.767721 tasa_agg=0.764028 hom=9 (104.0 s)
+[poder_m32_s2] paso 3500 best lam=0.989419 tasa_lam=0.998671 | oos tasa_lam=0.741255 tasa_agg=0.744641 hom=8 (115.0 s)
+[poder_m32_s2] paso 4000 best lam=0.989818 tasa_lam=0.998722 | oos tasa_lam=0.730847 tasa_agg=0.748492 hom=8 (129.0 s)

@@ -1,0 +1,2 @@
+[poder_m48_s1] paso 500 cur lam=0.021243 | oos(final) tasa_lam=0.610314 tasa_agg=0.596073 sum_nF=44958 hom=8 | best oos2 tasa_lam=0.61812 (789.0 s)
+[poder_m48_s1] paso 1000 cur lam=0.016867 | oos(final) tasa_lam=0.606973 tasa_agg=0.597853 sum_nF=40832 hom=7 | best oos2 tasa_lam=0.61812 (1178.0 s)

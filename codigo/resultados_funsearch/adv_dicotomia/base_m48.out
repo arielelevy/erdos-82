@@ -1,0 +1,24 @@
+gnp m=48 seed=1001 hom=8 sum_nF=35388 tasa_lam=0.615195 tasa_agg=0.602138 | oos tasa_lam=0.600153 tasa_agg=0.592104 piso=0.447781
+gnp m=48 seed=1002 hom=7 sum_nF=28814 tasa_lam=0.613921 tasa_agg=0.604948 | oos tasa_lam=0.62112 tasa_agg=0.608014 piso=0.44565
+gnp m=48 seed=1003 hom=7 sum_nF=32107 tasa_lam=0.624161 tasa_agg=0.604876 | oos tasa_lam=0.617112 tasa_agg=0.603233 piso=0.453799
+gnp m=48 seed=1004 hom=9 sum_nF=31984 tasa_lam=0.618788 tasa_agg=0.612364 | oos tasa_lam=0.614241 tasa_agg=0.597959 piso=0.459709
+gnp m=48 seed=1005 hom=8 sum_nF=29449 tasa_lam=0.621701 tasa_agg=0.606341 | oos tasa_lam=0.616748 tasa_agg=0.606336 piso=0.457862
+gnp m=48 seed=1006 hom=8 sum_nF=32765 tasa_lam=0.606232 tasa_agg=0.597177 | oos tasa_lam=0.59969 tasa_agg=0.59317 piso=0.442452
+gnp m=48 seed=1007 hom=7 sum_nF=36639 tasa_lam=0.614131 tasa_agg=0.604655 | oos tasa_lam=0.616062 tasa_agg=0.603107 piso=0.448182
+gnp m=48 seed=1008 hom=7 sum_nF=43783 tasa_lam=0.611044 tasa_agg=0.597639 | oos tasa_lam=0.613029 tasa_agg=0.596504 piso=0.444419
+gnp m=48 seed=1009 hom=8 sum_nF=37386 tasa_lam=0.611946 tasa_agg=0.59279 | oos tasa_lam=0.615149 tasa_agg=0.599379 piso=0.442099
+gnp m=48 seed=1010 hom=8 sum_nF=35178 tasa_lam=0.619366 tasa_agg=0.592197 | oos tasa_lam=0.618378 tasa_agg=0.610362 piso=0.447557
+gnp m=48 seed=1011 hom=8 sum_nF=31894 tasa_lam=0.615443 tasa_agg=0.60454 | oos tasa_lam=0.607271 tasa_agg=0.596309 piso=0.444065
+gnp m=48 seed=1012 hom=8 sum_nF=31605 tasa_lam=0.611611 tasa_agg=0.598935 | oos tasa_lam=0.605731 tasa_agg=0.593049 piso=0.444228
+gnp m=48 seed=1013 hom=8 sum_nF=39953 tasa_lam=0.61877 tasa_agg=0.599408 | oos tasa_lam=0.615053 tasa_agg=0.601217 piso=0.449785
+gnp m=48 seed=1014 hom=7 sum_nF=42030 tasa_lam=0.605021 tasa_agg=0.587422 | oos tasa_lam=0.617378 tasa_agg=0.600198 piso=0.451762
+gnp m=48 seed=1015 hom=7 sum_nF=35999 tasa_lam=0.628369 tasa_agg=0.614453 | oos tasa_lam=0.608544 tasa_agg=0.595188 piso=0.441332
+gnp m=48 seed=1016 hom=8 sum_nF=35357 tasa_lam=0.609583 tasa_agg=0.597305 | oos tasa_lam=0.618007 tasa_agg=0.604818 piso=0.448762
+gnp m=48 seed=1017 hom=8 sum_nF=35310 tasa_lam=0.621669 tasa_agg=0.607743 | oos tasa_lam=0.625546 tasa_agg=0.609931 piso=0.440575
+gnp m=48 seed=1018 hom=8 sum_nF=31568 tasa_lam=0.595498 tasa_agg=0.583384 | oos tasa_lam=0.612398 tasa_agg=0.60447 piso=0.450945
+gnp m=48 seed=1019 hom=7 sum_nF=33938 tasa_lam=0.599093 tasa_agg=0.58784 | oos tasa_lam=0.602744 tasa_agg=0.592121 piso=0.448543
+gnp m=48 seed=1020 hom=8 sum_nF=44314 tasa_lam=0.619863 tasa_agg=0.599343 | oos tasa_lam=0.626155 tasa_agg=0.61404 piso=0.452851
+
+BASE m=48: hom_med=8 q99_med/m=0.333333,0.375,0.375,0.375,0.375 max_med/m=0.333333,0.5,0.583333,0.625,0.708333
+tasa_lam oos: min=0.59969 med=0.615053 max=0.626155   tasa_agg oos med=0.600198
+guardado: base_m48.txt / .jsonl

@@ -1,0 +1,3 @@
+# modo=adv m=48 k=6 w=2 ncel=64 seed=2 sem=gnp pasos=6768 T0=0.01 T1=0.0002
+# paso lam_cur lam_best tasa_lam_best tasa_agg_best hom acept rech_restr
+500 0.021174 0.026351 0.634747 0.617216 7 491 1 | oos tasa_lam=0.623651 tasa_agg=0.608029 piso=0.452342 sum_nF=32445 | 316.0 s

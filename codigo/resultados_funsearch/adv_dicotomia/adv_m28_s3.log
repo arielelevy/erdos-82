@@ -1,0 +1,6 @@
+# modo=adv m=28 k=6 w=2 ncel=96 seed=3 sem=gnp pasos=3024 T0=0.01 T1=0.0002
+# paso lam_cur lam_best tasa_lam_best tasa_agg_best hom acept rech_restr
+500 0.234927 0.234927 0.834385 0.731833 7 351 39 | oos tasa_lam=0.664484 tasa_agg=0.687377 piso=0.63506 sum_nF=2934 | 41.0 s
+1000 0.309761 0.315181 0.865606 0.750433 7 519 129 | oos tasa_lam=0.651766 tasa_agg=0.673225 piso=0.637226 sum_nF=2602 | 93.0 s
+2000 0.621553 0.621553 0.94229 0.831768 7 643 475 | oos tasa_lam=0.729626 tasa_agg=0.734857 piso=0.672653 sum_nF=1634 | 175.0 s
+2500 0.640776 0.640776 0.945885 0.841614 7 658 745 | oos tasa_lam=0.709559 tasa_agg=0.746545 piso=0.683299 sum_nF=1460 | 210.0 s

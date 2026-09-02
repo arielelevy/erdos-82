@@ -1,0 +1,3 @@
+semilla gnp (intentos=0): restricciones CUMPLE
+[adv_m48_s2] paso 500 cur lam=0.021823 | oos(final) tasa_lam=0.619061 tasa_agg=0.600314 sum_nF=39031 hom=9 | best oos2 tasa_lam=0.608615 (793.0 s)
+[adv_m48_s2] paso 1000 cur lam=0.021268 | oos(final) tasa_lam=0.621429 tasa_agg=0.602783 sum_nF=32881 hom=7 | best oos2 tasa_lam=0.60583 (1179.0 s)

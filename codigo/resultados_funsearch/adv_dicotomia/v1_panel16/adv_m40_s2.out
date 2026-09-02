@@ -1,0 +1,3 @@
+semilla gnp: restricciones VIOLA (q99_1) -- se arranca igual, el recocido solo acepta movimientos que cumplan
+[adv_m40_s2] paso 500 best lam=0.032726 tasa_lam=0.652172 | oos tasa_lam=0.606474 tasa_agg=0.601576 hom=7 (44.0 s)
+[adv_m40_s2] paso 1000 best lam=0.032726 tasa_lam=0.652172 | oos tasa_lam=0.606474 tasa_agg=0.601576 hom=7 (101.0 s)

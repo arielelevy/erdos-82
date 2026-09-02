@@ -1,0 +1,8 @@
+semilla gnp (intentos=0): restricciones CUMPLE
+[adv_m28_s3] paso 500 cur lam=0.042889 | oos(final) tasa_lam=0.653117 tasa_agg=0.666868 sum_nF=4035 hom=6 | best oos2 tasa_lam=0.608367 (374.0 s)
+[adv_m28_s3] paso 1000 cur lam=0.046156 | oos(final) tasa_lam=0.661568 tasa_agg=0.687959 sum_nF=2654 hom=7 | best oos2 tasa_lam=0.65548 (457.0 s)
+[adv_m28_s3] paso 1500 cur lam=0.03202 | oos(final) tasa_lam=0.601222 tasa_agg=0.626793 sum_nF=5154 hom=6 | best oos2 tasa_lam=0.65548 (536.0 s)
+[adv_m28_s3] paso 2000 cur lam=0.039617 | oos(final) tasa_lam=0.699589 tasa_agg=0.71846 sum_nF=2128 hom=7 | best oos2 tasa_lam=0.690919 (607.0 s)
+[adv_m28_s3] paso 2500 cur lam=0.058825 | oos(final) tasa_lam=0.710423 tasa_agg=0.72292 sum_nF=1827 hom=7 | best oos2 tasa_lam=0.690919 (666.0 s)
+[adv_m28_s3] paso 3000 cur lam=0.042975 | oos(final) tasa_lam=0.669977 tasa_agg=0.691924 sum_nF=2910 hom=7 | best oos2 tasa_lam=0.690919 (715.0 s)
+[adv_m28_s3] paso 3024 cur lam=0.058761 | oos(final) tasa_lam=0.690485 tasa_agg=0.703576 sum_nF=2875 hom=7 | best oos2 tasa_lam=0.690919 (717.0 s)

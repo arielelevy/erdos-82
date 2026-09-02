@@ -1,0 +1,5 @@
+# modo=adv m=40 k=6 w=2 ncel=96 seed=2 sem=gnp pasos=6240 T0=0.01 T1=0.0002 resample=true
+# paso lam_cur lam_best tasa_lam_best tasa_agg_best hom acept rech_restr | oos del estado ACTUAL
+500 0.020957 0.020957 0.61683 0.60942 7 489 0 | oos tasa_lam=0.622871 tasa_agg=0.609328 piso=0.481064 sum_nF=28854 | 669.0 s
+1000 0.021957 0.020957 0.61683 0.60942 7 972 0 | oos tasa_lam=0.604268 tasa_agg=0.597217 piso=0.490693 sum_nF=25481 | 926.0 s
+1500 0.021123 0.020957 0.61683 0.60942 7 1455 0 | oos tasa_lam=0.610711 tasa_agg=0.60232 piso=0.492722 sum_nF=24298 | 1182.0 s

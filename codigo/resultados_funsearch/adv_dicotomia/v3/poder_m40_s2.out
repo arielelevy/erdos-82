@@ -1,0 +1,4 @@
+[poder_m40_s2] paso 500 cur lam=0.020957 | oos(final) tasa_lam=0.622871 tasa_agg=0.609328 sum_nF=28854 hom=7 | best oos2 tasa_lam=0.62452 (609.0 s)
+[poder_m40_s2] paso 1000 cur lam=0.021957 | oos(final) tasa_lam=0.604268 tasa_agg=0.597217 sum_nF=25481 hom=7 | best oos2 tasa_lam=0.62452 (877.0 s)
+[poder_m40_s2] paso 1500 cur lam=0.021123 | oos(final) tasa_lam=0.610711 tasa_agg=0.60232 sum_nF=24298 hom=7 | best oos2 tasa_lam=0.62452 (1147.0 s)
+[poder_m40_s2] paso 2000 cur lam=0.029033 | oos(final) tasa_lam=0.610176 tasa_agg=0.607941 sum_nF=21091 hom=7 | best oos2 tasa_lam=0.62452 (1324.0 s)

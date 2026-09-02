@@ -1,0 +1,8 @@
+[poder_m32_s1] paso 500 cur lam=0.020764 | oos(final) tasa_lam=0.621254 tasa_agg=0.630802 sum_nF=9300 hom=7 | best oos2 tasa_lam=0.624715 (419.0 s)
+[poder_m32_s1] paso 1000 cur lam=0.034777 | oos(final) tasa_lam=0.602791 tasa_agg=0.625076 sum_nF=7700 hom=7 | best oos2 tasa_lam=0.624715 (556.0 s)
+[poder_m32_s1] paso 1500 cur lam=0.022925 | oos(final) tasa_lam=0.598562 tasa_agg=0.608696 sum_nF=10934 hom=6 | best oos2 tasa_lam=0.624715 (676.0 s)
+[poder_m32_s1] paso 2000 cur lam=0.028472 | oos(final) tasa_lam=0.623196 tasa_agg=0.623186 sum_nF=9826 hom=7 | best oos2 tasa_lam=0.617124 (768.0 s)
+[poder_m32_s1] paso 2500 cur lam=0.029738 | oos(final) tasa_lam=0.608301 tasa_agg=0.624742 sum_nF=8048 hom=7 | best oos2 tasa_lam=0.617124 (855.0 s)
+[poder_m32_s1] paso 3000 cur lam=0.026293 | oos(final) tasa_lam=0.611051 tasa_agg=0.621128 sum_nF=8546 hom=6 | best oos2 tasa_lam=0.617124 (943.0 s)
+[poder_m32_s1] paso 3500 cur lam=0.040533 | oos(final) tasa_lam=0.689509 tasa_agg=0.68973 sum_nF=4043 hom=8 | best oos2 tasa_lam=0.693616 (1045.0 s)
+[poder_m32_s1] paso 3968 cur lam=0.072285 | oos(final) tasa_lam=0.725714 tasa_agg=0.707793 sum_nF=4118 hom=8 | best oos2 tasa_lam=0.722946 (1130.0 s)

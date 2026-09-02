@@ -1,0 +1,9 @@
+semilla gnp (intentos=0): restricciones CUMPLE
+[adv_m32_s3] paso 500 cur lam=0.023206 | oos(final) tasa_lam=0.635666 tasa_agg=0.642075 sum_nF=6734 hom=7 | best oos2 tasa_lam=0.623408 (404.0 s)
+[adv_m32_s3] paso 1000 cur lam=0.024722 | oos(final) tasa_lam=0.627538 tasa_agg=0.632859 sum_nF=6658 hom=7 | best oos2 tasa_lam=0.623408 (512.0 s)
+[adv_m32_s3] paso 1500 cur lam=0.021898 | oos(final) tasa_lam=0.605379 tasa_agg=0.61731 sum_nF=9782 hom=7 | best oos2 tasa_lam=0.623408 (635.0 s)
+[adv_m32_s3] paso 2000 cur lam=0.021298 | oos(final) tasa_lam=0.641471 tasa_agg=0.636443 sum_nF=9191 hom=6 | best oos2 tasa_lam=0.6325 (729.0 s)
+[adv_m32_s3] paso 2500 cur lam=0.019256 | oos(final) tasa_lam=0.617729 tasa_agg=0.626289 sum_nF=8596 hom=7 | best oos2 tasa_lam=0.6325 (818.0 s)
+[adv_m32_s3] paso 3000 cur lam=0.031603 | oos(final) tasa_lam=0.612638 tasa_agg=0.629285 sum_nF=7461 hom=7 | best oos2 tasa_lam=0.6325 (906.0 s)
+[adv_m32_s3] paso 3500 cur lam=0.034379 | oos(final) tasa_lam=0.629085 tasa_agg=0.646038 sum_nF=6111 hom=7 | best oos2 tasa_lam=0.6325 (997.0 s)
+[adv_m32_s3] paso 3968 cur lam=0.041653 | oos(final) tasa_lam=0.66605 tasa_agg=0.682831 sum_nF=3926 hom=8 | best oos2 tasa_lam=0.671802 (1099.0 s)

@@ -1,0 +1,7 @@
+semilla gnp: restricciones CUMPLE
+[adv_m32_s1] paso 500 best lam=0.268197 tasa_lam=0.848314 | oos tasa_lam=0.617533 tasa_agg=0.637943 hom=7 (20.0 s)
+[adv_m32_s1] paso 1000 best lam=0.587678 tasa_lam=0.935713 | oos tasa_lam=0.630931 tasa_agg=0.651273 hom=8 (41.0 s)
+[adv_m32_s1] paso 1500 best lam=0.809196 tasa_lam=0.973883 | oos tasa_lam=0.694008 tasa_agg=0.6695 hom=8 (72.0 s)
+[adv_m32_s1] paso 2000 best lam=0.900212 tasa_lam=0.986945 | oos tasa_lam=0.68083 tasa_agg=0.678597 hom=8 (93.0 s)
+[adv_m32_s1] paso 2500 best lam=0.933258 tasa_lam=0.991403 | oos tasa_lam=0.668867 tasa_agg=0.669015 hom=8 (109.0 s)
+[adv_m32_s1] paso 3000 best lam=0.978406 tasa_lam=0.997275 | oos tasa_lam=0.646712 tasa_agg=0.659977 hom=8 (121.0 s)

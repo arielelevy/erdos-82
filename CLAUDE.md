@@ -376,6 +376,30 @@ cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: l
   `N₋` (Probado, Contraste TD_reparacion) · (3) ventana ⊥ carácter — **lo ÚNICO abierto de
   toda la vara**, con estrategia nombrada (expansión de la ventana en caracteres de
   aristas: término libre = (2), correcciones = sesgos `(H_{w'})` ⟹ o vara o boost).
+## ★★ 01–02/09: el TEST ADVERSARIAL de la dicotomía de (RAM) — `documentos/vara_adversario_dicotomia_2026-09-01.md`
+
+- **Diagnóstico**: la pared de la vara es UN lema, el mismo desde el 09/08 (`TD_cierre` §4:
+  alineación ⟹ sesgo `(H_w)` vía conectividad de 2-swaps en un host FIJO). Todo lo probado
+  del 23 al 27/08 es el ensemble aleatorio, donde la vara nunca estuvo en riesgo. **La torre
+  de switching (n3/SW-1/SW-2/SW-2w/Ruta A/B) queda CONGELADA**: no está en el camino crítico.
+- **El test** (nunca hecho): recocido sobre HOSTS maximizando la alineación (1r′) con `η`
+  real, bajo en-clase (CP-SAT) + sesgos XOR a nivel gnp + densidad `[½, 0,544]` + cores.
+  `codigo/vara_adversario_host.jl` (Julia, port validado 16/16 a tolerancia 0).
+- **Resultado**: con grados libres el adversario infla a `m = 28` (+0,09..+0,19, certificado
+  en clase) y `m = 32` (+0,03..+0,08), decreciente en `m`; las palancas son **densidad** y
+  **heterogeneidad de grados** — las dos FUERA del host preprocesado ((P1) Lema COMP,
+  (P2) `(1+ε)`-casi-regular). **Con la ventana de grados impuesta la ganancia desaparece**
+  (6 corridas, −0,02..+0,02) y ni gemelos exactos mueven más de +0,10. ⟹ **la dicotomía
+  sale sin contraejemplo chico, y la casi-regularidad (P2) pasa de normalización a
+  HIPÓTESIS ACTIVA que el lema faltante tiene que usar.** Cuando hay alineación es GLOBAL
+  (no local, no del carácter `x`) y viene con concentración de cores en menos celdas.
+- ⚠ Alcance: `m ≤ 32`, `k = 6`; a `m ≥ 36` la SA de flips pierde poder (se apaga aun a 30
+  pasos/arista) — para `m` grande hace falta otro buscador (2-swaps que preserven grados).
+- ⚠ Trampas de instrumento pagadas (todas en la nota): panel fijo sobreajusta (→ remuestreo
+  con números aleatorios comunes); caps relativos a gnp dejan pasar densidad 0,6 y grados
+  6–22 a `m = 28`; el `continue` de un rechazo se comía el checkpoint; la SA despega TARDE
+  (últimos 30 % de pasos, `T ≲ 10⁻³`); 35 Julia en paralelo agotan la RAM (16 cores, 15 GB).
+
 ## Gate 3: CERRADO (22/08) — `documentos/GATE3_cerrado_2026-08-22.md`
 
 2 bloqueantes + 7 graves + 8 menores. El paper compila 0/0 (33 pp) y el **PDF renderizado**

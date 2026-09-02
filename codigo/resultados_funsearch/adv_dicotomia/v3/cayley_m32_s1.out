@@ -1,0 +1,9 @@
+semilla cayley (intentos=0): restricciones VIOLA (q99_2) -- se arranca igual, el recocido solo acepta movimientos que cumplan
+[cayley_m32_s1] paso 500 cur lam=0.032715 | oos(final) tasa_lam=0.649474 tasa_agg=0.630828 sum_nF=14265 hom=6 | best oos2 tasa_lam=0.615325 (421.0 s)
+[cayley_m32_s1] paso 1000 cur lam=0.0329 | oos(final) tasa_lam=0.649474 tasa_agg=0.630828 sum_nF=14265 hom=6 | best oos2 tasa_lam=0.615325 (573.0 s)
+[cayley_m32_s1] paso 1500 cur lam=0.020779 | oos(final) tasa_lam=0.649474 tasa_agg=0.630828 sum_nF=14265 hom=6 | best oos2 tasa_lam=0.615325 (693.0 s)
+[cayley_m32_s1] paso 2000 cur lam=0.024641 | oos(final) tasa_lam=0.649474 tasa_agg=0.630828 sum_nF=14265 hom=6 | best oos2 tasa_lam=0.615325 (789.0 s)
+[cayley_m32_s1] paso 2500 cur lam=0.047799 | oos(final) tasa_lam=0.649474 tasa_agg=0.630828 sum_nF=14265 hom=6 | best oos2 tasa_lam=0.615325 (878.0 s)
+[cayley_m32_s1] paso 3000 cur lam=0.020387 | oos(final) tasa_lam=0.649474 tasa_agg=0.630828 sum_nF=14265 hom=6 | best oos2 tasa_lam=0.615325 (976.0 s)
+[cayley_m32_s1] paso 3500 cur lam=0.020751 | oos(final) tasa_lam=0.649474 tasa_agg=0.630828 sum_nF=14265 hom=6 | best oos2 tasa_lam=0.615325 (1093.0 s)
+[cayley_m32_s1] paso 3968 cur lam=0.029121 | oos(final) tasa_lam=0.649474 tasa_agg=0.630828 sum_nF=14265 hom=6 | best oos2 tasa_lam=0.615325 (1162.0 s)

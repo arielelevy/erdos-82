@@ -1,0 +1,35 @@
+K1 — clase por escala sobre la recursion real (G[T], T = lado comun del par mas casi-gemelo)
+   host        nivel     |T|   acuerdo  lado   B_signos   B_est    B_gnp(|T|)  ratio   #eig>|T|^(1+b0)  B_est/B_top  m/|T|   veredicto
+   gnp          0      2048      -     -        3.95      3.95      3.95       1.00         0            1.00      1.00   OK
+      -> par (318,1553) acuerdo 0.554, lado red, |T| = 569
+   gnp          1       569         4.01      4.03      3.93       1.02        10            1.02      3.60   OK
+      -> par (48,545) acuerdo 0.593, lado blue, |T| = 181
+   gnp          2       181         3.71      3.75      3.94       0.95        13            0.95     11.31   OK
+      -> par (84,118) acuerdo 0.654, lado red, |T| = 67
+   gnp          3        67         3.60      3.61      3.56       1.01         9            0.91     30.57   OK
+
+   perfil0.10   0      2048      -     -       32.43      3.97      3.95       1.00         0            1.00      1.00   OK
+      -> par (1638,1896) acuerdo 0.571, lado red, |T| = 770
+   perfil0.10   1       770        19.10      4.00      3.92       1.02         6            1.01      2.66   OK
+      -> par (668,671) acuerdo 0.607, lado red, |T| = 332
+   perfil0.10   2       332        11.96      3.88      3.85       1.01        15            0.98      6.17   K1-2 FALLA
+      -> par (261,316) acuerdo 0.627, lado red, |T| = 148
+   perfil0.10   3       148         7.98      3.98      3.91       1.02        13            1.00     13.84   OK
+
+   perfil0.15   0      2048      -     -       75.38      3.96      3.95       1.00         0            1.00      1.00   OK
+      -> par (1904,2024) acuerdo 0.605, lado red, |T| = 903
+   perfil0.15   1       903        63.41      3.87      3.96       0.98         0            0.98      2.27   OK
+      -> par (854,897) acuerdo 0.654, lado red, |T| = 496
+   perfil0.15   2       496        52.06      3.91      3.86       1.01        10            0.99      4.13   OK
+      -> par (364,414) acuerdo 0.696, lado red, |T| = 272
+   perfil0.15   3       272        36.87      3.91      3.81       1.03        13            0.99      7.53   OK
+
+   bloques      0      2048      -     -        8.17      3.96      3.95       1.00         0            1.00      1.00   OK
+      -> par (1488,1739) acuerdo 0.554, lado red, |T| = 611
+   bloques      1       611         4.26      4.00      3.95       1.01         9            1.01      3.35   OK
+      -> par (311,506) acuerdo 0.609, lado red, |T| = 213
+   bloques      2       213         3.75      3.78      3.84       0.98        15            0.95      9.62   K1-2 FALLA
+      -> par (109,207) acuerdo 0.673, lado red, |T| = 70
+   bloques      3        70         3.74      3.86      3.75       1.03         8            0.97     29.26   OK
+
+ (K1-1) B_est <= 1,5 B_gnp en todos los niveles; (K1-2) #eig <= 14; (K1-4) B_signos infla en los hosts con perfil.

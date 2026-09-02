@@ -243,6 +243,60 @@ una cota para `f(n)`** salvo que (H2) se elimine (P4: hoy Reducción + pendiente
 real es el aparato (LM1, no expandir, Lema D, la vara como objeto Krawtchouk/dos puntos), y
 el número es `+0,0031` sobre GNNW con vida útil finita (break-even 0,79 % en `B` para T2).
 
+## 6. K1 y K2, CORRIDOS (02/09 tarde): ninguno mata — y los dos corrigen una etiqueta
+
+### 6.1 K2 — el exponente de E.2-B (`codigo/k2_exponente_e2b.jl`, log en `resultados_funsearch/k1k2/`)
+
+`E_rel` con la ω REAL de S1.1 (copiada literal de `hg13`), `k₁ = 3`, 5 semillas por `m`:
+
+```
+              m =   32       48       64       96      128     pendiente log-log
+ gnp   media E_rel 0,0402   0,0384   0,0856   0,0214   0,0213     −0,56   (cv 0,5–0,9; m=128 cv 1,78)
+ bloques           0,0500   0,0329   0,0573   0,0196   0,0155     −0,84   (cv 0,7–0,9)
+ twin m=48         0,233 contra sanos 0,038: ratio 6,1 ⟹ DISCRIMINA (K2-3 pasa)
+```
+
+**Veredicto (criterio prefijado)**: decae, pero **más lento que el `m^{−k₁/2} = m^{−1,5}`
+declarado** — pendiente `−0,56 / −0,84`. Es `o(1)`, así que **E.2-B no se cae**; y la
+pendiente es la que predice el **primer término** del Lema E.2-B (`O(k₁²β₂) = O(m^{−1/2}·log²m)`,
+el del stack), no la del muestreo. ⟹ **etiqueta corregida**: el `O(m^{−k₁/2})` de la
+fluctuación de muestreo queda como cota no verificada y subdominante; lo medido es el término
+del stack. La dispersión entre semillas es alta (cv 0,5–0,9): con 5 semillas la pendiente
+tiene error ~±0,3.
+
+### 6.2 K1 — la clase por escala sobre la recursión REAL (`codigo/k1_clase_por_escala.jl`, `k1_plantado.jl`)
+
+Sub-host `G[T]`, `T` = lado común mayor del par más casi-gemelo; tres niveles desde `m = 2048`;
+`B_spec` del re-centrado por pares con perfil ESTIMADO contra el gnp del mismo tamaño:
+
+```
+ host          nivel 0 → 1 → 2 → 3      |T|: 2048 → …        B_est/B_gnp por nivel     B_signos nivel 0
+ gnp           1,00 / 0,95 / 0,95 / 1,01   1024? 181, 67       todos ≤ 1,03              4,0
+ perfil η=0,10 1,00 / 1,02 / 1,01 / 1,02   770, 332, 148       todos ≤ 1,03              32,4  (K1-4: infla sin re-centrar)
+ perfil η=0,15 1,00 / 0,98 / 1,01 / 1,03   903, 496, 272       todos ≤ 1,03              75,4
+ bloques       1,00 / 1,01 / 0,98 / 1,03   611, 213, 70        todos ≤ 1,03              8,2
+ PLANTADO (par al 0,951, viola (H1))  1,01 / 1,01 / 0,99 / 0,94   975, 282, 89          4,0
+```
+
+**(K1-1) PASA 16/16**: el re-centrado por pares estimado deja `B_spec` **al nivel gnp en
+todos los niveles y familias**, incluida la que de verdad dispara el bancado (par plantado
+al 0,951: su lado común de 975 vértices queda en clase, razón 1,01). **(K1-4)** el control
+no es vacuo (sin re-centrar los hosts con perfil dan 32 y 75). **(K1-2)** «#autovalores con
+`λ² > |T|^{1+b₀}` ≤ 14» da 15 en dos celdas — pero es artefacto: a `|T| < 1024`,
+`|T|^{0,2} < 4 = B_gnp`, o sea **(H2) con `b₀ = 0,2` no la cumple ni gnp por debajo de
+`m ≈ 1024`**; el umbral es asintótico y el estadístico que decide es la razón a gnp.
+
+**Veredicto**: el hueco de clase por escala **no mata**: la recursión real, en cinco familias
+y tres niveles, conserva la clase a 0 bits con el estimador. Sigue siendo **Medido** (ahora
+16 celdas, 3 niveles, con el par que viola (H1)), no Probado — y la observación de escala
+(`m^{b₀} < B_gnp` para `m < 1024`) hay que escribirla en el enunciado de (H2).
+
+### 6.3 Consecuencia para el orden
+
+K1 y K2 no matan la arquitectura. Lo que queda es K3 (la vara, lado host: switching agregado
++ (4a)) como único ítem de investigación, y P1–P8 + LaTeX como escritura con riesgo. Ambos
+tests dejaron una etiqueta corregida cada uno (exponente de E.2-B; umbral de (H2) a `m` chico).
+
 ### 5.5 Orden propuesto (una decisión)
 
 **K1 y K2 primero, porque son baratos y pueden matar la arquitectura antes de invertir en

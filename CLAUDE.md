@@ -38,9 +38,12 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   exponente sin fijar**, el **puente `Q(L∪F)` no escrito**, **LM4 sin enunciado**, R′(i)/(iii)
   sobre el apretón refutado, el **hueco de clase por escala cerrado sólo por medición
   (HG12, 5 celdas) contra HG4 que dice que el peel no alcanza**, la **re-entrada sin prueba**,
-  y cero `.tex`. Orden: **K1 (hueco de clase por escala) y K2 (exponente de E.2-B) se
-  TESTEAN primero** porque son baratos y pueden matar la arquitectura; después K3 (la vara,
-  lado host) y P1–P8. Capeada igual por `hom ≤ 2log₂n`: no resuelve #82.
+  y cero `.tex`. ✅ **K1 y K2 CORRIDOS (02/09 tarde): NINGUNO MATA.** K2: `E_rel` decae con
+  pendiente `−0,56/−0,84`, no `−1,5` (es el término del stack `m^{−1/2}`, no el de muestreo;
+  etiqueta corregida, o(1) igual). K1: sobre la recursión real (`G[T]`, lado común del par más
+  casi-gemelo, 3 niveles desde 2048, 5 familias incl. par plantado al 0,951) el re-centrado
+  por pares estimado deja `B_spec` al nivel gnp 16/16 (⚠ `m^{0,2} < 4` para `m < 1024`: (H2)
+  es asintótica). ⟹ queda K3 (vara host) + P1–P8 + LaTeX. Capeada igual por `hom ≤ 2log₂n`.
 - **PAPER A: LISTO, gateado dos veces, esperando decisión de envío.**
   `paper/retencion/main.tex` (11 pp, compila limpio) + `RESUMEN_envio_2026-08-21.md`.
   Es la **reducción bifase por spread**: paso `(ρ,θ)` uniforme con `p>1` + endgame `γ>0`

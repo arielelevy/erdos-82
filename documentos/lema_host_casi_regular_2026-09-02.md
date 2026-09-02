@@ -101,7 +101,14 @@ ventana del ancla; `j_i = q_F − c_i`, `c_i := |N(i)∩J₀| + a_i + b_i`), y `
  grados s=0,20 m=28            254        +0,80                1,02        0,73/1,86
  densidad 0,6 m=32             586        +0,84                0,97        0,79/1,65
  poder v5 m=28 (gemelos)        60        +0,94                1,04        1,83/2,21
+ ── m = 48 (#F ≈ 300–1000 por celda: sin piso) ──
+ gnp m=48                      240        +0,91                1,04        0,59/1,50
+ densidad 0,6 m=48             240        +0,89                1,00        0,75/1,44
+ grados s=0,20 m=48            238        +0,89                1,15        0,78/1,69
 ```
+
+A `m = 48`, donde `#F` es grande y el ruido del sesgo medido desaparece, la correlación sube a
+`0,89–0,91` con pendiente `1,00–1,15`: **13/13 hosts, tres tamaños, cuatro familias**.
 
 ★ **(L1-1) CUMPLE 10/10**: el sesgo marginal sobre la familia compatible ES el cociente de
 dos puntos de la hipergeométrica libre en el valor clavado, con pendiente `≈ 1` en todos los
@@ -142,8 +149,32 @@ TILTEADA por la indicatriz de ventana de `R`, y en `vara_n1_tilt` el tilt de MW 
 grados rompe es justamente la forma producto del tilt: `q_F` (y con él el valor clavado de
 CADA ancla) se acopla a qué vértices entraron en `R`. **En la clase casi-regular ese
 acoplamiento es `O(ε)`**, y es el lugar exacto donde (P2) entra en la prueba.
-Etiqueta: **Reducción probada del mecanismo + Medido 10/10; la escritura del tilt-producto
+Etiqueta: **Reducción probada del mecanismo + Medido 13/13; la escritura del tilt-producto
 para el host casi-regular es lo que falta** (género (3a)/MW, no idea nueva).
+
+### 3.3 El switching explícito, y lo que el test por rebanada enseñó — **Esquema + Medido (instrumento)**
+
+El movimiento que flipea `h_i` SOLO, preservando todo lo demás: `R → R − x + y` con `x ∈ R∩N(i)`,
+`u ∈ R∖x` **bajo** y no adyacente a `x`, e `y ∉ R∪N(i)` con el patrón de `x` sobre `F∖x∪{a,b}`
+salvo bit `i` apagado y bit `u` prendido. Preserva las ventanas de las otras anclas y de todo
+`R∖{x,u}`, la de `u` (bajo→alto), la de `y` (= la de `x`), `e(F)` y el conteo (`i` alto→bajo,
+`u` bajo→alto). (Los movimientos que intercambian el bit alto entre dos anclas NO cambian la
+paridad: es la observación de `TD_cierre` §2.5 en esta forma.) El conteo doble con patrones
+uniformes da `ρ̃_i ≈ ρ_i^{libre} · (r−ℓ′)p_int/(ℓ(1−p_int))`, con `ℓ` los bajos de `R` y
+`p_int` la densidad interna — un factor `O(1)` que es `≈ 1` en la clase casi-regular a
+densidad `≈ ½`; **la uniformidad de patrones agregada sobre `(x,u)` es donde entran los
+sesgos `(H_j)`** (segundo momento, género `lem:E0`).
+
+⚠ **El test por rebanada (`lema_host_tilt.py`, criterios L2) NO resuelve la forma del tilt, y
+enseñó dos cosas de instrumento**: (a) el `log(ρ̃/ρ_libre)` por rebanada tiene sd `≈ 0,7` en
+TODOS los hosts, a `m = 28` y a `m = 48` — no es ruido de Poisson (a `m = 48` sería 0,2): el
+cociente compatible **varía de verdad rebanada a rebanada** en un factor `e^{±0,7}` y **promedia
+a 1** (mediana `≈ 0` en gnp/casi-regular/adversarios, y (L1) con pendiente 1 en el agregado);
+(b) exigir `≥ 5` cores en cada clase **selecciona** rebanadas con `ρ̃ ≈ 1`, lo que produce un
+corrimiento espurio `≈ −log ρ_libre` (visible en el host de densidad 0,6: `−0,46`). ⟹ **el
+enunciado correcto de (L-marg) es sobre el sesgo AGREGADO por celda** (que es lo que `Λ`
+consume), y la ruta de prueba es el switching **agregado sobre rebanadas** (MW-agregado, el
+mismo género que el lema de fibras de n3), no un cociente por rebanada.
 
 ## 4. (L-corr): la correlación entre anclas — **Medido + Abierto**
 

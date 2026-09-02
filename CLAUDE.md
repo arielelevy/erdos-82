@@ -406,9 +406,10 @@ cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: l
   cada ancla). **Medido (L0, 10 hosts): toda la alineación de las palancas grados/densidad
   es MARGINAL (60–100 % de `Λ`); la correlación queda en el piso (0,03–0,05) salvo en el
   twin (correlación pura = boost).** ⟹ el lema es (L-marg) ∧ (L-corr).
-- ★ **(L-marg) tiene mecanismo con fórmula cerrada, verificado 10/10 (L1)**: `b_i =
-  (1−ρ_i)/(1+ρ_i)` con `ρ_i` el cociente hipergeométrico de dos puntos en el valor CLAVADO
-  `{j_i, j_i+1}` del ancla (corr 0,72–0,94, pendiente 0,97–1,21 sobre la compatible; en el
+- ★ **(L-marg) tiene mecanismo con fórmula cerrada, verificado 13/13 (L1; a `m=48` corr
+  0,89–0,91, pendiente 1,00–1,15)**: `b_i = (1−ρ_i)/(1+ρ_i)` con `ρ_i` el cociente
+  hipergeométrico de dos puntos en el valor CLAVADO `{j_i, j_i+1}` del ancla (sobre la
+  compatible, AGREGADO por celda — por rebanada varía `e^{±0,7}` y promedia a 1; en el
   centro `b_i ≈ 1−2p_i`, el término coherente). La palanca de grados = el valor clavado cae
   en la cola (`|z|` 0,96 vs 0,58 gnp). **En la clase casi-regular `|b_i| ≤ c₁ε + c/√r ≤ ½`
   ⟹ `Π|b_i| ≤ 2^{−w} ≪ 0,947^r` en toda la franja media.** Falta UN paso: «condicionar por

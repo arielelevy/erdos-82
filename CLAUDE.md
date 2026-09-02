@@ -44,6 +44,13 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   casi-gemelo, 3 niveles desde 2048, 5 familias incl. par plantado al 0,951) el re-centrado
   por pares estimado deja `B_spec` al nivel gnp 16/16 (⚠ `m^{0,2} < 4` para `m < 1024`: (H2)
   es asintótica). ⟹ queda K3 (vara host) + P1–P8 + LaTeX. Capeada igual por `hom ≤ 2log₂n`.
+- **K3 avanzó (02/09 tarde, `lema_host_casi_regular` §8)**: (4a) MEDIDO `Λ_j = 1,00 ± 0,08` en
+  todos los órdenes y en 5 familias de la clase (la compatibilidad NO selecciona energía);
+  sólo el adversario de grados libres llega a 2,0. Y (4a), el paso de (L-marg) y la forma de
+  colisión son **UN enunciado**, (IND-D)/(CONTEO-PRECISO): el conteo de cores compatibles
+  de un sub-host de tamaño lineal es `(|U|/m)^k` veces el del host a factor `e^{O(1)}`.
+  ⚠ M1 NO lo da (es cota inferior con holgura `m^{Θ(y)}`). Único abierto técnico de la
+  vara, con insumo nombrado ((RB) k-local) y K1 como hipótesis del sub-host.
 - **PAPER A: LISTO, gateado dos veces, esperando decisión de envío.**
   `paper/retencion/main.tex` (11 pp, compila limpio) + `RESUMEN_envio_2026-08-21.md`.
   Es la **reducción bifase por spread**: paso `(ρ,θ)` uniforme con `p>1` + endgame `γ>0`

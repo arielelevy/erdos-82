@@ -1,0 +1,18 @@
+     h_m48_s20:  10050 cores | Lambda_j crudo  j=1..6:  0.76  0.92  0.97  1.01  1.00  0.98 | centrado:  0.83  0.92  1.03  1.01  1.01  1.00 | Lambda_col=0.947 | (4a-1) OK
+                e_j(S unif) crudo: 4.17e-01 4.06e-01 4.23e-01 3.14e-01 1.24e-01 2.08e-02  centrado: 1.55e-32 3.95e-01 4.03e-01 3.13e-01 1.24e-01 2.03e-02
+     h_m48_p60:  26936 cores | Lambda_j crudo  j=1..6:  1.05  1.06  1.03  0.99  1.00  1.02 | centrado:  1.02  1.09  1.01  0.97  1.01  0.96 | Lambda_col=1.017 | (4a-1) OK
+                e_j(S unif) crudo: 2.62e-01 3.29e-01 4.23e-01 3.14e-01 1.24e-01 2.07e-02  centrado: 1.25e-32 3.38e-01 4.16e-01 3.12e-01 1.23e-01 2.07e-02
+Traceback (most recent call last):
+  File "D:\Apps\Teorema\codigo\k3_seleccion_4a.py", line 139, in <module>
+    main()
+    ~~~~^^
+  File "D:\Apps\Teorema\codigo\k3_seleccion_4a.py", line 128, in main
+    analizar(os.path.basename(h).replace("_final.txt", "").replace(".txt", ""), leer(h), cells, a.k, a.w, random.Random(a.seed + 5))
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Teorema\codigo\k3_seleccion_4a.py", line 93, in analizar
+    for F in cores(adj, m, a, b, J0, k, w):
+             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Teorema\codigo\k3_seleccion_4a.py", line 43, in cores
+    alpha = pop(adj[a] & Fmask); beta = pop(adj[b] & Fmask); delta = alpha - beta
+                                            ~~~^^^
+IndexError: list index out of range

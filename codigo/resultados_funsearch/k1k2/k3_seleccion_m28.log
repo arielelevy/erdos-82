@@ -1,0 +1,8 @@
+    adv_m28_s2:   1960 cores | Lambda_j crudo  j=1..6:  0.71  1.21  1.69  1.38  1.32  1.99 | centrado:  0.91  1.21  1.84  1.45  1.58  2.00 | Lambda_col=1.236 | (4a-1) OK
+                e_j(S unif) crudo: 6.17e-01 1.07e+00 9.78e-01 6.25e-01 2.29e-01 3.80e-02  centrado: 1.83e-32 1.08e+00 7.64e-01 5.75e-01 2.08e-01 3.28e-02
+    adv_m28_s2:  12690 cores | Lambda_j crudo  j=1..6:  1.05  1.07  0.99  1.03  1.05  0.93 | centrado:  1.01  1.08  0.98  1.04  1.03  0.95 | Lambda_col=1.026 | (4a-1) OK
+                e_j(S unif) crudo: 3.95e-02 8.87e-01 6.93e-01 5.67e-01 2.20e-01 3.61e-02  centrado: 9.91e-33 9.00e-01 6.77e-01 5.68e-01 2.19e-01 3.57e-02
+   twin_win_s0:  25909 cores | Lambda_j crudo  j=1..6:  1.02  1.03  1.04  0.98  1.07  0.91 | centrado:  0.90  1.05  0.98  0.99  0.98  0.91 | Lambda_col=1.018 | (4a-1) OK
+                e_j(S unif) crudo: 8.75e-02 2.01e+00 1.04e+00 1.20e+00 4.03e-01 7.31e-02  centrado: 2.91e-32 2.07e+00 9.53e-01 1.25e+00 3.88e-01 7.42e-02
+  gnp_m28_ctrl:   4990 cores | Lambda_j crudo  j=1..6:  0.79  1.00  0.94  1.02  1.01  0.95 | centrado:  0.97  1.00  0.95  1.01  1.01  0.97 | Lambda_col=0.973 | (4a-1) OK
+                e_j(S unif) crudo: 2.67e-01 5.38e-01 7.04e-01 5.32e-01 2.13e-01 3.55e-02  centrado: 1.69e-32 5.50e-01 7.15e-01 5.35e-01 2.15e-01 3.53e-02

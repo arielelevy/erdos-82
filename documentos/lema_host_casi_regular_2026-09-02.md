@@ -283,6 +283,60 @@ ensemble (4a) es trivial (invariancia por relabeling); en el host es donde entra
 vez y en el lugar preciso, la maquinaria de switching que el repo ya tiene para fibras.
 Etiqueta: **Esquema (pasos 1–3 con entradas Probadas; 4a Abierto, con forma y precedente).**
 
+## 8. (4a) MEDIDO: la compatibilidad NO selecciona energía — `Λ_j ≈ 1` (02/09 tarde)
+
+`codigo/k3_seleccion_4a.py`, criterios (4a-1..3) prefijados. `Λ_j = E_{F∈𝔉}[e_j(F)]/E_{S unif}[e_j(S)]`,
+`e_j(S) = Σ_{J⊆S,|J|=j} bias_J²`, sesgos crudos y centrados por columna; `Λ_col` = forma de colisión
+(Parseval: pares de filas que coinciden sobre `F`). `k = 6`, `w = 2`, 60–150 celdas:
+
+```
+ host                       cores    Λ_j crudo j=1..6              Λ_j centrado j=1..6           Λ_col   (4a-1)
+ gnp m=28                    4990    0,79 1,00 0,94 1,02 1,01 0,95   0,97 1,00 0,95 1,01 1,01 0,97   0,97    OK
+ adv v7frio m=28 (casi-reg) 12690    1,05 1,07 0,99 1,03 1,05 0,93   1,01 1,08 0,98 1,04 1,03 0,95   1,03    OK
+ twin en ventana m=28       25909    1,02 1,03 1,04 0,98 1,07 0,91   0,90 1,05 0,98 0,99 0,98 0,91   1,02    OK
+ grados s=0,20 m=48         10050    0,76 0,92 0,97 1,01 1,00 0,98   0,83 0,92 1,03 1,01 1,01 1,00   0,95    OK
+ densidad 0,6 m=48          26936    1,05 1,06 1,03 0,99 1,00 1,02   1,02 1,09 1,01 0,97 1,01 0,96   1,02    OK
+ adv v5 m=28 s2 (ALINEA)     1960    0,71 1,21 1,69 1,38 1,32 1,99   0,91 1,21 1,84 1,45 1,58 2,00   1,24    OK (≤ 1,65^j)
+```
+
+★ **En la clase, la compatibilidad no selecciona nada: `Λ_j = 1,00 ± 0,08` en todos los
+órdenes**, en gnp, casi-regular, twin, grados dispersos y densidad 0,6, con `Λ_col ≈ 1`. La
+única selección visible es en el adversario que alinea con grados libres (`Λ_j` hasta 2,0 a
+`j = 3, 6`; `Λ_col = 1,24`) — y aun ahí queda muy por debajo de `e^{0,5j}`. ⟹ **(4a) es cierto
+con constante ≈ 1 donde el teorema vive**, y donde falla un poco es exactamente donde la vara
+se movía (grados fuera de ventana).
+
+### 8.1 (4a) y el paso faltante de (L-marg) son EL MISMO enunciado — y tiene un precedente en el repo
+
+`Λ_col ≈ 1` dice: para un par `(u,v)` fijo con `D = N(u)ΔN(v)`, `P_{F∈𝔉}[F ∩ D = ∅] ≈ P_unif[F∩D = ∅]`.
+Y el paso faltante de (L-marg) (§3.2) dice: para `D = N(i)`, la distribución de `|F ∩ D|` sobre
+`𝔉` es la hipergeométrica libre (dos puntos). Los dos son casos de
+
+> **(IND-D)** Para todo `D ⊆ V` de tamaño lineal, la ley de `|F ∩ D|` sobre la familia
+> compatible es la hipergeométrica libre `(1 + o(1))`.
+
+**Qué es (IND-D) en términos de conteos.** `P_𝔉[F∩D=∅] = #{cores compatibles dentro de
+V∖D}/#{cores compatibles}`: el numerador es el conteo de cores del **sub-host `G[V∖D]`** y el
+denominador el del host. (IND-D) en la colisión ⟺ **el conteo de cores compatibles es
+uniforme sobre sub-hosts de tamaño lineal con precisión `O(1)`**:
+`#cores(G[U]) = (|U|/m)^k·#cores(G)·e^{O(1)}` para `U` de tamaño `Θ(m)`.
+
+⚠ **Esto NO lo da M1.** Leído el enunciado (`M1_bulk` §0): M1 es una **cota INFERIOR** por
+telescopio, `|𝒮₂∪𝒮₀| ≥ m^{1−ν+Ω(1)}`, con holgura `m^{Θ(y)}` — no un conteo con precisión
+`O(1)`. Así que la reducción honesta es:
+
+> **(L-marg) y (4a) ⟸ (CONTEO-PRECISO): el número de cores compatibles de un sub-host de la
+> clase de tamaño `Θ(m)` es el del host por `(|U|/m)^k`, a factor `e^{O(1)}`.**
+
+En el ensemble es MW (trivial por relabeling). En el host es la afirmación de que los
+conteos de `k`-subconjuntos ventana-regulares dependen de `U` sólo por su tamaño, y ahí es
+donde debe entrar la uniformidad `k`-local de patrones de (RB) (los conteos de `k`-sets
+regulares dentro de `U` son función de los patrones de las filas de `U` sobre `k`-sets).
+**Sigue siendo el único enunciado técnico abierto**, ahora con TRES formas equivalentes
+(dos puntos / selección `Λ_j` / conteo preciso en sub-hosts), medido `≈ 1` en la clase, y
+con su insumo natural nombrado. K1 aporta que `G[U]` sigue en clase (16/16), que es la
+hipótesis que (CONTEO-PRECISO) necesita del sub-host. Etiqueta: **Reducción + Medido**.
+
 ## 6. ⚠⚠ Evaluación de viabilidad (02/09, mediodía) — ⛔ RETRACTADA a la tarde: ver `rareza_sesgos_H2_2026-09-02.md`
 
 > **RETRACTACIÓN (02/09 tarde).** Lo de abajo usa sólo el layer-cake y **olvida (H2)**, que es

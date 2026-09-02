@@ -16,3 +16,5 @@ semilla gnp (intentos=0): restricciones CUMPLE
 [adv_m36_s1] paso 15000 cur lam=0.026866 | oos(final) tasa_lam=0.628725 tasa_agg=0.631549 sum_nF=11365 hom=7 | best oos2 tasa_lam=0.642257 (4609.0 s)
 [adv_m36_s1] paso 16000 cur lam=0.018039 | oos(final) tasa_lam=0.603833 tasa_agg=0.599052 sum_nF=17611 hom=7 | best oos2 tasa_lam=0.642257 (4910.0 s)
 [adv_m36_s1] paso 17000 cur lam=0.02836 | oos(final) tasa_lam=0.647268 tasa_agg=0.64895 sum_nF=9636 hom=8 | best oos2 tasa_lam=0.642257 (5182.0 s)
+[adv_m36_s1] paso 18000 cur lam=0.019347 | oos(final) tasa_lam=0.620763 tasa_agg=0.613458 sum_nF=12466 hom=7 | best oos2 tasa_lam=0.642257 (5455.0 s)
+[adv_m36_s1] paso 18900 cur lam=0.022622 | oos(final) tasa_lam=0.613194 tasa_agg=0.620539 sum_nF=10713 hom=7 | best oos2 tasa_lam=0.642257 (5692.0 s)

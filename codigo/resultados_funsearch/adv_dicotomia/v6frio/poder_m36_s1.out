@@ -17,3 +17,4 @@ semilla gnp (intentos=0): densidad 0.5 OK
 [poder_m36_s1] paso 16000 cur lam=0.073247 | oos(final) tasa_lam=0.7002 tasa_agg=0.701582 sum_nF=5083 hom=8 | best oos2 tasa_lam=0.675343 (4802.0 s)
 [poder_m36_s1] paso 17000 cur lam=0.089301 | oos(final) tasa_lam=0.692275 tasa_agg=0.713252 sum_nF=3549 hom=9 | best oos2 tasa_lam=0.675343 (5061.0 s)
 [poder_m36_s1] paso 18000 cur lam=0.070976 | oos(final) tasa_lam=0.694247 tasa_agg=0.695407 sum_nF=3857 hom=8 | best oos2 tasa_lam=0.675343 (5311.0 s)
+[poder_m36_s1] paso 18900 cur lam=0.055708 | oos(final) tasa_lam=0.703998 tasa_agg=0.699146 sum_nF=3478 hom=9 | best oos2 tasa_lam=0.675343 (5536.0 s)

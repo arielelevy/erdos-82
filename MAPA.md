@@ -149,6 +149,12 @@ ALCANCE              m <= 32, k = 6. A m >= 36 la SA de flips pierde poder: hace
                      2-swaps (= el objeto del lema).
 PROXIMO (una decisión) escribir el lema host con la hipótesis casi-regular explícita; antes, v7 a
                      m = 32, 36 con movimientos de 2-swap.
+★ 02/09 LEMA HOST     documentos/lema_host_casi_regular_2026-09-02.md. par = Π b_i + corr.
+                     MEDIDO 10 hosts: alineacion de grados/densidad es MARGINAL (60-100 %),
+                     correlacion en piso salvo twin. (L-marg) con formula cerrada verificada
+                     10/10: b_i = cociente hipergeometrico de dos puntos en el valor clavado;
+                     casi-regular => |b_i| <= 1/2 => Π|b_i| <= 2^{-w} << vara. FALTA: el
+                     tilt-producto host (= (3a), genero n1/MW). (L-corr) = (H1)/(H_2).
 ```
 
 ## 6. Otras líneas vivas (sin trabajo asignado)

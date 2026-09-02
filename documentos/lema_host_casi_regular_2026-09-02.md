@@ -1,0 +1,188 @@
+# El lema del lado host con la hipótesis casi-regular: descomposición marginal/correlación, el mecanismo de dos puntos, y lo que queda
+
+> **Qué es esto (02/09).** El siguiente paso después del test adversarial
+> (`vara_adversario_dicotomia_2026-09-01.md`): atacar el lema que falta —«alineación ⟹
+> sesgo `(H_w)`» sobre un host FIJO, `TD_cierre` §4— **usando la casi-regularidad (P2)
+> como hipótesis activa**, que es lo que el test dijo que hacía falta. Se parte de la forma
+> de paridad de (1r′) (`vara_1r_eta` §2), se descompone el objeto en un término MARGINAL
+> (por ancla) y uno de CORRELACIÓN (entre anclas), se mide cuál manda, y se identifica el
+> mecanismo exacto del marginal (cociente hipergeométrico de dos puntos en el valor clavado),
+> verificado en diez hosts. Con eso el lema queda partido en dos enunciados con contenido
+> distinto, uno de ellos ya reducido a maquinaria del repo.
+>
+> Etiquetas: §1 **Enunciado objetivo** · §2 **Cuenta exacta + Medido** · §3 **Probado
+> (familia libre) + Medido (compatible, 10/10) + Reducción** · §4 **Medido + Abierto** ·
+> §5 **Reducción (ensamblaje) + lo que falta, nombrado**. Código: `codigo/lema_host_anclas.py`,
+> `codigo/lema_host_marginal.py` (criterios L0/L1 prefijados en los docstrings).
+
+---
+
+## 1. El objeto y el enunciado objetivo
+
+Celda `(a, b, J₀)`, `|J₀| = w` par. Core compatible `F = J₀ ∪ R`, `R ⊆ Ω := V∖(J₀∪{a,b})`,
+`|R| = r := k − w`, con `q_F` el grado común y `h_i := [deg_F(i) + a_i + b_i = q_F + 1]` el
+**bit alto** del ancla `i ∈ J₀`. Por (1r′), el signo es `sg_F = ± (−1)^{Σ_{i∈J₀} h_i}` con
+prefactor constante en la rebanada, y el consumidor de la vara es
+
+```
+        Λ_w  =  Σ_celdas den² · s²  /  Σ_celdas den² ,        s := | E_{F∈𝔉}[ (−1)^{Σ_i h_i} ] | .
+```
+
+Lo que la cadena pide (`TD_cierre` §3.2(b)): para `w` en la franja media, la masa `ν_w`
+(peso `den²`) de las celdas con `s ≥ 0,947^{r}` es `≤ m^{−2δ}`, `2δ ≈ 0,04`.
+
+> **(L-host) — enunciado objetivo.** Sea `H` el host preprocesado (P1–P2: densidad
+> `q ∈ [½, 0,544]`, `(1+ε)`-casi-regular con `ε ≤ 0,2`), con sesgos `(H_j)` raros para
+> `j ≤ w+2` (layer-cake) y sin casi-gemelos ((H1)). Entonces la masa `ν_w` de celdas con
+> `s ≥ 0,947^r` es `≤ m^{−2δ}`.
+
+## 2. La descomposición marginal / correlación — **Cuenta exacta + Medido**
+
+Con `b_i := E_𝔉[(−1)^{h_i}]` (sesgo **marginal** del ancla `i` sobre la familia compatible)
+y `par := E_𝔉[(−1)^{Σh_i}]`:
+
+```
+        par  =  Π_i b_i  +  corr ,        corr := par − Π_i b_i     (exacto, es la definición)
+        Λ_w  ≤  2·Λ_marg + 2·Λ_corr ,    Λ_marg := Σden²(Πb_i)²/Σden² ,  Λ_corr := Σden² corr²/Σden².
+```
+
+**Medido** (`lema_host_anclas.py`, `k = 6`, `w = 2`, 300 celdas, `#F ≥ 8`, criterios
+L0 prefijados), `Λ_marg/Λ`:
+
+```
+ host                                      Λ (tasa)          Λ_marg/Λ   Λ_corr    lectura
+ gnp m=28 / m=32 (control)                 0,051 / 0,044      0,43/0,38  0,027/0,026
+ adv v5 m=28 s2 / s3 (alinean, +0,19/+0,11) 0,441 / 0,150     0,65/0,64  0,042/0,049   MARGINAL
+ adv v5 m=32 s3 / s2 (+0,08/+0,05)          0,109 / 0,079     0,77/0,61  0,030/0,034   MARGINAL
+ grados dispersos s=0,28 m=28 / m=32        0,180 / 0,195     0,60/0,80  0,047/0,036   MARGINAL
+ grados dispersos s=0,20 m=28               0,106             0,53       0,041         MARGINAL
+ densidad 0,6 m=32                          0,086             0,80       0,025         MARGINAL
+ poder v5 m=28 (hom 14, gemelos)            0,996             1,00       0,000         MARGINAL (bits fijos)
+ twin en ventana de grados (hom 8)          0,120             0,31       0,078         CORRELACIÓN
+ adv v7frio m=28 (casi-regular, no alinea)  0,055             0,25       0,042
+```
+
+⟹ **(L0-2) decidido: toda la alineación que las palancas de grados y densidad producen es
+MARGINAL** (60–100 % de `Λ`); el término de correlación queda en `0,03–0,05` en todos los
+hosts, igual que en gnp — al nivel de piso de estas `#F` — **salvo en el twin**, que es
+correlación pura (gemelos = anclas con el mismo bit): exactamente la rama boost. ⟹ el lema
+se parte en dos con contenido distinto:
+
+```
+(L-marg)  el sesgo marginal b_i de cada ancla está acotado lejos de 1 en la clase casi-regular
+(L-corr)  la correlación entre anclas es chica salvo casi-gemelos  (= (H_2) / (H1): boost)
+```
+
+## 3. (L-marg): el mecanismo es el cociente de dos puntos en el valor CLAVADO
+
+Sobre la familia compatible, `X_i := |N(i) ∩ R|` toma **dos valores** `{j_i, j_i+1}` (la
+ventana del ancla; `j_i = q_F − c_i`, `c_i := |N(i)∩J₀| + a_i + b_i`), y `h_i = [X_i = j_i+1]`.
+
+> **Lema (dos puntos, familia libre) — Probado (una línea).** Si `R` es uniforme entre los
+> `r`-subconjuntos de `Ω` con la única restricción `X_i ∈ {j, j+1}`, entonces
+> ```
+>        b_i  =  (1 − ρ_i)/(1 + ρ_i) ,      ρ_i := P(X_i = j+1)/P(X_i = j) = (d_i − j)(r − j) / ((j+1)(M − d_i − r + j + 1)) ,
+> ```
+> con `d_i = |N(i)∩Ω|`, `M = |Ω|` (cociente hipergeométrico exacto). En particular, en el
+> centro (`j ≈ r·d_i/M`) `ρ_i ≈ d_i/(M − d_i)` y **`b_i ≈ 1 − 2p_i`** (`p_i = d_i/M`): el
+> término coherente de la base centrada (`TD_cierre` §1.1). A distancia `z` desviaciones
+> estándar del centro, `b_i ≈ z/(2√(r p_i(1−p_i)))`.
+
+**Medido sobre la familia COMPATIBLE** (`lema_host_marginal.py`, criterios L1 prefijados:
+`b_pred` = promedio del cociente de dos puntos en el `j` observado de cada core):
+
+```
+ host                         anclas   corr(b_med, b_pred)   pendiente   |z| med / p90
+ gnp m=28  /  m=32             462/578    +0,82 / +0,86        1,04/1,08   0,58/1,66  ·  0,64/1,55
+ adv v5 m=28 s2 / s3           210/268    +0,77 / +0,72        1,10/1,06   0,96/2,07  ·  0,67/1,67
+ adv v5 m=32 s3                386        +0,82                1,08        0,84/1,97
+ adv v7frio m=28 (casi-reg.)   582        +0,85                1,21        0,50/1,34
+ grados s=0,28 m=28 / m=32     48/162     +0,77 / +0,84        0,98/1,09   0,62/1,56  ·  0,95/2,00
+ grados s=0,20 m=28            254        +0,80                1,02        0,73/1,86
+ densidad 0,6 m=32             586        +0,84                0,97        0,79/1,65
+ poder v5 m=28 (gemelos)        60        +0,94                1,04        1,83/2,21
+```
+
+★ **(L1-1) CUMPLE 10/10**: el sesgo marginal sobre la familia compatible ES el cociente de
+dos puntos de la hipergeométrica libre en el valor clavado, con pendiente `≈ 1` en todos los
+hosts — **el condicionamiento por el resto de la compatibilidad (las otras anclas, las
+ventanas de `R`, el conteo) no corre el cociente**. Y **(L1-2) muestra la palanca**: en los
+hosts que alinean, el valor clavado cae en la **cola** de la hipergeométrica del ancla
+(`|z|` mediana 0,84–0,96, p90 ≈ 2, contra 0,58–0,64 en gnp; el poder con gemelos, 1,83).
+Ésa es la heterogeneidad de grados en acción: un ancla de grado atípico tiene su ventana
+`{j, j+1}` lejos de su media `r·p_i`, y ahí `ρ_i` está lejos de 1.
+
+### 3.1 Consecuencia para la clase casi-regular — **Cuenta**
+
+`j_i − r p_i = (q_F − c_i) − r p_i`. En un host `(1+ε)`-casi-regular de densidad `q`:
+`p_i ∈ [q(1−ε), q(1+ε)]` y `q_F = (k+2)·q̄_F` con `q̄_F` la densidad del core (todos los
+grados iguales ± 1 ⟹ `q_F ≈ (k+1)q_F/(k+1)`…, en la práctica `q_F` está a `O(√k)` de `kq`
+para los cores compatibles típicos), y `c_i ~ Bin(w+2, ·)` con media `≈ (w+2)q`. Luego
+
+```
+   z_i  =  (j_i − r p_i)/√(r p_i(1−p_i))  =  O(ε√r) + O(√w/√r) + O(1)        (típico)
+   |b_i| ≤  c₁·ε + c₂·√(w/r)/√r + c₃/√r   ⟹   para w ≈ r:  |b_i| ≤ c₁ε + c/√r .
+```
+
+Con `ε ≤ 0,2` y `r = Θ(log m)`: `|b_i| ≤ ½` holgado, y `Π_i |b_i| ≤ 2^{−w}` — contra la vara
+`0,947^{r}`: `2^{−w} ≤ 0,947^r ⟺ w ≥ 0,078·r`, **cierto en toda la franja media**. Las celdas
+donde algún `z_i` es grande son las de `c_i` extremo, o sea `|N(i)∩J₀|` lejos de `wq`: un
+sesgo `(H)` del ancla contra `J₀` — masa `ν_w` polinomialmente chica por el layer-cake. ⟹
+**(L-marg) cierra en la clase casi-regular MÓDULO el paso «el condicionamiento no corre el
+cociente» (§3.2)**, que es lo que la tabla midió con pendiente 1.
+
+### 3.2 El paso que falta en (L-marg): «condicionar por la compatibilidad no corre el cociente» — **Reducción, con maquinaria del repo**
+
+Lo medido: sobre la familia compatible, `P(X_i = j+1 | resto)/P(X_i = j | resto) = ρ_i·(1+o(1))`.
+Estructuralmente es el **mismo enunciado que (n1)**: la familia compatible es la libre
+TILTEADA por la indicatriz de ventana de `R`, y en `vara_n1_tilt` el tilt de MW resultó
+**producto por clases**, con el tilt común cancelando entre numerador y denominador y dejando
+`1 + O(1/k)` — allí probado para el ENSEMBLE. Para el host, el análogo es el «tilt de
+`W̄(c)`» que `termino3_arquitectura` §2 dejó nombrado como (3a). Lo que la heterogeneidad de
+grados rompe es justamente la forma producto del tilt: `q_F` (y con él el valor clavado de
+CADA ancla) se acopla a qué vértices entraron en `R`. **En la clase casi-regular ese
+acoplamiento es `O(ε)`**, y es el lugar exacto donde (P2) entra en la prueba.
+Etiqueta: **Reducción probada del mecanismo + Medido 10/10; la escritura del tilt-producto
+para el host casi-regular es lo que falta** (género (3a)/MW, no idea nueva).
+
+## 4. (L-corr): la correlación entre anclas — **Medido + Abierto**
+
+`Λ_corr = 0,025–0,049` en TODOS los hosts sin gemelos (gnp incluido) y `0,078` en el twin
+en ventana de grados. A estas `#F` (8–200 por celda) ese nivel es piso de fluctuación
+(`corr` tiene ruido `~1/√#F`), así que lo medido es **consistente con `corr → 0`** fuera de
+los gemelos, pero no lo prueba. Lo que un twin hace es exacto: anclas gemelas tienen
+`X_i = X_{i'}` ⟹ `h_i = h_{i'}` ⟹ `(−1)^{h_i+h_{i'}} = 1`: correlación 1. Casi-gemelos al
+`1−2ε₀`: `X_i − X_{i'}` es el conteo de `R` en la diferencia simétrica, de tamaño `ε₀m`;
+`P(X_i = X_{i'}) ≈ P(Bin(r, ε₀)-diferencia = 0) = 1 − O(rε₀)` ⟹ correlación `1 − O(rε₀)`.
+⟹ **(L-corr) es (H1)/(H_2) por construcción**: correlación entre los bits de dos anclas
+⟺ codegrado alto ⟺ sesgo `(H_2)` del par. Su versión cuantitativa (correlación
+`≤ f(codegrado)` sobre la familia compatible) es el análogo de (L-marg) a segundo orden y
+pide la misma maquinaria (§3.2). **Abierto, con la forma dicha.**
+
+## 5. Estado del lema y lo que falta, nombrado
+
+```
+(L-host)        =  (L-marg) ∧ (L-corr) ∧ ensamblaje (layer-cake sobre celdas)   Reducción
+(L-marg)        mecanismo IDENTIFICADO y verificado 10/10 (cociente de dos puntos en el valor
+                clavado); en la clase casi-regular da |b_i| <= c1*eps + c/sqrt(r) => Π|b_i| <= 2^{-w}
+                << 0,947^r en la franja media. FALTA: el tilt-producto para el host casi-regular
+                (= (3a), genero MW/n1), donde (P2) entra explicitamente.
+(L-corr)        = (H1)/(H_2) por construccion; medido consistente con 0 fuera de gemelos.
+                FALTA: la version cuantitativa (misma maquinaria).
+ensamblaje      celdas con z_i grande = sesgo (H) del ancla contra J0 => masa polinomialmente
+                chica (layer-cake). Escritura.
+```
+
+★ **Lo que cambió respecto del 27/08**: el ítem de investigación de la vara («ventana ⊥
+carácter», término (3)) **dejó de ser monolítico y dejó de ser misterioso**. Sobre la
+familia compatible el objeto se factoriza en sesgos marginales por ancla, cada uno con
+fórmula cerrada (dos puntos hipergeométricos) verificada en diez hosts de tres familias
+distintas, más una correlación que es literalmente la estructura de gemelos. La
+casi-regularidad entra en un lugar preciso: acota la distancia del valor clavado a la media
+del ancla, o sea `ρ_i` cerca de 1. Y el único paso no escrito —que el condicionamiento por la
+compatibilidad preserva el cociente— es el mismo que el repo ya probó para el ensemble (n1)
+y ya tenía nombrado para el host ((3a)).
+
+⚠ Alcance de lo medido: `m = 28–32`, `k = 6`, `w = 2`; `#F` chicas (piso de correlación
+`~0,03`). Lo Probado es la fórmula de dos puntos en la familia libre y la cuenta de §3.1;
+lo Medido es que la compatible se comporta igual; lo Abierto es §3.2 y §4.

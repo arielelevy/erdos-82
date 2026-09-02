@@ -400,6 +400,24 @@ cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: l
   6–22 a `m = 28`; el `continue` de un rechazo se comía el checkpoint; la SA despega TARDE
   (últimos 30 % de pasos, `T ≲ 10⁻³`); 35 Julia en paralelo agotan la RAM (16 cores, 15 GB).
 
+## ★★★ 02/09: el LEMA DEL LADO HOST, partido y con mecanismo — `documentos/lema_host_casi_regular_2026-09-02.md`
+
+- Sobre la familia compatible, `par = Π_i b_i + corr` (`b_i` sesgo marginal del bit alto de
+  cada ancla). **Medido (L0, 10 hosts): toda la alineación de las palancas grados/densidad
+  es MARGINAL (60–100 % de `Λ`); la correlación queda en el piso (0,03–0,05) salvo en el
+  twin (correlación pura = boost).** ⟹ el lema es (L-marg) ∧ (L-corr).
+- ★ **(L-marg) tiene mecanismo con fórmula cerrada, verificado 10/10 (L1)**: `b_i =
+  (1−ρ_i)/(1+ρ_i)` con `ρ_i` el cociente hipergeométrico de dos puntos en el valor CLAVADO
+  `{j_i, j_i+1}` del ancla (corr 0,72–0,94, pendiente 0,97–1,21 sobre la compatible; en el
+  centro `b_i ≈ 1−2p_i`, el término coherente). La palanca de grados = el valor clavado cae
+  en la cola (`|z|` 0,96 vs 0,58 gnp). **En la clase casi-regular `|b_i| ≤ c₁ε + c/√r ≤ ½`
+  ⟹ `Π|b_i| ≤ 2^{−w} ≪ 0,947^r` en toda la franja media.** Falta UN paso: «condicionar por
+  la compatibilidad no corre el cociente» = el tilt-producto de (n1) llevado al host = (3a).
+  Ahí entra (P2) explícitamente.
+- **(L-corr)** = (H1)/(H_2) por construcción (gemelos ⟹ bits iguales ⟹ correlación 1);
+  medido consistente con 0 fuera de gemelos. Falta la versión cuantitativa, misma maquinaria.
+- ⟹ el «término (3)» dejó de ser monolítico: es marginal-hipergeométrico + correlación-gemelos.
+
 ## Gate 3: CERRADO (22/08) — `documentos/GATE3_cerrado_2026-08-22.md`
 
 2 bloqueantes + 7 graves + 8 menores. El paper compila 0/0 (33 pp) y el **PDF renderizado**

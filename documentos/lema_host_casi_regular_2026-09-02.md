@@ -218,7 +218,13 @@ y ya tenía nombrado para el host ((3a)).
 puntos en la familia libre y la cuenta de §3.1; lo Medido es que la compatible se comporta
 igual (agregado por celda); lo Abierto es §3.2 y §4.
 
-## 6. ⚠⚠ Evaluación de viabilidad (02/09, mediodía): el paso que falta es ESTRUCTURAL, no técnico
+## 6. ⚠⚠ Evaluación de viabilidad (02/09, mediodía) — ⛔ RETRACTADA a la tarde: ver `rareza_sesgos_H2_2026-09-02.md`
+
+> **RETRACTACIÓN (02/09 tarde).** Lo de abajo usa sólo el layer-cake y **olvida (H2)**, que es
+> hipótesis de T1/T2. Con (H2), En-K + W1 + C1-E-c dan rareza de sesgos de TODO orden con
+> exponente `1 − b₀ = 0,8 > c`, y Parseval da la uniformidad `k`-local de patrones en RMS.
+> El paso que falta es el switching agregado (técnico), no estructural. Se conserva como
+> registro del error (hipótesis olvidada al evaluar viabilidad).
 
 El switching de §3.3 (y cualquier variante que flipee un bit de ancla) necesita contar los
 vértices `y` con un **patrón prescripto sobre `k+1` coordenadas** del core: una estadística

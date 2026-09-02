@@ -418,13 +418,16 @@ cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: l
 - **(L-corr)** = (H1)/(H_2) por construcción (gemelos ⟹ bits iguales ⟹ correlación 1);
   medido consistente con 0 fuera de gemelos. Falta la versión cuantitativa, misma maquinaria.
 - ⟹ el «término (3)» dejó de ser monolítico: es marginal-hipergeométrico + correlación-gemelos.
-- ⚠⚠ **VIABILIDAD (02/09 mediodía, §6 de la nota): el paso que falta es ESTRUCTURAL.** El
-  switching necesita conteos de patrones sobre `k+1` coordenadas (estadística `k`-local) y
-  el layer-cake deja `≈ m^{c/2−4γ} ≈ m^{0,26}` subcaracteres de sesgo ½ por celda típica
-  (`t=1` está calibrado a `< 1`, `t=½` no). (H2) sólo mata pares. ⟹ **T2 queda condicional
-  a cuasi-aleatoriedad `k`-local del host**; probarla desde las hipótesis pide un lema de
-  Ramsey cuantitativo NUEVO (`C_cake(t) > c` para todo `t`). Sin eso, (RAM) se publica
-  condicional con la hipótesis nombrada. Decisión de Ariel pendiente.
+- ⛔ **La evaluación «estructural» del mediodía está RETRACTADA** (olvidé (H2)). ★★
+  **`documentos/rareza_sesgos_H2_2026-09-02.md`: (RB) rareza de sesgos de TODO orden `j ≤ k`
+  con exponente `1 − b₀ = 0,8 > c = 0,52`, PROBADO desde (H2) con piezas del repo (En-K +
+  W1 + C1-E-c; identidad 0 fallas, cota 19/19), y por Parseval la uniformidad `k`-local de
+  conteos de patrones en RMS `m^{−0,07}` para `S` típico (condición `c < 1 − b₀`).** Es la
+  entrada que el switching de (L-marg) necesita. ⟹ **la vara del lado host queda REDUCIDA a
+  un switching agregado con entradas probadas** (género n3/fibras); falta escribirlo:
+  (a) selección de patrones de `x ∈ R`, (b) TILT `O(1)`, (c) empalme layer-cake. Sin
+  obstrucción estructural identificada. ⚠ Lección: al evaluar viabilidad, listar TODAS las
+  hipótesis del teorema antes de declarar «no se puede».
 
 ## Gate 3: CERRADO (22/08) — `documentos/GATE3_cerrado_2026-08-22.md`
 

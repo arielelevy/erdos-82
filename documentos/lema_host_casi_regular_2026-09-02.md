@@ -218,6 +218,71 @@ y ya tenía nombrado para el host ((3a)).
 puntos en la familia libre y la cuenta de §3.1; lo Medido es que la compatible se comporta
 igual (agregado por celda); lo Abierto es §3.2 y §4.
 
+## 7. El switching agregado de (L-marg), con las entradas de (RB) — **Esquema, con el residuo aislado** (02/09 tarde)
+
+Fijada la celda y el ancla `i`, sean `A₁ = {R ∈ 𝔉 : h_i = 1}`, `A₀ = {R ∈ 𝔉 : h_i = 0}` (sobre
+TODA la familia compatible: el enunciado es agregado, §3.3). El movimiento `Φ: (R, x, u) ↦
+R − x + y` de §3.3 y su inverso dan el conteo doble
+
+```
+   Σ_{R∈A₁} N_fwd(R) = Σ_{R'∈A₀} N_bwd(R') ,
+   N_fwd(R) = Σ_{x∈R∩N(i)} Σ_{u∈R∖x bajo, x≁u} N_{S_x}(π*_{x,u}) ,     S_x := (F∖x)∪{a,b},  |S_x| = k+1,
+   N_bwd(R') = Σ_{y∈R'∖N(i)} Σ_{u∈R'∖y alto, y∼u} N_{S_y}(π**_{y,u}) ,
+```
+
+con `π*_{x,u}` el patrón de `x` sobre `S_x` con el bit `i` apagado y el bit `u` prendido (y la
+condición `y ∉ N(i)` ya está en el patrón porque `i ∈ S_x`), `N_S(π) = #{v : A_{v·}|_S = π}`.
+
+**Paso 1 (uniformidad de patrones, PROBADO para `S` típico — `rareza_sesgos_H2` §2).**
+`N_S(π) = N̄·(1 + Σ_{∅≠J⊆S} (−1)^{⟨π,J⟩} bias_J)`, `N̄ = m/2^{k+1}`, y para `S` típico la RMS
+sobre `π` es `≤ m^{−0,07}`. Sustituyendo en el conteo doble:
+
+```
+   |A₁|·E_{A₁}[(j+1)·ℓ_bajo·(1−p_x)]·N̄  ·(1 + ε_fwd)  =  |A₀|·E_{A₀}[(r−j)·ℓ_alto·p_y]·N̄  ·(1 + ε_bwd)
+```
+
+donde `ℓ_bajo` (bajos de `R∖x` no adyacentes a `x`) y `ℓ_alto` (altos de `R'∖y` adyacentes a
+`y`) son estadísticas del core, y los errores `ε` son los promedios ponderados de
+`Σ_{J⊆S} (−1)^{⟨π,J⟩} bias_J` sobre los `(R,x,u)`.
+
+**Paso 2 (el cociente).** Con `ℓ_bajo ≈ ℓ(1−p_int)`, `ℓ_alto ≈ (r−ℓ′)p_int` (los bajos/altos
+de `R` y la densidad interna) sale la fórmula de §3.3:
+`ρ̃_i = |A₁|/|A₀| = ρ_i^{libre}·TILT·(1+ε_bwd)/(1+ε_fwd)`, `TILT = (r−ℓ′)p_int/(ℓ(1−p_int))`.
+*(El factor `(d_i−j)/(M−d_i−r+j+1)` del libre aparece porque los `y` viven en `Ω∖N(i)` y los
+`x` en `N(i)`: los `N̄` de un lado y otro son `(M−d_i)/2^{k}` y `d_i/2^{k}` — es el mismo
+mecanismo de dos puntos, ahora con la ventana de `R` incorporada.)*
+
+**Paso 3 (el TILT es `O(1)` y `≈ 1` en casi-regular — Cuenta).** Por el conteo,
+`#bajos(F) = q_F + 1 − p_a − p_b ≈ kq`, así que `ℓ ≈ rq ± O(√r)` y `ℓ′ = ℓ − 1`;
+`p_int ≈ q ± O(ε)` en un host `(1+ε)`-casi-regular. ⟹ `TILT = (1 ± O(1/√r))·(1 + O(ε))`, y
+en la fórmula de dos puntos `|b_i| ≤ |1 − ρ̃_i|/(1+ρ̃_i) ≤ c₁ε + c₂/√r + |ε_fwd − ε_bwd|`. Con
+`ε ≤ 0,2`: `|b_i| ≤ ½` holgado, como en §3.1.
+
+**Paso 4 (el residuo, AISLADO): los errores `ε_fwd, ε_bwd` son promedios de la desviación de
+patrones sobre los `S_x` de cores COMPATIBLES, no sobre `S` uniforme.** Lo que (RB)+Parseval
+da es `E_{S uniforme}[Σ_{J⊆S} bias_J²] ≤ m^{−0,28}`. Lo que hace falta es lo mismo con `S = S_x`
+para `(R,x)` con `R` compatible — y la familia compatible podría, en principio, seleccionar
+cores que contienen sub-caracteres sesgados. Dos rutas, ambas del género MW:
+
+- **(4a) factor de selección.** `P(J ⊆ F | F compatible) ≤ Λ_j · P(J ⊆ F)` con `Λ_j = e^{O(j)}`
+  (no `C^{j²}`): entonces `E_{compat}[Σ_{J⊆S_x} bias_J²] ≤ Σ_j Λ_j·C(k+1,j)·avg_j bias² ≤
+  Σ_j (2e^{O(1)})^{j}·m^{−(1−b₀)}` que sigue siendo `m^{c′−(1−b₀)}` con `c′ = c + O(1)/ln 2`
+  — cierra si `c′ < 1 − b₀`, o sea si la constante del `e^{O(j)}` es chica (hay `0,28` de
+  margen en el exponente). Es un enunciado tipo lema de fibras (n3 §3) para la condición
+  «`J ⊆ F`» en vez de «`G[S₀] = H`»: MÁS débil que el de fibras (no fija aristas internas,
+  sólo pertenencia), así que debería salir del MISMO switching de n3 con `C^{j}` en vez de
+  `C^{j²}`.
+- **(4b) segundo momento directo.** Acotar `Σ_{(R,x,u)} (N_{S_x}(π*) − N̄)` por Cauchy–Schwarz
+  sobre `J`: `≤ N̄·√(Σ_J bias_J²·mult_J²)` con `mult_J = #{(R,x,u): J ⊆ S_x}`; cierra si las
+  multiplicidades están repartidas (`mult_J ≲ |A₁|r²·C(k,j)/C(m,j)·e^{O(j)}`), que es otra
+  vez (4a) en forma agregada.
+
+⟹ **(L-marg) queda REDUCIDO a (4a): un lema de fibras débil («la compatibilidad no
+selecciona `j`-conjuntos más que `e^{O(j)}`») + la escritura de los pasos 1–3.** En el
+ensemble (4a) es trivial (invariancia por relabeling); en el host es donde entra, por segunda
+vez y en el lugar preciso, la maquinaria de switching que el repo ya tiene para fibras.
+Etiqueta: **Esquema (pasos 1–3 con entradas Probadas; 4a Abierto, con forma y precedente).**
+
 ## 6. ⚠⚠ Evaluación de viabilidad (02/09, mediodía) — ⛔ RETRACTADA a la tarde: ver `rareza_sesgos_H2_2026-09-02.md`
 
 > **RETRACTACIÓN (02/09 tarde).** Lo de abajo usa sólo el layer-cake y **olvida (H2)**, que es

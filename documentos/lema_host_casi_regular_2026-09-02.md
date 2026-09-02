@@ -214,6 +214,48 @@ del ancla, o sea `ρ_i` cerca de 1. Y el único paso no escrito —que el condic
 compatibilidad preserva el cociente— es el mismo que el repo ya probó para el ensemble (n1)
 y ya tenía nombrado para el host ((3a)).
 
-⚠ Alcance de lo medido: `m = 28–32`, `k = 6`, `w = 2`; `#F` chicas (piso de correlación
-`~0,03`). Lo Probado es la fórmula de dos puntos en la familia libre y la cuenta de §3.1;
-lo Medido es que la compatible se comporta igual; lo Abierto es §3.2 y §4.
+⚠ Alcance de lo medido: `m = 28–48`, `k = 6`, `w = 2`. Lo Probado es la fórmula de dos
+puntos en la familia libre y la cuenta de §3.1; lo Medido es que la compatible se comporta
+igual (agregado por celda); lo Abierto es §3.2 y §4.
+
+## 6. ⚠⚠ Evaluación de viabilidad (02/09, mediodía): el paso que falta es ESTRUCTURAL, no técnico
+
+El switching de §3.3 (y cualquier variante que flipee un bit de ancla) necesita contar los
+vértices `y` con un **patrón prescripto sobre `k+1` coordenadas** del core: una estadística
+`k`-LOCAL del host. Lo que la rama de conteo de (RAM) tiene como hipótesis es el layer-cake
+(`teorema_RAM` §0.1): para cada orden `j ≤ 2r` y escala `t`, la fracción de `j`-conjuntos con
+sesgo `≥ t` es `≤ m^{−C_cake(t)}`, `C_cake(t) = c(1 − log₂(1/t)/2) + 4γ`, `c = 0,52`.
+
+**La cuenta.** Un core tiene `2^{k+2} ≈ m^{c}/2` subconjuntos. Para `t = 1` el exponente
+`c + 4γ` está diseñado exactamente para que una celda típica no contenga NINGÚN subcarácter
+degenerado: `m^{c}·m^{−c−4γ} = m^{−4γ} < 1`. Pero para `t = ½`, `C_cake = c/2 + 4γ ≈ 0,26`, y
+una celda típica contiene `≈ m^{c/2 − 4γ} ≈ m^{0,26}` subcaracteres con sesgo `≥ ½` (si los
+sesgados están repartidos). Eso deforma los conteos de patrones de la celda por factores
+`O(1)`: **la entrada del switching no está disponible bajo la hipótesis.** (H2) (`B_spec ≤
+m^{0,2}`) mata los PARES sesgados — fracción `≤ 16 m^{−1,8}` por Frobenius — pero no
+controla los órdenes `j ≈ 5–10`, que son los que pesan en un patrón de `k+1` bits.
+
+**Consecuencia.** Con la arquitectura actual, lo que se puede probar es:
+
+```
+T-ens                                   PROBADO (ensemble)
+(L-marg), (L-corr) bajo «familia compatible k-localmente cuasi-aleatoria»   PROBABLE (switching
+                                        agregado, genero MW; el mecanismo esta verificado 13/13)
+«las hipotesis de la rama de conteo ⟹ cuasi-aleatoriedad k-local»          NO SE VE COMO:
+                                        el layer-cake deja m^{0,26} subcaracteres de sesgo 1/2
+                                        por celda tipica; y agregar la hipotesis no sirve porque
+                                        su negacion es una estructura k-local, no un homogeneo:
+                                        no hay Ramsey que la convierta en hom grande.
+```
+
+⟹ **T2 queda condicional a una hipótesis de cuasi-aleatoriedad `k`-local del host**, más
+fuerte que la vara medida y más débil que el ensemble. Toda la evidencia dice que es
+verdadera (sin contraejemplo en clase en el test adversarial; margen 0,63 contra 0,94 en la
+clase casi-regular), pero no es teorema.
+
+**La única salida que veo, y no es chica**: probar que en un host casi-regular en clase, con
+(H1) y (H2), los sesgos de orden `j ≤ k` son mucho MÁS raros que lo que el layer-cake permite
+— subir `C_cake(t)` por encima de `c` para todo `t` (o sea: cada celda típica sin subcaracteres
+de sesgo constante). Es un lema de Ramsey cuantitativo NUEVO (estructura `j`-local ⟹ `hom`
+grande, con constantes que dependan sólo de `C`), no escritura. Si sale, la vara cierra con el
+switching de §3.3. Si no sale, (RAM) se publica condicional, con la hipótesis nombrada así.

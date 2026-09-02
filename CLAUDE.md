@@ -418,6 +418,13 @@ cinco veces bien ese mismo día y salteada en lo más grande. Detalle y citas: l
 - **(L-corr)** = (H1)/(H_2) por construcción (gemelos ⟹ bits iguales ⟹ correlación 1);
   medido consistente con 0 fuera de gemelos. Falta la versión cuantitativa, misma maquinaria.
 - ⟹ el «término (3)» dejó de ser monolítico: es marginal-hipergeométrico + correlación-gemelos.
+- ⚠⚠ **VIABILIDAD (02/09 mediodía, §6 de la nota): el paso que falta es ESTRUCTURAL.** El
+  switching necesita conteos de patrones sobre `k+1` coordenadas (estadística `k`-local) y
+  el layer-cake deja `≈ m^{c/2−4γ} ≈ m^{0,26}` subcaracteres de sesgo ½ por celda típica
+  (`t=1` está calibrado a `< 1`, `t=½` no). (H2) sólo mata pares. ⟹ **T2 queda condicional
+  a cuasi-aleatoriedad `k`-local del host**; probarla desde las hipótesis pide un lema de
+  Ramsey cuantitativo NUEVO (`C_cake(t) > c` para todo `t`). Sin eso, (RAM) se publica
+  condicional con la hipótesis nombrada. Decisión de Ariel pendiente.
 
 ## Gate 3: CERRADO (22/08) — `documentos/GATE3_cerrado_2026-08-22.md`
 

@@ -1,0 +1,8 @@
+             gnp m= 48 k=6 B_spec= 3.68 | E[e]=1.1403 (2^k B/m = 4.904) cv=0.19 E[e^2]/E[e]^2=1.03 max/med=  1.8 frac>=4med=0.000 | (T-1)OK (T-2)OK (T-3)OK
+      perfil0.15 m= 48 k=6 B_spec= 3.89 | E[e]=1.2011 (2^k B/m = 5.190) cv=0.51 E[e^2]/E[e]^2=1.26 max/med= 15.2 frac>=4med=0.003 | (T-1)OK (T-2)OK (T-3)OK
+         bloques m= 48 k=6 B_spec= 3.38 | E[e]=1.0743 (2^k B/m = 4.513) cv=0.19 E[e^2]/E[e]^2=1.03 max/med=  1.8 frac>=4med=0.000 | (T-1)OK (T-2)OK (T-3)OK
+       gnp p=0.6 m= 48 k=6 B_spec= 3.82 | E[e]=1.0875 (2^k B/m = 5.099) cv=0.18 E[e^2]/E[e]^2=1.03 max/med=  1.7 frac>=4med=0.000 | (T-1)OK (T-2)OK (T-3)OK
+             gnp m=256 k=8 B_spec= 3.86 | E[e]=0.9492 (2^k B/m = 3.862) cv=0.09 E[e^2]/E[e]^2=1.01 max/med=  1.4 frac>=4med=0.000 | (T-1)OK (T-2)OK (T-3)OK
+      perfil0.15 m=256 k=8 B_spec= 3.81 | E[e]=0.9429 (2^k B/m = 3.808) cv=0.11 E[e^2]/E[e]^2=1.01 max/med=  1.6 frac>=4med=0.000 | (T-1)OK (T-2)OK (T-3)OK
+         bloques m=256 k=8 B_spec= 3.89 | E[e]=0.9464 (2^k B/m = 3.890) cv=0.09 E[e^2]/E[e]^2=1.01 max/med=  1.4 frac>=4med=0.000 | (T-1)OK (T-2)OK (T-3)OK
+       gnp p=0.6 m=256 k=8 B_spec= 3.92 | E[e]=0.9361 (2^k B/m = 3.922) cv=0.09 E[e^2]/E[e]^2=1.01 max/med=  1.4 frac>=4med=0.000 | (T-1)OK (T-2)OK (T-3)OK

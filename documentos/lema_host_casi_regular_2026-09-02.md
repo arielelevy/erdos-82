@@ -337,6 +337,57 @@ regulares dentro de `U` son función de los patrones de las filas de `U` sobre `
 con su insumo natural nombrado. K1 aporta que `G[U]` sigue en clase (16/16), que es la
 hipótesis que (CONTEO-PRECISO) necesita del sub-host. Etiqueta: **Reducción + Medido**.
 
+## 9. (CONTEO-PRECISO): las dos rutas de prueba y dónde se rompen las dos (02/09, noche)
+
+**Ruta A — Fourier de patrones.** `W(F) = Σ_{E′⊆C(F,2)} Ŵ(E′)·Π_{e∈E′} x̃_e` (expansión ortogonal
+respecto del modelo producto con el perfil `q̂_uv`; `|Ŵ(E′)/Ŵ(∅)| ≤ 1,2^{e}`). El término
+`E′ = ∅` es el conteo del modelo producto; un patrón con `e` aristas y `j` vértices aporta
+`≲ (k/m)^j·hom_{x̃}(E′)`, y el **lema de conteo espectral** da, para `E′` ralo (bosque),
+`|hom|/m^j ≤ (B/m)^{e/2} = m^{−(1−b₀)e/2}`; con `C(C(k,2),e)` patrones la serie converge porque
+`k⁴·m^{−(1−b₀)/2} → 0`. ⚠ **Se rompe en los patrones DENSOS**: la cota `m·‖X‖^e` no decae ya
+para `K₄` (`m^{1−4+6·0,6} = m^{+0,6}`), y hay `2^{C(k,2)}` patrones; controlarlos pide normas
+más finas que la operador (Frobenius de potencias = estadísticas de filas de orden ≥ 4).
+
+**Ruta B — CLT local `k`-dimensional (MW sobre el host).** `W(F)` es una condición sobre el
+vector de `k` grados de `G[F]`; su densidad conjunta sobre `F` uniforme es un CLT local en
+dimensión `k` con covarianza = matriz de codegrados restringida a `F`. Para `F` TÍPICO
+(energía `e(F) ≈ E[e]`) la desviación de la covarianza es `o(1)` y la densidad es la del
+modelo producto por `e^{O(k³/m)}` ✓. ⚠ **Se rompe en los `F` ATÍPICOS**: Markov con (H2) sólo da
+fracción `≤ m^{−0,28}/t`, y `P(W) ≈ (c/√k)^k = m^{−Θ(log log m)}` es MENOR que eso a `m`
+grande, así que los atípicos podrían dominar el conteo si fueran ventana-regulares con
+probabilidad `O(1)`.
+
+**Las dos rutas convergen en la COLA de la energía sobre `k`-conjuntos**, que (H2) —
+segundo orden — no controla: hace falta `E_S[e(S)²]` o más, o sea correlaciones de filas de
+orden 4 (`Σ_i x̃_ui x̃_vi x̃_wi x̃_zi`), o una idea distinta.
+
+**Medido** (`codigo/k3_cola_energia.py`, criterios T-1..4 prefijados; `e(S)` centrada por pares
+con el estimador de HG12, 2000 `S` por celda):
+
+```
+ host            m    k   E[e]    2^k B/m   cv     E[e²]/E[e]²  max/med  frac ≥ 4·med
+ gnp            48    6   1,14    4,90      0,19   1,03         1,8      0,000
+ perfil η=0,15  48    6   1,20    5,19      0,51   1,26        15,2      0,003
+ bloques        48    6   1,07    4,51      0,19   1,03         1,8      0,000
+ gnp p=0,6      48    6   1,09    5,10      0,18   1,03         1,7      0,000
+ gnp           256    8   0,949   3,86      0,09   1,01         1,4      0,000
+ perfil η=0,15 256    8   0,943   3,81      0,11   1,01         1,6      0,000
+ bloques       256    8   0,946   3,89      0,09   1,01         1,4      0,000
+ gnp p=0,6     256    8   0,936   3,92      0,09   1,01         1,4      0,000
+```
+
+⟹ en la clase **no hay cola**: `e(S)` está concentrada en su piso diagonal (`E[e] ≈ 2^k/m`,
+la cota `2^k·B/m` es 4× floja), `cv ≈ 0,1` a `m = 256`, ningún `S` de 16.000 sobre `4·media`.
+**T-1..T-4 pasan 8/8.** La obstrucción de las dos rutas no se manifiesta en ningún host de la
+clase; lo que falta es PROBAR la concentración de `e(S)` desde las hipótesis, y (H2) no alcanza
+para eso. Es el enunciado abierto en su forma más chica:
+
+> **(COLA-e)** En un host de la clase (P1–P4 + (H2)), `P_S(e(S) ≥ t·E[e]) ≤ e^{−Ω(t)}` (o
+> cualquier decaimiento que bata a `P(W)^{−1} = e^{Θ(k log k)}` en `t ≈ polylog`).
+
+Con (COLA-e), la Ruta B cierra (CONTEO-PRECISO) con maquinaria MW estándar; sin ella, ambas
+rutas quedan en Esquema. Etiqueta: **Reducción (a COLA-e) + Medido (8/8 sin cola)**.
+
 ## 6. ⚠⚠ Evaluación de viabilidad (02/09, mediodía) — ⛔ RETRACTADA a la tarde: ver `rareza_sesgos_H2_2026-09-02.md`
 
 > **RETRACTACIÓN (02/09 tarde).** Lo de abajo usa sólo el layer-cake y **olvida (H2)**, que es

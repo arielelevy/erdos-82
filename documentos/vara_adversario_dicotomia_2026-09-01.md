@@ -322,8 +322,9 @@ Cerrados después (02/09, 04:30): **`m = 40` a 30/arista**: adv 0,636 / 0,623 / 
 (gain −0,00 / −0,02 / −0,01), poder 0,632 (−0,01, `hom = 9`) ⟹ sin poder, no se lee.
 **`m = 36` frío** (`T₀ = 0,002`, `T₁ = 5·10⁻⁵`, `v6frio`): poder 0,704 (+0,055, `hom = 9`,
 `Σ#F` OOS = 347: despegó por poda de cores, tarde), adv 0,613 / 0,646 (−0,04 / +0,00) ⟹ el
-frío recupera algo de poder pero no el que hay a `m ≤ 32`. `m = 48` a 30/arista: a 15000
-de 33840 pasos todo en gnp-nivel (adv 0,631 / 0,617, poder 0,623), sin poder.
+frío recupera algo de poder pero no el que hay a `m ≤ 32`. **`m = 48` a 30/arista (cerrado 02/09 11:00)**: adv 0,619 / 0,612 (gain −0,01 / −0,01),
+poder 0,624 (−0,00, `hom = 8`) ⟹ sin poder, no se lee. Serie completa de `m ≥ 36`: el poder
+no despega en ninguno.
 
 ### 4.5ter v7: HOST CASI-REGULAR (la (P2) del host preprocesado) — `m = 28` cerrado
 

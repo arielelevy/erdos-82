@@ -1,0 +1,61 @@
+# modo=adv m=64 k=6 seed=1 pasos=30000 facB=1.5 umbral=6.233316637283999 Bg=3.867334871804958 hg=8
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=7
+1000 panel_pesados=0/20 e_panel=5.450 frac_oos=0.00000 E[e]=0.9194 emax=1.66 Markov=0.14749 | B=3.85 hom=8 acuerdo=0.484 acept=545 rech=272 | 1 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=10
+2000 panel_pesados=0/20 e_panel=6.350 frac_oos=0.00000 E[e]=0.9553 emax=2.09 Markov=0.15325 | B=4.51 hom=8 acuerdo=0.419 acept=1063 rech=503 | 2 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=9
+3000 panel_pesados=0/20 e_panel=7.200 frac_oos=0.00000 E[e]=0.9620 emax=1.72 Markov=0.15433 | B=4.45 hom=7 acuerdo=0.452 acept=1481 rech=774 | 2 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=7
+4000 panel_pesados=0/20 e_panel=7.600 frac_oos=0.00000 E[e]=0.9735 emax=1.97 Markov=0.15618 | B=4.75 hom=8 acuerdo=0.484 acept=1893 rech=1032 | 3 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=8
+5000 panel_pesados=0/20 e_panel=8.200 frac_oos=0.00000 E[e]=1.0072 emax=2.00 Markov=0.16158 | B=5.51 hom=9 acuerdo=0.419 acept=2254 rech=1319 | 3 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=7
+6000 panel_pesados=2/20 e_panel=8.900 frac_oos=0.00000 E[e]=1.0212 emax=1.97 Markov=0.16383 | B=5.67 hom=9 acuerdo=0.419 acept=2611 rech=1636 | 4 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=8
+7000 panel_pesados=3/20 e_panel=9.550 frac_oos=0.00000 E[e]=1.0421 emax=2.06 Markov=0.16718 | B=5.78 hom=9 acuerdo=0.484 acept=2877 rech=2006 | 4 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=10
+8000 panel_pesados=3/20 e_panel=9.750 frac_oos=0.00000 E[e]=1.0527 emax=2.28 Markov=0.16888 | B=5.73 hom=8 acuerdo=0.484 acept=3147 rech=2384 | 5 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=9
+9000 panel_pesados=5/20 e_panel=10.150 frac_oos=0.00000 E[e]=1.0438 emax=2.09 Markov=0.16745 | B=5.70 hom=9 acuerdo=0.548 acept=3383 rech=2820 | 5 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=9
+10000 panel_pesados=7/20 e_panel=10.650 frac_oos=0.00000 E[e]=1.0578 emax=2.25 Markov=0.16970 | B=5.78 hom=9 acuerdo=0.613 acept=3648 rech=3198 | 5 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=9
+11000 panel_pesados=8/20 e_panel=10.900 frac_oos=0.00000 E[e]=1.0580 emax=2.38 Markov=0.16973 | B=5.79 hom=9 acuerdo=0.516 acept=3864 rech=3584 | 6 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=9
+12000 panel_pesados=7/20 e_panel=11.250 frac_oos=0.00000 E[e]=1.0668 emax=2.25 Markov=0.17115 | B=5.79 hom=8 acuerdo=0.516 acept=4112 rech=3896 | 6 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=8
+13000 panel_pesados=11/20 e_panel=11.600 frac_oos=0.00000 E[e]=1.0869 emax=2.12 Markov=0.17437 | B=5.79 hom=8 acuerdo=0.645 acept=4310 rech=4333 | 6 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=9
+14000 panel_pesados=12/20 e_panel=11.650 frac_oos=0.00000 E[e]=1.0817 emax=2.31 Markov=0.17353 | B=5.77 hom=9 acuerdo=0.677 acept=4499 rech=4748 | 7 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=9
+15000 panel_pesados=12/20 e_panel=11.800 frac_oos=0.00000 E[e]=1.0982 emax=2.66 Markov=0.17618 | B=5.73 hom=9 acuerdo=0.677 acept=4665 rech=5210 | 7 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=9
+16000 panel_pesados=12/20 e_panel=12.100 frac_oos=0.00000 E[e]=1.1312 emax=2.38 Markov=0.18147 | B=5.75 hom=9 acuerdo=0.613 acept=4846 rech=5631 | 8 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=10
+17000 panel_pesados=13/20 e_panel=12.200 frac_oos=0.00000 E[e]=1.1060 emax=2.62 Markov=0.17743 | B=5.78 hom=8 acuerdo=0.548 acept=5020 rech=6065 | 8 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=10
+18000 panel_pesados=15/20 e_panel=12.300 frac_oos=0.00000 E[e]=1.1453 emax=2.59 Markov=0.18374 | B=5.79 hom=9 acuerdo=0.548 acept=5203 rech=6508 | 8 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=9
+19000 panel_pesados=14/20 e_panel=12.350 frac_oos=0.00000 E[e]=1.1439 emax=2.44 Markov=0.18352 | B=5.76 hom=9 acuerdo=0.516 acept=5367 rech=6981 | 9 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=9
+20000 panel_pesados=16/20 e_panel=12.600 frac_oos=0.00000 E[e]=1.1335 emax=2.50 Markov=0.18184 | B=5.80 hom=9 acuerdo=0.581 acept=5514 rech=7479 | 9 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=10
+21000 panel_pesados=17/20 e_panel=12.700 frac_oos=0.00000 E[e]=1.1432 emax=2.44 Markov=0.18340 | B=5.80 hom=9 acuerdo=0.581 acept=5637 rech=8035 | 10 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=10
+22000 panel_pesados=16/20 e_panel=12.750 frac_oos=0.00000 E[e]=1.1524 emax=2.47 Markov=0.18489 | B=5.78 hom=9 acuerdo=0.581 acept=5759 rech=8544 | 10 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=10
+23000 panel_pesados=15/20 e_panel=12.750 frac_oos=0.00000 E[e]=1.1431 emax=2.47 Markov=0.18338 | B=5.79 hom=9 acuerdo=0.581 acept=5886 rech=9068 | 10 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=10
+24000 panel_pesados=15/20 e_panel=12.800 frac_oos=0.00000 E[e]=1.1403 emax=2.62 Markov=0.18293 | B=5.77 hom=8 acuerdo=0.581 acept=6010 rech=9608 | 11 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=10
+25000 panel_pesados=17/20 e_panel=12.850 frac_oos=0.00000 E[e]=1.1626 emax=2.66 Markov=0.18652 | B=5.77 hom=9 acuerdo=0.581 acept=6141 rech=10109 | 11 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=10
+26000 panel_pesados=16/20 e_panel=12.850 frac_oos=0.00000 E[e]=1.1552 emax=2.94 Markov=0.18532 | B=5.78 hom=9 acuerdo=0.581 acept=6252 rech=10669 | 11 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=10
+27000 panel_pesados=17/20 e_panel=12.950 frac_oos=0.00000 E[e]=1.1758 emax=2.81 Markov=0.18863 | B=5.79 hom=9 acuerdo=0.581 acept=6413 rech=11179 | 12 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=10
+28000 panel_pesados=17/20 e_panel=13.050 frac_oos=0.00000 E[e]=1.1724 emax=2.69 Markov=0.18808 | B=5.79 hom=9 acuerdo=0.548 acept=6566 rech=11633 | 12 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=9
+29000 panel_pesados=17/20 e_panel=13.150 frac_oos=0.00000 E[e]=1.1604 emax=2.44 Markov=0.18616 | B=5.79 hom=9 acuerdo=0.484 acept=6726 rech=12120 | 12 s
+   [s0=12] frac_oos(clase>=s0)=0.00000 clase_max_oos=9
+30000 panel_pesados=15/20 e_panel=13.250 frac_oos=0.00000 E[e]=1.1542 emax=2.78 Markov=0.18516 | B=5.71 hom=9 acuerdo=0.548 acept=6847 rech=12670 | 13 s

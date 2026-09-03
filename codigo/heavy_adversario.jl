@@ -199,6 +199,34 @@ function main()
         bspec_est(a) > facB * Bg && return false
         true
     end
+    # objetivo PANEL FIJO (legitimo aca: la pregunta es si ALGUN host en clase tiene pesados): maximizar la
+    # energia de P k-conjuntos fijos, saturada en 2*umbral. Gradiente real, sin ruido de remuestreo.
+    P = geti(args, "--panel", 20)
+    rpan = Rng(UInt64(777) + UInt64(seed))
+    panel = [rsample(rpan, m, k) for _ in 1:P]
+    s0 = geti(args, "--s0", 0)
+    function objpanel(a)
+        t = 0.0
+        if s0 > 0
+            for S in panel; t += min(clase_mayor(a, S, m, buf), 2 * s0); end
+        else
+            for S in panel; t += min(energia(a, S, m, buf), 2 * umbral); end
+        end
+        t / P
+    end
+    function frac_clase(a, nS, r::Rng)
+        c = 0; mx = 0
+        for _ in 1:nS
+            cm = clase_mayor(a, rsample(r, m, k), m, buf); mx = max(mx, cm); cm >= s0 && (c += 1)
+        end
+        (c / nS, mx)
+    end
+    if s0 > 0
+        g = gnp(m, 501); reparar_grados!(g, lo, hi, Rng(UInt64(1)))
+        fg, mg = frac_clase(g, 3000, Rng(UInt64(4242)))
+        @printf("surrogate s0=%d: gnp frac(clase>=s0)=%.5f clase max=%d
+", s0, fg, mg)
+    end
     obj(M) = M.frac + 0.1 * M.Ee / umbral
     log = open(out * ".log", "w")
     println(log, "# modo=$modo m=$m k=$k seed=$seed pasos=$pasos facB=$facB umbral=$umbral Bg=$Bg hg=$hg")
@@ -218,20 +246,23 @@ function main()
         end
         if !cumple(a2); rech += 1
         else
-            rp = Rng(UInt64(paso) * 0x77 + 5)          # numeros aleatorios comunes
-            Mc = medir(adj, m, k, umbral, 300, Rng(rp.s), buf)
-            M2 = medir(a2, m, k, umbral, 300, Rng(rp.s), buf)
-            d = obj(M2) - obj(Mc)
+            d = objpanel(a2) - objpanel(adj)
             if d >= 0 || runif(r) < exp(d / T); adj = a2; acept += 1; end
         end
         if paso % 1000 == 0 || paso == pasos
             Mo = medir(adj, m, k, umbral, 3000, Rng(UInt64(4242)), buf)
+            npan = s0 > 0 ? count(S -> clase_mayor(adj, S, m, buf) >= s0, panel) : count(S -> energia(adj, S, m, buf) >= umbral, panel); epan = objpanel(adj)
+            if s0 > 0
+                fc, mxc = frac_clase(adj, 3000, Rng(UInt64(4242)))
+                @printf(log, "   [s0=%d] frac_oos(clase>=s0)=%.5f clase_max_oos=%d
+", s0, fc, mxc)
+            end
             B = bspec_est(adj); h = hom(adj); ma = max_acuerdo(adj)
             # (HV-5) confinamiento: clase mayor sobre los S pesados de la muestra
-            @printf(log, "%d frac_oos=%.5f E[e]=%.4f emax=%.2f Markov=%.5f | B=%.2f hom=%d acuerdo=%.3f acept=%d rech=%d | %.0f s\n",
-                    paso, Mo.frac, Mo.Ee, Mo.emax, Mo.Ee / umbral, B, h, ma, acept, rech, time() - t0)
+            @printf(log, "%d panel_pesados=%d/%d e_panel=%.3f frac_oos=%.5f E[e]=%.4f emax=%.2f Markov=%.5f | B=%.2f hom=%d acuerdo=%.3f acept=%d rech=%d | %.0f s\n",
+                    paso, npan, P, epan, Mo.frac, Mo.Ee, Mo.emax, Mo.Ee / umbral, B, h, ma, acept, rech, time() - t0)
             flush(log)
-            @printf("[%s] %d frac_oos=%.5f E[e]=%.4f emax=%.2f | B=%.2f hom=%d acuerdo=%.3f\n", out, paso, Mo.frac, Mo.Ee, Mo.emax, B, h, ma)
+            @printf("[%s] %d panel=%d/%d e_panel=%.3f frac_oos=%.5f E[e]=%.4f emax=%.2f | B=%.2f hom=%d acuerdo=%.3f\n", out, paso, npan, P, epan, Mo.frac, Mo.Ee, Mo.emax, B, h, ma)
             flush(stdout)
             escribir_host(out * "_final.txt", adj)
         end

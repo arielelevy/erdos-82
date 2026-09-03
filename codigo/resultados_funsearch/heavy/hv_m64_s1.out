@@ -1,0 +1,21 @@
+gnp m=64 k=6: B=3.87 hom_med=8 frac_pesados=0.00000 E[e]=0.9371 umbral e>=6.23 Markov=0.15033  m^-0.72=0.05007
+[hv_m64_s1] 1000 frac_oos=0.00000 E[e]=0.9168 emax=1.56 | B=3.78 hom=7 acuerdo=0.452
+[hv_m64_s1] 2000 frac_oos=0.00000 E[e]=0.9260 emax=1.66 | B=3.98 hom=8 acuerdo=0.387
+[hv_m64_s1] 3000 frac_oos=0.00000 E[e]=0.9179 emax=1.62 | B=3.59 hom=7 acuerdo=0.452
+[hv_m64_s1] 4000 frac_oos=0.00000 E[e]=0.9545 emax=1.84 | B=4.10 hom=8 acuerdo=0.419
+[hv_m64_s1] 5000 frac_oos=0.00000 E[e]=0.9206 emax=1.78 | B=3.85 hom=8 acuerdo=0.419
+[hv_m64_s1] 6000 frac_oos=0.00000 E[e]=0.9329 emax=1.69 | B=3.75 hom=8 acuerdo=0.387
+[hv_m64_s1] 7000 frac_oos=0.00000 E[e]=0.9150 emax=1.75 | B=3.89 hom=8 acuerdo=0.387
+[hv_m64_s1] 8000 frac_oos=0.00000 E[e]=0.9206 emax=1.69 | B=3.72 hom=8 acuerdo=0.387
+[hv_m64_s1] 9000 frac_oos=0.00000 E[e]=0.9248 emax=1.66 | B=3.64 hom=7 acuerdo=0.387
+[hv_m64_s1] 10000 frac_oos=0.00000 E[e]=0.9081 emax=1.56 | B=3.68 hom=7 acuerdo=0.419
+[hv_m64_s1] 11000 frac_oos=0.00000 E[e]=0.9529 emax=1.72 | B=4.14 hom=8 acuerdo=0.452
+[hv_m64_s1] 12000 frac_oos=0.00000 E[e]=0.9187 emax=1.53 | B=3.52 hom=8 acuerdo=0.387
+[hv_m64_s1] 13000 frac_oos=0.00000 E[e]=0.9010 emax=1.62 | B=3.32 hom=7 acuerdo=0.387
+[hv_m64_s1] 14000 frac_oos=0.00000 E[e]=0.9355 emax=1.75 | B=4.17 hom=8 acuerdo=0.484
+[hv_m64_s1] 15000 frac_oos=0.00000 E[e]=0.9337 emax=1.69 | B=3.89 hom=8 acuerdo=0.452
+[hv_m64_s1] 16000 frac_oos=0.00000 E[e]=0.9294 emax=1.81 | B=4.08 hom=8 acuerdo=0.484
+[hv_m64_s1] 17000 frac_oos=0.00000 E[e]=0.9219 emax=1.78 | B=4.15 hom=8 acuerdo=0.419
+[hv_m64_s1] 18000 frac_oos=0.00000 E[e]=0.9376 emax=1.81 | B=3.69 hom=8 acuerdo=0.387
+[hv_m64_s1] 19000 frac_oos=0.00000 E[e]=0.9256 emax=1.62 | B=3.89 hom=8 acuerdo=0.419
+[hv_m64_s1] 20000 frac_oos=0.00000 E[e]=0.9131 emax=1.66 | B=3.49 hom=8 acuerdo=0.387

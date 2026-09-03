@@ -1,0 +1,21 @@
+# modo=adv m=64 k=6 seed=1 pasos=20000 facB=1.5 umbral=6.233316637283999 Bg=3.867334871804958 hg=8
+1000 frac_oos=0.00000 E[e]=0.9168 emax=1.56 Markov=0.14707 | B=3.78 hom=7 acuerdo=0.452 acept=752 rech=248 | 2 s
+2000 frac_oos=0.00000 E[e]=0.9260 emax=1.66 Markov=0.14856 | B=3.98 hom=8 acuerdo=0.387 acept=1483 rech=517 | 4 s
+3000 frac_oos=0.00000 E[e]=0.9179 emax=1.62 Markov=0.14726 | B=3.59 hom=7 acuerdo=0.452 acept=2191 rech=808 | 5 s
+4000 frac_oos=0.00000 E[e]=0.9545 emax=1.84 Markov=0.15314 | B=4.10 hom=8 acuerdo=0.419 acept=2915 rech=1083 | 6 s
+5000 frac_oos=0.00000 E[e]=0.9206 emax=1.78 Markov=0.14769 | B=3.85 hom=8 acuerdo=0.419 acept=3621 rech=1377 | 8 s
+6000 frac_oos=0.00000 E[e]=0.9329 emax=1.69 Markov=0.14966 | B=3.75 hom=8 acuerdo=0.387 acept=4360 rech=1637 | 9 s
+7000 frac_oos=0.00000 E[e]=0.9150 emax=1.75 Markov=0.14679 | B=3.89 hom=8 acuerdo=0.387 acept=5074 rech=1919 | 11 s
+8000 frac_oos=0.00000 E[e]=0.9206 emax=1.69 Markov=0.14768 | B=3.72 hom=8 acuerdo=0.387 acept=5799 rech=2192 | 12 s
+9000 frac_oos=0.00000 E[e]=0.9248 emax=1.66 Markov=0.14836 | B=3.64 hom=7 acuerdo=0.387 acept=6556 rech=2432 | 14 s
+10000 frac_oos=0.00000 E[e]=0.9081 emax=1.56 Markov=0.14568 | B=3.68 hom=7 acuerdo=0.419 acept=7289 rech=2697 | 15 s
+11000 frac_oos=0.00000 E[e]=0.9529 emax=1.72 Markov=0.15288 | B=4.14 hom=8 acuerdo=0.452 acept=8042 rech=2940 | 17 s
+12000 frac_oos=0.00000 E[e]=0.9187 emax=1.53 Markov=0.14739 | B=3.52 hom=8 acuerdo=0.387 acept=8778 rech=3197 | 18 s
+13000 frac_oos=0.00000 E[e]=0.9010 emax=1.62 Markov=0.14455 | B=3.32 hom=7 acuerdo=0.387 acept=9487 rech=3483 | 19 s
+14000 frac_oos=0.00000 E[e]=0.9355 emax=1.75 Markov=0.15009 | B=4.17 hom=8 acuerdo=0.484 acept=10204 rech=3761 | 21 s
+15000 frac_oos=0.00000 E[e]=0.9337 emax=1.69 Markov=0.14978 | B=3.89 hom=8 acuerdo=0.452 acept=10983 rech=3977 | 22 s
+16000 frac_oos=0.00000 E[e]=0.9294 emax=1.81 Markov=0.14910 | B=4.08 hom=8 acuerdo=0.484 acept=11712 rech=4238 | 24 s
+17000 frac_oos=0.00000 E[e]=0.9219 emax=1.78 Markov=0.14791 | B=4.15 hom=8 acuerdo=0.419 acept=12450 rech=4490 | 25 s
+18000 frac_oos=0.00000 E[e]=0.9376 emax=1.81 Markov=0.15041 | B=3.69 hom=8 acuerdo=0.387 acept=13171 rech=4758 | 26 s
+19000 frac_oos=0.00000 E[e]=0.9256 emax=1.62 Markov=0.14850 | B=3.89 hom=8 acuerdo=0.419 acept=13918 rech=4989 | 28 s
+20000 frac_oos=0.00000 E[e]=0.9131 emax=1.66 Markov=0.14649 | B=3.49 hom=8 acuerdo=0.387 acept=14650 rech=5246 | 29 s

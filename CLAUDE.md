@@ -69,6 +69,12 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   (d) el residuo se localiza en (HEAVY): `k`-conjuntos con `e ≥ m^{0,44}` (deficiencia de rango
   `F₂`: `≤ m^{0,08}` clases de patrón), fracción uniforme `≤ m^{−0,72}`, falta no-selección por
   `m^{0,69}` o excluirlos por la clase (Ramsey local) — mismo objeto que (RANK-R).
+  **Teoría (§8)**: (HEAVY) es de ORDEN ALTO (entropía `≤ 0,08 log m`), no probable desde
+  hipótesis de orden 2; suficientes: (H4) o (H∞) `k`-wise small bias — hipótesis, no lemas.
+  **Adversario (§9, `heavy_adversario.jl`, `m = 64`)**: en clase, saturando (H2) y `hom` en el
+  cap, la fracción OOS de `k`-conjuntos pesados es **0** (3 seeds × 2 definiciones, 23.000
+  muestras) contra 28–62 % del poder sin (H1)/(H2): **la clase excluye la pesadez genérica** en
+  el único `m` medible (⚠ instrumento `UInt64`: sólo `m ≤ 64`; el régimen asintótico no se prueba).
 - **PAPER A: LISTO, gateado dos veces, esperando decisión de envío.**
   `paper/retencion/main.tex` (11 pp, compila limpio) + `RESUMEN_envio_2026-08-21.md`.
   Es la **reducción bifase por spread**: paso `(ρ,θ)` uniforme con `p>1` + endgame `γ>0`

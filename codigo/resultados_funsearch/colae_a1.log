@@ -1,0 +1,89 @@
+== (A1-0) identidades
+   (T1) m=12 k=4: Var directa 1.3856341190e-01  formula 1.3856341190e-01  |dif| 2.5e-14  OK
+        forma cruda: parte disjunta -5.3064e-01 (<=0 ? OK) + parte intersectante +6.6921e-01 = 1.3856341190e-01
+   (T3) m=20 j=2: D_j identidad +3.773684e-04  directo +3.773684e-04  |dif| 1.6e-18   [A_j=5.8526e-02 1/m=5.0000e-02 Q_j=1.001e-02 3A^2=1.028e-02]
+   (T3) m=20 j=3: D_j identidad -6.105263e-05  directo -6.105263e-05  |dif| 4.3e-19   [A_j=5.0965e-02 1/m=5.0000e-02 Q_j=7.459e-03 3A^2=7.792e-03]
+   (T3) m=20 j=4: D_j identidad +4.787926e-04  directo +4.787926e-04  |dif| 1.5e-18   [A_j=5.0493e-02 1/m=5.0000e-02 Q_j=7.867e-03 3A^2=7.649e-03]
+   (T3) m=20 j=5: D_j identidad -2.643963e-04  directo -2.643963e-04  |dif| 1.6e-19   [A_j=5.1295e-02 1/m=5.0000e-02 Q_j=7.348e-03 3A^2=7.894e-03]
+   (T3) m=20 j=6: D_j identidad +1.638700e-04  directo +1.638700e-04  |dif| 6.8e-19   [A_j=5.0683e-02 1/m=5.0000e-02 Q_j=7.605e-03 3A^2=7.706e-03]
+   (T3) max|dif| = 1.6e-18  OK
+
+== (3) celdas de la consigna: gnp / perfil eta=0,15 / bloques; k=6 (m<=96), k=8 (m=256)
+           gnp m=  48 k=6 sigma | B= 4.09 bmax=0.500 | E[e] med 1.2194 ex 1.2229 cv=0.194 Var/E^2=0.0375 (2^(1-k)=0.0312) | cotas: T2(CS)=   1.993 T3(4filas)=   3.285 T4(Linf)=  26.259 [eeeee] | OKOKOK  (8s)
+                 j:            2           3           4           5           6
+                 A_j*m:     1.0934      1.0142      1.0008      1.0001      0.9997
+                 V_j*m^2:    2.3413      2.1130      1.9656      1.9637      1.9566   (gauss: 2)
+                 D_j*m^2:   +0.0337     +0.1003     +0.0043     +0.0049     -0.0005
+                 M_j*m:      12.000      18.750      18.750      24.083      24.083
+           gnp m=  48 k=6 xtilde | B= 3.68 bmax=0.484 | E[e] med 1.1333 ex 1.1371 cv=0.186 Var/E^2=0.0345 (2^(1-k)=0.0312) | cotas: T2(CS)=   1.945 T3(4filas)=     nan T4(Linf)=  25.553 [eeeee] | OKOKOK  (10s)
+                 j:            2           3           4           5           6
+                 A_j*m:     1.0533      0.9511      0.9073      0.8830      0.8545
+                 V_j*m^2:    2.0707      1.8192      1.5991      1.5206      1.4239   (gauss: 2)
+                 M_j*m:      11.257      16.955      17.017      21.793      21.373
+    perfil0.15 m=  48 k=6 sigma | B= 4.48 bmax=0.542 | E[e] med 1.2217 ex 1.2230 cv=0.198 Var/E^2=0.0392 (2^(1-k)=0.0312) | cotas: T2(CS)=   1.953 T3(4filas)=   3.173 T4(Linf)=  32.797 [eeeee] | OKOKOK  (7s)
+                 j:            2           3           4           5           6
+                 A_j*m:     1.1377      0.9830      0.9992      0.9987      1.0000
+                 V_j*m^2:    2.4307      1.9180      1.9902      1.9543      1.9599   (gauss: 2)
+                 D_j*m^2:   -0.0366     +0.0251     +0.0352     +0.0011     +0.0016
+                 M_j*m:      14.083      14.083      27.000      21.333      30.083
+    perfil0.15 m=  48 k=6 xtilde | B= 3.89 bmax=0.486 | E[e] med 1.1849 ex 1.1943 cv=0.627 Var/E^2=0.3925 (2^(1-k)=0.0312) | cotas: T2(CS)=   4.243 T3(4filas)=     nan T4(Linf)=2939.177 [eeeee] | OKOKOK  (8s)
+                 j:            2           3           4           5           6
+                 A_j*m:     1.0207      1.0097      1.0026      0.9745      0.9347
+                 V_j*m^2:    2.0589      3.3052      6.1856     10.2382     13.6789   (gauss: 2)
+                 M_j*m:      11.333     103.357     521.251    1228.531    2632.642
+       bloques m=  48 k=6 sigma | B= 3.94 bmax=0.542 | E[e] med 1.2022 ex 1.2041 cv=0.190 Var/E^2=0.0362 (2^(1-k)=0.0312) | cotas: T2(CS)=   1.995 T3(4filas)=   3.357 T4(Linf)=  29.897 [eeeee] | OKOKOK  (9s)
+                 j:            2           3           4           5           6
+                 A_j*m:     1.0644      0.9875      1.0058      0.9990      1.0001
+                 V_j*m^2:    2.4526      1.8543      1.9858      1.9522      1.9550   (gauss: 2)
+                 D_j*m^2:   +0.2515     -0.0559     +0.0051     -0.0025     -0.0039
+                 M_j*m:      14.083      14.083      18.750      24.083      27.000
+       bloques m=  48 k=6 xtilde | B= 3.38 bmax=0.531 | E[e] med 1.0775 ex 1.0811 cv=0.191 Var/E^2=0.0364 (2^(1-k)=0.0312) | cotas: T2(CS)=   1.995 T3(4filas)=     nan T4(Linf)=  43.375 [eeeee] | OKOKOK  (11s)
+                 j:            2           3           4           5           6
+                 A_j*m:     0.9767      0.9010      0.8873      0.8493      0.8167
+                 V_j*m^2:    2.0443      1.5481      1.5492      1.4185      1.3237   (gauss: 2)
+                 M_j*m:      13.533      13.808      17.967      20.089      35.170
+
+== (A1-3/4) serie codigo-ventana (g=4, W=m/2) vs gnp, k=6
+           gnp m= 256 k=6 sigma | B= 4.26 bmax=0.258 | E[e] med 0.2254 ex 0.2236 cv=0.184 Var/E^2=0.0340 (2^(1-k)=0.0312) | cotas: T2(CS)=   1.990 T3(4filas)=   2.513 T4(Linf)=  27.954 [eemmm] | OKOKOK  (13s)
+                 j:            2           3           4           5           6
+                 A_j*m:     1.0133      1.0019      0.9999      1.0000      1.0000
+                 V_j*m^2:    2.0210      2.0001      2.0172      1.9646      2.0013   (gauss: 2)
+                 D_j*m^2:   -0.0236     +0.0002     +0.0254     -0.0275     +0.0091
+                 M_j*m:      17.016      25.000      23.766      22.562      23.766
+                 prediccion (A1-3): 0.0312   medido/pred = 1.09
+           gnp m= 256 k=6 xtilde | B= 4.05 bmax=0.257 | E[e] med 0.2225 ex 0.2205 cv=0.182 Var/E^2=0.0333 (2^(1-k)=0.0312) | cotas: T2(CS)=   1.990 T3(4filas)=     nan T4(Linf)=  30.892 [eemmm] | OKOKOK  (12s)
+                 j:            2           3           4           5           6
+                 A_j*m:     1.0043      0.9894      0.9836      0.9794      0.9751
+                 V_j*m^2:    1.9803      1.9498      1.9581      1.8870      1.8977   (gauss: 2)
+                 M_j*m:      16.901      27.252      20.195      21.518      20.220
+                 prediccion (A1-3): 0.0312   medido/pred = 1.06
+     codigo_g2 m= 256 k=6 sigma | B= 5.49 bmax=0.625 | E[e] med 0.2515 ex 0.2492 cv=0.389 Var/E^2=0.1514 (2^(1-k)=0.0312) | cotas: T2(CS)=   6.753 T3(4filas)=  11.033 T4(Linf)= 100.310 [eemmm] | OKOKOK  (11s)
+                 j:            2           3           4           5           6
+                 A_j*m:     1.3499      0.9975      1.1054      0.9998      1.0254
+                 V_j*m^2:   29.7116      1.9795      9.2046      1.9950      3.6723   (gauss: 2)
+                 D_j*m^2:  +26.4532     -0.0026     +6.8052     +0.0035     +1.5799
+                 M_j*m:     100.000      25.000     100.000      22.562      95.062
+                 prediccion (A1-3): 0.1202   medido/pred = 1.26
+     codigo_g2 m= 256 k=6 xtilde | B= 5.27 bmax=0.636 | E[e] med 0.2475 ex 0.2453 cv=0.386 Var/E^2=0.1488 (2^(1-k)=0.0312) | cotas: T2(CS)=   6.720 T3(4filas)=     nan T4(Linf)= 105.486 [eemmm] | OKOKOK  (12s)
+                 j:            2           3           4           5           6
+                 A_j*m:     1.3363      0.9797      1.0863      0.9770      1.0001
+                 V_j*m^2:   28.9114      1.9139      8.7375      1.9033      3.4016   (gauss: 2)
+                 M_j*m:     103.501      26.346      95.644      20.013      85.357
+                 prediccion (A1-3): 0.1202   medido/pred = 1.24
+     codigo_g4 m= 256 k=6 sigma | B= 7.20 bmax=0.648 | E[e] med 0.2848 ex 0.2843 cv=0.465 Var/E^2=0.2159 (2^(1-k)=0.0312) | cotas: T2(CS)=   8.988 T3(4filas)=  14.684 T4(Linf)=  94.652 [eemmm] | OKOKOK  (12s)
+                 j:            2           3           4           5           6
+                 A_j*m:     1.8500      0.9805      1.2265      0.9951      1.0550
+                 V_j*m^2:   61.4905      1.8897     17.2026      1.9632      6.0747   (gauss: 2)
+                 D_j*m^2:  +56.8474     -0.0247    +14.3629     -0.0096     +3.8674
+                 M_j*m:     107.641      27.562     105.062      18.062      90.250
+                 prediccion (A1-3): 0.2092   medido/pred = 1.03
+     codigo_g4 m= 256 k=6 xtilde | B= 6.93 bmax=0.637 | E[e] med 0.2801 ex 0.2800 cv=0.462 Var/E^2=0.2132 (2^(1-k)=0.0312) | cotas: T2(CS)=   9.001 T3(4filas)=     nan T4(Linf)=  93.281 [eemmm] | OKOKOK  (11s)
+                 j:            2           3           4           5           6
+                 A_j*m:     1.8384      0.9575      1.2075      0.9702      1.0296
+                 V_j*m^2:   60.7189      1.8043     16.3968      1.8555      5.8325   (gauss: 2)
+                 M_j*m:     103.876      25.788     104.489      20.110      92.067
+                 prediccion (A1-3): 0.2092   medido/pred = 1.02
+
+== RESUMEN (A1-1): cota >= medido en todas las celdas?
+   T2/T3 fallas: ninguna
+   holgura T2/medido: gnp@48/sigma=53, gnp@48/xtilde=56, perfil0.15@48/sigma=50, perfil0.15@48/xtilde=11, bloques@48/sigma=55, bloques@48/xtilde=55, gnp@256/sigma=58, gnp@256/xtilde=60, codigo_g2@256/sigma=45, codigo_g2@256/xtilde=45, codigo_g4@256/sigma=42, codigo_g4@256/xtilde=42

@@ -148,6 +148,43 @@ sólo típico: (H∞) es uniforme), y
 > lo mismo vale para cualquier estadístico que sea conteo de patrones sobre `S_x` pesado por los
 > vértices del core.
 
+## 3bis. ⚠ Corrección (03/09, 15:30, propia): las ANCLAS no admiten copia pura de patrón — la versión con flip compensado, y por qué la ley CONJUNTA sale gratis
+
+**El error.** §3 toma `D = N(i)∩Ω` con `i ∈ J₀ ⊆ F` y el movimiento `x ∈ R∩D → y ∈ D^c` con
+`A_y|_{S_x} = A_x|_{S_x}`. Pero `i ∈ S_x` (las anclas están en `F∖x`), así que `A_x(i) = 1 ≠ 0 = A_y(i)`:
+**la copia pura de patrón es incompatible con cambiar la adyacencia a un ancla.** §3 tal como está
+vale para `D` EXTERNO a `F∪{a,b}` (p.ej. `D = N(w)ΔN(w′)` con `w,w′ ∉ F∪{a,b}`): eso es (IND-D)
+externo, útil para (4a-ν)/selección, pero **no** es lo que (L-marg) consume.
+
+**La versión para anclas** (es el movimiento de `lema_host_casi_regular` §3.3): `x ∈ R∩N(i)`,
+`u ∈ R∖x` BAJO con `x ≁ u`, `y ∉ R` con `A_y|_{S_x} = A_x|_{S_x} ⊕ e_i ⊕ e_u` (bit `i` apagado, bit `u`
+prendido). Preserva la compatibilidad exactamente (`i` alto→bajo, `u` bajo→alto, `e(F)` y el
+conteo intactos; verificado 100 % en `colae_a3`) y flipea `h_i` solo. El conteo doble es
+```
+   Σ_{R∈A₁} Σ_{x∈R∩N(i)} Σ_{u∈R∖x bajo, x≁u} N_{S_x}(π_x⊕e_i⊕e_u)   =   Σ_{R′∈A₀} Σ_{y∈R′∖N(i)} Σ_{u∈R′∖y alto, y∼u} N_{S_y}(π_y⊕e_i⊕e_u) ,
+```
+con `N_S(π)` sobre TODO `V∖R` (**sin sub-hosts**: la adyacencia a `i` ya está en el patrón). El
+análisis del error es EL MISMO de §3 (Pasos 3–5′b): los `N_{S_x}(·)` son conteos de patrones
+sobre `S_x` en patrones admisibles-desplazados (`π_x⊕e_i⊕e_u ∈ Π′_S`, un conjunto que depende sólo
+de `S` y la rebanada, de masa `≥ m^{−c/2−o(1)}` igual que `Π_S`), y la CS por clases de peso da
+error relativo `m^{−0,11+η+o(1)}`. El término principal es el del modelo producto **con la
+ventana**, es decir el cociente de dos puntos del ENSEMBLE — que T-ens calcula (tasa `½+o(1)`),
+no el hipergeométrico libre (ése era el modelo de `lema_host` §3 SIN las ventanas de `R`, y la
+diferencia es el TILT `O(1)` de §3.3 allí). ⟹ **(L-marg) host = (L-marg) ensemble · (1 + O(m^{−0,11+η}))**.
+
+**Por qué la ley CONJUNTA de las `w` anclas sale gratis.** El movimiento copia el patrón de `x`
+sobre TODA `S_x ∋ J₀∖{i}`: los bits de las otras anclas quedan idénticos ⟹ preserva `h_{i′}` para
+todo `i′ ≠ i`. Luego el cociente de dos puntos de `h_i` **condicionado a cualquier configuración
+`h_{J₀∖i}` de las otras anclas** es el mismo conteo doble restringido a esa configuración (que es
+una restricción sobre `Π′_S`, del mismo tipo), y vale con el mismo error. Encadenando las `w`
+condicionales: la ley conjunta de `(h_i)_{i∈J₀}` sobre la familia compatible es la del ensemble a
+factor `(1 + O(m^{−0,11+η}))^w = 1 + O(w·m^{−0,11+η}) = 1 + o(1)`. ⟹ **la paridad `(−1)^{Σh_i}` — el
+objeto de la vara — es la del ensemble `(1+o(1))`: T-ens + esto = la vara del lado host.** Sin
+sub-hosts de `w` filas, sin subir el orden de (H∞) más allá de `k+1` para las anclas (los `k+3`
+quedan para (IND-D) externo con `D` de 2 filas). Esto SUPERSEDE §5.1 y §5.3 (que pedían `D` de
+1–2 filas): **(L-marg) y (L-corr) son el MISMO enunciado, la ley conjunta**, y (IND-D) externo es
+un bonus (para (4a-ν), que ya no hace falta).
+
 ## 4. Bookkeeping de exponentes — **Cuenta**
 
 ```

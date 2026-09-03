@@ -1,0 +1,148 @@
+
+################ FASE 2: Pi_T analitico sobre TODOS los T, forma directa, masas condicionadas ################
+
+=== FASE2 val_gnp_m24: m=24 k=6 w=2 r-1=3  p_col in [0.250,0.625]  2^(-k/2)/k = 0.0208
+  T totales 3420  adm 551 (0.1611)  realizados 0  [1 s]   (F2-0) validacion Pi analitico vs fuerza bruta: 3420/3420
+  (F2-a) <mu(Pi_T)>_adm = 0.03161  log2/k = -0.8306   [mediana mu 0.02282, log2(med)/k -0.9090]   -c/2 = -0,5   |Pi_T| p10/med/p90 = 2/6/6  2^-s = 0.00781
+  (F2-a2) frac T adm con mu >= 2^(-k/2)/k: 0.519
+  n0 (libres, de k-1=5): {0: 30, 1: 127, 2: 180, 3: 146, 4: 61, 5: 7}  media 2.19 = 0.44(k-1)
+  (F2-h) masa condicionada por configuracion h (fraccion de la masa total): {(0, 0): 0.3032, (0, 1): 0.3281, (1, 0): 0.1736, (1, 1): 0.1951}  2^-w = 0.2500  max/2^-w = 1.31  | frac. de T adm que admiten cada h: {(0, 0): 0.617, (0, 1): 0.593, (1, 0): 0.341, (1, 1): 0.399}
+      h_otras=(0,): masa(h_i=1)/total = 0.1736  masa(h_i=0)/total = 0.3032  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.477)
+      h_otras=(1,): masa(h_i=1)/total = 0.1951  masa(h_i=0)/total = 0.3281  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.523)
+
+=== FASE2 val_perfil_m24: m=24 k=6 w=2 r-1=3  p_col in [0.292,0.667]  2^(-k/2)/k = 0.0208
+  T totales 3420  adm 237 (0.0693)  realizados 0  [1 s]   (F2-0) validacion Pi analitico vs fuerza bruta: 3420/3420
+  (F2-a) <mu(Pi_T)>_adm = 0.01448  log2/k = -1.0183   [mediana mu 0.00760, log2(med)/k -1.1734]   -c/2 = -0,5   |Pi_T| p10/med/p90 = 2/2/6  2^-s = 0.00781
+  (F2-a2) frac T adm con mu >= 2^(-k/2)/k: 0.215
+  n0 (libres, de k-1=5): {0: 26, 1: 78, 2: 75, 3: 46, 4: 12}  media 1.75 = 0.35(k-1)
+  (F2-h) masa condicionada por configuracion h (fraccion de la masa total): {(0, 0): 0.4674, (0, 1): 0.2721, (1, 0): 0.1905, (1, 1): 0.0700}  2^-w = 0.2500  max/2^-w = 1.87  | frac. de T adm que admiten cada h: {(0, 0): 0.781, (0, 1): 0.502, (1, 0): 0.359, (1, 1): 0.228}
+      h_otras=(0,): masa(h_i=1)/total = 0.1905  masa(h_i=0)/total = 0.4674  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.658)
+      h_otras=(1,): masa(h_i=1)/total = 0.0700  masa(h_i=0)/total = 0.2721  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.342)
+
+=== FASE2 val_gnp_m28_w3: m=28 k=6 w=3 r-1=2  p_col in [0.286,0.643]  2^(-k/2)/k = 0.0208
+  T totales 759  adm 58 (0.0764)  realizados 0  [0 s]   (F2-0) validacion Pi analitico vs fuerza bruta: 759/759
+  (F2-a) <mu(Pi_T)>_adm = 0.03400  log2/k = -0.8131   [mediana mu 0.02181, log2(med)/k -0.9198]   -c/2 = -0,5   |Pi_T| p10/med/p90 = 2/2/6  2^-s = 0.00781
+  (F2-a2) frac T adm con mu >= 2^(-k/2)/k: 0.517
+  n0 (libres, de k-1=5): {1: 11, 2: 22, 3: 15, 4: 9, 5: 1}  media 2.43 = 0.49(k-1)
+  (F2-h) masa condicionada por configuracion h (fraccion de la masa total): {(0, 0, 0): 0.0291, (0, 0, 1): 0.0970, (0, 1, 0): 0.1568, (0, 1, 1): 0.1400, (1, 0, 0): 0.1576, (1, 0, 1): 0.1795, (1, 1, 0): 0.1791, (1, 1, 1): 0.0609}  2^-w = 0.1250  max/2^-w = 1.44  | frac. de T adm que admiten cada h: {(0, 0, 0): 0.121, (0, 0, 1): 0.362, (0, 1, 0): 0.483, (0, 1, 1): 0.534, (1, 0, 0): 0.397, (1, 0, 1): 0.534, (1, 1, 0): 0.500, (1, 1, 1): 0.259}
+      h_otras=(0, 0): masa(h_i=1)/total = 0.1576  masa(h_i=0)/total = 0.0291  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.187)
+      h_otras=(0, 1): masa(h_i=1)/total = 0.1795  masa(h_i=0)/total = 0.0970  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.277)
+      h_otras=(1, 0): masa(h_i=1)/total = 0.1791  masa(h_i=0)/total = 0.1568  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.336)
+      h_otras=(1, 1): masa(h_i=1)/total = 0.0609  masa(h_i=0)/total = 0.1400  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.201)
+
+=== FASE2 gnp_m32: m=32 k=6 w=2 r-1=3  p_col in [0.281,0.562]  2^(-k/2)/k = 0.0208
+  T totales 26208  adm 2922 (0.1115)  realizados 1564  [1 s]
+  (F2-a) <mu(Pi_T)>_adm = 0.03046  log2/k = -0.8395   [mediana mu 0.02445, log2(med)/k -0.8923]   -c/2 = -0,5   |Pi_T| p10/med/p90 = 2/2/6  2^-s = 0.00781
+  (F2-a2) frac T adm con mu >= 2^(-k/2)/k: 0.555  | sobre T realizados: 0.747  <mu>_real = 0.04087 log2/k -0.7688
+  n0 (libres, de k-1=5): {0: 222, 1: 695, 2: 1004, 3: 714, 4: 260, 5: 27}  media 2.06 = 0.41(k-1)
+  (F2-h) masa condicionada por configuracion h (fraccion de la masa total): {(0, 0): 0.2327, (0, 1): 0.3049, (1, 0): 0.2200, (1, 1): 0.2424}  2^-w = 0.2500  max/2^-w = 1.22  | frac. de T adm que admiten cada h: {(0, 0): 0.529, (0, 1): 0.564, (1, 0): 0.392, (1, 1): 0.423}
+      h_otras=(0,): masa(h_i=1)/total = 0.2200  masa(h_i=0)/total = 0.2327  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.453)
+      h_otras=(1,): masa(h_i=1)/total = 0.2424  masa(h_i=0)/total = 0.3049  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.547)
+  (F2-dir) forma directa D=N(i): n=28 (celda,t)   |L/M-1| med 0.217 max 1.210   cota CS med 15.051   violaciones 0/28   cota/real med 81.9x
+  (F2-sg) firmado: n=8 celdas  |sum chi(N - modelo)|/den_mod med 0.1095 max 0.2452  cota CS med 11.930  violaciones 0/8   |par_host - par_mod| med 0.1307  m^-0,11 = 0.683   par_mod med 0.0361  par_host med 0.1773
+
+=== FASE2 gnp_m40: m=40 k=6 w=2 r-1=3  p_col in [0.300,0.650]  2^(-k/2)/k = 0.0208
+  T totales 57120  adm 8571 (0.1501)  realizados 5462  [5 s]
+  (F2-a) <mu(Pi_T)>_adm = 0.03427  log2/k = -0.8112   [mediana mu 0.02651, log2(med)/k -0.8729]   -c/2 = -0,5   |Pi_T| p10/med/p90 = 2/6/6  2^-s = 0.00781
+  (F2-a2) frac T adm con mu >= 2^(-k/2)/k: 0.533  | sobre T realizados: 0.687  <mu>_real = 0.04366 log2/k -0.7529
+  n0 (libres, de k-1=5): {0: 479, 1: 1825, 2: 3006, 3: 2126, 4: 960, 5: 175}  media 2.21 = 0.44(k-1)
+  (F2-h) masa condicionada por configuracion h (fraccion de la masa total): {(0, 0): 0.2013, (0, 1): 0.2888, (1, 0): 0.2932, (1, 1): 0.2166}  2^-w = 0.2500  max/2^-w = 1.17  | frac. de T adm que admiten cada h: {(0, 0): 0.493, (0, 1): 0.550, (1, 0): 0.537, (1, 1): 0.466}
+      h_otras=(0,): masa(h_i=1)/total = 0.2932  masa(h_i=0)/total = 0.2013  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.495)
+      h_otras=(1,): masa(h_i=1)/total = 0.2166  masa(h_i=0)/total = 0.2888  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.505)
+  (F2-dir) forma directa D=N(i): n=27 (celda,t)   |L/M-1| med 0.169 max 1.475   cota CS med 14.073   violaciones 0/27   cota/real med 104.2x
+  (F2-sg) firmado: n=8 celdas  |sum chi(N - modelo)|/den_mod med 0.0888 max 0.1437  cota CS med 10.199  violaciones 0/8   |par_host - par_mod| med 0.0927  m^-0,11 = 0.666   par_mod med 0.1319  par_host med 0.1809
+
+=== FASE2 gnp_m48: m=48 k=6 w=2 r-1=3  p_col in [0.333,0.604]  2^(-k/2)/k = 0.0208
+  T totales 105952  adm 9165 (0.0865)  realizados 5482  [6 s]
+  (F2-a) <mu(Pi_T)>_adm = 0.02639  log2/k = -0.8740   [mediana mu 0.01605, log2(med)/k -0.9936]   -c/2 = -0,5   |Pi_T| p10/med/p90 = 2/2/6  2^-s = 0.00781
+  (F2-a2) frac T adm con mu >= 2^(-k/2)/k: 0.416  | sobre T realizados: 0.591  <mu>_real = 0.03388 log2/k -0.8139
+  n0 (libres, de k-1=5): {0: 708, 1: 2489, 2: 3271, 3: 2007, 4: 621, 5: 69}  media 1.95 = 0.39(k-1)
+  (F2-h) masa condicionada por configuracion h (fraccion de la masa total): {(0, 0): 0.3371, (0, 1): 0.2507, (1, 0): 0.2643, (1, 1): 0.1480}  2^-w = 0.2500  max/2^-w = 1.35  | frac. de T adm que admiten cada h: {(0, 0): 0.626, (0, 1): 0.468, (1, 0): 0.465, (1, 1): 0.307}
+      h_otras=(0,): masa(h_i=1)/total = 0.2643  masa(h_i=0)/total = 0.3371  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.601)
+      h_otras=(1,): masa(h_i=1)/total = 0.1480  masa(h_i=0)/total = 0.2507  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.399)
+  (F2-dir) forma directa D=N(i): n=29 (celda,t)   |L/M-1| med 0.155 max 0.888   cota CS med 13.879   violaciones 0/29   cota/real med 107.5x
+  (F2-sg) firmado: n=8 celdas  |sum chi(N - modelo)|/den_mod med 0.0312 max 0.1749  cota CS med 9.876  violaciones 0/8   |par_host - par_mod| med 0.0580  m^-0,11 = 0.653   par_mod med 0.1394  par_host med 0.2159
+
+=== FASE2 casireg_eps0.2_m48: m=48 k=6 w=2 r-1=3  p_col in [0.312,0.646]  2^(-k/2)/k = 0.0208
+  T totales 105952  adm 9329 (0.0880)  realizados 5525  [6 s]
+  (F2-a) <mu(Pi_T)>_adm = 0.02688  log2/k = -0.8696   [mediana mu 0.01691, log2(med)/k -0.9811]   -c/2 = -0,5   |Pi_T| p10/med/p90 = 2/2/6  2^-s = 0.00781
+  (F2-a2) frac T adm con mu >= 2^(-k/2)/k: 0.437  | sobre T realizados: 0.617  <mu>_real = 0.03487 log2/k -0.8070
+  n0 (libres, de k-1=5): {0: 698, 1: 2288, 2: 3401, 3: 2137, 4: 733, 5: 72}  media 2.01 = 0.40(k-1)
+  (F2-h) masa condicionada por configuracion h (fraccion de la masa total): {(0, 0): 0.3037, (0, 1): 0.2704, (1, 0): 0.2515, (1, 1): 0.1744}  2^-w = 0.2500  max/2^-w = 1.21  | frac. de T adm que admiten cada h: {(0, 0): 0.590, (0, 1): 0.497, (1, 0): 0.465, (1, 1): 0.360}
+      h_otras=(0,): masa(h_i=1)/total = 0.2515  masa(h_i=0)/total = 0.3037  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.555)
+      h_otras=(1,): masa(h_i=1)/total = 0.1744  masa(h_i=0)/total = 0.2704  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.445)
+  (F2-dir) forma directa D=N(i): n=29 (celda,t)   |L/M-1| med 0.263 max 1.000   cota CS med 13.331   violaciones 0/29   cota/real med 66.8x
+  (F2-sg) firmado: n=8 celdas  |sum chi(N - modelo)|/den_mod med 0.0506 max 0.1449  cota CS med 10.134  violaciones 0/8   |par_host - par_mod| med 0.0726  m^-0,11 = 0.653   par_mod med 0.1310  par_host med 0.2159
+
+=== FASE2 ancho_P1_m48: m=48 k=6 w=2 r-1=3  p_col in [0.271,0.708]  2^(-k/2)/k = 0.0208
+  T totales 105952  adm 8106 (0.0765)  realizados 5042  [5 s]
+  (F2-a) <mu(Pi_T)>_adm = 0.02768  log2/k = -0.8625   [mediana mu 0.01943, log2(med)/k -0.9476]   -c/2 = -0,5   |Pi_T| p10/med/p90 = 2/2/6  2^-s = 0.00781
+  (F2-a2) frac T adm con mu >= 2^(-k/2)/k: 0.473  | sobre T realizados: 0.646  <mu>_real = 0.03562 log2/k -0.8018
+  n0 (libres, de k-1=5): {0: 600, 1: 2044, 2: 2886, 3: 1885, 4: 621, 5: 70}  media 2.01 = 0.40(k-1)
+  (F2-h) masa condicionada por configuracion h (fraccion de la masa total): {(0, 0): 0.3069, (0, 1): 0.2573, (1, 0): 0.2577, (1, 1): 0.1781}  2^-w = 0.2500  max/2^-w = 1.23  | frac. de T adm que admiten cada h: {(0, 0): 0.584, (0, 1): 0.482, (1, 0): 0.457, (1, 1): 0.387}
+      h_otras=(0,): masa(h_i=1)/total = 0.2577  masa(h_i=0)/total = 0.3069  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.565)
+      h_otras=(1,): masa(h_i=1)/total = 0.1781  masa(h_i=0)/total = 0.2573  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.435)
+  (F2-dir) forma directa D=N(i): n=29 (celda,t)   |L/M-1| med 0.208 max 1.695   cota CS med 14.276   violaciones 0/29   cota/real med 59.7x
+  (F2-sg) firmado: n=8 celdas  |sum chi(N - modelo)|/den_mod med 0.0748 max 0.1266  cota CS med 10.469  violaciones 0/8   |par_host - par_mod| med 0.0461  m^-0,11 = 0.653   par_mod med 0.0584  par_host med 0.0864
+
+=== FASE2 gnp_m32_k7: m=32 k=7 w=2 r-1=4  p_col in [0.281,0.562]  2^(-k/2)/k = 0.0126
+  T totales 81900  adm 7009 (0.0856)  realizados 0  [2 s]
+  (F2-a) <mu(Pi_T)>_adm = 0.01892  log2/k = -0.8177   [mediana mu 0.01301, log2(med)/k -0.8949]   -c/2 = -0,5   |Pi_T| p10/med/p90 = 2/6/6  2^-s = 0.00391
+  (F2-a2) frac T adm con mu >= 2^(-k/2)/k: 0.513
+  n0 (libres, de k-1=6): {0: 415, 1: 1472, 2: 2262, 3: 1824, 4: 851, 5: 170, 6: 15}  media 2.26 = 0.38(k-1)
+  (F2-h) masa condicionada por configuracion h (fraccion de la masa total): {(0, 0): 0.1687, (0, 1): 0.3672, (1, 0): 0.1780, (1, 1): 0.2860}  2^-w = 0.2500  max/2^-w = 1.47  | frac. de T adm que admiten cada h: {(0, 0): 0.422, (0, 1): 0.643, (1, 0): 0.324, (1, 1): 0.485}
+      h_otras=(0,): masa(h_i=1)/total = 0.1780  masa(h_i=0)/total = 0.1687  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.347)
+      h_otras=(1,): masa(h_i=1)/total = 0.2860  masa(h_i=0)/total = 0.3672  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.653)
+
+=== FASE2 gnp_m40_k7: m=40 k=7 w=2 r-1=4  p_col in [0.300,0.650]  2^(-k/2)/k = 0.0126
+  T totales 176715  adm 23680 (0.1340)  realizados 0  [6 s]
+  (F2-a) <mu(Pi_T)>_adm = 0.02068  log2/k = -0.7993   [mediana mu 0.01534, log2(med)/k -0.8610]   -c/2 = -0,5   |Pi_T| p10/med/p90 = 2/6/6  2^-s = 0.00391
+  (F2-a2) frac T adm con mu >= 2^(-k/2)/k: 0.563
+  n0 (libres, de k-1=6): {0: 966, 1: 3995, 2: 7386, 3: 6642, 4: 3627, 5: 933, 6: 131}  media 2.48 = 0.41(k-1)
+  (F2-h) masa condicionada por configuracion h (fraccion de la masa total): {(0, 0): 0.2499, (0, 1): 0.3144, (1, 0): 0.2349, (1, 1): 0.2008}  2^-w = 0.2500  max/2^-w = 1.26  | frac. de T adm que admiten cada h: {(0, 0): 0.554, (0, 1): 0.568, (1, 0): 0.446, (1, 1): 0.392}
+      h_otras=(0,): masa(h_i=1)/total = 0.2349  masa(h_i=0)/total = 0.2499  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.485)
+      h_otras=(1,): masa(h_i=1)/total = 0.2008  masa(h_i=0)/total = 0.3144  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.515)
+
+=== FASE2 gnp_m32_k8_w2: m=32 k=8 w=2 r-1=5  p_col in [0.281,0.562]  2^(-k/2)/k = 0.0078
+  T totales 196560  adm 4695 (0.0239)  realizados 0  [4 s]
+  (F2-a) <mu(Pi_T)>_adm = 0.01315  log2/k = -0.7811   [mediana mu 0.00838, log2(med)/k -0.8623]   -c/2 = -0,5   |Pi_T| p10/med/p90 = 2/6/20  2^-s = 0.00195
+  (F2-a2) frac T adm con mu >= 2^(-k/2)/k: 0.531
+  n0 (libres, de k-1=7): {0: 170, 1: 664, 2: 1415, 3: 1249, 4: 860, 5: 277, 6: 57, 7: 3}  media 2.65 = 0.38(k-1)
+  (F2-h) masa condicionada por configuracion h (fraccion de la masa total): {(0, 0): 0.1987, (0, 1): 0.3285, (1, 0): 0.1826, (1, 1): 0.2902}  2^-w = 0.2500  max/2^-w = 1.31  | frac. de T adm que admiten cada h: {(0, 0): 0.455, (0, 1): 0.578, (1, 0): 0.349, (1, 1): 0.543}
+      h_otras=(0,): masa(h_i=1)/total = 0.1826  masa(h_i=0)/total = 0.1987  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.381)
+      h_otras=(1,): masa(h_i=1)/total = 0.2902  masa(h_i=0)/total = 0.3285  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.619)
+
+=== FASE2 gnp_m32_k8_w3: m=32 k=8 w=3 r-1=4  p_col in [0.281,0.562]  2^(-k/2)/k = 0.0078
+  T totales 35100  adm 866 (0.0247)  realizados 0  [0 s]
+  (F2-a) <mu(Pi_T)>_adm = 0.01155  log2/k = -0.8045   [mediana mu 0.00790, log2(med)/k -0.8729]   -c/2 = -0,5   |Pi_T| p10/med/p90 = 2/6/20  2^-s = 0.00195
+  (F2-a2) frac T adm con mu >= 2^(-k/2)/k: 0.507
+  n0 (libres, de k-1=7): {0: 18, 1: 61, 2: 244, 3: 244, 4: 206, 5: 66, 6: 27}  media 3.00 = 0.43(k-1)
+  (F2-h) masa condicionada por configuracion h (fraccion de la masa total): {(0, 0, 0): 0.0511, (0, 0, 1): 0.1160, (0, 1, 0): 0.1147, (0, 1, 1): 0.1353, (1, 0, 0): 0.1220, (1, 0, 1): 0.1806, (1, 1, 0): 0.1632, (1, 1, 1): 0.1172}  2^-w = 0.1250  max/2^-w = 1.44  | frac. de T adm que admiten cada h: {(0, 0, 0): 0.242, (0, 0, 1): 0.305, (0, 1, 0): 0.363, (0, 1, 1): 0.328, (1, 0, 0): 0.387, (1, 0, 1): 0.395, (1, 1, 0): 0.450, (1, 1, 1): 0.343}
+      h_otras=(0, 0): masa(h_i=1)/total = 0.1220  masa(h_i=0)/total = 0.0511  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.173)
+      h_otras=(0, 1): masa(h_i=1)/total = 0.1806  masa(h_i=0)/total = 0.1160  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.297)
+      h_otras=(1, 0): masa(h_i=1)/total = 0.1632  masa(h_i=0)/total = 0.1147  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.278)
+      h_otras=(1, 1): masa(h_i=1)/total = 0.1172  masa(h_i=0)/total = 0.1353  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.252)
+
+=== FASE2 gnp_m32_k8_w4: m=32 k=8 w=4 r-1=3  p_col in [0.281,0.562]  2^(-k/2)/k = 0.0078
+  T totales 7800  adm 55 (0.0071)  realizados 0  [0 s]
+  (F2-a) <mu(Pi_T)>_adm = 0.01180  log2/k = -0.8006   [mediana mu 0.01136, log2(med)/k -0.8075]   -c/2 = -0,5   |Pi_T| p10/med/p90 = 2/6/6  2^-s = 0.00195
+  (F2-a2) frac T adm con mu >= 2^(-k/2)/k: 0.636
+  n0 (libres, de k-1=7): {0: 1, 1: 13, 2: 5, 3: 16, 4: 18, 5: 2}  media 2.78 = 0.40(k-1)
+  (F2-h) masa condicionada por configuracion h (fraccion de la masa total): {(0, 0, 0, 1): 0.0349, (0, 0, 1, 0): 0.0142, (0, 0, 1, 1): 0.2346, (0, 1, 0, 1): 0.0182, (0, 1, 1, 0): 0.0169, (0, 1, 1, 1): 0.0789, (1, 0, 0, 0): 0.0233, (1, 0, 0, 1): 0.1819, (1, 0, 1, 0): 0.0320, (1, 0, 1, 1): 0.3048, (1, 1, 0, 0): 0.0039, (1, 1, 0, 1): 0.0316, (1, 1, 1, 0): 0.0033, (1, 1, 1, 1): 0.0213}  2^-w = 0.0625  max/2^-w = 4.88  | frac. de T adm que admiten cada h: {(0, 0, 0, 1): 0.218, (0, 0, 1, 0): 0.127, (0, 0, 1, 1): 0.727, (0, 1, 0, 1): 0.055, (0, 1, 1, 0): 0.073, (0, 1, 1, 1): 0.164, (1, 0, 0, 0): 0.127, (1, 0, 0, 1): 0.436, (1, 0, 1, 0): 0.182, (1, 0, 1, 1): 0.655, (1, 1, 0, 0): 0.018, (1, 1, 0, 1): 0.055, (1, 1, 1, 0): 0.018, (1, 1, 1, 1): 0.091}
+      h_otras=(0, 0, 0): masa(h_i=1)/total = 0.0233  masa(h_i=0)/total = 0.0000  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.023)
+      h_otras=(0, 0, 1): masa(h_i=1)/total = 0.1819  masa(h_i=0)/total = 0.0349  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.217)
+      h_otras=(0, 1, 0): masa(h_i=1)/total = 0.0320  masa(h_i=0)/total = 0.0142  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.046)
+      h_otras=(0, 1, 1): masa(h_i=1)/total = 0.3048  masa(h_i=0)/total = 0.2346  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.539)
+      h_otras=(1, 0, 0): masa(h_i=1)/total = 0.0039  masa(h_i=0)/total = 0.0000  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.004)
+      h_otras=(1, 0, 1): masa(h_i=1)/total = 0.0316  masa(h_i=0)/total = 0.0182  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.050)
+      h_otras=(1, 1, 0): masa(h_i=1)/total = 0.0033  masa(h_i=0)/total = 0.0169  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.020)
+      h_otras=(1, 1, 1): masa(h_i=1)/total = 0.0213  masa(h_i=0)/total = 0.0789  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.100)
+
+=== FASE2 gnp_m40_k8_w2: m=40 k=8 w=2 r-1=5  p_col in [0.300,0.650]  2^(-k/2)/k = 0.0078
+  T totales 376992  adm 13529 (0.0359)  realizados 0  [8 s]
+  (F2-a) <mu(Pi_T)>_adm = 0.01403  log2/k = -0.7695   [mediana mu 0.00959, log2(med)/k -0.8380]   -c/2 = -0,5   |Pi_T| p10/med/p90 = 2/6/20  2^-s = 0.00195
+  (F2-a2) frac T adm con mu >= 2^(-k/2)/k: 0.604
+  n0 (libres, de k-1=7): {0: 319, 1: 1422, 2: 3361, 3: 3854, 4: 3066, 5: 1165, 6: 305, 7: 37}  media 2.95 = 0.42(k-1)
+  (F2-h) masa condicionada por configuracion h (fraccion de la masa total): {(0, 0): 0.1759, (0, 1): 0.2574, (1, 0): 0.2459, (1, 1): 0.3208}  2^-w = 0.2500  max/2^-w = 1.28  | frac. de T adm que admiten cada h: {(0, 0): 0.422, (0, 1): 0.446, (1, 0): 0.480, (1, 1): 0.572}
+      h_otras=(0,): masa(h_i=1)/total = 0.2459  masa(h_i=0)/total = 0.1759  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.422)
+      h_otras=(1,): masa(h_i=1)/total = 0.3208  masa(h_i=0)/total = 0.2574  (cada una deberia ser ~ m^{-c/2} para el error m^{-0,11}; es <mu>*0.578)

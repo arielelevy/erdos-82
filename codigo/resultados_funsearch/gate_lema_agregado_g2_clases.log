@@ -1,0 +1,20 @@
+
+=== (G2-cl) contraejemplo a  |sum_Pi mubar^2 D| / W  <=  sqrt(#cl) sqrt(mu(Pi) e) / W   (2 clases) ===
+   ERROR RELATIVO |sum_Pi mubar^2 D| / W, W = sum_Pi mubar^2, normalizado por sqrt(e):
+   delta     N     real (sup) = sqrt(sum mubar^3)/W   doc = sqrt(#cl / mu(Pi))   doc/real   sqrt(disp_T)*sqrt(1/mu)
+    0.50      4         0.6124                          0.8165           1.333         0.6124
+    0.20     25         0.5477                          0.5774           1.054         0.5477
+    0.10    100         0.5244                          0.4264           0.813         0.5244
+    0.05    400         0.5123                          0.3086           0.602         0.5123
+    0.01  10000         0.5025                          0.1407           0.280         0.5025
+   (doc/real < 1 => la cota escrita con sqrt(#clases) es FALSA para el peso producto; la correcta es sqrt(disp_T * e / mu(Pi)), disp_T = (sum mubar^3)(sum mubar)/(sum mubar^2)^2 >= 1)
+
+=== ajuste a + b/k del exponente medido log2(<mu(Pi_T)>_adm)/k (fase 2, gnp) ===
+   m=32: a = -0.614 (exponente asintotico por k; el doc usa -0,5)  b = -1.38   => mu ~ m^{-0.61 c};  error sqrt(e/mu) = m^{(1.61 c - 1)/2}: c=0,52 -> -0.0805, c=0,5356 -> -0.0679, c=0,5224 -> -0.0785;  cierre c < 0.620
+   m=40: a = -0.652 (exponente asintotico por k; el doc usa -0,5)  b = -0.97   => mu ~ m^{-0.65 c};  error sqrt(e/mu) = m^{(1.65 c - 1)/2}: c=0,52 -> -0.0704, c=0,5356 -> -0.0575, c=0,5224 -> -0.0684;  cierre c < 0.605
+
+=== 3bis: hasta que w = delta*k cubre la cadena condicional (error 2^{(w-1)/2} m^{-x} vs 0,9414^{k-w}) ===
+   doc         : m^-0.11 = 2^-0.212k ; tolerancia 2^-0.087r ; cadena de §3bis cubre solo w <= 0.21 k
+                 version FIRMADA (|chi|=1, error ABSOLUTO m^-0.11): cubre todo w, margen 0.124 bits/k > 0: True
+   masa medida : m^-0.079 = 2^-0.152k ; tolerancia 2^-0.087r ; cadena de §3bis cubre solo w <= 0.11 k
+                 version FIRMADA (|chi|=1, error ABSOLUTO m^-0.079): cubre todo w, margen 0.065 bits/k > 0: True

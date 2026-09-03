@@ -222,6 +222,91 @@ sobre patrones + Parseval + (H∞) uniforme) debe dar `o(E[dev²])`, con el deta
 cantidad promediada es cuadrática en los sesgos (usa `bias̃⁴`-tipo, que (H∞) acota puntualmente:
 `≤ m^{−2+4η}`). **Es la misma maquinaria; no está escrito.** Con esto P1 se cerraría bajo (H∞).
 
+## 8. POST-GATE (03/09, tres agentes: `GATE_lema_agregado_G{1,2,3}_2026-09-03.md`) — la versión corregida y su etiqueta
+
+**Saldo: 2 BLOQUEANTES (de enunciado/consumo, no de mecánica) + 7 GRAVES + menores. Lo que
+sobrevive, lo que cambia, lo que falta:**
+
+```
+ ✔ §2 Parseval con el modelo producto, ortonormalidad de c_J, |c_J| ≤ γ^|J|     EXACTO (≤ 2,7e−15, 12 hosts, todos los π)   [G1]
+ ✔ switching §3bis (flip compensado)                                          0 fallas / 32.800 + 3.410 movimientos;
+                                                                              biyección exacta; h_i flipea, h_{i′} intactos   [G1, G3]
+ ✘ (CD) «comparar términos principales»                                       TAUTOLOGÍA (los dos lados son la misma suma)  [G1, G2]
+ ★ forma correcta: (DIR) por lado, (t+1)|A_{t+1}| = Σ_T Σ_{Π_S} N^{D∖T}(π)     exacta en enteros (174/174, ~40.000 T)        [G1, G2]
+ ★ con (DIR) la CS lleva el peso μ̄ a la PRIMERA potencia ⟹ NO pierde γ^s:
+   los Pasos 5/5′/5′b, la cláusula «L = O(1) niveles» y «ε ≲ 0,07» SOBRAN.
+   La cota √(#clases) para el peso producto era FALSA (contraejemplo exacto)     [G2, G1]
+ ✘ Paso 4: μ(Π_S) ≥ m^{−c/2}                                                    FALSO: ⟨μ(Π_T)⟩ ≈ m^{−0,62c} (n₀ ≈ 0,40(k−1)
+                                                                              libres, no k/2; ajuste a+b/k: a = −0,61/−0,65);
+                                                                              criterio prefijado FALLA (42–81 % vs 90 %)      [G2]
+ ★ exponente corregido: (1,62c − 1)/2 + η = −0,080+η ; cierre c < 0,62
+   (T1: −0,068 ; T2: −0,078). Y hace falta PROBAR la cota de masa media (hoy MEDIDA)   [G2]
+ ✘ Paso 6 «para todo S / todo t»                                                falta la CS sobre T (promedio sobre T
+                                                                              admisibles de la rebanada); colas t lejos de t̄
+                                                                              tienen masa 25× menor: restringir |t−t̄| ≤ C√r   [G2]
+ ✘ §3bis «condicionar a las otras anclas es gratis»                             BLOQUEANTE: cada configuración h lleva ≈ 2^{−w}
+                                                                              de la masa ⟹ error por condicional
+                                                                              2^{(w−1)/2}·m^{−0,08}; la cadena (1+ε)^w sólo
+                                                                              cubre w ≲ 0,2k, NO la franja media             [G1, G2, G3]
+ ★ corrección VERIFICADA (0/40): la paridad como conteo directo firmado
+   Σ_T Σ_{Π_T} χ(π)N(π), |χ| = 1 ⟹ misma CS ⟹
+   |par_host − par_modelo| ≤ m^{−0,080+η}  ABSOLUTO, para todo w              [G2]
+ ✘ «término principal = cociente del ENSEMBLE (T-ens)»                          BLOQUEANTE: lo que sale es el modelo producto con
+                                                                              perfil sobre las (k−1)-sub-cores REALES del host
+                                                                              (Σ_T no cancela); igualar al ensemble es un
+                                                                              enunciado de conteo de subgrafos de orden k−1,
+                                                                              afirmado y no probado                           [G1, G3]
+ ✘ Paso 1 sub-hosts (sólo (IND-D) externo)                                      GRAVE de redacción, inocuo: el recentrado en U es
+                                                                              de 2º orden (residuo O(|J|B²)); restringir J∩{w,w′}=∅  [G1]
+ ✘ (H∞) con η < 0,02                                                            excluye a gnp (η realizado 0,27–0,40 a m ≤ 192;
+                                                                              < 0,08 desde m ≈ 2^70): la cláusula va η < 0,08   [G3]
+ ★ (H∞) a orden 2 FUERZA sd(p_u) ≤ ½ m^{−1/4+η/2}: implica casi-regularidad
+   mucho más fuerte que ε = 0,2 (el host con perfil [0,4, 0,65] está FUERA)     [G3]
+ ★ (H∞) NO implica (H2) (bipartición plantada δ = ½m^{−1/4}: λ₁ ≈ m^{3/4})      ⟹ 𝒞 lleva las dos                    [G3]
+ ✘ dominio de N_S: V∖(F∪{a,b}), no V∖R (5–20 % de matches en J₀∪{a,b} a m ≤ 48)   [G1, G3]
+ ✘ §6 E.2-B: la identidad vale con √(p_a q_a), q̄_a := p_a, suma sobre V y
+   ≤ k₁+2 términos de borde (a m = 40 del orden del principal)                   [G3]
+```
+
+### 8.1 El lema, como queda — **Probado módulo la cota de masa (Paso 4), en forma (DIR)**
+
+> **Lema Agregado (un nivel).** Bajo (H∞) a orden `k+1` con `η < 0,08`, para toda celda, rebanada y
+> ancla `i`, y `t` en el bulk (`|t − t̄| ≤ C√r`):
+> ```
+>    |A_{t+1}| / |A_t|  =  ρ^{prod,host}(t) · (1 + O(m^{−0,080+η}))
+> ```
+> donde `ρ^{prod,host}(t) := ((r−d₀)/d₁)·Σ_T μ(Π¹_S(T))/Σ_T μ(Π⁰_S(T))` es el cociente del **modelo
+> producto con perfil evaluado sobre las `(k−1)`-sub-cores reales del host** (los `T`), y la misma
+> cota, ABSOLUTA, vale para la paridad: `|par_host − par^{prod,host}| ≤ m^{−0,080+η}`.
+> *Prueba*: (DIR) por lado + §2 Parseval + CS con peso `μ̄` + (H∞) uniforme + la cota de masa
+> `⟨μ(Π_T)⟩ ≥ m^{−0,62c−o(1)}` (**MEDIDA 7599/7599, sin prueba**: es un enunciado sobre la familia
+> de patrones admisibles, combinatoria de la ventana; el único insumo no probado del nivel).
+
+### 8.2 Lo que falta para la VARA: el nivel `k−1` es host, no ensemble — **Esquema (la iteración)**
+
+El error absoluto `m^{−0,080+η}` decae más rápido que lo que la vara pide (`0,154 > 0,087` bits
+por vértice en la franja media, `w ≈ k/2`) [G2]. Pero `par^{prod,host}` NO es `par^{ens}`: la
+cancelación de la paridad vive en la **distribución de las sub-cores `T`** (sus grados internos,
+que fijan `Π_T` y las anclas forzadas), y el lema de un nivel toma esa distribución como dato del
+host. Para llegar a T-ens hay que **iterar**: la distribución de las `(k−1)`-sub-cores compatibles
+del host es la del modelo producto sobre las `(k−2)`-sub-cores, etc., cada nivel con el mismo
+lema (error relativo agregado `m^{−0,08}` por nivel) ⟹ costo total `k·m^{−0,08+η} = o(1)` — **en
+agregado**, no puntual (puntualmente `2^s m^{−1/2} ≥ 1` [G3]). Es una inducción MW sobre `ℓ =
+1..k` cuya hipótesis inductiva es la ley conjunta de los grados internos y bits de anclas de las
+`ℓ`-sub-cores compatibles; cada paso necesita la cota de masa (Paso 4) en su nivel. **No está
+escrita.** Con ella: `par_host = par^{ens} + O(k·m^{−0,08+η})` y la vara del lado host = T-ens.
+
+### 8.3 Etiquetas finales del lema
+
+```
+ un nivel (8.1)                 PROBADO módulo la cota de masa media (Paso 4), forma (DIR), exponente −0,080+η
+ cota de masa media             MEDIDO (7599/7599); prueba pendiente: combinatoria de Π_T (libres ≈ 0,40(k−1))
+ iteración host → ensemble (8.2) ESQUEMA — la última pieza, inducción MW de k niveles
+ (H∞) como hipótesis            η < 0,08; implica sd(p) ≤ ½m^{−1/4}; no implica (H2); 𝒞 := (H2) ∧ (H∞)
+ (L-corr), (IND-D) externo      corolarios del nivel (con Paso 1 corregido); (4a-ν) innecesario
+ E.2-B (§6)                     misma maquinaria; identidad corregida (G3); Esquema
+```
+
 ## 7. Qué queda para que esto sea un teorema
 
 1. **Gate adversarial** de §3 (una sesión, 2–3 agentes): en particular los pasos 4 (constante de

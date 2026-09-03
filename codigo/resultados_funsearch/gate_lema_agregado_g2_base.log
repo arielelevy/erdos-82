@@ -1,0 +1,86 @@
+D:\Apps\Teorema\codigo\gate_lema_agregado_g2.py:133: RuntimeWarning: invalid value encountered in divide
+  xt = (X - p[None, :]) / np.sqrt(p * (1 - p))[None, :]
+D:\Apps\Teorema\codigo\gate_lema_agregado_g2.py:141: RuntimeWarning: invalid value encountered in divide
+  cf = np.where(PAT == 1, sq / p, -sq / (1 - p))          # (npat, s): factor por coordenada
+
+=== (d) bookkeeping de exponentes, formula (3c/2 - 1)/2 + eta  y  c - 1 + 2eta,  -c/2 ===
+   A2/doc c=0,52   : e(S) exp = -0.4800+2eta ; mu exp = -0.2600 ; error = -0.1100+eta ; cruzado (producto) = -0.2200+2eta ; c<2/3: True
+   T1 c=0,5356     : e(S) exp = -0.4644+2eta ; mu exp = -0.2678 ; error = -0.0983+eta ; cruzado (producto) = -0.1966+2eta ; c<2/3: True
+   T2 c=0,5224     : e(S) exp = -0.4776+2eta ; mu exp = -0.2612 ; error = -0.1082+eta ; cruzado (producto) = -0.2164+2eta ; c<2/3: True
+   eps=0.2 p-=0.5: r+/r- = 1.500; max/min mubar sobre Pi ~ r^(k/4) = m^+0.0760; perdida en el error sqrt = m^+0.0380  (cota gamma^s del doc: m^+0.1521)
+   eps=0.2 p-=0.54: r+/r- = 1.568; max/min mubar sobre Pi ~ r^(k/4) = m^+0.0844; perdida en el error sqrt = m^+0.0422  (cota gamma^s del doc: m^+0.2289)
+   eps=0.1 p-=0.5: r+/r- = 1.222; max/min mubar sobre Pi ~ r^(k/4) = m^+0.0376; perdida en el error sqrt = m^+0.0188  (cota gamma^s del doc: m^+0.0753)
+   eps=0.07 p-=0.5: r+/r- = 1.151; max/min mubar sobre Pi ~ r^(k/4) = m^+0.0263; perdida en el error sqrt = m^+0.0132  (cota gamma^s del doc: m^+0.0526)
+
+=== (G2-cl) contraejemplo a  |sum_Pi mubar^2 D| / W  <=  sqrt(#cl) sqrt(mu(Pi) e) / W   (2 clases) ===
+   delta     N     sup|sum mubar^2 D|/sqrt(e)   cota doc sqrt(#cl mu(Pi))   cota correcta sqrt(sum mubar^3)   doc/sup
+    0.50      4         1.2247                     2.4495                    1.2247         2.000
+    0.20     25         1.0954                     3.4641                    1.0954         3.162
+    0.10    100         1.0488                     4.6904                    1.0488         4.472
+    0.05    400         1.0247                     6.4807                    1.0247         6.325
+    0.01  10000         1.0050                    14.2127                    1.0050        14.142
+   (doc/sup < 1 => la cota escrita es FALSA; la correcta es sqrt(e sum_Pi mubar^3)/W, con perdida sqrt(disp_T) sobre sqrt(e/mu(Pi)))
+
+=== gnp_m32: m=32 k=6 w=2  p_col in [0.281,0.562] (p+/p- = 2.000)  2^(-k/2)/k = 0.0208
+  celdas con #F>=20: 12/12   S distintos: 2424   (S,x): 4024   [15 s]
+  mu(Pi_S) pooled, S distintos        : p10/med/p90 = 0.0100/0.0334/0.0832  |  log2/k p10/med/p90 = -1.108/-0.817/-0.598  |  frac >= 2^(-k/2)/k: 0.721  |  log2(<mu>)/k = -0.767
+  mu(Pi_S) por rebanada, S distintos  : p10/med/p90 = 0.0059/0.0157/0.0410  |  log2/k p10/med/p90 = -1.232/-0.998/-0.768  |  frac >= 2^(-k/2)/k: 0.368  |  log2(<mu>)/k = -0.933
+  mu(Pi_S) pooled, pond. #x           : p10/med/p90 = 0.0120/0.0404/0.1338  |  log2/k p10/med/p90 = -1.063/-0.772/-0.484  |  frac >= 2^(-k/2)/k: 0.805  |  log2(<mu>)/k = -0.694
+  mu(Pi_S) por rebanada, pond. #x     : p10/med/p90 = 0.0070/0.0198/0.0501  |  log2/k p10/med/p90 = -1.195/-0.943/-0.720  |  frac >= 2^(-k/2)/k: 0.481  |  log2(<mu>)/k = -0.884
+  coordenadas LIBRES n0 (de k-1=5): distribucion {0: 88, 1: 371, 2: 788, 3: 775, 4: 353, 5: 49}  media 2.45 (0.49 de k-1); fraccion FORZADA media 0.51
+  por rebanada q: <mu(Pi^sl)> y #S: {1: (0.0323, 307), 3: (0.0189, 2113), 5: (0.0132, 4)}
+  por t=|T' n N(i)|: <mu(Pi^(bit i=1))>, <mu(Pi^(bit i=0))>, #T: {0: (0.0279, 0.0152, 82), 1: (0.0277, 0.0101, 798), 2: (0.0237, 0.0194, 1193), 3: (0.0162, 0.0254, 351)}
+  dispersion CS real disp_T: p10/med/p90 = 1.005/1.060/1.129  log2(disp)/k med = +0.0139  max = 1.329  |  max/min mubar sobre Pi: med 1.988 max 13.255 |  gamma=1.599, gamma^(2s) = 711.9
+  #clases (mubar distintos en Pi_T): continuo med 4 max 20  vs |Pi_T| med L=2 niveles med 2 max 4
+  (CD) izq == der == suma_T: 42/42 (celda,t)   (DIR) exacta: 42/42   (PAR) max|N - |U|mubar(1+D)| = 2.66e-15
+  cociente |A_t+1|/|A_t| vs modelo producto (n=23): err rel p10/med/p90 = -0.312/-0.109/+0.695  max|err| 1.124
+     error por suma |L1/M1-1|: med 0.194 max 0.639  cota CS med 9.162  violaciones 0/23   |   |L0/M0-1|: med 0.245 max 0.517  cota CS med 10.316  violaciones 0/23
+     cota CS / error real (mediana): 55.9x
+
+=== gnp_m40: m=40 k=6 w=2  p_col in [0.300,0.650] (p+/p- = 2.167)  2^(-k/2)/k = 0.0208
+  celdas con #F>=20: 12/12   S distintos: 6978   (S,x): 13920   [37 s]
+  mu(Pi_S) pooled, S distintos        : p10/med/p90 = 0.0112/0.0363/0.0693  |  log2/k p10/med/p90 = -1.080/-0.797/-0.642  |  frac >= 2^(-k/2)/k: 0.675  |  log2(<mu>)/k = -0.758
+  mu(Pi_S) por rebanada, S distintos  : p10/med/p90 = 0.0066/0.0172/0.0424  |  log2/k p10/med/p90 = -1.208/-0.977/-0.760  |  frac >= 2^(-k/2)/k: 0.378  |  log2(<mu>)/k = -0.920
+  mu(Pi_S) pooled, pond. #x           : p10/med/p90 = 0.0133/0.0440/0.1567  |  log2/k p10/med/p90 = -1.039/-0.751/-0.446  |  frac >= 2^(-k/2)/k: 0.796  |  log2(<mu>)/k = -0.663
+  mu(Pi_S) por rebanada, pond. #x     : p10/med/p90 = 0.0076/0.0217/0.0587  |  log2/k p10/med/p90 = -1.172/-0.921/-0.682  |  frac >= 2^(-k/2)/k: 0.524  |  log2(<mu>)/k = -0.859
+  coordenadas LIBRES n0 (de k-1=5): distribucion {0: 264, 1: 1081, 2: 2218, 3: 2213, 4: 998, 5: 204}  media 2.46 (0.49 de k-1); fraccion FORZADA media 0.51
+  por rebanada q: <mu(Pi^sl)> y #S: {1: (0.0312, 85), 3: (0.0219, 6602), 5: (0.0166, 291)}
+  por t=|T' n N(i)|: <mu(Pi^(bit i=1))>, <mu(Pi^(bit i=0))>, #T: {0: (0.027, 0.0136, 724), 1: (0.0227, 0.0229, 2937), 2: (0.0178, 0.0243, 2762), 3: (0.0079, 0.0252, 555)}
+  dispersion CS real disp_T: p10/med/p90 = 1.003/1.047/1.108  log2(disp)/k med = +0.0110  max = 1.219  |  max/min mubar sobre Pi: med 1.830 max 7.188 |  gamma=1.528, gamma^(2s) = 376.6
+  #clases (mubar distintos en Pi_T): continuo med 4 max 20  vs |Pi_T| med L=2 niveles med 2 max 4
+  (CD) izq == der == suma_T: 42/42 (celda,t)   (DIR) exacta: 42/42   (PAR) max|N - |U|mubar(1+D)| = 3.11e-15
+  cociente |A_t+1|/|A_t| vs modelo producto (n=25): err rel p10/med/p90 = -0.248/+0.085/+1.005  max|err| 1.753
+     error por suma |L1/M1-1|: med 0.117 max 0.948  cota CS med 8.743  violaciones 0/25   |   |L0/M0-1|: med 0.177 max 1.302  cota CS med 9.330  violaciones 0/25
+     cota CS / error real (mediana): 59.4x
+
+=== casireg_eps0.2_m48: m=48 k=6 w=2  p_col in [0.312,0.646] (p+/p- = 2.067)  2^(-k/2)/k = 0.0208
+  celdas con #F>=20: 12/12   S distintos: 10533   (S,x): 21376   [65 s]
+  mu(Pi_S) pooled, S distintos        : p10/med/p90 = 0.0104/0.0332/0.0555  |  log2/k p10/med/p90 = -1.098/-0.819/-0.695  |  frac >= 2^(-k/2)/k: 0.642  |  log2(<mu>)/k = -0.793
+  mu(Pi_S) por rebanada, S distintos  : p10/med/p90 = 0.0061/0.0158/0.0375  |  log2/k p10/med/p90 = -1.224/-0.997/-0.790  |  frac >= 2^(-k/2)/k: 0.308  |  log2(<mu>)/k = -0.951
+  mu(Pi_S) pooled, pond. #x           : p10/med/p90 = 0.0122/0.0396/0.1445  |  log2/k p10/med/p90 = -1.059/-0.776/-0.465  |  frac >= 2^(-k/2)/k: 0.777  |  log2(<mu>)/k = -0.695
+  mu(Pi_S) por rebanada, pond. #x     : p10/med/p90 = 0.0074/0.0195/0.0515  |  log2/k p10/med/p90 = -1.179/-0.946/-0.713  |  frac >= 2^(-k/2)/k: 0.457  |  log2(<mu>)/k = -0.884
+  coordenadas LIBRES n0 (de k-1=5): distribucion {0: 367, 1: 1707, 2: 3469, 3: 3411, 4: 1375, 5: 204}  media 2.41 (0.48 de k-1); fraccion FORZADA media 0.52
+  por rebanada q: <mu(Pi^sl)> y #S: {1: (0.025, 521), 3: (0.0189, 9690), 5: (0.0173, 322)}
+  por t=|T' n N(i)|: <mu(Pi^(bit i=1))>, <mu(Pi^(bit i=0))>, #T: {0: (0.0212, 0.0047, 852), 1: (0.0208, 0.017, 4102), 2: (0.0183, 0.0202, 4585), 3: (0.01, 0.0256, 994)}
+  dispersion CS real disp_T: p10/med/p90 = 1.002/1.038/1.105  log2(disp)/k med = +0.0090  max = 1.320  |  max/min mubar sobre Pi: med 1.659 max 9.311 |  gamma=1.483, gamma^(2s) = 249.4
+  #clases (mubar distintos en Pi_T): continuo med 4 max 20  vs |Pi_T| med L=2 niveles med 2 max 4
+  (CD) izq == der == suma_T: 45/45 (celda,t)   (DIR) exacta: 45/45   (PAR) max|N - |U|mubar(1+D)| = 3.11e-15
+  cociente |A_t+1|/|A_t| vs modelo producto (n=29): err rel p10/med/p90 = -0.428/+0.002/+0.510  max|err| 2.816
+     error por suma |L1/M1-1|: med 0.139 max 0.582  cota CS med 8.708  violaciones 0/29   |   |L0/M0-1|: med 0.150 max 0.585  cota CS med 8.091  violaciones 0/29
+     cota CS / error real (mediana): 59.7x
+
+=== ancho_P1_m48: m=48 k=6 w=2  p_col in [0.292,0.708] (p+/p- = 2.429)  2^(-k/2)/k = 0.0208
+  celdas con #F>=20: 12/12   S distintos: 6859   (S,x): 13168   [68 s]
+  mu(Pi_S) pooled, S distintos        : p10/med/p90 = 0.0087/0.0291/0.0676  |  log2/k p10/med/p90 = -1.140/-0.851/-0.648  |  frac >= 2^(-k/2)/k: 0.662  |  log2(<mu>)/k = -0.805
+  mu(Pi_S) por rebanada, S distintos  : p10/med/p90 = 0.0056/0.0159/0.0383  |  log2/k p10/med/p90 = -1.246/-0.995/-0.784  |  frac >= 2^(-k/2)/k: 0.353  |  log2(<mu>)/k = -0.947
+  mu(Pi_S) pooled, pond. #x           : p10/med/p90 = 0.0114/0.0371/0.0965  |  log2/k p10/med/p90 = -1.076/-0.792/-0.562  |  frac >= 2^(-k/2)/k: 0.783  |  log2(<mu>)/k = -0.728
+  mu(Pi_S) por rebanada, pond. #x     : p10/med/p90 = 0.0073/0.0203/0.0467  |  log2/k p10/med/p90 = -1.183/-0.937/-0.737  |  frac >= 2^(-k/2)/k: 0.486  |  log2(<mu>)/k = -0.894
+  coordenadas LIBRES n0 (de k-1=5): distribucion {0: 298, 1: 1470, 2: 2249, 3: 2073, 4: 691, 5: 78}  media 2.24 (0.45 de k-1); fraccion FORZADA media 0.55
+  por rebanada q: <mu(Pi^sl)> y #S: {1: (0.0209, 185), 3: (0.0164, 4271), 5: (0.0247, 2403)}
+  por t=|T' n N(i)|: <mu(Pi^(bit i=1))>, <mu(Pi^(bit i=0))>, #T: {0: (0.0201, 0.0008, 255), 1: (0.0202, 0.0125, 1854), 2: (0.0206, 0.0123, 3164), 3: (0.0301, 0.0147, 1586)}
+  dispersion CS real disp_T: p10/med/p90 = 1.002/1.043/1.134  log2(disp)/k med = +0.0102  max = 1.404  |  max/min mubar sobre Pi: med 1.800 max 24.873 |  gamma=1.558, gamma^(2s) = 498.3
+  #clases (mubar distintos en Pi_T): continuo med 4 max 20  vs |Pi_T| med L=2 niveles med 2 max 4
+  (CD) izq == der == suma_T: 45/45 (celda,t)   (DIR) exacta: 45/45   (PAR) max|N - |U|mubar(1+D)| = 3.55e-15
+  cociente |A_t+1|/|A_t| vs modelo producto (n=31): err rel p10/med/p90 = -0.523/-0.204/+0.382  max|err| 0.837
+     error por suma |L1/M1-1|: med 0.190 max 1.074  cota CS med 8.678  violaciones 0/31   |   |L0/M0-1|: med 0.263 max 1.867  cota CS med 9.725  violaciones 0/31
+     cota CS / error real (mediana): 41.4x

@@ -75,6 +75,11 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   cap, la fracción OOS de `k`-conjuntos pesados es **0** (3 seeds × 2 definiciones, 23.000
   muestras) contra 28–62 % del poder sin (H1)/(H2): **la clase excluye la pesadez genérica** en
   el único `m` medible (⚠ instrumento `UInt64`: sólo `m ≤ 64`; el régimen asintótico no se prueba).
+- ⚠⚠ **P1 (E.2-B host fijo) NO es escritura** (03/09, `pelicula_completa` §5.4bis): con
+  `k₁ = k−1 = Θ(log m)` el telescopio condiciona al patrón interno completo de una
+  `Θ(log m)`-tupla — el mismo núcleo `k`-local abierto que la vara ((IND-D)/(4a-ν)); y la forma
+  `max_π` no vale puntualmente para `c > ½`: hay que enunciarlo en `L¹` sobre `π`. Un solo lema
+  agregado serviría a E.2-B y a (L-marg). `E2_acople` «sin ítems abiertos» estaba sobre-declarado.
 - **PAPER A: LISTO, gateado dos veces, esperando decisión de envío.**
   `paper/retencion/main.tex` (11 pp, compila limpio) + `RESUMEN_envio_2026-08-21.md`.
   Es la **reducción bifase por spread**: paso `(ρ,θ)` uniforme con `p>1` + endgame `γ>0`

@@ -297,6 +297,22 @@ K1 y K2 no matan la arquitectura. Lo que queda es K3 (la vara, lado host: switch
 + (4a)) como único ítem de investigación, y P1–P8 + LaTeX como escritura con riesgo. Ambos
 tests dejaron una etiqueta corregida cada uno (exponente de E.2-B; umbral de (H2) a `m` chico).
 
+### 5.4bis ⚠⚠ P1 NO es escritura (03/09): E.2-B comparte el núcleo abierto de la vara
+
+Al ir a escribir P1 (E.2-B en host fijo): el «telescopio arista por arista» de `E2_acople` §4(v)
+condiciona una `k₁`-tupla a su patrón interno COMPLETO (`C(k₁,2)+2k₁` bits) y afirma que cada bit
+cuesta `Cβ₂`. Con **`k₁ = |F₀| = k−1 = Θ(log m)`** (`SMOOTH_S2`, `E2_acople:120`) eso es un evento
+`2^{−C(k₁,2)} = m^{−Θ(log m)}` y la afirmación es sobre la **familia de copias inducidas etiquetadas
+de un grafo de `Θ(log m)` vértices** con un estadístico externo — el mismo objeto `k`-local que el
+lema de fibras de n3 (allí en el ensemble) y que (IND-D)/(4a-ν) en la vara. **No lo controla (H2)**
+(orden 2) y la forma `max_π` **no puede valer puntualmente** para `c > ½` ni bajo (H∞) (CS da
+`2^k·m^{−1/2} = m^{0,02}`); la cota de covarianza sólo necesita la forma **`L¹` sobre `π` pesada
+por `P(π)`**, que es la que hay que enunciar. ⟹ **P1 pasa de «escritura» a «mismo núcleo abierto
+que la vara»**: un único lema agregado del tipo «los estadísticos externos condicionados al
+patrón interno de una `Θ(log m)`-tupla son `L¹`-cercanos a los no condicionados» serviría a los
+dos (E.2-B y (L-marg)). La etiqueta «Reducción sin ítems abiertos» de `E2_acople` estaba
+sobre-declarada; la auditoría ya lo había marcado («host fijo sólo a primer orden»).
+
 ### 5.5 Orden propuesto (una decisión)
 
 **K1 y K2 primero, porque son baratos y pueden matar la arquitectura antes de invertir en

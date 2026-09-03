@@ -92,6 +92,15 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   `𝒞 := {(H2) ∧ (H∞)}`**; costo 5–7 semanas (gate del lema, E.2-B en L¹, P2–P8, LaTeX); se pierde
   la franja «sesgos raros pero constantes» (código-ventana), donde la vara se MIDE pero no se
   prueba — (HEAVY)/(IND-D) queda como conjetura declarada.
+- ⚠⚠ **GATE del Lema Agregado (03/09 tarde, 3 agentes, §8 de la nota)**: 2 bloqueantes + 7
+  graves, TODOS con arreglo. Sobrevive **un nivel** en forma (DIR) con exponente **`−0,080+η`**
+  (masa admisible `m^{−0,62c}`, no `m^{−c/2}`; cierre `c < 0,62`), Parseval exacto, switching
+  0/36.000 fallas, y la paridad como **conteo firmado directo** (error ABSOLUTO `m^{−0,08}`, que
+  decae más rápido que la vara: 0,154 vs 0,087 bits/vértice). ✘ (CD) era tautología; ✘ «condicionar
+  anclas es gratis» falso (masa `2^{−w}`); ✘ **«término principal = ensemble» NO probado**: es el
+  modelo producto sobre las sub-cores del HOST ⟹ falta la **iteración MW de `k` niveles**
+  (Esquema, costo agregado `k·m^{−0,08}`), y **la cota de masa media** (Paso 4, MEDIDA 7599/7599,
+  sin prueba). (H∞) con `η < 0,08`; fuerza `sd(p) ≤ ½m^{−1/4}`; no implica (H2).
 - **PAPER A: LISTO, gateado dos veces, esperando decisión de envío.**
   `paper/retencion/main.tex` (11 pp, compila limpio) + `RESUMEN_envio_2026-08-21.md`.
   Es la **reducción bifase por spread**: paso `(ρ,θ)` uniforme con `p>1` + endgame `γ>0`

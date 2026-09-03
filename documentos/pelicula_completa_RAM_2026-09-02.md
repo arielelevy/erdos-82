@@ -346,6 +346,15 @@ por (H2) sola cierra sii `c < (2/3)(1−b₀)`, con `b₀ ∈ (0,1424, 0,1966)` 
 en el papel, sin holgura numérica, y aun así deja (HEAVY) abierto. ⟹ **(H∞) es la única salida que
 convierte lo abierto en escritura.**
 
+**Post-gate del Lema Agregado (03/09 tarde, `lema_agregado_Hinf` §8).** El lema sobrevive como
+**un nivel** (forma (DIR), exponente `−0,080+η`, paridad como conteo firmado directo con error
+absoluto que decae más rápido que la vara), módulo la **cota de masa media** (medida, sin prueba). Lo
+que el gate agregó al camino: **la iteración host→ensemble de `k` niveles** (el término principal
+es el modelo producto sobre las sub-cores del HOST, no T-ens; Esquema, inducción MW, costo agregado
+`k·m^{−0,08}`). ⟹ el punto 1 del camino pasa a ser: (1a) probar la cota de masa `⟨μ(Π_T)⟩ ≥
+m^{−0,62c}` (combinatoria de la ventana), (1b) escribir la iteración, (1c) segundo gate. Suma
+1–2 semanas al total: **6–9 semanas**.
+
 **El camino y su costo, sin maquillaje.**
 ```
  1  gate adversarial del Lema Agregado (Pasos 4, 5′b, 6)                        1 sesión (2–3 agentes)

@@ -388,6 +388,13 @@ para eso. Es el enunciado abierto en su forma más chica:
 Con (COLA-e), la Ruta B cierra (CONTEO-PRECISO) con maquinaria MW estándar; sin ella, ambas
 rutas quedan en Esquema. Etiqueta: **Reducción (a COLA-e) + Medido (8/8 sin cola)**.
 
+> ⛔ **(COLA-e) RETIRADO como intermedio (02/09 noche, `COLAe_sintesis_2026-09-02.md`).** Es
+> FALSO en la clase: el host código-ventana de A1 (en clase: P1–P4, (H1), (H2), layer-cake, (RB))
+> tiene `Var_S(e)/E[e]² ≈ m^{0,26}`. Pero **la vara no lo necesita**: A3 mostró que basta
+> **(4a-ν)** `Λ^D ≤ (τ/4)·m^{0,207}` (primer momento, peso `den²`, holgura polinomial), y el host
+> código-ventana, pasado por los tres instrumentos, da alineación al nivel gnp y `Λ_j ≈ 1`.
+> La forma `sup` de (4a) es falsa (A2); la `L¹` es la que vale. Ver la síntesis.
+
 ## 6. ⚠⚠ Evaluación de viabilidad (02/09, mediodía) — ⛔ RETRACTADA a la tarde: ver `rareza_sesgos_H2_2026-09-02.md`
 
 > **RETRACTACIÓN (02/09 tarde).** Lo de abajo usa sólo el layer-cake y **olvida (H2)**, que es

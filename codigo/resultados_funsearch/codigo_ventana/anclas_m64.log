@@ -1,0 +1,3 @@
+  cv_m64_g2_s1:  20 celdas | (L0-1) corr(b_i, 1-2p_i)=+0.353 pend=+0.82  |b| med=0.248 |1-2p| med=0.133 | lam=0.0241 (tasa 0.628)  lam_prod=0.0034  lam_corr=0.0227  lam_prod/lam=0.14  | |par| med=0.147
+  cv_m64_g4_s1:  20 celdas | (L0-1) corr(b_i, 1-2p_i)=+0.254 pend=+0.81  |b| med=0.238 |1-2p| med=0.100 | lam=0.0451 (tasa 0.679)  lam_prod=0.0074  lam_corr=0.0361  lam_prod/lam=0.16  | |par| med=0.210
+  gnp_m64_ctrl:  20 celdas | (L0-1) corr(b_i, 1-2p_i)=+0.141 pend=+0.39  |b| med=0.336 |1-2p| med=0.117 | lam=0.0325 (tasa 0.652)  lam_prod=0.0120  lam_corr=0.0222  lam_prod/lam=0.37  | |par| med=0.181

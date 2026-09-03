@@ -1,0 +1,4 @@
+cv_m128_g2_s1: "hom":8 "tasa_lam":0.738071 "tasa_agg":0.713493 "sum_nF":3164338 
+cv_m128_g4_s1: "hom":9 "tasa_lam":0.72842 "tasa_agg":0.71061 "sum_nF":3610468 
+gnp_m128_s1: "hom":9 "tasa_lam":0.733462 "tasa_agg":0.691201 "sum_nF":3748375 
+gnp_m128_s2: "hom":8 "tasa_lam":0.696466 "tasa_agg":0.6523 "sum_nF":4041292 

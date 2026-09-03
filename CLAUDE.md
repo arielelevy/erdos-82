@@ -51,6 +51,16 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   de un sub-host de tamaño lineal es `(|U|/m)^k` veces el del host a factor `e^{O(1)}`.
   ⚠ M1 NO lo da (es cota inferior con holgura `m^{Θ(y)}`). Único abierto técnico de la
   vara, con insumo nombrado ((RB) k-local) y K1 como hipótesis del sub-host.
+- ★★ **Sesiones frescas sobre (COLA-e) (02/09 noche, `documentos/COLAe_sintesis_2026-09-02.md`)**:
+  **(COLA-e) es FALSO en la clase** (A1: host «código-ventana», en clase con todas las
+  hipótesis, `Var/E² ≈ m^{0,26}`; Teorema A1 aísla todo el orden 4 en `D_j`, 4 filas distintas,
+  que ninguna cota espectral da). **Y la vara NO lo necesita** (A3: contabilidad `ν_w` exacta,
+  holgura `0,207`): basta **(4a-ν)**, el factor de selección en `L¹` pesado por `den²`
+  `≤ m^{0,207}`. La forma `sup` de (4a) es FALSA (A2: selección individual 3,5×); el
+  switching agregado cierra con exponente `−0,01` sólo si `c < 0,533` (finísimo). ★ Test
+  decisivo: el host código-ventana pasado por los tres instrumentos da alineación gnp-nivel
+  (`m = 64, 128`) y `Λ_j ≈ 1`. ⟹ **abierto de la vara = (4a-ν)**; rutas: cota de razón por
+  clase atípica (nuevo, con test en ese host), o `κ_j = O(1)` = energía aditiva = rama B.
 - **PAPER A: LISTO, gateado dos veces, esperando decisión de envío.**
   `paper/retencion/main.tex` (11 pp, compila limpio) + `RESUMEN_envio_2026-08-21.md`.
   Es la **reducción bifase por spread**: paso `(ρ,θ)` uniforme con `p>1` + endgame `γ>0`

@@ -157,6 +157,12 @@ PROXIMO (una decisión) escribir el lema host con la hipótesis casi-regular exp
                      10/10: b_i = cociente hipergeometrico de dos puntos en el valor clavado;
                      casi-regular => |b_i| <= 1/2 => Π|b_i| <= 2^{-w} << vara. FALTA: el
                      tilt-producto host (= (3a), genero n1/MW). (L-corr) = (H1)/(H_2).
+★ 02-03/09 COLA-e    documentos/COLAe_sintesis_2026-09-02.md. (COLA-e) FALSO en la clase (host
+                     codigo-ventana, A1) pero la vara NO lo necesita (A3): basta (4a-nu), L1 con
+                     peso den^2, holgura m^{0,207}, medido ~1 en 7 familias incl. la de cola pesada;
+                     la clase atipica (sesgo 1/2) no mueve la ventana (r_J ~ 1, RZ 6/6). Forma sup
+                     de (4a) FALSA (A2). ABIERTO = (4a-nu); rutas: razon por clase atipica (ii) o
+                     kappa_j = O(1) = rama B (iii); switching agregado cierra solo si c < 0,533.
 ```
 
 ## 6. Otras líneas vivas (sin trabajo asignado)

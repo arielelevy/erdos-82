@@ -1,0 +1,3 @@
+gnp_m64_s1.txt: m=64 |W|=32  J duales de tamano 4 con |bias|>=0,4: 48 de 35960
+  k=6: P(W)=0.1033 | r_J DUALES: med=0.831 min=0.246 max=2.214 | r_J AZAR: med=0.831 min=0.366 max=2.045 | sep med=1.00 | (RZ-1) OK  (RZ-2) OK
+  k=8: P(W)=0.0134 | r_J DUALES: med=1.004 min=0.370 max=1.958 | r_J AZAR: med=0.893 min=0.451 max=1.905 | sep med=1.12 | (RZ-1) OK  (RZ-2) OK

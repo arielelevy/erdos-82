@@ -101,6 +101,27 @@ ruta de prueba de (4a-ν) (i) switching agregado: exponente −0,01, pide c < 0,
 la ruta típica           CLT local k-dim sobre cores típicos (MW), con la definición estable de A3 — ESCRITURA técnica
 ```
 
+## 6. La ruta (ii) testeada: la clase atípica NO mueve la ventana (03/09) — **Medido**
+
+`codigo/k3_razon_atipica.py` (criterios RZ-1..4 prefijados). En el host código-ventana, para `J ⊆ W`
+de tamaño 4 en el dual del código (`|bias_J| ≥ 0,4`; hay 2057/4002 de 35.960 en `g = 2/4`),
+`r_J := P(W(F) | F ⊇ J)/P(W(F))` con `W(F)` = `G[F]` ventana-regular (grados internos en `{q,q+1}`),
+contra `J` al azar del mismo tamaño en `W` (`|bias| < 0,25`); 25 `J` por clase, `F` exhaustivo/60k:
+
+```
+                    k=6: r_J duales  med/min/max      r_J azar med/min/max      sep    k=8: duales med      azar med    sep
+ cv g=2 (m=64)      1,08 / 0,35 / 2,64                0,88 / 0,34 / 2,22        1,23   1,12               0,67        1,66
+ cv g=4 (m=64)      0,75 / 0,18 / 3,88                0,74 / 0,12 / 1,81        1,01   0,99               0,72        1,38
+ gnp (control)      0,83 (48 J "duales" espurios)     0,83 / 0,37 / 2,05        1,00   1,00               0,89        1,12
+```
+
+**RZ-1..4 pasan 6/6**: la razón de ventana condicionada a contener un `J` de sesgo ½ es
+`e^{O(1)}` y **no se separa de la de un `J` al azar** más que `1,0–1,7×` en la mediana (la
+dispersión `0,2–3,9` es la variación genérica `J`-a-`J` por la estructura interna de `G[J]`, igual
+en gnp). ⟹ la conjetura de A1 §6 se confirma en su propio host: la clase atípica impone
+PARIDAD, no ventana, y la cota de razón `P(W | F ∈ 𝒜)/P(W) = e^{O(1)}` — que es lo que (4a-ν)
+consume — se cumple exactamente donde (COLA-e) falla.
+
 **Lectura.** La sesión cerró un intermedio falso y lo reemplazó por el enunciado mínimo que la
 vara consume, con holgura polinomial y medido a favor en el host que rompe la versión fuerte. El
 abierto es (4a-ν). De las tres rutas, la (ii) es la que tiene forma de lema nuevo y test concreto

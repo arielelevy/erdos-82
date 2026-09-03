@@ -163,6 +163,11 @@ PROXIMO (una decisión) escribir el lema host con la hipótesis casi-regular exp
                      la clase atipica (sesgo 1/2) no mueve la ventana (r_J ~ 1, RZ 6/6). Forma sup
                      de (4a) FALSA (A2). ABIERTO = (4a-nu); rutas: razon por clase atipica (ii) o
                      kappa_j = O(1) = rama B (iii); switching agregado cierra solo si c < 0,533.
+★ 03/09 PRUEBA 4a-nu documentos/prueba_4a_nu_2026-09-03.md. NO cierra. Queda: (4a-nu) = (IND-D)
+                     sobre conjuntos de acuerdo de pares; switching cierra sii c < (2/3)(1-b0);
+                     ★ b0 = 0,20 NO cierra T1: banda comun b0 in (0,1424, 0,1966) => FIJAR b0 = 0,17;
+                     residuo (HEAVY): k-conjuntos con deficiencia de rango F2 (e >= m^{0,44}),
+                     uniforme <= m^{-0,72}, falta no-seleccion m^{0,69} o exclusion por la clase.
 ```
 
 ## 6. Otras líneas vivas (sin trabajo asignado)

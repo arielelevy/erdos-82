@@ -61,6 +61,14 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   decisivo: el host código-ventana pasado por los tres instrumentos da alineación gnp-nivel
   (`m = 64, 128`) y `Λ_j ≈ 1`. ⟹ **abierto de la vara = (4a-ν)**; rutas: cota de razón por
   clase atípica (nuevo, con test en ese host), o `κ_j = O(1)` = energía aditiva = rama B.
+- **03/09 intento de prueba de (4a-ν)** (`documentos/prueba_4a_nu_2026-09-03.md`): no cierra,
+  pero (a) (4a-ν) ⟺ (IND-D) sobre conjuntos de acuerdo de pares (covarianza de dos bloques
+  disjuntos, Lema D); (b) el switching con error `L²` agregado cierra sii `c < (2/3)(1−b₀)`;
+  ★ (c) **`b₀ = 0,20` NO cierra T1** (`c = 0,5356 > 0,5333`): la banda que cierra T1 y T2 es
+  **`b₀ ∈ (0,1424, 0,1966)` ⟹ fijar `b₀ = 0,17`** (corte sigue pagando: `(1−σ)κ = 0,041 > δ*`);
+  (d) el residuo se localiza en (HEAVY): `k`-conjuntos con `e ≥ m^{0,44}` (deficiencia de rango
+  `F₂`: `≤ m^{0,08}` clases de patrón), fracción uniforme `≤ m^{−0,72}`, falta no-selección por
+  `m^{0,69}` o excluirlos por la clase (Ramsey local) — mismo objeto que (RANK-R).
 - **PAPER A: LISTO, gateado dos veces, esperando decisión de envío.**
   `paper/retencion/main.tex` (11 pp, compila limpio) + `RESUMEN_envio_2026-08-21.md`.
   Es la **reducción bifase por spread**: paso `(ρ,θ)` uniforme con `p>1` + endgame `γ>0`

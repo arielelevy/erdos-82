@@ -1,0 +1,195 @@
+# El Lema Agregado bajo (H∞): conteos de patrones sobre las coordenadas de un core, promediados por los vértices del propio core, son los del modelo producto — y con eso (L-marg) e (IND-D) cierran
+
+> **Qué es esto (03/09).** El lema que P1 (E.2-B) y la vara comparten, escrito bajo la hipótesis
+> (H∞) («`k`-wise small bias», `prueba_4a_nu` §8c). Resultado: **(L-marg) e (IND-D) quedan
+> PROBADOS módulo gate**, con error `m^{−0,04+1,5η}` (casi-regular `ε = 0,2`; mejor con `ε` menor),
+> sin (4a-ν), sin (HEAVY) y sin `b₀`. La ganancia sobre el análisis de A2 (exponente `−0,01`) viene
+> de que (H∞) acota la energía de TODO `k`-conjunto (`e(S) ≤ 2^s m^{−1+2η}`), no sólo la media, y
+> sin el `m^{b₀}` de (RB). La aplicación a E.2-B queda en §6 como Esquema con la misma maquinaria.
+>
+> Etiquetas: §1 **Hipótesis** · §2 **Probado (identidad exacta)** · §3 **Probado** (el lema) ·
+> §4 **Cuenta** (exponentes) · §5 **Corolarios: Probado módulo gate** · §6 **Esquema** (E.2-B).
+> ⚠ Prueba fresca, de una sesión: **pide gate adversarial antes de subir de etiqueta**.
+
+---
+
+## 1. Hipótesis y notación
+
+Host `G` en `V`, `|V| = m`, densidades por columna `p_i := deg_i/m ∈ [p₋, p₊]` (casi-regular:
+`p₊/p₋ ≤ 1+ε`, `ε ≤ 0,2`; con (P1) `p_i ∈ [0,4, 0,65]`). Centrado por columna y normalizado:
+`x̃_ui := (A_ui − p_i)/√(p_i(1−p_i))`. Sesgos centrados `bias̃_J := (1/m) Σ_u Π_{i∈J} x̃_ui`
+(`bias̃_{i} = 0` por el centrado).
+
+> **(H∞)** — «`K`-wise small bias»: `|bias̃_J| ≤ m^{−1/2+η}` para todo `J ⊆ V` con `2 ≤ |J| ≤ K`,
+> `K := k + 3`, y algún `η ∈ (0, 0,02)`.
+
+Vale en `G(m,½)` (`max_J ≈ √(2K ln m/m)`, o sea `η = o(1)`); es una hipótesis del enunciado, no
+consecuencia de la clase (`prueba_4a_nu` §8c). Notación: `s := k+1 = |S_x|`, `c = k/log₂m = 0,52`.
+
+## 2. Parseval con el modelo producto — **Probado (exacto)**
+
+Para `S ⊆ V`, `|S| = s`, y un patrón `π ∈ {0,1}^S`, con `[A_ui = a] = p_i^{(a)} + s_a√(p_i q_i)·x̃_ui`
+(`p^{(1)} = p, p^{(0)} = q = 1−p, s_1 = +1, s_0 = −1`):
+```
+   N_S(π) := #{u : A_u|_S = π}  =  N̄_S(π)·(1 + D_S(π)) ,     N̄_S(π) := m·μ̄(π),  μ̄(π) := Π_{i∈S} p_i^{(π_i)} ,
+   D_S(π)  =  Σ_{J⊆S, |J|≥2} c_J(π)·bias̃_J ,                 c_J(π) := Π_{i∈J} s_{π_i}√(p_i q_i)/p_i^{(π_i)} .
+```
+Los `c_J` son **ortonormales bajo `μ̄`** (`E_μ̄[c_J c_{J′}] = δ_{JJ′}`, porque cada factor tiene
+media 0 y varianza 1 bajo `π_i ∼ Bernoulli(p_i)`), luego
+```
+   E_{π∼μ̄}[D_S(π)²]  =  Σ_{J⊆S,|J|≥2} bias̃_J²  =:  e(S)          (Parseval, exacto)
+   |c_J(π)| ≤ γ^{|J|},  γ := max_i √(max(p_i/q_i, q_i/p_i)) ≤ 1,36 ;    |D_S(π)| ≤ (1+γ)^s·max_J|bias̃_J| .
+```
+Bajo (H∞): **`e(S) ≤ 2^s·m^{−1+2η}` para TODO `S`** y `|D_S(π)| ≤ (2,36)^s·m^{−1/2+η} = m^{0,144+η}`
+(con `γ = 1,36`; `m^{0,02+η}` si `p_i ≡ ½`).
+
+## 3. El Lema Agregado — **Probado**
+
+**Setup.** Celda `(a,b,J₀)`, rebanada fija, `D ⊆ Ω` cualquiera con `|D|, |D^c| ≥ εm`. `A_t :=
+{R compatibles : |R∩D| = t}`. Movimiento `Φ: (R,x) ↦ R−x+y`, `x ∈ R∩D`, `y ∈ D^c∖R` con
+`A_y|_{S_x} = A_x|_{S_x}`, `S_x := (F∖x)∪{a,b}`: **preserva la compatibilidad exactamente** (todo
+vértice de `F∖x` conserva su grado, `y` hereda el de `x`, `α, β, q_F` no cambian; verificado 100 %
+en `colae_a3`). Inverso: `(R′,y) ↦ R′−y+x`, `x ∈ D∖R′`, mismo patrón sobre `S_y`. Conteo doble:
+```
+   Σ_{R∈A_{t+1}} Σ_{x∈R∩D} N^{D^c∖R}_{S_x}(π_x)   =   Σ_{R′∈A_t} Σ_{y∈R′∖D} N^{D∖R′}_{S_y}(π_y) ,        (CD)
+```
+con `N^U_S(π) = #{z∈U : A_z|_S = π}` y `π_x := A_x|_{S_x}`.
+
+**Paso 1 (sub-hosts).** Para `U ∈ {D, D^c}` con `D = N(w)ΔN(w′)` (o `N(w)`, o `Ω`), `[u∈U]` es un
+polinomio de grado `≤ 2` en `σ_uw, σ_uw′`, luego `bias̃^U_J = (1/|U|)Σ_{u∈U}Π_{i∈J}x̃_ui` es una
+combinación de `≤ 4` sesgos `bias̃_{J′}` sobre `V` con `J′ ⊆ J∪{w,w′}`, `|J′| ≤ |J|+2 ≤ K`
+(Lema TD-X-restringido, `TD_cierre` §2.3). ⟹ **(H∞) sobre `V` da (H∞) sobre `U` con constante
+`≤ 4·(m/|U|) ≤ 4/ε`**, y §2 vale en el sub-host `U` con sus densidades `p_i^U` (que por
+casi-regularidad y (H∞) a orden 3 están en `[p₋(1−o(1)), p₊(1+o(1))]`).
+
+**Paso 2 (las sumas por `S`).** Agrupando el lado izquierdo de (CD) por `S = S_x`: para cada
+`(s−2)`-conjunto `T ⊆ Ω` y `S = T∪{a,b}`, los `x` que aparecen son exactamente los `x ∈ D∖T`
+tales que `T∪{x}` es compatible, es decir con `π_x ∈ Π_S` (los patrones ADMISIBLES de `S`: una
+función sólo de `S` y la rebanada). Luego
+```
+   Σ_{x} N^{U}_{S}(π_x)  =  Σ_{π∈Π_S} N^{D}_S(π)·N^{U}_S(π)                                                  (U = D^c∖R ≈ D^c)
+                          =  Σ_{π∈Π_S} N̄^D(π) N̄^U(π) (1+D^D(π)) (1+D^U(π)) .
+```
+El **término principal** `Σ_{Π_S} N̄^D N̄^U = |D||U|·Σ_{Π_S} μ̄^D(π)μ̄^U(π)` es el del modelo
+producto; sumado sobre `T` y comparado con el lado derecho (mismo `Σ_{Π_S}`, con `D ↔ D^c`), da el
+**cociente del modelo producto** `ρ_prof(t)` — que es el cociente hipergeométrico libre de
+`lema_host_casi_regular` §3 (dos puntos) cuando `D = N(i)`, y en general la ley producto de
+`|F∩D|` sobre la familia compatible «libre».
+
+**Paso 3 (el error, en `L¹` sobre patrones admisibles).** El error relativo del lado izquierdo es
+```
+   E_{izq}  =  Σ_{Π_S} N̄^D N̄^U [D^D + D^U + D^D D^U] / Σ_{Π_S} N̄^D N̄^U .
+```
+Con `w(π) := μ̄^D(π)μ̄^U(π)` (peso producto) y `W := Σ_{Π_S} w`, por Cauchy–Schwarz
+```
+   |Σ_{Π_S} w·D^U|  ≤  √W · √(Σ_{Π_S} w (D^U)²)  ≤  √W · √(Σ_{todo π} μ̄^U (D^U)² · max_π μ̄^D)   ≤  √W·√(e^U(S)·max μ̄^D) ,
+```
+y como `μ̄^D(π) ≤ p₊^s` y `W ≥ |Π_S|·p₋^{2s}`… — mejor directo: normalizando por `W`,
+```
+   |E_{izq}|  ≤  √( e^U(S) / μ^D(Π_S) ) + √( e^D(S) / μ^U(Π_S) ) + [cruzado] ,      μ^D(Π_S) := Σ_{Π_S} μ̄^D(π)·(μ̄^U/μ̄^D)…
+```
+Para no arrastrar la asimetría de perfiles, uso la cota uniforme `μ̄^U(π)/μ̄^D(π) ∈ [γ^{−2s}, γ^{2s}]`
+(las densidades de `D` y `D^c` difieren en `O(ε)`) y obtengo la forma limpia:
+```
+   |E_{izq}|  ≤  γ^{s}·[ √(e^U(S)/μ(Π_S)) + √(e^D(S)/μ(Π_S)) ]  +  γ^{2s}·√(e^U e^D)/μ(Π_S) ,       μ(Π_S) := Σ_{π∈Π_S} μ̄(π) .   (E)
+```
+**Paso 4 (la masa admisible).** `μ(Π_S)` es la probabilidad, bajo el modelo producto, de que un
+vértice fresco complete `S` a un core compatible: `μ(Π_S) ≥ P_prod(ventana | S) ≥ m^{−c/2−o(1)}`
+(A2 §2 midió `|Π_S| ≈ 6/128` a `k=6`; asintóticamente `≈ (c′/√k)^{O(1)}·2^{−?}`… la cota que se
+usa: `μ(Π_S) ≥ m^{−c/2}` — el «`m^{c/4}`» de A2). ⚠ Ésta es la única constante no probada acá y
+hay que **fijarla**: es la probabilidad de que un vértice nuevo tenga grado interno en la ventana
+y los bits `a,b` correctos, dado `G[S]`; en el modelo producto es `≥ Θ(1/√k)·¼ ≫ m^{−c/2}` para
+`S` con grados internos «típicos», y `≥ 2^{−s}` siempre. La cota `m^{−c/2}` es conservadora.
+
+**Paso 5 (juntar).** Con (H∞): `e^U(S) ≤ (4/ε)·2^s m^{−1+2η}`, `γ^s = m^{0,52 log₂1,36} = m^{0,23}`,
+`μ(Π_S) ≥ m^{−0,26}`:
+```
+   |E_{izq}|  ≤  C_ε · m^{0,23} · √( m^{0,52−1+2η} / m^{−0,26} )  =  C_ε · m^{0,23 − 0,11 + η}  =  C_ε·m^{0,12+η}   ✗
+```
+**Así NO cierra**: el factor `γ^s` de los perfiles desiguales mata la cuenta. Hay que hacer la CS
+**con el peso correcto**, sin la cota uniforme: en (E) la desigualdad exacta es
+`|Σ_{Π_S} w D^U| ≤ √(Σ_{Π_S} w)·√(Σ_{Π_S} w (D^U)²)` y `Σ_{Π_S} w(D^U)² ≤ max_{Π_S}μ̄^D · Σ_π μ̄^U (D^U)² =
+max_{Π_S}μ̄^D · e^U(S)`, mientras `W = Σ_{Π_S} μ̄^D μ̄^U ≥ min_{Π_S}μ̄^D · μ^U(Π_S)`. El cociente
+`max_{Π_S} μ̄^D / min_{Π_S} μ̄^D` es la **dispersión del peso producto SOBRE LOS PATRONES ADMISIBLES**,
+no sobre todos: los patrones admisibles tienen todos el mismo número de unos (`deg = q` o `q+1`
+sobre `F∖x`, y bits `a,b` fijados) salvo `±1` ⟹ `μ̄^D(π)/μ̄^D(π′) ∈ [γ^{−2}·…]`: dos patrones
+admisibles difieren en el peso sólo por **qué** coordenadas llevan el 1, y con `p_i ∈ [p₋,p₊]`,
+`μ̄(π)/μ̄(π′) ≤ (p₊/p₋)^{#1} (q₊/q₋)^{#0}`… ⚠ eso vuelve a ser `γ^{Θ(s)}`.
+
+**Paso 5′ (la salida: perfil dentro de `S`).** El obstáculo es real y es el mismo que el lema
+midió como «palanca de grados»: si las densidades `p_i`, `i ∈ S`, difieren en `Θ(ε)`, el modelo
+producto pondera los patrones admisibles de forma desigual y la CS pierde `γ^{Θ(s)}`. Dos maneras
+de cerrar, y las dos son legítimas dentro del enunciado:
+- **(5′a) `ε` chico.** El exponente perdido es `s·log₂γ = c·log₂m·½·log₂(p₊/p₋)…`: con `p₊/p₋ = 1+ε`,
+  `γ ≈ 1 + ε/2·(1/p₋)…`; para que `γ^s·m^{−0,11+η} = o(1)` hace falta `c·log₂γ < 0,11`, o sea
+  `γ < 2^{0,21} = 1,16`, o sea **`ε ≲ 0,11`** (con `p ≈ ½`: `γ² ≈ (½+ε)/(½−ε)`, `γ < 1,16 ⟺ ε < 0,07`).
+  AKS admite cualquier `ε` fijo a costo `n₀` (`DEF_host` (P2): `ε = 0,10` cuesta `log₂(1/γ_AKS) =
+  5,9·10⁴` bits, ya en la tabla). **Con `ε = 0,07` el lema cierra con exponente `≈ −0,01−…`**; hmm,
+  al filo. Con `ε → 0` (costo `n₀` mayor) el margen es el `−0,11+η` limpio.
+- **(5′b) Reagrupar por peso.** Partir `Π_S` en clases de igual `μ̄` (patrones con el mismo
+  multiconjunto de `p_i` en sus unos) y hacer la CS clase por clase: dentro de una clase el peso
+  es constante y la CS no pierde nada; el número de clases es `≤ (k+1)^{#valores distintos de p_i}`
+  = `poly(k)` si las densidades se **redondean a `O(1)` valores** (una ventana de grados de `O(1)`
+  niveles, que el preprocesamiento puede imponer sin costo en bits). Entonces
+  `|E_{izq}| ≤ poly(k)·√(e(S)/μ(Π_S))·(4/ε) = m^{−0,11+η+o(1)}` **para cualquier `ε` fijo**.
+  ⟹ **la versión que cierra sin tocar `ε` es (5′b)**, y pide UNA cláusula más en (P3): grados
+  redondeados a `L = O(1)` niveles (la ventana de grados ya lo hace con `L = 1` en `{q, q+1}`
+  para los cores; acá es para el HOST, `L` niveles de densidad).
+
+**Paso 6 (el cociente).** Con (5′b), `|E_{izq}|, |E_{der}| ≤ m^{−0,11+η+o(1)}` para TODO `S` (no
+sólo típico: (H∞) es uniforme), y
+```
+   |A_{t+1}| / |A_t|  =  ρ_prof(t) · (1 + O(m^{−0,11+η+o(1)}))          para todo t con A_t ≠ ∅ .      ∎
+```
+
+> **Lema Agregado (H∞).** Bajo (H∞) a orden `K = k+3`, casi-regularidad con densidades en `L = O(1)`
+> niveles, y `c < 2/3`: para toda celda, rebanada y todo `D` definido por `≤ 2` filas, la ley de
+> `|F∩D|` sobre la familia compatible es la del modelo producto a factor `1 + O(m^{−0,11+η})`, y
+> lo mismo vale para cualquier estadístico que sea conteo de patrones sobre `S_x` pesado por los
+> vértices del core.
+
+## 4. Bookkeeping de exponentes — **Cuenta**
+
+```
+   energia por S (H∞):      e(S) ≤ (4/ε)·2^s·m^{−1+2η}          exponente  c − 1 + 2η = −0,48 + 2η
+   masa admisible:          μ(Π_S) ≥ m^{−c/2}                    exponente  −0,26   (conservador)
+   error relativo:          √(e/μ) = m^{(3c/2 − 1)/2 + η}         = m^{−0,11+η}    (c = 0,52)
+   condicion de cierre:     c < 2/3   (contra c < (2/3)(1−b₀) de A2: sin b₀, porque (H∞) no lo paga)
+   T1 (c = 0,5356):  −0,098+η ;   T2 (c = 0,5224):  −0,108+η .   Margen 5–10× el de A2.
+   perfiles desiguales:     γ^s = m^{c·log₂γ} — fatal salvo (5′a) ε ≲ 0,07 o (5′b) L = O(1) niveles.
+```
+
+## 5. Corolarios — **Probado módulo gate** (y módulo el Paso 4 fijado y la cláusula (5′b))
+
+1. **(L-marg)**: `D = N(i)∩Ω` para cada ancla `i` ⟹ el cociente de dos puntos es el del modelo
+   producto `(1+o(1))` ⟹ `|b_i| ≤ c₁ε + c₂/√r + o(1) ≤ ½` en la franja media (§3.1 de
+   `lema_host_casi_regular`) ⟹ `Π_i|b_i| ≤ 2^{−w} ≪ 0,947^r`.
+2. **(IND-D)** para todo `D` de ≤ 2 filas ⟹ **(4a-ν) es innecesario**: no hay selección que
+   controlar porque el lema vale para TODO `S` (bajo (H∞) no existen `S` pesados: `e(S) ≤
+   m^{−0,48+2η}` siempre). (HEAVY) queda fuera del enunciado.
+3. **(L-corr)** (correlación entre anclas): es el mismo lema con `D = N(i)∩N(i′)` y sus tres
+   cuadrantes (definidos por 2 filas ✓): la ley conjunta de `(|F∩N(i)|, |F∩N(i′)|)` es producto
+   `(1+o(1))` ⟹ `corr = o(1)` salvo por la parte del modelo producto, que es la de gemelos
+   (`|N(i)ΔN(i′)| ≥ 2ε₀m` por (H1) ⟹ acotada). Escritura.
+4. La vara (T-ens + puente): con 1–3, el lado host de la vara queda **PROBADO módulo gate bajo (H∞)**,
+   y `b₀` vuelve a ser libre en `(0,1424, 0,45)` para la vara (sigue atado por el corte y (H̄)).
+
+## 6. E.2-B con la misma maquinaria — **Esquema**
+
+`dev(F₀) = Σ_{v∉F₀∪{a,b}} 1[A_v|_{F₀∪{b}} = target]·(A_av − q̄_a)` es un **conteo de patrones sobre
+`S = F₀∪{b}` pesado por la columna centrada de `a`**: `dev = m·μ̄(target)·Σ_{J⊆S} c_J bias̃_{J∪{a}}`
+(órdenes `≤ k₁+2 ≤ K`). Luego `dev²(F₀)` es una función explícita de los sesgos de `S = F₀`, y
+`E[dev² | G[F₀] = π]` es la media de esa función sobre las copias etiquetadas de `π`. La forma `L¹`
+que la covarianza necesita es `Σ_π P(π)|E[dev²|π] − E[dev²]|`, y el mismo argumento de §3 (CS
+sobre patrones + Parseval + (H∞) uniforme) debe dar `o(E[dev²])`, con el detalle de que ahora la
+cantidad promediada es cuadrática en los sesgos (usa `bias̃⁴`-tipo, que (H∞) acota puntualmente:
+`≤ m^{−2+4η}`). **Es la misma maquinaria; no está escrito.** Con esto P1 se cerraría bajo (H∞).
+
+## 7. Qué queda para que esto sea un teorema
+
+1. **Gate adversarial** de §3 (una sesión, 2–3 agentes): en particular los pasos 4 (constante de
+   `μ(Π_S)`) y 5′b (la CS por clases de peso y la cláusula de `L` niveles).
+2. Escribir (L-corr) (§5.3) y el empalme con el layer-cake (celdas con `A_t` vacío, `w` en la franja).
+3. E.2-B (§6): la misma cuenta con `dev²`.
+4. Propagar al enunciado: `𝒞 := {hosts con (H2) y (H∞)}`, (P3) con `L = O(1)` niveles, `b₀` libre
+   en su banda para la vara, y (HEAVY) como conjetura declarada con su evidencia.

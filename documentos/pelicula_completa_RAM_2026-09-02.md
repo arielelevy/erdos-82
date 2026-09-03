@@ -313,6 +313,54 @@ patrón interno de una `Θ(log m)`-tupla son `L¹`-cercanos a los no condicionad
 dos (E.2-B y (L-marg)). La etiqueta «Reducción sin ítems abiertos» de `E2_acople` estaba
 sobre-declarada; la auditoría ya lo había marcado («host fijo sólo a primer orden»).
 
+## 7. VISTA DESDE ARRIBA (03/09): qué cierra RAM, qué cuesta, y qué se pierde
+
+Después de dos días de auditoría, tests y tres intentos de prueba, la cadena de T2 tiene **UN
+solo núcleo abierto**, que aparece con cinco nombres — (1r′)/término (3), (4a)/(4a-ν), (IND-D),
+(CONTEO-PRECISO)/(HEAVY), y el telescopio de E.2-B (P1) —: **que las estadísticas externas de una
+`Θ(log m)`-tupla condicionada a su patrón interno son las del modelo producto**, en `L¹`. Todo lo
+demás es escritura con riesgo de gate (P2–P8) o LaTeX.
+
+**Lo que lo cierra: redefinir la clase con (H∞).** Con `k`-wise small bias a orden `K = k+3`
+(`|bias̃_J| ≤ m^{−1/2+o(1)}`), el **Lema Agregado** (`lema_agregado_Hinf_2026-09-03.md`) prueba ese
+núcleo con margen `m^{−0,11}` (contra el `−0,01` de la ruta por (H2) sola), sin `b₀`, sin pesados,
+sin selección: cierra (L-marg), (L-corr), (IND-D), y con la misma maquinaria E.2-B (§6 del lema,
+Esquema). (HEAVY), (4a-ν) y (COLA-e) **salen del enunciado**. Costo: un gate del lema (una sesión),
+E.2-B reescrito en `L¹`, una cláusula en (P3) (densidades del host en `L = O(1)` niveles, o
+`ε ≲ 0,07`), y `𝒞 := {hosts preprocesados con (H2) y (H∞)}`.
+
+**Lo que se pierde, dicho claro.** La clase se achica de «sesgos raros a escala layer-cake» a
+«pseudoaleatorio a orden `log m`». La franja entre las dos —hosts con sesgos constantes en una
+fracción `≤ m^{−C_cake}` de conjuntos, como el código-ventana— queda FUERA del teorema aunque la
+vara se MIDA ahí (alineación gnp-nivel, `Λ_j ≈ 1`, `r_J ≈ 1`); en esa franja el enunciado que falta
+es exactamente (HEAVY)/(IND-D), que se declara como conjetura con su evidencia adversarial y su
+equivalencia con la frontera de la rama B ((RANK-R)). Y bajo (H∞) el host ES ensemble a escala `k`,
+así que la parte probabilística de T2 es «T-ens + una transferencia que (H∞) hace rutinaria»: el
+aporte real es el aparato y el mecanismo, y el número (`+0,0031`) sobre una clase pseudoaleatoria.
+
+**¿Hay otra cosa que lo cierre sin (H∞)?** No la vi. (i) Bajar el umbral del boost para que
+capture cualquier `J` de sesgo constante no funciona: un `J` sesgado parte `V` por paridad de
+`|N(u)∩J|`, no da homogéneo. (ii) La clase no excluye pesados por Ramsey (§7a de `prueba_4a_nu`).
+(iii) (H4) (cuarto momento) cierra hasta `m ≈ 2^{250}` pero no asintóticamente. (iv) El switching
+por (H2) sola cierra sii `c < (2/3)(1−b₀)`, con `b₀ ∈ (0,1424, 0,1966)` y exponente `−0,01`: viable
+en el papel, sin holgura numérica, y aun así deja (HEAVY) abierto. ⟹ **(H∞) es la única salida que
+convierte lo abierto en escritura.**
+
+**El camino y su costo, sin maquillaje.**
+```
+ 1  gate adversarial del Lema Agregado (Pasos 4, 5′b, 6)                        1 sesión (2–3 agentes)
+ 2  E.2-B en L¹ con la misma maquinaria (§6 del lema)                            3–5 días
+ 3  (L-corr) escrito + empalme layer-cake (celdas vacías, franja de w)           2–3 días
+ 4  P2 puente Q(L∪F) · P3 re-entrada · P5 R′ sobre L2.2′ · P6 LM4 · P7 · P8     1–2 semanas
+ 5  enunciado: 𝒞 con (H2)+(H∞), (P3) con L niveles, b₀ libre en su banda,
+    (HEAVY) como conjetura, márgenes por teorema, tabla 2.1 alineada             2–3 días
+ 6  LaTeX desde cero (0 .tex hoy) + gate del manuscrito                          2–3 semanas
+                                                                         total  5–7 semanas si nada se rompe
+```
+Riesgo principal: el gate del punto 1 (prueba de una sesión) y el historial del repo con «es
+escritura» (P1 acaba de caer de escritura a núcleo). Lo que NO cambia con nada de esto: T2 es
+sobre una clase, `+0,0031` sobre GNNW, y no toca #82.
+
 ### 5.5 Orden propuesto (una decisión)
 
 **K1 y K2 primero, porque son baratos y pueden matar la arquitectura antes de invertir en

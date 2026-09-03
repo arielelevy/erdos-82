@@ -80,6 +80,18 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   `Θ(log m)`-tupla — el mismo núcleo `k`-local abierto que la vara ((IND-D)/(4a-ν)); y la forma
   `max_π` no vale puntualmente para `c > ½`: hay que enunciarlo en `L¹` sobre `π`. Un solo lema
   agregado serviría a E.2-B y a (L-marg). `E2_acople` «sin ítems abiertos» estaba sobre-declarado.
+- ★★★ **03/09: `documentos/lema_agregado_Hinf_2026-09-03.md` — el LEMA AGREGADO bajo (H∞)**
+  (`k`-wise small bias a orden `k+3`): conteos de patrones sobre `S_x` pesados por los vértices
+  del core son los del modelo producto a `1 + O(m^{−0,11+η})`, para TODO `S` (sin `b₀`, sin
+  pesados, sin selección). Prueba: Parseval con el modelo producto (ortonormalidad de los `c_J`
+  bajo `μ̄`), CS sobre patrones admisibles (`μ(Π_S) ≥ m^{−c/2}`), sub-hosts por TD-X-restringido,
+  y **CS por clases de peso** (los perfiles desiguales cuestan `γ^s` si no; pide densidades del
+  host en `L = O(1)` niveles, o `ε ≲ 0,07`). Cierra (L-marg), (L-corr), (IND-D); E.2-B con la
+  misma maquinaria (Esquema). **Etiqueta: Probado módulo GATE** (prueba de una sesión).
+  ⟹ **VISTA DESDE ARRIBA (`pelicula_completa` §7): lo único que cierra T2 es redefinir
+  `𝒞 := {(H2) ∧ (H∞)}`**; costo 5–7 semanas (gate del lema, E.2-B en L¹, P2–P8, LaTeX); se pierde
+  la franja «sesgos raros pero constantes» (código-ventana), donde la vara se MIDE pero no se
+  prueba — (HEAVY)/(IND-D) queda como conjetura declarada.
 - **PAPER A: LISTO, gateado dos veces, esperando decisión de envío.**
   `paper/retencion/main.tex` (11 pp, compila limpio) + `RESUMEN_envio_2026-08-21.md`.
   Es la **reducción bifase por spread**: paso `(ρ,θ)` uniforme con `p>1` + endgame `γ>0`

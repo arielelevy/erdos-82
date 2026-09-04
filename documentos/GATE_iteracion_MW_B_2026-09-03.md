@@ -93,7 +93,7 @@ lo suma incondicionalmente en los tres lugares (líneas **230** en `correr`, **3
 - **Lo que NO sobrevive**: la frase de §5.2 «la brecha se cierra (`0,090` a `k = 16`, `0,027` a
   `k = 20`)` **empalma un número con anclas (`k=16`) con uno sin anclas (`k=20`)**. Son modelos
   distintos con exponente de masa distinto: mi ajuste da `κ_ab ≈ 0,59` y `κ_noab ≈ 0,49`
-  (§4 abajo). El `--noab` no es «el mismo modelo a `k` más grande».
+  (GRAVE-5 (a) abajo). El `--noab` no es «el mismo modelo a `k` más grande».
 
 **Arreglo**: `x = (l + (M.ab ? 2 : 0) + log2(R)) / 2` en las tres líneas (y pasar `M` a `torre`
 y `arbol`, que ya lo reciben). Y en la nota: separar las dos series en dos tablas, o poner el
@@ -191,7 +191,7 @@ sobre todo `𝒲`, y con él la etiqueta «PROBADO módulo §6.1» del Teorema C
 
 ⚠ Alcance: medido en el modelo `--noab`. Con anclas la brecha a `k = 16` es `0,0896` y su
 `brecha·k` recién empieza a caer (`1,66 → 1,53 → 1,43` en `k = 14,15,16`), igual que la del
-`--noab` seis pasos antes del cruce (`1,06` a `k=16`, `0` a `k=22`). Ver §7.3.
+`--noab` seis pasos antes del cruce (`1,06` a `k=16`, `0` a `k=22`). Ver §7, ítem 2.
 
 ### GRAVE-5 — punto 5, con anclas: los datos **no** muestran saturación de la torre por debajo del tope
 
@@ -235,6 +235,14 @@ La brecha lo confirma desde el otro lado: `a + b/k` sobre los 9 puntos da `a = �
 con cruce en `k ≈ 254`; y el máximo de la torre extrapola a `a = 0,8287`
 (LOO `[0,8233, 0,8376]`), otra vez **por encima de `0,7925`**. Con la serie `--noab`
 (`k = 12..20`): `a = −0,0868`, `b = 2,392`, cruce en `k ≈ 28`.
+
+**(b-bis) Y no es un artefacto de la rebanada elegida.** Corrí la segunda rebanada factible de
+cada `k` (`gateB_torre_serie_ab.log`): a `k = 16`, `(9,0,1)` da tope `0,9102` y `d=2` `0,8209`
+(contra `0,9099` / `0,8203` de `(7,0,1)`); a `k = 15`, `(9,0,1)` da `0,9203` / `0,8136` (contra
+`0,9147` / `0,8127`); a `k = 13`, `(8,0,1)` da `0,9376` / `0,7968` (contra `0,9303` / `0,7943`);
+a `k = 12`, `(7,0,1)` da `0,9434` / `0,7857` (contra `0,9426` / `0,7846`). La dispersión entre
+rebanadas es `≤ 0,007` en `d=2` y `≤ 0,008` en el tope: **la tendencia y la brecha no dependen de
+la rebanada**.
 
 **(c) Lo que NO se puede decidir con estos `k`.** Para `d` fijo el nodo está en el nivel
 `ℓ = k−1−d`, que se mueve con `k`, así que no hay razón para que tenga límite propio; y en efecto
@@ -369,7 +377,13 @@ con citar un slot como si tuviera dato — y la fila `k = 22` hay que meterla en
 
 ## 7. Qué habría que correr
 
-1. **`--noab` a `k = 24, 26` (el `torre_noab_k24.log` está vacío)**: con `k = 22` ya cruzado,
+0. **`k = 24` sin anclas quedó LANZADO al cerrar este gate** →
+   `codigo/resultados_funsearch/iteracion_mw/gateB_torre_noab_k24.log` (el programa imprime todo
+   al final, así que el log queda en 0 bytes hasta que termina; arrancó 13:27 del 04/09).
+   Es el número que distingue **cruce** de **tangencia** en `k = 22`: si a `k = 24` el `d = 3`
+   se despega del tope, §5.3 se reescribe; si quedan pegados, los dos convergen al mismo
+   `(1+κ)/2` y el cierre sigue siendo el del tope (recalculado).
+1. **`--noab` a `k = 26` (y `torre_noab_k24.log` del repo sigue vacío)**: con `k = 22` ya cruzado,
    estos dos puntos dicen si la torre se despega del tope o si se quedan pegados en el mismo
    `(1+κ)/2`. Es lo que decide si §5.3 se recalcula o se reescribe. Lo más barato y lo más caro
    en consecuencias.

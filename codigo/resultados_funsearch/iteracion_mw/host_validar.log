@@ -1,0 +1,15 @@
+##### 2026-09-03 23:15:46  args: {'validar': True, 'k': 6, 'm': [32, 40, 48, 64], 'seeds': [1, 2, 3], 'cells': 4, 'cellseed': 1, 'perfil': False, 'maxT': 600000, 'slices': '01,00', 'tag': ''}
+=== (C0) port del DP vs iteracion_mw_producto.jl ===
+  k=6 (3,0,1): P(compat) DP=1.090318e-03 ref=1.0903e-03 OK | <M>_{k-1}=1.956668e-02 ref=1.9567e-02 OK  (A_{k-1}=0.0557)
+  k=6 (3,0,0): P(compat) DP=1.090318e-03 ref=1.0903e-03 OK | <M>_{k-1}=1.679074e-02 ref=1.6791e-02 OK  (A_{k-1}=0.0649)
+  k=7 (4,0,1): P(compat) DP=3.086492e-04 ref=3.0865e-04 OK | <M>_{k-1} no enumerado (k>6)
+  k=7 (4,0,0): P(compat) DP=2.286609e-04 ref=2.2866e-04 OK | <M>_{k-1} no enumerado (k>6)
+=== (C2) l=k-1: tipo-admisible en rebanada == Pi_de_T tiene patron de esa rebanada; Pi*_T == esos patrones ===
+  gnp(m=24,seed=124) k=6: T=2280 x 6 rebanadas: discrepancias adm 0, Pi*_T 0 OK  adm por rebanada {(3, 0, 1): 226, (3, 1, 1): 95, (3, 0, 0): 224, (3, 1, 0): 107}
+  gnp(m=28,seed=128) k=6: T=4048 x 6 rebanadas: discrepancias adm 0, Pi*_T 0 OK  adm por rebanada {(3, 0, 0): 370, (3, 1, 0): 232, (3, 0, 1): 139, (3, 1, 1): 63}
+  gnp(m=24,seed=224) k=7: T=9690 x 6 rebanadas: discrepancias adm 0, Pi*_T 0 OK  adm por rebanada {(4, 0, 1): 278, (4, 0, 0): 283, (3, 0, 0): 490, (4, 1, 1): 247, (4, 1, 0): 299, (5, 0, 0): 1}
+=== (C2b) G2 fase2 (F2-a) pooled: #adm y <mu>_adm, hosts gnp(m,100+m), seed 1, n=8, k=6 ===
+  m=32: #adm=2922 (ref 2922)  <mu>_adm=0.03046 (ref 0.03046)  OK   rebanadas con P(compat)>0: 13
+  m=40: #adm=8571 (ref 8571)  <mu>_adm=0.03427 (ref 0.03427)  OK   rebanadas con P(compat)>0: 13
+  m=48: #adm=9165 (ref 9165)  <mu>_adm=0.02639 (ref 0.02639)  OK   rebanadas con P(compat)>0: 13
+=== VALIDACION OK ===

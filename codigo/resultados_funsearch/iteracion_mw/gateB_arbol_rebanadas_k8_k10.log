@@ -1,0 +1,172 @@
+##### k=8 q=3 pab=0 0
+=== k=8  rebanada (q,pa,pb)=(3,0,0)  ab=true   P(compat) = 4.9452e-05  (log2/k = -1.7880)
+  torre: peor d=0 con x/k = 1.0060 => cierre c < 0.4970
+  ARBOL binario de pesos (a = primer momento, b = segundo), 255 nodos, profundidad 99:  l  x_max/k  camino   x_puro_a/k
+       7   1.0060                   1.0060
+       6   0.8034  a                0.8034
+       5   0.7238  ab               0.6682
+       4   0.6268  abb              0.5408
+       3   0.5097  abbb             0.4216
+       2   0.3863  abbbb            0.3094
+       1   0.2594  abbbbb           0.2162
+       0   0.1492  aaaaabb          0.1359
+  arbol: max x/k = 1.0060 => cierre c < 0.4970   [1 s]
+##### k=8 q=3 pab=1 1
+=== k=8  rebanada (q,pa,pb)=(3,1,1)  ab=true   P(compat) = 1.0128e-05  (log2/k = -2.0739)
+  torre: peor d=0 con x/k = 1.0320 => cierre c < 0.4845
+  ARBOL binario de pesos (a = primer momento, b = segundo), 255 nodos, profundidad 99:  l  x_max/k  camino   x_puro_a/k
+       7   1.0320                   1.0320
+       6   0.8220  a                0.8220
+       5   0.7248  ab               0.6798
+       4   0.6555  abb              0.5671
+       3   0.5727  abbb             0.4681
+       2   0.4759  aabbb            0.3703
+       1   0.3913  aabbbb           0.2639
+       0   0.2462  aabbbbb          0.1635
+  arbol: max x/k = 1.0320 => cierre c < 0.4845   [1 s]
+##### k=8 q=3 pab=0 1
+=== k=8  rebanada (q,pa,pb)=(3,0,1)  ab=true   P(compat) = 2.9196e-05  (log2/k = -1.8830)
+  torre: peor d=0 con x/k = 1.0052 => cierre c < 0.4974
+  ARBOL binario de pesos (a = primer momento, b = segundo), 255 nodos, profundidad 99:  l  x_max/k  camino   x_puro_a/k
+       7   1.0052                   1.0052
+       6   0.8027  a                0.8027
+       5   0.7219  ab               0.6679
+       4   0.6419  abb              0.5491
+       3   0.5418  abbb             0.4416
+       2   0.4228  abbbb            0.3379
+       1   0.3097  aaabbb           0.2391
+       0   0.2015  aaabbbb          0.1496
+  arbol: max x/k = 1.0052 => cierre c < 0.4974   [1 s]
+##### k=8 q=3 pab=1 0
+=== k=8  rebanada (q,pa,pb)=(3,1,0)  ab=true   P(compat) = 2.9196e-05  (log2/k = -1.8830)
+  torre: peor d=0 con x/k = 1.0052 => cierre c < 0.4974
+  ARBOL binario de pesos (a = primer momento, b = segundo), 255 nodos, profundidad 99:  l  x_max/k  camino   x_puro_a/k
+       7   1.0052                   1.0052
+       6   0.8027  a                0.8027
+       5   0.7219  ab               0.6679
+       4   0.6419  abb              0.5491
+       3   0.5418  abbb             0.4416
+       2   0.4228  abbbb            0.3379
+       1   0.3097  aaabbb           0.2391
+       0   0.2015  aaabbbb          0.1496
+  arbol: max x/k = 1.0052 => cierre c < 0.4974   [1 s]
+##### k=8 q=5 pab=0 0
+=== k=8  rebanada (q,pa,pb)=(5,0,0)  ab=true   P(compat) = 2.9196e-05  (log2/k = -1.8830)
+  torre: peor d=0 con x/k = 1.0311 => cierre c < 0.4849
+  ARBOL binario de pesos (a = primer momento, b = segundo), 255 nodos, profundidad 99:  l  x_max/k  camino   x_puro_a/k
+       7   1.0311                   1.0311
+       6   0.8113  a                0.8113
+       5   0.7088  ab               0.6636
+       4   0.6250  abb              0.5361
+       3   0.5015  abbb             0.4175
+       2   0.3760  aabbb            0.3068
+       1   0.2601  aabbbb           0.2152
+       0   0.1530  aaaabbb          0.1359
+  arbol: max x/k = 1.0311 => cierre c < 0.4849   [1 s]
+##### k=8 q=5 pab=1 1
+=== k=8  rebanada (q,pa,pb)=(5,1,1)  ab=true   P(compat) = 4.8857e-05  (log2/k = -1.7901)
+  torre: peor d=0 con x/k = 1.0124 => cierre c < 0.4939
+  ARBOL binario de pesos (a = primer momento, b = segundo), 255 nodos, profundidad 99:  l  x_max/k  camino   x_puro_a/k
+       7   1.0124                   1.0124
+       6   0.8130  a                0.8130
+       5   0.7418  ab               0.6807
+       4   0.6427  abb              0.5447
+       3   0.5148  abbb             0.4132
+       2   0.4000  abbbb            0.2992
+       1   0.2676  abbbbb           0.2053
+       0   0.1486  aaabbbb          0.1267
+  arbol: max x/k = 1.0124 => cierre c < 0.4939   [1 s]
+##### k=8 q=5 pab=0 1
+=== k=8  rebanada (q,pa,pb)=(5,0,1)  ab=true   P(compat) = 4.9452e-05  (log2/k = -1.7880)
+  torre: peor d=0 con x/k = 1.0078 => cierre c < 0.4961
+  ARBOL binario de pesos (a = primer momento, b = segundo), 255 nodos, profundidad 99:  l  x_max/k  camino   x_puro_a/k
+       7   1.0078                   1.0078
+       6   0.8013  a                0.8013
+       5   0.7219  ab               0.6652
+       4   0.6349  abb              0.5351
+       3   0.5063  abbb             0.4121
+       2   0.3834  abbbb            0.3014
+       1   0.2657  abbbbb           0.2100
+       0   0.1681  abbbbbb          0.1318
+  arbol: max x/k = 1.0078 => cierre c < 0.4961   [1 s]
+##### k=8 q=5 pab=1 0
+=== k=8  rebanada (q,pa,pb)=(5,1,0)  ab=true   P(compat) = 4.9452e-05  (log2/k = -1.7880)
+  torre: peor d=0 con x/k = 1.0078 => cierre c < 0.4961
+  ARBOL binario de pesos (a = primer momento, b = segundo), 255 nodos, profundidad 99:  l  x_max/k  camino   x_puro_a/k
+       7   1.0078                   1.0078
+       6   0.8013  a                0.8013
+       5   0.7219  ab               0.6652
+       4   0.6349  abb              0.5351
+       3   0.5063  abbb             0.4121
+       2   0.3834  abbbb            0.3014
+       1   0.2657  abbbbb           0.2100
+       0   0.1681  abbbbbb          0.1318
+  arbol: max x/k = 1.0078 => cierre c < 0.4961   [1 s]
+##### k=8 q=7 pab=0 0
+=== k=8  rebanada (q,pa,pb)=(7,0,0)  ab=true   P(compat) = 3.6239e-09  (log2/k = -3.5050)
+  torre: peor d=0 con x/k = 1.1250 => cierre c < 0.4444
+  ARBOL binario de pesos (a = primer momento, b = segundo), 255 nodos, profundidad 99:  l  x_max/k  camino   x_puro_a/k
+       7   1.1250                   1.1250
+       6   0.8988  a                0.8988
+       5   0.7421  aa               0.7421
+       4   0.6515  aab              0.6246
+       3   0.6216  aabb             0.5368
+       2   0.5820  aabbb            0.4523
+       1   0.4448  aabbbb           0.3534
+       0   0.2500  aabbbbb          0.2041
+  arbol: max x/k = 1.1250 => cierre c < 0.4444   [1 s]
+##### k=8 q=7 pab=1 1
+=== k=8  rebanada (q,pa,pb)=(7,1,1)  ab=true   P(compat) = 8.0089e-08  (log2/k = -2.9467)
+  torre: peor d=0 con x/k = 1.0539 => cierre c < 0.4744
+  ARBOL binario de pesos (a = primer momento, b = segundo), 255 nodos, profundidad 99:  l  x_max/k  camino   x_puro_a/k
+       7   1.0539                   1.0539
+       6   0.8684  a                0.8684
+       5   0.7627  ab               0.7285
+       4   0.7118  abb              0.6204
+       3   0.6618  abbb             0.5201
+       2   0.5199  abbbb            0.4119
+       1   0.3236  aabbbb           0.2845
+       0   0.1910  aaaaabb          0.1627
+  arbol: max x/k = 1.0539 => cierre c < 0.4744   [1 s]
+##### k=8 q=7 pab=0 1
+=== k=8  rebanada (q,pa,pb)=(7,0,1)  ab=true   P(compat) = 2.6962e-08  (log2/k = -3.1431)
+  torre: peor d=0 con x/k = 1.0702 => cierre c < 0.4672
+  ARBOL binario de pesos (a = primer momento, b = segundo), 255 nodos, profundidad 99:  l  x_max/k  camino   x_puro_a/k
+       7   1.0702                   1.0702
+       6   0.8686  a                0.8686
+       5   0.7381  ab               0.7243
+       4   0.6631  abb              0.6163
+       3   0.5981  abbb             0.5254
+       2   0.5126  aabbb            0.4304
+       1   0.3737  aaabbb           0.3184
+       0   0.2222  aaaaabb          0.1834
+  arbol: max x/k = 1.0702 => cierre c < 0.4672   [1 s]
+##### k=8 q=7 pab=1 0
+=== k=8  rebanada (q,pa,pb)=(7,1,0)  ab=true   P(compat) = 2.6962e-08  (log2/k = -3.1431)
+  torre: peor d=0 con x/k = 1.0702 => cierre c < 0.4672
+  ARBOL binario de pesos (a = primer momento, b = segundo), 255 nodos, profundidad 99:  l  x_max/k  camino   x_puro_a/k
+       7   1.0702                   1.0702
+       6   0.8686  a                0.8686
+       5   0.7381  ab               0.7243
+       4   0.6631  abb              0.6163
+       3   0.5981  abbb             0.5254
+       2   0.5126  aabbb            0.4304
+       1   0.3737  aaabbb           0.3184
+       0   0.2222  aaaaabb          0.1834
+  arbol: max x/k = 1.0702 => cierre c < 0.4672   [1 s]
+##### k=10 q=3 pab=0 0
+=== k=10  rebanada (q,pa,pb)=(3,0,0)  ab=true   P(compat) = 2.4093e-07  (log2/k = -2.1985)
+  torre: peor d=0 con x/k = 0.9770 => cierre c < 0.5118
+  ARBOL binario de pesos (a = primer momento, b = segundo), 1023 nodos, profundidad 99:  l  x_max/k  camino   x_puro_a/k
+       9   0.9770                   0.9770
+       8   0.8192  a                0.8192
+       7   0.7766  ab               0.7143
+       6   0.7400  abb              0.6249
+       5   0.6566  abbb             0.5430
+       4   0.5682  abbbb            0.4591
+       3   0.4673  aabbbb           0.3690
+       2   0.3448  aaaabbb          0.2766
+       1   0.2442  aaaabbbb         0.1949
+       0   0.1597  aaaaaabbb        0.1204
+  arbol: max x/k = 0.9770 => cierre c < 0.5118   [1 s]
+##### k=10 q=3 pab=1 1

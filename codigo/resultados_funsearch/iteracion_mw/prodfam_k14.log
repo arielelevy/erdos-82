@@ -1,0 +1,41 @@
+ERROR: LoadError: ArgumentError: reducing over an empty collection is not allowed; consider supplying `init` to the reducer
+Stacktrace:
+  [1] _empty_reduce_error()
+    @ Base .\reduce.jl:311
+  [2] mapreduce_empty(f::Function, op::Base.BottomRF{typeof(Base.add_sum)}, T::Type)
+    @ Base .\reduce.jl:313
+  [3] reduce_empty(op::Base.MappingRF{var"#27#28"{Vector{Dict{Int128, Float64}}, Int64}, Base.BottomRF{typeof(Base.add_sum)}}, ::Type{Pair{Int128, Float64}})
+    @ Base .\reduce.jl:350
+  [4] reduce_empty(op::Base.FilteringRF{var"#29#30"{Vector{Dict{Int128, Float64}}, Int64}, Base.MappingRF{var"#27#28"{Vector{Dict{Int128, Float64}}, Int64}, Base.BottomRF{typeof(Base.add_sum)}}}, ::Type{Pair{Int128, Float64}})
+    @ Base .\reduce.jl:351
+  [5] reduce_empty_iter
+    @ .\reduce.jl:373 [inlined]
+  [6] reduce_empty_iter
+    @ .\reduce.jl:372 [inlined]
+  [7] foldl_impl
+    @ .\reduce.jl:41 [inlined]
+  [8] mapfoldl_impl
+    @ .\reduce.jl:36 [inlined]
+  [9] mapfoldl
+    @ .\reduce.jl:167 [inlined]
+ [10] mapreduce
+    @ .\reduce.jl:299 [inlined]
+ [11] sum
+    @ .\reduce.jl:524 [inlined]
+ [12] sum
+    @ .\reduce.jl:553 [inlined]
+ [13] correr(M::Modelo; verbose::Bool)
+    @ Main D:\Apps\Teorema\codigo\iteracion_mw_producto.jl:225
+ [14] correr
+    @ D:\Apps\Teorema\codigo\iteracion_mw_producto.jl:128 [inlined]
+ [15] main()
+    @ Main D:\Apps\Teorema\codigo\iteracion_mw_producto.jl:344
+ [16] top-level scope
+    @ D:\Apps\Teorema\codigo\iteracion_mw_producto.jl:363
+ [17] include(mod::Module, _path::String)
+    @ Base .\Base.jl:306
+ [18] exec_options(opts::Base.JLOptions)
+    @ Base .\client.jl:317
+ [19] _start()
+    @ Base .\client.jl:550
+in expression starting at D:\Apps\Teorema\codigo\iteracion_mw_producto.jl:362

@@ -15,9 +15,13 @@ anterior en `historia/mapa_archivo_2026-08-15.md`.
 
 ```
 LÍNEA               ESTADO                                        QUÉ FALTA
-(RAM)               REABIERTA 02/09 para CERRARLA. ⚠ "sólo la   K1 hueco de clase/escala (TEST),
-                    vara" era FALSO: pelicula_completa_RAM       K2 exponente E.2-B (TEST), K3 vara
-                    T2 es sobre la clase 𝒞 (H2)                  host; P1-P8; LaTeX (0 .tex)
+(RAM)               REABIERTA 02/09 para CERRARLA. ⚠ "sólo la   K1/K2 CORRIDOS (ninguno mata).
+                    vara" era FALSO: pelicula_completa_RAM       Ruta viva: 𝒞 := (H2) ∧ (H∞).
+                    T2 es sobre la clase 𝒞 (H2)                  Abiertos: (a) paso base de la
+                    Lema Agregado bajo (H∞): un nivel PROBADO;   iteración con el J₀ real,
+                    masa admisible PROBADA en el ensemble        (b) asintótico del árbol
+                    (κ = log₂(3/(4√pq))); iteración host→ens     (torre); P1–P8; LaTeX (0 .tex)
+                    ESCRITA y gateada ×2, NO ENTREGADA
 paper A (spread)    LISTO, gateado 2 veces, 11 pp                 decisión de envío de Ariel
 paper B (R1/Ramsey) SUSPENDIDO por su gate (17 bloqueantes)        reescribir el marco
 paper unificado     EJE RE-DECIDIDO 22/08: A + B + R1, UNA        escribir §6 y §7; rama B
@@ -169,6 +173,49 @@ PROXIMO (una decisión) escribir el lema host con la hipótesis casi-regular exp
                      residuo (HEAVY): k-conjuntos con deficiencia de rango F2 (e >= m^{0,44}),
                      uniforme <= m^{-0,72}, falta no-seleccion m^{0,69} o exclusion por la clase.
 ```
+
+## 5ter. ★★ 03–04/09: el Lema Agregado bajo (H∞) y su ITERACIÓN — dónde está parada la vara del lado host
+
+Ruta elegida el 03/09 (`pelicula_completa_RAM` §7): **redefinir `𝒞 := {(H2) ∧ (H∞)}`**, porque
+es lo único que cierra T2. Estado tras dos jornadas y **cuatro gates** (G1/G2/G3 del lema, A y B
+de la iteración):
+
+```
+ Lema Agregado, UN NIVEL          PROBADO modulo la cota de masa   documentos/lema_agregado_Hinf_2026-09-03.md §8
+ cota de masa (Paso 4)            PROBADA EN EL ENSEMBLE           documentos/lema_masa_admisible_2026-09-03.md
+                                  kappa(p) = log2(3/(4 sqrt(pq))), kappa(1/2) = 0,58496
+ Lema A (paso con peso)           PROBADO                          documentos/iteracion_MW_2026-09-03.md §2
+ Teorema B (identidad paridad)    PROBADO (constante 4)            §3
+ Teorema C (induccion arbol)      PROBADO modulo el asintotico     §4
+ x_top/k -> (1+kappa)/2 = 0,7925  CONFIRMADO (ajuste, gate B)      §5.1, §9.1
+ instrumento (DP)                 VERIFICADO por fuerza bruta      gate B §1 (2^27 config, 0 fallas)
+ par_host = par_ens               NO ENTREGADO                     §10
+ vara del lado host               SIN CAMBIO DE ETIQUETA
+```
+
+**Los DOS abiertos, aislados y medidos** (esto es lo que hay que atacar):
+
+1. **El paso base con el `J₀` real** (BLOQUEANTE del gate A). Los teoremas arrancan en la celda
+   con su `J₀`, un solo `T`, y ahí `R_{w₀}` es un cociente **puntual**. El peor `J₀` da
+   `x/k = 1,000` a `k = 13`, `w₀ = 11` — **dentro** de la franja media — contra el requisito
+   `0,944`. ⟹ **«el tope domina el árbol» está REFUTADO: gana la base.**
+   *Ruta*: `M(J₀)` chico ⟺ celda con pocos cores ⟹ pesa poco en el layer-cake; acoplar el
+   término base al peso `den_c` de la celda (la contabilidad `ν_w` de
+   `COLAe_A3_markov_layercake`, holgura `0,207`), en vez de exigir que cada celda cierre sola.
+2. **El asintótico del árbol** (BLOQUEANTE del gate B). La torre `d = 2..4` sube sin plateau
+   (`d=2`: `0,753 → 0,820` en `k = 10..16`) y **a `k = 22` cruza al tope**. Si el límite supera
+   `0,87`, el Teorema C no sirve como está.
+   *Ruta*: por §5.7 es **decorrelación de dos réplicas con solapamiento `k−O(1)`** — el `P_t/P²`
+   de (n3), en el régimen que (n3) dejó con la cota cruda. El repo tiene switching agregado MW y
+   el lema de fibras para `t` chico; falta el régimen `t = k−1`.
+
+★ **Lo que NO está tocado**: la **vara**. El Teorema B consume sólo la cadena de la paridad, que
+sigue dominada por el tope, cuyo asintótico está probado. Y el presupuesto de `η` de (H∞) baja a
+`0,026` (T2) / `0,014` (T1), no `0,08`.
+
+⛔ **Entierros del 04/09** (`iteracion_MW` §5.5, van a `PARA_EL_QUE_SIGA`): colapsar el árbol por
+`L^∞` (cierre `c < 0,516`, no cierra) y el Lema D por masa de conjunto de nivel (`c < 0,42`).
+**El margen no tolera desigualdades groseras entre `L¹`, `L²` y `L^∞`.**
 
 ## 6. Otras líneas vivas (sin trabajo asignado)
 

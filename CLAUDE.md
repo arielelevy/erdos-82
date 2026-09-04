@@ -101,6 +101,38 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   modelo producto sobre las sub-cores del HOST ⟹ falta la **iteración MW de `k` niveles**
   (Esquema, costo agregado `k·m^{−0,08}`), y **la cota de masa media** (Paso 4, MEDIDA 7599/7599,
   sin prueba). (H∞) con `η < 0,08`; fuerza `sd(p) ≤ ½m^{−1/4}`; no implica (H2).
+- ★★ **04/09: la ITERACIÓN host→ensemble ESCRITA y GATEADA ×2 — `documentos/iteracion_MW_2026-09-03.md`.**
+  Era el «Esquema» que dejó el gate del Lema Agregado (§8.2). Ahora es maquinaria: **Lema A**
+  (el paso (DIR) con un peso arbitrario, doble Cauchy–Schwarz) **Probado**; **Teorema B**
+  (`|par_host − par^𝒫| ≤ 4Σ_ℓ√(ē_ℓ R_ℓ^host)`, sólo cantidades del host) **Probado** bajo
+  `√(ēR) ≤ ½`; **Teorema C** (inducción sobre el árbol binario de pesos `a`/`b`) **Probado
+  módulo el asintótico del árbol**. ★ Identidad clave (§5.6): `R_w = 1 + CV²_{ν_ℓ}(w)`, y
+  (§5.7) **`R_w` es el `P_t/P²` de (n3) con solapamiento `t = k−1`** — el régimen que (n3)
+  dejó con la cota cruda. DP exacto (`codigo/iteracion_mw_producto.jl`) validado exhaustivo a
+  `k=5` (0/21) **y por fuerza bruta independiente a `k=6`** (gate B, `2^{27}` configuraciones,
+  9 cantidades, 0 fallas). ⚠⚠ **3 BLOQUEANTES entre los dos gates**: (1) el DP arranca en
+  `T = ∅` y promedia, pero los teoremas arrancan en el `J₀` REAL de la celda ⟹ el término
+  `ℓ = w₀` es puntual y el peor `J₀` **no cierra** (`x/k = 1,000` a `k=13, w₀=11`, dentro de la
+  franja media) ⟹ **«el tope domina el árbol» REFUTADO: gana la base**; (2) la torre `d=2..4`
+  **sube sin plateau** y a `k=22` **cruza al tope** (`d=3` es el peor); (3) el `+2` de `x` mal
+  aplicado en `--noab` ⟹ esa serie retirada. ★ **Lo que SÍ queda**: `x_top/k → (1+κ)/2 = 0,7925`
+  **confirmado** por ajuste (`κ = 0,592` medido vs `log₂(3/2) = 0,585` probado), y **la vara no
+  se toca**: el Teorema B consume sólo la cadena de la paridad, que sigue dominada por el tope.
+  Corregido: constante 4 (no 2), `(H∞)` sobre `Ω∖T` con `γ=1,36` (la justificación vieja era
+  auto-refutante), presupuesto `η ≤ 0,026` (T2) y `0,014` (T1) — la mitad de lo anunciado.
+  ⟹ **par_host = par_ens NO ENTREGADO**; dos obstáculos aislados y medidos, con ruta nombrada
+  para cada uno (contabilidad `ν_w` de A3 para la base; §5.7 para el árbol).
+- ⛔ **Dos entierros del 04/09** (`iteracion_MW` §5.5): colapsar el árbol por `L^∞`
+  (`b_w ≤ ‖w‖_∞a_w`) da cierre `c < 0,516 < 0,5224` y **no cierra**; y el Lema D
+  (`R_w ≤ 2/ν{w ≥ ‖w‖_∞/2}`, Probado, exacto en el tope) da `c < 0,42`. **El margen no tolera
+  ninguna desigualdad grosera entre `L¹`, `L²` y `L^∞`**: la CS pide `L²` genuino.
+- ★ **Y la masa admisible del Paso 4 quedó PROBADA en el ensemble** (agente hermano,
+  `documentos/lema_masa_admisible_2026-09-03.md`): `⟨μ(Π_T)⟩ ≥ k^{−C}(4√(pq)/3)^k = m^{−κ(p)c}`
+  con `κ(p) = log₂(3/(4√(p(1−p))))`, `κ(½) = 0,58496`, `κ ≤ 0,5906` en todo `p ∈ [½,0,544]`
+  (funciones generatrices: coeficiente central de cuatro pasos sobre trinomial, + MW/LW por
+  suma de grados fija). El `0,62` que midió G2 es el término finito `C log₂k/k`. ⚠ Falta la
+  misma cota sobre las sub-cores de un host fijo = la iteración. Y ⚠ para que el error quede
+  DEBAJO de la vara no basta `η < 0,08`: hace falta `η < 0,039` (y con la torre, `< 0,026`).
 - **PAPER A: LISTO, gateado dos veces, esperando decisión de envío.**
   `paper/retencion/main.tex` (11 pp, compila limpio) + `RESUMEN_envio_2026-08-21.md`.
   Es la **reducción bifase por spread**: paso `(ρ,θ)` uniforme con `p>1` + endgame `γ>0`

@@ -1,0 +1,45 @@
+
+=== k=18  rebanada (q,pa,pb)=(8,0,0)  ab=false   P(compat) = 0.0000e+00  (log2/k = -Inf)
+    l  estados      adm        A_l        <M>_l       <M2>_l    log2R_l      x_l  x_l(j0)     maxj jmax    x_sup jsup
+    0        1        0  0.000e+00          NaN          NaN        NaN      NaN      NaN      NaN    0     -Inf   -1
+    1        1        0  0.000e+00          NaN          NaN        NaN      NaN      NaN      NaN    0     -Inf   -1
+    2        2        0  0.000e+00          NaN          NaN        NaN      NaN      NaN      NaN    0     -Inf   -1
+    3        4        0  0.000e+00          NaN          NaN        NaN      NaN      NaN      NaN    0     -Inf   -1
+    4       11        0  0.000e+00          NaN          NaN        NaN      NaN      NaN      NaN    0     -Inf   -1
+    5       31        0  0.000e+00          NaN          NaN        NaN      NaN      NaN      NaN    0     -Inf   -1
+    6      102        0  0.000e+00          NaN          NaN        NaN      NaN      NaN      NaN    0     -Inf   -1
+    7      342        0  0.000e+00          NaN          NaN        NaN      NaN      NaN      NaN    0     -Inf   -1
+    8     1213        0  0.000e+00          NaN          NaN        NaN      NaN      NaN      NaN    0     -Inf   -1
+    9     4361        0  0.000e+00          NaN          NaN        NaN      NaN      NaN      NaN    0     -Inf   -1
+   10    16016        0  0.000e+00          NaN          NaN        NaN      NaN      NaN      NaN    0     -Inf   -1
+   11    27316        0  0.000e+00          NaN          NaN        NaN      NaN      NaN      NaN    0     -Inf   -1
+   12    24144        0  0.000e+00          NaN          NaN        NaN      NaN      NaN      NaN    0     -Inf   -1
+   13    13520        0  0.000e+00          NaN          NaN        NaN      NaN      NaN      NaN    0     -Inf   -1
+   14     5832        0  0.000e+00          NaN          NaN        NaN      NaN      NaN      NaN    0     -Inf   -1
+   15     1920        0  0.000e+00          NaN          NaN        NaN      NaN      NaN      NaN    0     -Inf   -1
+   16      489        0  0.000e+00          NaN          NaN        NaN      NaN      NaN      NaN    0     -Inf   -1
+   17       81        0  0.000e+00          NaN          NaN        NaN      NaN      NaN      NaN    0     -Inf   -1
+  tope l=k-1: <mu> = NaN  log2<mu>/k = NaN  log2<mu>/(k-1) = NaN  theta(libres) = NaN  log2(1+theta)-1 = NaN
+  peor nivel: l=-1 con x_l = -Inf bits/k => error m^{x c - 1/2}: c=0.52 -> -Inf ; cierra sii c < -0.0000
+  TORRE de momentos (v_{d+1} = K v_d^2):  l  d  log2R_d  x_d/k   [cierra sii x_d/k < 1/(2c) = 0.962 (c=0.52)]
+      17   0       NaN      NaN
+      16   1       NaN      NaN
+      15   2       NaN      NaN
+      14   3       NaN      NaN
+      13   4       NaN      NaN
+      12   5       NaN      NaN
+      11   6       NaN      NaN
+      10   7       NaN      NaN
+       9   8       NaN      NaN
+       8   9       NaN      NaN
+       7  10       NaN      NaN
+       6  11       NaN      NaN
+       5  12       NaN      NaN
+       4  13       NaN      NaN
+       3  14       NaN      NaN
+       2  15       NaN      NaN
+       1  16       NaN      NaN
+       0  17       NaN      NaN
+  torre: peor d=-1 con x/k = -Inf => cierre c < -0.0000
+  COTA SUP (b_w <= ||w||inf a_w, colapsa el arbol a la cadena): peor l=0 (j=-1) x_sup/k = -Inf => cierre c < -0.0000 ; suma/peor = NaN
+  suma sobre niveles / tope = NaN  (dominancia del tope)

@@ -1,0 +1,29 @@
+
+=== k=6  rebanada (q,pa,pb)=(3,0,1)  ab=true   P(compat) = 1.0903e-03  (log2/k = -1.6402)
+    l  estados      adm        A_l        <M>_l       <M2>_l    log2R_l      x_l  x_l(j0)     maxj jmax    x_sup jsup
+    0        1        1  1.000e+00   1.0903e-03   1.3488e-06      0.182    1.091     -Inf    1.091    5    1.286    5
+    1        4        4  1.000e+00   1.0903e-03   1.7202e-06      0.533    1.767     -Inf    1.767    4    2.181    4
+    2       20       20  1.000e+00   1.0903e-03   2.7523e-06      1.211    2.606     -Inf    2.606    3    3.202    3
+    3       84       82  8.672e-01   1.2573e-03   7.4910e-06      2.244    3.622     -Inf    3.622    2    4.247    2
+    4      134      106  4.052e-01   2.6911e-03   7.6874e-05      3.408    4.704     -Inf    4.704    1    5.430    1
+    5       42       22  5.572e-02   1.9567e-02   1.9567e-02      5.675    6.338    6.338    6.338    0    6.338    0
+  tope l=k-1: <mu> = 1.9567e-02  log2<mu>/k = -0.9459  log2<mu>/(k-1) = -1.1351  theta(libres) = 0.4307  log2(1+theta)-1 = -0.4832
+  peor nivel: l=5 con x_l = 1.0563 bits/k => error m^{x c - 1/2}: c=0.52 -> 0.0493 ; cierra sii c < 0.4734
+  TORRE de momentos (v_{d+1} = K v_d^2):  l  d  log2R_d  x_d/k   [cierra sii x_d/k < 1/(2c) = 0.962 (c=0.52)]
+       5   0     5.675   1.0563  <-- NO CIERRA
+       4   1     3.408   0.7840
+       3   2     2.713   0.6427
+       2   3     2.018   0.5015
+       1   4     1.370   0.3642
+       0   5     0.618   0.2181
+  torre: peor d=0 con x/k = 1.0563 => cierre c < 0.4734
+  COTA SUP (b_w <= ||w||inf a_w, colapsa el arbol a la cadena): peor l=5 (j=0) x_sup/k = 1.0563 => cierre c < 0.4734 ; suma/peor = 1.968
+  ARBOL binario de pesos (a = primer momento, b = segundo), 63 nodos, profundidad 99:  l  x_max/k  camino   x_puro_a/k
+       5   1.0563                   1.0563
+       4   0.7840  a                0.7840
+       3   0.6427  ab               0.6037
+       2   0.5015  abb              0.4343
+       1   0.3642  abbb             0.2944
+       0   0.2181  abbbb            0.1819
+  arbol: max x/k = 1.0563 => cierre c < 0.4734   [1 s]
+  suma sobre niveles / tope = 1.618  (dominancia del tope)

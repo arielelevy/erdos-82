@@ -1,0 +1,117 @@
+ERROR: LoadError: ArgumentError: reducing over an empty collection is not allowed; consider supplying `init` to the reducer
+Stacktrace:
+  [1] _empty_reduce_error()
+    @ Base .\reduce.jl:311
+  [2] mapreduce_empty(f::Function, op::Base.BottomRF{typeof(Base.add_sum)}, T::Type)
+    @ Base .\reduce.jl:313
+  [3] reduce_empty(op::Base.MappingRF{var"#27#28"{Vector{Dict{Int128, Float64}}, Int64}, Base.BottomRF{typeof(Base.add_sum)}}, ::Type{Pair{Int128, Float64}})
+    @ Base .\reduce.jl:350
+  [4] reduce_empty(op::Base.FilteringRF{var"#29#30"{Vector{Dict{Int128, Float64}}, Int64}, Base.MappingRF{var"#27#28"{Vector{Dict{Int128, Float64}}, Int64}, Base.BottomRF{typeof(Base.add_sum)}}}, ::Type{Pair{Int128, Float64}})
+    @ Base .\reduce.jl:351
+  [5] reduce_empty_iter
+    @ .\reduce.jl:373 [inlined]
+  [6] reduce_empty_iter
+    @ .\reduce.jl:372 [inlined]
+  [7] foldl_impl
+    @ .\reduce.jl:41 [inlined]
+  [8] mapfoldl_impl
+    @ .\reduce.jl:36 [inlined]
+  [9] mapfoldl
+    @ .\reduce.jl:167 [inlined]
+ [10] mapreduce
+    @ .\reduce.jl:299 [inlined]
+ [11] sum
+    @ .\reduce.jl:524 [inlined]
+ [12] sum
+    @ .\reduce.jl:553 [inlined]
+ [13] correr(M::Modelo; verbose::Bool)
+    @ Main D:\Apps\Teorema\codigo\iteracion_mw_producto.jl:225
+ [14] correr
+    @ D:\Apps\Teorema\codigo\iteracion_mw_producto.jl:128 [inlined]
+ [15] main()
+    @ Main D:\Apps\Teorema\codigo\iteracion_mw_producto.jl:344
+ [16] top-level scope
+    @ D:\Apps\Teorema\codigo\iteracion_mw_producto.jl:363
+ [17] include(mod::Module, _path::String)
+    @ Base .\Base.jl:306
+ [18] exec_options(opts::Base.JLOptions)
+    @ Base .\client.jl:317
+ [19] _start()
+    @ Base .\client.jl:550
+in expression starting at D:\Apps\Teorema\codigo\iteracion_mw_producto.jl:362
+
+=== k=12  rebanada (q,pa,pb)=(5,0,0)  ab=true   P(compat) = 2.3318e-07  (log2/k = -1.8360)
+    l  estados      adm        A_l        <M>_l       <M2>_l    log2R_l      x_l  x_l(j0)     maxj jmax
+    0        1        1  1.000e+00   2.3318e-07   5.7549e-14      0.082    1.041    1.000    1.044   10
+    1        4        4  1.000e+00   2.3318e-07   6.3533e-14      0.225    1.612    1.500    1.615    9
+    2       20       20  1.000e+00   2.3318e-07   7.4807e-14      0.460    2.230    2.000    2.230    9
+    3      104      104  1.000e+00   2.3318e-07   9.6208e-14      0.823    2.912    2.500    2.912    8
+    4      537      537  1.000e+00   2.3318e-07   1.3907e-13      1.355    3.677    3.000    3.677    7
+    5     2700     2700  1.000e+00   2.3318e-07   2.3446e-13      2.108    4.554    3.555    4.554    6
+    6     8843     8839  9.266e-01   2.5166e-07   5.2348e-13      3.047    5.524    4.197    5.524    5
+    7    21579    20540  7.051e-01   3.3072e-07   1.8815e-12      4.104    6.552    4.959    6.552    4
+    8    15751    12901  3.730e-01   6.2513e-07   1.4488e-11      5.212    7.606    5.923    7.606    3
+    9     5720     3706  1.038e-01   2.2463e-06   3.9061e-10      6.275    8.637    7.180    8.637    2
+   10     1290      581  1.011e-02   2.3066e-05   8.6530e-08      7.345    9.673    8.881    9.673    1
+   11      156       43  1.863e-04   1.2517e-03   1.2517e-03      9.642   11.321   11.321   11.321    0
+  tope l=k-1: <mu> = 1.2517e-03  log2<mu>/k = -0.8035  log2<mu>/(k-1) = -0.8765  theta(libres) = 0.3824  log2(1+theta)-1 = -0.5328
+  peor nivel: l=11 con x_l = 0.9434 bits/k => error m^{x c - 1/2}: c=0.52 -> -0.0094 ; cierra sii c < 0.5300
+  suma sobre niveles / tope = 1.626  (dominancia del tope)
+  [9.6 s]
+
+=== k=12  rebanada (q,pa,pb)=(5,1,1)  ab=true   P(compat) = 8.3563e-08  (log2/k = -1.9594)
+    l  estados      adm        A_l        <M>_l       <M2>_l    log2R_l      x_l  x_l(j0)     maxj jmax
+    0        1        1  1.000e+00   8.3563e-08   8.5481e-15      0.292    1.146    1.000    1.146   11
+    1        4        4  1.000e+00   8.3563e-08   1.0526e-14      0.592    1.796    1.500    1.796   10
+    2       20       20  1.000e+00   8.3563e-08   1.3444e-14      0.945    2.473    2.000    2.473    9
+    3      104      104  1.000e+00   8.3563e-08   1.8378e-14      1.396    3.198    2.500    3.198    8
+    4      537      537  1.000e+00   8.3563e-08   2.7822e-14      1.994    3.997    3.046    3.997    7
+    5     2147     2147  9.385e-01   8.9041e-08   5.1797e-14      2.708    4.854    3.649    4.854    6
+    6     6454     6449  7.631e-01   1.0950e-07   1.3569e-13      3.500    5.750    4.311    5.750    5
+    7    15285    14294  4.956e-01   1.6861e-07   5.8740e-13      4.369    6.684    5.058    6.684    4
+    8    15463    11581  2.286e-01   3.6547e-07   5.3635e-12      5.328    7.664    6.001    7.664    3
+    9     5720     3295  5.712e-02   1.4629e-06   1.7035e-10      6.315    8.657    7.258    8.657    2
+   10     1290      513  4.990e-03   1.6747e-05   4.9023e-08      7.449    9.725    8.976    9.725    1
+   11      156       36  8.065e-05   1.0361e-03   1.0361e-03      9.915   11.457   11.457   11.457    0
+  tope l=k-1: <mu> = 1.0361e-03  log2<mu>/k = -0.8262  log2<mu>/(k-1) = -0.9013  theta(libres) = 0.3717  log2(1+theta)-1 = -0.5441
+  peor nivel: l=11 con x_l = 0.9548 bits/k => error m^{x c - 1/2}: c=0.52 -> -0.0035 ; cierra sii c < 0.5237
+  suma sobre niveles / tope = 1.596  (dominancia del tope)
+  [6.0 s]
+
+=== k=12  rebanada (q,pa,pb)=(5,0,1)  ab=true   P(compat) = 1.6580e-07  (log2/k = -1.8770)
+    l  estados      adm        A_l        <M>_l       <M2>_l    log2R_l      x_l  x_l(j0)     maxj jmax
+    0        1        1  1.000e+00   1.6580e-07   3.1315e-14      0.188    1.094    1.000    1.095   10
+    1        4        4  1.000e+00   1.6580e-07   3.6457e-14      0.407    1.704    1.500    1.704   10
+    2       20       20  1.000e+00   1.6580e-07   4.4592e-14      0.698    2.349    2.000    2.349    9
+    3      104      104  1.000e+00   1.6580e-07   5.8927e-14      1.100    3.050    2.500    3.050    8
+    4      537      537  1.000e+00   1.6580e-07   8.6819e-14      1.659    3.830    3.023    3.830    7
+    5     2408     2408  9.688e-01   1.7114e-07   1.5306e-13      2.386    4.693    3.602    4.693    6
+    6     7559     7555  8.410e-01   1.9715e-07   3.6788e-13      3.243    5.621    4.254    5.621    5
+    7    18174    17181  5.918e-01   2.8018e-07   1.4382e-12      4.195    6.598    5.007    6.598    4
+    8    15630    12318  2.930e-01   5.6576e-07   1.1895e-11      5.216    7.608    5.956    7.608    3
+    9     5720     3537  7.783e-02   2.1301e-06   3.3942e-10      6.225    8.613    7.208    8.613    2
+   10     1284      557  7.296e-03   2.2724e-05   8.1187e-08      7.297    9.648    8.901    9.648    1
+   11      156       42  1.307e-04   1.2682e-03   1.2682e-03      9.623   11.312   11.312   11.312    0
+  tope l=k-1: <mu> = 1.2682e-03  log2<mu>/k = -0.8019  log2<mu>/(k-1) = -0.8748  theta(libres) = 0.3770  log2(1+theta)-1 = -0.5385
+  peor nivel: l=11 con x_l = 0.9426 bits/k => error m^{x c - 1/2}: c=0.52 -> -0.0098 ; cierra sii c < 0.5304
+  suma sobre niveles / tope = 1.627  (dominancia del tope)
+  [6.0 s]
+
+=== k=12  rebanada (q,pa,pb)=(5,1,0)  ab=true   P(compat) = 1.6580e-07  (log2/k = -1.8770)
+    l  estados      adm        A_l        <M>_l       <M2>_l    log2R_l      x_l  x_l(j0)     maxj jmax
+    0        1        1  1.000e+00   1.6580e-07   3.1315e-14      0.188    1.094    1.000    1.095   10
+    1        4        4  1.000e+00   1.6580e-07   3.6457e-14      0.407    1.704    1.500    1.704   10
+    2       20       20  1.000e+00   1.6580e-07   4.4592e-14      0.698    2.349    2.000    2.349    9
+    3      104      104  1.000e+00   1.6580e-07   5.8927e-14      1.100    3.050    2.500    3.050    8
+    4      537      537  1.000e+00   1.6580e-07   8.6819e-14      1.659    3.830    3.023    3.830    7
+    5     2408     2408  9.688e-01   1.7114e-07   1.5306e-13      2.386    4.693    3.602    4.693    6
+    6     7559     7555  8.410e-01   1.9715e-07   3.6788e-13      3.243    5.621    4.254    5.621    5
+    7    18174    17181  5.918e-01   2.8018e-07   1.4382e-12      4.195    6.598    5.007    6.598    4
+    8    15630    12318  2.930e-01   5.6576e-07   1.1895e-11      5.216    7.608    5.956    7.608    3
+    9     5720     3537  7.783e-02   2.1301e-06   3.3942e-10      6.225    8.613    7.208    8.613    2
+   10     1284      557  7.296e-03   2.2724e-05   8.1187e-08      7.297    9.648    8.901    9.648    1
+   11      156       42  1.307e-04   1.2682e-03   1.2682e-03      9.623   11.312   11.312   11.312    0
+  tope l=k-1: <mu> = 1.2682e-03  log2<mu>/k = -0.8019  log2<mu>/(k-1) = -0.8748  theta(libres) = 0.3770  log2(1+theta)-1 = -0.5385
+  peor nivel: l=11 con x_l = 0.9426 bits/k => error m^{x c - 1/2}: c=0.52 -> -0.0098 ; cierra sii c < 0.5304
+  suma sobre niveles / tope = 1.627  (dominancia del tope)
+  [5.2 s]

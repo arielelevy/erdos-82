@@ -331,8 +331,10 @@ libre del cap y con precedente acá (Lemas 9/10). ⚠ Y el barrido de R2–R6 de
 - ⚠⚠ **`erdos` tiene auto-shutdown de DevTest Labs a las 19:00 (UTC−3)**: toda corrida sin
   guardado incremental que cruce esa hora **se pierde entera** (costó siete corridas de
   4–7 h el 16/08). Antes de lanzar largo: posponer el schedule o agregar guardado por celda.
-- ⚠ **Nunca editar un script de bash mientras bash lo está ejecutando** (lee por offset):
-  matar y relanzar.
+- ⚠ **Nunca editar un script mientras se está ejecutando** — vale para bash (lee por offset) y
+  **también para Julia**: editar el `.jl` con corridas vivas las mata con `ReadOnlyMemoryError()`
+  (costó dos corridas de 40 min el 04/09). ⟹ para corridas largas, **copiar el script a un
+  snapshot inmutable** (p. ej. el scratchpad) y lanzar desde ahí; el repo queda libre para editar.
 - ⚠ **Julia**: no admite `cond && f()` con `@__FILE__` al top level, ni `x = ...` en soft
   scope dentro de un `for` al top level ⟹ envolver en `if ... end` y en funciones.
   ★ Para validar un port contra Python con tolerancia 0: **replicar el RNG** (MT19937 de

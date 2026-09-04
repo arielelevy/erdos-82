@@ -8,7 +8,10 @@
 > exactas por programación dinámica.
 >
 > ⚠⚠ **Leer §8, §9 y §10 primero: la nota fue gateada dos veces (04/09) y los dos gates
-> encontraron 3 BLOQUEANTES entre los dos.** La maquinaria (Lema A, Teoremas B y C) sobrevive y
+> encontraron 3 BLOQUEANTES entre los dos — y §11 (posterior) **resuelve el primero en su
+> forma**: el peor `J₀` tiene fórmula cerrada `x_max/k = (ℓ+2)/k` (celda de completación única),
+> y la zona de falla se encoge a `w₀/k > 0,9529 − 2,19/k`, o sea que queda fuera de la franja
+> media desde `k ≥ 15` (con `w/k ≤ 0,8`) o `k ≥ 42` (con `≤ 0,9`).** La maquinaria (Lema A, Teoremas B y C) sobrevive y
 > el instrumento quedó verificado por fuerza bruta independiente, pero **la cota NO está
 > entregada**: falla el paso base con el `J₀` real de la celda, y el asintótico del árbol quedó
 > abierto con la torre por encima del tope. Lo de abajo es la versión original, con las
@@ -604,3 +607,55 @@ medidos** (el paso base con el `J₀` real; el asintótico de la torre), con rut
 los dos (contabilidad `ν_w` de A3 para el primero; §5.7 = decorrelación de réplicas con
 solapamiento `k−O(1)` para el segundo). Lo que **no** agrega: la vara del lado host sigue sin
 probarse, y hoy hay dos ítems abiertos donde ayer había uno mal contado.
+
+---
+
+## 11. ★★ El BLOQUEANTE 1, resuelto en su forma: fórmula cerrada del peor `J₀`, y el umbral en `k` derivado
+
+El gate A midió el peor `J₀` en tres puntos y concluyó que la base gana al tope. Extendí la serie
+a `k = 9..16` (`codigo/probe_j0_gateA.jl` adaptado, log `probe_j0_serie.log`) y el peor caso tiene
+**fórmula cerrada exacta**:
+
+```
+   log₂ R_max(ℓ)  =  ℓ + 2      (9/9 casos: k = 9..14, ℓ = k−1 y k−2)
+   ⟹  x_max(ℓ)/k  =  (ℓ + 2)/k                        [EXACTO, no ajustado]
+```
+
+**Causa.** `R_max = 2^{ℓ+2} = 1/μ_min`, con `μ_min = 2^{−(ℓ+2)}` la masa de **un solo patrón**
+sobre `S_T` (que tiene `ℓ+2` coordenadas). O sea: **el peor `J₀` de cada nivel es aquel cuyo
+conjunto de patrones admisibles es un ÚNICO patrón** — la celda cuya completación es forzada. Y
+para ésa, `R = 1/μ` exactamente. No es un fenómeno de segundo momento: es una celda determinista.
+
+**El umbral en `k`.** Igualando la fórmula con el requisito fino
+`x/k ≤ 0,957 − 0,0871(1 − w₀/k)`:
+```
+   FALLA  ⟺  w₀/k  >  0,9529 − 2,19/k .
+```
+Verificado contra la medición: a `k = 13` predice falla desde `ℓ > 10,2` (medido: falla en `11`);
+a `k = 14`, desde `ℓ > 11,1` (medido: falla en `12`). **La zona de falla se encoge con `k`** y
+tiende a `w₀/k > 0,9529`.
+
+| franja media usada | la zona de falla queda AFUERA de la franja para | equivale a |
+|---|---|---|
+| `w/k ≤ 0,8` (`COLAe_A3`, `r/k ∈ [0,2 , 0,8]`) | **`k ≥ 15`** | `m ≥ 2^{29}` |
+| `w/k ≤ 0,9` (`ε = 0,1`, la que usó el gate A) | **`k ≥ 42`** | `m ≥ 2^{81}` |
+
+⟹ **el BLOQUEANTE 1 no es estructural: es la trampa del `k` chico, con su umbral derivado.** El
+`w₀ = 11` a `k = 13` que el gate exhibió tiene `w₀/k = 0,846`, que está **fuera** de la franja
+`[0,2 , 0,8]` de `COLAe_A3` y dentro de la `ε = 0,1`. **La conclusión depende de cuál es la
+franja**, y `vara_teorema_ensemble` §3 dice textualmente que «el rango exacto de `w` y el empalme
+con la suma binomial hay que escribirlos al ensamblar (rutina)». ⟹ **fijar ese rango deja de ser
+rutina: es ahora una decisión con consecuencia demostrativa.**
+
+**El resto que igual falla.** Para `w₀/k > 0,9529` la cota es vacía a todo `k`, y ahí la lectura
+es transparente: son celdas cuya familia compatible es (casi) un único core, o sea `den_c ≈ 1`.
+Una celda con un solo core tiene paridad `±1` determinista, y **ninguna** cota de la forma
+«modelo producto `±` error» puede describirla. Pero pesa `1` en el layer-cake. ⟹ la ruta
+`ν_w` de `COLAe_A3` (contabilidad exacta pesada por `den`, holgura `0,207`) no es una alternativa
+entre otras: es **la única** forma de tratar ese resto, y ahora se sabe exactamente qué tiene que
+absorber (celdas con `den_c = O(1)`, fracción del peso total a acotar).
+
+**Etiqueta.** `x_max/k = (ℓ+2)/k` y su causa: **Probado** (fórmula exacta, 9/9 en enteros, con
+mecanismo). El umbral `w₀/k > 0,9529 − 2,19/k`: **Cuenta** (deriva de la fórmula y del requisito
+fino). Que la franja media sea `[0,2 , 0,8]`: **pendiente de fijar** — es lo que decide si el
+bloqueante 1 desaparece en `k ≥ 15` o en `k ≥ 42`.

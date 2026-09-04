@@ -558,6 +558,11 @@ objetar en `transiciones`, `correr`, `torre` ni `arbol`.
   `0,7925`, subiendo monótono (incrementos `0,0096 / 0,0088 / 0,0076`); `d = 3` sube más rápido.
   La brecha tope−torre ajusta a `−0,0069` (cruce `k ≈ 245` con anclas; `k ≈ 28` sin). Nuestra
   corrida `k = 22` lo confirma directamente: **ahí el peor nodo ya es `d = 3`**.
+- ★ **Y no es artefacto de la rebanada elegida.** El gate repitió la serie sobre la **segunda**
+  rebanada factible de cada `k` (`k=16`: `(9,0,1)` da tope `0,9102` y `d=2` `0,8209` contra
+  `0,9099`/`0,8203`; `k=15`: `0,9203`/`0,8136`; `k=13`: `0,9376`/`0,7968`; `k=12`:
+  `0,9434`/`0,7857`): dispersión `≤ 0,008` en el tope y `≤ 0,007` en `d = 2`. ⟹ la brecha que
+  se cierra y el `d = 2` ya por encima de `0,7925` **no dependen de haber elegido `(q_c,0,1)`**.
 - ⚠ **Lo indecidible**: para `d` fijo el nodo vive en `ℓ = k−1−d`, que se mueve con `k`, así que
   no hay razón para un límite propio; las extrapolaciones van de `0,70` a `1,37` con `rms`
   indistinguibles. Lo único determinado es **la dirección**: `d = 2` ya cruzó el `0,7925`.

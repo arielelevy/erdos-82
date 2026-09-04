@@ -122,6 +122,16 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   auto-refutante), presupuesto `η ≤ 0,026` (T2) y `0,014` (T1) — la mitad de lo anunciado.
   ⟹ **par_host = par_ens NO ENTREGADO**; dos obstáculos aislados y medidos, con ruta nombrada
   para cada uno (contabilidad `ν_w` de A3 para la base; §5.7 para el árbol).
+  ★★ **Y el bloqueante (1) quedó RESUELTO EN SU FORMA (§11)**: el peor `J₀` tiene **fórmula
+  cerrada** `x_max/k = (ℓ+2)/k` (9/9 exacto), porque `R_max = 1/μ_min` con `μ_min` la masa de
+  **un solo patrón** — es la celda de **completación forzada**, no un efecto de segundo momento.
+  Umbral derivado: **falla ⟺ `w₀/k > 0,9529 − 2,19/k`**, o sea la zona de falla **se encoge**:
+  queda fuera de la franja media desde `k ≥ 15` si la franja es `w/k ≤ 0,8` (`COLAe_A3`), o
+  desde `k ≥ 42` si es `≤ 0,9`. El `w₀=11` a `k=13` del gate tiene `w₀/k = 0,846`: **fuera** de
+  la primera, **dentro** de la segunda. ⟹ **fijar el rango exacto de `w` deja de ser «rutina al
+  ensamblar» (`vara_teorema_ensemble` §3) y pasa a ser una decisión con consecuencia.** El resto
+  (`w₀/k > 0,9529`, falla a todo `k`) son celdas con `den_c = O(1)`, paridad determinista:
+  inalcanzables por cualquier cota «producto ± error», y **sólo** tratables por `ν_w`.
 - ⛔ **Dos entierros del 04/09** (`iteracion_MW` §5.5): colapsar el árbol por `L^∞`
   (`b_w ≤ ‖w‖_∞a_w`) da cierre `c < 0,516 < 0,5224` y **no cierra**; y el Lema D
   (`R_w ≤ 2/ν{w ≥ ‖w‖_∞/2}`, Probado, exacto en el tope) da `c < 0,42`. **El margen no tolera

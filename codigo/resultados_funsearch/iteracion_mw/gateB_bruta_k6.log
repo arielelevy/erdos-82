@@ -31,3 +31,23 @@ GATE B - fuerza bruta independiente del DP.  k=6  rebanada (q,pa,pb)=(3,0,1)  p=
      3   2     2.712948    0.642746
 
 OK
+
+============================================================================================
+PARTE 2 - arbol W COMPLETO a k=6, rebanada (3,0,1): con las semillas 1_{T*_l}
+============================================================================================
+   nivel 0: 2^ 0 configs,      1 tipo-admisibles, A_l = 1.000000e+00, <M>_l = 1.090318e-03
+   nivel 1: 2^ 2 configs,      4 tipo-admisibles, A_l = 1.000000e+00, <M>_l = 1.090318e-03
+   nivel 2: 2^ 5 configs,     32 tipo-admisibles, A_l = 1.000000e+00, <M>_l = 1.090318e-03
+   nivel 3: 2^ 9 configs,    444 tipo-admisibles, A_l = 8.671875e-01, <M>_l = 1.257304e-03
+   nivel 4: 2^14 configs,   6638 tipo-admisibles, A_l = 4.051514e-01, <M>_l = 2.691137e-03
+   nivel 5: 2^20 configs,  58430 tipo-admisibles, A_l = 5.572319e-02, <M>_l = 1.956668e-02
+
+   nodos recorridos = 120   (el .jl con `arbol` recorre 2^k-1 = 63: solo la semilla 1_compat)
+     l   x_max/k   quien
+     5    1.0563   seed6:(raiz)
+     4    0.7840   seed6:b
+     3    0.6427   seed6:bb
+     2    0.5015   seed6:bbb
+     1    0.3642   seed6:bbbb
+     0    0.2181   seed6:bbbbb
+   MAXIMO GLOBAL sobre W entero: x/k = 1.0563  en l=5 seed6:(raiz)  => cierre c < 0.4734

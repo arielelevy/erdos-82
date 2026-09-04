@@ -536,8 +536,14 @@ objetar en `transiciones`, `correr`, `torre` ni `arbol`.
  ✘✘ BLOQUEANTE: el «+2» de x_w se aplica tambien en --noab, donde |S_T| = ℓ (no ℓ+2) ⟹ esa
     serie sobreestima x/k en 1/k, y era la fila con la que §5.2 sostenia la saturacion. RETIRADA.
  ✘ GRAVE-2: `arbol` no recorre el 𝒲 de §1 — le faltan las semillas 1_{𝒯*_ℓ} intermedias.
- ✘ GRAVE-3: el barrido de rebanadas es de un solo q; las de q extremo son materialmente peores.
- ✘ GRAVE-4: «el peor camino del arbol es la torre a, ab, abb, …» es FALSO fuera de la central.
+ ✘ GRAVE-3: el barrido de rebanadas es de un solo q, y las de q EXTREMO son materialmente
+    peores: a k = 8, q = 7 da x_top/k = 1,1250 contra 1,0052 de la central. ⚠ Importa porque el
+    teorema debe valer en la PEOR celda. ★ Pero el maximo global sigue siendo el tope en 28/28
+    rebanadas barridas.
+ ✘ GRAVE-4: «el peor camino del arbol es la torre a, ab, abb, …» es FALSO fuera de la central
+    (a k = 8, q = 7 se desvia ya en ℓ = 5, camino «aa»). No cambia el maximo global.
+ ✘ GRAVE-2bis: `arbol` no siembra los 1_{𝒯*_ℓ} (los «255/1023 nodos» son 2^k−1, un SUBarbol).
+    ★ El gate enumero 𝒲 ENTERO a k = 6 (120 nodos) y el resultado no cambia.
  ✘ GRAVE-5: la torre NO satura por debajo del tope (abajo).
 ```
 

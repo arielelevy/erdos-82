@@ -331,6 +331,11 @@ libre del cap y con precedente acá (Lemas 9/10). ⚠ Y el barrido de R2–R6 de
 - ⚠⚠ **`erdos` tiene auto-shutdown de DevTest Labs a las 19:00 (UTC−3)**: toda corrida sin
   guardado incremental que cruce esa hora **se pierde entera** (costó siete corridas de
   4–7 h el 16/08). Antes de lanzar largo: posponer el schedule o agregar guardado por celda.
+- ⚠⚠ **En LOCAL, un `&` de bash muere con la tarea de fondo que lo lanzó** (mismo mecanismo que
+  el `setsid nohup` de la VM): matar/parar el comando de fondo **mata los hijos**. Costó tres
+  corridas de 35 min el 04/09. ⟹ para largo en local: `powershell Start-Process ... -WindowStyle
+  Hidden -RedirectStandardOutput`, que queda desacoplado. Y **salida incremental con `flush`**:
+  un programa que imprime todo al final deja el log en 0 bytes y no se puede leer el avance.
 - ⚠ **Nunca editar un script mientras se está ejecutando** — vale para bash (lee por offset) y
   **también para Julia**: editar el `.jl` con corridas vivas las mata con `ReadOnlyMemoryError()`
   (costó dos corridas de 40 min el 04/09). ⟹ para corridas largas, **copiar el script a un

@@ -26,11 +26,28 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
                                                ahorra meses: 16 herramientas y 4
                                                obstrucciones descartadas con prueba)
 5. historia/claude_jornada_2026-08-20_21.md ← qué pasó en la última jornada
-(el estado histórico de (RAM) vive en documentos/estado_2026-08-09.md; (RAM) está CERRADA)
+(el estado histórico de (RAM) vive en documentos/estado_2026-08-09.md; reabierta el 02/09)
 ```
 
 ## Estado en diez líneas (2026-08-21)
 
+- **04/09, ataque vigente: ITERACIÓN CON RAÍCES** —
+  `documentos/iteracion_raices_2026-09-04.md`. **Probado (álgebra, verificación local)**:
+  conservar la primera CS da `|E_w| ≤ √ē F(√(K w²))`; la inducción cierra bajo
+  `a(w)=Kw` y `c(w)=√(Kw²)`, y `c^r(w)=√(K^r w²)` evita la torre de cuadrados.
+  **Probado en el modelo por filas**: unimodalidad y `max g/Σg ≤ ½` se preservan;
+  `ΣC_p g/ΣA_p g ≤ (1+√2)/2`, uniforme en todos los caminos y profundidades.
+  Exponente de ese modelo `X ≤ 0,771553`. Julia: 24.564 perfiles, 622 nodos DP,
+  48 identidades con signo en hosts (2.223 prefijos), cero fallas.
+  **ABIERTO**: transportar la cota al producto con el `J₀` REAL, niveles y caminos mixtos.
+  El atajo «la cadena pura domina todos los mixtos» **refutado puntualmente**: `k=8`,
+  `|J₀|=5`, camino `ca`, `Q=2,785518 > 2,769216`; certificado independiente en
+  enteros e intervalos racionales (`certificar_raices_j0.jl`, nota §8).
+  La nota hermana `torre_filas_2026-09-04.md` contiene una **prueba candidata sin gate**:
+  con `J₀=∅`, la torre tiene `X₃ ≥ 1,048112` y la propia cadena M `X₇ ≥ 0,986826`
+  en subsucesiones explícitas. No se extrapola a `J₀` grande ni se refuta la vara.
+  **Directiva de Ariel para este ataque: sin subagentes (crédito), bucles intensivos en Julia.**
+  Los gates intentados no iniciaron; no se declara revisión independiente completada.
 - **(RAM): REABIERTA el 02/09 para cerrarla (decisión de Ariel).** ⚠⚠ **«T2 condicional a
   la vara y a nada más» era FALSO** — tres auditorías adversariales del 02/09
   (`documentos/pelicula_completa_RAM_2026-09-02.md`): T2 está enunciado sobre la CLASE `𝒞`
@@ -117,7 +134,9 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   **sube sin plateau** y a `k=22` **cruza al tope** (`d=3` es el peor); (3) el `+2` de `x` mal
   aplicado en `--noab` ⟹ esa serie retirada. ★ **Lo que SÍ queda**: `x_top/k → (1+κ)/2 = 0,7925`
   **confirmado** por ajuste (`κ = 0,592` medido vs `log₂(3/2) = 0,585` probado), y **la vara no
-  se toca**: el Teorema B consume sólo la cadena de la paridad, que sigue dominada por el tope.
+  se toca**: el Teorema B consume sólo la cadena de la paridad. Su dominancia por el tope
+  es **medición finita**, no cota asintótica; ver la prueba candidata y la reparación por
+  raíces del 04/09, arriba.
   Corregido: constante 4 (no 2), `(H∞)` sobre `Ω∖T` con `γ=1,36` (la justificación vieja era
   auto-refutante), presupuesto `η ≤ 0,026` (T2) y `0,014` (T1) — la mitad de lo anunciado.
   ⟹ **par_host = par_ens NO ENTREGADO**; dos obstáculos aislados y medidos, con ruta nombrada

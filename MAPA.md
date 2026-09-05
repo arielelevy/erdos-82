@@ -13,6 +13,11 @@ anterior en `historia/mapa_archivo_2026-08-15.md`.
 
 ## 1. Dónde está el proyecto (2026-08-21)
 
+**Actualización RAM, 04/09:** el frente vigente es la **iteración con raíces** de
+`documentos/iteracion_raices_2026-09-04.md`. El paso con una CS y el lema por filas
+están probados; queda transferirlos al producto condicionado al `J0` real. La
+tabla y el desarrollo previos se leen con esta actualización; T1/T2 siguen abiertos.
+
 ```
 LÍNEA               ESTADO                                        QUÉ FALTA
 (RAM)               REABIERTA 02/09 para CERRARLA. ⚠ "sólo la   K1/K2 CORRIDOS (ninguno mata).
@@ -209,9 +214,28 @@ de la iteración):
    de (n3), en el régimen que (n3) dejó con la cota cruda. El repo tiene switching agregado MW y
    el lema de fibras para `t` chico; falta el régimen `t = k−1`.
 
-★ **Lo que NO está tocado**: la **vara**. El Teorema B consume sólo la cadena de la paridad, que
-sigue dominada por el tope, cuyo asintótico está probado. Y el presupuesto de `η` de (H∞) baja a
-`0,026` (T2) / `0,014` (T1), no `0,08`.
+**04/09, después de esos gates:** la identidad del Teorema B permanece válida;
+la dominancia por el tope de su cadena era **medición finita**. La prueba candidata de
+`torre_filas_2026-09-04.md` da, con `J0` vacío, `X_3>=1,048112` para la torre y
+`X_7>=0,986826` para la propia cadena M, en subsucesiones explícitas. **Sin gate**,
+sin transporte de ese negativo a `J0` grande. Los presupuestos anteriores de `eta`
+eran cuentas condicionadas al control asintótico; no constituyen un cierre.
+
+**Ruta actual:** conservar `sum_T sqrt(e_T b_w(T))` y transportar los pesos bajo
+`a(w)=Kw`, `c(w)=sqrt(Kw^2)`. La identidad y la inducción están escritas; las raíces
+evitan los cuadrados iterados. En el modelo por filas, el lema unimodal da
+`sum C_p g/sum A_p g <= (1+sqrt(2))/2`, **uniforme a toda profundidad** (`X<=0,771553`).
+Julia: 24.564 perfiles y 622 nodos DP; verificación independiente del paso en
+48 casos de hosts, cero fallas. **Abierto concreto:** transportar esta cota a los
+pesos reales, con grados, bajos, anclas y el `J0` de la celda. Nota:
+`documentos/iteracion_raices_2026-09-04.md`. Sin subagentes por directiva de Ariel;
+revisión independiente pendiente. La vara no cambia de etiqueta.
+
+**Atajo descartado con certificado:** reducir puntualmente todos los caminos mixtos
+a la cadena pura falla con un `J0` gráfico de cinco vértices, `k=8`: camino `ca`,
+`Q=2,785518 > 2,769216`. Enumeración independiente del DP, separación por intervalos
+racionales y comparación entera. No refuta una comparación con factor controlado.
+Testigo y alcance: `iteracion_raices_2026-09-04.md` §8.
 
 ⛔ **Entierros del 04/09** (`iteracion_MW` §5.5, van a `PARA_EL_QUE_SIGA`): colapsar el árbol por
 `L^∞` (cierre `c < 0,516`, no cierra) y el Lema D por masa de conjunto de nivel (`c < 0,42`).

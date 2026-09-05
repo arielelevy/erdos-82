@@ -4,6 +4,16 @@
 post-reparaciones. **Cada enunciado lleva su etiqueta interna** (regla del repo: nada sale
 con etiqueta superior a su estado). Plano: `RAM_simplificacion_v2_2026-08-16.md`.
 
+> **Material incorporado 04/09 para la iteración:**
+> [`iteracion_raices_2026-09-04.md`](../../documentos/iteracion_raices_2026-09-04.md).
+> **Probado (álgebra y verificación local):** el paso de conteo con error
+> `sum_T sqrt(e_T b_w(T))`, la inducción bajo `a(w)=Kw`, `c(w)=sqrt(Kw^2)`
+> y el lema unimodal `sum C_p g/sum A_p g <= (1+sqrt(2))/2` para perfiles
+> con `max g<=sum g/2`, propiedad preservada por ambos operadores.
+> Pruebas completas y controles reproducibles en la nota.
+> **Reducción / Abierto:** transporte de ese lema a las celdas con `J0` real.
+> Sin gate independiente. No convierte T1/T2 en teoremas incondicionales.
+
 > **Encuadre.** El resultado se enuncia como `liminf f(n)/log₂n ≥ g + Δ`, donde `g` es la
 > constante del piso de Ramsey vigente (hoy `0,51929`) y **`Δ = 0,0031`** es el aporte. Lo que se ofrece no es ese número
 > sino **el aparato que lo produce** —que genera la ganancia sin usar Ramsey— y los

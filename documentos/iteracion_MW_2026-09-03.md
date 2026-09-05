@@ -1,4 +1,13 @@
-# La iteración host → ensemble del Lema Agregado: una identidad exacta para la paridad, una inducción con pesos, y la torre de momentos que la gobierna CIERRA en el modelo producto
+# La iteración host → ensemble: el árbol original, sus gates y la reparación por raíces
+
+> **Actualización 04/09 posterior a §11:** ver `iteracion_raices_2026-09-04.md`.
+> La segunda CS se puede evitar: el error es `sqrt(e_bar) F(sqrt(Kw^2))` y la
+> inducción usa `a(w)=Kw`, `c(w)=sqrt(Kw^2)`. Lema por filas uniforme a toda
+> profundidad probado; transporte al `J0` real abierto. La prueba candidata
+> de `torre_filas_2026-09-04.md` da `X_3>=1,048112` en la torre y
+> `X_7>=0,986826` en la cadena M, con `J0` vacío y en subsucesiones explícitas.
+> No pasó gate independiente. Las observaciones de dominancia por el tope de
+> abajo describen **el rango finito medido**, no un teorema asintótico.
 
 > **Qué es esto (03/09 noche).** Es la pieza que el gate del Lema Agregado dejó como «Esquema»
 > (`lema_agregado_Hinf_2026-09-03.md` §8.2): el término principal del lema de un nivel es el
@@ -234,7 +243,7 @@ finito. Con `p = 0,544`: `κ = 0,5906` (ídem).
   (`7,9 → 8,9`) y después baja. Mecanismo: al iterar cuadrados el peso se concentra en los
   estados óptimos y se vuelve casi indicador; entonces `b ≈ a` y `R ≈ 1/⟨a⟩ = 1/P(llegar a
   esos estados)`, que crece lento. La heurística lognormal (`R ≈ e^{4^d ℓ/2}`) era falsa.
-- **El tope domina en todo el árbol**: `x/k` decrece monótono con la profundidad, y la suma
+- **Medición finita original, superada por los gates de abajo:** `x/k` decrecía con la profundidad, y la suma
   `Σ_ℓ 2^{x_ℓ − x_top}` es `1,57–1,66` en todas las corridas (`k = 6..14`, todas las rebanadas).
   La familia `M^{(j)}` (masa a `j` pasos) tiene su máximo en el peso completo en TODOS los
   niveles (`jmax = k−1−ℓ`).
@@ -570,10 +579,11 @@ objetar en `transiciones`, `correr`, `torre` ni `arbol`.
 - ⚠ **Lo indecidible**: para `d` fijo el nodo vive en `ℓ = k−1−d`, que se mueve con `k`, así que
   no hay razón para un límite propio; las extrapolaciones van de `0,70` a `1,37` con `rms`
   indistinguibles. Lo único determinado es **la dirección**: `d = 2` ya cruzó el `0,7925`.
-- ★★ **La VARA no se toca.** La cadena de la paridad (peso completo, columna `x_l`) **sí** está
+- ★★ **Lectura finita del gate B.** La cadena de la paridad (peso completo, columna `x_l`) **sí** está
   dominada por el tope en toda la serie (`k = 16`: `0,9099 → 0,8051 → 0,7454 → …`, monótona), y
-  el **Teorema B consume sólo esa cadena**. ⟹ el exponente `−0,086+η` depende sólo del tope, que
-  §5.1 respalda. **Lo tocado es el Teorema C**, cuya hipótesis cuantifica sobre todo `𝒲`.
+  el **Teorema B consume sólo esa cadena**. El exponente `−0,086+η` quedaba condicionado
+  a prolongar esa dominancia asintóticamente; la prueba candidata del 04/09 cuestiona
+  precisamente ese paso. La identidad de B no cambia. La reparación vigente usa raíces.
 
 ### 9.2 Números corregidos (si el máximo del árbol es `0,8203`, cota inferior del límite)
 

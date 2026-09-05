@@ -1,0 +1,3 @@
+LITERAL_HOST signed_identities=48 failures=0 prefix_types=2223
+LITERAL_HOST error/first_CS<=0.372758080453 roots/global_CS range=[0.936625594920,1.000000000000]
+ROOTS_TELESCOPE substochastic_kernels=100 failures=0 max_error=1.110e-16

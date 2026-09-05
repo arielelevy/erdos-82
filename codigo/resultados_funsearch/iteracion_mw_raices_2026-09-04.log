@@ -1,0 +1,20 @@
+k=6 q=3 pa=0 pb=1; all intermediate seeds; nodes=120; CS_violations=0
+ l= 5 sharp_x/k=1.04518898  Rsharp/Rglobal=0.91181352 seed=6 path=
+ l= 4 sharp_x/k=0.73373454  Rsharp/Rglobal=0.65829938 seed=6 path=a
+ l= 3 sharp_x/k=0.54196675  Rsharp/Rglobal=0.59836918 seed=6 path=aa
+ l= 2 sharp_x/k=0.39966106  Rsharp/Rglobal=0.74991737 seed=6 path=aaa
+ l= 1 sharp_x/k=0.28297558  Rsharp/Rglobal=0.90917634 seed=6 path=aaaa
+ l= 0 sharp_x/k=0.18185127  Rsharp/Rglobal=1.00000000 seed=6 path=aaaaa
+k=8 q=3 pa=0 pb=1; all intermediate seeds; nodes=502; CS_violations=0
+ l= 7 sharp_x/k=0.99278579  Rsharp/Rglobal=0.87096048 seed=8 path=
+ l= 6 sharp_x/k=0.74773062  Rsharp/Rglobal=0.54334225 seed=8 path=a
+ l= 5 sharp_x/k=0.59079109  Rsharp/Rglobal=0.42524236 seed=8 path=aa
+ l= 4 sharp_x/k=0.47424713  Rsharp/Rglobal=0.43604823 seed=8 path=aaa
+ l= 3 sharp_x/k=0.37839869  Rsharp/Rglobal=0.49616565 seed=8 path=aaaa
+ l= 2 sharp_x/k=0.29483673  Rsharp/Rglobal=0.61998625 seed=8 path=aaaaa
+ l= 1 sharp_x/k=0.21935171  Rsharp/Rglobal=0.80307061 seed=8 path=aaaaaa
+ l= 0 sharp_x/k=0.14983957  Rsharp/Rglobal=1.00000000 seed=7 path=aaaaaa
+CONDITIONED_J0 states=804 comparisons=2829 mixed_beats_pure=19 max_Q_ratio=1.005887141143
+CONDITIONED_J0 witness=(w0 = 5, l = 5, c = [1, 0, 3, 0, 1], da = 2, db = 1, path = "ca", pure = 2.769215616670981, mixed = 2.7855183798609664)
+ROW_LEMMA paths=24564 violations=0 worst_norm_ratio=1.207106781187 universal_cap=1.207106781187 max_roundoff=2.220e-16
+ROW_LEMMA B_sharp<=1.457106781187 X_sharp<=0.771553303164

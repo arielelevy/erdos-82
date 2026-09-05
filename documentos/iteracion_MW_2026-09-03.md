@@ -19,8 +19,9 @@
 > ⚠⚠ **Leer §8, §9 y §10 primero: la nota fue gateada dos veces (04/09) y los dos gates
 > encontraron 3 BLOQUEANTES entre los dos — y §11 (posterior) **resuelve el primero en su
 > forma**: el peor `J₀` tiene fórmula cerrada `x_max/k = (ℓ+2)/k` (celda de completación única),
-> y la zona de falla se encoge a `w₀/k > 0,9529 − 2,19/k`, o sea que queda fuera de la franja
-> media desde `k ≥ 15` (con `w/k ≤ 0,8`) o `k ≥ 42` (con `≤ 0,9`).** La maquinaria (Lema A, Teoremas B y C) sobrevive y
+> y la zona de falla se encoge a `w₀/k > 0,9529 − 2,19/k`. ⛔⛔ **ESA INFERENCIA ESTÁ RETRACTADA
+> (05/09): medía el objeto equivocado; con el `J₀` condicionado la falla es genérica y aparece en
+> `w₀/k = 0,50`. Ver §11.** La maquinaria (Lema A, Teoremas B y C) sobrevive y
 > el instrumento quedó verificado por fuerza bruta independiente, pero **la cota NO está
 > entregada**: falla el paso base con el `J₀` real de la celda, y el asintótico del árbol quedó
 > abierto con la torre por encima del tope. Lo de abajo es la versión original, con las
@@ -620,7 +621,27 @@ probarse, y hoy hay dos ítems abiertos donde ayer había uno mal contado.
 
 ---
 
-## 11. ★★ El BLOQUEANTE 1, resuelto en su forma: fórmula cerrada del peor `J₀`, y el umbral en `k` derivado
+## 11. Fórmula del paso base — alcance corregido el 05/09
+
+> **La inferencia global de esta sección está retirada.** El umbral que
+> sigue sólo controla `ell=w0`. Un J0 inicial central puede forzar todos
+> los niveles siguientes: `raices_J0_forzado_2026-09-05.md` da `w0/k -> 1/2`
+> con `X_top -> 1`, incluso con raíces. Además, unicidad del patrón de
+> completación no significa `den_c=1` en el host.
+>
+> ★ **Y es GENÉRICO, no una familia a medida** (`GATE_iteracion_raices_2026-09-05` GRAVE 3):
+> en la rebanada **central** `(8,3,0,1)`, condicionando a cada `J₀` admisible,
+> ```
+>    |J₀| = 3 :  84 estados,  max x/k = 1,0616
+>    |J₀| = 4 : 249 estados,  max x/k = 1,1250 = (k+1)/k   ← SATURA, y w₀/k = 0,50
+>    |J₀| = 5 : 471 estados,  max x/k = 1,1250
+> ```
+> y **58 de 9699 `J₀` GRÁFICOS** de tamaño `k/2` saturan (testigo explícito en el gate). En esos
+> testigos la cadena condicionada **no** es de un solo estado: lo que colapsa es
+> `μ(Π*_T) = 2^{−(ℓ+2)}` en el soporte del tope. **La condición que mata (RF) es «completación
+> forzada en el tope», no «cadena degenerada»** — más débil, y por eso más frecuente.
+> ⚠ Y el dato estaba en el bucle `k==8` de `iteracion_mw_raices.jl` del 04/09, que imprimió la
+> razón mixto/puro en lugar del exponente: otra vez «el objeto medido no era el del enunciado».
 
 El gate A midió el peor `J₀` en tres puntos y concluyó que la base gana al tope. Extendí la serie
 a `k = 9..16` (`codigo/probe_j0_gateA.jl` adaptado, log `probe_j0_serie.log`) y el peor caso tiene
@@ -650,7 +671,7 @@ tiende a `w₀/k > 0,9529`.
 | `w/k ≤ 0,8` (`COLAe_A3`, `r/k ∈ [0,2 , 0,8]`) | **`k ≥ 15`** | `m ≥ 2^{29}` |
 | `w/k ≤ 0,9` (`ε = 0,1`, la que usó el gate A) | **`k ≥ 42`** | `m ≥ 2^{81}` |
 
-⟹ **el BLOQUEANTE 1 no es estructural: es la trampa del `k` chico, con su umbral derivado.** El
+⟹ **Sólo el primer paso queda fuera de esa zona de falla al crecer k.** El
 `w₀ = 11` a `k = 13` que el gate exhibió tiene `w₀/k = 0,846`, que está **fuera** de la franja
 `[0,2 , 0,8]` de `COLAe_A3` y dentro de la `ε = 0,1`. **La conclusión depende de cuál es la
 franja**, y `vara_teorema_ensemble` §3 dice textualmente que «el rango exacto de `w` y el empalme
@@ -658,12 +679,10 @@ con la suma binomial hay que escribirlos al ensamblar (rutina)». ⟹ **fijar es
 rutina: es ahora una decisión con consecuencia demostrativa.**
 
 **El resto que igual falla.** Para `w₀/k > 0,9529` la cota es vacía a todo `k`, y ahí la lectura
-es transparente: son celdas cuya familia compatible es (casi) un único core, o sea `den_c ≈ 1`.
-Una celda con un solo core tiene paridad `±1` determinista, y **ninguna** cota de la forma
-«modelo producto `±` error» puede describirla. Pero pesa `1` en el layer-cake. ⟹ la ruta
-`ν_w` de `COLAe_A3` (contabilidad exacta pesada por `den`, holgura `0,207`) no es una alternativa
-entre otras: es **la única** forma de tratar ese resto, y ahora se sabe exactamente qué tiene que
-absorber (celdas con `den_c = O(1)`, fracción del peso total a acotar).
+es de **patrón forzado**, no de un único core etiquetado. El mismo patrón
+puede tener muchas realizaciones en un host, y no se deduce `den_c=O(1)`.
+La contabilidad `ν_w` de `COLAe_A3` pesa con `den_c²`; la masa de las
+celdas problemáticas bajo esa medida sigue requiriendo una cota propia.
 
 **Etiqueta.** `x_max/k = (ℓ+2)/k` y su causa: **Probado** (fórmula exacta, 9/9 en enteros, con
 mecanismo). El umbral `w₀/k > 0,9529 − 2,19/k`: **Cuenta** (deriva de la fórmula y del requisito

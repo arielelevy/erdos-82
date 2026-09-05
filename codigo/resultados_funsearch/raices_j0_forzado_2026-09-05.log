@@ -1,0 +1,22 @@
+LITERAL q=2 k=5 w0=4 bits=6 configurations=64 compatible=1 witness_mask=48
+LITERAL q=3 k=7 w0=5 bits=15 configurations=32768 compatible=1 witness_mask=31744
+CONSTRUCTED q=2:128 compatible=127 failures=0
+KERNEL q=2 k=5 w0=4 ratio=0.80000000 steps=1 log2_completion=-6 top_X=1.20000000
+KERNEL q=3 k=7 w0=5 ratio=0.71428571 steps=2 log2_completion=-15 top_X=1.14285714
+KERNEL q=4 k=9 w0=6 ratio=0.66666667 steps=3 log2_completion=-27 top_X=1.11111111
+KERNEL q=5 k=11 w0=7 ratio=0.63636364 steps=4 log2_completion=-42 top_X=1.09090909
+KERNEL q=6 k=13 w0=8 ratio=0.61538462 steps=5 log2_completion=-60 top_X=1.07692308
+KERNEL q=7 k=15 w0=9 ratio=0.60000000 steps=6 log2_completion=-81 top_X=1.06666667
+KERNEL q=8 k=17 w0=10 ratio=0.58823529 steps=7 log2_completion=-105 top_X=1.05882353
+KERNEL q=9 k=19 w0=11 ratio=0.57894737 steps=8 log2_completion=-132 top_X=1.05263158
+KERNEL q=10 k=21 w0=12 ratio=0.57142857 steps=9 log2_completion=-162 top_X=1.04761905
+KERNEL q=11 k=23 w0=13 ratio=0.56521739 steps=10 log2_completion=-195 top_X=1.04347826
+KERNEL q=12 k=25 w0=14 ratio=0.56000000 steps=11 log2_completion=-231 top_X=1.04000000
+KERNEL q=13 k=27 w0=15 ratio=0.55555556 steps=12 log2_completion=-270 top_X=1.03703704
+KERNEL q=14 k=29 w0=16 ratio=0.55172414 steps=13 log2_completion=-312 top_X=1.03448276
+KERNEL q=15 k=31 w0=17 ratio=0.54838710 steps=14 log2_completion=-357 top_X=1.03225806
+KERNEL q=16 k=33 w0=18 ratio=0.54545455 steps=15 log2_completion=-405 top_X=1.03030303
+KERNEL q=17 k=35 w0=19 ratio=0.54285714 steps=16 log2_completion=-456 top_X=1.02857143
+KERNEL q=18 k=37 w0=20 ratio=0.54054054 steps=17 log2_completion=-510 top_X=1.02702703
+KERNEL verified_steps=153 failures=0
+T2 limit_X=1 threshold=0.957120980092 exponent_c_minus_half=0.0224

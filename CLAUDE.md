@@ -31,7 +31,16 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 
 ## Estado en diez líneas (2026-08-21)
 
-- **04/09, ataque vigente: ITERACIÓN CON RAÍCES** —
+- **05/09: el cierre UNIFORME con J0 real está refutado en el producto.**
+  `documentos/raices_J0_forzado_2026-09-05.md`: `k=2q+1`, rebanada `(q,1,1)`,
+  `J0=K_{q+2}` sin vecinos en las anclas fuerza un único patrón de completación
+  en **todos** los niveles. `|J0|/k -> 1/2`, pero `X_top=(k+1)/k -> 1`,
+  también con raíces y en la cadena M. Prueba escrita; Julia: 32.832 configuraciones
+  literales, 127 grafos construidos y 153 transiciones, cero fallas; sin gate independiente.
+  No certifica host en clase ni refuta RAM. Patrón único **no** implica `den_c=1`.
+  Frente vigente: telescopio absoluto y contabilidad pesada `nu_w`, no supremum
+  sobre todas las celdas. El §11 de la iteración vieja sólo trataba el paso base.
+- **04/09, álgebra que sobrevive: ITERACIÓN CON RAÍCES** —
   `documentos/iteracion_raices_2026-09-04.md`. **Probado (álgebra, verificación local)**:
   conservar la primera CS da `|E_w| ≤ √ē F(√(K w²))`; la inducción cierra bajo
   `a(w)=Kw` y `c(w)=√(Kw²)`, y `c^r(w)=√(K^r w²)` evita la torre de cuadrados.
@@ -39,7 +48,8 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   `ΣC_p g/ΣA_p g ≤ (1+√2)/2`, uniforme en todos los caminos y profundidades.
   Exponente de ese modelo `X ≤ 0,771553`. Julia: 24.564 perfiles, 622 nodos DP,
   48 identidades con signo en hosts (2.223 prefijos), cero fallas.
-  **ABIERTO**: transportar la cota al producto con el `J₀` REAL, niveles y caminos mixtos.
+  La transferencia **uniforme a todo J₀** se refutó el 05/09 (arriba);
+  la versión agregada con peso real de celdas sigue **Abierta**.
   El atajo «la cadena pura domina todos los mixtos» **refutado puntualmente**: `k=8`,
   `|J₀|=5`, camino `ca`, `Q=2,785518 > 2,769216`; certificado independiente en
   enteros e intervalos racionales (`certificar_raices_j0.jl`, nota §8).
@@ -141,16 +151,16 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   auto-refutante), presupuesto `η ≤ 0,026` (T2) y `0,014` (T1) — la mitad de lo anunciado.
   ⟹ **par_host = par_ens NO ENTREGADO**; dos obstáculos aislados y medidos, con ruta nombrada
   para cada uno (contabilidad `ν_w` de A3 para la base; §5.7 para el árbol).
-  ★★ **Y el bloqueante (1) quedó RESUELTO EN SU FORMA (§11)**: el peor `J₀` tiene **fórmula
-  cerrada** `x_max/k = (ℓ+2)/k` (9/9 exacto), porque `R_max = 1/μ_min` con `μ_min` la masa de
-  **un solo patrón** — es la celda de **completación forzada**, no un efecto de segundo momento.
-  Umbral derivado: **falla ⟺ `w₀/k > 0,9529 − 2,19/k`**, o sea la zona de falla **se encoge**:
-  queda fuera de la franja media desde `k ≥ 15` si la franja es `w/k ≤ 0,8` (`COLAe_A3`), o
-  desde `k ≥ 42` si es `≤ 0,9`. El `w₀=11` a `k=13` del gate tiene `w₀/k = 0,846`: **fuera** de
-  la primera, **dentro** de la segunda. ⟹ **fijar el rango exacto de `w` deja de ser «rutina al
-  ensamblar» (`vara_teorema_ensemble` §3) y pasa a ser una decisión con consecuencia.** El resto
-  (`w₀/k > 0,9529`, falla a todo `k`) son celdas con `den_c = O(1)`, paridad determinista:
-  inalcanzables por cualquier cota «producto ± error», y **sólo** tratables por `ν_w`.
+  ⛔⛔ **05/09: mi §11 («el bloqueante (1) quedó resuelto en su forma») está RETRACTADO** —
+  `GATE_iteracion_raices_2026-09-05.md` GRAVE 3. Medí **el objeto equivocado**: el máximo sobre
+  estados del nivel `ℓ` **sin condicionar**, cuando el Teorema B pide el máximo sobre `J₀` de la
+  **cadena condicionada**. Con el objeto correcto la falla es **genérica y central**: en la
+  rebanada `(8,3,0,1)`, **58 de 9699 `J₀` gráficos de tamaño `k/2`** (o sea `w₀/k = 0,50`)
+  saturan `x/k = (k+1)/k = 1,125`, contra `0,957` (T2) y `0,870` (vara). ⟹ **el umbral
+  `w₀/k > 0,9529 − 2,19/k` es FALSO** y el bloqueante (1) sigue ABIERTO. Lo que colapsa es
+  **completación forzada en el tope** (`μ(Π*) = 2^{−(ℓ+2)}`, patrón único), condición más débil
+  que «cadena degenerada» y por eso más frecuente. La fórmula `x_max/k = (ℓ+2)/k` y su mecanismo
+  siguen valiendo para el objeto que miden.
 - ⛔ **Dos entierros del 04/09** (`iteracion_MW` §5.5): colapsar el árbol por `L^∞`
   (`b_w ≤ ‖w‖_∞a_w`) da cierre `c < 0,516 < 0,5224` y **no cierra**; y el Lema D
   (`R_w ≤ 2/ν{w ≥ ‖w‖_∞/2}`, Probado, exacto en el tope) da `c < 0,42`. **El margen no tolera

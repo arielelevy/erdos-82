@@ -1,0 +1,11 @@
+
+===== G7: tope (l=k-1) -- a/c, a/b y el modelo por filas, escalando en k =====
+  fila = ((1+sqrt2)/2)^l ; a/b -> 0,7925 probado ; modelo por filas predice a/c -> 0,771553
+   k  q  pa pb |   x_top/k (a/c)   x_top/k (a/b)   dif      F(c)/F(a)   /1.2071^l
+    6  3  0  1 |     1.04518898     1.05628809  -0.01110       6.8264    2.6636
+    7  3  0  1 |     1.01295448     1.02512651  -0.01217       8.5190    2.7537
+    8  4  -- ninguna rebanada realizable
+    9  4  0  1 |     0.96664092     0.98048659  -0.01385      12.9940    2.8825
+   10  5  0  1 |     0.94889032     0.96349788  -0.01461      15.8774    2.9179
+   11  5  0  1 |     0.93617368     0.95117133  -0.01500      19.6698    2.9946
+   12  6  -- ninguna rebanada realizable

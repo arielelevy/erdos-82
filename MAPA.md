@@ -13,10 +13,14 @@ anterior en `historia/mapa_archivo_2026-08-15.md`.
 
 ## 1. Dónde está el proyecto (2026-08-21)
 
-**Actualización RAM, 04/09:** el frente vigente es la **iteración con raíces** de
-`documentos/iteracion_raices_2026-09-04.md`. El paso con una CS y el lema por filas
-están probados; queda transferirlos al producto condicionado al `J0` real. La
-tabla y el desarrollo previos se leen con esta actualización; T1/T2 siguen abiertos.
+**Actualización RAM, 05/09:** el cierre uniforme de la iteración con raíces
+para todo `J0` es **falso en el producto**. La familia explícita
+`J0=K_{q+2}`, `k=2q+1`, rebanada `(q,1,1)`, fuerza todos los niveles:
+`|J0|/k -> 1/2` y `X_top -> 1`. Prueba y controles Julia en
+`documentos/raices_J0_forzado_2026-09-05.md` (sin gate independiente).
+Sobreviven el álgebra de raíces y el lema por filas; el frente es el
+**telescopio absoluto con peso de celdas `nu_w`**. No hay host certificado
+en clase ni refutación de RAM; T1/T2 siguen abiertos.
 
 ```
 LÍNEA               ESTADO                                        QUÉ FALTA
@@ -204,9 +208,22 @@ de la iteración):
    con su `J₀`, un solo `T`, y ahí `R_{w₀}` es un cociente **puntual**. El peor `J₀` da
    `x/k = 1,000` a `k = 13`, `w₀ = 11` — **dentro** de la franja media — contra el requisito
    `0,944`. ⟹ **«el tope domina el árbol» está REFUTADO: gana la base.**
-   *Ruta*: `M(J₀)` chico ⟺ celda con pocos cores ⟹ pesa poco en el layer-cake; acoplar el
-   término base al peso `den_c` de la celda (la contabilidad `ν_w` de
-   `COLAe_A3_markov_layercake`, holgura `0,207`), en vez de exigir que cada celda cierre sola.
+   ⛔⛔ **05/09 — es PEOR de lo que decía esta entrada, y mi «resuelto en su forma» está
+   RETRACTADO** (`GATE_iteracion_raices_2026-09-05` GRAVE 3): (a) el `§11` de `iteracion_MW`
+   medía el **objeto equivocado** (máximo sobre estados del nivel, sin condicionar, en vez de
+   máximo sobre `J₀` de la cadena condicionada), así que el umbral `w₀/k > 0,9529 − 2,19/k` es
+   **falso**; (b) con el objeto correcto la falla es **genérica y central**, no una familia a
+   medida: en la rebanada **central** `(8,3,0,1)`, **58 de 9699 `J₀` gráficos con `|J₀| = k/2`**
+   (`w₀/k = 0,50`) saturan `x/k = (k+1)/k = 1,125`, contra `0,957` (T2) y `0,870` (vara);
+   (c) lo que colapsa es **completación forzada en el tope** (`μ(Π*) = 2^{−(ℓ+2)}`, patrón
+   único), condición **más débil** que «cadena degenerada» y por eso más frecuente; y el `J₀`
+   central puede forzar **todos** los niveles (`raices_J0_forzado_2026-09-05.md`, `X_top → 1`).
+   *Ruta*: `μ(Π*)` mínimo ⟺ completación forzada; hay que acoplar el término base al peso
+   `den_c` de la celda (contabilidad `ν_w` de `COLAe_A3_markov_layercake`, holgura `0,207`) en
+   vez de exigir que cada celda cierre sola. ⚠ El gate cuantificó qué hace falta: esas celdas
+   deben llevar masa `ν_w ≤ m^{−0,068}` (vara) o `m^{−0,0224}` (T2 desnudo). ⚠⚠ Y advierte que
+   **patrón de completación único NO implica `den_c = 1` en el host**: el puente de la ruta
+   todavía no está escrito.
 2. **El asintótico del árbol** (BLOQUEANTE del gate B). La torre `d = 2..4` sube sin plateau
    (`d=2`: `0,753 → 0,820` en `k = 10..16`) y **a `k = 22` cruza al tope**. Si el límite supera
    `0,87`, el Teorema C no sirve como está.

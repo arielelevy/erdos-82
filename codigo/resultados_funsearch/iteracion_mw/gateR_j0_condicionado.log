@@ -1,0 +1,22 @@
+
+===== G8: x/k del TOPE y de la cadena M, condicionado a CADA J0 (k=8) =====
+  --- k=8 q=3 (pa,pb)=(0,1)
+     |J0|=3 : estados adm =  84 ; max_{J0} x_top/k = 1.061550 ; max_{J0,l} x/k = 1.061550 ; (k+1)/k = 1.125000 ; umbral T2 = 0.957121
+     |J0|=4 : estados adm = 249 ; max_{J0} x_top/k = 1.125000 ; max_{J0,l} x/k = 1.125000 ; (k+1)/k = 1.125000 ; umbral T2 = 0.957121
+     |J0|=5 : estados adm = 471 ; max_{J0} x_top/k = 1.125000 ; max_{J0,l} x/k = 1.125000 ; (k+1)/k = 1.125000 ; umbral T2 = 0.957121
+  --- k=8 q=3 (pa,pb)=(1,1)
+     |J0|=3 : estados adm =  68 ; max_{J0} x_top/k = 1.068939 ; max_{J0,l} x/k = 1.068939 ; (k+1)/k = 1.125000 ; umbral T2 = 0.957121
+     |J0|=4 : estados adm = 187 ; max_{J0} x_top/k = 1.125000 ; max_{J0,l} x/k = 1.125000 ; (k+1)/k = 1.125000 ; umbral T2 = 0.957121
+     |J0|=5 : estados adm = 326 ; max_{J0} x_top/k = 1.125000 ; max_{J0,l} x/k = 1.125000 ; (k+1)/k = 1.125000 ; umbral T2 = 0.957121
+
+===== G9: exceso del producto real (J0 vacio) sobre 1.2071^l en el TOPE =====
+   k= 6  exceso = 2.6636
+   k= 7  exceso = 2.7537
+   k= 9  exceso = 2.8825
+   k=10  exceso = 2.9179
+   k=11  exceso = 2.9946
+   ajuste POLINOMICO  exceso ~ k^0.186   rms(log) = 0.0032
+   ajuste EXPONENCIAL exceso ~ 1.0228^k   rms(log) = 0.0048
+   si fuera exponencial, X_sharp real = 0.771553 + 0.0162
+   criterio prefijado: el modelo por filas solo sobrevive si el exceso es k^{O(1)};
+   con 5 puntos en menos de una decada los dos ajustes son indistinguibles.

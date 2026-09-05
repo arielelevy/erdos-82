@@ -1,0 +1,29 @@
+PRODUCT k=5 w=2 patterns=1048576 compatible=605
+PRODUCT_VARIANCE_BUDGET w=2 initial_states=32 failures=0 max_error=6.072e-18
+HOST m=10 w=2 cells=28 den_zero=13 local_checks=168 relative_bound_above_half=69 max_residual/bound=0.21555645 L2_error=0.62802176 L2_bound=5.98309131 sqrt_Lambda=0.71774056 baseline=0.31333090
+CENTERED m=10 w=2 deterministic_cells=5 bound=2.66550571 ratio_to_2B=0.44550644
+HOST m=10 w=2 cells=28 den_zero=18 local_checks=168 relative_bound_above_half=70 max_residual/bound=0.14117593 L2_error=1.01636201 L2_bound=16.66557531 sqrt_Lambda=1.00000000 baseline=0.16037147
+CENTERED m=10 w=2 deterministic_cells=4 bound=7.63770025 ratio_to_2B=0.45829202
+HOST m=10 w=2 cells=28 den_zero=18 local_checks=168 relative_bound_above_half=66 max_residual/bound=0.14117593 L2_error=1.01636201 L2_bound=13.95785190 sqrt_Lambda=1.00000000 baseline=0.16037147
+CENTERED m=10 w=2 deterministic_cells=3 bound=6.07880206 ratio_to_2B=0.43551129
+HOST m=12 w=2 cells=45 den_zero=19 local_checks=270 relative_bound_above_half=117 max_residual/bound=0.21742311 L2_error=0.69131975 L2_bound=7.13541157 sqrt_Lambda=0.72818206 baseline=0.23289772
+CENTERED m=12 w=2 deterministic_cells=7 bound=3.12568350 ratio_to_2B=0.43805231
+HOST m=12 w=2 cells=45 den_zero=35 local_checks=270 relative_bound_above_half=110 max_residual/bound=0.11317527 L2_error=1.01636201 L2_bound=32.21078094 sqrt_Lambda=1.00000000 baseline=0.16037147
+CENTERED m=12 w=2 deterministic_cells=1 bound=13.57498046 ratio_to_2B=0.42144214
+HOST m=12 w=2 cells=45 den_zero=26 local_checks=270 relative_bound_above_half=116 max_residual/bound=0.17227682 L2_error=1.01264730 L2_bound=8.78407378 sqrt_Lambda=1.00000000 baseline=0.15954481
+CENTERED m=12 w=2 deterministic_cells=9 bound=3.84905633 ratio_to_2B=0.43818579
+PRODUCT k=5 w=4 patterns=1048576 compatible=605
+PRODUCT_VARIANCE_BUDGET w=4 initial_states=16384 failures=0 max_error=0.000e+00
+HOST m=10 w=4 cells=70 den_zero=58 local_checks=140 relative_bound_above_half=15 max_residual/bound=0.00000000 L2_error=0.00000000 L2_bound=5.03795121 sqrt_Lambda=1.00000000 baseline=1.00000000
+CENTERED m=10 w=4 deterministic_cells=15 bound=0.00000000 ratio_to_2B=0.00000000
+HOST m=10 w=4 cells=70 den_zero=65 local_checks=140 relative_bound_above_half=14 max_residual/bound=0.00000000 L2_error=0.00000000 L2_bound=11.63615057 sqrt_Lambda=1.00000000 baseline=1.00000000
+CENTERED m=10 w=4 deterministic_cells=14 bound=0.00000000 ratio_to_2B=0.00000000
+HOST m=10 w=4 cells=70 den_zero=65 local_checks=140 relative_bound_above_half=14 max_residual/bound=0.00000000 L2_error=0.00000000 L2_bound=9.66436754 sqrt_Lambda=1.00000000 baseline=1.00000000
+CENTERED m=10 w=4 deterministic_cells=14 bound=0.00000000 ratio_to_2B=0.00000000
+HOST m=12 w=4 cells=210 den_zero=176 local_checks=420 relative_bound_above_half=57 max_residual/bound=0.00000000 L2_error=0.00000000 L2_bound=5.46155394 sqrt_Lambda=1.00000000 baseline=1.00000000
+CENTERED m=12 w=4 deterministic_cells=57 bound=0.00000000 ratio_to_2B=0.00000000
+HOST m=12 w=4 cells=210 den_zero=205 local_checks=420 relative_bound_above_half=35 max_residual/bound=0.00000000 L2_error=0.00000000 L2_bound=17.57981797 sqrt_Lambda=1.00000000 baseline=1.00000000
+CENTERED m=12 w=4 deterministic_cells=35 bound=0.00000000 ratio_to_2B=0.00000000
+HOST m=12 w=4 cells=210 den_zero=191 local_checks=420 relative_bound_above_half=33 max_residual/bound=0.00000000 L2_error=0.00000000 L2_bound=6.70139193 sqrt_Lambda=1.00000000 baseline=1.00000000
+CENTERED m=12 w=4 deterministic_cells=33 bound=0.00000000 ratio_to_2B=0.00000000
+TOTAL cells=1059 local_checks=2994 relative_bound_above_half=716 failures=0

@@ -1,5 +1,11 @@
 # RAM: iterar con raíces y conservar la Cauchy–Schwarz por tipo
 
+> **05/09:** la demanda uniforme del §5 es **falsa** para todos los J0
+> gráficos admisibles. `raices_J0_forzado_2026-09-05.md` da una familia
+> con `|J0|/k -> 1/2` y `X_top -> 1` en todos los caminos, incluida M.
+> Sobreviven los lemas algebraicos y por filas. La continuación es agregada
+> con peso de celdas, no un transporte uniforme de `(RF)`.
+
 **Estado:** lemas algebraicos **Probado** con verificación local independiente;
 cierre para RAM **Reducción / Abierto**. No hubo gate multiagente: los intentos
 no iniciaron por límite de uso y Ariel indicó después no lanzar subagentes.
@@ -210,7 +216,7 @@ El peso real puede depender conjuntamente de todas las filas. La cota
 autónoma del §4 no autoriza borrar esas condiciones ni tomar raíces de
 esperanzas como si fueran esperanzas de raíces.
 
-El enunciado que queda por probar es explícito:
+El enunciado que se propuso probar (**refutado el 05/09** bajo este cuantificador) es:
 
 ```
 sqrt(e_bar_ell) F_ell^P(c_w)/F_ell^P(a_w) <= m^{-delta}
@@ -257,9 +263,9 @@ de cuadrados al iterar raíces y el lema autónomo `(RF)`.
 **Prueba candidata, sin gate:** la obstrucción de la torre y de la cadena
 M bajo la cota global, en la subsucesión y con `J0` vacío de la nota hermana.
 
-**Abierto:** transportar `(RF)` al producto condicionado al `J0` real,
-con uniformidad en niveles y caminos mixtos. No se sube la etiqueta de
-la vara, de T1 ni de T2. Éste es el próximo trabajo del mismo frente.
+**Refutado el 05/09:** transportar `(RF)` con uniformidad sobre todos los
+J0 gráficos, niveles y caminos. **Abierto:** una versión agregada con
+el peso real de las celdas. No se sube la etiqueta de la vara, T1 ni T2.
 
 ## 8. Protocolo: ¿domina la cadena pura después de condicionar J0?
 

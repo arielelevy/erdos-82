@@ -1,0 +1,104 @@
+
+===== G1: witness §8.1 (k=8, q=3, pa=0, pb=1, |J0|=5) recertificado =====
+  D(J0) = [4, 2, 2, 2, 0]  (esperado [4,2,2,2,0])
+  deficit(J0) = [0, 2, 2, 2, 4]  da = 2  db = 1
+  completaciones compatibles totales = 558 (autor: 558)
+  Q_puro^2 exacto = 198976/25947 = 7.668555131614445
+  Q_puro  = 2.769215616670982   (autor 2.769215616670982)
+  Q_mixto = 2.785518379860966   (autor 2.785518379860966)
+  MIXTO > PURO: True   exceso = 1.005887141143
+  autor: max_Q_ratio = 1.005887141143
+
+===== G3: N_l = |Omega \ T| =====
+  |J0|=0 l=0 :  |Omega\T| = 12 ;  m_Omega - l = 12 ;  m_Omega-(l-|J0|) = 12  OK->raices
+  |J0|=0 l=1 :  |Omega\T| = 11 ;  m_Omega - l = 11 ;  m_Omega-(l-|J0|) = 11  OK->raices
+  |J0|=0 l=2 :  |Omega\T| = 10 ;  m_Omega - l = 10 ;  m_Omega-(l-|J0|) = 10  OK->raices
+  |J0|=0 l=3 :  |Omega\T| =  9 ;  m_Omega - l =  9 ;  m_Omega-(l-|J0|) =  9  OK->raices
+  |J0|=0 l=4 :  |Omega\T| =  8 ;  m_Omega - l =  8 ;  m_Omega-(l-|J0|) =  8  OK->raices
+  |J0|=0 l=5 :  |Omega\T| =  7 ;  m_Omega - l =  7 ;  m_Omega-(l-|J0|) =  7  OK->raices
+  |J0|=1 l=1 :  |Omega\T| = 11 ;  m_Omega - l = 10 ;  m_Omega-(l-|J0|) = 11  OK->raices
+  |J0|=1 l=2 :  |Omega\T| = 10 ;  m_Omega - l =  9 ;  m_Omega-(l-|J0|) = 10  OK->raices
+  |J0|=1 l=3 :  |Omega\T| =  9 ;  m_Omega - l =  8 ;  m_Omega-(l-|J0|) =  9  OK->raices
+  |J0|=1 l=4 :  |Omega\T| =  8 ;  m_Omega - l =  7 ;  m_Omega-(l-|J0|) =  8  OK->raices
+  |J0|=1 l=5 :  |Omega\T| =  7 ;  m_Omega - l =  6 ;  m_Omega-(l-|J0|) =  7  OK->raices
+  |J0|=2 l=2 :  |Omega\T| = 10 ;  m_Omega - l =  8 ;  m_Omega-(l-|J0|) = 10  OK->raices
+  |J0|=2 l=3 :  |Omega\T| =  9 ;  m_Omega - l =  7 ;  m_Omega-(l-|J0|) =  9  OK->raices
+  |J0|=2 l=4 :  |Omega\T| =  8 ;  m_Omega - l =  6 ;  m_Omega-(l-|J0|) =  8  OK->raices
+  |J0|=2 l=5 :  |Omega\T| =  7 ;  m_Omega - l =  5 ;  m_Omega-(l-|J0|) =  7  OK->raices
+  |J0|=3 l=3 :  |Omega\T| =  9 ;  m_Omega - l =  6 ;  m_Omega-(l-|J0|) =  9  OK->raices
+  |J0|=3 l=4 :  |Omega\T| =  8 ;  m_Omega - l =  5 ;  m_Omega-(l-|J0|) =  8  OK->raices
+  |J0|=3 l=5 :  |Omega\T| =  7 ;  m_Omega - l =  4 ;  m_Omega-(l-|J0|) =  7  OK->raices
+
+===== G2: (A-raiz) en HOSTS reales, con admisibilidad y pesos con signo =====
+  niveles probados = 69 ; identidades = 69
+  peor error relativo de la IDENTIDAD (con admisibilidad) = 2.880e-15
+  peor |E| / sum_T sqrt(e_T b_T)  = 0.897565  (<=1 exigido)
+  peor  sqrt(ebar)F(c) / sqrt(ebar F(1) F(b)) = 1.000000  (<=1 exigido)
+
+===== G4: max_w x_w/k -- familia a/c contra familia a/b (producto) =====
+  k=6 q=3 pa=0 pb=1  nodos ac=120 ab=120
+    l= 5  max x/k (a/c) = 1.04518898   max x/k (a/b) = 1.05628809
+    l= 4  max x/k (a/c) = 0.73373454   max x/k (a/b) = 0.78399989
+    l= 3  max x/k (a/c) = 0.54196675   max x/k (a/b) = 0.64274570
+    l= 2  max x/k (a/c) = 0.39966106   max x/k (a/b) = 0.50153095
+    l= 1  max x/k (a/c) = 0.28297558   max x/k (a/b) = 0.36419365
+    l= 0  max x/k (a/c) = 0.18185127   max x/k (a/b) = 0.21813607
+    max global a/c = 1.04518898 ; a/b = 1.05628809 ; a/c peor en algun nivel: False
+  k=8 q=3 pa=0 pb=1  nodos ac=502 ab=502
+    l= 7  max x/k (a/c) = 0.99278579   max x/k (a/b) = 1.00524334
+    l= 6  max x/k (a/c) = 0.74773062   max x/k (a/b) = 0.80273480
+    l= 5  max x/k (a/c) = 0.59079109   max x/k (a/b) = 0.72194346
+    l= 4  max x/k (a/c) = 0.47424713   max x/k (a/b) = 0.64192020
+    l= 3  max x/k (a/c) = 0.37839869   max x/k (a/b) = 0.54182498
+    l= 2  max x/k (a/c) = 0.29483673   max x/k (a/b) = 0.42281113
+    l= 1  max x/k (a/c) = 0.21935171   max x/k (a/b) = 0.31369493
+    l= 0  max x/k (a/c) = 0.14983957   max x/k (a/b) = 0.20538325
+    max global a/c = 0.99278579 ; a/b = 1.00524334 ; a/c peor en algun nivel: False
+  k=7 q=3 pa=1 pb=1  nodos ac=247 ab=247
+    l= 6  max x/k (a/c) = 1.03730875   max x/k (a/b) = 1.05124710
+    l= 5  max x/k (a/c) = 0.75888105   max x/k (a/b) = 0.81900030
+    l= 4  max x/k (a/c) = 0.58176746   max x/k (a/b) = 0.70958103
+    l= 3  max x/k (a/c) = 0.45325026   max x/k (a/b) = 0.61517552
+    l= 2  max x/k (a/c) = 0.34858182   max x/k (a/b) = 0.51315462
+    l= 1  max x/k (a/c) = 0.25774524   max x/k (a/b) = 0.40341643
+    l= 0  max x/k (a/c) = 0.17568880   max x/k (a/b) = 0.26822912
+    max global a/c = 1.03730875 ; a/b = 1.05124710 ; a/c peor en algun nivel: False
+  k=8 q=3 pa=1 pb=1  nodos ac=502 ab=502
+    l= 7  max x/k (a/c) = 1.01839921   max x/k (a/b) = 1.03200258
+    l= 6  max x/k (a/c) = 0.76586459   max x/k (a/b) = 0.82204859
+    l= 5  max x/k (a/c) = 0.60261198   max x/k (a/b) = 0.72479890
+    l= 4  max x/k (a/c) = 0.48436082   max x/k (a/b) = 0.65550510
+    l= 3  max x/k (a/c) = 0.38857649   max x/k (a/b) = 0.57274397
+    l= 2  max x/k (a/c) = 0.30585292   max x/k (a/b) = 0.47590992
+    l= 1  max x/k (a/c) = 0.23164093   max x/k (a/b) = 0.39129674
+    l= 0  max x/k (a/c) = 0.16347769   max x/k (a/b) = 0.24619729
+    max global a/c = 1.01839921 ; a/b = 1.03200258 ; a/c peor en algun nivel: False
+
+===== G5: lema (RF) del modelo por filas =====
+  (a) perfiles unimodales con max/masa<=1/2 : n=105031 viol_fina=0 viol_unif=0
+      peor exceso sobre la cota fina = 0.000e+00 ; peor cociente = 1.204578243132 (cap 1.207106781187)
+  (b) unimodales SIN max/masa<=1/2, p=1/2 : peor cociente = 1.414213562373  (sqrt2=1.414213562373)
+      perfil que lo alcanza (normalizado): [1.0]
+  => la hipotesis max<=masa/2 no es tecnica: separa 1.2071 de 1.4142 por FILA
+
+===== G6: cociente REAL F(c)/F(a) por nivel contra el modelo por filas =====
+  modelo por filas: F(c)/F(a) <= ((1+sqrt2)/2)^(#filas) = 1.2071^l
+  J0 forzado (raices_J0_forzado): F(c)/F(a) = mu^-1/2 = 2^((l+2)/2) = 1.4142^(l+2)
+  --- k=6 q=3 (pa,pb)=(0,1)
+     l=5  F(c)/F(a) = 6.826442 ;  filas^l = 2.562881 ;  real/filas = 2.6636 ; x/k=1.045189
+     l=4  F(c)/F(a) = 2.643423 ;  filas^l = 2.123160 ;  real/filas = 1.2450 ; x/k=0.733735
+     l=3  F(c)/F(a) = 1.683893 ;  filas^l = 1.758883 ;  real/filas = 0.9574 ; x/k=0.541967
+     l=2  F(c)/F(a) = 1.317649 ;  filas^l = 1.457107 ;  real/filas = 0.9043 ; x/k=0.399661
+     l=1  F(c)/F(a) = 1.146991 ;  filas^l = 1.207107 ;  real/filas = 0.9502 ; x/k=0.282976
+     l=0  F(c)/F(a) = 1.065188 ;  filas^l = 1.000000 ;  real/filas = 1.0652 ; x/k=0.181851
+  --- k=8 q=3 (pa,pb)=(0,1)
+     l=7  F(c)/F(a) = 10.870047 ;  filas^l = 3.734391 ;  real/filas = 2.9108 ; x/k=0.992786
+     l=6  F(c)/F(a) = 3.949979 ;  filas^l = 3.093671 ;  real/filas = 1.2768 ; x/k=0.747731
+     l=5  F(c)/F(a) = 2.339708 ;  filas^l = 2.562881 ;  real/filas = 0.9129 ; x/k=0.590791
+     l=4  F(c)/F(a) = 1.733848 ;  filas^l = 2.123160 ;  real/filas = 0.8166 ; x/k=0.474247
+     l=3  F(c)/F(a) = 1.441119 ;  filas^l = 1.758883 ;  real/filas = 0.8193 ; x/k=0.378399
+     l=2  F(c)/F(a) = 1.282264 ;  filas^l = 1.457107 ;  real/filas = 0.8800 ; x/k=0.294837
+     l=1  F(c)/F(a) = 1.193182 ;  filas^l = 1.207107 ;  real/filas = 0.9885 ; x/k=0.219352
+     l=0  F(c)/F(a) = 1.146167 ;  filas^l = 1.000000 ;  real/filas = 1.1462 ; x/k=0.149602
+
+===== FIN GATE =====

@@ -1,0 +1,7 @@
+J0 graficos de tamano 4 (=k/2) admisibles en la rebanada CENTRAL (k,q,pa,pb)=(8,3,0,1)
+total examinados con estado admisible: 9699
+max_{J0 grafico} max_l x/k = 1.125000   ;  (k+1)/k = 1.125000  ; umbral T2 = 0.957121
+J0 graficos que SATURAN (k+1)/k: 58 de 9699
+  x_max/k=1.125000 x_top/k=1.125000 cadena_de_un_solo_estado=False aristas=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 3)] a_bits=[1, 1, 1, 0] b_bits=[0, 0, 1, 1] deficits=[0, 0, 0, 1]
+  x_max/k=1.125000 x_top/k=1.125000 cadena_de_un_solo_estado=False aristas=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 3)] a_bits=[1, 1, 0, 1] b_bits=[0, 0, 1, 1] deficits=[0, 0, 1, 0]
+  x_max/k=1.125000 x_top/k=1.125000 cadena_de_un_solo_estado=False aristas=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 3)] a_bits=[1, 0, 1, 1] b_bits=[0, 1, 1, 0] deficits=[0, 0, 0, 1]

@@ -1,5 +1,13 @@
 # PLAN — el paper unificado A + B + R1: «Second-order obstructions for regular induced subgraphs»
 
+> **Corrección pendiente de integrar al manuscrito (05/09, Codex):**
+> `prob:fdens` está mal cuantificado: «existe K» puede ser vacuo por Ramsey;
+> para todo K la propiedad equivale a #82, por `G disjoint_union complement(G)`.
+> La evidencia direccional de los kernels tampoco sobrevive esa transformación.
+> Prueba y control exacto en `documentos/F_dens_dilucion_2026-09-05.md`, **sin gate**.
+> No exportar esa sección como un abierto intermedio validado. La prioridad de Ariel
+> ahora es pensar #82, con RAM congelada; el manuscrito queda como acumulador.
+
 > **Decisión de Ariel (21/08, reafirmada 22/08): NO publicar papers intermedios. Un paper
 > potente, unificando A con B y R1, aunque lleve tiempo.** Este documento reemplaza a
 > `PLAN_unificado_2026-08-21.md`, cuyo §5 apostaba al lema ventana — apuesta que se cayó el

@@ -31,6 +31,15 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 
 ## Estado en diez líneas (2026-08-21)
 
+- **05/09, nueva decisión de Ariel: RAM queda congelada; pensar #82 con la hipótesis
+  fuerte F chico.** El primer filtro cambia la propuesta: `F_dens_dilucion_2026-09-05.md`
+  muestra que **F-DENS para todo K equivale a #82**, mediante
+  `H=G disjoint_union complement(G)`, `F(H)<=2F(G)`, `q(H)->1/4`.
+  La versión «existe K» del 22/08 puede ser vacía; un K fijo sólo da una constante
+  logarítmica. Cuenta y reducción escritas, **sin gate independiente**; 1.099 controles
+  exactos, cero fallas. Se retira F-DENS como escalón supuestamente más fácil y la
+  evidencia por densidad de las construcciones sqrt(n). No hay nuevo lema positivo
+  seleccionado ni cierre de #82. La maquinaria RAM que sigue abajo queda conservada.
 - **05/09: el cierre UNIFORME con J0 real está refutado en el producto.**
   `documentos/raices_J0_forzado_2026-09-05.md`: `k=2q+1`, rebanada `(q,1,1)`,
   `J0=K_{q+2}` sin vecinos en las anclas fuerza un único patrón de completación

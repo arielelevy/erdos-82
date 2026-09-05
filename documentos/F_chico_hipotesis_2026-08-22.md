@@ -1,5 +1,10 @@
 # ★★★ La hipótesis que el repo nunca usó: `F` chico, no `hom` chico — y por qué la barrera de hoy está sobre-vendida
 
+> **Corrección 05/09 (Codex, sin gate):** §5 mezcla cuantificadores. F-DENS para
+> todo K equivale a #82 por dilución `G disjoint_union complement(G)`; «existe K»
+> puede ser vacuo. No se usa como escalón más fácil. Ver
+> `F_dens_dilucion_2026-09-05.md`, prueba y 1.099 controles exactos.
+
 > **Qué es esto.** La pregunta salió de un control de Ariel: *«¿eso nos acerca a 82?»* sobre la
 > lista de trabajo. Al contestarla honestamente apareció que **el teorema de refutación del
 > 22/08 tiene el alcance mal declarado**, y que hay una hipótesis disponible, estrictamente más

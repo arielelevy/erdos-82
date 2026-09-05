@@ -1,5 +1,11 @@
 # Tres ideas para atacar #82, con el corpus grepeado y una identidad nueva probada
 
+> **Control posterior 05/09 (Codex):** las lecturas de §2 favorables a F-DENS
+> deben pasar por `F_dens_dilucion_2026-09-05.md`: el complemento junto con una
+> unión disjunta conserva el orden de F a factor constante y cambia la densidad.
+> La simetría del conteo no demuestra concentración de la densidad de hipotéticos
+> contraejemplos. La identidad palíndroma se conserva.
+
 > **Qué es esto.** Brainstorming sobre el estado consolidado del 22/08. Cada idea lleva:
 > (a) el grep del corpus que muestra que no está enterrada, (b) su obstrucción dicha de
 > entrada, (c) el primer movimiento concreto.

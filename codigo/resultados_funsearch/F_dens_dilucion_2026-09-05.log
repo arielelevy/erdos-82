@@ -1,0 +1,6 @@
+EXHAUSTIVE n=1 graphs=1 transformed_order=2 density=0.000000000000 failures=0
+EXHAUSTIVE n=2 graphs=2 transformed_order=4 density=0.166666666667 failures=0
+EXHAUSTIVE n=3 graphs=8 transformed_order=6 density=0.200000000000 failures=0
+EXHAUSTIVE n=4 graphs=64 transformed_order=8 density=0.214285714286 failures=0
+EXHAUSTIVE n=5 graphs=1024 transformed_order=10 density=0.222222222222 failures=0
+TOTAL complement_union=1099 triple_union=75 max_FH_over_FG=2.000000000000 failures=0

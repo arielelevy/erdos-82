@@ -1,0 +1,11 @@
+LITERAL k=5 w=1 prefixes=4 ratio=48089//164873 max_error=0.000e+00 failures=0
+REFERENCE k=5 q=2 pa=1 pb=1 w=1 states=128 Lprod=0.291672984661 det_mass=0.000000000000 rate=0.857258945588 global_mean_squared=0.360000000000 threshold_pass=true
+LITERAL k=5 w=2 prefixes=32 ratio=4337//42977 max_error=0.000e+00 failures=0
+REFERENCE k=5 q=2 pa=1 pb=1 w=2 states=130 Lprod=0.100914442609 det_mass=0.002094143379 rate=0.682326472269 global_mean_squared=0.040000000000 threshold_pass=true
+LITERAL k=5 w=3 prefixes=512 ratio=1747//6859 max_error=0.000e+00 failures=0
+REFERENCE k=5 q=2 pa=1 pb=1 w=3 states=86 Lprod=0.254701851582 det_mass=0.202945035719 rate=0.710408297849 global_mean_squared=0.040000000000 threshold_pass=true
+LITERAL k=5 w=4 prefixes=16384 ratio=1//1 max_error=0.000e+00 failures=0
+REFERENCE k=5 q=2 pa=1 pb=1 w=4 states=33 Lprod=1.000000000000 det_mass=1.000000000000 rate=1.000000000000 global_mean_squared=0.360000000000 threshold_pass=false
+REFERENCE k=4 q=1 pa=0 pb=1 w=2 states=22 Lprod=0.172413793103 det_mass=0.137931034483 rate=0.644381408227 global_mean_squared=0.000000000000 threshold_pass=true
+REFERENCE k=6 q=3 pa=0 pb=1 w=3 states=522 Lprod=0.060326262127 det_mass=0.000007806915 rate=0.626254802723 global_mean_squared=0.000000000000 threshold_pass=true
+REFERENCE k=8 q=3 pa=0 pb=1 w=4 states=3699 Lprod=0.020666666500 det_mass=0.000000217819 rate=0.615756214889 global_mean_squared=0.000000000000 threshold_pass=true

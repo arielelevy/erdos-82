@@ -17,6 +17,14 @@ anterior en `historia/mapa_archivo_2026-08-15.md`.
 mejora** lo que dejó el que salió — toma lo probado, ataca el abierto nombrado, y si algo no
 cierra lo corrige y sigue. Regla completa en `CLAUDE.md` §«Cómo trabajamos DOS agentes».
 
+**Prioridad revisada por Ariel (05/09): RAM congelada; pensar #82 desde F chico.**
+El primer control reclasifica F-DENS: para todo K equivale a #82; con «existe K»
+puede ser vacua. `H=G disjoint_union complement(G)` conserva F hasta factor dos
+y lleva la densidad a 1/4. Cuenta y reducción escritas, 1.099 controles exactos,
+**sin gate independiente**: `documentos/F_dens_dilucion_2026-09-05.md`.
+No se eligió todavía un nuevo lema positivo. Las rutas RAM detalladas abajo son
+el estado conservado al suspender ese frente, no la prioridad de trabajo.
+
 **Los dos gates del trabajo del 04/09 (05/09): `0 BLOQUEANTES` los dos**
 (`GATE_iteracion_raices_2026-09-05.md`, `GATE_torre_filas_2026-09-05.md`; 9 graves entre ambos,
 cada uno con instrumento propio que no importa el código del autor). Queda en pie:

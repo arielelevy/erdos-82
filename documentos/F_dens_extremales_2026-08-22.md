@@ -1,5 +1,11 @@
 # ★★ (F-DENS) gana evidencia real, y con un ARGUMENTO: las construcciones que alcanzan el orden óptimo viven EXACTAMENTE en densidad `½`
 
+> **Lectura direccional retirada, 05/09 (Codex, sin gate):** la transformación
+> `G disjoint_union complement(G)` conserva `F=O(sqrt(n))` y da densidad ->1/4.
+> Las cuadraturas de los kernels particulares no prueban una preferencia de densidad
+> para todas las construcciones del mismo orden. F-DENS universal equivale a #82.
+> Ver `F_dens_dilucion_2026-09-05.md`. Los datos originales se conservan abajo.
+
 > **Qué es esto.** `(F-DENS)` —*¿`F(G) ≤ K log m` fuerza `|1−2q| = o(1)`?*— no se puede atacar
 > mirando la clase, porque **no existe ningún grafo conocido con `F = O(log m)`** (exhibir uno
 > refutaría #82). Pero sí se puede mirar el proxy correcto: **las construcciones extremales**,

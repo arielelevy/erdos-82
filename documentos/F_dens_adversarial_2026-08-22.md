@@ -1,5 +1,10 @@
 # (F-DENS) de frente: soporte DÉBIL, y el veredicto que el script imprimió está contaminado por mi propia regla de desempate
 
+> **Reclasificación 05/09 (Codex, sin gate):** el respaldo de construcciones de §5
+> no sobrevive la dilución por unión con el complemento. F-DENS universal es equivalente
+> a #82 y no un escalón independiente; ver `F_dens_dilucion_2026-09-05.md`.
+> Se conservan las mediciones finitas y sus limitaciones.
+
 > **Qué es esto.** El test directo de `(F-DENS)`: en vez de mirar construcciones conocidas
 > (proxy), medir el objeto — **¿el mínimo de `F` sobre grafos de densidad `q` se minimiza en
 > `q = ½`?** Recocido con la densidad fija exacta (double swap), `F` exacto por CP-SAT.

@@ -10,9 +10,12 @@
 >
 > Log: `codigo/resultados_funsearch/iteracion_mw/gateTF_base.log` (13 puntos de residuo
 > leídos de los logs existentes, sin correr el DP).
-> ⚠ Lancé además `iteracion_mw_producto.jl 18 9 0 1` → `gateTF_k18_ab.log`, **en vuelo al
-> cerrar el gate**: sólo extendería la serie de residuos en un punto y **no decide ningún
-> ítem** (el `k` que decidiría la cadena `M` es `≈ 232`, ver GRAVE 1).
+> ⚠ Lancé además `iteracion_mw_producto.jl 18 9 0 1`: la corrida fue **matada desde afuera
+> a los ~12 min sin escribir una sola línea** (Julia bufferea; el log quedó en 0 bytes y lo
+> borré para no dejar un log vacío que se lea como corrida terminada). **No falta nada**:
+> sólo habría extendido la serie de residuos en un punto, y el `k` que decidiría la cadena
+> `M` es `≈ 232` (GRAVE 1). Si se rehace, conviene `PROGRAM` con salida incremental y
+> lanzarlo desacoplado (trampa ya registrada en `CLAUDE.md`).
 
 ---
 

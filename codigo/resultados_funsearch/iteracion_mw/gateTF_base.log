@@ -179,3 +179,28 @@ RESUMEN: 0 fallas
   cadena d=7: B_sharp=1.106750  X_sharp=0.573165   |  B_doble=1.963806  X_doble=0.986826
 
   fallas acumuladas: 0
+torre d=2  X=0.926221
+    tope 0.792481      cruce en k ~ 16.4
+    vara 0.870021      cruce en k ~ 38.9
+    TeoC 0.957121      cruce en k ~ nan
+torre d=3  X=1.048112
+    tope 0.792481      cruce en k ~ 14.5
+    vara 0.870021      cruce en k ~ 21.7
+    TeoC 0.957121      cruce en k ~ 45.7
+cadena M d=7 (SIN residuo, extrapolacion no valida)  X=0.986826
+    tope 0.792481      cruce en k ~ 25.2
+    vara 0.870021      cruce en k ~ 41.9
+    TeoC 0.957121      cruce en k ~ 164.8
+cruce del termino principal + residuo ajustado (log) del DP
+torre d=2  X=0.926221
+    tope 0.792481    cruce en k ~ 12.7
+    vara 0.870021    cruce en k ~ 30.1
+    TeoC 0.957121    cruce en k ~ nan
+torre d=3  X=1.048112
+    tope 0.792481    cruce en k ~ 14.5
+    vara 0.870021    cruce en k ~ 21.7
+    TeoC 0.957121    cruce en k ~ 45.7
+cadena M d=7 SIN residuo  X=0.986826
+    tope 0.792481    cruce en k ~ 35.5
+    vara 0.870021    cruce en k ~ 59.0
+    TeoC 0.957121    cruce en k ~ 232.1

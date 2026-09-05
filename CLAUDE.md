@@ -172,6 +172,40 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   suma de grados fija). El `0,62` que midió G2 es el término finito `C log₂k/k`. ⚠ Falta la
   misma cota sobre las sub-cores de un host fijo = la iteración. Y ⚠ para que el error quede
   DEBAJO de la vara no basta `η < 0,08`: hace falta `η < 0,039` (y con la torre, `< 0,026`).
+- ★★★ **05/09 — LOS DOS GATES DEL TRABAJO DE CODEX: 0 BLOQUEANTES LOS DOS.**
+  `GATE_iteracion_raices_2026-09-05.md` (0 bl., 5 graves) y `GATE_torre_filas_2026-09-05.md`
+  (0 bl., 4 graves), cada uno con **instrumento propio** que no importa el código del autor.
+  ⟹ **la reparación por raíces y la refutación de la formulación vieja quedan en pie.**
+  - **(A-raíz) PROBADO y verificado**: identidad de doble conteo **con admisibilidad**, hosts
+    reales, pesos con signo, **69/69** a `2,9e−15`; la primera CS no está floja (`0,8976`).
+    El aporte de fondo: en el Lema A viejo yo aplicaba Cauchy–Schwarz **dos veces**, y la
+    segunda (sobre `T`) metía `√(F(1)F(b))` y **obligaba a la torre**. Conservando sólo la
+    primera queda `|E| ≤ √ē·F(√b)`, que **nunca es peor**, y `c∘c = √(KK w²)` **no genera
+    torre**. Era una pérdida gratuita mía.
+  - **(RF) PROBADO** (auditado línea por línea + 105.031 perfiles, 0 violaciones): en el modelo
+    por filas `Σ(C_p g)/Σ(A_p g) ≤ (1+√2)/2`, o sea `X ≤ 0,771553` — **por debajo del requisito
+    de la vara (0,870)** y del umbral del Teorema C (`0,957121`). ⚠ Es un modelo de perfiles:
+    **el transporte al producto real está ABIERTO** y el propio autor lo declara.
+  - **La refutación de la formulación vieja SOBREVIVE** (100+ chequeos, 0 fallas, aritmética
+    exacta): la cadena M da `X ≥ 0,986826` con `J₀ = ∅`. ⚠ Pero es un **liminf** con
+    `C ≥ 15415` (torre) y `≥ 51479` (cadena): **vacía hasta `n ≈ 2,4·10⁵` / `1,3·10⁶`**, o sea
+    `m ≈ 2^{4·10⁵}`. ★ Y el gate encontró algo más barato en la propia tabla del autor:
+    **`X_2 = 0,926221 > 0,870` ya refuta el requisito de la vara** con la construcción más
+    chica (3 vértices), y `d=2` es justo el nodo que se medía cruzando al tope.
+  - ⚠ **La cuantificación que deja el gate**: la hipótesis `max g ≤ Σg/2` separa `1,2071` de
+    `√2` por fila = `0,2284` bits, que sobre `≈ k` filas es **exactamente** la distancia entre
+    `X = 0,7716` y `X = 1`. **Todo el margen de la reparación vive en esa hipótesis, sin
+    sobrante.** Y para la ruta agregada, las celdas de completación forzada deben llevar masa
+    `ν_w ≤ m^{−0,068}` (vara) o `m^{−0,0224}` (T2 desnudo). ⚠⚠ **Patrón único NO implica
+    `den_c = 1` en el host**: ese puente no está escrito.
+- ★★ **Y la ruta para las celdas malas ya tiene forma: el TELESCOPIO ABSOLUTO**
+  (`documentos/telescopio_absoluto_nu_2026-09-05.md`, Codex, **sin gate**). En vez de pedir
+  error **relativo** uniforme por celda (que es lo que las celdas deterministas rompen), usa una
+  identidad telescópica **absoluta** y la medida `ν(c) ∝ den_c²` de `COLAe_A3` aparece exacta.
+  ★ La varianza acumulada es `M_w(c)(1−(s_c)²)`, que **se anula exactamente en las celdas
+  deterministas** — las que rompían la cota son las que no aportan. Abierto: la masa `ν` de las
+  celdas donde la paridad producto no cancela, y el error acumulado en el host (medido `2,66` a
+  `13,58`: **vacío para la vara a estos tamaños**).
 - **PAPER A: LISTO, gateado dos veces, esperando decisión de envío.**
   `paper/retencion/main.tex` (11 pp, compila limpio) + `RESUMEN_envio_2026-08-21.md`.
   Es la **reducción bifase por spread**: paso `(ρ,θ)` uniforme con `p>1` + endgame `γ>0`
@@ -251,6 +285,34 @@ libre del cap y con precedente acá (Lemas 9/10). ⚠ Y el barrido de R2–R6 de
 **R5** (`h*(m)`, «datos disponibles sin leer» — lo más barato con destino al manuscrito),
 **R2** (test decisivo sin correr, y es el esquema del Thm 2.2 en la coordenada `F`) y **R3**
 (abandonada por instrumento). `PLAN_unificado_2026-08-22.md` §3bis.
+
+## ⚑ Cómo trabajamos DOS agentes: por TURNOS, y el que entra GATEA al que salió
+
+Desde el 05/09 este repo lo trabajan **dos agentes en paralelo** (Claude Code y Codex). La regla,
+decidida por Ariel, es **trabajo a pares en TURNOS**:
+
+1. **Un turno, un agente.** No se escribe el mismo frente a la vez. El que trabaja deja su
+   resultado en una nota fechada (`documentos/<tema>_AAAA-MM-DD.md`) y lo commitea.
+2. **Lo primero del turno siguiente es GATEAR lo que dejó el otro.** No se construye encima de
+   lo no gateado. Los dos gates del 05/09 salieron `0 bloqueantes` pero `9 graves` entre ambos, y
+   uno de esos graves **retractó una sección entera** de la jornada anterior. Sin ese paso, el
+   error se propaga a los documentos que se leen primero.
+3. **El gate va con instrumento propio.** No se importa el script del autor: se reescribe el
+   predicado desde la fuente (`compat_slice` de `gate_lema_agregado_g2.py`) y se compara. Los dos
+   gates del 05/09 lo hicieron y por eso valen.
+4. **Etiqueta de procedencia en cada nota**: quién la escribió, si está gateada y por quién. Una
+   nota sin gate se declara **sin gate** en su cabecera, como corresponde.
+5. **El commit dice qué se hizo.** Un mensaje como «Primera pasada» no sirve como registro: el
+   mensaje es parte del histórico técnico del repo.
+6. **Los documentos de lectura primaria** (`CLAUDE.md`, `MAPA.md`, el plan) los actualiza **el
+   que cierra el turno**, con las retractaciones incluidas, y cierra con un `grep` de la
+   afirmación vieja.
+
+⚠ Y la lección que costó dos retractaciones en dos días: **verificar que el objeto medido sea el
+objeto del enunciado.** Las dos veces el dato correcto ya estaba en el script; lo que se imprimió
+era otra cosa (una razón donde el enunciado pedía un exponente; el máximo sobre estados del nivel
+donde el teorema pedía el máximo sobre `J₀` condicionado).
+
 
 ## Reglas de trabajo
 

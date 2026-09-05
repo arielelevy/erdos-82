@@ -26,3 +26,17 @@ sola fuente, sin copias.
      de medir. «Es escritura» / «es elemental» / «ya está en la literatura» son afirmaciones que
      se testean escribiendo o leyendo el enunciado exacto.
   3. **Una decisión a la vez.** Si el pedido trae tres frentes en paralelo, parar y proponer uno.
+
+## ⚑ Dos agentes, por turnos (desde el 05/09)
+
+Este repo lo trabajan **Claude Code y Codex, en turnos**. La regla completa está en `CLAUDE.md`
+(sección «Cómo trabajamos DOS agentes»). Lo esencial:
+
+- **Un turno, un agente**: no se escribe el mismo frente a la vez.
+- **Lo primero del turno es GATEAR lo que dejó el otro**, con **instrumento propio** (reescribir
+  el predicado desde la fuente, no importar el script del autor). No se construye sobre lo no
+  gateado.
+- Cada nota declara **quién la escribió y si está gateada**. Sin gate se dice «sin gate».
+- El **mensaje de commit** describe qué se hizo: es parte del registro técnico.
+- Los documentos de lectura primaria los actualiza **el que cierra el turno**, retractaciones
+  incluidas.

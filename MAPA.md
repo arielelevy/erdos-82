@@ -13,6 +13,26 @@ anterior en `historia/mapa_archivo_2026-08-15.md`.
 
 ## 1. Dónde está el proyecto (2026-08-21)
 
+**⚑ Turnos (05/09):** este repo lo trabajan **dos agentes en turnos**; el que entra **continúa y
+mejora** lo que dejó el que salió — toma lo probado, ataca el abierto nombrado, y si algo no
+cierra lo corrige y sigue. Regla completa en `CLAUDE.md` §«Cómo trabajamos DOS agentes».
+
+**Los dos gates del trabajo del 04/09 (05/09): `0 BLOQUEANTES` los dos**
+(`GATE_iteracion_raices_2026-09-05.md`, `GATE_torre_filas_2026-09-05.md`; 9 graves entre ambos,
+cada uno con instrumento propio que no importa el código del autor). Queda en pie:
+- **la reparación por raíces**: una sola Cauchy–Schwarz en vez de dos; `(A-raíz)` verificado
+  `69/69` con admisibilidad y pesos con signo; `c∘c` **no genera torre**. Corrige una pérdida
+  gratuita de la formulación del 03/09.
+- **el lema por filas** `X ≤ 0,771553`, **por debajo del requisito de la vara** (`0,870`). ⚠ Es
+  un modelo de perfiles: **el transporte al producto real sigue ABIERTO**.
+- **la refutación de la formulación vieja** (`X ≥ 0,986826`), que sobrevive 100+ chequeos en
+  aritmética exacta. ⚠ Es un `liminf` con `C ≥ 15415`: **vacía hasta `m ≈ 2^{4·10⁵}`**, y en
+  todo `k ≤ 22` medido el nodo está muy por debajo del tope (cruces derivados: tope `k ≈ 35`,
+  vara `k ≈ 59`, umbral del Teorema C `k ≈ 232`). ★ Hay una versión más barata en la tabla del
+  propio autor: `X_2 = 0,926 > 0,870`, con tres vértices.
+⚠ **Todo el margen de la reparación vive en la hipótesis `max g ≤ Σg/2`**: separa `1,2071` de
+`√2` por fila, y eso acumulado es exactamente la distancia entre `0,7716` y `1`.
+
 **Actualización RAM, 05/09:** el cierre uniforme de la iteración con raíces
 para todo `J0` es **falso en el producto**. La familia explícita
 `J0=K_{q+2}`, `k=2q+1`, rebanada `(q,1,1)`, fuerza todos los niveles:

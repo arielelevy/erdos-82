@@ -191,7 +191,19 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
     `C ≥ 15415` (torre) y `≥ 51479` (cadena): **vacía hasta `n ≈ 2,4·10⁵` / `1,3·10⁶`**, o sea
     `m ≈ 2^{4·10⁵}`. ★ Y el gate encontró algo más barato en la propia tabla del autor:
     **`X_2 = 0,926221 > 0,870` ya refuta el requisito de la vara** con la construcción más
-    chica (3 vértices), y `d=2` es justo el nodo que se medía cruzando al tope.
+    chica (3 vértices) y período `2080` en vez de `92496`.
+    ⚠⚠ **Y la medición apunta al revés en el rango medible**: el exponente efectivo por fila de
+    §8 va `0,215 → 0,418` contra el `0,973652` reclamado, con el residuo creciendo linealmente;
+    en **todo `k ≤ 22` medido el nodo está muy por debajo del tope**. Cruces derivados por el
+    gate: tope en `k ≈ 35`, requisito de la vara en `k ≈ 59`, y el umbral del Teorema C en
+    **`k ≈ 232`**. ⟹ la refutación es un enunciado asintótico legítimo que **ninguna medición
+    posible hoy sostiene ni contradice**. ★ Corroboración que el autor subdeclara: `X_1 = X_0 =
+    0,792481` exacto (segundo ancla contra un exponente probado; el DP mide `d=1` en
+    `0,798–0,805`), el residuo de `d=2` es **constante en 13 puntos**, y los cruces con el tope
+    caen a un `k` de lo predicho. ⚠ El único insumo externo es MW/LW en `§3`, reusado justo donde
+    `vara_8b_cita` marcó el paso delicado (`Σd` fijo) y acá `Σd` **varía** en rango `Θ(n)`: el
+    gate hizo la cuenta que falta (entropía `e^{+δ²}` contra corrimiento `e^{−2δ²}`, neto
+    `O_L(1)`) y da, pero la nota no la tiene.
   - ⚠ **La cuantificación que deja el gate**: la hipótesis `max g ≤ Σg/2` separa `1,2071` de
     `√2` por fila = `0,2284` bits, que sobre `≈ k` filas es **exactamente** la distancia entre
     `X = 0,7716` y `X = 1`. **Todo el margen de la reparación vive en esa hipótesis, sin
@@ -286,25 +298,29 @@ libre del cap y con precedente acá (Lemas 9/10). ⚠ Y el barrido de R2–R6 de
 **R2** (test decisivo sin correr, y es el esquema del Thm 2.2 en la coordenada `F`) y **R3**
 (abandonada por instrumento). `PLAN_unificado_2026-08-22.md` §3bis.
 
-## ⚑ Cómo trabajamos DOS agentes: por TURNOS, y el que entra GATEA al que salió
+## ⚑ Cómo trabajamos DOS agentes: por TURNOS, continuando y mejorando
 
-Desde el 05/09 este repo lo trabajan **dos agentes en paralelo** (Claude Code y Codex). La regla,
-decidida por Ariel, es **trabajo a pares en TURNOS**:
+Desde el 05/09 este repo lo trabajan **dos agentes** (Claude Code y Codex). La regla, decidida
+por Ariel, es **trabajo a pares en TURNOS**: **el que entra CONTINÚA y MEJORA lo que dejó el que
+salió.** No es una posta de auditoría: es la misma obra, seguida por otra mano.
 
 1. **Un turno, un agente.** No se escribe el mismo frente a la vez. El que trabaja deja su
    resultado en una nota fechada (`documentos/<tema>_AAAA-MM-DD.md`) y lo commitea.
-2. **Lo primero del turno siguiente es GATEAR lo que dejó el otro.** No se construye encima de
-   lo no gateado. Los dos gates del 05/09 salieron `0 bloqueantes` pero `9 graves` entre ambos, y
-   uno de esos graves **retractó una sección entera** de la jornada anterior. Sin ese paso, el
-   error se propaga a los documentos que se leen primero.
-3. **El gate va con instrumento propio.** No se importa el script del autor: se reescribe el
-   predicado desde la fuente (`compat_slice` de `gate_lema_agregado_g2.py`) y se compara. Los dos
-   gates del 05/09 lo hicieron y por eso valen.
-4. **Etiqueta de procedencia en cada nota**: quién la escribió, si está gateada y por quién. Una
-   nota sin gate se declara **sin gate** en su cabecera, como corresponde.
-5. **El commit dice qué se hizo.** Un mensaje como «Primera pasada» no sirve como registro: el
+2. **Se arranca leyendo lo del otro y se sigue desde ahí.** Se toma lo que quedó probado, se
+   ataca el abierto que dejó nombrado y se mejora la cota, el enunciado o el instrumento. No se
+   vuelve a empezar por otro lado ni se re-deriva lo ya hecho: eso ya costó una jornada entera de
+   redescubrimiento (23/08).
+3. **Si algo del turno anterior no cierra, se corrige y se sigue** — se retracta con su nota, sin
+   detener el frente. Las dos retractaciones del 04–05/09 salieron así y el trabajo siguió.
+4. **El gate adversarial multi-agente se mantiene**, pero como está en las reglas de este repo:
+   **antes de subir una etiqueta o de sacar algo del repo**, no como peaje de cada turno. Cuando
+   se gatea, va con **instrumento propio** (reescribir el predicado desde la fuente, no importar
+   el script del autor).
+5. **Etiqueta de procedencia en cada nota**: quién la escribió, si está gateada y por quién. Una
+   nota sin gate se declara **sin gate** en su cabecera.
+6. **El commit dice qué se hizo.** Un mensaje como «Primera pasada» no sirve como registro: el
    mensaje es parte del histórico técnico del repo.
-6. **Los documentos de lectura primaria** (`CLAUDE.md`, `MAPA.md`, el plan) los actualiza **el
+7. **Los documentos de lectura primaria** (`CLAUDE.md`, `MAPA.md`, el plan) los actualiza **el
    que cierra el turno**, con las retractaciones incluidas, y cierra con un `grep` de la
    afirmación vieja.
 
@@ -312,7 +328,6 @@ decidida por Ariel, es **trabajo a pares en TURNOS**:
 objeto del enunciado.** Las dos veces el dato correcto ya estaba en el script; lo que se imprimió
 era otra cosa (una razón donde el enunciado pedía un exponente; el máximo sobre estados del nivel
 donde el teorema pedía el máximo sobre `J₀` condicionado).
-
 
 ## Reglas de trabajo
 

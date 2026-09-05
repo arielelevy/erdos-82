@@ -29,13 +29,16 @@ sola fuente, sin copias.
 
 ## ⚑ Dos agentes, por turnos (desde el 05/09)
 
-Este repo lo trabajan **Claude Code y Codex, en turnos**. La regla completa está en `CLAUDE.md`
-(sección «Cómo trabajamos DOS agentes»). Lo esencial:
+Este repo lo trabajan **Claude Code y Codex, en turnos**: **el que entra CONTINÚA y MEJORA lo que
+dejó el que salió.** La regla completa está en `CLAUDE.md` (sección «Cómo trabajamos DOS
+agentes»). Lo esencial:
 
 - **Un turno, un agente**: no se escribe el mismo frente a la vez.
-- **Lo primero del turno es GATEAR lo que dejó el otro**, con **instrumento propio** (reescribir
-  el predicado desde la fuente, no importar el script del autor). No se construye sobre lo no
-  gateado.
+- **Se arranca leyendo lo del otro y se sigue desde ahí**: se toma lo probado, se ataca el
+  abierto que quedó nombrado, se mejora la cota o el instrumento. No se re-deriva lo ya hecho.
+- Si algo del turno anterior no cierra, **se corrige y se sigue**, con su retractación escrita.
+- El **gate adversarial** se mantiene como regla del repo (antes de subir una etiqueta o de sacar
+  algo afuera), con **instrumento propio**; no es un peaje de cada turno.
 - Cada nota declara **quién la escribió y si está gateada**. Sin gate se dice «sin gate».
 - El **mensaje de commit** describe qué se hizo: es parte del registro técnico.
 - Los documentos de lectura primaria los actualiza **el que cierra el turno**, retractaciones

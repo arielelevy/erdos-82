@@ -50,3 +50,8 @@ F chico: Abierta. Ninguna ruta heredada de Ramsey puede resolver #82 (hom ≤ 2l
 - Al terminar: entrada final `## [ID] ... — CIERRE` en la pizarra con 5–10 líneas:
   qué quedó (con etiqueta), qué murió, y el próximo paso concreto que recomendás.
   Presupuesto: trabajá a fondo pero cerrá en ~2–3 horas de reloj como máximo.
+
+## Regla agregada el 2026-10-07 (después del taskkill de O2)
+- **Nunca matar procesos por nombre de imagen** (`taskkill /IM julia.exe`, `Stop-Process -Name`):
+  la máquina es compartida y mata las corridas de los otros frentes. Sólo por PID propio, guardado
+  al lanzar.

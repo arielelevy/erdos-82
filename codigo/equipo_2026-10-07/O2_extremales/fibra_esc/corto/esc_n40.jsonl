@@ -1,0 +1,7 @@
+{"n":40,"base_F":11,"rho0":-0.893,"VarD":46.9}
+{"n":40,"signo":1,"libre20P":[6.946,19],"seg":0.2,"tF":0.2}
+{"n":40,"signo":1,"delta":0,"cap":11,"P":4000,"libreP":[2.1,14,74],"restringido":[0.765,49,24],"seg":2.1}
+{"n":40,"signo":1,"delta":2,"cap":13,"P":4000,"libreP":[2.1,14,74],"restringido":[1.983,72,2],"seg":2.4}
+{"n":40,"signo":-1,"libre20P":[-8.867,18],"seg":0.2,"tF":0.7}
+{"n":40,"signo":-1,"delta":0,"cap":11,"P":4000,"libreP":[-3.084,12,58],"restringido":[-2.344,41,16],"seg":2.9}
+{"n":40,"signo":-1,"delta":2,"cap":13,"P":4000,"libreP":[-3.084,12,58],"restringido":[-3.31,64,2],"seg":4.4}

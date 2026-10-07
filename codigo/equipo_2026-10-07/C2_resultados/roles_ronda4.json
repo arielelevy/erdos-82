@@ -1,0 +1,11 @@
+{
+  "actor": "Codex C2", "fecha": "2026-10-07", "modo": "secuencial",
+  "limitaciones": ["Timestamps por rol no registrados.", "Baseline no aprobado: no PASS de aceptación ni gate independiente."],
+  "roles": [
+    {"rol": "Explorer", "entradas": ["PIZARRA COORD 22:00", "C3_estadistico_anclado_minimo.md"], "salidas": ["Selector firmado identificado"]},
+    {"rol": "Analyser", "entradas": ["Bola B_h", "Identidad q por R"], "salidas": ["K-n por ancla; g_min/g_max"]},
+    {"rol": "Designer", "entradas": ["Criterio previo: todos los grafos n<=6 y todos los radios"], "salidas": ["C2_k2_signo.py: pares literales y envolventes racionales"]},
+    {"rol": "Executor", "argv": ["C:/Users/ArielLevy/AppData/Local/Python/pythoncore-3.14-64/python.exe", "codigo/equipo_2026-10-07/C2_k2_signo.py"], "codigo": 0, "salidas": ["C2_k2_signo.log", "k2_signo.json"], "mediciones": {"grafos": 33867, "controles_ancla_radio": 1408366, "discrepancias": 0}},
+    {"rol": "Detective", "entradas": ["JSON y log reales", "Revisión del código"], "salidas": ["C2_k2_signo.md", "C2_code_review.md", "PIZARRA"], "veredicto": "Coherente en corpus; margen bajo F chico abierto; sin poder asintótico."}
+  ]
+}

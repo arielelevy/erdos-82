@@ -22,3 +22,9 @@ Hallazgos de enunciado comunicados: f externo del kernel no coincide necesariame
 ## Asortatividad: filtro de tres copias y complemento
 
 Alcance: `C1_asortatividad_dilucion.py`. Revisión de composición de perfiles: permite bloques vacíos y exige mismo grado en los bloques seleccionados; el complemento transporta cada tamaño alcanzable, no sólo el máximo. F(X) se calcula combinando máximos de los dos perfiles por grado. Controles literales sobre X y complemento de bases n≤2. Fraction para W, norma y todas las desigualdades; sin RNG en controles exhaustivos, seed fija en muestras adicionales. La demostración no usa los números finitos para inferir F chico asintótico. Sin errores de implementación identificados; el gate independiente matemático sigue pendiente.
+
+Verificación terminada de dilución: 33.867 bases exhaustivas n≤6 y 16 bases aleatorias n=8,12; salida 0, criterios fijados satisfechos. Se certifica F por composición exacta, con contraste literal de X para n_base≤2.
+
+## DESVÍO aditivo
+
+Alcance: C1_desvio_aditivo.py. Probabilidades exactas por comparación de enteros; seed fija, Fraction en observables y controles de masa/momentos. Norma nula tratada explícitamente, sin dividir por cero. Revisión de complemento/reversión y cambio de signos; la varianza externa no se presenta como varianza probada para grados realizados. Los 512 grafos no reciben ninguna etiqueta de F. Salida0 y controles exactos n4, 64 realizaciones. Hallazgo corregido: kernel literal del tablero podía exceder1; se identifica por separado el kernel válido usado. Sin hallazgos pendientes de implementación; relación con F y gate independiente pendientes.

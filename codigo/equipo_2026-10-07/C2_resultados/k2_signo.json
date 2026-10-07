@@ -1,0 +1,21 @@
+{
+  "graphs": 33867,
+  "anchor_band_checks": 1408366,
+  "violations": 0,
+  "examples": [
+    {
+      "name": "K4 union K2",
+      "q_gap_min": "10/3",
+      "q_gap_max": "10/3",
+      "degree_base": "-5/3",
+      "anchor_band_checks": 42
+    },
+    {
+      "name": "K4 menos una arista, con hojas en sus extremos",
+      "q_gap_min": "-2/3",
+      "q_gap_max": "4/3",
+      "degree_base": "-5/3",
+      "anchor_band_checks": 42
+    }
+  ]
+}

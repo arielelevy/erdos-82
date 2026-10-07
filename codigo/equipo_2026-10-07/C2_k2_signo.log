@@ -1,0 +1,7 @@
+{"n": 1, "graphs": 1, "checks": 2}
+{"n": 2, "graphs": 3, "checks": 14}
+{"n": 3, "graphs": 11, "checks": 110}
+{"n": 4, "graphs": 75, "checks": 1390}
+{"n": 5, "graphs": 1099, "checks": 32110}
+{"n": 6, "graphs": 33867, "checks": 1408366}
+{"graphs": 33867, "anchor_band_checks": 1408366, "violations": 0, "examples": [{"name": "K4 union K2", "q_gap_min": "10/3", "q_gap_max": "10/3", "degree_base": "-5/3", "anchor_band_checks": 42}, {"name": "K4 menos una arista, con hojas en sus extremos", "q_gap_min": "-2/3", "q_gap_max": "4/3", "degree_base": "-5/3", "anchor_band_checks": 42}]}

@@ -34,3 +34,7 @@ Pendientes:
 - C2_certificados.py mantiene cabecera autor C2, pero PIZARRA y nota atribuyen su creación a C1 durante el error de asignación; no se modificó código ajeno para esconder la procedencia.
 
 No se detectaron fallas restantes de código dentro del dominio ensayado. No hay revisión de dependencias externas: estos scripts sólo usan stdlib. La matemática polinómica completa C3(h) y el puente (ii) quedan abiertos.
+
+## Ronda 4: K2 por ancla y signo
+
+Revisión estática de C2_k2_signo.py: excluye x y sus vecinos antes de enumerar pares; cuenta cada arista una vez y multiplica por 2 para suma de grados. La bola usa todas las filas del host actual. Complemento limpia diagonal con XOR del bit propio. q y envolventes usan Fraction, sin tolerancia flotante; cubre también s=0, sin dividir por s. No se usa alpha de independencia como parámetro firmado del selector. Imports son helpers propios, no gate independiente. Sin hallazgos de código pendientes en el dominio n<=6. Ejecución sin -O, salida0, 1.408.366 controles. No baseline ni PASS de aceptación. No prueba de disponibilidad de margen ni cota global n*poly.

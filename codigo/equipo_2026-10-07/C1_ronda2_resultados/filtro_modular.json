@@ -1,0 +1,46 @@
+{
+  "graphs": 33867,
+  "operation_checks": 135468,
+  "quotient_F_checks": 27828,
+  "component_failure": {
+    "component_centered_G": "0",
+    "component_centered_complement": "13/6",
+    "modular_G": "0",
+    "modular_complement": "0"
+  },
+  "positive_examples": [
+    {
+      "rows": [
+        20,
+        12,
+        3,
+        2,
+        1
+      ],
+      "phi": "7/30",
+      "F": 4
+    },
+    {
+      "rows": [
+        24,
+        12,
+        2,
+        3,
+        1
+      ],
+      "phi": "7/30",
+      "F": 4
+    },
+    {
+      "rows": [
+        12,
+        20,
+        3,
+        1,
+        2
+      ],
+      "phi": "7/30",
+      "F": 4
+    }
+  ]
+}

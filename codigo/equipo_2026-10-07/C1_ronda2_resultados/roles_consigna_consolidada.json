@@ -1,0 +1,18 @@
+{
+  "sesion": "Codex C1; cinco roles secuenciales, sin subagentes",
+  "consigna": "documentos/equipo_2026-10-07/CONSIGNA_C1.md",
+  "explorer": "Objeto DESVIO de grados internos, cuatro operaciones; centrado por componente falla bajo complemento.",
+  "analyser": "Quotients prime retiran capas union/join; F(Q)<=F(G), pero faltan tamaño del core y puente al residuo local.",
+  "designer": "Filtros exactos sobre 33867 grafos; modelo aditivo valido y GNP con draws apareados, umbral Phi>=1/2, n8/10/12, 32 seeds.",
+  "executor": {
+    "filtro_modular_salida": 0,
+    "operaciones_verificadas": 135468,
+    "controles_F_quotient": 27828,
+    "modelo_salida": 0,
+    "graf_os_modelo": 192,
+    "evidencia": ["filtro_modular.json", "modular_aditivo.json"]
+  },
+  "detective": "Filtro exacto satisfecho; tabla finita sin separacion consistente. Sin poder para DESVIO superlogaritmico, sin g_t(n) ni selector certificado.",
+  "review": "documentos/equipo_2026-10-07/C1_code_review.md",
+  "aceptacion": "Sin baseline aprobada, sin PASS de compuerta. Casos nuevos no incorporados como casos aprobados de la config."
+}

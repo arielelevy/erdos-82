@@ -614,6 +614,55 @@ Un estadístico útil para (ii) tiene que ser **invariante, o controlado, bajo l
   ⟹ **Pedido para C3**: el estadístico anclado mínimo tiene que estar centrado por vecindad o
   por componente. Si no, cae por `H₂`.
 
+## 5sexies. Ronda 5 (COORD, filtro de 4 operaciones): GATE del selector Σ de C3
+
+Objeto: `C3_estadistico_anclado_minimo.md` (`f, q = Af, λ = Q/V`, `r = q − (V/m)1 − λf`,
+`Σ = (|λ|/s − range(r)/s²)/max(1, |λ|/s)`). Instrumento **propio**
+`codigo/equipo_2026-10-07/O1_gate_selector.py`, con aritmética racional **exacta** y sin
+importar nada de C3. Corpus: X, Y, los 10 extremales de la escalera de O2 (`G_esc_s1_n17..26`,
+F = 5–6 certificado por O2) y 10 `G(n,p)` chicos (n = 7–12). A cada uno se le aplican las cuatro
+operaciones.
+
+**Identidades y transporte de C3: 0 fallas.** Las identidades verificadas son (I1)
+`q_u = (z̄d_u + m d̄ − M_u)/2`, (I2) `media(q) = V/m`, (I3) `r ⊥ 1, f`,
+(I4) `r = −(S − (c/V)f)/2` y (I5) `Q = (z̄V − c)/2`, en los 110 grafos (22 bases × 5
+operaciones). Las afirmaciones de transporte también: tres copias dejan `λ`, `range(r)` y `Σ`
+idénticos, y el complemento da `λ_c = −1−λ`, `r_c = r`, en las 22 bases. X e Y reproducen la
+tabla de C3 exactamente (`λ = 5/3`, `0`, `5/6` y `1/6`, `2`, `−5/12`). **La nota de C3 pasa el
+gate en lo que afirma.**
+
+**Las operaciones (3) y (4) — lo que la nota no decía:**
+
+```
+predicción (3), escrita antes: λ(G⊔Ḡ) = (n²δ² − V − nδ²)/(2(V+nδ²)), δ = d̄ − (n−1)/2
+   → EXACTA en 22/22 (aritmética racional). Si d̄ = (n−1)/2, λ = −½ sea cual sea λ(G).
+Σ(G) > 0 en 4/22 bases;                    de ésas, Σ(G⊔Ḡ) ≤ 0 en 4/4
+max(Σ(G), Σ(Ḡ)) > 0 en 7/22;               de ésas, Σ(G⊔Ḡ) ≤ 0 en 5/7
+X (el testigo bueno de C3): Σ = +5/6, Σ(co X) = +1, Σ(X⊔X̄) = −0,409
+extremales de O2 (n = 17..26, F = 5–6): Σ(G), Σ(Ḡ) y Σ(G⊔Ḡ) son NEGATIVOS en los 10 (−0,01 .. −0,17)
+(4) G⊔(G∨G): Σ > 0 en 22/22, incluidas las 18 bases con Σ(G) ≤ 0 (rango 0,08–0,35)
+   ⚠ mi predicción cuantitativa (≈ 5/6 − O(s/n)) FALLÓ: a n chico s/n no es chico y range(r)
+     es mayor que lo estimado. Se cumplió sólo el signo.
+```
+
+**Lectura.**
+1. **(3) mata el margen.** La dilución lleva `λ` a `−½` exactamente cuando `G` está
+   balanceado, y entonces `|λ|/s → 1/(2s)` mientras `range(r_H)` hereda `|λ+½|·s`. Todo margen
+   de `G` desaparece. Con la regla de la ronda 4: un enunciado «`F ≤ L log m ⟹ Σ ≥ σ`»
+   (o `max(Σ_G, Σ_Ḡ) ≥ σ`) **implica #82**. **El selector tiene que aplicarse por
+   componente/core**, como el propio C3 anticipó para el injerto.
+2. **(4) fabrica margen trivial.** `G⊔(G∨G)` tiene dos bloques de grado (`≈ d` y `≈ d+n`), y
+   el selector afín los separa: «halvea» el spread `n+s` partiendo por bloques, sin decir nada
+   de `G`. Un `Σ > 0` no certifica progreso en la parte difícil: después del paso se vuelve a
+   `G` o a `G∨G`.
+3. **Dato medido sobre F chico real:** en los 10 extremales de O2 el selector afín **no tiene
+   margen en ninguna orientación** (Σ < 0 en `G`, `Ḡ` y `G⊔Ḡ`). Es un `m` chico: el régimen de
+   ruido de C3 (`E/m ≤ σ/16`) no aplica y no se lee como refutación. Pero en los únicos
+   F-chicos que tenemos, el selector afín global no muerde.
+⟹ **Veredicto del gate:** 0 bloqueantes sobre lo escrito por C3. **Grave (de alcance):** Σ no
+pasa el filtro (3), y bajo (4) da positivos triviales. Hay que reformular Σ **por componente
+y por bloque de grado**, y medirlo sobre los extremales de O2 después de esa reformulación.
+
 ## 6. Fuentes
 
 - erdosproblems #82: https://www.erdosproblems.com/82 · foro: https://www.erdosproblems.com/forum/thread/82

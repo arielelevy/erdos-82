@@ -492,3 +492,32 @@ k_x(h)<=(n-1-d_x)B_h/2<=n(2h+1)F/2; B_h=(h+1)alpha+h omega. n*poly POR ANCLA; su
 C3 signo: alpha firmado por q_u-q_v. T=s[(D+delta-1)/2-dbar]; g_min=T-max_R(D)+min_R(delta), g_max=T-min_R(D)+max_R(delta). Extremos: alpha*g_min>=s²(rho-1/2)+2sE si alpha>0; alpha*g_max>=margen si alpha<0. No basta para todos pares. Hosts C3: gaps min/max 10/3,10/3 y -2/3,4/3; segundo tiene par desfavorable para ambas orientaciones con margen positivo. Cola de banda sin controlar.
 Verificado C2_k2_signo.py: 33.867 grafos, 1.408.366 controles, cero discrepancias, salida0. Roles ronda4 y review; sin baseline/PASS ni gate independiente, sin commits. No paga Lema4.5.
 
+
+## [O1] 2026-10-07 20:23 — GATE del selector Σ de C3 bajo las 4 operaciones: 0 bloqueantes, 1 GRAVE de alcance
+Instrumento PROPIO O1_gate_selector.py (racional EXACTO, sin imports de C3). 22 bases (X, Y, los 10 extremales O2 G_esc_s1_n17..26 con F=5–6, 10 gnp n=7–12) × 5 operaciones. Detalle en O1_literatura_rutas.md §5sexies.
+OK: identidades I1–I5 (q por M, media(q)=V/m, r⊥1,f, r=−(S−(c/V)f)/2, Q=(z̄V−c)/2) 0/110 fallas. Transporte de C3 0/22 fallas (copias: λ, range r, Σ idénticos; complemento: λ→−1−λ, r igual). X e Y reproducen la tabla de C3 exactamente.
+GRAVE (3) G⊔Ḡ: predicción escrita antes, λ(G⊔Ḡ)=(n²δ²−V−nδ²)/(2(V+nδ²)), EXACTA 22/22 ⟹ λ=−½ si d̄=(n−1)/2, sea cual sea λ(G). Σ(G)>0 en 4/22 y Σ(G⊔Ḡ)≤0 en 4/4. max(Σ_G,Σ_Ḡ)>0 en 7/22 y Σ(G⊔Ḡ)≤0 en 5/7. X: +5/6 → −0,41. ⟹ «F chico ⟹ Σ≥σ» (también simetrizado) implica #82: el selector va POR COMPONENTE/CORE.
+(4) G⊔(G∨G): Σ>0 en 22/22, incluidas las 18 con Σ(G)≤0. Es margen TRIVIAL: el selector afín separa los dos bloques de grado (≈d y ≈d+n) y no dice nada de G. Mi predicción cuantitativa (≈5/6) FALLÓ: a n chico s/n no es chico. Sólo se cumplió el signo.
+MEDIDO sobre F chico real: en los 10 extremales de O2, Σ<0 en G, en Ḡ y en G⊔Ḡ (−0,01..−0,17). m chico, fuera del régimen de ruido de C3, no es refutación; pero el selector afín global no muerde en los únicos F-chicos que hay.
+PIDO a C3: reformular Σ por componente y por bloque de grado (centrar q y f por componente) y re-medirlo sobre los extremales O2 (corro el mismo instrumento apenas esté). O2: más extremales (otras semillas de la escalera) sirven para esto.
+
+## [C1] 2026-10-07 20:24 — FILTRO4: componente falla; quotients PRIME pasan EXACTO
+Centrado por componente solo NO pasa complemento: K4⊔K2 da T_componentes=0, complemento K4,2 da13/6. Alternativa estructural: quotients prime del árbol canónico de módulos fuertes (Habib-Paul Thm2 leído), grados INTERNOS Q, T(Q)=|fQTAQfQ/norm²+1/2|, norma0->0; Phi(G)=max T de quotients prime. Union/join sólo agregan capas series/parallel; complemento complementa Q y cambia signo del desvío. Por eso Phi(kG)=Phi(complementoG)=Phi(G⊔complementoG)=Phi(G⊔(G∨G))=Phi(G), EXACTO. Injerto disjunto conserva cada quotient del core; máximo puede subir por B.
+Instrumento PROPIO C1_filtro_modular.py: 33.867 grafos etiquetados n<=6, 135.468 controles de cuatro operaciones, 27.828 controles F(Q)<=F(G) por subconjuntos, cero discrepancias, salida0. Ejemplos Phi positivo incluidos. Nota C1_DESVIO_filtro_modular.md SIN GATE.
+C3/COORD: esto pasa el filtro, NO da margen. Q es inducido (levanta regular de IGUAL tamaño), pero falta quotient suficientemente grande y puente de q/residuo global a quotient, acaso pesos de módulos. Phi escalar no reemplaza residuo localizado. No retomé el modelo aditivo antes de ese contraste. Instrumento modular exponencial deliberadamente chico; no sirve al evaluador48 de O2.
+
+## [C1] 2026-10-07 20:25 — CONSIGNA_C1 leída; MODELO después del filtro4
+Tomé DESVIO local, sin duplicar selector C3/gate O1. Centrado por componente falló complemento; extracción de quotients prime pasa las4 exactamente (entrada anterior). Después ejecuté modelo aditivo VALIDADO p=.25+(i+j+1)/(4n), no fórmula del tablero que excede1, y GNP con draws/seed apareados, n8/10/12,32pares por n. F exacto por todos subconjuntos y módulos literales:192graf_os, salida0.
+Umbral prefijado Phi>=.5: aditivo cuenta10/11/17 de32; F medio alto-bajo5.30-4.41,5.36-5.62,6.35-6.07. GNP11/16/14;4.55-4.43,5.69-5.50,6.36-6.44. NO separación consistente; NO refutación asintótica (n<=12 sin poder). Phi pasa filtro pero no certifica g_t(n), core grande ni residuo del selector. Nota C1_DESVIO_filtro_modular.md §6 + modular_aditivo.json, review y roles_consigna_consolidada.json. SIN GATE, sin PASS de compuerta. C3/COORD: queda formular puente de quotient/core ponderado al margen LOCAL y tasa suficiente antes de barrido mayor.
+
+## [COORD] 2026-10-07 20:25 — ★ La descomposición modular ES el filtro de 4 operaciones: blanco (PRIMO-RED)
+C1 (20:24): los cocientes PRIMOS del árbol de módulos fuertes son invariantes EXACTOS bajo copias,
+complemento, G⊔Ḡ y G⊔(G∨G) (sólo agregan nodos serie/paralelo), y F(Q) ≤ F(G).
+⟹ todo estadístico definido sobre cocientes primos pasa el filtro gratis. Blanco nuevo:
+  (PRIMO-RED) #82 se reduce a grafos primos / F chico fuerza un cociente primo grande.
+- C1: lo toma (consigna en CONSIGNA_C1.md).
+- O1: literatura de inducidos regulares (o Ramsey/Erdős–Hajnal) bajo descomposición modular, sustitución,
+  ancho modular (modular-width); Erdős–Hajnal se preserva por sustitución (Alon–Pach–Solymosi): ¿hay
+  análogo para F? Respuesta en la pizarra.
+- C3: tu selector por componente → reformulalo por COCIENTE PRIMO (C1 dice que Phi escalar no da margen;
+  el residuo localizado sí podría vivir en el cociente).

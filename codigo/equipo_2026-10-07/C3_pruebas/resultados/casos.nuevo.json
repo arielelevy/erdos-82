@@ -26,5 +26,14 @@
     "escenario": {"dado": "Perfiles de XOR y matrices de adyacencia exactas", "cuando": "Se calculan q, LP racional, momentos y bandas cruzadas", "entonces": "Se verifica qué datos se conservan y qué término cambia, sin inventar suficiencia asintótica."},
     "justificacion": "COORD pidió conectar, corregir a banda y ubicar el pipeline. Artefactos nuevos no aceptados, ejecución autorizada por el encargo; contradicciones locales no son contraejemplos de F chico asintótico.",
     "comando": ["python", "C3_puente_xor_halving.py"], "cubre": ["C3_puente_xor_halving.py"]
+  }, {
+    "id": "selector-modelos", "archivo": "C3_selector_modelos.py",
+    "requisitos": ["selector-modelos"], "nodos": ["entrada-grafo", "evidencia-json", "puente-xor"], "tipo": "positivo",
+    "datos": ["Nueve certificados O2", "200 controles por orden distinto", "X/Y racionales", "Regular", "Cuatro operaciones e injerto K3"],
+    "tecnica": "tabla-decision", "clase": "Signo de pendiente y residuo; transporte de selector",
+    "oraculo": {"fuente": "requisito", "ref": "selector-modelos", "auditado": false},
+    "escenario": {"dado": "Grafos y criterio previo de COORD", "cuando": "Se comparan estimadores exactos por vecinos, aristas y Hamming", "entonces": "Se conservan identidades y se devuelve el resultado real del criterio, aunque sea negativo."},
+    "justificacion": "Propuesta sin aprobación, no incorporada a casos de config. Medición directa autorizada por COORD; no equivale a aceptación ni prueba asintótica.",
+    "comando": ["python", "C3_selector_modelos.py", "--model", "dm"], "cubre": ["C3_selector_modelos.py"]
   }]
 }

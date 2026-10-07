@@ -162,6 +162,14 @@ def main():
     parser.add_argument("--model", choices=["dm", "aditivo01"], required=True)
     args = parser.parse_args()
     graphs = corpus(Path("O2_extremales"))
+    witnesses = {}
+    for name, rows in {"X": [14,13,11,7,32,16],
+                       "Y": [28,44,11,7,1,2], "regular": [6,5,3]}.items():
+        value = selector(rows)
+        independent_check(rows, value)
+        witnesses[name] = {"selector": value, "operaciones": transformations(rows)}
+    assert witnesses["X"]["selector"]["Sigma"] == F(5,6)
+    assert witnesses["Y"]["selector"]["Sigma"] == F(-5,12)
     orders = sorted({v["selector"]["n"] for v in graphs})
     controls = {}
     for n in orders:
@@ -179,6 +187,7 @@ def main():
     all_add = [v for item in controls.values() for v in item["muestras"]["aditivo"]]
     all_gnp = [v for item in controls.values() for v in item["muestras"]["gnp"]]
     result = {"modelo": args.model, "minimizadores": graphs, "controles": controls,
+              "testigos": witnesses,
               "criterio_previo": "9/9 Sigma>0; aditivo>=90%; gnp no positivo mayoritario",
               "resumen_aditivo": summary(all_add), "resumen_gnp": summary(all_gnp),
               "minimizadores_positivos": sum(x["selector"]["Sigma"] > 0 for x in graphs),

@@ -35,6 +35,10 @@ Pendientes:
 
 No se detectaron fallas restantes de código dentro del dominio ensayado. No hay revisión de dependencias externas: estos scripts sólo usan stdlib. La matemática polinómica completa C3(h) y el puente (ii) quedan abiertos.
 
+## Ronda 5: filtro de extremos
+
+C2_filtro_extremos.py revisado: complemento limpia diagonal; unión desplaza bits sin colisiones; join agrega sólo aristas entre copias. Profiles calcula q directamente con Fraction. Límites A_pos/A_neg distinguen las dos restricciones x>=0,x<=1 y las dos orientaciones; s=0 se separa. EXT maximiza sólo el peor producto de pares de grados extremos, sin venderlo como todos los pares. Se valida q de las cuatro operaciones contra fórmulas, core reconstruido por máscara, f/q en join, bound universal g_min>=s_H²/9 y factibilidad de alpha=9/20. Fuente X/Y externa sólo provee filas, sin importar código C3. Review sin hallazgos pendientes de código; F de transformados no medido y no inferido de estos resultados. Ruido E=0 está explícito.
+
 ## Ronda 4: K2 por ancla y signo
 
 Revisión estática de C2_k2_signo.py: excluye x y sus vecinos antes de enumerar pares; cuenta cada arista una vez y multiplica por 2 para suma de grados. La bola usa todas las filas del host actual. Complemento limpia diagonal con XOR del bit propio. q y envolventes usan Fraction, sin tolerancia flotante; cubre también s=0, sin dividir por s. No se usa alpha de independencia como parámetro firmado del selector. Imports son helpers propios, no gate independiente. Sin hallazgos de código pendientes en el dominio n<=6. Ejecución sin -O, salida0, 1.408.366 controles. No baseline ni PASS de aceptación. No prueba de disponibilidad de margen ni cota global n*poly.

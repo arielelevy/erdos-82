@@ -1,0 +1,11 @@
+{
+  "actor": "Codex C2", "modo": "secuencial", "fecha": "2026-10-07",
+  "limitaciones": ["Tiempos por rol no registrados", "Sin baseline aprobada ni PASS", "No gate independiente ni medición Sigma"],
+  "roles": [
+    {"rol": "Explorer", "entradas": ["Adjunto 20:22", "PIZARRA filtro estándar y gate O1", "C3 definición mínima"], "salidas": ["Alcance: condición necesaria de extremos"]},
+    {"rol": "Analyser", "entradas": ["Cuatro operaciones", "Centrado global y por core"], "salidas": ["Fórmulas de transporte, factibilidad firmada, distinción ruido"]},
+    {"rol": "Designer", "criterio_previo": {"rho": "11/20", "E": 0, "corpus": "todos los grafos etiquetados n<=5, X/Y C3"}, "salidas": ["C2_filtro_extremos.py"]},
+    {"rol": "Executor", "argv": ["C:/Users/ArielLevy/AppData/Local/Python/pythoncore-3.14-64/python.exe", "codigo/equipo_2026-10-07/C2_filtro_extremos.py"], "codigo": 0, "grafos_base": 1099, "discrepancias": 0, "salidas": ["C2_filtro_extremos.log", "filtro_extremos.json"]},
+    {"rol": "Detective", "entradas": ["Salidas racionales", "Prueba universal operación4", "Review"], "salidas": ["C2_filtro_extremos.md", "PIZARRA"], "veredicto": "No invariancia en 2/3; 4 pasa EXT fraccional universalmente. No entierro del selector completo ni conclusión F chico."}
+  ]
+}

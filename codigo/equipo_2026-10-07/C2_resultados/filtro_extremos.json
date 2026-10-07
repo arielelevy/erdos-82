@@ -1,0 +1,691 @@
+{
+  "rho": "11/20",
+  "E": 0,
+  "graphs": 1099,
+  "violations": 0,
+  "transitions": {
+    "copies": {
+      "spread0->spread0": 27,
+      "holds->holds": 790,
+      "fails->fails": 282
+    },
+    "complement": {
+      "spread0->spread0": 27,
+      "holds->holds": 508,
+      "fails->holds": 282,
+      "holds->fails": 282
+    },
+    "G_union_barG": {
+      "spread0->spread0": 13,
+      "spread0->holds": 14,
+      "holds->fails": 216,
+      "holds->holds": 574,
+      "fails->holds": 102,
+      "fails->fails": 180
+    },
+    "G_union_join": {
+      "spread0->holds": 27,
+      "holds->holds": 790,
+      "fails->holds": 282
+    }
+  },
+  "witnesses": {
+    "copies:spread0->spread0": {
+      "rows": [
+        0
+      ],
+      "result": {
+        "base": {
+          "state": "spread0",
+          "margin": "0"
+        },
+        "copies": {
+          "state": "spread0",
+          "margin": "0"
+        },
+        "complement": {
+          "state": "spread0",
+          "margin": "0"
+        },
+        "G_union_barG": {
+          "state": "spread0",
+          "margin": "0"
+        },
+        "G_union_join": {
+          "state": "holds",
+          "margin": "7/40",
+          "gmin": "1/3",
+          "gmax": "1/3"
+        }
+      }
+    },
+    "complement:spread0->spread0": {
+      "rows": [
+        0
+      ],
+      "result": {
+        "base": {
+          "state": "spread0",
+          "margin": "0"
+        },
+        "copies": {
+          "state": "spread0",
+          "margin": "0"
+        },
+        "complement": {
+          "state": "spread0",
+          "margin": "0"
+        },
+        "G_union_barG": {
+          "state": "spread0",
+          "margin": "0"
+        },
+        "G_union_join": {
+          "state": "holds",
+          "margin": "7/40",
+          "gmin": "1/3",
+          "gmax": "1/3"
+        }
+      }
+    },
+    "G_union_barG:spread0->spread0": {
+      "rows": [
+        0
+      ],
+      "result": {
+        "base": {
+          "state": "spread0",
+          "margin": "0"
+        },
+        "copies": {
+          "state": "spread0",
+          "margin": "0"
+        },
+        "complement": {
+          "state": "spread0",
+          "margin": "0"
+        },
+        "G_union_barG": {
+          "state": "spread0",
+          "margin": "0"
+        },
+        "G_union_join": {
+          "state": "holds",
+          "margin": "7/40",
+          "gmin": "1/3",
+          "gmax": "1/3"
+        }
+      }
+    },
+    "G_union_join:spread0->holds": {
+      "rows": [
+        0
+      ],
+      "result": {
+        "base": {
+          "state": "spread0",
+          "margin": "0"
+        },
+        "copies": {
+          "state": "spread0",
+          "margin": "0"
+        },
+        "complement": {
+          "state": "spread0",
+          "margin": "0"
+        },
+        "G_union_barG": {
+          "state": "spread0",
+          "margin": "0"
+        },
+        "G_union_join": {
+          "state": "holds",
+          "margin": "7/40",
+          "gmin": "1/3",
+          "gmax": "1/3"
+        }
+      }
+    },
+    "G_union_barG:spread0->holds": {
+      "rows": [
+        0,
+        0
+      ],
+      "result": {
+        "base": {
+          "state": "spread0",
+          "margin": "0"
+        },
+        "copies": {
+          "state": "spread0",
+          "margin": "0"
+        },
+        "complement": {
+          "state": "spread0",
+          "margin": "0"
+        },
+        "G_union_barG": {
+          "state": "holds",
+          "margin": "2/5",
+          "gmin": "1/2",
+          "gmax": "1/2"
+        },
+        "G_union_join": {
+          "state": "holds",
+          "margin": "7/10",
+          "gmin": "4/3",
+          "gmax": "4/3"
+        }
+      }
+    },
+    "copies:holds->holds": {
+      "rows": [
+        2,
+        1,
+        0
+      ],
+      "result": {
+        "base": {
+          "state": "holds",
+          "margin": "7/40",
+          "gmin": "1/3",
+          "gmax": "1/3"
+        },
+        "copies": {
+          "state": "holds",
+          "margin": "7/40",
+          "gmin": "1/3",
+          "gmax": "1/3"
+        },
+        "complement": {
+          "state": "holds",
+          "margin": "17/20",
+          "gmin": "-4/3",
+          "gmax": "-4/3"
+        },
+        "G_union_barG": {
+          "state": "fails",
+          "margin": "-1/5",
+          "gmin": "0",
+          "gmax": "0"
+        },
+        "G_union_join": {
+          "state": "holds",
+          "margin": "17/8",
+          "gmin": "13/3",
+          "gmax": "13/3"
+        }
+      }
+    },
+    "complement:holds->holds": {
+      "rows": [
+        2,
+        1,
+        0
+      ],
+      "result": {
+        "base": {
+          "state": "holds",
+          "margin": "7/40",
+          "gmin": "1/3",
+          "gmax": "1/3"
+        },
+        "copies": {
+          "state": "holds",
+          "margin": "7/40",
+          "gmin": "1/3",
+          "gmax": "1/3"
+        },
+        "complement": {
+          "state": "holds",
+          "margin": "17/20",
+          "gmin": "-4/3",
+          "gmax": "-4/3"
+        },
+        "G_union_barG": {
+          "state": "fails",
+          "margin": "-1/5",
+          "gmin": "0",
+          "gmax": "0"
+        },
+        "G_union_join": {
+          "state": "holds",
+          "margin": "17/8",
+          "gmin": "13/3",
+          "gmax": "13/3"
+        }
+      }
+    },
+    "G_union_barG:holds->fails": {
+      "rows": [
+        2,
+        1,
+        0
+      ],
+      "result": {
+        "base": {
+          "state": "holds",
+          "margin": "7/40",
+          "gmin": "1/3",
+          "gmax": "1/3"
+        },
+        "copies": {
+          "state": "holds",
+          "margin": "7/40",
+          "gmin": "1/3",
+          "gmax": "1/3"
+        },
+        "complement": {
+          "state": "holds",
+          "margin": "17/20",
+          "gmin": "-4/3",
+          "gmax": "-4/3"
+        },
+        "G_union_barG": {
+          "state": "fails",
+          "margin": "-1/5",
+          "gmin": "0",
+          "gmax": "0"
+        },
+        "G_union_join": {
+          "state": "holds",
+          "margin": "17/8",
+          "gmin": "13/3",
+          "gmax": "13/3"
+        }
+      }
+    },
+    "G_union_join:holds->holds": {
+      "rows": [
+        2,
+        1,
+        0
+      ],
+      "result": {
+        "base": {
+          "state": "holds",
+          "margin": "7/40",
+          "gmin": "1/3",
+          "gmax": "1/3"
+        },
+        "copies": {
+          "state": "holds",
+          "margin": "7/40",
+          "gmin": "1/3",
+          "gmax": "1/3"
+        },
+        "complement": {
+          "state": "holds",
+          "margin": "17/20",
+          "gmin": "-4/3",
+          "gmax": "-4/3"
+        },
+        "G_union_barG": {
+          "state": "fails",
+          "margin": "-1/5",
+          "gmin": "0",
+          "gmax": "0"
+        },
+        "G_union_join": {
+          "state": "holds",
+          "margin": "17/8",
+          "gmin": "13/3",
+          "gmax": "13/3"
+        }
+      }
+    },
+    "G_union_barG:holds->holds": {
+      "rows": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "result": {
+        "base": {
+          "state": "holds",
+          "margin": "2/5",
+          "gmin": "1/2",
+          "gmax": "1/2"
+        },
+        "copies": {
+          "state": "holds",
+          "margin": "2/5",
+          "gmin": "1/2",
+          "gmax": "1/2"
+        },
+        "complement": {
+          "state": "holds",
+          "margin": "13/10",
+          "gmin": "-3/2",
+          "gmax": "-3/2"
+        },
+        "G_union_barG": {
+          "state": "holds",
+          "margin": "9/5",
+          "gmin": "5/2",
+          "gmax": "5/2"
+        },
+        "G_union_join": {
+          "state": "holds",
+          "margin": "73/19",
+          "gmin": "43/6",
+          "gmax": "43/6"
+        }
+      }
+    },
+    "copies:fails->fails": {
+      "rows": [
+        6,
+        1,
+        1,
+        0
+      ],
+      "result": {
+        "base": {
+          "state": "fails",
+          "margin": "-1/5",
+          "gmin": "0",
+          "gmax": "0"
+        },
+        "copies": {
+          "state": "fails",
+          "margin": "-1/5",
+          "gmin": "0",
+          "gmax": "0"
+        },
+        "complement": {
+          "state": "holds",
+          "margin": "8/5",
+          "gmin": "-2",
+          "gmax": "-2"
+        },
+        "G_union_barG": {
+          "state": "holds",
+          "margin": "0",
+          "gmin": "1/2",
+          "gmax": "1/2"
+        },
+        "G_union_join": {
+          "state": "holds",
+          "margin": "45/11",
+          "gmin": "8",
+          "gmax": "8"
+        }
+      }
+    },
+    "complement:fails->holds": {
+      "rows": [
+        6,
+        1,
+        1,
+        0
+      ],
+      "result": {
+        "base": {
+          "state": "fails",
+          "margin": "-1/5",
+          "gmin": "0",
+          "gmax": "0"
+        },
+        "copies": {
+          "state": "fails",
+          "margin": "-1/5",
+          "gmin": "0",
+          "gmax": "0"
+        },
+        "complement": {
+          "state": "holds",
+          "margin": "8/5",
+          "gmin": "-2",
+          "gmax": "-2"
+        },
+        "G_union_barG": {
+          "state": "holds",
+          "margin": "0",
+          "gmin": "1/2",
+          "gmax": "1/2"
+        },
+        "G_union_join": {
+          "state": "holds",
+          "margin": "45/11",
+          "gmin": "8",
+          "gmax": "8"
+        }
+      }
+    },
+    "G_union_barG:fails->holds": {
+      "rows": [
+        6,
+        1,
+        1,
+        0
+      ],
+      "result": {
+        "base": {
+          "state": "fails",
+          "margin": "-1/5",
+          "gmin": "0",
+          "gmax": "0"
+        },
+        "copies": {
+          "state": "fails",
+          "margin": "-1/5",
+          "gmin": "0",
+          "gmax": "0"
+        },
+        "complement": {
+          "state": "holds",
+          "margin": "8/5",
+          "gmin": "-2",
+          "gmax": "-2"
+        },
+        "G_union_barG": {
+          "state": "holds",
+          "margin": "0",
+          "gmin": "1/2",
+          "gmax": "1/2"
+        },
+        "G_union_join": {
+          "state": "holds",
+          "margin": "45/11",
+          "gmin": "8",
+          "gmax": "8"
+        }
+      }
+    },
+    "G_union_join:fails->holds": {
+      "rows": [
+        6,
+        1,
+        1,
+        0
+      ],
+      "result": {
+        "base": {
+          "state": "fails",
+          "margin": "-1/5",
+          "gmin": "0",
+          "gmax": "0"
+        },
+        "copies": {
+          "state": "fails",
+          "margin": "-1/5",
+          "gmin": "0",
+          "gmax": "0"
+        },
+        "complement": {
+          "state": "holds",
+          "margin": "8/5",
+          "gmin": "-2",
+          "gmax": "-2"
+        },
+        "G_union_barG": {
+          "state": "holds",
+          "margin": "0",
+          "gmin": "1/2",
+          "gmax": "1/2"
+        },
+        "G_union_join": {
+          "state": "holds",
+          "margin": "45/11",
+          "gmin": "8",
+          "gmax": "8"
+        }
+      }
+    },
+    "complement:holds->fails": {
+      "rows": [
+        14,
+        5,
+        3,
+        1
+      ],
+      "result": {
+        "base": {
+          "state": "holds",
+          "margin": "8/5",
+          "gmin": "-2",
+          "gmax": "-2"
+        },
+        "copies": {
+          "state": "holds",
+          "margin": "8/5",
+          "gmin": "-2",
+          "gmax": "-2"
+        },
+        "complement": {
+          "state": "fails",
+          "margin": "-1/5",
+          "gmin": "0",
+          "gmax": "0"
+        },
+        "G_union_barG": {
+          "state": "holds",
+          "margin": "0",
+          "gmin": "1/2",
+          "gmax": "1/2"
+        },
+        "G_union_join": {
+          "state": "holds",
+          "margin": "306/55",
+          "gmin": "10",
+          "gmax": "10"
+        }
+      }
+    },
+    "G_union_barG:fails->fails": {
+      "rows": [
+        14,
+        5,
+        3,
+        1,
+        0
+      ],
+      "result": {
+        "base": {
+          "state": "fails",
+          "margin": "-9/32",
+          "gmin": "1/5",
+          "gmax": "1/5"
+        },
+        "copies": {
+          "state": "fails",
+          "margin": "-9/32",
+          "gmin": "1/5",
+          "gmax": "1/5"
+        },
+        "complement": {
+          "state": "holds",
+          "margin": "9/4",
+          "gmin": "-16/5",
+          "gmax": "-16/5"
+        },
+        "G_union_barG": {
+          "state": "fails",
+          "margin": "-4/5",
+          "gmin": "0",
+          "gmax": "0"
+        },
+        "G_union_join": {
+          "state": "holds",
+          "margin": "247/37",
+          "gmin": "203/15",
+          "gmax": "203/15"
+        }
+      }
+    }
+  },
+  "C3_hosts": [
+    {
+      "name": "K4 union K2",
+      "result": {
+        "base": {
+          "state": "holds",
+          "margin": "41/20",
+          "gmin": "10/3",
+          "gmax": "10/3"
+        },
+        "copies": {
+          "state": "holds",
+          "margin": "41/20",
+          "gmin": "10/3",
+          "gmax": "10/3"
+        },
+        "complement": {
+          "state": "holds",
+          "margin": "17/5",
+          "gmin": "-16/3",
+          "gmax": "-16/3"
+        },
+        "G_union_barG": {
+          "state": "holds",
+          "margin": "0",
+          "gmin": "-1/2",
+          "gmax": "-1/2"
+        },
+        "G_union_join": {
+          "state": "holds",
+          "margin": "139/10",
+          "gmin": "76/3",
+          "gmax": "76/3"
+        }
+      }
+    },
+    {
+      "name": "K4 menos una arista, con hojas en sus extremos",
+      "result": {
+        "base": {
+          "state": "fails",
+          "margin": "-1/5",
+          "gmin": "-2/3",
+          "gmax": "4/3"
+        },
+        "copies": {
+          "state": "fails",
+          "margin": "-1/5",
+          "gmin": "-2/3",
+          "gmax": "4/3"
+        },
+        "complement": {
+          "state": "holds",
+          "margin": "7/10",
+          "gmin": "-10/3",
+          "gmax": "-4/3"
+        },
+        "G_union_barG": {
+          "state": "holds",
+          "margin": "0",
+          "gmin": "-1/2",
+          "gmax": "-1/2"
+        },
+        "G_union_join": {
+          "state": "holds",
+          "margin": "56/5",
+          "gmin": "64/3",
+          "gmax": "70/3"
+        }
+      }
+    }
+  ]
+}

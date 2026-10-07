@@ -83,6 +83,23 @@ def es_computo_equipo(cmd):
     return hubo
 
 
+# PowerShell de sólo lectura con variables/pipelines ($a=Get-Content ... | ConvertFrom-Json; foreach ...):
+# todo cmdlet Verbo-Nombre debe tener verbo de lectura; sin &, .exe, redirección ni intérpretes.
+VERBOS_LECTURA = {"get", "select", "sort", "where", "foreach", "format", "measure", "convertfrom", "convertto",
+                  "test", "resolve", "group", "join", "split", "compare"}
+CMDLET = re.compile(r"\b([A-Za-z]+)-[A-Za-z]+\b")
+NO_EN_PS = re.compile(r"(>|&|\.exe\b|\bpython|\bjulia|\bnode\b|\bgit\b|\biex\b|\$\(|`|\[IO\.|\bSystem\.IO|"
+                      r"::(Write|Append|Delete|Move|Copy|Create)|\.(Write|Append|Delete|Kill)\w*\()", re.I)
+
+
+def es_lectura_ps(cmd):
+    if not cmd or NO_EN_PS.search(cmd) or not re.search(r"\bGet-(Content|ChildItem|Item)\b", cmd, re.I):
+        return False
+    verbos = {m.group(1).lower() for m in CMDLET.finditer(cmd) if not m.group(0).lower().startswith(("-", "ms-"))}
+    # descartar falsos «cmdlets» que son parámetros o nombres (p.ej. G_union_coG, pscustomobject no matchean)
+    return verbos <= VERBOS_LECTURA | {"total", "raw"}
+
+
 def es_lectura(cmd):
     if not cmd or PELIGRO.search(cmd):
         return False
@@ -100,7 +117,7 @@ while True:
         cmd = comando(d)
         # es_computo_equipo NO se auto-aprueba: el clasificador de Claude Code frena lanzar este proceso
         # con esa clase. Las ejecuciones (autorizadas por Ariel) las aprueba la coordinadora a mano.
-        if es_lectura(cmd) or es_escritura_equipo(cmd):
+        if es_lectura(cmd) or es_escritura_equipo(cmd) or es_lectura_ps(cmd):
             r = http("POST", f"/sessions/{s['session_id']}/dialog", {"choice": 1})
             with open(LOG, "a", encoding="utf-8") as f:
                 f.write(f"{time.strftime('%H:%M:%S')} APROBADO {s.get('title')} :: {cmd} -> {r.get('ok')}\n")

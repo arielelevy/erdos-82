@@ -15,5 +15,13 @@
     "conflictos": [], "huecos": [{"descripcion": "No hay paso universal construido que permita deducir h*; el histograma completo pierde localización.", "pregunta": "¿Qué lema estructura baja implica selector con margen, y qué endgame Q lo acompaña?"}],
     "criterios_propuestos": [{"dado": "Dos hosts con mismo F, grados, spread y perfiles XOR", "cuando": "Se evalúa el término real del paper", "entonces": "Se declara su diferencia sin inferir ni refutar el halving asintótico."}],
     "nodos": ["entrada-grafo", "evidencia-json", "puente-xor"]
+  }, {
+    "id": "selector-modelos", "fuente": "PIZARRA COORD 20:20 y 20:21, horas reales corregidas",
+    "cita": "calculá λ, range(r) y Σ; todo estadístico o lema candidato para (ii) se pasa por las cuatro operaciones",
+    "coherencia": 3, "completitud": 2, "testabilidad": 3,
+    "invest": {"I": true, "N": true, "V": true, "E": true, "S": true, "T": true},
+    "conflictos": [], "huecos": [{"descripcion": "Fórmula original aditiva supera1; se usa corrección DM de C1, pregunta opcional pendiente.", "pregunta": "¿Es la corrección DM con puntos medios el modelo deseado?"}],
+    "criterios_propuestos": [{"dado": "Nueve certificados O2 y controles apareados", "cuando": "Se calcula Sigma antes y después de operaciones", "entonces": "Se informa si cumple 9/9 positivo y 90% aditivo, sin alterar umbrales."}],
+    "nodos": ["entrada-grafo", "evidencia-json", "puente-xor"]
   }]
 }

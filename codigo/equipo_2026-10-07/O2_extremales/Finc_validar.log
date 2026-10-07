@@ -1,0 +1,5 @@
+validacion incremental: 0 fallas / 600 switches (547 con F'<=cap, 53 con F'>cap)
+n=24 F(DM)=9 (Fexacto 0.0 s)  incremental: mediana=0.0004 s  p90=0.0007 s  max=0.0011 s  aceptados=36/40
+n=32 F(DM)=10 (Fexacto 0.01 s)  incremental: mediana=0.005 s  p90=0.0098 s  max=0.0125 s  aceptados=30/40
+n=40 F(DM)=12 (Fexacto 0.16 s)  incremental: mediana=0.048 s  p90=0.0993 s  max=0.1356 s  aceptados=37/40
+n=48 F(DM)=14 (Fexacto 0.75 s)  incremental: mediana=0.5023 s  p90=0.8241 s  max=1.6179 s  aceptados=40/40

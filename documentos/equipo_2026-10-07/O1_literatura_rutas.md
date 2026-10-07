@@ -541,6 +541,79 @@ tampoco queda validado por ella. ⚠ El paso de halving en sí es invariante por
 en `kH` es el de `H` copiado). La obstrucción es sobre la **fuente** de la ventaja, no sobre
 el paso.
 
+## 5quinquies. Ronda 4 (COORD 22:00): asortatividad de grados — literatura y ENTIERRO de la forma global
+
+Estadístico de COORD: `A(G) = Σ_{uv∈E} f_u f_v / Σ_v f_v²`, con `f = d − d̄`
+(`= f^T A f / (2 f^T f)`).
+
+### Literatura (leída)
+
+- **Nadie acota la asortatividad bajo Ramsey; lo que hay va en contra.** Kwan–Sah–Sauermann–
+  Sawhney (arXiv:2208.02874, §3.1, leído) descomponen `e(G[U]) = E + L + Q`. La parte lineal
+  `L` tiene coeficientes `e_v + deg(v)/2` y `Q = ¼Σ_{uv∈E} x_u x_v` con `x = ±1`; además
+  `Cov(L,Q) = 0`, `Var L ≍ n³` y `Var Q ≍ n²`. **La asortatividad es `Q` evaluada en la
+  dirección de los grados.** Su ejemplo explícito de que no hay CLT local (Thm 1.5 y
+  comentario siguiente) es **`G(n,¼) ⊔ G(n,¾)`, que es `C`-Ramsey y tiene `A ≈ +n/4`**
+  (medido abajo). ⟹ **bajo Ramsey sola la asortatividad puede ser lineal en `n`,
+  incondicionalmente.** Ellos lo resuelven con una **dicotomía de estructura aditiva de la
+  sucesión de grados** (RLCD, Def. 4.11 y Lema 4.12): o los grados están desestructurados, o
+  se parten en «buckets» de grado casi igual, y se condiciona por bucket.
+- **Bukh–Sudakov, JKLY, Long–Ploscaru**: hablan de **cuántos** grados distintos hay, no de su
+  correlación a lo largo de las aristas. **Kwan–Sudakov** (arXiv:1712.05656, l. 194–204,
+  leído): «para la mayoría de los pares `u,v`, los grados `d_U(u)` y `d_U(v)` hacia un `U`
+  aleatorio no están muy correlacionados». Esa covarianza es la de **codegree**
+  (`|N(u)∩N(v)|·p(1−p)`), no asortatividad.
+- **Modelos de las cotas superiores**: el aditivo de AKS/DM (`p_ij = (a_i+a_j)/2`) es
+  **neutro** a primer orden (`Σ p_uv f_u f_v ∝ Σ(a_v − ā) = 0`; medido `−0,1..−0,3`). El
+  logístico de DM v3 (`σ(c + x_i + x_j)`) tiene el **signo de `σ''(c)`**: es asortativo si la
+  densidad es `< ½` y disasortativo si es `> ½`, y crece con `n`. Los dos tienen `F ≍ √n`:
+  no están en la clase.
+
+### ENTIERRO (Probado + Medido): ninguna cota de `|A|` en función de `L` sola vale bajo `F ≤ L log m` salvo que ya valga #82
+
+Dado cualquier `G` con `F(G) ≤ K log n`, sean `H₁ = G ⊔ Ḡ` y `H₂ = H₁ ⊔ co(H₁)`. Entonces
+`F(H₂) ≤ 2F(H₁) ≤ 4F(G)` (dilución, ya probada en el repo).
+
+En `H₁`, con `g = d − (n−1)/2` sobre `G`, vale
+`Σ_{E(H₁)} f f = ((Σg)² − Σg²)/2`, o sea `A(H₁) ≈ −¼` si `G` está balanceado.
+
+En `H₂` las dos mitades tienen grados medios `≈ n/2` y `≈ 3n/2`, y `A(H₂) ≈ +N/8` con
+`N = 4n`. El complemento da `A(co H₂) ≈ −N/8`, con el mismo `F`.
+
+```
+O1_asort.py (predicciones escritas antes de correr; G = G(n,½) como relleno, el estadístico no depende de F):
+n      G(n,½)   G⊔Ḡ     H2 (N/8)        co(H2)    G¼⊔G¾ (n/4)    aditivo   logíst c=−1 / +1
+200    −0,65   −0,25   +99,3 (100)     −99,8     +48,9 (50)     −0,11     +3,6 / −3,5
+400    +0,11   +0,18   +199,3 (200)    −199,8    +98,8 (100)    −0,11     +7,4 / −5,4
+800    −0,31   −0,24   +399,3 (400)    −399,8    +199,0 (200)   −0,34     +11,1 / −13,1
+```
+
+⟹ Si #82 fallara, la clase `F ≤ 4K log m` tendría hosts con `A = +Θ(m)` y con `A = −Θ(m)`.
+**Cualquier enunciado «`F ≤ L log m ⟹ |A| ≤ φ(L)`» (o una cota de un solo signo) implica
+#82.** La asortatividad es invariante por copias, como dijo COORD, pero **no por
+dilución/complemento**. Ese es el filtro que le faltaba.
+
+### Qué estadísticos predice la literatura que sobreviven (la regla de copias, extendida)
+
+Bajo F chico la clase es cerrada, con cambio constante de `L`, por: **copias** (`L → kL`),
+**complemento** (`L` igual), **dilución `G⊔Ḡ`** (`L → 2L`) y **`G ⊔ (G∨G)`** (`L → 3L`, C3).
+Un estadístico útil para (ii) tiene que ser **invariante, o controlado, bajo las cuatro**.
+
+- Mueren: la densidad (la diluyen las copias), la asortatividad global y la desviación de
+  grados (`H₂`). También las propiedades Ramsey-típicas de la literatura (riqueza de
+  Kwan–Sudakov, diversidad de Bukh–Sudakov, densidad de Erdős–Szemerédi): las rompe la unión
+  disjunta. Un `W` dentro de una copia tiene `N(v)∩W = ∅` para todo `v` de las otras copias.
+  Coherente con que la clase Ramsey no es cerrada por copias (`α` suma).
+- Candidato que sobrevive: **la versión centrada localmente**, que es lo que hace KSSS al
+  condicionar por buckets. Por ejemplo, la energía de Dirichlet de los grados
+  `Σ_{uv∈E}(d_u − d_v)²` normalizada por `Σ d_u f_u²`, o la asortatividad con `f` centrado
+  en la media de grado de **cada componente / bucket**. En `H₂` vale `≈ −¼` por bucket.
+  ⚠ Bucket por grado no alcanza solo: dos componentes con rangos de grado contiguos dentro
+  del mismo bucket vuelven a dar `Θ(n)`. **El centrado tiene que ser por vecindad**
+  (`f_u − (Af)_u/d_u`, o por componente), no por valor de grado.
+  ⟹ **Pedido para C3**: el estadístico anclado mínimo tiene que estar centrado por vecindad o
+  por componente. Si no, cae por `H₂`.
+
 ## 6. Fuentes
 
 - erdosproblems #82: https://www.erdosproblems.com/82 · foro: https://www.erdosproblems.com/forum/thread/82

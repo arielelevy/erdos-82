@@ -1,0 +1,9 @@
+{"archivo": "G_tabu_n16_t4_s1_gnp_F4.edgelist", "n": 16, "F_decl": 4, "testigo": [0, 4], "F_certificado": true, "sin_decidir": [], "T0": 0, "T1": 0, "C3_0a4": [0, 1, 4, 11, 26]}
+{"archivo": "G_esc_s1_n17_F5.edgelist", "n": 17, "F_decl": 5, "testigo": [0, 5], "F_certificado": true, "sin_decidir": [], "T0": 0, "T1": 0, "C3_0a4": [0, 0, 0, 6, 16]}
+{"archivo": "G_esc_s1_n18_F5.edgelist", "n": 18, "F_decl": 5, "testigo": [0, 5], "F_certificado": true, "sin_decidir": [], "T0": 0, "T1": 0, "C3_0a4": [0, 0, 0, 2, 12]}
+{"archivo": "G_esc_s1_n19_F5.edgelist", "n": 19, "F_decl": 5, "testigo": [0, 5], "F_certificado": true, "sin_decidir": [], "T0": 0, "T1": 0, "C3_0a4": [0, 0, 0, 0, 5]}
+{"archivo": "G_esc_s1_n20_F6.edgelist", "n": 20, "F_decl": 6, "testigo": [0, 6], "F_certificado": true, "sin_decidir": [], "T0": 0, "T1": 0, "C3_0a4": [0, 0, 0, 0, 5]}
+{"archivo": "G_esc_s1_n21_F6.edgelist", "n": 21, "F_decl": 6, "testigo": [0, 6], "F_certificado": true, "sin_decidir": [], "T0": 0, "T1": 0, "C3_0a4": [0, 0, 0, 0, 3]}
+{"archivo": "G_esc_s1_n22_F6.edgelist", "n": 22, "F_decl": 6, "testigo": [0, 6], "F_certificado": true, "sin_decidir": [], "T0": 0, "T1": 0, "C3_0a4": [0, 0, 0, 1, 3]}
+{"archivo": "G_esc_s1_n23_F6.edgelist", "n": 23, "F_decl": 6, "testigo": [0, 6], "F_certificado": true, "sin_decidir": [], "T0": 0, "T1": 0, "C3_0a4": [0, 0, 0, 1, 5]}
+{"archivo": "G_n20_s1_sa_gnp_F6.edgelist", "n": 20, "F_decl": 6, "testigo": [0, 6], "F_certificado": true, "sin_decidir": [], "T0": 0, "T1": 0, "C3_0a4": [0, 0, 0, 1, 12]}

@@ -1,0 +1,57 @@
+{
+  "interfaces": [
+    {
+      "s": 1,
+      "biregular": 2,
+      "equal_rows": 2
+    },
+    {
+      "s": 2,
+      "biregular": 4,
+      "equal_rows": 6
+    },
+    {
+      "s": 3,
+      "biregular": 14,
+      "equal_rows": 56
+    },
+    {
+      "s": 4,
+      "biregular": 140,
+      "equal_rows": 1810
+    }
+  ],
+  "loss": {
+    "h_checked": 127,
+    "normalized_bounds": [
+      {
+        "h": 16,
+        "conditional_log2_bound_per_t": 28.500091552734375
+      },
+      {
+        "h": 64,
+        "conditional_log2_bound_per_t": 15.0
+      },
+      {
+        "h": 128,
+        "conditional_log2_bound_per_t": -227.0
+      },
+      {
+        "h": 256,
+        "conditional_log2_bound_per_t": -1479.0
+      },
+      {
+        "h": 512,
+        "conditional_log2_bound_per_t": -7055.0
+      }
+    ]
+  },
+  "grafts": {
+    "graphs": 75,
+    "grafts": 150
+  },
+  "sparse_tail": {
+    "pairs_L_s": 6304
+  },
+  "violations": 0
+}

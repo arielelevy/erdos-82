@@ -1,0 +1,5 @@
+inicio R=0.0 (C3 = 0, T0 = 0, T1 = 0, F = 12)
+t=199 R=0.002066115702479339 (C3 = 1, T0 = 1, T1 = 0, F = 11)
+t=911 R=0.0025 (C3 = 1, T0 = 0, T1 = 0, F = 10)
+t=3139 R=0.0030864197530864196 (C3 = 1, T0 = 0, T1 = 0, F = 9)
+FIN best=0.0030864197530864196 (C3 = 1, T0 = 0, T1 = 0, F = 9) -> D:/Apps/Teorema/codigo/equipo_2026-10-07/O2_extremales/xor\G_xor_c1_n24_s2_gnp_azar_R0.0031.edgelist

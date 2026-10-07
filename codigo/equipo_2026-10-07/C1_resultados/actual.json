@@ -1,0 +1,28 @@
+{
+  "idCorrida": "2026-10-07T22-53-36.477Z-31788",
+  "estado": "98e2f6dfed971d55",
+  "resultados": [
+    {
+      "id": "C1_controls",
+      "codigo": 0,
+      "error": null,
+      "ms": 6774,
+      "huella": "e3b0c44298fc1c14",
+      "cola": "",
+      "fallas": [],
+      "salida": "salidas/C1_controls.log",
+      "salidaIntento": "intentos/2026-10-07T22-53-36.477Z-31788/salidas/C1_controls.intento-1.log"
+    },
+    {
+      "id": "C1_cuentas",
+      "codigo": 0,
+      "error": null,
+      "ms": 294,
+      "huella": "d4fdef40aea91462",
+      "cola": "{\"interfaces\": [{\"size\": 1, \"B_by_degree\": {\"0\": 1, \"1\": 1}, \"interface_probability\": \"1\", \"row_bound\": \"1\"}, {\"size\": 2, \"B_by_degree\": {\"0\": 1, \"1\": 2, \"2\": 1}, \"interface_probability\": \"1/4\", \"row_bound\": \"3/8\"}, {\"size\": 3, \"B_by_degree\": {\"0\": 1, \"1\": 6, \"2\": 6, \"3\": 1}, \"interface_probability\": \"7/256\", \"row_bound\": \"7/64\"}, {\"size\": 4, \"B_by_degree\": {\"0\": 1, \"1\": 24, \"2\": 90, \"3\": 24, \"4\": 1}, \"interface_probability\": \"35/16384\", \"row_bound\": \"905/32768\"}], \"gnp_exact\": [{\"n\": 8, \"samples\": 32, \"F_range\": [4, 5], \"FH_counts\": {\"4\": 32}, \"hierarchy_loss_beyond_rounding\": 0, \"first_split_loss_beyond_rounding\": 0, \"max_F_over_FH\": \"5/4\"}, {\"n\": 10, \"samples\": 32, \"F_range\": [4, 7], \"FH_counts\": {\"4\": 32}, \"hierarchy_loss_beyond_rounding\": 0, \"first_split_loss_beyond_rounding\": 0, \"max_F_over_FH\": \"7/4\"}, {\"n\": 12, \"samples\": 32, \"F_range\": [5, 7], \"FH_counts\": {\"4\": 32}, \"hierarchy_loss_beyond_rounding\": 0, \"first_split_loss_beyond_rounding\": 0, \"max_F_over_FH\": \"7/4\"}, {\"n\": 14, \"samples\": 32, \"F_range\": [6, 8], \"FH_counts\": {\"4\": 21, \"8\": 11}, \"hierarchy_loss_beyond_rounding\": 3, \"first_split_loss_beyond_rounding\": 3, \"max_F_over_FH\": \"2\"}, {\"n\": 16, \"samples\": 32, \"F_range\": [7, 9], \"FH_counts\": {\"8\": 24, \"4\": 8}, \"hierarchy_loss_beyond_rounding\": 3, \"first_split_loss_beyond_rounding\": 3, \"max_F_over_FH\": \"9/4\"}, {\"n\": 18, \"samples\": 32, \"F_range\": [7, 10], \"FH_counts\": {\"8\": 30, \"4\": 2}, \"hierarchy_loss_beyond_rounding\": 1, \"first_split_loss_beyond_rounding\": 1, \"max_F_over_FH\": \"2\"}, {\"n\": 20, \"samples\": 32, \"F_range\": [8, 11], \"FH_counts\": {\"8\": 32}, \"hierarchy_loss_beyond_rounding\": 0, \"first_split_loss_beyond_rounding\": 0, \"max_F_over_FH\": \"11/8\"}, {\"n\": 22, \"samples\": 32, \"F_range\": [9, 12], \"FH_counts\": {\"8\": 32}, \"hierarchy_loss_beyond_rounding\": 0, \"first_split_loss_beyond_rounding\": 0, \"max_F_over_FH\": \"3/2\"}, {\"n\": 24, \"samples\": 32, \"F_range\": [9, 12], \"FH_counts\": {\"8\": 32}, \"hierarchy_loss_beyond_rounding\": 0, \"first_split_loss_beyond_rounding\": 0, \"max_F_over_FH\": \"3/2\"}], \"hierarchy_identity_controls\": 63}\r\n",
+      "fallas": [],
+      "salida": "salidas/C1_cuentas.log",
+      "salidaIntento": "intentos/2026-10-07T22-53-36.477Z-31788/salidas/C1_cuentas.intento-1.log"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "actor": "Codex C2, continuación secuencial",
+  "fecha": "2026-10-07",
+  "modo": "secuencial",
+  "limitaciones": ["Timestamps individuales no registrados; null.", "No baseline ni casos/mutaciones nuevos aceptados; no PASS de plugin.", "Gate O1 sólo cubre banda Lemas 1-2/BAND+/complemento, no identidades ancladas ni sparse_quotient."],
+  "roles": [
+    {"rol": "Explorer", "inicioUtc": null, "finUtc": null, "entradas": ["PIZARRA COORD 21:30", "C3_pruebas/resultados/puente_xor.json", "C3_puente_XOR_spread_2026-10-07.md"], "salidas": ["Fuente de los dos hosts identificada y leída"], "comandos": [], "limitaciones": ["CLI matemático, sin UI."]},
+    {"rol": "Analyser", "inicioUtc": null, "finUtc": null, "entradas": ["q=A(d-dbar1)", "Definición anclada de P3/K2+aislado"], "salidas": ["C2_anclado_grados.md: ANCHOR, DIST y filtro del injerto"], "comandos": [], "limitaciones": ["No se afirma suficiencia para (ii')."]},
+    {"rol": "Designer", "inicioUtc": null, "finUtc": null, "entradas": ["Dos hosts C3", "33.867 grafos n<=6", "Injertos K2/P3"], "salidas": ["C2_anclado_grados.py", "sparse_quotient en C2_banda_xor.py"], "comandos": [], "limitaciones": ["Directos autorizados por COORD; no aceptación humana del runner."]},
+    {"rol": "Executor", "inicioUtc": null, "finUtc": null, "entradas": ["Scripts autorizados"], "salidas": ["anclado_grados.json", "banda_xor.json", "C2_anclado_grados.log", "C2_banda_xor.log"], "comandos": [{"argv": ["C:/Users/ArielLevy/AppData/Local/Python/pythoncore-3.14-64/python.exe", "codigo/equipo_2026-10-07/C2_anclado_grados.py"], "codigo": 0, "log": "C2_anclado_grados.log"}, {"argv": ["C:/Users/ArielLevy/AppData/Local/Python/pythoncore-3.14-64/python.exe", "codigo/equipo_2026-10-07/C2_banda_xor.py"], "codigo": 0, "log": "C2_banda_xor.log"}], "limitaciones": ["Intermitencias CreateProcess Access denied registradas; se solicitó escalación, y ejecución final terminó con código 0."]},
+    {"rol": "Detective", "inicioUtc": null, "finUtc": null, "entradas": ["Artefactos reales y salida0", "O1 gate independiente publicado en PIZARRA"], "salidas": ["C2_anclado_grados.md", "C2_code_review.md", "PIZARRA cierre"], "comandos": [], "limitaciones": ["Cota P3 pesada es absoluta: no controla signo; K2 baja sólo exponencial. No marcarlo como puente resuelto."]}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "requisitos": [{
+    "id": "objeto-exacto", "fuente": "documentos/ensamblaje_biseccion_2026-09-06.md §1",
+    "cita": "Sea F_H(G) el mayor tamaño de un inducido de G perteneciente a H.",
+    "coherencia": 3, "completitud": 3, "testabilidad": 3,
+    "invest": {"I": true, "N": true, "V": true, "E": true, "S": true, "T": true},
+    "conflictos": [], "huecos": [], "criterios_propuestos": [], "nodos": ["jerarquia"]
+  }, {
+    "id": "cuenta-superior", "fuente": "C1_ensamblaje_F_chico.md §3.2",
+    "cita": "Ignorar las columnas sólo agranda el evento:",
+    "coherencia": 3, "completitud": 2, "testabilidad": 3,
+    "invest": {"I": true, "N": true, "V": true, "E": true, "S": true, "T": true},
+    "conflictos": [],
+    "huecos": [{"descripcion": "Un conteo finito no valida el asintótico ni la reducción.", "pregunta": "Gate adversarial de §3–4 pendiente."}],
+    "criterios_propuestos": [], "nodos": ["cuentas"]
+  }]
+}

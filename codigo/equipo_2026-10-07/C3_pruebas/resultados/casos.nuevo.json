@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "casos": [{
+    "id": "contraste-independiente", "archivo": "C3_verificacion_independiente.py",
+    "requisitos": ["grados-inducidos-exactos"], "nodos": ["entrada-grafo", "evidencia-json", "evaluar-spread"], "tipo": "positivo",
+    "datos": ["Todos los grafos etiquetados hasta 5; certificados guardados hasta 6"],
+    "tecnica": "particion", "clase": "Dos evaluadores con distinta representación de grados",
+    "oraculo": {"fuente": "requisito", "ref": "grados-inducidos-exactos", "auditado": false},
+    "escenario": {"dado": "Aristas explícitas de cada host", "cuando": "Se evalúa cada subconjunto y certificado", "entonces": "Se obtienen los mismos tamaños y spreads exactos."},
+    "justificacion": "Blueprint y requisitos nuevos sin aceptación. Evalúa por aristas sin usar el predicado original; después contrasta ambos. La ejecución directa está autorizada por el encargo de testear código; no certifica aceptación ni baseline.",
+    "comando": ["python", "C3_verificacion_independiente.py"], "cubre": ["C3_superlog.py", "C3_verificacion_independiente.py"]
+  }, {
+    "id": "borde-herencia", "archivo": "C3_superlog.py", "requisitos": ["grados-inducidos-exactos"], "nodos": ["evaluar-spread"], "tipo": "negativo",
+    "datos": ["K4 union 2K1", "rho=1/2", "P3", "P4"],
+    "tecnica": "limite", "clase": "Misma K y retención crítica",
+    "oraculo": {"fuente": "requisito", "ref": "grados-inducidos-exactos", "auditado": false},
+    "escenario": {"dado": "Casos con grados conocidos", "cuando": "Se calculan F y la recurrencia", "entonces": "Se detecta que la misma K no se hereda y que rho=1/2 no garantiza crecimiento del tamaño final."},
+    "justificacion": "Reutiliza anclas del instrumento heredado. Propuestas sin aceptación; aritmética escalar no presentada como disponibilidad en hosts.",
+    "comando": ["python", "C3_superlog.py", "--only-anchors", "--output", "C3_pruebas/resultados/anclas_retomada.json"], "cubre": ["C3_superlog.py"]
+  }, {
+    "id": "puente-xor-banda", "archivo": "C3_puente_xor_halving.py",
+    "requisitos": ["puente-banda-halving"], "nodos": ["entrada-grafo", "evidencia-json", "puente-xor"], "tipo": "negativo",
+    "datos": ["Dos hosts n=6 de mismo perfil completo", "Todos los grafos hasta n=6", "Bolas arbitrarias hasta n=5", "825 uniones disjuntas", "Matching de orden 8"],
+    "tecnica": "tabla-decision", "clase": "Conteo exacto, banda completa, localización y paridad",
+    "oraculo": {"fuente": "requisito", "ref": "puente-banda-halving", "auditado": false},
+    "escenario": {"dado": "Perfiles de XOR y matrices de adyacencia exactas", "cuando": "Se calculan q, LP racional, momentos y bandas cruzadas", "entonces": "Se verifica qué datos se conservan y qué término cambia, sin inventar suficiencia asintótica."},
+    "justificacion": "COORD pidió conectar, corregir a banda y ubicar el pipeline. Artefactos nuevos no aceptados, ejecución autorizada por el encargo; contradicciones locales no son contraejemplos de F chico asintótico.",
+    "comando": ["python", "C3_puente_xor_halving.py"], "cubre": ["C3_puente_xor_halving.py"]
+  }]
+}

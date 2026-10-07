@@ -1,0 +1,53 @@
+{
+  "nombre": "C2 renovación matemática",
+  "raiz": "../..",
+  "resultados": "codigo/equipo_2026-10-07/C2_resultados",
+  "reglas": [
+    "La reconstrucción alternante reproduce cada arista y cada clase del spread es independiente.",
+    "El bound n <= alpha*(2^(rank/2)+1) tiene certificado de independiente sobre el grafo original.",
+    "P3 tiene máximo global no uniforme con soporte no regular para todo c>0; C4 tiene coeficientes [1,4,6,0,1]."
+  ],
+  "precondiciones": [],
+  "casos": [
+    {
+      "id": "C2_exhaustive",
+      "comando": [
+        "C:/Users/ArielLevy/AppData/Local/Python/pythoncore-3.14-64/python.exe",
+        "codigo/equipo_2026-10-07/C2_renovacion.py",
+        "exhaustive"
+      ],
+      "cwd": ".",
+      "timeoutMs": 900000,
+      "cubre": [
+        "codigo/equipo_2026-10-07/C2_renovacion.py"
+      ]
+    },
+    {
+      "id": "C2_structural",
+      "comando": [
+        "C:/Users/ArielLevy/AppData/Local/Python/pythoncore-3.14-64/python.exe",
+        "codigo/equipo_2026-10-07/C2_renovacion.py",
+        "structural"
+      ],
+      "cwd": ".",
+      "timeoutMs": 900000,
+      "cubre": [
+        "codigo/equipo_2026-10-07/C2_renovacion.py"
+      ]
+    },
+    {
+      "id": "C2_local",
+      "comando": [
+        "C:/Users/ArielLevy/AppData/Local/Python/pythoncore-3.14-64/python.exe",
+        "codigo/equipo_2026-10-07/C2_renovacion.py",
+        "local"
+      ],
+      "cwd": ".",
+      "timeoutMs": 900000,
+      "cubre": [
+        "codigo/equipo_2026-10-07/C2_renovacion.py"
+      ]
+    }
+  ],
+  "mutaciones": []
+}

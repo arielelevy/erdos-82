@@ -17,13 +17,30 @@ anterior en `historia/mapa_archivo_2026-08-15.md`.
 mejora** lo que dejó el que salió — toma lo probado, ataca el abierto nombrado, y si algo no
 cierra lo corrige y sigue. Regla completa en `CLAUDE.md` §«Cómo trabajamos DOS agentes».
 
+**07/10: equipo de 5 CLIs (Lienzo), sin gate multi-agente** —
+`documentos/equipo_2026-10-07/SINTESIS_2026-10-07.md`. Decisiones que cambian el mapa:
+(a) **filtro del injerto**: con F chico sólo valen enunciados AGREGADOS; los puntuales sensibles a
+gadgets equivalen a #82 o caen. (b) Familia nueva «F chico ⟹ poca estructura aditiva de filas»
+(`6T₁ ≤ nαF`, fibras, banda Hamming; gates cruzados de un agente). (c) El halving necesita
+`L·ε_L → ∞`; densidad da `Θ(1)` (entierro). (d) **Los conteos globales no deciden el halving**
+(testigo n=6); el puente es ANCLADO por grados (`q_x` vía P3/K2 anclados, C2). ⛔ «(★) = Lema 4.5»
+retractado el mismo día. Abierto vivo: signo/margen del estadístico anclado bajo F chico.
+
 **Prioridad revisada por Ariel (05/09): RAM congelada; pensar #82 desde F chico.**
 El primer control reclasifica F-DENS: para todo K equivale a #82; con «existe K»
 puede ser vacua. `H=G disjoint_union complement(G)` conserva F hasta factor dos
 y lleva la densidad a 1/4. Cuenta y reducción escritas, 1.099 controles exactos,
 **sin gate independiente**: `documentos/F_dens_dilucion_2026-09-05.md`.
-No se eligió todavía un nuevo lema positivo. Las rutas RAM detalladas abajo son
-el estado conservado al suspender ese frente, no la prioridad de trabajo.
+**Continuación 06/09: ensamblaje por interfaces regulares**, en
+`documentos/ensamblaje_biseccion_2026-09-06.md`. Costo producto de interfaz
+`Theta(s log s)`; jerarquía fija `Theta(k log^2 k)`. La cobertura de todos los
+regulares es falsa: `C3 union C_(2^h-3)` y su complemento conexo tienen
+`F_H=F/2`. Bisección compatible = vector propio balanceado +/-1. Control exacto
+en 45.936 regulares de orden ocho: 8.064 sin bisección; cero diferencias entre
+los dos predicados. **Cuenta y argumentos escritos, sin gate independiente**.
+Abierto: disponibilidad de ensamblajes usando F chico; los testigos tienen F lineal.
+No se eligió un nuevo lema suficiente. Las rutas RAM detalladas abajo son el estado
+conservado al suspender ese frente, no la prioridad de trabajo.
 
 **Los dos gates del trabajo del 04/09 (05/09): `0 BLOQUEANTES` los dos**
 (`GATE_iteracion_raices_2026-09-05.md`, `GATE_torre_filas_2026-09-05.md`; 9 graves entre ambos,

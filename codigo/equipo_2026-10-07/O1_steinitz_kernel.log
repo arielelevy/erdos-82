@@ -1,0 +1,7 @@
+d=2 k=3  max |Z| hallado = 3  coef=[1, -1, 1]  minimal_verificado=True
+d=3 k=4  max |Z| hallado = 5  coef=[-1, 1, -2, 1]  minimal_verificado=True
+d=4 k=5  max |Z| hallado = 9  coef=[3, 2, 1, -2, 1]  minimal_verificado=True
+d=5 k=6  max |Z| hallado = 17  coef=[3, 5, 4, 2, -2, 1]  minimal_verificado=True
+d=6 k=7  max |Z| hallado = 33  coef=[-7, 4, -2, -8, -5, 1, 6]  minimal_verificado=True
+d=7 k=8  max |Z| hallado = 53  coef=[8, -4, 5, -2, -3, 7, -15, 9]  minimal_verificado=no-verif (grande)
+d=8 k=9  max |Z| hallado = 124  coef=[-21, 6, 14, 4, 30, -3, -26, -1, 19]  minimal_verificado=no-verif (grande)

@@ -1,0 +1,650 @@
+[
+  {
+    "k": 5,
+    "L": 0.5,
+    "q": 0.5,
+    "graphs": 1024,
+    "fibers": 533,
+    "amplitude": 0.004286393929857607,
+    "extremes": [
+      {
+        "mask": 393,
+        "rows": [
+          18,
+          1,
+          24,
+          4,
+          5
+        ],
+        "degrees": [
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        "F": 4,
+        "regular_witness": 15,
+        "degree_centered": {
+          "sum_edges": "-4/25",
+          "norm2": "6/5",
+          "ratio": "-2/15"
+        },
+        "kernel_profile": {
+          "sum_edges": "-1/2",
+          "norm2": "5/2",
+          "ratio": "-1/5"
+        }
+      },
+      {
+        "mask": 538,
+        "rows": [
+          20,
+          4,
+          3,
+          16,
+          9
+        ],
+        "degrees": [
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        "F": 4,
+        "regular_witness": 30,
+        "degree_centered": {
+          "sum_edges": "-4/25",
+          "norm2": "6/5",
+          "ratio": "-2/15"
+        },
+        "kernel_profile": {
+          "sum_edges": "-1/2",
+          "norm2": "5/2",
+          "ratio": "-1/5"
+        }
+      }
+    ]
+  },
+  {
+    "k": 5,
+    "L": 1,
+    "q": 0.5,
+    "graphs": 1024,
+    "fibers": 533,
+    "amplitude": 0.03675831651353462,
+    "extremes": [
+      {
+        "mask": 425,
+        "rows": [
+          18,
+          9,
+          24,
+          6,
+          5
+        ],
+        "degrees": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "F": 5,
+        "regular_witness": 31,
+        "degree_centered": {
+          "sum_edges": "0",
+          "norm2": "0",
+          "ratio": null
+        },
+        "kernel_profile": {
+          "sum_edges": "-3/4",
+          "norm2": "5/2",
+          "ratio": "-3/10"
+        }
+      },
+      {
+        "mask": 598,
+        "rows": [
+          12,
+          20,
+          3,
+          17,
+          10
+        ],
+        "degrees": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "F": 5,
+        "regular_witness": 31,
+        "degree_centered": {
+          "sum_edges": "0",
+          "norm2": "0",
+          "ratio": null
+        },
+        "kernel_profile": {
+          "sum_edges": "-1/2",
+          "norm2": "5/2",
+          "ratio": "-1/5"
+        }
+      }
+    ]
+  },
+  {
+    "k": 5,
+    "L": 1.5,
+    "q": 0.5,
+    "graphs": 1024,
+    "fibers": 533,
+    "amplitude": 0.1410089710291259,
+    "extremes": [
+      {
+        "mask": 385,
+        "rows": [
+          2,
+          1,
+          24,
+          4,
+          4
+        ],
+        "degrees": [
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        "F": 4,
+        "regular_witness": 15,
+        "degree_centered": {
+          "sum_edges": "-7/25",
+          "norm2": "4/5",
+          "ratio": "-7/20"
+        },
+        "kernel_profile": {
+          "sum_edges": "1/2",
+          "norm2": "5/2",
+          "ratio": "1/5"
+        }
+      },
+      {
+        "mask": 530,
+        "rows": [
+          4,
+          4,
+          3,
+          16,
+          8
+        ],
+        "degrees": [
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        "F": 4,
+        "regular_witness": 29,
+        "degree_centered": {
+          "sum_edges": "-7/25",
+          "norm2": "4/5",
+          "ratio": "-7/20"
+        },
+        "kernel_profile": {
+          "sum_edges": "1/2",
+          "norm2": "5/2",
+          "ratio": "1/5"
+        }
+      }
+    ]
+  },
+  {
+    "k": 6,
+    "L": 0.5,
+    "q": 0.5,
+    "graphs": 32768,
+    "fibers": 6944,
+    "amplitude": 0.004990587024909773,
+    "extremes": [
+      {
+        "mask": 13573,
+        "rows": [
+          10,
+          33,
+          16,
+          49,
+          12,
+          10
+        ],
+        "degrees": [
+          2,
+          2,
+          1,
+          3,
+          2,
+          2
+        ],
+        "F": 4,
+        "regular_witness": 23,
+        "degree_centered": {
+          "sum_edges": "0",
+          "norm2": "2",
+          "ratio": "0"
+        },
+        "kernel_profile": {
+          "sum_edges": "0",
+          "norm2": "14/5",
+          "ratio": "0"
+        }
+      },
+      {
+        "mask": 24684,
+        "rows": [
+          24,
+          12,
+          2,
+          35,
+          33,
+          24
+        ],
+        "degrees": [
+          2,
+          2,
+          1,
+          3,
+          2,
+          2
+        ],
+        "F": 4,
+        "regular_witness": 23,
+        "degree_centered": {
+          "sum_edges": "0",
+          "norm2": "2",
+          "ratio": "0"
+        },
+        "kernel_profile": {
+          "sum_edges": "0",
+          "norm2": "14/5",
+          "ratio": "0"
+        }
+      }
+    ]
+  },
+  {
+    "k": 6,
+    "L": 1,
+    "q": 0.5,
+    "graphs": 32768,
+    "fibers": 6944,
+    "amplitude": 0.04231115995873769,
+    "extremes": [
+      {
+        "mask": 13571,
+        "rows": [
+          6,
+          33,
+          17,
+          48,
+          12,
+          10
+        ],
+        "degrees": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "F": 6,
+        "regular_witness": 63,
+        "degree_centered": {
+          "sum_edges": "0",
+          "norm2": "0",
+          "ratio": null
+        },
+        "kernel_profile": {
+          "sum_edges": "2/5",
+          "norm2": "14/5",
+          "ratio": "1/7"
+        }
+      },
+      {
+        "mask": 18540,
+        "rows": [
+          24,
+          12,
+          34,
+          3,
+          33,
+          20
+        ],
+        "degrees": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "F": 6,
+        "regular_witness": 63,
+        "degree_centered": {
+          "sum_edges": "0",
+          "norm2": "0",
+          "ratio": null
+        },
+        "kernel_profile": {
+          "sum_edges": "-2/5",
+          "norm2": "14/5",
+          "ratio": "-1/7"
+        }
+      }
+    ]
+  },
+  {
+    "k": 6,
+    "L": 1.5,
+    "q": 0.5,
+    "graphs": 32768,
+    "fibers": 6944,
+    "amplitude": 0.1588357671668707,
+    "extremes": [
+      {
+        "mask": 7557,
+        "rows": [
+          10,
+          49,
+          48,
+          17,
+          14,
+          6
+        ],
+        "degrees": [
+          2,
+          3,
+          2,
+          2,
+          3,
+          2
+        ],
+        "F": 4,
+        "regular_witness": 27,
+        "degree_centered": {
+          "sum_edges": "-2/9",
+          "norm2": "4/3",
+          "ratio": "-1/6"
+        },
+        "kernel_profile": {
+          "sum_edges": "-19/25",
+          "norm2": "14/5",
+          "ratio": "-19/70"
+        }
+      },
+      {
+        "mask": 24810,
+        "rows": [
+          20,
+          28,
+          3,
+          34,
+          35,
+          24
+        ],
+        "degrees": [
+          2,
+          3,
+          2,
+          2,
+          3,
+          2
+        ],
+        "F": 4,
+        "regular_witness": 23,
+        "degree_centered": {
+          "sum_edges": "-2/9",
+          "norm2": "4/3",
+          "ratio": "-1/6"
+        },
+        "kernel_profile": {
+          "sum_edges": "1/25",
+          "norm2": "14/5",
+          "ratio": "1/70"
+        }
+      }
+    ]
+  },
+  {
+    "k": 7,
+    "L": 0.5,
+    "q": 0.5,
+    "graphs": 2097152,
+    "fibers": 111850,
+    "amplitude": 0.006096313430822259,
+    "extremes": [
+      {
+        "mask": 386339,
+        "rows": [
+          70,
+          81,
+          97,
+          48,
+          42,
+          28,
+          7
+        ],
+        "degrees": [
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3
+        ],
+        "F": 5,
+        "regular_witness": 55,
+        "degree_centered": {
+          "sum_edges": "-4/49",
+          "norm2": "6/7",
+          "ratio": "-2/21"
+        },
+        "kernel_profile": {
+          "sum_edges": "-11/9",
+          "norm2": "28/9",
+          "ratio": "-11/28"
+        }
+      },
+      {
+        "mask": 1579768,
+        "rows": [
+          112,
+          44,
+          26,
+          6,
+          69,
+          67,
+          49
+        ],
+        "degrees": [
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3
+        ],
+        "F": 5,
+        "regular_witness": 55,
+        "degree_centered": {
+          "sum_edges": "-4/49",
+          "norm2": "6/7",
+          "ratio": "-2/21"
+        },
+        "kernel_profile": {
+          "sum_edges": "-4/3",
+          "norm2": "28/9",
+          "ratio": "-3/7"
+        }
+      }
+    ]
+  },
+  {
+    "k": 7,
+    "L": 1,
+    "q": 0.5,
+    "graphs": 2097152,
+    "fibers": 111850,
+    "amplitude": 0.05126643996502395,
+    "extremes": [
+      {
+        "mask": 513543,
+        "rows": [
+          14,
+          97,
+          81,
+          113,
+          44,
+          26,
+          14
+        ],
+        "degrees": [
+          3,
+          3,
+          3,
+          4,
+          3,
+          3,
+          3
+        ],
+        "F": 5,
+        "regular_witness": 55,
+        "degree_centered": {
+          "sum_edges": "-17/49",
+          "norm2": "6/7",
+          "ratio": "-17/42"
+        },
+        "kernel_profile": {
+          "sum_edges": "-1/3",
+          "norm2": "28/9",
+          "ratio": "-3/28"
+        }
+      },
+      {
+        "mask": 1714652,
+        "rows": [
+          56,
+          28,
+          42,
+          71,
+          67,
+          69,
+          56
+        ],
+        "degrees": [
+          3,
+          3,
+          3,
+          4,
+          3,
+          3,
+          3
+        ],
+        "F": 5,
+        "regular_witness": 55,
+        "degree_centered": {
+          "sum_edges": "-17/49",
+          "norm2": "6/7",
+          "ratio": "-17/42"
+        },
+        "kernel_profile": {
+          "sum_edges": "-2/9",
+          "norm2": "28/9",
+          "ratio": "-1/14"
+        }
+      }
+    ]
+  },
+  {
+    "k": 7,
+    "L": 1.5,
+    "q": 0.5,
+    "graphs": 2097152,
+    "fibers": 111850,
+    "amplitude": 0.18937586292268394,
+    "extremes": [
+      {
+        "mask": 386567,
+        "rows": [
+          14,
+          97,
+          97,
+          49,
+          40,
+          30,
+          6
+        ],
+        "degrees": [
+          3,
+          3,
+          3,
+          3,
+          2,
+          4,
+          2
+        ],
+        "F": 4,
+        "regular_witness": 39,
+        "degree_centered": {
+          "sum_edges": "-39/49",
+          "norm2": "20/7",
+          "ratio": "-39/140"
+        },
+        "kernel_profile": {
+          "sum_edges": "-4/9",
+          "norm2": "28/9",
+          "ratio": "-1/7"
+        }
+      },
+      {
+        "mask": 1583836,
+        "rows": [
+          56,
+          44,
+          42,
+          7,
+          65,
+          71,
+          48
+        ],
+        "degrees": [
+          3,
+          3,
+          3,
+          3,
+          2,
+          4,
+          2
+        ],
+        "F": 4,
+        "regular_witness": 23,
+        "degree_centered": {
+          "sum_edges": "10/49",
+          "norm2": "20/7",
+          "ratio": "1/14"
+        },
+        "kernel_profile": {
+          "sum_edges": "-4/9",
+          "norm2": "28/9",
+          "ratio": "-1/7"
+        }
+      }
+    ]
+  }
+]

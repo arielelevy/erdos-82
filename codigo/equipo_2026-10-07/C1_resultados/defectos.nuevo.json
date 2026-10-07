@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "corrida": "2026-10-07T22-53-36.477Z-31788",
+  "defectos": [],
+  "limitaciones": ["No hay discrepancias de los dos casos ejecutados. No hay baseline ni mutaciones aprobadas, ni gate matemático independiente."]
+}

@@ -8,6 +8,13 @@
 > No exportar esa sección como un abierto intermedio validado. La prioridad de Ariel
 > ahora es pensar #82, con RAM congelada; el manuscrito queda como acumulador.
 
+> **Acumulador 06/09, sin subir etiquetas del manuscrito:**
+> `documentos/ensamblaje_biseccion_2026-09-06.md` completa el control de interfaces
+> y escribe la obstrucción a cubrir todos los regulares por bisecciones iguales.
+> Cuentas y argumentos sin gate; no se incorporan como teorema validado del paper.
+> La cota de conteo tiene antecedente explícito en Canfield--McKay 2005.
+> Sigue abierto el paso de disponibilidad bajo F chico.
+
 > **Decisión de Ariel (21/08, reafirmada 22/08): NO publicar papers intermedios. Un paper
 > potente, unificando A con B y R1, aunque lleve tiempo.** Este documento reemplaza a
 > `PLAN_unificado_2026-08-21.md`, cuyo §5 apostaba al lema ventana — apuesta que se cayó el

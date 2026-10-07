@@ -1,0 +1,40 @@
+n=14  #grafos=40  F∈[6,8]  N∈[334,409]
+n=14  Spearman(F,N) todos=0.429  sólo_gnp=0.429
+   F=6  cnt=6  N mediana=347  min=334  max=383
+   F=7  cnt=18  N mediana=357  min=335  max=409
+   F=8  cnt=16  N mediana=372  min=352  max=405
+n=16  G_n16_s11_sa_gnp_F4.edgelist  F=4  N=522
+n=16  G_n16_s12_sa_gnp_F4.edgelist  F=4  N=529
+n=16  G_n16_s13_sa_gnp_F4.edgelist  F=4  N=536
+n=16  G_n16_s1_sa_gnp_F5.edgelist  F=5  N=528
+n=16  G_n16_s2_sa_gnp_F5.edgelist  F=5  N=517
+n=16  G_n16_s3_sa_gnp_F5.edgelist  F=5  N=531
+n=16  G_tabu_n16_t4_s1_gnp_F4.edgelist  F=4  N=522
+n=16  #grafos=47  F∈[4,10]  N∈[517,681]
+n=16  Spearman(F,N) todos=0.698  sólo_gnp=0.483
+   F=4  cnt=4  N mediana=522  min=522  max=536
+   F=5  cnt=3  N mediana=528  min=517  max=531
+   F=6  cnt=1  N mediana=605  min=605  max=605
+   F=7  cnt=7  N mediana=585  min=577  max=603
+   F=8  cnt=27  N mediana=619  min=575  max=681
+   F=9  cnt=3  N mediana=626  min=626  max=650
+   F=10  cnt=2  N mediana=617  min=617  max=675
+n=18  G_n18_s1_sa_gnp_F5.edgelist  F=5  N=871
+n=18  #grafos=41  F∈[5,11]  N∈[871,1090]
+n=18  Spearman(F,N) todos=0.278  sólo_gnp=0.216
+   F=5  cnt=1  N mediana=871  min=871  max=871
+   F=8  cnt=23  N mediana=977  min=916  max=1078
+   F=9  cnt=11  N mediana=999  min=943  max=1022
+   F=10  cnt=5  N mediana=1065  min=933  max=1090
+   F=11  cnt=1  N mediana=1013  min=1013  max=1013
+n=20  G_n20_s1_sa_gnp_F6.edgelist  F=6  N=1257
+n=20  G_n20_s2_sa_gnp_F6.edgelist  F=6  N=1301
+n=20  G_tabu_n20_t5_s1_gnp_F9.edgelist  F=9  N=1270
+n=20  G_tabu_n20_t5_s2_gnp_F9.edgelist  F=9  N=1251
+n=20  #grafos=34  F∈[6,11]  N∈[1251,1746]
+n=20  Spearman(F,N) todos=0.472  sólo_gnp=0.329
+   F=6  cnt=2  N mediana=1257  min=1257  max=1301
+   F=8  cnt=3  N mediana=1541  min=1458  max=1634
+   F=9  cnt=14  N mediana=1555  min=1251  max=1746
+   F=10  cnt=14  N mediana=1604  min=1542  max=1726
+   F=11  cnt=1  N mediana=1643  min=1643  max=1643

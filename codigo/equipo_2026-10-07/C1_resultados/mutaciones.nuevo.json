@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "mutaciones": [{
+    "id": "C1-grados-desiguales", "requisito": "objeto-exacto",
+    "archivo": "codigo/equipo_2026-10-07/C1_ensamblaje.jl",
+    "buscar": "regular[left] == regular[right] || continue",
+    "reemplazar": "regular[left] != regular[right] || continue",
+    "por_que": "Invierte la condición de igualdad interna que define H; el predicado directo debe detectarlo. Propuesta no aprobada, no ejecutada."
+  }]
+}

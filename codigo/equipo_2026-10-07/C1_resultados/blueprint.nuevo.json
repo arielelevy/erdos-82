@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "estados": [{"id": "consola", "nombre": "Consola matemática C1", "url": "", "observado": true}],
+  "transiciones": [],
+  "flujos": [
+    {"id": "jerarquia", "nombre": "Enumerar F y F_H", "valor": "alto", "estados": ["consola"], "observado": true, "origen": "C1_controls.log; C1_gnp.log"},
+    {"id": "cuentas", "nombre": "Contar interfaces y resumir muestras", "valor": "alto", "estados": ["consola"], "observado": true, "origen": "cuentas.json"}
+  ],
+  "elementos": []
+}

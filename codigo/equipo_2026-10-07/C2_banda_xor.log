@@ -1,0 +1,7 @@
+{"n": 1, "graphs": 1, "violations": 0}
+{"n": 2, "graphs": 3, "violations": 0}
+{"n": 3, "graphs": 11, "violations": 0}
+{"n": 4, "graphs": 75, "violations": 0}
+{"n": 5, "graphs": 1099, "violations": 0}
+{"n": 6, "graphs": 33867, "violations": 0}
+{"graphs": 33867, "regular_witnesses": 439318, "quadric_band_checked": 6, "violations": 0}

@@ -1,0 +1,557 @@
+{
+  "interfaces": [
+    {
+      "size": 1,
+      "B_by_degree": {
+        "0": 1,
+        "1": 1
+      },
+      "interface_probability": "1",
+      "row_bound": "1"
+    },
+    {
+      "size": 2,
+      "B_by_degree": {
+        "0": 1,
+        "1": 2,
+        "2": 1
+      },
+      "interface_probability": "1/4",
+      "row_bound": "3/8"
+    },
+    {
+      "size": 3,
+      "B_by_degree": {
+        "0": 1,
+        "1": 6,
+        "2": 6,
+        "3": 1
+      },
+      "interface_probability": "7/256",
+      "row_bound": "7/64"
+    },
+    {
+      "size": 4,
+      "B_by_degree": {
+        "0": 1,
+        "1": 24,
+        "2": 90,
+        "3": 24,
+        "4": 1
+      },
+      "interface_probability": "35/16384",
+      "row_bound": "905/32768"
+    }
+  ],
+  "hierarchy_loss": [
+    {
+      "height": 2,
+      "size": 4,
+      "loss_lower_bits": "-6",
+      "condition_and_tree_budget_bits": 20.0
+    },
+    {
+      "height": 3,
+      "size": 8,
+      "loss_lower_bits": "-10",
+      "condition_and_tree_budget_bits": 56.0
+    },
+    {
+      "height": 4,
+      "size": 16,
+      "loss_lower_bits": "-12",
+      "condition_and_tree_budget_bits": 144.0
+    },
+    {
+      "height": 5,
+      "size": 32,
+      "loss_lower_bits": "0",
+      "condition_and_tree_budget_bits": 352.0
+    },
+    {
+      "height": 6,
+      "size": 64,
+      "loss_lower_bits": "64",
+      "condition_and_tree_budget_bits": 832.0
+    },
+    {
+      "height": 7,
+      "size": 128,
+      "loss_lower_bits": "288",
+      "condition_and_tree_budget_bits": 1920.0
+    },
+    {
+      "height": 8,
+      "size": 256,
+      "loss_lower_bits": "960",
+      "condition_and_tree_budget_bits": 4352.0
+    },
+    {
+      "height": 9,
+      "size": 512,
+      "loss_lower_bits": "2816",
+      "condition_and_tree_budget_bits": 9728.0
+    },
+    {
+      "height": 10,
+      "size": 1024,
+      "loss_lower_bits": "7680",
+      "condition_and_tree_budget_bits": 21504.0
+    },
+    {
+      "height": 11,
+      "size": 2048,
+      "loss_lower_bits": "19968",
+      "condition_and_tree_budget_bits": 47104.0
+    },
+    {
+      "height": 12,
+      "size": 4096,
+      "loss_lower_bits": "50176",
+      "condition_and_tree_budget_bits": 102400.0
+    },
+    {
+      "height": 13,
+      "size": 8192,
+      "loss_lower_bits": "122880",
+      "condition_and_tree_budget_bits": 221184.0
+    },
+    {
+      "height": 14,
+      "size": 16384,
+      "loss_lower_bits": "294912",
+      "condition_and_tree_budget_bits": 475136.0
+    },
+    {
+      "height": 15,
+      "size": 32768,
+      "loss_lower_bits": "696320",
+      "condition_and_tree_budget_bits": 1015808.0
+    },
+    {
+      "height": 16,
+      "size": 65536,
+      "loss_lower_bits": "1622016",
+      "condition_and_tree_budget_bits": 2162688.0
+    },
+    {
+      "height": 17,
+      "size": 131072,
+      "loss_lower_bits": "3735552",
+      "condition_and_tree_budget_bits": 4587520.0
+    },
+    {
+      "height": 18,
+      "size": 262144,
+      "loss_lower_bits": "8519680",
+      "condition_and_tree_budget_bits": 9699328.0
+    },
+    {
+      "height": 19,
+      "size": 524288,
+      "loss_lower_bits": "19267584",
+      "condition_and_tree_budget_bits": 20447232.0
+    },
+    {
+      "height": 20,
+      "size": 1048576,
+      "loss_lower_bits": "43253760",
+      "condition_and_tree_budget_bits": 42991616.0
+    },
+    {
+      "height": 21,
+      "size": 2097152,
+      "loss_lower_bits": "96468992",
+      "condition_and_tree_budget_bits": 90177536.0
+    },
+    {
+      "height": 22,
+      "size": 4194304,
+      "loss_lower_bits": "213909504",
+      "condition_and_tree_budget_bits": 188743680.0
+    },
+    {
+      "height": 23,
+      "size": 8388608,
+      "loss_lower_bits": "471859200",
+      "condition_and_tree_budget_bits": 394264576.0
+    },
+    {
+      "height": 24,
+      "size": 16777216,
+      "loss_lower_bits": "1035993088",
+      "condition_and_tree_budget_bits": 822083584.0
+    },
+    {
+      "height": 25,
+      "size": 33554432,
+      "loss_lower_bits": "2264924160",
+      "condition_and_tree_budget_bits": 1711276032.0
+    },
+    {
+      "height": 26,
+      "size": 67108864,
+      "loss_lower_bits": "4932501504",
+      "condition_and_tree_budget_bits": 3556769792.0
+    },
+    {
+      "height": 27,
+      "size": 134217728,
+      "loss_lower_bits": "10703863808",
+      "condition_and_tree_budget_bits": 7381975040.0
+    },
+    {
+      "height": 28,
+      "size": 268435456,
+      "loss_lower_bits": "23152558080",
+      "condition_and_tree_budget_bits": 15300820992.0
+    },
+    {
+      "height": 29,
+      "size": 536870912,
+      "loss_lower_bits": "49928994816",
+      "condition_and_tree_budget_bits": 31675383808.0
+    },
+    {
+      "height": 30,
+      "size": 1073741824,
+      "loss_lower_bits": "107374182400",
+      "condition_and_tree_budget_bits": 65498251264.0
+    },
+    {
+      "height": 31,
+      "size": 2147483648,
+      "loss_lower_bits": "230317621248",
+      "condition_and_tree_budget_bits": 135291469824.0
+    },
+    {
+      "height": 32,
+      "size": 4294967296,
+      "loss_lower_bits": "492847497216",
+      "condition_and_tree_budget_bits": 279172874240.0
+    },
+    {
+      "height": 33,
+      "size": 8589934592,
+      "loss_lower_bits": "1052266987520",
+      "condition_and_tree_budget_bits": 575525617664.0
+    },
+    {
+      "height": 34,
+      "size": 17179869184,
+      "loss_lower_bits": "2241972928512",
+      "condition_and_tree_budget_bits": 1185410973696.0
+    },
+    {
+      "height": 35,
+      "size": 34359738368,
+      "loss_lower_bits": "4767413698560",
+      "condition_and_tree_budget_bits": 2439541424128.0
+    },
+    {
+      "height": 36,
+      "size": 68719476736,
+      "loss_lower_bits": "10118942949376",
+      "condition_and_tree_budget_bits": 5016521801728.0
+    },
+    {
+      "height": 37,
+      "size": 137438953472,
+      "loss_lower_bits": "21440476741632",
+      "condition_and_tree_budget_bits": 10307921510400.0
+    },
+    {
+      "height": 38,
+      "size": 274877906944,
+      "loss_lower_bits": "45354854645760",
+      "condition_and_tree_budget_bits": 21165598834688.0
+    },
+    {
+      "height": 39,
+      "size": 549755813888,
+      "loss_lower_bits": "95794950569984",
+      "condition_and_tree_budget_bits": 43430709297152.0
+    },
+    {
+      "height": 40,
+      "size": 1099511627776,
+      "loss_lower_bits": "202035261603840",
+      "condition_and_tree_budget_bits": 89060441849856.0
+    },
+    {
+      "height": 41,
+      "size": 2199023255552,
+      "loss_lower_bits": "425510999949312",
+      "condition_and_tree_budget_bits": 182518930210816.0
+    },
+    {
+      "height": 42,
+      "size": 4398046511104,
+      "loss_lower_bits": "895002465009664",
+      "condition_and_tree_budget_bits": 373833953443840.0
+    },
+    {
+      "height": 43,
+      "size": 8796093022208,
+      "loss_lower_bits": "1880164883496960",
+      "condition_and_tree_budget_bits": 765260092932096.0
+    },
+    {
+      "height": 44,
+      "size": 17592186044416,
+      "loss_lower_bits": "3945047720460288",
+      "condition_and_tree_budget_bits": 1565704557953024.0
+    },
+    {
+      "height": 45,
+      "size": 35184372088832,
+      "loss_lower_bits": "8268327440875520",
+      "condition_and_tree_budget_bits": 3201777860083712.0
+    },
+    {
+      "height": 46,
+      "size": 70368744177664,
+      "loss_lower_bits": "17310711067705344",
+      "condition_and_tree_budget_bits": 6544293208522752.0
+    },
+    {
+      "height": 47,
+      "size": 140737488355328,
+      "loss_lower_bits": "36204718879408128",
+      "condition_and_tree_budget_bits": 1.337006139375616e+16
+    },
+    {
+      "height": 48,
+      "size": 281474976710656,
+      "loss_lower_bits": "75646399990988800",
+      "condition_and_tree_budget_bits": 2.730307274093363e+16
+    },
+    {
+      "height": 49,
+      "size": 562949953421312,
+      "loss_lower_bits": "157907461934678016",
+      "condition_and_tree_budget_bits": 5.573204538870989e+16
+    },
+    {
+      "height": 50,
+      "size": 1125899906842624,
+      "loss_lower_bits": "329325722751467520",
+      "condition_and_tree_budget_bits": 1.1371589059110502e+17
+    },
+    {
+      "height": 51,
+      "size": 2251799813685248,
+      "loss_lower_bits": "686235993220579328",
+      "condition_and_tree_budget_bits": 2.3193538080958054e+17
+    },
+    {
+      "height": 52,
+      "size": 4503599627370496,
+      "loss_lower_bits": "1428766981783289856",
+      "condition_and_tree_budget_bits": 4.728779608739021e+17
+    },
+    {
+      "height": 53,
+      "size": 9007199254740992,
+      "loss_lower_bits": "2972375754064527360",
+      "condition_and_tree_budget_bits": 9.637703202572861e+17
+    },
+    {
+      "height": 54,
+      "size": 18014398509481984,
+      "loss_lower_bits": "6178938688752320512",
+      "condition_and_tree_budget_bits": 1.9635694375335363e+18
+    },
+    {
+      "height": 55,
+      "size": 36028797018963968,
+      "loss_lower_bits": "12835258938005913600",
+      "condition_and_tree_budget_bits": 3.9991964691050004e+18
+    },
+    {
+      "height": 56,
+      "size": 72057594037927936,
+      "loss_lower_bits": "26643295395523854336",
+      "condition_and_tree_budget_bits": 8.142508126285857e+18
+    },
+    {
+      "height": 57,
+      "size": 144115188075855872,
+      "loss_lower_bits": "55268174627090726912",
+      "condition_and_tree_budget_bits": 1.6573246628723425e+19
+    },
+    {
+      "height": 58,
+      "size": 288230376151711744,
+      "loss_lower_bits": "114571574520305418240",
+      "condition_and_tree_budget_bits": 3.3722954009750274e+19
+    },
+    {
+      "height": 59,
+      "size": 576460752303423488,
+      "loss_lower_bits": "237357714760934621184",
+      "condition_and_tree_budget_bits": 6.8598829524107395e+19
+    },
+    {
+      "height": 60,
+      "size": 1152921504606846976,
+      "loss_lower_bits": "491432791338668523520",
+      "condition_and_tree_budget_bits": 1.3950350205742848e+20
+    },
+    {
+      "height": 61,
+      "size": 2305843009213693952,
+      "loss_lower_bits": "1016876767063239032832",
+      "condition_and_tree_budget_bits": 2.8361869013328436e+20
+    },
+    {
+      "height": 62,
+      "size": 4611686018427387904,
+      "loss_lower_bits": "2102928824402888884224",
+      "condition_and_tree_budget_bits": 5.764607523034235e+20
+    },
+    {
+      "height": 63,
+      "size": 9223372036854775808,
+      "loss_lower_bits": "4346514072367813099520",
+      "condition_and_tree_budget_bits": 1.1713682486805565e+21
+    },
+    {
+      "height": 64,
+      "size": 18446744073709551616,
+      "loss_lower_bits": "8978952677878124249088",
+      "condition_and_tree_budget_bits": 2.379629985508532e+21
+    }
+  ],
+  "gnp_exact": [
+    {
+      "n": 8,
+      "samples": 32,
+      "F_range": [
+        4,
+        5
+      ],
+      "FH_counts": {
+        "4": 32
+      },
+      "hierarchy_loss_beyond_rounding": 0,
+      "first_split_loss_beyond_rounding": 0,
+      "max_F_over_FH": "5/4"
+    },
+    {
+      "n": 10,
+      "samples": 32,
+      "F_range": [
+        4,
+        7
+      ],
+      "FH_counts": {
+        "4": 32
+      },
+      "hierarchy_loss_beyond_rounding": 0,
+      "first_split_loss_beyond_rounding": 0,
+      "max_F_over_FH": "7/4"
+    },
+    {
+      "n": 12,
+      "samples": 32,
+      "F_range": [
+        5,
+        7
+      ],
+      "FH_counts": {
+        "4": 32
+      },
+      "hierarchy_loss_beyond_rounding": 0,
+      "first_split_loss_beyond_rounding": 0,
+      "max_F_over_FH": "7/4"
+    },
+    {
+      "n": 14,
+      "samples": 32,
+      "F_range": [
+        6,
+        8
+      ],
+      "FH_counts": {
+        "4": 21,
+        "8": 11
+      },
+      "hierarchy_loss_beyond_rounding": 3,
+      "first_split_loss_beyond_rounding": 3,
+      "max_F_over_FH": "2"
+    },
+    {
+      "n": 16,
+      "samples": 32,
+      "F_range": [
+        7,
+        9
+      ],
+      "FH_counts": {
+        "8": 24,
+        "4": 8
+      },
+      "hierarchy_loss_beyond_rounding": 3,
+      "first_split_loss_beyond_rounding": 3,
+      "max_F_over_FH": "9/4"
+    },
+    {
+      "n": 18,
+      "samples": 32,
+      "F_range": [
+        7,
+        10
+      ],
+      "FH_counts": {
+        "8": 30,
+        "4": 2
+      },
+      "hierarchy_loss_beyond_rounding": 1,
+      "first_split_loss_beyond_rounding": 1,
+      "max_F_over_FH": "2"
+    },
+    {
+      "n": 20,
+      "samples": 32,
+      "F_range": [
+        8,
+        11
+      ],
+      "FH_counts": {
+        "8": 32
+      },
+      "hierarchy_loss_beyond_rounding": 0,
+      "first_split_loss_beyond_rounding": 0,
+      "max_F_over_FH": "11/8"
+    },
+    {
+      "n": 22,
+      "samples": 32,
+      "F_range": [
+        9,
+        12
+      ],
+      "FH_counts": {
+        "8": 32
+      },
+      "hierarchy_loss_beyond_rounding": 0,
+      "first_split_loss_beyond_rounding": 0,
+      "max_F_over_FH": "3/2"
+    },
+    {
+      "n": 24,
+      "samples": 32,
+      "F_range": [
+        9,
+        12
+      ],
+      "FH_counts": {
+        "8": 32
+      },
+      "hierarchy_loss_beyond_rounding": 0,
+      "first_split_loss_beyond_rounding": 0,
+      "max_F_over_FH": "3/2"
+    }
+  ]
+}

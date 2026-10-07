@@ -1,5 +1,14 @@
 # Para el que siga con Erdős #82 — lo que las líneas dejan, y por qué lo más útil son los entierros
 
+> **Filtro nuevo, 06/09; prioridad vigente en CLAUDE.md y el plan:** RAM congelada.
+> El ensamblaje por interfaces regulares tiene costo producto `Theta(s log s)`,
+> pero NO cubre todos los regulares: `C3 union C_(2^h-3)` y su complemento conexo
+> pierden exactamente un factor dos en el máximo inducido jerárquico.
+> `documentos/ensamblaje_biseccion_2026-09-06.md`: argumentos y controles exactos,
+> **sin gate independiente**. No extrapolar este negativo a disponibilidad bajo
+> F chico: los testigos tienen F lineal. No repetir el conteo esperando que resuelva
+> por sí solo esa disponibilidad.
+
 > ⚠⚠ **ACTUALIZADO EL 2026-08-21.** El documento original cerraba (RAM) el 16/08 y decía que
 > la única puerta no capeada era `k`-swaps. Eso quedó **superado por cinco días de trabajo**:
 > apareció una segunda puerta no capeada (la **reducción por spread**, que se volvió el

@@ -10,3 +10,6 @@ codigo/datos/
 # datos externos descargados (McKay, muestras de R_{>=k}(n))
 datos/*.gz
 secretos/
+
+# PDFs de literatura descargados por los agentes (se cita, no se versiona)
+codigo/equipo_2026-10-07/O1_lit/*.pdf

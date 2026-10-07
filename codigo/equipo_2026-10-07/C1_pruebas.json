@@ -1,0 +1,28 @@
+{
+  "nombre": "C1 ensamblaje exacto y cuentas de injerto",
+  "raiz": "../..",
+  "resultados": "codigo/equipo_2026-10-07/C1_resultados",
+  "reglas": [
+    "F_H usa bisecciones recursivas iguales con grados internos iguales, y debe coincidir con enumeración directa.",
+    "Los perfiles F_e suman en unión disjunta; los complementos de ciclos impares tienen F=t y F_H=t/2.",
+    "Una cota superior de probabilidad debe dominar cada conteo literal de interfaces; la identidad LOSS es una desigualdad racional.",
+    "El log GNP debe contener exactamente 32 semillas por cada orden par de 8 a 24; datos finitos no prueban F chico asintótico."
+  ],
+  "precondiciones": [],
+  "casos": [
+    {
+      "id": "C1_controls",
+      "comando": ["C:/Users/ArielLevy/AppData/Local/Programs/Julia-1.12.6/bin/julia.exe", "--startup-file=no", "--threads=1", "codigo/equipo_2026-10-07/C1_ensamblaje.jl", "controls", "codigo/equipo_2026-10-07/C1_resultados/controls.log"],
+      "timeoutMs": 900000,
+      "cubre": ["codigo/equipo_2026-10-07/C1_ensamblaje.jl"]
+    },
+    {
+      "id": "C1_cuentas",
+      "comando": ["C:/Users/ArielLevy/AppData/Local/Python/pythoncore-3.14-64/python.exe", "codigo/equipo_2026-10-07/C1_cuentas.py"],
+      "timeoutMs": 900000,
+      "cubre": ["codigo/equipo_2026-10-07/C1_cuentas.py"]
+    }
+  ],
+  "mutaciones": [],
+  "_alcance": "Controles experimentales autorizados por el encargo C1; propuestas y baseline sin aceptación humana. Ningún PASS de compuerta se deriva de la ejecución."
+}

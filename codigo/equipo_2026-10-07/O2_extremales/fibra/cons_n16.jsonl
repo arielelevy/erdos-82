@@ -1,0 +1,4 @@
+{"archivo":"G_tabu_n16_t4_s1_gnp_F4.edgelist","n":16,"F0":4,"delta":0,"signo":1,"rho0":-0.439,"libre":[3.916,8],"restringido":[-0.244,4],"rechazos_F":1638,"seed":1,"pasos":60000}
+{"archivo":"G_tabu_n16_t4_s1_gnp_F4.edgelist","n":16,"F0":4,"delta":0,"signo":-1,"rho0":-0.439,"libre":[-3.448,9],"restringido":[-0.439,4],"rechazos_F":1613,"seed":1,"pasos":60000}
+{"archivo":"G_tabu_n16_t4_s1_gnp_F4.edgelist","n":16,"F0":4,"delta":2,"signo":1,"rho0":-0.439,"libre":[3.916,8],"restringido":[2.301,6],"rechazos_F":705,"seed":1,"pasos":60000}
+{"archivo":"G_tabu_n16_t4_s1_gnp_F4.edgelist","n":16,"F0":4,"delta":2,"signo":-1,"rho0":-0.439,"libre":[-3.448,9],"restringido":[-2.886,6],"rechazos_F":701,"seed":1,"pasos":60000}

@@ -1,0 +1,8 @@
+{"exhaustive_n": 1, "graphs_total": 1, "violations": 0}
+{"exhaustive_n": 2, "graphs_total": 3, "violations": 0}
+{"exhaustive_n": 3, "graphs_total": 11, "violations": 0}
+{"exhaustive_n": 4, "graphs_total": 75, "violations": 0}
+{"exhaustive_n": 5, "graphs_total": 1099, "violations": 0}
+{"exhaustive_n": 6, "graphs_total": 33867, "violations": 0}
+{"all_symplectic_supports": {"supports": 65535, "worst": {"ratio0": 0.6666666666666666, "ratio_total": 0.42857142857142855, "ratio0_witness": {"mask": 65534, "n": 15, "F": 15, "alpha": 3, "T0": 15, "T1": 20}, "ratio_total_witness": {"mask": 127, "n": 7, "F": 4, "alpha": 4, "T0": 4, "T1": 4}}, "violations": [], "violation_count": 0}}
+{"exhaustive": 33867, "best": {"ratio0": 0.5555555555555556, "ratio_total": 0.5555555555555556}, "violations": 0, "cone_lifts": 24, "cone_max_ratio0": 0.20116618075801748, "elliptic_counterexample": {"n": 27, "F": 27, "alpha": 3, "degree": 16, "T0": 45, "T1": 0, "ratio0": 1.1111111111111112}}

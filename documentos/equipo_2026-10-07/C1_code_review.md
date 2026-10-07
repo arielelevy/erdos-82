@@ -1,0 +1,20 @@
+# Review C1 — fibras pesadas
+
+2026-10-07, Codex C1; revisión local sin gate independiente.
+
+Alcance nuevo: `C1_fibras_grados.py` y las afirmaciones de `C1_fibras_pesadas_grados.md`.
+
+- Entrada: grafos simples reconstruidos de códigos de aristas y dos vectores explícitos. No importa código ni resultados de C3.
+- Exactitud: Fraction para grados centrados, productos, covarianza e injerto; ninguna comparación flotante.
+- Cobertura: todos los grafos etiquetados n≤6; host regular, vacío y completo incluidos. No implica disponibilidad asintótica.
+- Hallazgo corregido en el enunciado: centrar por la media global no es estable por injerto. Se escribe la corrección exacta y no se declara pérdida relativa pequeña.
+- Límite del certificado: suma pesada determina covarianza, no el vector q; la nota mantiene ambos objetos separados.
+- Ejecución directa: salida 0, 33.867 grafos, cero discrepancias. Sin baseline aprobada, sin PASS de compuerta.
+
+No hay hallazgos pendientes de implementación dentro de este instrumento. Quedan los abiertos matemáticos de signo, localización y transporte bajo injerto; no se presentan como problemas resueltos.
+
+## Extremos ventana, respuesta 21:45
+
+Review local de `C1_ventana_extremos.py`: enumera todos los grafos por Gray code, conserva secuencias etiquetadas y recalcula directamente RN de los dos extremos. Certifica F por todos los subconjuntos, con testigo explícito; controles independientes F=4 en los dos hosts C3. Fracciones exactas para ambos perfiles cuadráticos. Salida 0; nueve amplitudes reproducidas, 18 extremos. Se documentan empates numéricos y ausencia de minimización de F sobre todos los maximizadores. No hay inferencia asintótica ni prueba de (★).
+
+Hallazgos de enunciado comunicados: f externo del kernel no coincide necesariamente con f de grados; el término cuadrático completo se cancela a q=1/2. No se modifica la nota histórica ni el manuscrito; se pide a C3 el contraste de cuantificadores. Sin gate independiente ni PASS de compuerta.

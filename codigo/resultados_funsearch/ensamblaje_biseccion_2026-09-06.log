@@ -1,0 +1,15 @@
+GENERATOR n=6 literal_graphs=32768 regular_by_degree=[1, 15, 70, 70, 15, 1] failures=0
+REGULAR n=8 d=0 total=1 no_split=0 connected=0 connected_no_split=0 hierarchical=1 failures=0
+REGULAR n=8 d=1 total=105 no_split=0 connected=0 connected_no_split=0 hierarchical=105 failures=0
+REGULAR n=8 d=2 total=3507 no_split=672 connected=2520 connected_no_split=0 hierarchical=2835 failures=0
+WITNESS d=2 rows=[6, 5, 3, 48, 72, 136, 144, 96]
+REGULAR n=8 d=3 total=19355 no_split=3360 connected=19320 connected_no_split=3360 hierarchical=15995 failures=0
+WITNESS d=3 rows=[14, 21, 35, 193, 194, 196, 56, 56]
+REGULAR n=8 d=4 total=19355 no_split=3360 connected=19355 connected_no_split=3360 hierarchical=15995 failures=0
+WITNESS d=4 rows=[30, 29, 99, 163, 195, 204, 180, 120]
+REGULAR n=8 d=5 total=3507 no_split=672 connected=3507 connected_no_split=672 hierarchical=2835 failures=0
+WITNESS d=5 rows=[62, 93, 227, 227, 227, 157, 158, 124]
+REGULAR n=8 d=6 total=105 no_split=0 connected=105 connected_no_split=0 hierarchical=105 failures=0
+REGULAR n=8 d=7 total=1 no_split=0 connected=1 connected_no_split=0 hierarchical=1 failures=0
+ODD_CYCLES n=8 F=8 hierarchy=4 complement_hierarchy=4 splits=0 complement_connected=true failures=0
+ODD_CYCLES n=16 F=16 hierarchy=8 complement_hierarchy=8 splits=0 complement_connected=true failures=0

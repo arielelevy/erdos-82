@@ -1,0 +1,42 @@
+inicio E=474  init=gnp
+paso=1 E=396 (0.1 s)
+paso=2 E=319 (0.1 s)
+paso=3 E=262 (0.2 s)
+paso=4 E=200 (0.2 s)
+paso=5 E=155 (0.2 s)
+paso=6 E=133 (0.3 s)
+paso=7 E=113 (0.3 s)
+paso=8 E=96 (0.3 s)
+paso=9 E=86 (0.4 s)
+paso=10 E=77 (0.4 s)
+paso=11 E=70 (0.5 s)
+paso=12 E=63 (0.5 s)
+paso=13 E=56 (0.6 s)
+paso=14 E=49 (0.6 s)
+paso=15 E=44 (0.6 s)
+paso=16 E=41 (0.7 s)
+paso=17 E=38 (0.7 s)
+paso=18 E=32 (0.7 s)
+paso=19 E=27 (0.8 s)
+paso=20 E=24 (0.8 s)
+paso=21 E=22 (0.8 s)
+paso=34 E=21 (1.2 s)
+paso=48 E=19 (1.6 s)
+paso=51 E=18 (1.7 s)
+paso=53 E=17 (1.8 s)
+paso=54 E=12 (1.8 s)
+paso=55 E=10 (1.9 s)
+paso=56 E=9 (1.9 s)
+paso=57 E=8 (1.9 s)
+paso=110 E=6 (3.4 s)
+paso=203 E=5 (6.1 s)
+paso=402 E=4 (11.4 s)
+  paso=500 E=10 best=4 13.9 s
+paso=679 E=3 (17.7 s)
+  paso=1000 E=7 best=3 25.2 s
+  paso=1500 E=6 best=3 35.9 s
+paso=1997 E=2 (48.2 s)
+  paso=2000 E=2 best=2 48.3 s
+  paso=2500 E=13 best=2 61.1 s
+  paso=3000 E=7 best=2 75.3 s
+FIN fallo F=9 bestE=2 -> D:\Apps\Teorema\codigo\equipo_2026-10-07\O2_extremales\G_tabu_n20_t5_s2_gnp_F9.edgelist (75.3 s)

@@ -1,0 +1,8 @@
+xor_c1_n24_s1_gnp_azar best=0.0025 (C3 = 1, T0 = 0, T1 = 0, F = 10)
+xor_c1_n24_s2_gnp_azar best=0.0030864197530864196 (C3 = 1, T0 = 0, T1 = 0, F = 9)
+xor_c1_n24_s1_sp_azar best=0.09 (C3 = 36, T0 = 14, T1 = 22, F = 10)
+xor_c1_n24_s2_sp_azar best=0.0825 (C3 = 33, T0 = 17, T1 = 16, F = 10)
+xor_c2_n24_s1_gnp_azar best=0.005 (C3 = 2, T0 = 0, T1 = 0, F = 10)
+xor_c2_n24_s2_gnp_azar best=0.0075 (C3 = 3, T0 = 0, T1 = 0, F = 10)
+xor_c2_n24_s1_sp_azar best=0.09 (C3 = 36, T0 = 14, T1 = 22, F = 10)
+xor_c2_n24_s2_sp_azar best=0.0825 (C3 = 33, T0 = 17, T1 = 16, F = 10)

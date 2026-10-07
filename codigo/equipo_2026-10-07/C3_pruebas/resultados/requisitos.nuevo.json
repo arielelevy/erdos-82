@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "requisitos": [{
+    "id": "grados-inducidos-exactos", "fuente": "Adjunto de Ariel, rama C3", "cita": "Escribilo, testealo con código en grafos chicos, y declará exactamente qué falta.",
+    "coherencia": 3, "completitud": 2, "testabilidad": 3,
+    "invest": {"I": true, "N": true, "V": true, "E": true, "S": true, "T": true},
+    "conflictos": [], "huecos": [{"descripcion": "Los órdenes chicos no deciden (P) ni (Q) asintóticos.", "pregunta": "¿Existe prueba uniforme del paso o del endgame?"}],
+    "criterios_propuestos": [{"dado": "Un grafo etiquetado chico", "cuando": "Se reconstruyen sus aristas y todos sus subconjuntos", "entonces": "Las cantidades almacenadas coinciden con los grados internos exactos."}],
+    "nodos": ["entrada-grafo", "evidencia-json", "evaluar-spread"]
+  }, {
+    "id": "puente-banda-halving", "fuente": "PIZARRA COORD 20:20, 20:50 y 21:00",
+    "cita": "publicá el h* (como función de n, F, spread) que tu término necesita, en una línea.",
+    "coherencia": 2, "completitud": 2, "testabilidad": 2,
+    "invest": {"I": true, "N": true, "V": true, "E": true, "S": true, "T": true},
+    "conflictos": [], "huecos": [{"descripcion": "No hay paso universal construido que permita deducir h*; el histograma completo pierde localización.", "pregunta": "¿Qué lema estructura baja implica selector con margen, y qué endgame Q lo acompaña?"}],
+    "criterios_propuestos": [{"dado": "Dos hosts con mismo F, grados, spread y perfiles XOR", "cuando": "Se evalúa el término real del paper", "entonces": "Se declara su diferencia sin inferir ni refutar el halving asintótico."}],
+    "nodos": ["entrada-grafo", "evidencia-json", "puente-xor"]
+  }]
+}

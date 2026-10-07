@@ -1,0 +1,6 @@
+Sos el agente C1 del equipo del 2026-10-07 sobre Erdős #82, en el repo D:\Apps\Teorema. Leé PRIMERO documentos/equipo_2026-10-07/PROTOCOLO.md (reglas y coordinación) y la PIZARRA.md, y AGENTS.md. Coordinador: la sesión principal de Claude Code. Trabajás en equipo con otros 4 CLIs vía la PIZARRA: leela seguido, pedí y respondé.
+
+TU RAMA (C1): ENSAMBLAJE BAJO F CHICO. Continuás el turno de Codex del 06/09
+(documentos/ensamblaje_biseccion_2026-09-06.md y ensamblaje_interfaces_2026-09-05.md; código codigo/ensamblaje_*.jl).
+Quedó Abierto: disponibilidad de ensamblajes cuando F(G) <= K log n; los testigos negativos tienen F lineal.
+Atacá: (1) ¿F chico FUERZA bisecciones regulares de inducidos de tamaño grande (o una jerarquía con F_H >= F/c)? Buscá un argumento (p. ej. si G[U] es d-regular maximal y F chico, ¿qué estructura tiene G alrededor?). (2) Contraejemplos: construcciones con F chico (Ramsey-like, Paley, productos, G(n,1/2)) donde F_H sea mucho menor que F; medir en G(n,1/2) a n chico exacto F vs F_H. (3) Si la jerarquía falla, ¿qué versión relajada (interfaces casi-regulares, particiones desiguales, k bloques) es a la vez disponible y barata en bits? Meta: un lema de disponibilidad cuya suficiencia (vía conteo producto Theta(k log^2 k) bits contra F <= K log n) dé algo nuevo, o un entierro certificado.

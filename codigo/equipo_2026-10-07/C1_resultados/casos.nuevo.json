@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "casos": [{
+    "id": "C1_controls", "archivo": "codigo/equipo_2026-10-07/C1_ensamblaje.jl",
+    "requisitos": ["objeto-exacto"], "nodos": ["jerarquia"], "tipo": "borde",
+    "datos": ["todos los grafos etiquetados n<=5", "injertos", "complementos de ciclos impares t=8,16"],
+    "tecnica": "tabla-decision", "clase": "regularidad y partición recursiva",
+    "oraculo": {"fuente": "requisito", "ref": "objeto-exacto", "auditado": false},
+    "escenario": {"dado": "un grafo etiquetado", "cuando": "se enumeran todos sus inducidos", "entonces": "el DP coincide con el predicado recursivo y conserva los invariantes"},
+    "justificacion": "Reutiliza el caso vigente del turno previo; fuentes y propuestas sin aceptación humana. Ejecución experimental salida cero."
+  }, {
+    "id": "C1_cuentas", "archivo": "codigo/equipo_2026-10-07/C1_cuentas.py",
+    "requisitos": ["cuenta-superior"], "nodos": ["cuentas"], "tipo": "borde",
+    "datos": ["todas las matrices binarias s<=4", "h=2..64", "288 muestras anteriores"],
+    "tecnica": "limite", "clase": "conteo exacto y pérdida por niveles",
+    "oraculo": {"fuente": "requisito", "ref": "cuenta-superior", "auditado": false},
+    "escenario": {"dado": "interfaces enumeradas literalmente", "cuando": "se aplica la cota por filas", "entonces": "el conteo no supera la cota y LOSS conserva su desigualdad"},
+    "justificacion": "Fuentes y propuestas sin aceptación humana; añade el control de la cuenta, salida cero."
+  }]
+}

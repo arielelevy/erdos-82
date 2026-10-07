@@ -1,0 +1,21 @@
+PURE_BUDGET graphs=1099 equality_nonzero=2 failures=0
+LITERAL s=1 r=0 matrices=1 profiles=1 B=1 failures=0
+LITERAL s=2 r=1 matrices=4 profiles=3 B=2 failures=0
+LITERAL s=3 r=1 matrices=27 profiles=10 B=6 failures=0
+LITERAL s=4 r=2 matrices=1296 profiles=85 B=90 failures=0
+LITERAL s=5 r=2 matrices=100000 profiles=651 B=2040 failures=0
+SMOOTHING comparisons=4142 failures=0
+INTERFACE s=2 r=1 B=2 cost_bits=3.000000000 pure_bits=4 ratio=0.750000000
+CM2005 s=2 exact_over_asymptotic=0.909795989569 lower_bits=1.000000000 upper_bits=4.754887502
+INTERFACE s=4 r=2 B=90 cost_bits=9.508146904 pure_bits=16 ratio=0.594259181
+CM2005 s=4 exact_over_asymptotic=0.991471014391 lower_bits=3.169925001 upper_bits=16.253496664
+INTERFACE s=6 r=3 B=297200 cost_bits=17.818925410 pure_bits=36 ratio=0.494970150
+CM2005 s=6 exact_over_asymptotic=0.993804491031 lower_bits=6.000000000 upper_bits=30.880904143
+INTERFACE s=8 r=4 B=116963796250 cost_bits=27.232728914 pure_bits=64 ratio=0.425511389
+CM2005 s=8 exact_over_asymptotic=0.996213921429 lower_bits=9.287712380 upper_bits=47.548875022
+INTERFACE s=10 r=5 B=6736218287430460752 cost_bits=37.453355402 pure_bits=100 ratio=0.374533554
+CM2005 s=10 exact_over_asymptotic=0.997537934975 lower_bits=12.924812504 upper_bits=65.729200754
+HIERARCHY k=2 cost_bits=1.000000000 bound_bits=1.000000000 failures=0
+HIERARCHY k=4 cost_bits=5.000000000 bound_bits=10.000000000 failures=0
+HIERARCHY k=8 cost_bits=19.508146904 bound_bits=44.000000000 failures=0
+HIERARCHY k=16 cost_bits=66.249022721 bound_bits=152.000000000 failures=0

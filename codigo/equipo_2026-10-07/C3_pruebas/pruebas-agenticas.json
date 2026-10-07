@@ -1,0 +1,14 @@
+{
+  "nombre": "C3 reducción superlogarítmica",
+  "raiz": "..",
+  "resultados": "C3_pruebas/resultados",
+  "reglas": ["Enumerar todos los inducidos no vacíos y calcular grados internos exactos.", "Los controles finitos no prueban disponibilidad asintótica ni #82."],
+  "prioridades": ["Predicado de regularidad y spread", "Certificados exactos"],
+  "precondiciones": [],
+  "casos": [
+    {"id": "contraste-independiente", "comando": ["python", "C3_verificacion_independiente.py"], "timeoutMs": 120000, "cubre": ["C3_superlog.py", "C3_verificacion_independiente.py"], "evidencia": ["C3_pruebas/resultados/independiente.json"]},
+    {"id": "borde-herencia", "comando": ["python", "C3_superlog.py", "--only-anchors", "--output", "C3_pruebas/resultados/anclas_retomada.json"], "timeoutMs": 120000, "cubre": ["C3_superlog.py"], "evidencia": ["C3_pruebas/resultados/anclas_retomada.json"]},
+    {"id": "puente-xor-banda", "comando": ["python", "C3_puente_xor_halving.py"], "timeoutMs": 120000, "cubre": ["C3_puente_xor_halving.py"], "evidencia": ["C3_pruebas/resultados/puente_xor.json"]}
+  ],
+  "mutaciones": []
+}

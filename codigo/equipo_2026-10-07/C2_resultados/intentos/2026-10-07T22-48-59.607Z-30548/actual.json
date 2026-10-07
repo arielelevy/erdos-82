@@ -1,0 +1,39 @@
+{
+  "idCorrida": "2026-10-07T22-48-59.607Z-30548",
+  "estado": "06cfeb440f6beed6",
+  "resultados": [
+    {
+      "id": "C2_exhaustive",
+      "codigo": 0,
+      "error": null,
+      "ms": 3055,
+      "huella": "f06210acc8fd3dc1",
+      "cola": "{\"exhaustive_n\": 1, \"graphs\": 1, \"violations\": 0}\r\n{\"exhaustive_n\": 2, \"graphs\": 2, \"violations\": 0}\r\n{\"exhaustive_n\": 3, \"graphs\": 8, \"violations\": 0}\r\n{\"exhaustive_n\": 4, \"graphs\": 64, \"violations\": 0}\r\n{\"exhaustive_n\": 5, \"graphs\": 1024, \"violations\": 0}\r\n{\"exhaustive_n\": 6, \"graphs\": 32768, \"violations\": 0}\r\n{\"case\": \"exhaustive\", \"result\": {\"graphs\": 33867, \"violations\": 0}, \"elapsed_seconds\": 2.8827830999798607}\r\n",
+      "fallas": [],
+      "salida": "salidas/C2_exhaustive.log",
+      "salidaIntento": "intentos/2026-10-07T22-48-59.607Z-30548/salidas/C2_exhaustive.intento-1.log"
+    },
+    {
+      "id": "C2_structural",
+      "codigo": 0,
+      "error": null,
+      "ms": 1710,
+      "huella": "9583f262ab931ce0",
+      "cola": "{\"structural\": [{\"n\": 4, \"rank\": 2, \"colors\": 3, \"independent_witness\": 2, \"xor_clique_triples\": 1, \"regular_assembly_witness\": 2}, {\"n\": 16, \"rank\": 4, \"colors\": 5, \"independent_witness\": 4, \"xor_clique_triples\": 20, \"regular_assembly_witness\": 8}, {\"n\": 64, \"rank\": 6, \"colors\": 9, \"independent_witness\": 8, \"xor_clique_triples\": 336, \"regular_assembly_witness\": 32}, {\"n\": 256, \"rank\": 8, \"colors\": 17, \"independent_witness\": 16, \"xor_clique_triples\": 5440, \"regular_assembly_witness\": 128}, {\"n\": 1024, \"rank\": 10, \"colors\": 33, \"independent_witness\": 32, \"xor_clique_triples\": 87296, \"regular_assembly_witness\": 512}, {\"n\": 128, \"rank\": 8, \"colors\": 17, \"independent_witness\": 10, \"xor_clique_triples\": 703, \"regular_assembly_witness\": 46, \"source\": \"j3_m128_d9.txt\"}, {\"n\": 256, \"rank\": 10, \"colors\": 33, \"independent_witness\": 15, \"xor_clique_triples\": 1430, \"regular_assembly_witness\": 56, \"source\": \"j3_m256_d11.txt\"}]}\r\n{\"case\": \"structural\", \"result\": [{\"n\": 4, \"rank\": 2, \"colors\": 3, \"independent_witness\": 2, \"xor_clique_triples\": 1, \"regular_assembly_witness\": 2}, {\"n\": 16, \"rank\": 4, \"colors\": 5, \"independent_witness\": 4, \"xor_clique_triples\": 20, \"regular_assembly_witness\": 8}, {\"n\": 64, \"rank\": 6, \"colors\": 9, \"independent_witness\": 8, \"xor_clique_triples\": 336, \"regular_assembly_witness\": 32}, {\"n\": 256, \"rank\": 8, \"colors\": 17, \"independent_witness\": 16, \"xor_clique_triples\": 5440, \"regular_assembly_witness\": 128}, {\"n\": 1024, \"rank\": 10, \"colors\": 33, \"independent_witness\": 32, \"xor_clique_triples\": 87296, \"regular_assembly_witness\": 512}, {\"n\": 128, \"rank\": 8, \"colors\": 17, \"independent_witness\": 10, \"xor_clique_triples\": 703, \"regular_assembly_witness\": 46, \"source\": \"j3_m128_d9.txt\"}, {\"n\": 256, \"rank\": 10, \"colors\": 33, \"independent_witness\": 15, \"xor_clique_triples\": 1430, \"regular_assembly_witness\": 56, \"source\": \"j3_m256_d11.txt\"}], \"elapsed_seconds\": 1.534648599976208}\r\n",
+      "fallas": [],
+      "salida": "salidas/C2_structural.log",
+      "salidaIntento": "intentos/2026-10-07T22-48-59.607Z-30548/salidas/C2_structural.intento-1.log"
+    },
+    {
+      "id": "C2_local",
+      "codigo": 0,
+      "error": null,
+      "ms": 151,
+      "huella": "a91ad37a32ffafdf",
+      "cola": "{\"P3_QP\": [{\"c\": \"1/100\", \"weights\": [\"101/403\", \"201/403\", \"101/403\"], \"regular_support\": false}, {\"c\": \"1\", \"weights\": [\"2/7\", \"3/7\", \"2/7\"], \"regular_support\": false}, {\"c\": \"10\", \"weights\": [\"11/34\", \"6/17\", \"11/34\"], \"regular_support\": false}, {\"c\": \"100\", \"weights\": [\"101/304\", \"51/152\", \"101/304\"], \"regular_support\": false}], \"P3_variance\": \"2/9\", \"C4_regular_coefficients\": [1, 4, 6, 0, 1]}\r\n{\"case\": \"local\", \"result\": {\"P3_QP\": [{\"c\": \"1/100\", \"weights\": [\"101/403\", \"201/403\", \"101/403\"], \"regular_support\": false}, {\"c\": \"1\", \"weights\": [\"2/7\", \"3/7\", \"2/7\"], \"regular_support\": false}, {\"c\": \"10\", \"weights\": [\"11/34\", \"6/17\", \"11/34\"], \"regular_support\": false}, {\"c\": \"100\", \"weights\": [\"101/304\", \"51/152\", \"101/304\"], \"regular_support\": false}], \"P3_variance\": \"2/9\", \"C4_regular_coefficients\": [1, 4, 6, 0, 1]}, \"elapsed_seconds\": 0.00033779998193494976}\r\n",
+      "fallas": [],
+      "salida": "salidas/C2_local.log",
+      "salidaIntento": "intentos/2026-10-07T22-48-59.607Z-30548/salidas/C2_local.intento-1.log"
+    }
+  ]
+}

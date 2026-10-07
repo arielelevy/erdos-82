@@ -1,0 +1,4 @@
+inicio R=0.0 (C3 = 0, T0 = 0, T1 = 0, F = 12)
+t=49 R=0.0025 (C3 = 1, T0 = 0, T1 = 0, F = 10) T=0.0481 0.3s
+t=1525 R=0.005 (C3 = 2, T0 = 0, T1 = 0, F = 10) T=0.0147 5.1s
+FIN best=0.005 (C3 = 2, T0 = 0, T1 = 0, F = 10) -> D:/Apps/Teorema/codigo/equipo_2026-10-07/O2_extremales/xor\G_xor_c2_n24_s2_gnp_sa_R0.005.edgelist

@@ -1,0 +1,34 @@
+{
+  "idCorrida": "2026-10-07T22-58-43.864Z-37580",
+  "estado": "17e27b21ac3e87b3",
+  "resultados": [
+    {
+      "id": "contraste-independiente",
+      "codigo": 0,
+      "error": null,
+      "ms": 456,
+      "huella": "979c0d9996233355",
+      "cola": "{\"graphs_independent\": 1099, \"subsets_independent\": 33866, \"certificate_quantities\": 9, \"disjoint_grafts\": 825, \"failures\": 0, \"independent_gate\": false}\r\n",
+      "fallas": [],
+      "salida": "salidas/contraste-independiente.log",
+      "salidaIntento": "intentos/2026-10-07T22-58-43.864Z-37580/salidas/contraste-independiente.intento-1.log",
+      "evidencia": [
+        "C3_pruebas/resultados/independiente.json"
+      ]
+    },
+    {
+      "id": "borde-herencia",
+      "codigo": 0,
+      "error": null,
+      "ms": 238,
+      "huella": "24974013c7e6014d",
+      "cola": "CONTROLES EXACTOS: cero fallas; no es PASS de la compuerta ni prueba asintótica.\r\n",
+      "fallas": [],
+      "salida": "salidas/borde-herencia.log",
+      "salidaIntento": "intentos/2026-10-07T22-58-43.864Z-37580/salidas/borde-herencia.intento-1.log",
+      "evidencia": [
+        "C3_pruebas/resultados/anclas_retomada.json"
+      ]
+    }
+  ]
+}

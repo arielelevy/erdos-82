@@ -1,0 +1,7 @@
+GATE n=1 graphs=1 discrepancies=0
+GATE n=2 graphs=2 discrepancies=0
+GATE n=3 graphs=8 discrepancies=0
+GATE n=4 graphs=64 discrepancies=0
+GATE n=5 graphs=1024 discrepancies=0
+GATE n=6 graphs=32768 discrepancies=0
+TOTAL graphs=33867 T0=10577 T1=10577 edge_energy=338079 discrepancies=0 threads=1

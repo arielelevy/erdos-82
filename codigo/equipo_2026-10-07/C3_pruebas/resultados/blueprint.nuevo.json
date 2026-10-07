@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "estados": [{"id": "entrada-grafo", "nombre": "Grafo por máscara de aristas", "url": "cli:C3_superlog.py", "observado": false}, {"id": "evidencia-json", "nombre": "Conteos y certificados JSON", "url": "file:C3_pruebas/resultados/exactos.json", "observado": true}],
+  "transiciones": [{"id": "enumerar-inducidos", "de": "entrada-grafo", "a": "evidencia-json", "accion": "Enumerar subconjuntos y guardar máximos exactos", "observado": false}],
+  "flujos": [{"id": "evaluar-spread", "nombre": "Regularidad y spread de inducidos", "valor": "alto", "estados": ["entrada-grafo", "evidencia-json"], "observado": false, "origen": "C3_superlog.py y log heredado"}, {"id": "puente-xor", "nombre": "XOR por pesos, términos anclados y certificados", "valor": "alto", "estados": ["entrada-grafo", "evidencia-json"], "observado": true, "origen": "C3_puente_xor_halving.py y puente_xor.json ejecutados directamente"}],
+  "elementos": []
+}

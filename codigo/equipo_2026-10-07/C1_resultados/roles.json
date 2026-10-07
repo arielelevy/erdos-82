@@ -1,0 +1,46 @@
+{
+  "mision": "C1: verificar el objeto F_H, injertos y cuenta de cobertura bajo F chico",
+  "limitacionTiempos": "No se capturó inicio/fin UTC de cada fase; no se inventan. La corrida tiene ventanas reales en actual.json e historial.db.",
+  "roles": [
+    {
+      "rol": "Explorer", "actor": "Codex /root C1", "modo": "secuencial",
+      "inicioUtc": null, "finUtc": null,
+      "entradas": ["PROTOCOLO.md", "PIZARRA.md", "C1_ensamblaje.jl", "C1_controls.log", "C1_gnp.log"],
+      "salidas": ["blueprint.nuevo.json"], "comandos": [],
+      "limitaciones": ["Programa de consola, sin interfaz web; observación por logs reales. No hay gate independiente. delta.mjs valida el blueprint; salida 1 porque no hay blueprint aprobado."]
+    },
+    {
+      "rol": "Analyser", "actor": "Codex /root C1", "modo": "secuencial",
+      "inicioUtc": null, "finUtc": null,
+      "entradas": ["documentos/ensamblaje_biseccion_2026-09-06.md", "C1_ensamblaje_F_chico.md"],
+      "salidas": ["requisitos.nuevo.json"], "comandos": [],
+      "limitaciones": ["La suficiencia matemática se revisó en la misma sesión; sin aceptación humana ni gate. certificar.mjs valida dos requisitos y registra un hueco; salida 1 por falta de aceptación."]
+    },
+    {
+      "rol": "Designer", "actor": "Codex /root C1", "modo": "secuencial",
+      "inicioUtc": null, "finUtc": null,
+      "entradas": ["requisitos.nuevo.json", "C1_ensamblaje.jl"],
+      "salidas": ["casos.nuevo.json", "mutaciones.nuevo.json", "C1_cuentas.py", "../C1_pruebas.json"],
+      "comandos": [{"argv": ["python.exe", "codigo/equipo_2026-10-07/C1_cuentas.py"], "codigo": 0, "log": "cuentas.json"}],
+      "limitaciones": ["Config y casos son controles experimentales dentro del encargo; artefactos de aceptación siguen propuestos. Mutaciones no aprobadas ni ejecutadas. trazabilidad.mjs salida 1: faltan casos positivos/negativos separados y vínculo del estado consola. No se ocultan estos cinco hallazgos."]
+    },
+    {
+      "rol": "Executor", "actor": "Codex /root C1", "modo": "secuencial",
+      "inicioUtc": null, "finUtc": null,
+      "entradas": ["../C1_pruebas.json"],
+      "salidas": ["actual.json", "historial.db", "controls.log", "cuentas.json"],
+      "comandos": [
+        {"argv": ["node", "C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.24/runner/validar.mjs", "codigo/equipo_2026-10-07/C1_pruebas.json"], "codigo": 0, "log": "Config válida, sin mutaciones"},
+        {"argv": ["node", "C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.24/runner/ejecutar.mjs", "codigo/equipo_2026-10-07/C1_pruebas.json"], "codigo": 1, "log": "actual.json"}
+      ],
+      "limitaciones": ["Intento sandbox spawn EPERM; repetido fuera del sandbox con autorización. Dos casos con salida 0; runner 1 por ausencia de baseline. No se usó --fijar ni --aceptar."]
+    },
+    {
+      "rol": "Detective", "actor": "Codex /root C1", "modo": "secuencial",
+      "inicioUtc": null, "finUtc": null,
+      "entradas": ["actual.json", "controls.log", "cuentas.json", "salidas/C1_cuentas.log"],
+      "salidas": ["informe.html", "defectos.nuevo.json"], "comandos": [],
+      "limitaciones": ["Compuerta no emite PASS: falta baseline; tampoco hay mutaciones aprobadas. La compuerta aborta con el mensaje No hay baseline.json. Controles locales no certifican el argumento asintótico."]
+    }
+  ]
+}

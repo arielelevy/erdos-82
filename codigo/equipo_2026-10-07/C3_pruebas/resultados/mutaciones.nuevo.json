@@ -1,0 +1,4 @@
+{
+  "version": 1,
+  "mutaciones": [{"id": "grado-externo", "requisito": "grados-inducidos-exactos", "archivo": "C3_superlog.py", "buscar": "(row & mask).bit_count()", "reemplazar": "row.bit_count()", "por_que": "Cuenta vecinos fuera del inducido; el evaluador por aristas explícitas debe distinguirlo."}, {"id": "signo-correccion-diagonal", "requisito": "puente-banda-halving", "archivo": "C3_puente_xor_halving.py", "buscar": "n * pair_sum - (n * n - 2 * total)", "reemplazar": "n * pair_sum + (n * n - 2 * total)", "por_que": "Rompe el signo de la identidad de q; el contraste contra A(d-dbar) debe notarlo."}]
+}

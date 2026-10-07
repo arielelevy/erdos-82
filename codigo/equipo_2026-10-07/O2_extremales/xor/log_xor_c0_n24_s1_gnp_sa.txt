@@ -1,0 +1,2 @@
+inicio R=0.0 (C3 = 0, T0 = 0, T1 = 0, F = 11)
+FIN best=0.0 (C3 = 0, T0 = 0, T1 = 0, F = 11) -> D:/Apps/Teorema/codigo/equipo_2026-10-07/O2_extremales/xor\G_xor_c0_n24_s1_gnp_sa_R0.0.edgelist

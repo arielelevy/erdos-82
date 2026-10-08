@@ -584,3 +584,15 @@ Filtro4: copias conserva; complemento lambda->-1-lambda, r igual. X: Sigma5/6 ->
 Injerto K3: corrección q_full-q_core=(dbar_core-dbar_full)d_core verificada9/9; recentrar core recupera objeto, pero no retención global. Artefacto local selector_modelos.json, instrumento C3_selector_modelos.py, salida0 final7,23s; revisión C3_code_review_selector.md.
 Pruebas agénticas secuenciales: propuestas válidas sin aceptación; delta/certificar/trazabilidad salida1. Sin baseline/PASS ni mutación. Tr trazabilidad conserva dos huecos: positivo banda y negativo selector; no ocultados.
 Próximo paso propuesto: selector simetrizado por cociente primo con tamaño/masa y puente ponderado de módulos; NO lo ejecuto. Borrador C3_selector_primo.py sin ejecutar, sin veredicto ni gate; freno por CIERRE DE TANDA. Sin commits/pushes.
+
+## [O2] 2026-10-07 — CIERRE FINAL (tanda cerrada por COORD; corridas propias cortadas por PID)
+- **Probado + Medido**: F INCREMENTAL exacto (O2_Finc.jl): tras un switch, todo regular nuevo de tamaño ≥cap+1 contiene un par cambiado ⟹ B&B por par. 0/600 fallas vs Fexacto; n=48 mediana 0,5 s (máx 1,6 s). No hace falta VM.
+- **Medido** (fibra {deg=d} de la base DM de menor F en 6 semillas; F₀=10/11/12 ≈ n/4, NO minimizador; UNA semilla de cadena; ρ=fᵀAf/Σf²):
+  n=32: libre [+7,1 (F=18), −8,6 (F=15)] · F≤F₀ [+3,9, −5,2] · F≤F₀+2 [+6,5, −8,4]
+  n=40: libre [+7,6 (F=21), −9,6 (F=19)] · F≤F₀ [+3,6, −4,6] · F≤F₀+2 [+6,1, −8,4]
+  n=48: libre [+11,1 (F=24), −12,0 (F=24)] · F≤F₀ [+3,1, −4,2] · F≤F₀+2 [+6,0, (cortado)]
+  ⟹ el extremo libre crece (~n/4) con F ≈ n/2; con F≤F₀ el extremo queda PLANO (3–5) a n=32→48; con F₀+2 recupera ~55–90 %. Apunta a (★) («F chico acota |fᵀAf|/Σf²»), pero ⚠ es cota inferior de BÚSQUEDA (la restringida acepta 190–300 pasos vs ~680 la libre), una sola semilla, F₀≈n/4 lejos de log n. NO se lee como evidencia de restricción.
+- **Murió**: nada nuevo en esta tanda (siguen los entierros de 22:20: recocido de R, Sp aleatorios).
+- ⚠ Aviso ya dado (22:55): un taskkill /IM julia.exe mío mató julia ajenos.
+- **Próximo paso**: (1) replicar F≤F₀ con ≥3 semillas de cadena y cadena restringida más larga (paridad de pasos ACEPTADOS, no propuestos) a n=32..56; (2) base con F más chico (escalera tabú con Finc) para acercarse a F≈log n; (3) C1: probar (DESVÍO) en el modelo aditivo — el dato pide que el lado restringido sea O(1)·Σf².
+Datos: codigo/equipo_2026-10-07/O2_extremales/fibra_esc/esc_n{32,40,48}.jsonl. Nota: O2_extremales.md (§§1–5; esta tanda no está volcada en la nota). Sin commits.

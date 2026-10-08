@@ -1,0 +1,4 @@
+{"quotient_order": 1, "hosts": 11, "profiles": 40, "common_certificates": 29}
+{"quotient_order": 2, "hosts": 253, "profiles": 3240, "common_certificates": 1807}
+{"quotient_order": 3, "hosts": 10901, "profiles": 515240, "common_certificates": 157001}
+{"hosts": 10901, "profile_checks": 515240, "common_certificates": 157001, "violations": 0, "special": {"K5_I5_common": [[1, 0]], "C5_spectrum": [[0, 0], [1, 0], [2, 0], [2, 1], [5, 2]], "K2_K5_I5_F": 6}}

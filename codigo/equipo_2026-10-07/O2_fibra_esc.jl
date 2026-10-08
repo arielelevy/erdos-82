@@ -3,7 +3,7 @@
 # Por signo: cadena RESTRINGIDA a F <= F0+delta con la decision incremental exacta (O2_Finc.jl) y cadena LIBRE
 # apareada (misma semilla, mismos P pasos y temperatura); ademas libre larga (20P) como referencia del extremo.
 # Reporta aceptados/rechazos (si la restringida se congela, su extremo es cota de BUSQUEDA, no restriccion).
-# O2 (Claude Opus 5.5), sin gate. uso: julia O2_fibra_esc.jl n P delta1[,delta2...] [signos]
+# O2 (Claude Opus 5.5), sin gate. uso: julia O2_fibra_esc.jl n P delta1[,delta2...] [signos] [semilla_cadena]
 include("O2_Finc.jl")
 using Random
 adjb(g, i, j) = (g.adj[i] >> (j - 1)) & 1 == 1
@@ -31,7 +31,7 @@ function cadena(g0, f, S2, signo, P, seed, cap)   # cap = typemax(Int) => libre
     best / S2, acc, rech, bh
 end
 
-function main(n, P, deltas, signos)
+function main(n, P, deltas, signos, sc = 7)
     dir = "D:/Apps/Teorema/codigo/equipo_2026-10-07/O2_extremales/fibra_esc"; mkpath(dir)
     base = nothing; F0 = typemax(Int); sb = 0
     for s in 1:6
@@ -42,15 +42,15 @@ function main(n, P, deltas, signos)
     escribir_edgelist("$dir/G_base_DM_n$(n)_s$(sb)_F$(F0).edgelist", base; cabecera = "O2 base DM n=$n seed=$(1000n+sb) F=$F0")
     println("{\"n\":$n,\"base_F\":$F0,\"rho0\":$(round(fAf(base,f)/S2,digits=3)),\"VarD\":$(round(S2/n,digits=2))}"); flush(stdout)
     for signo in signos
-        t = @elapsed (rL, aL, _, bL) = cadena(base, f, S2, signo, 20P, 7, typemax(Int))
+        t = @elapsed (rL, aL, _, bL) = cadena(base, f, S2, signo, 20P, sc, typemax(Int))
         tF = @elapsed FL = Fexacto(bL)[1]
-        escribir_edgelist("$dir/G_n$(n)_libre20P_s$(signo)_F$(FL).edgelist", bL; cabecera = "O2 fibra libre 20P signo=$signo rho=$rL F=$FL")
+        escribir_edgelist("$dir/G_n$(n)_sc$(sc)_libre20P_s$(signo)_F$(FL).edgelist", bL; cabecera = "O2 fibra libre 20P signo=$signo rho=$rL F=$FL")
         println("{\"n\":$n,\"signo\":$signo,\"libre20P\":[$(round(rL,digits=3)),$FL],\"seg\":$(round(t,digits=1)),\"tF\":$(round(tF,digits=1))}"); flush(stdout)
-        rl, al, _, bl = cadena(base, f, S2, signo, P, 7, typemax(Int))
+        rl, al, _, bl = cadena(base, f, S2, signo, P, sc, typemax(Int))
         Fl = Fexacto(bl)[1]
         for δ in deltas
-            t = @elapsed (rc, ac, rech, bc) = cadena(base, f, S2, signo, P, 7, F0 + δ)
-            escribir_edgelist("$dir/G_n$(n)_cons_d$(δ)_s$(signo).edgelist", bc; cabecera = "O2 fibra restringida F<=$(F0+δ) signo=$signo rho=$rc")
+            t = @elapsed (rc, ac, rech, bc) = cadena(base, f, S2, signo, P, sc, F0 + δ)
+            escribir_edgelist("$dir/G_n$(n)_sc$(sc)_cons_d$(δ)_s$(signo).edgelist", bc; cabecera = "O2 fibra restringida F<=$(F0+δ) signo=$signo rho=$rc")
             println("{\"n\":$n,\"signo\":$signo,\"delta\":$δ,\"cap\":$(F0+δ),\"P\":$P,\"libreP\":[$(round(rl,digits=3)),$Fl,$al],\"restringido\":[$(round(rc,digits=3)),$ac,$rech],\"seg\":$(round(t,digits=1))}")
             flush(stdout)
         end
@@ -58,4 +58,5 @@ function main(n, P, deltas, signos)
 end
 n = parse(Int, ARGS[1]); P = parse(Int, ARGS[2]); deltas = parse.(Int, split(ARGS[3], ","))
 signos = length(ARGS) >= 4 ? parse.(Int, split(ARGS[4], ",")) : [1, -1]
-main(n, P, deltas, signos)
+sc = length(ARGS) >= 5 ? parse(Int, ARGS[5]) : 7
+main(n, P, deltas, signos, sc)

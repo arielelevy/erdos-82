@@ -663,6 +663,27 @@ extremales de O2 (n = 17..26, F = 5–6): Σ(G), Σ(Ḡ) y Σ(G⊔Ḡ) son NEGAT
 pasa el filtro (3), y bajo (4) da positivos triviales. Hay que reformular Σ **por componente
 y por bloque de grado**, y medirlo sobre los extremales de O2 después de esa reformulación.
 
+## 5septies. Ronda 6 (PRIMO-RED), cortada por el cierre de tanda — parcial
+
+- **Probado (elemental): supermultiplicatividad bajo sustitución.** Si `R ⊆ V(Q)` es
+  `d`-regular en `Q` y cada `H_i` (`i ∈ R`) tiene un inducido `d'`-regular de tamaño `t` (el
+  mismo `t` y `d'` para todos), su unión en `Q[H_1..H_k]` es `(d' + dt)`-regular. Luego
+  `F(Q[H,…,H]) ≥ F(Q)·F(H)`. ⟹ en sustituciones **homogéneas** de profundidad `D` con primos de
+  tamaño `s`, `F ≥ F(Q)^D`, y `F ≤ K log n` fuerza `D = O(1)` (o sea, un primo de tamaño
+  `n^{Ω(1)}`). Con `H_i` distintos hace falta que coincidan los pares `(t, d')`: **abierto**.
+  Es el punto exacto de (PRIMO-RED) fuerte.
+- **Literatura (fuentes secundarias, NO leído el original):** Alon–Pach–Solymosi
+  (Combinatorica 21, 2001): la propiedad EH se preserva por sustitución. Schmerl–Trotter
+  (Discrete Math. 113, 1993): todo primo de orden `n ≥ 7` contiene un primo inducido de orden
+  **`n−2`** (`n−1` puede fallar: grafos críticos). ⟹ «ancho modular `≤ w`» = no hay primos
+  inducidos de orden `w+1` ni `w+2`, una clase hereditaria con finitos prohibidos.
+- **Condicional (cadena NO verificada en fuente):** si ancho modular acotado implicara
+  `hom ≥ n^{c(w)}`, entonces `F ≤ K log n` forzaría `w → ∞` (PRIMO-RED débil). Las rutas
+  plausibles son clique-width ≤ ancho modular ⟹ twin-width acotado ⟹ EH fuerte
+  (Bonamy–Geniet 2025, merge-width, sólo el abstract), o VC acotada (Nguyen–Scott–Seymour).
+  Falta leer cada eslabón. Para la forma fuerte (`|Q| ≥ n^{δ(K)}`) la literatura no da nada:
+  la clave es el punto abierto del primer ítem.
+
 ## 6. Fuentes
 
 - erdosproblems #82: https://www.erdosproblems.com/82 · foro: https://www.erdosproblems.com/forum/thread/82

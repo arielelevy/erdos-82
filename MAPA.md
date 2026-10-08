@@ -24,7 +24,11 @@ gadgets equivalen a #82 o caen. (b) Familia nueva «F chico ⟹ poca estructura 
 (`6T₁ ≤ nαF`, fibras, banda Hamming; gates cruzados de un agente). (c) El halving necesita
 `L·ε_L → ∞`; densidad da `Θ(1)` (entierro). (d) **Los conteos globales no deciden el halving**
 (testigo n=6); el puente es ANCLADO por grados (`q_x` vía P3/K2 anclados, C2). ⛔ «(★) = Lema 4.5»
-retractado el mismo día. Abierto vivo: signo/margen del estadístico anclado bajo F chico.
+retractado el mismo día. (e) ★ **Cierre: descomposición modular** — las 4 operaciones que conservan F
+chico (copias, complemento, `G⊔Ḡ`, `G⊔(G∨G)`) dejan intactos los cocientes primos; cota candidata
+`n ≤ (αω)^{log₂ s}` ⟹ F chico fuerza un cociente primo `exp(Ω(log n/log log n))` (sin gate).
+**Abierto vivo:** PRIMO-RED completo = compatibilidad de espectros en (SUST-w) (C2) + gate y antecedente
+de la cota de ancho (O1); el selector anclado, por cociente primo.
 
 **Prioridad revisada por Ariel (05/09): RAM congelada; pensar #82 desde F chico.**
 El primer control reclasifica F-DENS: para todo K equivale a #82; con «existe K»

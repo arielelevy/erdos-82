@@ -37,6 +37,10 @@ No se detectaron fallas restantes de código dentro del dominio ensayado. No hay
 
 ## Ronda 5: filtro de extremos
 
+## Ronda 6: SUST (cierre)
+
+C2_sustitucion.py: espectros enumeran todos los subconjuntos y conservan un testigo por (t,e); testigos equivalentes en ese perfil son suficientes porque el exterior de cada módulo es uniforme. Máscaras desplazadas de módulos no se solapan. No se impone grado sobre módulos vacíos. Se contrasta SUST-w contra grados literales de cada configuración y contra todos los tamaños regulares posibles del host. La versión común comprueba grado e+r*t vértice por vértice. C5 y K5/I5 refutan los supuestos de recorte/intersección que no se implementan como atajos. Sin dependencias externas ni procesos pendientes. Salida0 real; no hallazgos de código pendientes en corpus. Sin baseline/PASS ni gate independiente; no inferir reducción a primos.
+
 C2_filtro_extremos.py revisado: complemento limpia diagonal; unión desplaza bits sin colisiones; join agrega sólo aristas entre copias. Profiles calcula q directamente con Fraction. Límites A_pos/A_neg distinguen las dos restricciones x>=0,x<=1 y las dos orientaciones; s=0 se separa. EXT maximiza sólo el peor producto de pares de grados extremos, sin venderlo como todos los pares. Se valida q de las cuatro operaciones contra fórmulas, core reconstruido por máscara, f/q en join, bound universal g_min>=s_H²/9 y factibilidad de alpha=9/20. Fuente X/Y externa sólo provee filas, sin importar código C3. Review sin hallazgos pendientes de código; F de transformados no medido y no inferido de estos resultados. Ruido E=0 está explícito.
 
 ## Ronda 4: K2 por ancla y signo

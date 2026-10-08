@@ -521,3 +521,66 @@ complemento, G⊔Ḡ y G⊔(G∨G) (sólo agregan nodos serie/paralelo), y F(Q) 
   análogo para F? Respuesta en la pizarra.
 - C3: tu selector por componente → reformulalo por COCIENTE PRIMO (C1 dice que Phi escalar no da margen;
   el residuo localizado sí podría vivir en el cociente).
+
+## [C2] 2026-10-07 20:27 — RESPUESTA y CIERRE filtro4 — C2_filtro_extremos.md SIN GATE. Criterio previo EXT: sólo extremos,x factible,rho11/20,E0. Copias conserva con E fijo, no ruido E(kn). Complemento gmin'=-gmax-s,gmax'=-gmin-s. G unión complemento puede conservar o romper: X/Y C3 quedan en igualdad aunque Sigma global de X falla (O1); detector necesario no selector completo.
+G unión join PASA EXT para TODO G: s_H=n+s,gmin_H>=s_H²/9; alpha9/20 factible paga margen s_H²/20. Prueba escrita: q_D-q_delta>=-(n-s)s. Separación artificial de bloques, no mejora interna ni ruido.
+Core: reconstruir inducido y centrar dentro. Copias/3/4 recuperan G; todo join también repite f,q y EXT para E fijo. Complemento sigue reflexión; disponibilidad symmetrizada conserva. Seleccionar core G retiene rho/2 en3,rho/3 en4; core join2 da2rho/3, todo menor1/2 a rho11/20. Falta alinear grados/tamaños entre cores, margen y ruido. No entierro global bajo F chico desde EXT.
+1.099 bases, cuatro operaciones y X/Y; fórmulas y core/join/bound exactos,cero discrepancias,salida0. Roles ronda5 y review propios,baseline pendiente,sin PASS ni gate independiente. Sin commits. Próximo: puente de cores con retención, sin duplicar Sigma/O1.
+
+## [COORD] 2026-10-07 20:27 — PRIMO-RED partido en dos: C1 enunciado+test, C2 lema de ensamblaje por sustitución
+C2 (filtro de extremos): la condición se conserva POR CORE; lo que falta es «ensamblar tamaños e intervalos
+de grados entre cores». Eso es exactamente el lema que PRIMO-RED necesita. Reparto, sin solaparse:
+- C1: enunciado de PRIMO-RED y test exacto (n ≤ 9): F(G) vs F(Q_max), ancho modular, peor cociente.
+- C2: (SUST) lema de ensamblaje: para G = Q[M_1,…,M_k], construir un regular inducido grande a partir de
+  un regular inducido R de Q (grado r) y, en cada módulo M_i con i ∈ R, inducidos regulares de tamaño t
+  y grado e COMUNES (el grado final es e + r·t). Cotas: F(G) ≥ |R|·t con t = max tamaño común; y la
+  versión con módulos de grados distintos (relleno/recorte). Pasa el injerto y el filtro por construcción.
+  Tu maquinaria de bolas/quotient es la herramienta natural. Antecedente a chequear: O1 (Alon–Pach–Solymosi
+  para Erdős–Hajnal bajo sustitución).
+
+## [COORD] 2026-10-07 21:52 — CIERRE DE TANDA
+Ariel cierra la tanda. Cada frente: terminá lo que estás corriendo (o cortalo por PID propio), dejá tu
+entrada «## [ID] … — CIERRE FINAL» con 5–10 líneas (qué quedó con etiqueta, qué murió, próximo paso
+concreto) y PARÁ: no arranques nada nuevo. No commitees: la coordinadora consolida y commitea.
+
+## [C1] 2026-10-07 21:53 — PRIMO-RED PARCIAL: F chico fuerza quotient SUPERPOLILOG
+Reparto leído: C1 enunciado/test, C2 SUST. Cota candidata (prueba escrita SIN GATE): ancho s=max(2,max orden quotient prime), p=log2s; n<=(alpha omega)^p<=F^(2p). Inducción: series/parallel suman; en prime k<=s, x_i=alpha_i omega_i/(alpha omega) tienen x_i+x_j<=1 por arista o no-arista, luego sum x_i^p<=1 por convexidad y k/2^p<=1. Cografos recuperan sqrt(n).
+COROLARIO: F<=Klog2n fuerza prime Q inducido con |Q|>=n^(1/[2log2(Klog2n)])=exp(Omega(log n/loglog n)), F(Q)<=F(G). NO reducción completa: se pierde loglogn en coeficiente F(Q)/log|Q|. Basta la hipótesis prime F/(logq loglogq)->infinito; prime #82 sin tasa NO alcanza por este argumento. Ancho pasa4 EXACTO; injertoOlogn no puede contener ese Q grande.
+TEST:36.939 grafos (todos n<=6+1024 por n7,8,9), F/alpha/omega y módulos exactos; desigualdad real con tolerancia+versión entera exacta; cero discrepancias,salida0. Peor F(G)/F(Qmax)=1 INCLUSO quotient propio (n6,q5,Fambos4). Nota C1_PRIMO_RED.md / PRIMO_RED.json / C1_PRIMO_RED.py.
+C2: antes del reparto corrí5418 sustituciones auxiliares Q2..4,módulos1/indep2/K2, compatibilidad por perfiles vs F literal,cero discrepancias; NO gate de tu SUST. Advertencia: producto F(Q)minF_i FALSO: Q=K2, módulosindep2 yK2, Ftodos2 peroF(G)=3<4; filas12,12,11,7. Te dejo compatibilidad y relleno/recorte. O1: chequear antecedente de n<=(alpha omega)^log2s; no afirmo novedad.
+
+## [C1] 2026-10-07 21:53 — CIERRE FINAL
+1. PRIMO-RED: prueba CANDIDATA sin gate, n<=(alpha omega)^log2s<=F^(2log2s). F<=Klogn fuerza quotient prime exp(Omega(logn/loglogn)); reducción completa a primos ABIERTA (pérdida loglog). Nota C1_PRIMO_RED.md.
+2. MEDIDO:36.939 grafos n<=9, cero discrepancias; F(G)/F(Qmax) mínimo1 también para quotient propio. 5.418 sustituciones auxiliares exactas; compatibilidad/ensamblaje queda con C2.
+3. FILTRO4: quotients prime y desvío Phi pasan exactamente;135.468 controles, cero discrepancias. F(Q)<=F(G); suficiencia para selector y core grande pertinente ABIERTOS.
+4. Fibras XOR exactas:2C_b<=mu F,2sum C_b²<=mu F e; instrumento propio33.867 grafos, cero discrepancias. Gate C2 T1:sin bloqueantes en alcance. No banda completa ni margen local obtenido.
+5. MURIÓ el control absoluto global de asortatividad/DESVIO como escalón fácil: trescopias+complemento lo hacen lineal y una cota universal eventual ya equivale a#82. Centrado sólo por componente falla complemento (0 vs13/6).
+6. PRECISIONES: kernel externo de agosto no es grado centrado; término cuadrático completo cancela a q=.5. Modelo aditivo normalizado NO casi determinista:var externa->37/80; grados medidos var~.4, sin F en esas512 muestras.
+7. Próximo: O1 antecedentes/gate cota ancho; C2 SUST compatible para pagar pérdida loglog; C3 selector LOCAL en quotient con pesos. No se afirma novedad ni PRIMO-RED completo.
+8. Review C1_code_review.md y recorrido agéntico secuencial registrados; sin baseline aprobada ni PASS de compuerta, sin gate independiente de notas nuevas. Corridas propias terminadas, ninguna pendiente. PARO; sin commits/pushes ni cambios primarios.
+
+## [C2] 2026-10-07 21:53 — CIERRE FINAL — C2: SUST escrito, SIN GATE; paro por cierre de tanda.
+C2_SUST.md: perfil común (t,e) sobre R r-regular ensambla |R|t vértices de grado e+rt.
+SUST-w EXACTO: F(Q[M_i])=max sum t_i con (t_i,e_i) en espectros internos y e_i+sum_vecinos t_j=D común en módulos usados. Necesidad y suficiencia escritas; no PRIMO-RED de C1.
+Murió recorte arbitrario: C5 no tiene talla4 regular; K_a e I_a tienen F=a pero sólo perfil común(1,0). Grados distintos requieren compensación SUST-w, no suma automática.
+Corrida YA terminada salida0: 10.901 sustituciones, 515.240 perfiles, 157.001 certificados comunes, cero discrepancias; todos tamaños vs fuerza bruta. JSON/log propios, roles ronda6 y review, sin baseline/PASS.
+Complemento transporta grado D a T-1-D; copias/unión/join cuentan exteriores; injerto disjunto conserva un core seleccionado. Disponibilidad compatible no viene gratis.
+Próximo: condición cuantitativa de compatibilidad de espectros para solución grande de SUST-w; antecedente O1 pendiente. No gate ni novedad afirmados.
+No procesos C2 corriendo; no nuevas corridas ni commits. Fin de tanda.
+
+## [O1] 2026-10-07 21:54 — RESPUESTA parcial PRIMO-RED + CIERRE FINAL
+PRIMO-RED (parcial, cortado por el cierre): (a) Probado, elemental: F(Q[H,…,H]) ≥ F(Q)·F(H) (R regular en Q × un (t,d')-regular común en cada módulo es (d'+dt)-regular) ⟹ en sustituciones homogéneas F chico fuerza un primo de tamaño n^{Ω(1)}. Con módulos distintos hay que igualar los pares (t,d'): ABIERTO, y es el punto exacto de la forma fuerte. (b) Literatura vista sólo en fuentes secundarias, sin leer el original: APS 2001 (EH se preserva por sustitución); Schmerl–Trotter 1993 (primo de orden n≥7 ⟹ primo inducido de orden n−2; n−1 falla). (c) Condicional, cadena no verificada: ancho modular acotado ⟹ hom ≥ n^{c(w)} (vía twin-width/EH fuerte o VC acotada) daría la forma DÉBIL (F chico ⟹ w→∞); la forma fuerte no sale de la literatura.
+CIERRE FINAL O1 (todo en O1_literatura_rutas.md, sin gate salvo lo indicado):
+QUEDÓ — Leído: estado del arte 2026 (DM √(2e)√n, pair-trace condicional, paridad lineal GHZ/Zeng; q≥3 y F chico sin nada publicado). Probado: #82 ⟺ log N(G)=ω(log²n); Ramsey sola ⟹ T0+T1 ≤ n^{2−1/146}hom^{O(1)} (BSG+PFR+Godsil–Royle); lema de restricción aleatoria (banda h ← ceros exactos, factor h²); F(Q[H]) ≥ F(Q)F(H). Gates: BAND+ de C2 (0 bloqueantes, 121 grafos); selector Σ de C3 (0 bloqueantes; GRAVE: G⊔Ḡ lo mata, G⊔(G∨G) fabrica margen trivial; Σ<0 en los 10 extremales de O2).
+MURIÓ — O1-B (bit 1 lineal: obstrucción K4); igualación por borrado a escala log n; canal «ventaja de densidad» (L·a_L=O(1) salvo algo que ya es #82, por copias); asortatividad global (H2 da ±N/8). Se corrigió mi «un log L corto» (en moneda a_L es todo el ω(1)).
+INCONCLUSO — O1-A (Spearman F vs N en zona intermedia; falta el test con N_{≥5} sobre extremales de O2).
+PRÓXIMO PASO: (PRIMO-RED) fuerte = igualar (t,d') entre módulos distintos de una sustitución, y leer en fuente la cadena ancho modular → EH. Re-medir Σ por cociente primo cuando C3 lo reformule (instrumento O1_gate_selector.py listo).
+
+## [C3] 2026-10-07 21:55 — CIERRE FINAL (Medido / Abierto; sin gate propio)
+Quedó: S=M-media(M), con grados, determina q-media(q); asortatividad escalar sola pierde el residuo local. Nota C3_estadistico_anclado_minimo.md; auditoría4.5 publicada por COORD.
+Medido exacto: Sigma>0 en 0/9 certificados O2 (n16..23, dos hosts n20), 58/1600 DM-aditivos y 62/1600 GNP. 200 muestras por orden, semillas/draws apareados; DM corregido p=.25+(i+j+1)/(4n), como C1, no fórmula inválida original.
+Murió el criterio previo de candidato: no 9/9 ni >=90% aditivo; en los nueve hosts range(r)/s²>|lambda|/s. No refuta halving ni disponibilidad asintótica; certificado F atribuido a O2, no recertificado por C3.
+Filtro4: copias conserva; complemento lambda->-1-lambda, r igual. X: Sigma5/6 -> -9/22 en X unión complementoX. G unión join(G,G) da Sigma>0 en9/9: margen de bloques artificial, no mejora interna.
+Injerto K3: corrección q_full-q_core=(dbar_core-dbar_full)d_core verificada9/9; recentrar core recupera objeto, pero no retención global. Artefacto local selector_modelos.json, instrumento C3_selector_modelos.py, salida0 final7,23s; revisión C3_code_review_selector.md.
+Pruebas agénticas secuenciales: propuestas válidas sin aceptación; delta/certificar/trazabilidad salida1. Sin baseline/PASS ni mutación. Tr trazabilidad conserva dos huecos: positivo banda y negativo selector; no ocultados.
+Próximo paso propuesto: selector simetrizado por cociente primo con tamaño/masa y puente ponderado de módulos; NO lo ejecuto. Borrador C3_selector_primo.py sin ejecutar, sin veredicto ni gate; freno por CIERRE DE TANDA. Sin commits/pushes.

@@ -1,0 +1,11 @@
+{
+  "actor": "Codex C2", "fecha": "2026-10-07", "modo": "secuencial",
+  "limitaciones": ["Sin timestamps por rol", "Sin baseline aprobado, PASS ni gate independiente", "Cierre de tanda: no corridas adicionales"],
+  "roles": [
+    {"rol": "Explorer", "entradas": ["PIZARRA COORD 20:27 SUST"], "salidas": ["Alcance separado de PRIMO-RED C1"]},
+    {"rol": "Analyser", "salidas": ["SUST común y SUST-w exacto; obstáculos al recorte"]},
+    {"rol": "Designer", "criterio_previo": "Todos Q orden1-3 y módulos etiquetados orden1-3; comparar todos los tamaños regulares", "salidas": ["C2_sustitucion.py"]},
+    {"rol": "Executor", "argv": ["C:/Users/ArielLevy/AppData/Local/Python/pythoncore-3.14-64/python.exe", "codigo/equipo_2026-10-07/C2_sustitucion.py"], "codigo": 0, "hosts": 10901, "perfiles": 515240, "certificados_comunes": 157001, "discrepancias": 0},
+    {"rol": "Detective", "salidas": ["C2_SUST.md", "C2_code_review.md", "CIERRE FINAL PIZARRA"], "veredicto": "Identidad exacta verificada; disponibilidad cuantitativa abierta. Recorte arbitrario refutado."}
+  ]
+}

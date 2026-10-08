@@ -2,7 +2,7 @@
   "actor": "Codex C2, continuación desde adjunto pid-44580",
   "modo": "secuencial",
   "fecha": "2026-10-07",
-  "continuaciones": ["roles_ronda2.json", "roles_ronda3.json", "roles_ronda4.json", "roles_ronda5.json"],
+  "continuaciones": ["roles_ronda2.json", "roles_ronda3.json", "roles_ronda4.json", "roles_ronda5.json", "roles_ronda6.json"],
   "limitaciones": ["No se registraron timestamps por etapa: no se reconstruyen tiempos inventados.", "Sin aceptación de propuestas ni baseline; no hay PASS de compuerta.", "No hay UI en este instrumento matemático CLI; no se afirma navegación de app."],
   "roles": [
     {"rol": "Explorer", "inicioUtc": null, "finUtc": null, "entradas": ["PROTOCOLO.md", "PIZARRA.md", "C2_renovacion.py", "C2_pruebas.json"], "salidas": ["C2_renovacion.md: dominio y fuentes"], "comandos": [], "limitaciones": ["Reutilización del CLI y casos previos, sin blueprint de UI."]},

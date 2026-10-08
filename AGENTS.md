@@ -47,6 +47,14 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   de esa noche está **RETRACTADO** (C1: el `f` de L22ventana es perfil externo y a q=½ el término
   cuadrático se anula). Abierto vivo: signo/margen del estadístico anclado bajo F chico.
   `χ ≤ 2^{rank₂/2}+1` es Godsil–Royle 2001 (cita, no novedad). R3 y O1-B enterrados.
+  ★ **Cierre de la tanda: DESCOMPOSICIÓN MODULAR.** Las 4 operaciones que conservan F chico (copias,
+  complemento, `G⊔Ḡ`, `G⊔(G∨G)`) sólo agregan nodos serie/paralelo ⟹ los **cocientes primos son
+  invariantes exactos** y `F(Q) ≤ F(G)`. **Cota de ancho modular** (C1, prueba candidata SIN GATE,
+  36.939 grafos): `n ≤ (αω)^{log₂ s}` (s = orden máximo de cociente primo) ⟹ **F ≤ K log n fuerza un
+  cociente primo de tamaño `exp(Ω(log n/log log n))`**. La reducción completa a primos (PRIMO-RED)
+  pierde un `log log n`. (SUST-w) de C2 da `F(Q[M_i])` EXACTO por compatibilidad de espectros
+  `(t_i,e_i)`: ahí está el abierto. Antecedente (APS 2001, ancho modular) **sin chequear en fuente**.
+  Asortatividad global, densidad y selector Σ global: enterrados por el filtro de 4 operaciones.
 - **06/09, continuación del frente F chico: ensamblaje por interfaces.**
   `documentos/ensamblaje_biseccion_2026-09-06.md` completa la nota pendiente del 05/09:
   una interfaz central cuesta `Theta(s log s)` bits, y una jerarquía fija

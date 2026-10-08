@@ -1,0 +1,106 @@
+{
+  "graphs": 36939,
+  "substitution_checks": 5418,
+  "worst_ratio": {
+    "rows": [
+      10,
+      5,
+      2,
+      1
+    ],
+    "n": 4,
+    "width": 4,
+    "alpha": 2,
+    "omega": 2,
+    "F": 2,
+    "F_Qmax": 2,
+    "ratio": 1.0,
+    "proper_Q": false
+  },
+  "worst_proper_ratio": {
+    "rows": [
+      20,
+      12,
+      3,
+      2,
+      1,
+      0
+    ],
+    "n": 6,
+    "width": 5,
+    "alpha": 4,
+    "omega": 2,
+    "F": 4,
+    "F_Qmax": 4,
+    "ratio": 1.0,
+    "proper_Q": true
+  },
+  "product_bound_counterexample": {
+    "rows": [
+      12,
+      12,
+      11,
+      7
+    ],
+    "F": 3
+  },
+  "sample_examples": [
+    {
+      "rows": [
+        84,
+        36,
+        115,
+        80,
+        109,
+        86,
+        61
+      ],
+      "n": 7,
+      "width": 6,
+      "alpha": 3,
+      "omega": 4,
+      "F": 4,
+      "F_Qmax": 3,
+      "ratio": 1.3333333333333333,
+      "proper_Q": true
+    },
+    {
+      "rows": [
+        52,
+        24,
+        41,
+        6,
+        3,
+        69,
+        32
+      ],
+      "n": 7,
+      "width": 7,
+      "alpha": 3,
+      "omega": 3,
+      "F": 5,
+      "F_Qmax": 5,
+      "ratio": 1.0,
+      "proper_Q": false
+    },
+    {
+      "rows": [
+        72,
+        40,
+        0,
+        51,
+        72,
+        10,
+        17
+      ],
+      "n": 7,
+      "width": 4,
+      "alpha": 4,
+      "omega": 3,
+      "F": 4,
+      "F_Qmax": 2,
+      "ratio": 2.0,
+      "proper_Q": true
+    }
+  ]
+}

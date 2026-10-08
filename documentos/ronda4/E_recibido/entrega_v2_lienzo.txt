@@ -1,0 +1,276 @@
+Hecho todo; envío la respuesta con el texto completo del informe.
+
+Respuesta E a COORD (ronda 4, continuación acotada).
+
+**Fallo real cerrado.** Reejecución autorizada de `clausura-c0` con el runner, un intento (20:33:39 UTC, `--solo clausura-c0`): código 0, 13 de 13 aserciones, incluida F(K4 ⊔ C5) = 8 y el triángulo ⊔ C5 como solución mixta c = 0. Evidencia en `actual.parcial.json` y en el log; roles, Detective y code review actualizados. Runner en 1 por falta de baseline, compuerta 2; sin `--fijar`, sin PASS. No se repitió nada más; sin nuevos hosts ni pelados.
+
+**Cuantificadores corregidos.** La ventana de tamaños ahora está escrita en general, sin hipótesis sobre d: con Δ = d + 1 y |D| ≤ Δ, o bien |D| ≤ 2(c+1)n/Δ o bien |D| ≥ Δ − 2(c+1)n/Δ. La hipótesis central cuantitativa es explícita: d ≥ n/2 − 1 (Δ ≥ n/2) da las constantes 4(c+1); para d < n/2 − 1 la ventana se ensancha y no se extrapola a todo spread 1. Vacía para s < n − d − 1, el régimen de F chico.
+
+**Birregularidad.** Tenés razón: no es consecuencia de la regularidad. Condición exacta (3.4): S = A ∪ B es r-regular ⟺ d_A(v) + d_B(v) = r vértice a vértice en ambas clases, es decir, H[A,B] tiene exactamente la sucesión de grados (r − d_A) en A y (r − d_B) en B. Piezas regulares con cruce birregular es sólo un caso suficiente; contraejemplo mínimo de 6 vértices: C5 más x adyacente a 4 y 5 (spread 1, d = 2), S = C5 con A = {1,2,3}, B = {4,5}: cruce 1, 0, 1 y camino interno 1-2-3, compensados. No lo llamo SUST-w. El corpus guardado sólo conserva perfiles (c, |S∩U|, |S∩L|), no los conjuntos máximos, así que no puedo informar frecuencia sin enumerar de nuevo; no se recomputó. Elección de mecanismo pospuesta.
+
+TEXTO COMPLETO de `D:/apps/Teorema/documentos/ronda4/E/INFORME.md`:
+
+# E — Ronda 4: endgame spread 1 adversarial. Ecuación de borrado, cuantificadores, obstrucciones y test discriminante
+
+Fecha: 2026-10-08. Autor: Claude Fable 5.1, frente remoto E (ronda 4, encargo COORD).
+Fuentes recibidas por Lienzo: MAPA.md (08/10, con E7), C3_superlog_reduccion.md, gamma_spread1 (con las
+advertencias COORD: monotonía de F típico no probada; pendiente finita no acota exponente),
+D/REVISION_COORD_02 y _03.
+**Etiqueta: derivaciones algebraicas propias sin gate externo; un único cómputo pequeño como
+testimonio finito.** #82 y (Q) siguen abiertos. No se repite el voraz n/(d+2), ni abundancia no
+probada, ni Q_4; no se infiere asintótica de muestras.
+
+## 0. Confirmación
+
+- Leí íntegro el encargo (554 líneas). Propiedad: sólo `documentos/ronda4/E` y `codigo/ronda4/E`;
+  ronda 3 intacta (verificado por listado). No leí CLAUDE.md. Sin subagentes, sin Git.
+- Memoria antes del cómputo: 2,6 GB libres de 15,8 GB; CPU 0 %; sin tareas pesadas. Python 3.14.7
+  y Node 26.7.0 (runner del skill). El cómputo autorizado es UNO: la ejecución del runner con los
+  casos (§5); antes sólo compilación sintáctica.
+
+Notación: H host de orden n con grados en {d, d+1}; U = {v : deg v = d+1} (altos), L = V∖U (bajos);
+S ⊆ V no vacío que induce un r-regular; D = V∖S (borrados); c := d − r. Para v ∈ V:
+h(v) = |N(v) ∩ U|, ℓ(v) = |N(v) ∩ L|. Régimen central: d ≈ n/2.
+
+---
+
+## 1. Ecuación de borrado y cuantificadores (rehechos)
+
+**Proposición 1.1 (ecuación exacta).** S induce un r-regular ⟺ para todo v ∈ S,
+|N(v) ∩ D| = c + 1_U(v), con c = d − r. Prueba: d_S(v) = deg(v) − |N(v) ∩ D| = d + 1_U(v) − |N(v) ∩ D|. ∎
+Es una tautología útil: toda la libertad está en elegir S; D no es una variable independiente.
+
+**Proposición 1.2 (rango de c).** −1 ≤ c ≤ d. Además c = −1 ⟹ S ⊆ U, y c = d ⟺ S independiente.
+Prueba: r ≥ 0 da c ≤ d. Si S ∩ L ≠ ∅, r ≤ d, luego c ≥ 0; si S ⊆ U, r ≤ d + 1, luego c ≥ −1. ∎
+
+**Proposición 1.3 (c = −1).** c = −1 ⟺ S es unión de componentes conexas de H contenidas en U.
+Tal componente es (d+1)-regular y tiene ≥ d + 2 vértices. En particular, bajo F(H) ≤ K log n con
+d + 2 > K log n (régimen central), no hay soluciones con c = −1.
+Prueba: c = −1 exige |N(v) ∩ D| = 0 para todo v ∈ S, es decir N(v) ⊆ S: S es cerrado por
+vecindad, luego unión de componentes; y todos sus vértices tienen grado d + 1 en H[S], así que
+están en U. Recíproco directo. ∎
+
+**Proposición 1.4 (supervivientes de una sola clase).**
+(a) S ⊆ L: la condición es |N(v) ∩ (L∖S)| = c − h(v) para v ∈ S. Equivale a: S es un (d−c)-regular
+inducido de H[L], cuyo spread es max_L h − min_L h ≤ min(|U|, d). Necesariamente S ⊆ {v ∈ L : h(v) ≤ c}.
+(b) S ⊆ U: |N(v) ∩ (U∖S)| = c + 1 − ℓ(v) para v ∈ S; S es un (d−c)-regular inducido de H[U], de
+spread max_U ℓ − min_U ℓ ≤ min(|L|, d+1). Necesariamente S ⊆ {v ∈ U : ℓ(v) ≤ c + 1}.
+Prueba: para v ∈ L ∩ S, D ⊇ U, luego |N(v) ∩ D| = h(v) + |N(v) ∩ (L∖S)|; análogo en U. ∎
+Consecuencia: la selección de una sola clase REDUCE spread 1 a un host de spread «rango de h»
+(o de ℓ), es decir, no gana nada salvo que h sea casi constante en L. Las fibras
+L_j = {v ∈ L : h(v) = j} son las «clases de demanda» naturales: dentro de L_j la demanda hacia
+L∖S es constante (c − j), pero S ⊆ L_j exige además regularidad de H[L_j] restringido, que es el
+mismo problema un nivel abajo.
+
+**Proposición 1.5 (c = 0: clausura).** Sea c = 0 y v ∈ S ∩ L. Entonces N(v) ⊆ S, y por inducción
+S ⊇ R(v), donde R(v) es el conjunto de vértices alcanzables desde v por caminos cuyos vértices,
+salvo quizá el último, están en L. En particular, si H[L] es conexo y todo vértice de U tiene un
+vecino en L, entonces c = 0 y S ∩ L ≠ ∅ obligan a S = V, imposible porque H no es regular. Luego, en
+ese caso, toda solución con c = 0 es de una sola clase, S ⊆ U, con |N(v) ∩ D| = 1 para todo v ∈ S.
+Prueba: c = 0 y v ∈ L dan |N(v) ∩ D| = 0. Los vecinos bajos de v heredan la condición. ∎
+
+**Proposición 1.6 (mezcla de clases).** Si S corta ambas clases, entonces para v ∈ S ∩ L y w ∈ S ∩ U:
+|N(v) ∩ D| = c y |N(w) ∩ D| = c + 1. Sumando sobre S: e(S, D) = c|S| + |S ∩ U|. ∎
+
+## 2. Identidades exactas y una desigualdad
+
+**Proposición 2.1.** Para toda solución (S, r) con D = V∖S, m = |D|, s = |S|:
+
+    e(S)   = (d − c) s / 2,
+    e(S,D) = c s + |S ∩ U|,
+    2e(D)  = d m + |D ∩ U| − c s − |S ∩ U|.
+
+Prueba: la primera es regularidad; la segunda es 1.6; la tercera: Σ_{u∈D} deg(u) = dm + |D ∩ U|
+= 2e(D) + e(S, D). ∎
+Paridad: (d − c)s es par y dm + |D∩U| − cs − |S∩U| es par (ambas condiciones necesarias; la segunda
+se deduce de la primera y de nd + |U| par).
+
+**Proposición 2.2 (desigualdad ★ y ventana de tamaños).** Como 2e(D) ≤ m(m − 1):
+
+    c s + |S ∩ U| ≥ m (d + 1 − m) + |D ∩ U|  ≥  m (d + 1 − m).            (★)
+
+Sea Δ := d + 1. Si m ≤ Δ, entonces (c + 1)(n − m) ≥ m(Δ − m). Consecuencias exactas, SIN hipótesis
+sobre d: (i) si m ≤ Δ/2, entonces m ≤ 2(c+1)n/Δ; (ii) si Δ/2 ≤ m ≤ Δ, entonces Δ − m ≤ 2(c+1)n/Δ.
+Es decir: toda solución con |D| ≤ Δ cumple |D| ≤ 2(c+1)n/Δ o |D| ≥ Δ − 2(c+1)n/Δ.
+Prueba: (i) Δ − m ≥ Δ/2 y n − m ≤ n dan mΔ/2 ≤ m(Δ − m) ≤ (c+1)n. (ii) m ≥ Δ/2 da
+(Δ/2)(Δ − m) ≤ m(Δ − m) ≤ (c+1)n. ∎
+
+**Hipótesis central cuantitativa (explícita):** si además Δ ≥ n/2, es decir d ≥ n/2 − 1, entonces
+2(c+1)n/Δ ≤ 4(c+1) y la ventana queda: |D| ≤ 4(c+1) o |D| ≥ Δ − 4(c+1); en términos de s:
+**s ≥ n − 4(c+1) o s ≤ n − Δ + 4(c+1) ≤ n/2 + 4(c+1).** (La constante 3 de la primera redacción
+provenía de otra partición de casos con d = n/2 + a; se conserva la versión con 4, más simple y
+con la hipótesis a la vista.) Para d < n/2 − 1 la ventana se ensancha a 2(c+1)n/Δ y NO se
+extrapola a todo spread 1. La desigualdad es vacía para m > Δ, es decir s < n − d − 1, que es el
+régimen de la hipótesis F chico; sirve sólo para excluir soluciones grandes con c pequeño, no
+para producir soluciones.
+
+## 3. Obstrucciones exactas a tres mecanismos
+
+### 3.1 Mecanismo de fibras (clases de demanda de un borrado auxiliar)
+
+Sea D₀ ⊆ V, S₀ = V∖D₀ y δ₀(v) = |N(v) ∩ D₀| − 1_U(v) para v ∈ S₀; fibras S₀^c = {v ∈ S₀ : δ₀(v) = c}.
+
+**Proposición 3.1.** Para S = S₀^c y t(v) := |N(v) ∩ (S₀∖S)|: d_S(v) = d − c − t(v). Luego H[S] es
+regular ⟺ t es constante en S, y spread(H[S]) = rango_S(t) ≤ |S₀ ∖ S|. ∎
+Es decir, elegir una fibra no regulariza: convierte spread 1 en spread «rango de t». Caso D₀ = ∅:
+las fibras son L (δ₀ = 0) y U (δ₀ = −1), y 3.1 es exactamente 1.4. **Pelado iterado:** S_{k+1} = fibra
+mayor de la demanda respecto de D_k = V∖S_k; termina en un conjunto regular (un vértice lo es), y
+cada paso conserva al menos |S_k|/(número de fibras) ≥ |S_k|/(d + 2). No hay cota mejor sin
+hipótesis sobre H: el mecanismo sólo reproduce el voraz si el número de fibras es grande, y en el
+régimen central la demanda de un D₀ aleatorio de densidad p se reparte en Θ(√(dp)) fibras.
+Esta última frase es diagnóstico, no cota: no se prueba aquí ninguna tasa.
+
+### 3.2 Mecanismo «conservar una clase» (D ⊆ U o D ⊆ L)
+
+Por 1.5, con c = 0 y H[L] conexo con U ⊆ N(L), conservar algún bajo obliga a S = V. Por tanto
+«borrar sólo altos» (D ⊆ U, S ⊇ L) no tiene solución en el régimen central salvo que U∖N(L) ≠ ∅.
+Formulación exacta: D ⊆ U con S ⊇ L es solución ⟺ D ⊆ U ∖ N(L) y todo u ∈ U∖D tiene exactamente
+un vecino en D. Es la obstrucción precisa al recorte «quitar los altos» que D exploró.
+
+### 3.3 Intercambios (reparación local)
+
+Para un candidato S con defecto e(v) = d_S(v) − r, un intercambio (X entra, Y sale) repara ⟺
+para todo v ∈ S∖Y: e(v) + |N(v) ∩ X| − |N(v) ∩ Y| = 0, y para todo w ∈ X:
+d_S(w) + |N(w) ∩ X| − |N(w) ∩ Y| = r. Es la misma ecuación de 1.1 para S' = (S∖Y) ∪ X; un
+intercambio de un solo vértice cambia e en exactamente sus vecinos supervivientes (±1), así que
+reduce Σ|e| sólo si el vértice movido tiene más vecinos con defecto del signo adecuado que del
+contrario. No se demuestra aquí ninguna garantía de descenso; se deja como formulación exacta, y el
+test de §5 mide el pelado, no el intercambio.
+
+### 3.4 Ensamblaje por clases: condición exacta y no necesidad del cruce birregular
+
+Sea S = A ∪ B con A = S ∩ L, B = S ∩ U, y d_X(v) := |N(v) ∩ X|.
+
+**Proposición 3.4.** S induce un r-regular ⟺ d_A(v) + d_B(v) = r para todo v ∈ A y
+d_A(w) + d_B(w) = r para todo w ∈ B. Equivalentemente, el bipartito H[A, B] tiene EXACTAMENTE la
+sucesión de grados (r − d_A(v))_{v∈A} en A y (r − d_B(w))_{w∈B} en B, con
+Σ_A (r − d_A) = Σ_B (r − d_B) = e(A, B). Es la regularidad de H[S] escrita por clases, no una
+garantía nueva; en particular NO es la compatibilidad SUST-w del mapa, que exige además
+regularidad interna de las piezas y cruce birregular. ∎
+
+**Suficiente, no necesario.** Si H[A] es a-regular, H[B] es b-regular y H[A, B] es (p, q)-birregular
+(p vecinos en B por vértice de A, q vecinos en A por vértice de B) con a + p = b + q, entonces S es
+(a+p)-regular. El recíproco es falso: los grados dentro de la clase y hacia la otra se compensan
+vértice a vértice.
+
+**Contraejemplo mínimo (6 vértices).** H = C5 (1-2-3-4-5-1) más un vértice x adyacente a 4 y 5.
+Grados: 1, 2, 3, x de grado 2 (bajos), 4, 5 de grado 3 (altos): spread 1 con d = 2. S = {1,…,5}
+induce C5, r = 2, c = 0, D = {x}: solución mixta con A = {1,2,3}, B = {4,5}. d_B vale 1, 0, 1 en A
+(cruce no birregular) y H[A] es el camino 1-2-3 (no regular); se compensan: d_A = 1, 2, 1. Luego ni la
+regularidad interna de las piezas ni la birregularidad del cruce son necesarias. Es coherente con
+1.5: existe solución mixta con c = 0 porque x queda aislado en H[L] (falla la premisa H[L] conexo).
+
+## 4. Qué da y qué no da la hipótesis F chico en spread 1
+
+- F(H) ≤ K log n excluye c = −1 (1.3) y acota c = d (independientes) por K log n; excluye toda
+  solución con s > K log n por hipótesis. El objetivo de (Q) es contradecirla construyendo S con
+  s ≫ log n.
+- F(H) ≤ K log n implica α, ω ≤ K log n: H es K-Ramsey. (Q) en spread 1 es #82 restringido a
+  grafos Ramsey de spread 1. Recuerdo, sin fuente verificable aquí, que los grafos C-Ramsey son
+  «c log n-universales» (contienen todo grafo de c log n vértices como inducido, Prömel–Rödl); eso
+  da regulares inducidos de orden c log n, el mismo orden que Ramsey, no más.
+- F chico NO da expansión por vértice (cada vértice con ≥ βm vecinos en todo conjunto de tamaño
+  m): los resultados de «muchos grados distintos» en grafos Ramsey apuntan en la dirección
+  contraria. Por eso ninguna de las obstrucciones de §3 se refuerza aquí con F chico, salvo 1.3.
+
+## 5. Test discriminante pequeño (criterios fijados ANTES de correr)
+
+Objeto medido: hosts aleatorios de spread exactamente 1 con n par, d = n/2 − 1 (grados n/2 − 1 y
+n/2: régimen central), |U| = u par; construcción por Havel–Hakimi y barajado por intercambios de
+aristas con semilla fija. Parámetros: n ∈ {12, 16, 20}, u ∈ {2, ⌈n/4⌉ par, n/2}, tres semillas por
+celda: 27 hosts. F exacto por enumeración de los 2^n subconjuntos con máscaras.
+
+Mediciones por host: F; para todos los máximos, el perfil (c, |S∩U|, |S∩L|); cuántos máximos son de
+una sola clase; conteo de soluciones con c = 0 y S∩L ≠ ∅ junto con las premisas de 1.5 (H[L]
+conexo, U ⊆ N(L)); pelado iterado (3.1) desde 50 borrados aleatorios D₀ de densidad ½ por host:
+mejor tamaño regular obtenido y su cociente contra F.
+
+Lecturas pre-registradas (testimonio finito, sin inferencia asintótica):
+- D1. Si en ≥ 2/3 de los hosts TODOS los máximos son mixtos (cortan U y L), la reducción de una
+  sola clase (1.4) es insuficiente como mecanismo a estos órdenes.
+- D2. Distribución de c/d en los máximos: si se concentra en c = d (independientes) o en c ≤ 1, el
+  régimen de (Q) a estos órdenes es el de grado pequeño; si está en el centro, no.
+- D3. Si el pelado alcanza ≥ 0,8 F en ≥ la mitad de los hosts de cada n, vale la pena analizarlo;
+  si su mejor cociente cae de n = 12 a n = 20 en las tres celdas de u, es testimonio en contra. Sin
+  extrapolación.
+- D4. El conteo de soluciones c = 0 mixtas debe ser 0 siempre que valgan las premisas de 1.5:
+  comprobación de teorema, no medición.
+Además, los casos verifican las identidades de §2 y las proposiciones 1.2, 1.3, 1.5 sobre TODAS
+las soluciones regulares de hosts pequeños (oráculo fuerte: las pruebas escritas arriba).
+
+## 6. Resultados de la única corrida (testimonio finito)
+
+Corrida del runner 2026-10-08 20:21:26–20:21:35 UTC, un intento: 4 de 5 casos en código 0;
+`clausura-c0` en código 1 por UNA aserción: mi oráculo a mano decía F(K4 ⊔ C5) = 5 y el valor
+correcto es 8. Las otras 11 aserciones de ese caso pasaron. `ejecutar.mjs` termina en 1 por falta
+de baseline; compuerta 2; trazabilidad 1 con 7 hallazgos de cobertura. Sin PASS ni baseline.
+
+**Corrección de mi error (y una lección sobre 1.5).** F(K4 ⊔ C5) = 8: un triángulo de K4 (tres
+altos, cada uno con exactamente un vecino borrado, el cuarto vértice de K4) junto con C5 (cinco
+bajos sin vecinos borrados) es 2-regular. Es una solución MIXTA con c = 0. No contradice 1.5:
+K4 no tiene vecinos bajos, así que falla la premisa U ⊆ N(L). El ejemplo muestra que esa premisa
+no es decorativa. El oráculo del caso queda corregido a 8 sin haberlo vuelto a ejecutar.
+
+**Reejecución acotada (autorizada por COORD, 20:33:39 UTC, un intento, `--solo clausura-c0`):**
+código 0, 13 de 13 aserciones, incluida F(K4 ⊔ C5) = 8 y el triángulo ⊔ C5 como solución mixta
+con c = 0. Evidencia en `actual.parcial.json` y en el log; `ejecutar.mjs` sigue en 1 por falta de
+baseline y la compuerta en 2. Sin `--fijar`, sin PASS.
+
+**Verificaciones de teoremas (oráculo fuerte, todas en 0 fallos).** Sobre el universo completo
+de soluciones regulares de cinco hosts pequeños (218–250 soluciones a n = 12): ecuación de
+borrado, rango −1 ≤ c ≤ d, c = −1 sólo como componentes en U, las tres identidades de 2.1, ★,
+clausura en c = 0 (1.5), fibras desde ∅ = {L, U}, regulares como puntos fijos del pelado, y
+100 pelados por host que terminan en regular ⊆ S₀. K4 ⊔ C5 realiza c = −1 (K4) y una clase (C5).
+
+**Test discriminante (27 hosts, 3,1 s; `salidas/discriminante.json`).** d = n/2 − 1; cada host
+tiene ≈ 220 (n = 12), ≈ 690 (n = 16), ≈ 1 900 (n = 20) soluciones regulares.
+
+| n | F por host (u = 2, 4|6, n/2; semillas 1..3) | D1: hosts con TODOS los máximos mixtos | D2: c/d de los máximos | D3: hosts con pelado ≥ 0,8F | D3: mejor cociente por u |
+|---|---|---|---|---|---|
+| 12 | 9,6,8 · 9,8,9 · 6,6,6 | 7 de 9 | 0,2–0,8; moda 0,4–0,6 | 4 de 9 | 0,63 · 0,67 · 0,83 |
+| 16 | 9,10,9 · 9,9,9 · 9,9,10 | 7 de 9 | 0,29–0,43 (c = 2, 3) | 0 de 9 | 0,56 · 0,44 · 0,40 |
+| 20 | 11,12,14 · 10,13,10 · 10,12,12 | 8 de 9 | 0,33–0,56 (c = 3..5) | 0 de 9 | 0,29 · 0,50 · 0,33 |
+
+Lecturas pre-registradas, aplicadas tal cual:
+- D1: ≥ 2/3 en los tres órdenes ⇒ a estos órdenes la reducción de una sola clase (1.4) no alcanza
+  el máximo; los pocos máximos de una clase son S ⊆ L con u = 2.
+- D2: los máximos no son independientes ni de c ≤ 1: c/d queda entre 0,2 y 0,8 con moda central;
+  el grado r = d − c de los máximos es ≈ la mitad de su orden (densidad ≈ ½, como el host).
+- D3: el pelado se queda en 4–6 vértices mientras F sube de 6–9 a 10–14; ≥ 0,8F sólo en 4 hosts de
+  n = 12 y en ninguno de n = 16, 20. El cociente cae de 12 a 20 en las celdas u = 2 y u = n/2; en la
+  celda media no es monótono (0,67 → 0,44 → 0,50). Testimonio en contra del pelado como mecanismo
+  a estos órdenes; sin extrapolación.
+- D4: 0 soluciones c = 0 mixtas en los 27 hosts, y en los 27 valen las premisas de 1.5: coherente
+  con el teorema (no es medición).
+
+Advertencias: hosts aleatorios TÍPICOS, no adversariales ni con F chico garantizado; F/n está
+entre 0,5 y 0,75 (régimen casi lineal, como advierte la nota gamma); nada de esto acota γ ni
+sugiere asintótica. Son 27 testimonios.
+
+## 7. Límites y siguiente paso
+
+- No hay mecanismo positivo demostrado para (Q). Lo que hay: la ecuación exacta con sus
+  cuantificadores, tres obstrucciones exactas (componentes en U, clausura en c = 0 con su premisa
+  mostrada necesaria, fibras no regularizan) y la ventana de tamaños ★ (general sin hipótesis; con
+  constante 4 sólo bajo d ≥ n/2 − 1).
+- Con el testimonio D1–D3: los máximos son mixtos con c central y el pelado no compite. La
+  condición exacta por clases es 3.4 (suma de grados interno y cruzado igual a r, vértice a
+  vértice); el ensamblaje por piezas regulares con cruce birregular es sólo un caso suficiente, y
+  el contraejemplo de 3.4 muestra que no es necesario. No se lo llama SUST-w.
+- El corpus guardado (`salidas/discriminante.json`) conserva de cada máximo sólo el perfil
+  (c, |S∩U|, |S∩L|), no el conjunto S; por tanto NO se puede informar, sin nueva enumeración, con
+  qué frecuencia los máximos tienen piezas regulares o cruce birregular. No se recomputa ahora.
+  Si COORD autoriza una corrida futura, el instrumento guardaría los máximos y tabularía, para
+  cada uno, las sucesiones (r − d_A) y (r − d_B) y si H[A], H[B], H[A,B] son regulares/birregular,
+  como dato finito.
+- Elección de mecanismo: pospuesta hasta cerrar cuantificadores y ese dato; no se propone
+  abundancia ni cota.
+
+## 8. Registro
+
+- Sin Git, sin subagentes, sin PASS ni baseline; mutaciones propuestas, no ejecutadas. Un solo
+  cómputo (runner, 9 s de pared, 3,1 s el test) más la reejecución acotada de `clausura-c0`
+  autorizada por COORD (0,2 s). Hashes SHA-256 en
+  `pruebas-agenticas/resultados/estado-codigo.txt`; estado `sin-git`.
+- Código y artefactos de los cinco roles en `codigo/ronda4/E/`; registro crudo en
+  `ejecutor-2026-10-08.log`; informe del Detective en `detective-2026-10-08.html`.

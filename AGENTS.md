@@ -1,5 +1,28 @@
 # AGENTS.md — Erdős #82 (operativo)
 
+> **CIERRE 08/10, pedido de Ariel:** ronda cerrada; sin frentes de esta ronda trabajando.
+> Balance y próximos pendientes: `documentos/equipo_2026-10-08/CIERRE.md`.
+> Resultado 7/12 en Q4[R_r[G]] con revisión independiente de Sol; #82 y endgame abiertos.
+> El reparto que sigue es registro histórico, no orden de mantener sesiones activas.
+
+> **Prioridad 08/10, Ariel (ampliada):** coordinadora y cinco hijos: cuatro **Codex gpt-6.1-sol**
+> y un **Claude CLI claude-fable-5-1** para diversidad de opinión,
+> tres locales y dos remotos por Lienzo. Lanzamiento real sujeto a capacidad, registrado en RONDA.
+> Esta orden sustituye para esta ronda la regla
+> histórica de turnos y la de proponer un solo frente. Estado vigente: `MAPA.md` y
+> `documentos/equipo_2026-10-08/RONDA.md`. La tanda 2 de F1–F5 ya está integrada al mapa:
+> PRIMO-RED de F2 tiene gate cruzado F1; la mejora a `n^(1-o(1))` sigue candidata sin gate.
+> SUST-w no es requisito de esa reducción. Banda simple no es halving óptimo. #82 abierto.
+> **B, 08/10:** LP fraccional F4 no es simétrico por complemento (K1,3: 3; complemento: 5/2).
+> El predicado entero sí lo es. Cuotas con exclusiones arbitrarias equivalen a P_L; F chico abierto.
+> B §8: A+I/2 repara simetría; cuotas condicionadas redondean estrella y bimodal sin exclusiones.
+> Prueba escrita sin gate; disponibilidad F chico abierta. Executor corrió cero casos, sin PASS.
+> **B §11:** sustitución Q_t[G] limita la ventaja LP a O(1/t) y F crece ≤2t.
+> Una garantía LP uniforme con L·ε_L no acotado en la cola ya implica #82 sin endgame
+> (derivación escrita, sin gate/cómputo nuevo). Pasar al halving ENTERO; no lo refuta ese dual.
+> `PARA_EL_QUE_SIGA.md` fue retirado de la raíz; certificados íntegros en
+> `historia/PARA_EL_QUE_SIGA_archivo_2026-10-08.md`. El estado histórico inferior se consulta por tema.
+
 > Se lee en **cada** request: **mantenerlo corto**. Narrativa → `historia/`. Detalle → notas
 > que se leen sólo cuando hacen falta. **El histórico completo de este archivo (versión de
 > 1227 líneas, con todo el detalle de R1 del 17–19/08) está en
@@ -22,7 +45,7 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
                                                el paper es el vehículo, no la meta)
 2b. paper/PLAN_unificado_2026-08-22.md      ← el CONTRATO del manuscrito (qué entra, etiqueta)
 3. MAPA.md                                  ← mapa de decisión, sólo vigente
-4. PARA_EL_QUE_SIGA.md                      ← LOS ENTIERROS con certificado (lo que
+4. historia/PARA_EL_QUE_SIGA_archivo_2026-10-08.md ← consulta temática de entierros (lo que
                                                ahorra meses: 16 herramientas y 4
                                                obstrucciones descartadas con prueba)
 5. historia/claude_jornada_2026-08-20_21.md ← qué pasó en la última jornada
@@ -52,8 +75,10 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   invariantes exactos** y `F(Q) ≤ F(G)`. **Cota de ancho modular** (C1, prueba candidata SIN GATE,
   36.939 grafos): `n ≤ (αω)^{log₂ s}` (s = orden máximo de cociente primo) ⟹ **F ≤ K log n fuerza un
   cociente primo de tamaño `exp(Ω(log n/log log n))`**. La reducción completa a primos (PRIMO-RED)
-  pierde un `log log n`. (SUST-w) de C2 da `F(Q[M_i])` EXACTO por compatibilidad de espectros
-  `(t_i,e_i)`: ahí está el abierto. Antecedente (APS 2001, ancho modular) **sin chequear en fuente**.
+  perdía un `log log n` en esta primera tanda; **superado por F2 en tanda 2**, con gate cruzado F1.
+  (SUST-w) de C2 da `F(Q[M_i])` EXACTO por compatibilidad de espectros `(t_i,e_i)`, pero no es
+  requisito de la reducción F2. Antecedentes leídos por F1 en tanda 2: APS trata H-free;
+  CPST da una consecuencia cualitativa. Mejora F1 §4 todavía sin gate independiente.
   Asortatividad global, densidad y selector Σ global: enterrados por el filtro de 4 operaciones.
 - **06/09, continuación del frente F chico: ensamblaje por interfaces.**
   `documentos/ensamblaje_biseccion_2026-09-06.md` completa la nota pendiente del 05/09:

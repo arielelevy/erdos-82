@@ -1,0 +1,22 @@
+Entrega E, ronda 4 (endgame spread 1). Todo en `documentos/ronda4/E/INFORME.md` y `codigo/ronda4/E/`; ronda 3 intacta.
+
+**Confirmación.** Memoria antes del cómputo 2,6 GB libres, CPU 0 %. Un solo cómputo: la corrida del runner (9 s de pared; el test, 3,1 s). Sin Git, sin subagentes, sin CLAUDE.md, sin PASS ni baseline, mutaciones propuestas y no ejecutadas.
+
+**Álgebra y cuantificadores (Parte I–II del informe, pruebas escritas).**
+- Ecuación exacta: S induce r-regular ⟺ |N(v) ∩ D| = c + 1_U(v) para todo v ∈ S, c = d − r. Es tautología: toda la libertad está en S.
+- Rango −1 ≤ c ≤ d; c = −1 ⟺ S es unión de componentes de H contenidas en U (son (d+1)-regulares de orden ≥ d + 2, imposibles bajo F ≤ K log n en régimen central); c = d ⟺ independiente.
+- Una sola clase: S ⊆ L equivale a un regular inducido de H[L], cuyo spread es el rango de h(v) = |N(v) ∩ U|; igual para U con ℓ. No gana nada salvo h casi constante.
+- c = 0 (clausura): un bajo superviviente obliga N(v) ⊆ S y por propagación S ⊇ R(v); si H[L] es conexo y U ⊆ N(L), no hay soluciones c = 0 mixtas. La premisa es necesaria: F(K4 ⊔ C5) = 8 con triángulo ⊔ C5, solución mixta c = 0 porque K4 no tiene vecinos bajos.
+- Identidades: e(S,D) = c|S| + |S∩U|; 2e(D) = d|D| + |D∩U| − c|S| − |S∩U|; desigualdad ★ c|S| + |S∩U| ≥ |D|(d+1−|D|) + |D∩U|, que da la dicotomía: toda solución con más de la mitad de los vértices tiene |S| ≤ n/2 + 3(c+1) o |S| ≥ n − 4(c+1); vacía en el régimen de F chico.
+- Obstrucciones a mecanismos: fibras de demanda de un borrado auxiliar no regularizan (spread de la fibra = rango de t(v) = |N(v) ∩ otras fibras|), el pelado iterado sólo garantiza |S|/(d+2) por paso; «borrar sólo altos» exige D ⊆ U∖N(L) con exactamente un vecino en D por alto superviviente; intercambios formulados exactamente, sin garantía de descenso.
+
+**Test discriminante pre-registrado (27 hosts, n ∈ {12,16,20}, d = n/2 − 1, u ∈ {2, n/4 par, n/2}, 3 semillas; F exacto por enumeración; 50 pelados por host).** Testimonio finito, sin extrapolación:
+- D1: todos los máximos son mixtos en 7/9, 7/9 y 8/9 hosts: la reducción de una clase no alcanza el máximo a estos órdenes.
+- D2: c/d de los máximos entre 0,2 y 0,8 con moda central; los máximos tienen grado ≈ mitad de su orden, no son independientes ni de c ≤ 1.
+- D3: el pelado se queda en 4–6 vértices mientras F sube de 6–9 a 10–14; ≥ 0,8F sólo en 4 hosts de n = 12; el cociente cae en las celdas u = 2 y u = n/2 y no es monótono en la celda media. En contra del pelado a estos órdenes.
+- D4: 0 soluciones c = 0 mixtas en los 27 hosts (premisas de 1.5 válidas en todos): coherente con el teorema.
+- Hosts típicos, no adversariales; F/n entre 0,5 y 0,75 (régimen casi lineal, como advierte gamma).
+
+**Estado real del código.** Cinco roles secuenciales, code review antes de correr, compilación sintáctica previa. Corrida única: 4 de 5 casos en código 0. `clausura-c0` falló por una sola aserción: mi oráculo a mano decía F(K4 ⊔ C5) = 5 y el instrumento dio 8, que es lo correcto (triángulo ⊔ C5). Oráculo corregido en el script y documentado en Detective y code review; **no se volvió a ejecutar**. Verificaciones de teoremas en cero fallos: identidades, rango, componentes, ★, clausura, fibras desde ∅ = {L, U}, puntos fijos del pelado. `ejecutar.mjs` 1 por falta de baseline, compuerta 2, trazabilidad 1 con 7 hallazgos.
+
+**Siguiente paso propuesto, sin abundancia ni cota:** medir en una próxima corrida autorizada, sobre los mismos 27 hosts, si los máximos mixtos tienen cruce H[S∩L, S∩U] biregular (compatibilidad SUST-w sin módulos: d_A(v) + d_B(v) = d − c en ambas clases), que es lo que habilitaría un ensamblaje por piezas. Pendiente también reejecutar `clausura-c0` con el oráculo 8. Quedo esperando.

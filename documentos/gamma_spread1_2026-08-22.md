@@ -1,5 +1,12 @@
 # [VM-4] `gamma` en spread 1: tres órdenes certificados, pendiente `0,669` — y el cuarto orden es PRESUPUESTO, declarado por el criterio prefijado
 
+> **Advertencia COORD, 08/10/2026:** se conservan los datos y la narrativa histórica inferior,
+> pero se retiran dos inferencias: una pendiente sobre cotas inferiores en tres órdenes NO
+> acota un exponente asintótico; tampoco se probó que F de muestras típicas tenga que crecer
+> monótonamente entre órdenes. La caída del mínimo observado no identifica por sí sola su causa
+> como presupuesto del solver. Los límites de cómputo documentados son evidencia de limitaciones
+> del instrumento, no una demostración de aquella causalidad ni del endgame adversarial.
+
 > **Qué es esto.** El slot `[VM-4]` del paper: medir el exponente `γ` de `F` en grafos de
 > spread exactamente 1, que es la coordenada del endgame `(Q)`. Tres diseños de instrumento,
 > uno de ellos una regresión mía, y un criterio de corte que se cumplió.

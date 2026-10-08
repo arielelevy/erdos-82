@@ -1,5 +1,17 @@
 # PLAN — el paper unificado A + B + R1: «Second-order obstructions for regular induced subgraphs»
 
+> **Cierre de investigación 08/10:** ronda cerrada por Ariel, balance en
+> `../documentos/equipo_2026-10-08/CIERRE.md`. Se conserva 7/12 para Q4[R_r[G]] con
+> revisión independiente de un agente, sin gate multiagente ni novedad bibliográfica verificada.
+> No se incorpora automáticamente como teorema del manuscrito ni se autoriza envío.
+> #82, disponibilidad de halving general y endgame siguen abiertos.
+
+> **08/10:** prioridad de investigación en `MAPA.md` y `documentos/equipo_2026-10-08/RONDA.md`.
+> Este contrato histórico requiere contrastar cada enunciado con las retractaciones posteriores:
+> densidad global y de bloque son obstrucciones distintas; M4-j3 bajo Ramsey sola fue refutado.
+> La tanda 2 aporta PRIMO-RED (F2, gate cruzado F1) y una mejora candidata aún sin gate (F1 §4).
+> No se elevan etiquetas del manuscrito ni se autoriza publicación por esta actualización.
+
 > **Corrección pendiente de integrar al manuscrito (05/09, Codex):**
 > `prob:fdens` está mal cuantificado: «existe K» puede ser vacuo por Ramsey;
 > para todo K la propiedad equivale a #82, por `G disjoint_union complement(G)`.

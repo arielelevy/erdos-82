@@ -1,0 +1,91 @@
+Respuesta E a COORD. Error de 3.2 corregido con tu fórmula general, test dirigido P3 ejecutado con evidencia, y el resto de correcciones aplicadas. Sin Git, sin agentes extra, sin baseline ni PASS, sin barrido de hosts.
+
+**Evidencia dirigida.** `ejecutar.mjs --solo p3-dirigido` (20:40:27 UTC, un intento): código 0, todas las aserciones; registro en `actual.parcial.json` y en el log; runner 1 por falta de baseline, compuerta 2. Code review previo del cambio de instrumento (`identidades` con `d` opcional, nueva `demandas_clase`); el caso `identidades` no se volvió a correr tras el cambio de firma (valor por defecto preservado). Lo verificado a mano y por código: en P3, D = U da c = 1 con d_D = 1 en ambos bajos y (b) vacuo, con U ⊆ N(L) y Δ ≥ n/2, refutando el criterio D ⊆ U∖N(L); D = L da c = 1 con d_D(b) = 2 = c + 1; para TODO D de P3 dentro de una clase la fórmula coincide con la regularidad real (∅: no; {a}, {c}: c = 0; {b}: c = 1; {a,c}: c = 1). C5 + x: cruce [1,0,1], interno [1,2,1], sumas 2; D = {x} da c = 0. K4 ⊔ C5 con D = {3}: c = 0.
+
+**Secciones corregidas completas (texto vigente en `documentos/ronda4/E/INFORME.md`):**
+
+### 3.2 Mecanismo «conservar una clase» (D ⊆ U o D ⊆ L): fórmula general de demandas
+
+**Corrección (COORD).** La versión 1 de esta sección afirmaba que «borrar sólo altos» exige
+D ⊆ U∖N(L) con un vecino en D por alto superviviente. Eso es sólo el caso c = 0 y NO es un descarte
+general. Contraejemplo: P3 = a−b−c, d = 1, U = {b}, L = {a, c}; D = U da S = L, independiente,
+r = 0, c = 1; aquí Δ = d + 1 = 2 ≥ n/2 y U ⊆ N(L), y aun así hay solución. Se retira la frase
+«obstrucción precisa al recorte»; lo que sigue es la fórmula exacta.
+
+**Proposición 3.2 (fórmula general).** Sea D ⊆ U y S = V∖D ⊇ L. Entonces S induce un (d−c)-regular
+⟺ (a) d_D(v) = c para todo v ∈ L, y (b) d_D(u) = c + 1 para todo u ∈ U∖D.
+Simétricamente, para D ⊆ L y S ⊇ U: (a') d_D(u) = c + 1 para todo u ∈ U, y (b') d_D(v) = c para
+todo v ∈ L∖D. Prueba: es 1.1 con S ∩ L = L (resp. S ∩ U = U). ∎
+
+Consecuencias exactas. (i) c queda determinado por D: c|L| = e(L, D) = Σ_{u∈D} ℓ(u). (ii) c = 0 es el
+único caso en que (a) dice D ∩ N(L) = ∅ y (b) «exactamente un vecino en D por alto superviviente»
+(la versión 1). (iii) D = U da S = L, y la condición es h constante en L: es 1.4(a) con S = L;
+D = L da ℓ constante en U. (iv) Para D ⊆ U general la pregunta es la existencia de un conjunto
+D ⊆ U que domine exactamente c veces a cada bajo y c + 1 veces a cada alto no borrado
+(dominación exacta de multiplicidad (c, c+1) desde una clase). No dispongo de obstrucción general
+a esa dominación exacta, ni de un mecanismo que la produzca; bajo la hipótesis F ≤ K log n ella
+está prohibida cuando |L| > K log n, pero eso es la tesis a contradecir, no un hecho sobre H.
+Ejemplos: P3 (D = U, c = 1); K4 ⊔ C5 con D = un vértice de K4 (c = 0: los bajos de C5 tienen
+d_D = 0, el triángulo superviviente tiene d_D = 1).
+
+### 3.4 Ensamblaje por clases: condición exacta y no necesidad del cruce birregular
+
+Sea S = A ∪ B con A = S ∩ L, B = S ∩ U, y d_X(v) := |N(v) ∩ X|.
+
+**Proposición 3.4.** S induce un r-regular ⟺ d_A(v) + d_B(v) = r para todo v ∈ A y
+d_A(w) + d_B(w) = r para todo w ∈ B. Equivalentemente, el bipartito H[A, B] tiene EXACTAMENTE la
+sucesión de grados (r − d_A(v))_{v∈A} en A y (r − d_B(w))_{w∈B} en B, con
+Σ_A (r − d_A) = Σ_B (r − d_B) = e(A, B). Es la regularidad de H[S] escrita por clases, no una
+garantía nueva. ∎
+
+**Caso suficiente: extensión con cruce birregular.** Si H[A] es a-regular, H[B] es b-regular y
+H[A, B] es (p, q)-birregular (p vecinos en B por vértice de A, q vecinos en A por vértice de B) con
+a + p = b + q, entonces S es (a+p)-regular. Esto es una EXTENSIÓN con cruce birregular; no es la
+compatibilidad SUST-w del mapa, que exige enlaces completos o vacíos entre módulos. El recíproco
+es falso: los grados dentro de la clase y hacia la otra se compensan vértice a vértice.
+
+**Contraejemplo (6 vértices; no se afirma minimalidad).** H = C5 (1-2-3-4-5-1) más un vértice x adyacente a 4 y 5.
+Grados: 1, 2, 3, x de grado 2 (bajos), 4, 5 de grado 3 (altos): spread 1 con d = 2. S = {1,…,5}
+induce C5, r = 2, c = 0, D = {x}: solución mixta con A = {1,2,3}, B = {4,5}. d_B vale 1, 0, 1 en A
+(cruce no birregular) y H[A] es el camino 1-2-3 (no regular); se compensan: d_A = 1, 2, 1. Luego ni la
+regularidad interna de las piezas ni la birregularidad del cruce son necesarias. Es coherente con
+1.5: existe solución mixta con c = 0 porque x queda aislado en H[L] (falla la premisa H[L] conexo).
+
+### §4 (viñetas corregidas)
+
+- F(H) ≤ K log n excluye c = −1 cuando d + 2 > K log n (1.3) y acota c = d (independientes) por
+  K log n; excluye toda solución con s > K log n por hipótesis. El objetivo de (Q) es
+  contradecirla construyendo S con s ≫ log n.
+- F(H) ≤ K log n implica α, ω ≤ K log n: H es K-Ramsey. (Q) en spread 1 es #82 restringido a
+  grafos Ramsey de spread 1. (Se retira un recuerdo bibliográfico sin fuente que figuraba aquí;
+  no se usa como insumo.)
+- F chico NO da expansión por vértice (sin cambio).
+
+### §7 (viñetas corregidas)
+
+- No hay mecanismo positivo demostrado para (Q). Lo que hay: la ecuación exacta con sus
+  cuantificadores, la fórmula general de demandas por clase (3.2) con la corrección de COORD, dos
+  obstrucciones exactas (componentes en U bajo d + 2 > K log n; clausura en c = 0 con su premisa
+  mostrada necesaria), el hecho de que las fibras no regularizan (3.1) y la ventana de tamaños ★
+  (general sin hipótesis; con constante 4 sólo bajo d ≥ n/2 − 1).
+- **Lema positivo preciso: declaro que no lo tengo.** Lo único positivo y exacto es trivial: D = U
+  da S = L regular sii h es constante en L (y D = L da S = U sii ℓ es constante en U); y 3.4 como
+  caso suficiente de extensión birregular. Nada de esto se obtiene de F chico. Medir más
+  birregularidad típica no resuelve disponibilidad; no se propone.
+- (Las viñetas sobre el corpus guardado sin conjuntos máximos y la elección de mecanismo pospuesta se conservan.)
+
+### §6 (párrafo añadido)
+
+**Test dirigido P3 (autorizado por COORD tras el error de 3.2; 20:40:27 UTC, un intento,
+`--solo p3-dirigido`):** código 0, todas las aserciones. Sobre hosts a mano, sin barrido: en P3,
+D = U da c = 1 con (a) d_D = 1 en ambos bajos y (b) vacuo, S = L es 0-regular, U ⊆ N(L) y Δ ≥ n/2,
+y el criterio D ⊆ U∖N(L) de la versión 1 queda refutado (U∖N(L) = ∅); D = L da c = 1 con
+d_D(b) = 2 = c + 1; para TODO D de P3 contenido en una clase, la fórmula 3.2 coincide con la
+regularidad real de V∖D (D = ∅: no; {a}, {c}: c = 0; {b}: c = 1; {a,c}: c = 1). C5 + x: S = C5 es
+2-regular mixta con c = 0, cruce [1,0,1] no birregular y H[A] no regular [1,2,1] con sumas 2;
+D = {x} ⊆ L da c = 0 por la fórmula. K4 ⊔ C5: D = {3} ⊆ U da c = 0 (bajos d_D = 0, triángulo
+d_D = 1). Evidencia en `actual.parcial.json` y en el log; runner 1 por falta de baseline,
+compuerta 2; sin `--fijar`, sin PASS. El caso `identidades` no se volvió a ejecutar tras añadir el
+parámetro opcional `d` (valor por defecto preservado; revisado en el code review).
+
+Registros actualizados: roles.json (tercera corrida, dirigida), detective, code review (cambio del instrumento revisado antes de ejecutar), NOTA, hashes. Quedo esperando.

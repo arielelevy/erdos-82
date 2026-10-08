@@ -24,7 +24,7 @@ Para tamaños comunes t, módulos con e_i distintos se pueden ensamblar sólo si
 
 ## Dos obstáculos exactos
 
-1. Módulos K_a e independiente de orden a tienen F=a cada uno, pero su intersección de espectros no vacíos es sólo {(1,0)}. El tamaño común puede ser 1 aunque ambos F crezcan arbitrariamente. Para Q=K2, el ensamblaje uniforme da 2; SUST-w permite tomar un vértice del clique y todos los a independientes, grado1, tamaño a+1. Esto no es una pérdida del grafo, sino de la exigencia de perfil común.
+1. Módulos K_a e independiente de orden a tienen F=a cada uno, pero su intersección de espectros no vacíos es sólo {(1,0)}. El tamaño común puede ser 1 aunque ambos F crezcan arbitrariamente. Para Q=K2, el ensamblaje uniforme da 2; SUST-w permite tomar los a vértices del clique y UN vértice del módulo independiente: inducen K_(a+1), de grado a, tamaño a+1. Esto no es una pérdida del grafo, sino de la exigencia de perfil común. **Corrección COORD 08/10:** la selección inversa escrita antes induce K_(1,a), no un regular para a>1. La ecuación SUST-w no cambia; esta corrección del ejemplo es algebraica, sin nueva corrida.
 2. C5 tiene espectro no vacío {(1,0),(2,0),(2,1),(5,2)}. F=5 pero no hay inducido regular de tamaño4. Recortar un regular grande a cualquier talla menor es falso. Para preservar grado2, tampoco se puede recortar C5 a ninguna talla positiva menor que5.
 
 No se obtuvo un bound universal útil para t_R desde F chico. SUST-w aísla el problema como compatibilidad de espectros y balance de contribuciones externas, sin resolverlo por cardinalidades de módulos.

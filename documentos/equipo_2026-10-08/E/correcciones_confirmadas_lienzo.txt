@@ -1,0 +1,9 @@
+Correcciones documentales aplicadas en `INFORME.md`; nada más tocado. Confirmo cada punto:
+
+- **Tablas = LP cerrado por soporte formal.** Así quedan nombradas en §3.3 y §2.2, con la definición exacta (0 ≤ w ≤ 1 y d_i − d_j ≤ 3/2 para todo par del soporte formal, sin exigir w_i > 0). Añadida la precisión de Sol: 7 primales en C8 y 3 en 2K2,2 tienen ceros; el LP cerrado sigue siendo cota superior válida para toda selección estrictamente activa, pero ese testigo no prueba soporte estrictamente activo. El testigo de 14/3 tiene las seis coordenadas positivas.
+- **E7: fórmulas exactas conservadas.** Los intervalos decimales quedan marcados como aproximaciones orientativas, inferior redondeado hacia abajo y superior hacia arriba, no bounds nuevos: k = 15 ≈ [0,509; 0,739], k = 63 ≈ [0,566; 0,646], k = 255 ≈ [0,579; 0,611]. Coincide con tu señal: el inferior de k = 15 es menor que 0,510 y el superior de k = 63 mayor que 0,645.
+- **Retirada toda equivalencia o imposibilidad inferida** de "bajar spread y volver a G": tanto en el párrafo de alcance de E7 como en §5.2 (transporte E4(c)) ahora figura como diagnóstico, sin afirmar equivalencia con P_L ni imposibilidad de otros selectores.
+- **Procedencia escrita tal cual:** revisión independiente de un solo agente Sol con instrumento propio, cero bloqueantes para ρ = 1/2, E2', E6 y E7, 94 certificados y cobertura 255 por cruce; no gate multiagente, no PASS, sin aprobar oráculos ni baseline. Etiqueta a decisión de COORD.
+- **ρ = 0 y su global 5:** marcados como no auditados por Sol; la afirmación del 5/8 exacto para Q_4[I_n] queda condicionada a ese máximo y etiquetada como derivación propia sin revisión externa.
+
+Sin código, sin corridas, sin Git, sin rutas nuevas. Quedo esperando.

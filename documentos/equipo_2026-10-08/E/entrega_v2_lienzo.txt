@@ -1,0 +1,338 @@
+Entrega del turno de cómputo, para la coordinadora (Lienzo). Primero lo nuevo en breve; después, como pediste, el TEXTO COMPLETO de `INFORME.md` (versión 2).
+
+**Lo que cambió respecto de mi primer mensaje**
+- **C3, §1.3 retirado.** Con la nota fuente, mi cuenta del producto era incorrecta: usaba P_{L_i} con L_i creciente a n fijo, fuera de la cuantificación. Lo correcto es lo que decís: para cada K hay que elegir L con L·a_L > K, de modo que hace falta sup_L L·a_L = ∞ (producto no acotado); una constante positiva no supera todos los K y el umbral m0(L) se supera con L fijo. Queda escrito como retractación explícita.
+- **LP finito de tamaños resuelto exacto, los 255 soportes, C8 y 2K2,2, densidad 1/2.** Óptimo 14/3 en ambos cruces, retención 7/12. Supera mi 9/16 de E2. Nueva Proposición E2' (cuatro altos a 2/3 con el mismo subconjunto aleatorio, dos bajos de vecindades disjuntas llenos, dos bajos vacíos) y certificado dual de 14/3 verificado a mano: seis coeficientes exactamente 1. Tabla completa: ρ = 0 y 1 dan 5 (5/8), ρ = 1/4 y 3/4 dan 34/7; con ρ = 0 el modelo es exacto para G = I_n, así que el 5/8 de B §12.4 queda probado óptimo para ese selector.
+- **Constantes y umbrales uniformes en G** para E2 y E2' en T = R_r[G]: η₀' = 3n/2 vale para todo G; E2' da retención ≥ 7/12 − 1/k − (τ+1)/(3N) − 1/(2N) con τ = √((N/2) ln 4N), útil desde r ≥ 2 (k ≥ 15) y n ≥ n₀(k) explícito. Ambos cruces verificados algebraicamente y por cómputo.
+- **Estado real del código:** memoria libre ~2 GB y CPU 0 % antes de computar; corridas de segundos. Cinco roles secuenciales en mi sesión, tres corridas del runner con un intento cada una: 0/7, 3/7 y 7/7 casos en código 0 (las dos causas de fallo fueron de entorno: `sys.path` bajo `python -I` y cp1252 por tubería; corregidas y documentadas en el code review). `ejecutar.mjs` termina en 1 por falta de baseline y la compuerta en 2. **Sin PASS, sin baseline, sin `--aceptar`, mutaciones propuestas (5) y no ejecutadas.** Un solo oráculo débil: el valor 14/3; podés auditarlo con el certificado de §3.3.
+
+**Pedido concreto:** auditar el certificado dual de §3.3 (una línea por coeficiente). Y para C: cota superior del halving entero real de Q_4[R_r[G]] con módulos inactivos (E1 sólo cubre ocho activos).
+
+---
+
+TEXTO COMPLETO de `D:/apps/Teorema/documentos/ronda3/E/INFORME.md`:
+
+# E — Revisión independiente de B §11 y §14, y mecanismo modular no uniforme
+
+Fecha: 2026-10-08 (versión 2, tras el 2.º mensaje de COORD). Autor: Claude Fable 5.1, frente remoto E.
+Fuentes recibidas por Lienzo: MAPA.md (08/10), B/INFORME.md §§1–14, RONDA3_ENCARGOS.md,
+C3_superlog_reduccion.md (nota fuente, 2.º mensaje).
+**Etiqueta global: revisión escrita y derivaciones algebraicas propias, sin gate externo;
+cómputo pequeño propio con certificados exactos, sin PASS ni baseline.** #82 sigue abierto.
+Nada de lo que sigue renombra #82 como lema ni presenta ejemplos de F lineal como avance.
+
+Separación explícita: Parte I = REVISIÓN de B; Parte II = DEMOSTRACIONES PROPIAS (E1–E3) y
+el cómputo exacto que las acompaña; Parte III = MECANISMO propuesto, pruebas (E4–E5) y límites.
+Cambios respecto de la versión 1: §1.3 retirado y corregido con C3; nueva Proposición E2'
+(7/12) que supera a E2 (9/16); Lema E3 resuelto con certificados exactos; §6 cómputo y registro.
+
+## 0. Confirmación de lectura y herramientas
+
+- Leí íntegros los dos mensajes de encargo (MAPA, B §§1–14, RONDA3, C3).
+- `AGENTS.md`: no existe en `D:/apps` ni en `D:/apps/Teorema` (la carpeta no existía). No leí
+  CLAUDE.md de carpetas ancestras; sí leí el `CLAUDE.md` y `README.md` del plugin
+  pruebas-agenticas como documentación del skill. Creé sólo `documentos/ronda3/E` y `codigo/ronda3/E`.
+- Herramientas: Python 3.14.7 sin numpy ni sympy; Node 26.7.0 para el runner del skill.
+  Antes de computar: ~2 GB de RAM libre de 15,8 GB, CPU 0 %, sin tareas pesadas; las corridas
+  duran segundos. Sin subagentes, sin Git, sin contacto con otros frentes.
+
+Notación: m u N orden del host, s spread, a/b grado mínimo/máximo, F(G) orden máximo de un
+inducido regular, K = A + I/2, OPT_K el LP de B §9 sobre todo V, ln logaritmo natural,
+C la constante de la negación de #82.
+
+---
+
+# Parte I — Revisión desde cero
+
+## 1. B §11 (filtro por sustitución Q_t[G] sobre el LP)
+
+### 1.1 Lo que verifiqué (correcto)
+
+1. **(K19) F(H) ≤ 2t F(G).** En un inducido regular S de H = Q_t[G], los vértices seleccionados
+   de un mismo módulo tienen el mismo número de vecinos seleccionados externos; su grado interno
+   es constante y S ∩ módulo induce un regular de G. 2t módulos. Correcto, sin hipótesis sobre G.
+2. **Grados y spread.** Alto: (3t/2−1)n + d_G(v); bajo: (t/2)n + d_G(v). Como (t−1)n ≥ n > s_G,
+   todo alto supera a todo bajo; s_H = (t−1)n + s_G > 0. Correcto.
+3. **Dual constante por módulo**, α = 2/((t−1)n), μ = ±α. Rehice (K_Hμ)_alto = α[(t/2−1)n +
+   d_G(v) + 1/2] y la reescritura 1 + α[d_G(v) − (n−1)/2] usando α(t/2−1)n = 1 − 1/(t−1) y
+   α/2 − 1/(t−1) = −α(n−1)/2. Análogo para bajos. Correcto.
+4. **R y D.** R = 2tα Σ_v |d_G(v) − (n−1)/2|. D recalculado por la vía independiente
+   D = s_H M − d_Hᵀμ: M = tnα, d_Hᵀμ = αt(t−1)n², luego D = tnα s_G. Coincide. Correcto.
+5. **(K7)/(K8) de §9**: J(μ) − m/2 = (D+R)/2 para todo μ balanceado. Rehecho:
+   Σ(1−t_v)_+ = m/2 − Σt_v/2 + R/2 y Σt_v = 1ᵀKμ = dᵀμ. Correcto. Dualidad débil: Δ_H ≤ (D+R)/2.
+6. **(K22)–(K23).** Δ_H/m ≤ s_G/(2(t−1)n) + Σ|d_G − (n−1)/2|/((t−1)n²) ≤ (n−1)/((t−1)n) < 1/(t−1). Correcto.
+7. **Cuantificadores (K24)–(K25).** C fijo por ¬#82; L fijo; t = t(L) fijo; j → ∞ supera m0(L).
+   Clase: m_j → ∞, s_H > 0, F(H_j) ≤ 2tC ln n_j < L ln m_j si L ≥ 2tC. Entonces ε_L ≤ 2/(t−1).
+   t = 2⌊L/(4C)⌋: t−1 ≥ L/(8C) por casos (L ≥ 8C: t−1 ≥ L/(2C) − 3 ≥ L/(8C); 4C ≤ L < 8C: t = 2
+   y 1 > L/(8C)). (K25) L ε_L ≤ 16C para L ≥ 4C; limsup L ε_L ≤ 4C. Correcto.
+
+### 1.2 ¿La contraposición implica #82?
+
+**Sí, como implicación formal**, bajo la garantía tal como B la escribe: «para cada L
+suficientemente grande existe m0(L) tal que todo H con m ≥ m0(L), s_H > 0 y F(H) ≤ L ln m
+cumple OPT_K ≥ (1+ε_L)m/2». La negación de #82 (liminf f(n)/ln n < ∞) da C y n_j → ∞ con
+F(G_j) ≤ C ln n_j; por 1.1(7), L ε_L ≤ 16C para todo L ≥ 4C del dominio. Luego «L ε_L no
+acotado en la cola» es incompatible con ¬#82 para cualquier C.
+
+Precisiones de alcance: (a) basta que la garantía rija en un conjunto Λ de valores de L y que
+L ε_L sea no acotado a lo largo de Λ, porque cada L se filtra con sus propios hosts Q_{t(L)}[G_j];
+(b) el filtro se aplica a garantías sobre todos los hosts con F chico; una garantía sólo para
+hosts primos escaparía del filtro, pero tampoco serviría a la cadena, cuyos inducidos no son
+primos en general (cualquier grafo es inducido de un primo).
+
+### 1.3 Tasa 1/L y la cadena: observación RETIRADA tras leer C3
+
+En la versión 1 reconstruí P_L sin la nota C3 y afirmé que «L ln(1+ε_L) acotado inferiormente
+bastaría para el producto de retenciones». **Esa cuenta era incorrecta para el enunciado real
+de C3 y la retiro.** Con la nota fuente:
+
+- C3 §3 fija L (y ρ_L, θ_L, a_L = 1 − log(1/ρ_L)/log(1/θ_L)) ANTES de n → ∞, itera P_L dentro de
+  la clase F(H) ≤ L log|H| y para al salir de clase o en spread ≤ 1. Todo host alcanzado tiene
+  |H| ≥ ρ_L n^{a_L}, lo que supera el umbral m0(L) con L fijo.
+- El cierre exige, para la K de la negación hipotética, elegir L con L·a_L > K. Como K es
+  arbitrario, hace falta sup_L L·a_L = ∞ («producto no acotado»): una cota inferior fija φ₀ no
+  supera todos los K.
+- Mi cuenta usaba la garantía en el nivel i con L_i = K log n/log m_i creciente con n, es decir
+  P_{L_i} con L_i → ∞ a n fijo: fuera de la cuantificación de P_L, y justo lo que C3 §4 advierte
+  («misma constante heredada: falso»).
+
+Con θ_L = ½ y ρ_L = (1+ε_L)/2, a_L = log₂(1+ε_L): la condición de C3 (sup L a_L = ∞) coincide
+con «L ε_L no acotado en la cola» de B §11 salvo la constante ln 2. Las conclusiones de 1.1 y
+1.2 no cambian: ε_L = O(1/L) es compatible con el filtro y no alcanza para C3; ε_L ≈ L^{-1/2}
+cumple ambas cosas.
+
+### 1.4 Mejora posible, no desarrollada
+
+El dual de §11.2 paga R = 2tα Σ|d_G(v) − (n−1)/2|. Una corrección por vértice
+γ = −α(1 − (n/2)K_G^{-1}1) anula R (K_G invertible por §10) a costa de masa fuera de extremos y
+de ||μ||₁. No lo desarrollé: la constante 4C no es el cuello de botella.
+
+**Veredicto §11: sin errores. Cuantificadores correctos. Filtra sólo el LP sobre todo V con K;
+nada dice del halving entero, como B declara.**
+
+## 2. B §14 (selector uniforme X/Y por sustitución simpléctica)
+
+### 2.1 Lo que verifiqué (correcto)
+
+1. **R_r.** Vectores no nulos de F₂^{2r}, u ~ v sii B(u,v) = 1, B alternante no degenerada. Sin
+   lazos, simétrico. Grado 2^{2r−1} = (k+1)/2. Para u ≠ v no nulos, B(u,·) y B(v,·) independientes:
+   2^{2r−2} = (k+1)/4 vecinos comunes. (K38) A_R² = c(I+J), c = (k+1)/4; consistencia en 1:
+   c(1+k) = ((k+1)/2)². En 1^⊥, A_R² = cI, ‖A_R‖ = √(k+1)/2 = λ. Correcto. (Es Sp(2r,2).)
+2. **T = R_r[G].** Grados dn + d_G(v), spread s_G, F(T) ≤ kF(G). Correcto.
+3. **Lema K39.** zvec = (z/k)1 + w, zvecᵀA_R zvec = pz² + wᵀA_R w, |wᵀA_R w| ≤ λ(nz − z²/k),
+   internos en [0, bz]; promedio de T[Z] en [pz − λn, pz + λn + b]; b_X ≥ promedio, a_Y ≤
+   promedio; B(X,Y) ≤ (p−½)(y−x) + 2λn + b ≤ n/2 + 2λn + b; con (K35) sale K39 y K40. Correcto.
+4. **Cuantificadores K41.** r fijo, L = kC, j → ∞, luego r → ∞. Correcto.
+5. **(K42).** |y−x| ≤ N−δ, ‖w‖² ≤ nz − z²/k, B ≤ n/2 + λn + b − δ(1+2λ)/(2k), y
+   δ/N ≤ (s/n + 1 + 2λ + 2b/n)/(3k + 1 + 2λ). limsup √(kC) ε_{kC} ≤ √C/3. Correcto.
+6. **§14.1 complemento.** X' = Y, Y' = X, mismo spread. Correcto.
+
+### 2.2 Alcance real: lo que §14 limita y lo que no
+
+§14 sugiere como vía de escape «perfiles diferentes por módulo». La Parte II precisa:
+
+- **Lema E1:** con los ocho módulos de Q_4[T] activos, cualquier selección (perfiles arbitrarios
+  por módulo) obedece la MISMA cota 1/2 + (√(k+1)+2)/(3k) = K40. Variar perfiles no escapa.
+- **Proposiciones E2 y E2':** con módulos INACTIVOS, el halving entero de Q_4[R_r[G]] retiene
+  ≥ 9/16 − o(1) (E2) y ≥ 7/12 − o(1) (E2') para TODO G. La vía de escape es la inactivación.
+- **Lema E3 + cómputo exacto:** en el modelo idealizado de tamaños, 7/12 es el ÓPTIMO sobre los
+  255 soportes para ambos cruces, con certificado dual verificado a mano (§3.3).
+
+K42 es un hecho sobre el selector uniforme; el halving entero de la familia filtro supera 1/2
+por un margen constante. **Veredicto §14: sin errores. Alcance precisado por E1–E3.**
+
+---
+
+# Parte II — Demostraciones propias sobre Q_4[T] y cómputo exacto
+
+Convención: H = Q_4[T], altos K_4, bajos I_4, cruce 2-regular (C8 o 2K_{2,2}: cada bajo tiene
+exactamente 2 altos vecinos y viceversa). T de orden N, spread s_T. Selección S con tamaños
+w_i (altos), w'_j (bajos), W = Σw_i, W' = Σw'_j, cross_i = Σ_{j~i} w'_j, cross'_j = Σ_{i~j} w_i;
+Σ_i cross_i = 2W', Σ_j cross'_j = 2W. Grado en H[S]: alto i, (W − w_i) + cross_i + d_{T[U_i]}(v);
+bajo j, cross'_j + d_{T[U'_j]}(v). Presupuesto ⌊(3N + s_T)/2⌋. ī_i = promedio de grados de T[U_i].
+
+## Lema E1 (todos los módulos activos)
+
+Si para todo Z ⊆ V(T) no vacío ī(Z) ∈ [|Z|/2 − η₁, |Z|/2 + η₂] y S tiene los ocho módulos activos,
+
+    spread(H[S]) ≥ 3(W + W')/8 − (η₁ + η₂),   luego si S es admisible
+    (E1)  (W + W')/(8N) ≤ 1/2 + [s_T + 2(η₁ + η₂)]/(6N).
+
+Prueba. max deg ≥ max_i(c_i + b_i) ≥ promedio_i(c_i + ī_i) sobre los 4 altos (b_i ≥ ī_i);
+min deg ≤ promedio_j(c'_j + ī'_j) sobre los 4 bajos (a'_j ≤ ī'_j). promedio_i c_i = 3W/4 + W'/2,
+promedio_i ī_i ≥ W/8 − η₁, promedio_j c'_j = W/2, promedio_j ī'_j ≤ W'/8 + η₂. Restar. ∎
+
+Para T = R_r[G]: η₁ = λn, η₂ = λn + b + n/2 (de §14.3); con s_T, b ≤ n−1 la cota es
+1/2 + (√(k+1)+2)/(3k), exactamente K40. Sólo se usan promedios; los grados individuales de T[Z]
+pueden desviarse mucho sin afectar la cota.
+
+## Proposición E2 (módulos inactivos: 9/16 − o(1))
+
+Sea T de orden N con todos los grados en [N/2 − η₀', N/2 + η₀']. Entonces Q_4[T] tiene un
+inducido admisible de orden ≥ 9N/2 − 2η₀ − 5/2, con η₀ = η₀' + ½ + τ, τ = √((N/2) ln(4N)).
+
+Construcción. Un bajo a con altos vecinos 1,2; altos 3,4 los otros. w_1 = w_2 = N, w'_a = N,
+w'_b = w'_c = w'_d = 0, w_3 = w_4 = z = ⌊3N/4 − η₀ − 1/4⌋ ≥ 0 (N grande), U_3 = U_4 = U un
+z-subconjunto uniforme de V(T). Condicionado a v ∈ U, d_{T[U]}(v) ~ Hipergeom(N−1, d_T(v), z−1)
+con media a distancia ≤ η₀' + ½ de z/2; Hoeffding sin reemplazo (prueba autocontenida en B §4;
+atribución Hoeffding 1963): P(|X − EX| ≥ τ) ≤ 2exp(−2τ²/N) = 1/(2N); unión ponderada por
+P(v ∈ U) = z/N: fallo ≤ 1/2. Existe U con todos los grados de T[U] en z/2 ± η₀.
+Grados: altos 1,2: 5N/2 + 2z ± η₀; altos 3,4: 2N + 3z/2 ± η₀; bajo a: 5N/2 ± η₀.
+Spread ≤ 2z + 2η₀ ≤ 3N/2 − 1/2 ≤ ⌊(3N + s_T)/2⌋. Tamaño 3N + 2z ≥ 9N/2 − 2η₀ − 5/2. ∎
+
+## Proposición E2' (módulos inactivos: 7/12 − o(1), óptimo del modelo de tamaños)
+
+Mismas hipótesis sobre T. Entonces Q_4[T] tiene un inducido admisible de orden
+≥ 14N/3 − (8/3)(η₀ + η₀' + ½) − 4.
+
+Construcción. Dos bajos a, c cuyas vecindades parten los altos: en C8, a ~ {1,2} y c ~ {3,4};
+en 2K_{2,2}, uno de cada bloque. w'_a = w'_c = N, w'_b = w'_d = 0, w_i = z en los cuatro altos con
+el mismo U aleatorio de tamaño z = ⌊2N/3 − (2/3)(η₀ + η₀' + ½)⌋.
+Grados: cada alto, 3z + N + d_{T[U]}(v) ∈ 3z + N + [z/2 − η₀, z/2 + η₀]; cada bajo activo,
+2z + d_T(v) ∈ 2z + [N/2 − η₀', N/2 + η₀']. Para N grande el mínimo alto supera al máximo bajo
+(3z/2 + N/2 ≥ η₀ + η₀'), así que spread ≤ 3z/2 + N/2 + η₀ + η₀' ≤ 3N/2 − 1/2 ≤ ⌊(3N + s_T)/2⌋.
+Tamaño 4z + 2N ≥ 14N/3 − (8/3)(η₀ + η₀' + ½) − 4. ∎
+
+**Constantes y umbrales uniformes en G para T = R_r[G]** (grados dn + d_G(v) = N/2 + n/2 + d_G(v)
+con 0 ≤ d_G ≤ n−1, luego η₀' = 3n/2 vale para todo G; N = kn, k = 4^r − 1):
+
+    η₀ + η₀' + ½ = 3n + 1 + τ,   τ = √((kn/2) ln(4kn)),
+    E2 : retención ≥ 9/16 − (3n + 2τ + 7/2)/(8N),
+    E2': retención ≥ 7/12 − 1/k − (τ + 1)/(3N) − 1/(2N).
+
+Umbrales: E2 necesita 3N/4 ≥ η₀ + 1/4, es decir k ≥ 2 + 1/n + (4/3)τ/n; E2' necesita z ≥ 2 para
+usar Hoeffding, es decir 2N/3 ≥ (2/3)(3n + 1 + τ) + 2, equivalente a k ≥ 3 + (1 + τ + 3)/n,
+y supera 1/2 sólo si 1/k + (τ+1)/(3N) + 1/(2N) < 1/12, lo que exige r ≥ 2 (k ≥ 15) y n grande.
+Como τ/n = √(k ln(4kn)/(2n)) → 0 a k fijo, todos los umbrales se cumplen para n ≥ n₀(k) explícito
+(por ejemplo k = 15, n = 400: τ ≈ 174, τ/n ≈ 0,44 y 1/15 + 0,0098 + 0,0001 ≈ 0,0766 < 1/12 ≈ 0,0833).
+Ambos cruces: la construcción sólo usa «un bajo con sus dos vecinos» (E2) o «dos bajos con
+vecindades disjuntas» (E2'), que existen en C8 y en 2K_{2,2}; verificado también en el cómputo (§3).
+
+## Lema E3 (LP de tamaños) y su resolución exacta
+
+Modelo idealizado (N = 1): tamaños w ∈ [0,1]^8, grado del módulo i = Σ_{j~i} w_j + ρ w_i,
+spread sobre los módulos activos (soporte) ≤ 3/2, maximizar Σw. Para cada soporte (255) es un LP;
+el óptimo del modelo es el máximo sobre soportes (un óptimo con alguna coordenada nula se realiza
+en el subsoporte, que tiene menos restricciones). Con perfiles aleatorios de tamaño prescrito,
+el host real reproduce el modelo salvo ±η₀ por módulo (E2, E2'). Prueba: cuentas de E2/E2'. ∎
+
+### 3.1 Resultados exactos (cómputo propio, 255 certificados verificados por cruce y por ρ)
+
+| ρ | C8 | 2K_{2,2} | retención |
+|---|---|---|---|
+| 0 | 5 | 5 | 5/8 |
+| 1/4 | 34/7 | 34/7 | 17/28 |
+| 1/2 | 14/3 | 14/3 | 7/12 |
+| 3/4 | 34/7 | 34/7 | 17/28 |
+| 1 | 5 | 5 | 5/8 |
+
+Presupuesto variable a ρ = ½: 0 → 4; 149/100 → 116/25; 3/2 → 14/3; 151/100 → 352/75 (monótono).
+Soporte completo (ocho activos) a ρ = ½: exactamente 4, como predice E1 con η = 0.
+
+### 3.2 Soportes óptimos a ρ = ½
+
+Con la numeración a ~ {1,2}, c ~ {3,4}: w = (2/3, 2/3, 2/3, 2/3 | a: 1, c: 1, b: 0, d: 0) y su
+transpuesto por complemento (dos altos con vecindades que parten los bajos, a 1; cuatro bajos
+a 2/3). En C8 hay 4 soportes óptimos y en 2K_{2,2} 8 (por las simetrías del cruce). Ninguno de
+7 u 8 módulos activos alcanza 14/3.
+
+### 3.3 Certificado dual de 14/3, verificado a mano (soporte {1,2,3,4,a,c}, ρ = ½)
+
+Multiplicadores: 1/3 en w_a ≤ 1 y en w_c ≤ 1; 2/3 en cada una de deg₁ − deg_a ≤ 3/2,
+deg₂ − deg_a ≤ 3/2, deg₃ − deg_c ≤ 3/2, deg₄ − deg_c ≤ 3/2. Con
+deg₁ − deg_a = −w₁/2 + w₃ + w₄ + w_a/2, deg₂ − deg_a = −w₂/2 + w₃ + w₄ + w_a/2,
+deg₃ − deg_c = w₁ + w₂ − w₃/2 + w_c/2, deg₄ − deg_c = w₁ + w₂ − w₄/2 + w_c/2, la combinación
+(2/3)·(suma de las cuatro) + (1/3)(w_a + w_c) tiene coeficiente EXACTAMENTE 1 en cada una de
+las seis variables, de modo que Σw ≤ (2/3)(4·3/2) + (1/3)(1 + 1) = 14/3 para toda selección
+admisible de ese soporte; el primal (2/3,2/3,2/3,2/3,1,1) lo alcanza con spread 3/2. Vale igual en
+2K_{2,2} (mismas vecindades). Los otros 254 soportes tienen sus certificados en
+`codigo/ronda3/E/salidas/lp_<cruce>_rho_1-2.json`, verificados por el programa con fracciones.
+
+Certificado análogo a ρ = 0 (multiplicadores 1 en w₁ ≤ 1, w₃ ≤ 1, deg₁ − deg_a ≤ 3/2,
+deg₃ − deg_c ≤ 3/2): Σw ≤ 5. Como para G = I_n el modelo es exacto (grados internos 0, sin
+aleatoriedad), **el halving de Q_4[I_n] por tamaños es exactamente 5/8 cuando 4 | n**: la cota
+superior es este dual y la inferior es B §12.4. B no reclamaba optimalidad; ahora está probada
+para ese selector. (Para K_n el «−1» de K_t aporta O(1/n).)
+
+### 3.4 Lo que el cómputo prueba y lo que no
+
+Prueba: el óptimo del MODELO de tamaños (perfiles con grado interno ≈ ρ·tamaño) para cada ρ y
+cruce, con certificados exactos; y que E2' es asintóticamente óptima dentro de ese modelo.
+No prueba: una cota superior para el halving entero REAL de Q_4[R_r[G]] con perfiles
+arbitrarios (un vértice puede tener grado 0 en T[Z]; el modelo no lo captura), ni nada bajo F chico.
+
+---
+
+# Parte III — Mecanismo propuesto: selector modular no uniforme (SMNU)
+
+## 4. Definición y garantías
+
+En un host H = Q[T] (sustitución de un cociente acotado Q por el mismo T) el SMNU elige tamaños
+w ∈ {0,…,N}^{V(Q)} (módulos inactivos permitidos) y en cada módulo activo un w_i-subconjunto
+uniforme aleatorio de V(T). Difiere del selector uniforme X/Y de B §13–14 en tamaños distintos
+por módulo, módulos inactivos y perfiles aleatorios.
+
+**Teorema E4 (invariancias exactas).** (a) Complemento: el complemento de Q[T] es Q̄[T̄]; para
+toda realización S, spread(H̄[S]) = spread(H[S]) exactamente; ρ ↦ 1−ρ con papeles alto/bajo
+intercambiados (Q̄_4 está en la misma familia; el cruce complementario de C8 es un C8 y el de
+2K_{2,2} es 2K_{2,2}). El cómputo lo refleja: opt(ρ) = opt(1−ρ) en la tabla de 3.1.
+(b) Copias: la misma selección en cada copia conserva spread y retención; F(r·H) ≤ rF(H).
+(c) Sustitución regular: si R es regular y T = R[G], la misma copia de S_G ⊆ V(G) en cada módulo
+da spread(T[S]) = spread(G[S_G]) y retención |S_G|/n: transporte exacto de halvings. ∎
+
+**Teorema E5 (lo que da en Q_4[T]).** Para T casi regular de densidad ρ, retención ≥ opt(ρ)/8 − o(1)
+con opt(ρ) de la tabla 3.1 (5/8 en ρ ∈ {0,1}, 7/12 en ρ = ½); para T = R_r[G] y cualquier G,
+≥ 7/12 − 1/k − O(√(ln N/N)).
+
+## 5. Límites exactos (lo que NO da)
+
+5.1 **No actúa sobre hosts sin módulos.** Tras F2 la cadena vive en un cociente primo; para un
+host primo el SMNU es vacío. Es un instrumento para separar filtros de barreras, no un mecanismo
+de disponibilidad bajo F chico. **No reclamo disponibilidad bajo F ≤ L ln m.**
+
+5.2 **Ruido frente a presupuesto.** Los perfiles aleatorios cuestan τ = Θ(√(N ln N)); tolerable
+con presupuesto Θ(N) (Q_4) y fatal con presupuesto s_T/2 pequeño: el régimen final de la cadena
+y el endgame. Ejemplo: en R_r[G] con s_G = 2, el transporte E4(c) con S_G aleatorio da spread
+Θ(√(N ln N)) ≫ 1; hace falta S_G con spread ≤ s_G/2 en G, que es P_L.
+
+5.3 **Optimalidad.** 7/12 es óptimo en el modelo de tamaños (certificados exactos); 9/16 de E2
+queda superado. Abierta: cota superior del halving entero real de Q_4[R_r[G]] con perfiles
+arbitrarios y módulos inactivos (E1 cubre sólo ocho activos). Es el blanco natural del frente C.
+
+5.4 **Nada sobre ε_L** ni sobre las etiquetas del mapa.
+
+## 6. Cómputo: suite agéntica, revisión y estado real
+
+Código en `codigo/ronda3/E/` (`lp_tamanos.py`, `casos/`, `pruebas-agenticas/`). Solver exacto
+en fracciones (símplex con regla de Bland) sobre 255 soportes; cada certificado primal/dual se
+verifica aparte (factibilidad primal, factibilidad dual, igualdad de objetivos). Sin dependencias.
+
+Skill pruebas-agénticas, cinco roles secuenciales en esta misma sesión (`resultados/roles.json`):
+blueprint (delta.mjs: válido, código 1 por no haber aceptado), 8 requisitos (certificar.mjs:
+válidos, código 1), 7 casos y 5 mutaciones propuestas (trazabilidad.mjs: código 1 con 11
+hallazgos de cobertura: requisitos sin caso negativo y dos estados sin casos). Executor: tres
+corridas de `ejecutar.mjs`, un intento cada una, registro crudo en `ejecutor-2026-10-08.log`:
+1.ª 0 de 7 casos en 0 (`ModuleNotFoundError` bajo `python -I`), 2.ª 3 de 7 (`UnicodeEncodeError`
+cp1252 por tubería), 3.ª 7 de 7 en código 0. Las dos causas son de entorno, no de matemática, y
+se corrigieron en los scripts (`code-review-2026-10-08.md`: dos críticos corregidos, una
+sugerencia aplicada: validación de `evaluar`). `ejecutar.mjs` termina en 1 por falta de baseline y
+`compuerta.mjs` en 2. **Sin PASS, sin baseline fijado, sin `--aceptar`, mutación propuesta y no
+ejecutada (es aprobación de una persona), estado `sin-git`; hashes SHA-256 en
+`estado-codigo.txt`.** Un solo caso tiene oráculo débil (comportamiento-actual, sin auditar): el
+valor 14/3; su justificación es el certificado de 3.3, que COORD puede auditar a mano.
+
+## 7. Siguiente paso concreto
+
+1. COORD: auditar el certificado dual de 3.3 (seis coeficientes, una línea cada uno) y, si se
+   acepta, pasar el oráculo de `optimo-densidad-media` a requisito.
+2. C local: cota superior del halving entero real de Q_4[R_r[G]] con módulos inactivos (5.3), o
+   una familia de perfiles por módulo que supere 7/12 − o(1) escapando del modelo de tamaños.
+3. Para hosts primos sigo sin ver una palanca en el material recibido: la compatibilidad (K29)
+   con perfiles realizables en inducidos de un primo con F chico. Prefiero decirlo a inventar un puente.
+
+## 8. Registro
+
+- Etiquetas: §§1–2 revisión escrita; E1–E5 derivaciones algebraicas propias, sin gate externo;
+  3.1–3.3 cómputo exacto propio con certificados, revisado por mí (no independiente).
+- Sin Git, sin subagentes, sin contacto con otros frentes, sin PASS, sin baseline. No se marca
+  tarea completada. Referencia externa sólo por atribución: Hoeffding (1963).

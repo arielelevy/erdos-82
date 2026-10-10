@@ -67,11 +67,14 @@ No separan 1/t de t^{-1/2}. En t = 20 la cota del lema es δ < 0,21 y el valor m
 ### Abierto
 
 1. **(a):** si la retención entera óptima de Q_t[G] es ½ + Θ(1/t) uniforme en G. Si vale, P_L entero con L·ε_L no acotado sería tan fuerte como #82, igual que el LP de B §11.
-2. **La ventana viva:** P_L con limsup L·ε_L = ∞ y ε_L = O(L^{-1/2}). No es vacía, y que P_L valga en ella no está ni probado ni refutado.
+2. ~~**La ventana viva:** P_L con limsup L·ε_L = ∞ y ε_L = O(L^{-1/2}). No es vacía, y que P_L valga en ella no está ni probado ni refutado.~~
+   **Superado (consulta c-20261010-a841ea, sin gate):** para P_L universal con θ=½ la ventana está cerrada. El cruce estructurado de dos K_{r,r} (H_r(G)=P4[rG,K_r[G],K_r[G],rG]) da retención ≤ ½+1/r uniforme en G, o sea ε_L = O(C/L). Sigue abierta sólo restringida a inducidos de primos. Ver `consulta_halving_P4_2026-10-10.md`.
 3. **(b) con c fijo es falso condicionado a ¬#82.** Qué propiedad de F chico reemplaza a los módulos sigue sin respuesta. La sospecha de A es un contraste K35 de orden ≫ |H|/L exhibido globalmente; ronda4/A ya muestra que la vía local no lo certifica.
 4. **Observación lógica:** si #82 es cierto, P_L vale trivialmente, porque las clases F ≤ L ln m quedan vacías desde algún orden. Los filtros sólo dicen qué tasas no son más fáciles que #82; no deciden P_L.
 
 ### Test decisivo propuesto (criterio fijado antes de medir)
+
+> **Superado para este fin (c-20261010-a841ea):** la cota O(1/t) ya se obtiene con el cruce de dos K_{r,r}; el test con el cruce de Walsh deja de decidir la ventana para P_L universal.
 
 - **Qué medir:** el óptimo **certificado** (CP-SAT, UNSAT en el umbral) con el cruce de Walsh, en t = 8, 32, 128:
   - Q_t[I_n] en el límite continuo;

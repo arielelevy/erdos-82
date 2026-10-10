@@ -239,6 +239,9 @@ existencia. No cambia el endgame. Evaluación: `documentos/equipo_2026-10-08/D/R
 1. Supuesto de contradicción: para algún K fijo hay grafos arbitrariamente grandes con `F(G)≤K log n`.
 2. F2: tomar un cociente primo inducido Q, de tamaño polinomial en n, con `F(Q)≤F(G)`. No requiere F1 §4.
 3. **Abierto P_L:** reducir a la mitad el spread en los inducidos H de la cadena, conservando `(1+ε_L)|H|/2`, con `L log(1+ε_L)→∞`. Enunciado y parada: `C3_superlog_reduccion.md`.
+   **Filtro 10/10 (sin gate):** sobre hosts arbitrarios, P_L entero con θ=½ y L·ε_L no acotado ya implica #82:
+   `H_r(G)=P4[rG,K_r[G],K_r[G],rG]` retiene ≤½+1/r uniforme en G, y F≤4rF(G). Queda abierto sólo
+   restringido a inducidos de un primo F-chico, y para otras parejas (ρ_L,θ_L). `documentos/consulta_halving_P4_2026-10-10.md`.
 4. **Abierto Q:** endgame de spread pequeño con la cota que necesita esa parada. No esconderlo dentro de «regularizar».
 
 Trabajar dentro de un Q inicial; sus inducidos no tienen por qué ser primos. El argumento de F4 sobre reextracciones usa una garantía inferior de tamaño: su redacción como techo requiere revisión. Tampoco un `o(1)` permite iteración sin uniformidad.

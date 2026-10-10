@@ -115,6 +115,9 @@ Esto limita el margen en la sucesión L=kC; no excluye ε_L de orden L^(-1/2),
 que todavía cumple L ε_L→∞. Tampoco acota selecciones con perfiles distintos por módulo.
 **Decisión:** conservar la ruta como abierta; no presentar el filtro como entierro del halving.
 
+**Consulta 10/10 (derivación sin gate):** en Q_t[G] con cruce t/2-regular, toda selección entera admisible retiene <½+(2+σ₂)/t; con cruce bent σ₂=√(t/2) ⟹ bajo ¬#82, ε_L=O(√(C/L)): P_L entero con √L·ε_L no acotado ya implica #82, para todo selector.
+Abierto: ½+Θ(1/t) uniforme en G y la ventana limsup Lε_L=∞, ε_L=O(L^(-1/2)). `documentos/consulta_halving_entero_2026-10-10.md`.
+
 **E/Fable, entrega remota 08/10 16:14:** reporta revisión independiente de B §§11/14
 sin errores y dos extensiones candidatas: barrera con todos los módulos activos aun con
 perfiles distintos; construcción con módulos inactivos de retención 9/16 menos errores.

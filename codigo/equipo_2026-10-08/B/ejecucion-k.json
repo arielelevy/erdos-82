@@ -1,0 +1,11 @@
+{
+  "codigo": 0,
+  "motivo": "Predicados nuevos: K simétrico, LP activado, leyes de grado condicionadas. No repetición de suite anterior.",
+  "argv": [
+    "python",
+    "selector_k.py"
+  ],
+  "inicioUtc": "2026-10-08T16:14:44.0301698Z",
+  "log": "controles-k.log",
+  "finUtc": "2026-10-08T16:14:46.2634642Z"
+}

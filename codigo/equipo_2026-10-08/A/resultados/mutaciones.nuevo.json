@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "mutaciones": [
+    {
+      "id": "invertir-brecha",
+      "requisito": "uniformidad-M",
+      "archivo": "gate_integral.py",
+      "buscar": "assert 1 - (1 - delta)**p >= delta",
+      "reemplazar": "assert 1 - (1 - delta)**p < delta",
+      "por_que": "Invierte el control exacto de la brecha 1-M^p; propuesta sin ejecutar ni aprobar."
+    }
+  ]
+}

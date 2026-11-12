@@ -1,0 +1,8 @@
+{"etq":"n48_F12","n":48,"base":"G_base_DM_n48_s5_F12.edgelist","F0":12,"cap":12,"rho0":-0.534,"VarD":55.87,"A":400,"Pmax":200000}
+{"etq":"n48_F12","n":48,"sc":11,"signo":1,"libre":{"rho":8.836,"F":19,"acc":400,"prop":38286,"seg":0.2,"tF":0.5},"restringida":{"rho":3.356,"F":12,"acc":192,"rechF":2733,"prop":200000,"tope":true,"seg":140.8}}
+{"etq":"n48_F12","n":48,"sc":11,"signo":-1,"libre":{"rho":-9.529,"F":19,"acc":400,"prop":42128,"seg":0.0,"tF":16.0},"restringida":{"rho":-4.096,"F":12,"acc":205,"rechF":2813,"prop":200000,"tope":true,"seg":456.8}}
+{"etq":"n48_F12","n":48,"sc":12,"signo":1,"libre":{"rho":8.935,"F":18,"acc":400,"prop":44752,"seg":0.0,"tF":0.5},"restringida":{"rho":3.577,"F":12,"acc":214,"rechF":2743,"prop":200000,"tope":true,"seg":115.2}}
+{"etq":"n48_F12","n":48,"sc":12,"signo":-1,"libre":{"rho":-9.275,"F":19,"acc":400,"prop":45685,"seg":0.0,"tF":13.7},"restringida":{"rho":-4.289,"F":12,"acc":205,"rechF":2698,"prop":200000,"tope":true,"seg":457.7}}
+{"etq":"n48_F12","n":48,"sc":13,"signo":1,"libre":{"rho":8.587,"F":18,"acc":400,"prop":39384,"seg":0.0,"tF":0.5},"restringida":{"rho":3.765,"F":12,"acc":235,"rechF":2723,"prop":200000,"tope":true,"seg":112.3}}
+{"etq":"n48_F12","n":48,"sc":13,"signo":-1,"libre":{"rho":-9.715,"F":20,"acc":400,"prop":44330,"seg":0.0,"tF":14.1},"restringida":{"rho":-4.003,"F":12,"acc":221,"rechF":2861,"prop":200000,"tope":true,"seg":493.9}}
+FIN n48_F12

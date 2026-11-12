@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "mutaciones": [
+    {
+      "id": "olvidar-condicion-u",
+      "requisito": "k-predicciones",
+      "archivo": "selector_k.py",
+      "buscar": "sample = quota - int(own)",
+      "reemplazar": "sample = quota",
+      "por_que": "Mide grado incondicional en vez de condicionado a u seleccionado; propuesta sin ejecutar."
+    }
+  ]
+}

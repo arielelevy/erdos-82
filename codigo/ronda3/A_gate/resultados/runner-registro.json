@@ -1,0 +1,51 @@
+[
+  {
+    "paso": "validar",
+    "codigo": 2,
+    "inicioUtc": "2026-10-08T19:49:59.9799902Z",
+    "finUtc": "2026-10-08T19:50:00.4894403Z",
+    "log": "resultados/validar.log"
+  },
+  {
+    "paso": "delta",
+    "codigo": 1,
+    "inicioUtc": "2026-10-08T19:50:00.5399106Z",
+    "finUtc": "2026-10-08T19:50:00.6600702Z",
+    "log": "resultados/delta.log"
+  },
+  {
+    "paso": "certificar",
+    "codigo": 1,
+    "inicioUtc": "2026-10-08T19:50:00.6799731Z",
+    "finUtc": "2026-10-08T19:50:00.8185367Z",
+    "log": "resultados/certificar.log"
+  },
+  {
+    "paso": "trazabilidad",
+    "codigo": 1,
+    "inicioUtc": "2026-10-08T19:50:00.8326298Z",
+    "finUtc": "2026-10-08T19:50:00.9617578Z",
+    "log": "resultados/trazabilidad.log"
+  },
+  {
+    "paso": "ejecutar",
+    "codigo": 1,
+    "inicioUtc": "2026-10-08T19:50:00.9773779Z",
+    "finUtc": "2026-10-08T19:50:01.4927187Z",
+    "log": "resultados/ejecutar.log"
+  },
+  {
+    "paso": "compuerta",
+    "codigo": 2,
+    "inicioUtc": "2026-10-08T19:50:01.5211543Z",
+    "finUtc": "2026-10-08T19:50:01.8854361Z",
+    "log": "resultados/compuerta.log"
+  },
+  {
+    "paso": "tendencia",
+    "codigo": 0,
+    "inicioUtc": "2026-10-08T19:50:01.8991777Z",
+    "finUtc": "2026-10-08T19:50:02.0096778Z",
+    "log": "resultados/tendencia.log"
+  }
+]

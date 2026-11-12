@@ -1,0 +1,13 @@
+Requisitos: NO aprobados (requisitos.nuevo.json)
+Blueprint: NO aprobado (blueprint.nuevo.json)
+Embeddings: no configurados; se omiten las señales de similitud.
+
+Matriz requisito → casos (3 casos):
+  contraste-y-cuotas: selector-positivo[positivo], selector-negativo[negativo], selector-borde[borde]
+
+Oráculos: 3 requisito, 0 regla, 0 comportamiento-actual
+
+Sin hallazgos.
+Son señales y conteos: no dicen que un caso pruebe lo correcto. Leer una muestra de casos a mano contra su requisito antes de aprobar.
+
+No hay casos aprobados en D:\Apps\Teorema\codigo\equipo_2026-10-08\B\resultados\casos.json: revisar los nuevos y correr con --aceptar

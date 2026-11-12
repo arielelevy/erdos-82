@@ -1,0 +1,20 @@
+Hecho lo documental; sin código, sin corridas, sin Git. Quedo a la espera de la revisión de Sol A sin iniciar otro frente.
+
+Lo que escribí en `INFORME.md` (sección 5.3, nuevo Teorema E7, y registro §8):
+
+**Teorema E7 (E2' + E6 unificados, cotas uniformes).** Para r ≥ 2, k = 4^r − 1 ≥ 15, n ≥ 4k², G cualquiera de orden n, H = Q_4[R_r[G]] con cualquiera de los dos cruces, y h(H) el halving entero óptimo por cualquier mecanismo:
+
+```
+7/12 − 1/k − u(k)/3 − 5/(24k³)  ≤  h(H)/|H|  ≤  7/12 + 7(√(k+1) + 2)/(18k),
+u(k) = √( ln(16k³) / (8k³) ).
+```
+
+Las dos cotas dependen sólo de k. La superior es E6 con el óptimo global 14/3 de las tablas por órbita, sin umbral. La inferior es E2' con el umbral z ≥ 2 ya verificado para k ≥ 15 y n ≥ 4k².
+
+**Uniformidad del término √(ln(4kn)/(kn)).** τ/N = √(ln(4kn)/(2kn)). La función x ↦ ln(4x)/x es decreciente para 4x ≥ e; con x = kn ≥ 4k³ > e queda ln(4kn)/(kn) ≤ ln(16k³)/(4k³), luego τ/N ≤ u(k), independiente de n y de G. Los términos 1/(3N) + 1/(2N) quedan ≤ 5/(24k³).
+
+**Corolario de convergencia conjunta.** Para toda sucesión (r_j, n_j, G_j) con k_j → ∞ y n_j ≥ 4k_j² arbitraria, h(H_j)/|H_j| → 7/12, sin límites iterados: exceso ≤ 7(√(k+1)+2)/(18k) = O(k^{-1/2}), déficit ≤ 1/k + u(k)/3 + 5/(24k³) = O(1/k). Valores: k = 15 da [0,510; 0,740], k = 63 da [0,566; 0,645], k = 255 da [0,579; 0,611].
+
+**Aclaración sobre F(H) ≤ 8kF(G).** Sólo coloca a esta familia en la clase F ≤ 8kC ln n y muestra que no es obstrucción a P_L al nivel de spread Θ(N). No da disponibilidad para hosts arbitrarios ni primos (P_L cuantifica sobre todos los hosts; los primos no tienen módulos), y el inducido obtenido sigue con spread Θ(N): al bajar hasta spread s_G el problema vuelve a ser el de G sin ayuda de la sustitución.
+
+**Registro.** Las tablas quedan referenciadas por ruta (`salidas/certificados_{C8,2K22}_rho_1-2.txt`, 50 y 44 líneas; `_rho_0.txt` para el 5/8). Anotado que Sol A revisa con instrumento propio y que la etiqueta queda pendiente de ese resultado; sin aprobar oráculos ni baseline; sin anunciar validación externa. Desde tu 4.º mensaje: ninguna corrida ni código nuevo.

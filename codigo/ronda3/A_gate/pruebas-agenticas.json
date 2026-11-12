@@ -1,0 +1,12 @@
+{
+  "nombre": "A gate racional independiente E",
+  "raiz": ".",
+  "resultados": "resultados",
+  "reglas": [
+    "Reconstruir grados ideales con rho=1/2 y presupuesto=3/2.",
+    "No importar codigo del autor ni aprobar su oraculo global."
+  ],
+  "precondiciones": [],
+  "casos": [],
+  "mutaciones": []
+}

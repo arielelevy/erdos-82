@@ -1,0 +1,8 @@
+{"etq":"n32_F8","n":32,"base":"G_base_F5sa_n32_F8.edgelist","F0":8,"cap":8,"rho0":-0.725,"VarD":27.75,"A":400,"Pmax":3000000}
+{"etq":"n32_F8","n":32,"sc":11,"signo":1,"libre":{"rho":6.028,"F":16,"acc":400,"prop":218847,"seg":0.5,"tF":0.1},"restringida":{"rho":1.647,"F":8,"acc":240,"rechF":34711,"prop":3000000,"tope":true,"seg":7.5}}
+{"etq":"n32_F8","n":32,"sc":11,"signo":-1,"libre":{"rho":-8.09,"F":16,"acc":400,"prop":226798,"seg":0.1,"tF":0.1},"restringida":{"rho":-3.279,"F":8,"acc":307,"rechF":33998,"prop":3000000,"tope":true,"seg":17.5}}
+{"etq":"n32_F8","n":32,"sc":12,"signo":1,"libre":{"rho":6.032,"F":16,"acc":400,"prop":195172,"seg":0.1,"tF":0.1},"restringida":{"rho":2.275,"F":8,"acc":400,"rechF":29706,"prop":2876388,"tope":false,"seg":11.0}}
+{"etq":"n32_F8","n":32,"sc":12,"signo":-1,"libre":{"rho":-8.108,"F":16,"acc":400,"prop":497685,"seg":0.3,"tF":0.1},"restringida":{"rho":-3.353,"F":8,"acc":315,"rechF":33359,"prop":3000000,"tope":true,"seg":19.2}}
+{"etq":"n32_F8","n":32,"sc":13,"signo":1,"libre":{"rho":6.012,"F":16,"acc":400,"prop":167760,"seg":0.2,"tF":0.1},"restringida":{"rho":1.656,"F":8,"acc":400,"rechF":30088,"prop":2580663,"tope":false,"seg":9.0}}
+{"etq":"n32_F8","n":32,"sc":13,"signo":-1,"libre":{"rho":-8.11,"F":16,"acc":400,"prop":543846,"seg":0.3,"tF":0.1},"restringida":{"rho":-3.108,"F":8,"acc":330,"rechF":35215,"prop":3000000,"tope":true,"seg":18.7}}
+FIN n32_F8

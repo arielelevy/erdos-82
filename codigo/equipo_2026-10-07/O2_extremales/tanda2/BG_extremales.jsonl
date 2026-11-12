@@ -1,0 +1,12 @@
+{"archivo": "G_tabu_n16_t4_s1_gnp_F4.edgelist", "n": 16, "log2n_ceil": 4, "B_1": 8, "B_2": 10, "B_4": 13}
+{"archivo": "G_esc_s1_n17_F5.edgelist", "n": 17, "log2n_ceil": 5, "B_1": 8, "B_2": 10, "B_5": 14}
+{"archivo": "G_esc_s1_n18_F5.edgelist", "n": 18, "log2n_ceil": 5, "B_1": 9, "B_2": 11, "B_5": 15}
+{"archivo": "G_esc_s1_n19_F5.edgelist", "n": 19, "log2n_ceil": 5, "B_1": 9, "B_2": 11, "B_5": 15}
+{"archivo": "G_esc_s1_n20_F6.edgelist", "n": 20, "log2n_ceil": 5, "B_1": 9, "B_2": 11, "B_5": 15}
+{"archivo": "G_esc_s1_n21_F6.edgelist", "n": 21, "log2n_ceil": 5, "B_1": 10, "B_2": 12, "B_5": 16}
+{"archivo": "G_esc_s1_n22_F6.edgelist", "n": 22, "log2n_ceil": 5, "B_1": 10, "B_2": 12, "B_5": 16}
+{"archivo": "G_esc_s1_n23_F6.edgelist", "n": 23, "log2n_ceil": 5, "B_1": 11, "B_2": 13, "B_5": 16}
+{"archivo": "G_n20_s1_sa_gnp_F6.edgelist", "n": 20, "log2n_ceil": 5, "B_1": 9, "B_2": 11, "B_5": 15}
+{"archivo": "G_esc_s1_n24_F6.edgelist", "n": 24, "log2n_ceil": 5, "B_1": 12, "B_2": 13, "B_5": 17}
+{"archivo": "G_esc_s1_n25_F6.edgelist", "n": 25, "log2n_ceil": 5, "B_1": 12, "B_2": 13, "B_5": 17}
+{"archivo": "G_esc_s1_n26_F6.edgelist", "n": 26, "log2n_ceil": 5, "B_1": 11, "B_2": 13, "B_5": 17}

@@ -1,0 +1,16 @@
+{
+  "fechaRegistroUtc": "2026-10-08T16:22:10.099905+00:00",
+  "directoK": 0,
+  "ejecutar": 1,
+  "compuerta": 2,
+  "casosConfigurados": 0,
+  "casosRunnerEjecutados": 0,
+  "resultado": "Sin PASS; runner vacío sí corrió, faltan baseline y casos en config.",
+  "casos": "Propuestos; no aprobados",
+  "baseline": "Ausente; no fijado",
+  "hashes": {
+    "selector_k.py": "6a2a2a3c91480f815b3a0ed8b920bd932f0cae12fd49c88ed3df133fb855d9d4",
+    "registrar_k.py": "c7df17cc109ae819e0bcee0595b6a276b6f47f32ead89b494010f091db821aa4",
+    "selector_mixto.py": "13d660e2384b562221433a71dc785d29250f0814576b6b6ab18cc3ff18bd413e"
+  }
+}

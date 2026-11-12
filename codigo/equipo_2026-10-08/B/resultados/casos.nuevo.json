@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "casos": [
+    {
+      "id": "selector-positivo",
+      "archivo": "selector_mixto.py",
+      "requisitos": [
+        "contraste-y-cuotas"
+      ],
+      "nodos": [
+        "cli-selector",
+        "mezcla-cuotas"
+      ],
+      "tipo": "positivo",
+      "datos": [
+        "cuotas completas e interiores; cuatro filtros"
+      ],
+      "tecnica": "tabla-decision",
+      "clase": "cuotas completas e interiores; cuatro filtros",
+      "oraculo": {
+        "fuente": "requisito",
+        "ref": "contraste-y-cuotas",
+        "auditado": false
+      },
+      "escenario": {
+        "dado": "Un control finito documentado",
+        "cuando": "Se ejecuta positivo",
+        "entonces": "Se respeta el predicado y se conserva su límite de alcance"
+      },
+      "justificacion": "Diseño sobre propuestas sin aprobar. Comando ejecutado directamente con código 0; registro por argv.",
+      "comando": [
+        "python",
+        "selector_mixto.py",
+        "--caso",
+        "positivo"
+      ],
+      "cubre": [
+        "selector_mixto.py"
+      ]
+    },
+    {
+      "id": "selector-negativo",
+      "archivo": "selector_mixto.py",
+      "requisitos": [
+        "contraste-y-cuotas"
+      ],
+      "nodos": [
+        "cli-selector",
+        "mezcla-cuotas"
+      ],
+      "tipo": "negativo",
+      "datos": [
+        "LP distinto del entero y simetría LP falsa"
+      ],
+      "tecnica": "particion",
+      "clase": "LP distinto del entero y simetría LP falsa",
+      "oraculo": {
+        "fuente": "requisito",
+        "ref": "contraste-y-cuotas",
+        "auditado": false
+      },
+      "escenario": {
+        "dado": "Un control finito documentado",
+        "cuando": "Se ejecuta negativo",
+        "entonces": "Se respeta el predicado y se conserva su límite de alcance"
+      },
+      "justificacion": "Diseño sobre propuestas sin aprobar. Comando ejecutado directamente con código 0; registro por argv.",
+      "comando": [
+        "python",
+        "selector_mixto.py",
+        "--caso",
+        "negativo"
+      ],
+      "cubre": [
+        "selector_mixto.py"
+      ]
+    },
+    {
+      "id": "selector-borde",
+      "archivo": "selector_mixto.py",
+      "requisitos": [
+        "contraste-y-cuotas"
+      ],
+      "nodos": [
+        "cli-selector",
+        "mezcla-cuotas"
+      ],
+      "tipo": "borde",
+      "datos": [
+        "carrier vacío y cuotas fuera del dominio"
+      ],
+      "tecnica": "limite",
+      "clase": "carrier vacío y cuotas fuera del dominio",
+      "oraculo": {
+        "fuente": "requisito",
+        "ref": "contraste-y-cuotas",
+        "auditado": false
+      },
+      "escenario": {
+        "dado": "Un control finito documentado",
+        "cuando": "Se ejecuta borde",
+        "entonces": "Se respeta el predicado y se conserva su límite de alcance"
+      },
+      "justificacion": "Diseño sobre propuestas sin aprobar. Comando ejecutado directamente con código 0; registro por argv.",
+      "comando": [
+        "python",
+        "selector_mixto.py",
+        "--caso",
+        "borde"
+      ],
+      "cubre": [
+        "selector_mixto.py"
+      ]
+    }
+  ]
+}

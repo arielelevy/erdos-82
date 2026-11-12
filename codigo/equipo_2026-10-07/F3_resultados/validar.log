@@ -1,0 +1,21 @@
+[val1] primalidad clausura vs bruta: 0 fallas / 300
+   contraejemplo n= 3 mask= 0
+   contraejemplo n= 3 mask= 1
+   contraejemplo n= 3 mask= 2
+[val2] n=3: k=3 cond(c2,c3,c4)=(True, True, False)  G' no primo en 4/8
+[val2] n=4: k=4 cond(c2,c3,c4)=(True, True, True)  G' no primo en 0/64
+[val2] n=5: k=4 cond(c2,c3,c4)=(True, True, True)  G' no primo en 0/1024
+[val2] n=6: k=4 cond(c2,c3,c4)=(True, True, True)  G' no primo en 0/32768
+[val3] n=7 k=5 acumulado: 0 fallas / 60
+[val3] n=8 k=5 acumulado: 0 fallas / 120
+[val3] n=9 k=5 acumulado: 0 fallas / 180
+[val3] n=10 k=5 acumulado: 0 fallas / 240
+[val3] n=11 k=6 acumulado: 0 fallas / 300
+[val3] n=12 k=6 acumulado: 0 fallas / 360
+[val3] n=16 k=6 acumulado: 0 fallas / 370
+[val3] n=20 k=6 acumulado: 0 fallas / 380
+[val3] n=24 k=7 acumulado: 0 fallas / 390
+[val3] n=32 k=7 acumulado: 0 fallas / 400
+[val3] n=40 k=8 acumulado: 0 fallas / 410
+[val3] n=48 k=8 acumulado: 0 fallas / 420
+[val3] n=60 k=8 acumulado: 0 fallas / 430

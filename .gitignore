@@ -13,3 +13,11 @@ secretos/
 
 # PDFs de literatura descargados por los agentes (se cita, no se versiona)
 codigo/equipo_2026-10-07/O1_lit/*.pdf
+
+# literatura descargada o extraida por los frentes (se cita, no se versiona)
+codigo/equipo_2026-10-07/F1_lit/*.pdf
+codigo/equipo_2026-10-07/F1_lit/*.txt
+codigo/equipo_2026-10-07/F3_resultados/arxiv*.txt
+
+# cache de graphify
+graphify-out/

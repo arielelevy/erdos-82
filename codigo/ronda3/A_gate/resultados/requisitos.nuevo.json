@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "requisitos": [
+    {
+      "id": "lp-independiente",
+      "fuente": "Adjunto 20261008-164455 y entregas E",
+      "cita": "Verifica todas las tablas duales y cobertura 255 soportes",
+      "coherencia": 3,
+      "completitud": 3,
+      "testabilidad": 3,
+      "invest": {
+        "I": true,
+        "N": true,
+        "V": true,
+        "E": true,
+        "S": true,
+        "T": true
+      },
+      "conflictos": [],
+      "huecos": [],
+      "criterios_propuestos": [
+        {
+          "dado": "Tablas impresas del autor",
+          "cuando": "Se reconstruyen restricciones y automorfismos desde las adyacencias",
+          "entonces": "Cada cota se verifica con racionales y las orbitas cubren los 255 soportes sin repeticion"
+        }
+      ],
+      "nodos": [
+        "fuentes",
+        "certificados"
+      ]
+    }
+  ]
+}

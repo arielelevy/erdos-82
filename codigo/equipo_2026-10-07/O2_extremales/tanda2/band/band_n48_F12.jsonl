@@ -1,0 +1,5 @@
+{"etq":"n48_F12","n":48,"base":"G_base_DM_n48_s5_F12.edgelist","F0":12,"cap":12,"rho_band0":0.7292,"banda0":[10,29],"spread0":27,"pasos":3000}
+{"etq":"n48_F12","n":48,"sc":1,"azar":{"rho_band":0.3125,"F":20,"acc":2942},"libre":{"rho_band":0.1042,"F":20,"spread":8,"acc":1314,"seg":0.1},"restringida":{"rho_band":0.5208,"F":12,"spread":21,"acc":917,"rechF":1741,"seg":245.4}}
+{"etq":"n48_F12","n":48,"sc":2,"azar":{"rho_band":0.4167,"F":18,"acc":2933},"libre":{"rho_band":0.0625,"F":20,"spread":7,"acc":1323,"seg":0.1},"restringida":{"rho_band":0.5208,"F":12,"spread":19,"acc":941,"rechF":1649,"seg":344.4}}
+{"etq":"n48_F12","n":48,"sc":3,"azar":{"rho_band":0.3542,"F":18,"acc":2942},"libre":{"rho_band":0.0833,"F":20,"spread":9,"acc":1110,"seg":0.1},"restringida":{"rho_band":0.5625,"F":12,"spread":21,"acc":1029,"rechF":1528,"seg":243.2}}
+FIN n48_F12

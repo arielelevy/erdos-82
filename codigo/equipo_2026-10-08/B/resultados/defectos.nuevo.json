@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "corrida": "ejecuciones-directas.json",
+  "defectos": [
+    {
+      "id": "simetria-lp-F4",
+      "titulo": "LP sobre todo V no es simétrico por complemento",
+      "clase": "defecto",
+      "estado": "confirmada",
+      "conocido": "nueva",
+      "severidad": "alta",
+      "prioridad": "alta",
+      "razon": "Afecta la interpretación del filtro de la tabla F4, no el predicado entero",
+      "requisito": "contraste-y-cuotas",
+      "casos": [
+        "selector-negativo"
+      ],
+      "causa": "Término -x no constante bajo complemento; prueba exacta INFORME §6",
+      "divergencia": "Afirmación heredada de F4, no regresión de este instrumento",
+      "reproducir": [
+        "python selector_mixto.py --caso negativo"
+      ],
+      "evidencia": [
+        "resultados/controles-negativo.json",
+        "controles-negativo.log"
+      ],
+      "accion": "COORD evaluar corrección de la fila LP en F4 sin modificar nota ajena"
+    }
+  ]
+}

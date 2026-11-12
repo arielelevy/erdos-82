@@ -1,0 +1,12 @@
+== prime bound n=4: grafos=64 noprimos=52 consistentes=52 discrepancias=0  (p=1: 30, p=2: 20, p>=3: 2)  0.0 s
+    (real,predicho)=(1, 1) : 30
+    (real,predicho)=(2, 2) : 20
+    (real,predicho)=(3, 3) : 2
+== prime bound n=5: grafos=1024 noprimos=832 consistentes=832 discrepancias=0  (p=1: 660, p=2: 170, p>=3: 2)  0.0 s
+    (real,predicho)=(1, 1) : 660
+    (real,predicho)=(2, 2) : 170
+    (real,predicho)=(3, 3) : 2
+== prime bound n=6: grafos=32768 noprimos=21968 consistentes=21968 discrepancias=0  (p=1: 18984, p=2: 2940, p>=3: 44)  1.2 s
+    (real,predicho)=(1, 1) : 18984
+    (real,predicho)=(2, 2) : 2940
+    (real,predicho)=(3, 3) : 44

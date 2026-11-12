@@ -1,0 +1,41 @@
+== testigos n=6 (X=K4⊔K2, Y) ==
+X: cocientes primos = Tuple{Int64, Vector{Int64}}[]  stats=@NamedTuple{q::Int64, s::Int64, lam::Rational{Int128}, Rr::Rational{Int128}, Sig::Rational{Int128}, Sigsym::Rational{Int128}, band::Rational{Int128}, bandw::Rational{Int128}, bandp::Rational{Int128}, w::Vector{Int64}}[]
+Y: cocientes primos = [(5, [1, 1, 2, 1, 1])]  stats=@NamedTuple{q::Int64, s::Int64, lam::Rational{Int128}, Rr::Rational{Int128}, Sig::Rational{Int128}, Sigsym::Rational{Int128}, band::Rational{Int128}, bandw::Rational{Int128}, bandp::Rational{Int128}, w::Vector{Int64}}[(q = 5, s = 1, lam = -4//15, Rr = 1, Sig = -11//15, Sigsym = -4//15, band = 2//5, bandw = 0, bandp = 2//3, w = [1, 1, 1, 1, 2])]
+== extremales O2 ==
+G_tabu_n16_t4_s1_gnp_F4.edgelist n=16 F_decl=4 primo=true cocientes_primos=[16]  Qmax: s=7 lam=-0.4392 R=9.8716 Sig=-0.1387 Sigsym=-0.1213 rho_band=5//8 (0.625)
+G_esc_s1_n17_F5.edgelist n=17 F_decl=5 primo=true cocientes_primos=[17]  Qmax: s=9 lam=-0.0253 R=14.3694 Sig=-0.1746 Sigsym=-0.0691 rho_band=12//17 (0.706)
+G_esc_s1_n18_F5.edgelist n=18 F_decl=5 primo=true cocientes_primos=[18]  Qmax: s=11 lam=-0.338 R=14.9861 Sig=-0.0931 Sigsym=-0.0637 rho_band=13//18 (0.722)
+G_esc_s1_n19_F5.edgelist n=19 F_decl=5 primo=true cocientes_primos=[19]  Qmax: s=10 lam=-0.7094 R=16.5515 Sig=-0.0946 Sigsym=-0.0946 rho_band=15//19 (0.789)
+G_esc_s1_n20_F6.edgelist n=20 F_decl=6 primo=true cocientes_primos=[20]  Qmax: s=11 lam=-0.6707 R=20.2239 Sig=-0.1062 Sigsym=-0.1062 rho_band=3//4 (0.75)
+G_esc_s1_n21_F6.edgelist n=21 F_decl=6 primo=true cocientes_primos=[21]  Qmax: s=12 lam=-0.7637 R=19.7253 Sig=-0.0733 Sigsym=-0.0733 rho_band=16//21 (0.762)
+G_esc_s1_n22_F6.edgelist n=22 F_decl=6 primo=true cocientes_primos=[22]  Qmax: s=15 lam=0.2998 R=22.6652 Sig=-0.0807 Sigsym=-0.0141 rho_band=17//22 (0.773)
+G_esc_s1_n23_F6.edgelist n=23 F_decl=6 primo=true cocientes_primos=[23]  Qmax: s=16 lam=0.2972 R=24.4483 Sig=-0.0769 Sigsym=-0.0144 rho_band=18//23 (0.783)
+G_n20_s1_sa_gnp_F6.edgelist n=20 F_decl=6 primo=true cocientes_primos=[20]  Qmax: s=11 lam=-0.1867 R=11.3602 Sig=-0.0769 Sigsym=-0.02 rho_band=7//10 (0.7)
+== invariancia exhaustiva (4 operaciones) ==
+n=1 grafos=1 mismatches=0 primos=0 con_cociente_primo=0  [0.0 s]
+n=2 grafos=2 mismatches=0 primos=0 con_cociente_primo=0  [0.0 s]
+n=3 grafos=8 mismatches=0 primos=0 con_cociente_primo=0  [0.0 s]
+n=4 grafos=64 mismatches=0 primos=12 con_cociente_primo=12  [0.0 s]
+   spread>1, F=3: hosts=32 min rho_band=3//4 ≈ 0.75
+n=5 grafos=1024 mismatches=0 primos=192 con_cociente_primo=552  [0.6 s]
+   spread>1, F=3: hosts=500 min rho_band=3//5 ≈ 0.6
+   spread>1, F=4: hosts=260 min rho_band=4//5 ≈ 0.8
+n=6 grafos=32768 mismatches=0 primos=10800 con_cociente_primo=27264  [65.4 s]
+   spread>1, F=3: hosts=3480 min rho_band=1//2 ≈ 0.5
+   spread>1, F=4: hosts=24730 min rho_band=1//2 ≈ 0.5
+   spread>1, F=5: hosts=1176 min rho_band=5//6 ≈ 0.8333
+n=7 grafos=2097152 mismatches=0 primos=970080 con_cociente_primo=2018736  [2525.8 s]
+   spread>1, F=4: hosts=1604400 min rho_band=1//7 ≈ 0.1429
+   spread>1, F=5: hosts=371056 min rho_band=2//7 ≈ 0.2857
+   spread>1, F=6: hosts=38038 min rho_band=6//7 ≈ 0.8571
+== extensión prima por 1 vértice ==
+ext1 n=2 no_primos=2 sin_extension_prima_1v=2  exceso_minimo(F(G')-F(G)) -> conteo: Pair{Int64, Int64}[]  peor=(0, 0, 0)
+ext1 n=3 no_primos=8 sin_extension_prima_1v=2  exceso_minimo(F(G')-F(G)) -> conteo: [0 => 6]  peor=(0, 0, 0)
+ext1 n=4 no_primos=52 sin_extension_prima_1v=22  exceso_minimo(F(G')-F(G)) -> conteo: [0 => 30]  peor=(0, 0, 0)
+ext1 n=5 no_primos=832 sin_extension_prima_1v=172  exceso_minimo(F(G')-F(G)) -> conteo: [0 => 600, 1 => 60]  peor=(1, 31, 3)
+ext1 n=6 no_primos=21968 sin_extension_prima_1v=2984  exceso_minimo(F(G')-F(G)) -> conteo: [0 => 17184, 1 => 1800]  peor=(1, 619, 3)
+== injerto con aristas sobre primos ==
+injerto n=4 primos_usados=12/12 tests=6336 fallas=0  max_extra=2
+injerto n=5 primos_usados=60/192 tests=124800 fallas=0  max_extra=2
+injerto n=6 primos_usados=60/10800 tests=495360 fallas=0  max_extra=2
+FIN

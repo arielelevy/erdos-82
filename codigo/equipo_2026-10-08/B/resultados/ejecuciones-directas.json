@@ -1,0 +1,38 @@
+[
+  {
+    "codigo": 0,
+    "inicioUtc": "2026-10-08T16:01:29.5107461Z",
+    "log": "controles-positivo.log",
+    "finUtc": "2026-10-08T16:01:30.5829408Z",
+    "argv": [
+      "python",
+      "selector_mixto.py",
+      "--caso",
+      "positivo"
+    ]
+  },
+  {
+    "codigo": 0,
+    "inicioUtc": "2026-10-08T16:01:30.5839300Z",
+    "log": "controles-negativo.log",
+    "finUtc": "2026-10-08T16:01:31.3067569Z",
+    "argv": [
+      "python",
+      "selector_mixto.py",
+      "--caso",
+      "negativo"
+    ]
+  },
+  {
+    "codigo": 0,
+    "inicioUtc": "2026-10-08T16:01:31.3069093Z",
+    "log": "controles-borde.log",
+    "finUtc": "2026-10-08T16:01:32.0094975Z",
+    "argv": [
+      "python",
+      "selector_mixto.py",
+      "--caso",
+      "borde"
+    ]
+  }
+]

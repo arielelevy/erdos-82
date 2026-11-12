@@ -1,0 +1,26 @@
+== exhaustivo n=2 (0.0 s): grafos=2 conPrimo=0 violaciones_r=0 violaciones_r2=0 violaciones_entero=0 errores_decomp=0
+  peor_r    n=2 a=2 w=1 F=2 s=2 nprime=0 r=1.000000 r2=1.000000 FQmax=0 FQmin=0 intok=true g6=A? 
+  peor_r2   n=2 a=2 w=1 F=2 s=2 nprime=0 r=1.000000 r2=1.000000 FQmax=0 FQmin=0 intok=true g6=A? 
+== exhaustivo n=3 (0.0 s): grafos=8 conPrimo=0 violaciones_r=0 violaciones_r2=0 violaciones_entero=0 errores_decomp=0
+  peor_r    n=3 a=3 w=1 F=3 s=2 nprime=0 r=1.000000 r2=1.000000 FQmax=0 FQmin=0 intok=true g6=B? 
+  peor_r2   n=3 a=3 w=1 F=3 s=2 nprime=0 r=1.000000 r2=1.000000 FQmax=0 FQmin=0 intok=true g6=B? 
+== exhaustivo n=4 (0.0 s): grafos=64 conPrimo=12 violaciones_r=0 violaciones_r2=0 violaciones_entero=0 errores_decomp=0
+  peor_r    n=4 a=4 w=1 F=4 s=2 nprime=0 r=1.000000 r2=1.000000 FQmax=0 FQmin=0 intok=true g6=C? 
+  peor_r2   n=4 a=4 w=1 F=4 s=2 nprime=0 r=1.000000 r2=1.000000 FQmax=0 FQmin=0 intok=true g6=C? 
+  peor_F/FQ n=4 a=2 w=2 F=2 s=4 nprime=1 r=0.500000 r2=1.000000 FQmax=2 FQmin=2 intok=true g6=Ck 
+  peor_r|primo n=4 a=2 w=2 F=2 s=4 nprime=1 r=0.500000 r2=1.000000 FQmax=2 FQmin=2 intok=true g6=Ck 
+== exhaustivo n=5 (0.0 s): grafos=1024 conPrimo=552 violaciones_r=0 violaciones_r2=0 violaciones_entero=0 errores_decomp=0
+  peor_r    n=5 a=5 w=1 F=5 s=2 nprime=0 r=1.000000 r2=1.000000 FQmax=0 FQmin=0 intok=true g6=D?? 
+  peor_r2   n=5 a=5 w=1 F=5 s=2 nprime=0 r=1.000000 r2=1.000000 FQmax=0 FQmin=0 intok=true g6=D?? 
+  peor_F/FQ n=5 a=3 w=2 F=4 s=4 nprime=1 r=0.449122 r2=0.898244 FQmax=2 FQmin=2 intok=true g6=D]_ 
+  peor_r|primo n=5 a=2 w=2 F=5 s=5 nprime=1 r=0.500000 r2=1.000000 FQmax=5 FQmin=5 intok=true g6=DLo 
+== exhaustivo n=6 (0.2 s): grafos=32768 conPrimo=27264 violaciones_r=0 violaciones_r2=0 violaciones_entero=0 errores_decomp=0
+  peor_r    n=6 a=6 w=1 F=6 s=2 nprime=0 r=1.000000 r2=1.000000 FQmax=0 FQmin=0 intok=true g6=E??? 
+  peor_r2   n=6 a=6 w=1 F=6 s=2 nprime=0 r=1.000000 r2=1.000000 FQmax=0 FQmin=0 intok=true g6=E??? 
+  peor_F/FQ n=6 a=4 w=2 F=4 s=4 nprime=1 r=0.430827 r2=0.861654 FQmax=2 FQmin=2 intok=true g6=Ek?? 
+  peor_r|primo n=6 a=3 w=2 F=4 s=4 nprime=1 r=0.500000 r2=1.000000 FQmax=2 FQmin=2 intok=true g6=E`Q? 
+== exhaustivo n=7 (77.3 s): grafos=2097152 conPrimo=2018736 violaciones_r=0 violaciones_r2=2520 violaciones_entero=0 errores_decomp=0
+  peor_r    n=7 a=7 w=1 F=7 s=2 nprime=0 r=1.000000 r2=1.000000 FQmax=0 FQmin=0 intok=true g6=F???? 
+  peor_r2   n=7 a=3 w=2 F=5 s=6 nprime=1 r=0.420135 r2=1.086033 FQmax=5 FQmin=5 intok=true g6=F@ve? 
+  peor_F/FQ n=7 a=4 w=2 F=6 s=4 nprime=1 r=0.467892 r2=0.935785 FQmax=2 FQmin=2 intok=true g6=FFzc? 
+  peor_r|primo n=7 a=4 w=2 F=4 s=4 nprime=1 r=0.467892 r2=0.935785 FQmax=2 FQmin=2 intok=true g6=F`Q?? 

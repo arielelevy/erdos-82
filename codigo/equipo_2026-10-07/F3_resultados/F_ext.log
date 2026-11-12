@@ -1,0 +1,9 @@
+{"archivo":"G_esc_s1_n17_F5_ext_k6.edgelist","n":17,"k":6,"F_G":5,"F_G_decl":5,"F_ext":10,"d":3,"W_en_testigo":4,"seg":0.0}
+{"archivo":"G_esc_s1_n18_F5_ext_k6.edgelist","n":18,"k":6,"F_G":5,"F_G_decl":5,"F_ext":10,"d":3,"W_en_testigo":3,"seg":0.0}
+{"archivo":"G_esc_s1_n19_F5_ext_k6.edgelist","n":19,"k":6,"F_G":5,"F_G_decl":5,"F_ext":11,"d":4,"W_en_testigo":4,"seg":0.0}
+{"archivo":"G_esc_s1_n20_F6_ext_k6.edgelist","n":20,"k":6,"F_G":6,"F_G_decl":6,"F_ext":11,"d":4,"W_en_testigo":4,"seg":0.01}
+{"archivo":"G_esc_s1_n21_F6_ext_k7.edgelist","n":21,"k":7,"F_G":6,"F_G_decl":6,"F_ext":10,"d":1,"W_en_testigo":5,"seg":0.01}
+{"archivo":"G_esc_s1_n22_F6_ext_k7.edgelist","n":22,"k":7,"F_G":6,"F_G_decl":6,"F_ext":12,"d":3,"W_en_testigo":4,"seg":0.01}
+{"archivo":"G_esc_s1_n23_F6_ext_k7.edgelist","n":23,"k":7,"F_G":6,"F_G_decl":6,"F_ext":12,"d":3,"W_en_testigo":4,"seg":0.01}
+{"archivo":"G_n20_s1_sa_gnp_F6_ext_k6.edgelist","n":20,"k":6,"F_G":6,"F_G_decl":6,"F_ext":10,"d":3,"W_en_testigo":1,"seg":0.01}
+{"archivo":"G_tabu_n16_t4_s1_gnp_F4_ext_k6.edgelist","n":16,"k":6,"F_G":4,"F_G_decl":4,"F_ext":10,"d":3,"W_en_testigo":4,"seg":0.0}

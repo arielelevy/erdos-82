@@ -1,0 +1,15 @@
+  reinicio 1: mejor=1.0
+  reinicio 2: mejor=1.0
+  reinicio 3: mejor=1.0
+  reinicio 4: mejor=1.0
+  reinicio 5: mejor=1.0
+  reinicio 6: mejor=1.0
+  reinicio 7: mejor=1.0
+  reinicio 8: mejor=1.0
+  reinicio 9: mejor=1.0
+  reinicio 10: mejor=1.0
+== adversario n=12 obj=2 reinicios=10 pasos=15000 seed=82306: grafos=137437 conPrimo=137437 violaciones_r=0 violaciones_r2=0 violaciones_entero=0 errores_decomp=0
+  peor_r    n=12 a=4 w=3 F=7 s=8 nprime=1 r=0.333333 r2=1.000000 FQmax=6 FQmin=6 intok=true g6=KIiuqXhKzQug 
+  peor_r2   n=12 a=3 w=4 F=6 s=12 nprime=1 r=0.278943 r2=1.000000 FQmax=6 FQmin=6 intok=true g6=KtK|utGT}\hL 
+  peor_F/FQ n=12 a=4 w=3 F=9 s=11 nprime=1 r=0.289065 r2=1.000000 FQmax=5 FQmin=5 intok=true g6=KuAdow[^zROk 
+  peor_r|primo n=12 a=4 w=3 F=7 s=8 nprime=1 r=0.333333 r2=1.000000 FQmax=6 FQmin=6 intok=true g6=KIiuqXhKzQug 

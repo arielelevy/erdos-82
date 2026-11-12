@@ -1,0 +1,12 @@
+{
+  "nombre": "B K y cuotas condicionadas",
+  "raiz": ".",
+  "resultados": "K_resultados",
+  "reglas": [
+    "No usar LP como retenci\u00f3n redondeada garantizada.",
+    "Control seleccionado y control todo V son objetos distintos."
+  ],
+  "precondiciones": [],
+  "casos": [],
+  "mutaciones": []
+}

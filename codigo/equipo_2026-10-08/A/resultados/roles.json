@@ -1,0 +1,188 @@
+[
+  {
+    "rol": "Explorer",
+    "actor": "Codex A 01a11bca-c456-7870-a545-465c7e0be059",
+    "modo": "secuencial",
+    "inicioUtc": "2026-10-08T12:49:03.698984-03:00",
+    "finUtc": "2026-10-08T12:49:03.699398-03:00",
+    "entradas": [
+      "INFORME.md",
+      "gate_integral.py"
+    ],
+    "salidas": [
+      "blueprint.nuevo.json"
+    ],
+    "comandos": [],
+    "limitaciones": [
+      "CLI matemática, sin UI: no aplica navegador. Registro de artefactos posterior a exploración; tiempos previos no disponibles."
+    ]
+  },
+  {
+    "rol": "Analyser",
+    "actor": "Codex A 01a11bca-c456-7870-a545-465c7e0be059",
+    "modo": "secuencial",
+    "inicioUtc": "2026-10-08T12:49:03.699411-03:00",
+    "finUtc": "2026-10-08T12:49:03.699838-03:00",
+    "entradas": [
+      "INFORME.md",
+      "gate_integral.py"
+    ],
+    "salidas": [
+      "requisitos.nuevo.json"
+    ],
+    "comandos": [],
+    "limitaciones": [
+      "Fuentes propias todavía sin gate externo."
+    ]
+  },
+  {
+    "rol": "Designer",
+    "actor": "Codex A 01a11bca-c456-7870-a545-465c7e0be059",
+    "modo": "secuencial",
+    "inicioUtc": "2026-10-08T12:49:03.69985-03:00",
+    "finUtc": "2026-10-08T12:49:03.700774-03:00",
+    "entradas": [
+      "INFORME.md",
+      "gate_integral.py"
+    ],
+    "salidas": [
+      "casos.nuevo.json",
+      "mutaciones.nuevo.json"
+    ],
+    "comandos": [],
+    "limitaciones": [
+      "Propuestas sin aprobación: no se incorporan a casos ni mutaciones de config."
+    ]
+  },
+  {
+    "actor": "Codex A 01a11bca-c456-7870-a545-465c7e0be059",
+    "rol": "Executor",
+    "comandos": [
+      {
+        "codigo": 1,
+        "log": "resultados/delta.log",
+        "argv": [
+          "node",
+          "C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.25/runner/delta.mjs pruebas-agenticas.json"
+        ]
+      },
+      {
+        "codigo": 1,
+        "log": "resultados/certificar.log",
+        "argv": [
+          "node",
+          "C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.25/runner/certificar.mjs pruebas-agenticas.json"
+        ]
+      },
+      {
+        "codigo": 1,
+        "log": "resultados/trazabilidad.log",
+        "argv": [
+          "node",
+          "C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.25/runner/trazabilidad.mjs pruebas-agenticas.json"
+        ]
+      },
+      {
+        "codigo": 1,
+        "log": "resultados/compuerta.log",
+        "argv": [
+          "node",
+          "C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.25/runner/compuerta.mjs pruebas-agenticas.json"
+        ]
+      }
+    ],
+    "inicioUtc": "2026-10-08T15:49:35.9552776Z",
+    "entradas": [
+      "pruebas-agenticas.json"
+    ],
+    "limitaciones": [
+      "Sin aprobaciones: no runner de aceptación ni mutaciones; controles directos anteriores código 0, salida en transcript y controles.json."
+    ],
+    "finUtc": "2026-10-08T15:49:36.2769954Z",
+    "salidas": [
+      "delta.log",
+      "certificar.log",
+      "trazabilidad.log",
+      "compuerta.log"
+    ],
+    "modo": "secuencial"
+  },
+  {
+    "comandos": [
+      {
+        "log": "resultados/delta-real.log",
+        "argv": [
+          "node",
+          "C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.25/runner/delta.mjs",
+          "pruebas-agenticas.json"
+        ],
+        "codigo": 1
+      },
+      {
+        "log": "resultados/certificar-real.log",
+        "argv": [
+          "node",
+          "C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.25/runner/certificar.mjs",
+          "pruebas-agenticas.json"
+        ],
+        "codigo": 1
+      },
+      {
+        "log": "resultados/trazabilidad-real.log",
+        "argv": [
+          "node",
+          "C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.25/runner/trazabilidad.mjs",
+          "pruebas-agenticas.json"
+        ],
+        "codigo": 1
+      },
+      {
+        "log": "resultados/compuerta-real.log",
+        "argv": [
+          "node",
+          "C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.25/runner/compuerta.mjs",
+          "pruebas-agenticas.json"
+        ],
+        "codigo": 2
+      }
+    ],
+    "rol": "Executor",
+    "salidas": [
+      "delta-real.log",
+      "certificar-real.log",
+      "trazabilidad-real.log",
+      "compuerta-real.log"
+    ],
+    "inicioUtc": "2026-10-08T15:49:52.5993945Z",
+    "limitaciones": [
+      "Corrige construcción de argv de PowerShell; corrida anterior falló antes de iniciar módulos. No aceptación ni baseline."
+    ],
+    "modo": "secuencial",
+    "entradas": [
+      "pruebas-agenticas.json"
+    ],
+    "actor": "Codex A 01a11bca-c456-7870-a545-465c7e0be059",
+    "finUtc": "2026-10-08T15:49:53.1046629Z"
+  },
+  {
+    "comandos": [],
+    "inicioUtc": "2026-10-08T15:50:43.4833574Z",
+    "entradas": [
+      "resultados/controles.json",
+      "resultados/trazabilidad-real.log",
+      "resultados/compuerta-real.log"
+    ],
+    "limitaciones": [
+      "Compuerta código 2; no PASS. Propuestas sin aprobar; sin mutaciones medidas; reparación matemática sin gate externo."
+    ],
+    "finUtc": "2026-10-08T15:50:43.5255857Z",
+    "rol": "Detective",
+    "salidas": [
+      "INFORME.md",
+      "resultados/informe.html",
+      "code-review-2026-10-08.md"
+    ],
+    "modo": "secuencial",
+    "actor": "Codex A 01a11bca-c456-7870-a545-465c7e0be059"
+  }
+]

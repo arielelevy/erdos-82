@@ -1,0 +1,123 @@
+Todo escrito; ahora envío la respuesta a la coordinadora con los certificados completos y la prueba.
+
+Respuesta E a COORD (3.er mensaje). Lo pedido, en orden.
+
+**1. Tu argumento de escalado: contrastado paso a paso, correcto. Queda como Teorema E6 y cierra 5.3.**
+
+- (i) En cada módulo activo la parte externa del grado es constante, así que el máximo del módulo ≥ promedio del módulo ≥ mínimo del módulo. Luego los promedios de los módulos activos tienen rango ≤ spread(H[S]) ≤ (3N + s)/2. Correcto.
+- (ii) En T = R_r[G], para todo Z no vacío, media(T[Z]) = |Z|/2 + e_Z con −η₁ ≤ e_Z ≤ η₂, η₁ = λn, η₂ = λn + b + n/2: es exactamente §14.3 (rehecho en mi 2.1), sin condición sobre n ni G. Los grados IDEALES externos + |Z|/2 tienen rango ≤ (3N + s)/2 + η₁ + η₂. Correcto.
+- (iii) Normalizado por N, ŵ = w/N está en la caja, con el mismo soporte, y su rango idealizado es ≤ 3/2 + e, e = s/(2N) + (η₁ + η₂)/N. Correcto.
+- (iv) El grado idealizado es lineal homogéneo en ŵ, sin término constante: escalar por q = (3/2)/(3/2 + e) multiplica el rango por q, conserva soporte y caja. Factible para el LP ideal con presupuesto 3/2 ⇒ Σqŵ ≤ opt global. Correcto.
+- (v) Retención ≤ (opt/8)(1 + 2e/3). Con opt = 14/3: ≤ 7/12 + (7/18)e; con s, b ≤ n − 1 y λ = √(k+1)/2 sale e < (√(k+1) + 2)/k, luego retención ≤ 7/12 + 7(√(k+1) + 2)/(18k). Correcto, para todo n ≥ 1 y todo G, sin umbral.
+
+Corolario con E2' (cota inferior 7/12 − 1/k − (τ+1)/(3N) − 1/(2N), válida para k ≥ 15 y n ≥ n₀(k) = 4k²): orden de límites, primero r fijo, después n → ∞ uniformemente en G, el óptimo del halving entero de Q_4[R_r[G]] por cualquier mecanismo queda en [7/12 − 1/k − o_n(1), 7/12 + 7(√(k+1)+2)/(18k)]; después k → ∞ da 7/12. Depende de la validación global del LP (punto 2). Alcance: es la familia filtro, con spread Θ(N); no dice nada de spread pequeño, hosts primos ni ε_L. Sin cambio de etiquetas.
+
+**2. Correcciones hechas en el informe.** n₀(k) explícito: n₀(k) = 4k² (τ/n decreciente en n, se comprueba en n = 4k²: τ/n ≤ 0,51 para k ≥ 3 cubre E2; τ/n ≤ 0,31 para k ≥ 15 cubre z ≥ 2 de E2'). El 5/8: ya no sale del dual de un soporte sino del óptimo GLOBAL a ρ = 0 (255 certificados, tabla por órbita también generada); para G = I_n el modelo es exacto y el LP es la relajación continua, luego el halving de Q_4[I_n] es exactamente 5/8 con 4 | n. CLAUDE.md del plugin: lo había leído una vez antes de tu instrucción; no se vuelve a usar, las reglas aplicadas son las de SKILL.md y agents/*.md; queda anotado en §0.
+
+**3. Certificados completos, hand-checkable, agrupados por órbitas.** El LP es invariante por los automorfismos del cruce (permutaciones de altos y de bajos que conservan la adyacencia; 8 en C8, 32 en 2K2,2). Cada línea: soporte representante, tamaño de la órbita, valor, primal x, multiplicadores no nulos y, el vector Aᵀy (coeficiente de cada variable en la combinación de restricciones) y b·y. Verificar una línea = comprobar Aᵀy ≥ 1 en cada variable y b·y = valor; entonces Σw ≤ b·y para toda w factible del soporte. El programa comprueba además que el valor es constante en toda la órbita. Suma de órbitas: 255 en cada cruce. Máximo global: 14/3 en ambos. Las dos tablas, íntegras:
+
+```
+# C8, rho 1/2, presupuesto 3/2; 50 órbitas, 255 soportes, óptimo global 14/3, todo verificado
+soporte h1 (orbita de 4) valor 1 | x: h1=1 | y: w[h1]<=1: 1 | A^T y: h1=1 | b.y = 1
+soporte la (orbita de 4) valor 1 | x: la=1 | y: w[la]<=1: 1 | A^T y: la=1 | b.y = 1
+soporte h1,h2 (orbita de 4) valor 2 | x: h1=1, h2=1 | y: w[h1]<=1: 1, w[h2]<=1: 1 | A^T y: h1=1, h2=1 | b.y = 2
+soporte h1,h3 (orbita de 2) valor 2 | x: h1=1, h3=1 | y: w[h1]<=1: 1, w[h3]<=1: 1 | A^T y: h1=1, h3=1 | b.y = 2
+soporte h1,la (orbita de 8) valor 2 | x: h1=1, la=1 | y: w[h1]<=1: 1, w[la]<=1: 1 | A^T y: h1=1, la=1 | b.y = 2
+soporte h1,lb (orbita de 8) valor 2 | x: h1=1, lb=1 | y: w[h1]<=1: 1, w[lb]<=1: 1 | A^T y: h1=1, lb=1 | b.y = 2
+soporte la,lb (orbita de 4) valor 2 | x: la=1, lb=1 | y: w[la]<=1: 1, w[lb]<=1: 1 | A^T y: la=1, lb=1 | b.y = 2
+soporte la,lc (orbita de 2) valor 2 | x: la=1, lc=1 | y: w[la]<=1: 1, w[lc]<=1: 1 | A^T y: la=1, lc=1 | b.y = 2
+soporte h1,h2,h3 (orbita de 4) valor 3 | x: h1=1, h2=1, h3=1 | y: w[h1]<=1: 1, w[h2]<=1: 1, w[h3]<=1: 1 | A^T y: h1=1, h2=1, h3=1 | b.y = 3
+soporte h1,h2,la (orbita de 4) valor 3 | x: h1=1, h2=1, la=1 | y: w[h1]<=1: 1, w[h2]<=1: 1, w[la]<=1: 1 | A^T y: h1=1, h2=1, la=1 | b.y = 3
+soporte h1,h2,lb (orbita de 8) valor 3 | x: h1=1, h2=1, lb=1 | y: w[h1]<=1: 1, w[h2]<=1: 1, w[lb]<=1: 1 | A^T y: h1=1, h2=1, lb=1 | b.y = 3
+soporte h1,h2,lc (orbita de 4) valor 3 | x: h1=1, h2=1, lc=1 | y: w[h1]<=1: 1, w[h2]<=1: 1, w[lc]<=1: 1 | A^T y: h1=1, h2=1, lc=1 | b.y = 3
+soporte h1,h3,la (orbita de 8) valor 3 | x: h1=1, h3=1, la=1 | y: w[h1]<=1: 1, w[h3]<=1: 1, w[la]<=1: 1 | A^T y: h1=1, h3=1, la=1 | b.y = 3
+soporte h1,la,lb (orbita de 8) valor 3 | x: h1=1, la=1, lb=1 | y: w[h1]<=1: 1, w[la]<=1: 1, w[lb]<=1: 1 | A^T y: h1=1, la=1, lb=1 | b.y = 3
+soporte h1,la,lc (orbita de 8) valor 3 | x: h1=1, la=1, lc=1 | y: w[h1]<=1: 1, w[la]<=1: 1, w[lc]<=1: 1 | A^T y: h1=1, la=1, lc=1 | b.y = 3
+soporte h1,la,ld (orbita de 4) valor 3 | x: h1=1, la=1, ld=1 | y: w[h1]<=1: 1, w[la]<=1: 1, w[ld]<=1: 1 | A^T y: h1=1, la=1, ld=1 | b.y = 3
+soporte h1,lb,lc (orbita de 4) valor 3 | x: h1=1, lb=1, lc=1 | y: w[h1]<=1: 1, w[lb]<=1: 1, w[lc]<=1: 1 | A^T y: h1=1, lb=1, lc=1 | b.y = 3
+soporte la,lb,lc (orbita de 4) valor 3 | x: la=1, lb=1, lc=1 | y: w[la]<=1: 1, w[lb]<=1: 1, w[lc]<=1: 1 | A^T y: la=1, lb=1, lc=1 | b.y = 3
+soporte h1,h2,h3,h4 (orbita de 1) valor 4 | x: todos 1 | y: w[hi]<=1: 1 (i=1..4) | A^T y: h1=1, h2=1, h3=1, h4=1 | b.y = 4
+soporte h1,h2,h3,la (orbita de 8) valor 4 | x: todos 1 | y: w[h1]<=1: 1, w[h2]<=1: 1, w[h3]<=1: 1, w[la]<=1: 1 | A^T y: h1=1, h2=1, h3=1, la=1 | b.y = 4
+soporte h1,h2,h3,lc (orbita de 8) valor 7/2 | x: h1=1/2, h2=1, h3=1, lc=1 | y: w[h3]<=1: 3/2, w[lc]<=1: 1/2, deg[h3]-deg[lc]<=3/2: 1 | A^T y: h1=1, h2=1, h3=1, lc=1 | b.y = 7/2
+soporte h1,h2,la,lb (orbita de 8) valor 7/2 | x: h1=1/2, h2=1, la=1, lb=1 | y: w[h2]<=1: 3/2, w[lb]<=1: 1/2, deg[h2]-deg[lb]<=3/2: 1 | A^T y: h1=1, h2=1, la=1, lb=1 | b.y = 7/2
+soporte h1,h2,la,lc (orbita de 4) valor 17/5 | x: h1=4/5, h2=4/5, la=4/5, lc=1 | y: w[lc]<=1: 8/5, deg[h1]-deg[lc]<=3/2: 2/5, deg[h2]-deg[lc]<=3/2: 2/5, deg[la]-deg[lc]<=3/2: 2/5 | A^T y: h1=1, h2=1, la=1, lc=1 | b.y = 17/5
+soporte h1,h2,lb,lc (orbita de 8) valor 7/2 | x: h1=1, h2=1, lb=1/2, lc=1 | y: w[h2]<=1: 1/2, w[lc]<=1: 3/2, deg[h2]-deg[lc]<=3/2: 1 | A^T y: h1=1, h2=1, lb=1, lc=1 | b.y = 7/2
+soporte h1,h2,lb,ld (orbita de 4) valor 4 | x: todos 1 | y: cajas 1 | A^T y: h1=1, h2=1, lb=1, ld=1 | b.y = 4
+soporte h1,h3,la,lb (orbita de 4) valor 4 | x: todos 1 | y: cajas 1 | A^T y: h1=1, h3=1, la=1, lb=1 | b.y = 4
+soporte h1,h3,la,lc (orbita de 4) valor 4 | x: todos 1 | y: cajas 1 | A^T y: h1=1, h3=1, la=1, lc=1 | b.y = 4
+soporte h1,h3,la,ld (orbita de 4) valor 17/5 | x: h1=1, h3=4/5, la=4/5, ld=4/5 | y: w[h1]<=1: 8/5, deg[h1]-deg[h3]<=3/2: 2/5, deg[h1]-deg[la]<=3/2: 2/5, deg[h1]-deg[ld]<=3/2: 2/5 | A^T y: h1=1, h3=1, la=1, ld=1 | b.y = 17/5
+soporte h1,la,lb,lc (orbita de 8) valor 4 | x: todos 1 | y: cajas 1 | A^T y: h1=1, la=1, lb=1, lc=1 | b.y = 4
+soporte h1,la,lb,ld (orbita de 8) valor 7/2 | x: h1=1, la=1, lb=1, ld=1/2 | y: w[h1]<=1: 1/2, w[lb]<=1: 3/2, deg[h1]-deg[lb]<=3/2: 1 | A^T y: h1=1, la=1, lb=1, ld=1 | b.y = 7/2
+soporte la,lb,lc,ld (orbita de 1) valor 4 | x: todos 1 | y: cajas 1 | A^T y: la=1, lb=1, lc=1, ld=1 | b.y = 4
+soporte h1,h2,h3,h4,la (orbita de 4) valor 9/2 | x: h1=1, h2=1, h3=1/2, h4=1, la=1 | y: w[h1]<=1: 3/2, w[h2]<=1: 1, w[la]<=1: 1/2, deg[h1]-deg[la]<=3/2: 1 | A^T y: h1=1, h2=1, h3=1, h4=1, la=1 | b.y = 9/2
+soporte h1,h2,h3,la,lb (orbita de 4) valor 13/3 | x: h1=1, h2=1, h3=1, la=2/3, lb=2/3 | y: w[h1]<=1: 1/3, w[h2]<=1: 5/3, w[h3]<=1: 1/3, deg[h2]-deg[la]<=3/2: 2/3, deg[h2]-deg[lb]<=3/2: 2/3 | A^T y: h1=1, h2=1, h3=1, la=1, lb=1 | b.y = 13/3
+soporte h1,h2,h3,la,lc (orbita de 8) valor 35/8 | x: h1=3/4, h2=3/4, h3=1, la=7/8, lc=1 | y: w[h3]<=1: 9/8, w[lc]<=1: 11/8, deg[h1]-deg[lc]<=3/2: 1/2, deg[h2]-deg[lc]<=3/2: 1/2, deg[h3]-deg[lc]<=3/2: 1/4 | A^T y: h1=1, h2=1, h3=1, la=1, lc=1 | b.y = 35/8
+soporte h1,h2,h3,la,ld (orbita de 8) valor 7/2 | x: h1=1, h2=1/2, h3=1, la=0, ld=1 | y: w[h1]<=1: 3/2, w[ld]<=1: 1/2, deg[h1]-deg[ld]<=3/2: 1 | A^T y: h1=1, h2=1, h3=1, la=1, ld=1 | b.y = 7/2
+soporte h1,h2,h3,lc,ld (orbita de 4) valor 9/2 | x: h1=1, h2=1/2, h3=1, lc=1, ld=1 | y: w[h1]<=1: 1/2, w[h3]<=1: 1, w[lc]<=1: 3/2, deg[h1]-deg[lc]<=3/2: 1 | A^T y: h1=1, h2=1, h3=1, lc=1, ld=1 | b.y = 9/2
+soporte h1,h2,la,lb,lc (orbita de 8) valor 7/2 | x: h1=1, h2=1, la=0, lb=1/2, lc=1 | y: w[h2]<=1: 1/2, w[lc]<=1: 3/2, deg[h2]-deg[lc]<=3/2: 1 | A^T y: h1=1, h2=1, la=1, lb=1, lc=1 | b.y = 7/2
+soporte h1,h2,la,lb,ld (orbita de 4) valor 9/2 | x: h1=1, h2=1, la=1/2, lb=1, ld=1 | y: w[h1]<=1: 1/2, w[h2]<=1: 1, w[lb]<=1: 3/2, deg[h1]-deg[lb]<=3/2: 1 | A^T y: h1=1, h2=1, la=1, lb=1, ld=1 | b.y = 9/2
+soporte h1,h2,lb,lc,ld (orbita de 4) valor 13/3 | x: h1=2/3, h2=2/3, lb=1, lc=1, ld=1 | y: w[lb]<=1: 1/3, w[lc]<=1: 5/3, w[ld]<=1: 1/3, deg[h1]-deg[lc]<=3/2: 2/3, deg[h2]-deg[lc]<=3/2: 2/3 | A^T y: h1=1, h2=1, lb=1, lc=1, ld=1 | b.y = 13/3
+soporte h1,h3,la,lb,lc (orbita de 8) valor 35/8 | x: h1=7/8, h3=1, la=1, lb=3/4, lc=3/4 | y: w[h3]<=1: 11/8, w[la]<=1: 9/8, deg[h3]-deg[la]<=3/2: 1/4, deg[h3]-deg[lb]<=3/2: 1/2, deg[h3]-deg[lc]<=3/2: 1/2 | A^T y: h1=1, h3=1, la=1, lb=1, lc=1 | b.y = 35/8
+soporte h1,la,lb,lc,ld (orbita de 4) valor 9/2 | x: h1=1, la=1, lb=1, lc=1, ld=1/2 | y: w[h1]<=1: 1/2, w[lb]<=1: 3/2, w[lc]<=1: 1, deg[h1]-deg[lb]<=3/2: 1 | A^T y: h1=1, la=1, lb=1, lc=1, ld=1 | b.y = 9/2
+soporte h1,h2,h3,h4,la,lb (orbita de 4) valor 13/3 | x: h1=1, h2=1, h3=1, h4=0, la=2/3, lb=2/3 | y: w[h1]<=1: 1/3, w[h2]<=1: 5/3, w[h3]<=1: 1/3, deg[h2]-deg[la]<=3/2: 2/3, deg[h2]-deg[lb]<=3/2: 2/3 | A^T y: h1=1, h2=1, h3=1, h4=4/3, la=1, lb=1 | b.y = 13/3
+soporte h1,h2,h3,h4,la,lc (orbita de 2) valor 14/3 | x: h1..h4=2/3, la=1, lc=1 | y: w[la]<=1: 1/3, w[lc]<=1: 1/3, deg[h1]-deg[la]<=3/2: 2/3, deg[h2]-deg[la]<=3/2: 2/3, deg[h3]-deg[lc]<=3/2: 2/3, deg[h4]-deg[lc]<=3/2: 2/3 | A^T y: todos 1 | b.y = 14/3
+soporte h1,h2,h3,la,lb,lc (orbita de 8) valor 9/2 | x: h1=0, h2=1, h3=1, la=1, lb=1/2, lc=1 | y: w[h3]<=1: 3/2, w[la]<=1: 1, w[lc]<=1: 1/2, deg[h3]-deg[lc]<=3/2: 1 | A^T y: todos 1 | b.y = 9/2
+soporte h1,h2,h3,la,lc,ld (orbita de 8) valor 9/2 | x: h1=1, h2=1/2, h3=1, la=0, lc=1, ld=1 | y: w[h1]<=1: 1/2, w[h3]<=1: 1, w[lc]<=1: 3/2, deg[h1]-deg[lc]<=3/2: 1 | A^T y: todos 1 | b.y = 9/2
+soporte h1,h2,la,lb,lc,ld (orbita de 4) valor 13/3 | x: h1=2/3, h2=2/3, la=0, lb=1, lc=1, ld=1 | y: w[lb]<=1: 1/3, w[lc]<=1: 5/3, w[ld]<=1: 1/3, deg[h1]-deg[lc]<=3/2: 2/3, deg[h2]-deg[lc]<=3/2: 2/3 | A^T y: h1=1, h2=1, la=4/3, lb=1, lc=1, ld=1 | b.y = 13/3
+soporte h1,h3,la,lb,lc,ld (orbita de 2) valor 14/3 | x: h1=1, h3=1, la..ld=2/3 | y: w[h1]<=1: 1/3, w[h3]<=1: 1/3, deg[h1]-deg[lb]<=3/2: 2/3, deg[h1]-deg[ld]<=3/2: 2/3, deg[h3]-deg[la]<=3/2: 2/3, deg[h3]-deg[lc]<=3/2: 2/3 | A^T y: todos 1 | b.y = 14/3
+soporte h1,h2,h3,h4,la,lb,lc (orbita de 4) valor 23/5 | x: h1=2/5, h2=4/5, h3=4/5, h4=2/5, la=1, lb=1/5, lc=1 | y: w[la]<=1: 6/25, w[lc]<=1: 9/25, deg[h1]-deg[la]<=3/2: 52/75, deg[h1]-deg[lb]<=3/2: 2/15, deg[h2]-deg[la]<=3/2: 14/25, deg[h3]-deg[lc]<=3/2: 38/75, deg[h4]-deg[lc]<=3/2: 58/75 | A^T y: todos 1 | b.y = 23/5
+soporte h1,h2,h3,la,lb,lc,ld (orbita de 4) valor 23/5 | x: h1=1, h2=1/5, h3=1, la=2/5, lb=2/5, lc=4/5, ld=4/5 | y: w[h1]<=1: 3/5, deg[h1]-deg[lb]<=3/2: 2/3, deg[h1]-deg[ld]<=3/2: 2/3, deg[h2]-deg[la]<=3/2: 2/15, deg[h3]-deg[la]<=3/2: 4/5, deg[h3]-deg[lc]<=3/2: 2/5 | A^T y: todos 1 | b.y = 23/5
+soporte h1..h4,la..ld (orbita de 1) valor 4 | x: h1..h4=1, la..ld=0 | y: deg[h1]-deg[ld]<=3/2: 2/3, deg[h2]-deg[lb]<=3/2: 2/3, deg[h3]-deg[la]<=3/2: 2/3, deg[h4]-deg[lc]<=3/2: 2/3 | A^T y: todos 1 | b.y = 4
+```
+
+```
+# 2K22 (la,lb~h1,h2; lc,ld~h3,h4), rho 1/2, presupuesto 3/2; 44 órbitas, 255 soportes, óptimo global 14/3, todo verificado
+soporte h1 (orbita de 4) valor 1 | caja | A^T y: h1=1 | b.y = 1
+soporte la (orbita de 4) valor 1 | caja | A^T y: la=1 | b.y = 1
+soporte h1,h2 (orbita de 2) valor 2 | cajas | b.y = 2
+soporte h1,h3 (orbita de 4) valor 2 | cajas | b.y = 2
+soporte h1,la (orbita de 8) valor 2 | cajas | b.y = 2
+soporte h1,lc (orbita de 8) valor 2 | cajas | b.y = 2
+soporte la,lb (orbita de 2) valor 2 | cajas | b.y = 2
+soporte la,lc (orbita de 4) valor 2 | cajas | b.y = 2
+soporte h1,h2,h3 (orbita de 4) valor 3 | cajas | b.y = 3
+soporte h1,h2,la (orbita de 4) valor 3 | cajas | b.y = 3
+soporte h1,h2,lc (orbita de 4) valor 3 | cajas | b.y = 3
+soporte h1,h3,la (orbita de 16) valor 3 | cajas | b.y = 3
+soporte h1,la,lb (orbita de 4) valor 3 | cajas | b.y = 3
+soporte h1,la,lc (orbita de 16) valor 3 | cajas | b.y = 3
+soporte h1,lc,ld (orbita de 4) valor 3 | cajas | b.y = 3
+soporte la,lb,lc (orbita de 4) valor 3 | cajas | b.y = 3
+soporte h1,h2,h3,h4 (orbita de 1) valor 4 | cajas | b.y = 4
+soporte h1,h2,h3,la (orbita de 8) valor 4 | cajas | b.y = 4
+soporte h1,h2,h3,lc (orbita de 8) valor 7/2 | x: h1=1/2, h2=1, h3=1, lc=1 | y: w[h3]<=1: 3/2, w[lc]<=1: 1/2, deg[h3]-deg[lc]<=3/2: 1 | A^T y: todos 1 | b.y = 7/2
+soporte h1,h2,la,lb (orbita de 2) valor 4 | cajas | b.y = 4
+soporte h1,h2,la,lc (orbita de 8) valor 17/5 | x: h1=4/5, h2=4/5, la=4/5, lc=1 | y: w[lc]<=1: 8/5, deg[h1]-deg[lc]<=3/2: 2/5, deg[h2]-deg[lc]<=3/2: 2/5, deg[la]-deg[lc]<=3/2: 2/5 | A^T y: todos 1 | b.y = 17/5
+soporte h1,h2,lc,ld (orbita de 2) valor 4 | cajas | b.y = 4
+soporte h1,h3,la,lb (orbita de 8) valor 17/5 | x: h1=1, h3=4/5, la=4/5, lb=4/5 | y: w[h1]<=1: 8/5, deg[h1]-deg[h3]<=3/2: 2/5, deg[h1]-deg[la]<=3/2: 2/5, deg[h1]-deg[lb]<=3/2: 2/5 | A^T y: todos 1 | b.y = 17/5
+soporte h1,h3,la,lc (orbita de 16) valor 4 | cajas | b.y = 4
+soporte h1,la,lb,lc (orbita de 8) valor 7/2 | x: h1=1, la=1, lb=1/2, lc=1 | y: w[h1]<=1: 1/2, w[lc]<=1: 3/2, deg[h1]-deg[lc]<=3/2: 1 | A^T y: todos 1 | b.y = 7/2
+soporte h1,la,lc,ld (orbita de 8) valor 4 | cajas | b.y = 4
+soporte la,lb,lc,ld (orbita de 1) valor 4 | cajas | b.y = 4
+soporte h1,h2,h3,h4,la (orbita de 4) valor 9/2 | x: h1=1, h2=1, h3=1/2, h4=1, la=1 | y: w[h1]<=1: 3/2, w[h2]<=1: 1, w[la]<=1: 1/2, deg[h1]-deg[la]<=3/2: 1 | A^T y: todos 1 | b.y = 9/2
+soporte h1,h2,h3,la,lb (orbita de 4) valor 22/5 | x: h1=1, h2=1, h3=4/5, la=4/5, lb=4/5 | y: w[h1]<=1: 8/5, w[h2]<=1: 1, deg[h1]-deg[h3]<=3/2: 2/5, deg[h1]-deg[la]<=3/2: 2/5, deg[h1]-deg[lb]<=3/2: 2/5 | A^T y: todos 1 | b.y = 22/5
+soporte h1,h2,h3,la,lc (orbita de 16) valor 35/8 | x: h1=3/4, h2=3/4, h3=1, la=7/8, lc=1 | y: w[h3]<=1: 9/8, w[lc]<=1: 11/8, deg[h1]-deg[lc]<=3/2: 1/2, deg[h2]-deg[lc]<=3/2: 1/2, deg[h3]-deg[lc]<=3/2: 1/4 | A^T y: todos 1 | b.y = 35/8
+soporte h1,h2,h3,lc,ld (orbita de 4) valor 45/13 | x: h1=4/13, h2=4/13, h3=1, lc=12/13, ld=12/13 | y: w[h3]<=1: 21/13, deg[h3]-deg[h1]<=3/2: 2/13, deg[h3]-deg[h2]<=3/2: 2/13, deg[h3]-deg[lc]<=3/2: 6/13, deg[h3]-deg[ld]<=3/2: 6/13 | A^T y: todos 1 | b.y = 45/13
+soporte h1,h2,la,lb,lc (orbita de 4) valor 45/13 | x: h1=12/13, h2=12/13, la=4/13, lb=4/13, lc=1 | y: w[lc]<=1: 21/13, deg[h1]-deg[lc]<=3/2: 6/13, deg[h2]-deg[lc]<=3/2: 6/13, deg[la]-deg[lc]<=3/2: 2/13, deg[lb]-deg[lc]<=3/2: 2/13 | A^T y: todos 1 | b.y = 45/13
+soporte h1,h2,la,lc,ld (orbita de 4) valor 22/5 | x: h1=4/5, h2=4/5, la=4/5, lc=1, ld=1 | y: w[lc]<=1: 8/5, w[ld]<=1: 1, deg[h1]-deg[lc]<=3/2: 2/5, deg[h2]-deg[lc]<=3/2: 2/5, deg[la]-deg[lc]<=3/2: 2/5 | A^T y: todos 1 | b.y = 22/5
+soporte h1,h3,la,lb,lc (orbita de 16) valor 35/8 | x: h1=1, h3=7/8, la=3/4, lb=3/4, lc=1 | y: w[h1]<=1: 11/8, w[lc]<=1: 9/8, deg[h1]-deg[la]<=3/2: 1/2, deg[h1]-deg[lb]<=3/2: 1/2, deg[h1]-deg[lc]<=3/2: 1/4 | A^T y: todos 1 | b.y = 35/8
+soporte h1,la,lb,lc,ld (orbita de 4) valor 9/2 | x: h1=1, la=1, lb=1/2, lc=1, ld=1 | y: w[h1]<=1: 1/2, w[lc]<=1: 3/2, w[ld]<=1: 1, deg[h1]-deg[lc]<=3/2: 1 | A^T y: todos 1 | b.y = 9/2
+soporte h1,h2,h3,h4,la,lb (orbita de 2) valor 58/13 | x: h1=1, h2=1, h3=4/13, h4=4/13, la=12/13, lb=12/13 | y: w[h1]<=1: 21/13, w[h2]<=1: 1, deg[h1]-deg[h3]<=3/2: 2/13, deg[h1]-deg[h4]<=3/2: 2/13, deg[h1]-deg[la]<=3/2: 6/13, deg[h1]-deg[lb]<=3/2: 6/13 | A^T y: todos 1 | b.y = 58/13
+soporte h1,h2,h3,h4,la,lc (orbita de 4) valor 14/3 | x: h1..h4=2/3, la=1, lc=1 | y: w[la]<=1: 1/3, w[lc]<=1: 1/3, deg[h1]-deg[la]: 2/3, deg[h2]-deg[la]: 2/3, deg[h3]-deg[lc]: 2/3, deg[h4]-deg[lc]: 2/3 | A^T y: todos 1 | b.y = 14/3
+soporte h1,h2,h3,la,lb,lc (orbita de 8) valor 35/8 | x: h1=3/4, h2=3/4, h3=1, la=7/8, lb=0, lc=1 | y: w[h3]<=1: 9/8, w[lc]<=1: 11/8, deg[h1]-deg[lc]: 1/2, deg[h2]-deg[lc]: 1/2, deg[h3]-deg[lc]: 1/4 | A^T y: todos 1 | b.y = 35/8
+soporte h1,h2,h3,la,lc,ld (orbita de 8) valor 35/8 | x: h1=0, h2=7/8, h3=1, la=1, lc=3/4, ld=3/4 | y: w[h3]<=1: 11/8, w[la]<=1: 9/8, deg[h3]-deg[la]: 1/4, deg[h3]-deg[lc]: 1/2, deg[h3]-deg[ld]: 1/2 | A^T y: todos 1 | b.y = 35/8
+soporte h1,h2,la,lb,lc,ld (orbita de 2) valor 58/13 | x: h1=12/13, h2=12/13, la=4/13, lb=4/13, lc=1, ld=1 | y: w[lc]<=1: 21/13, w[ld]<=1: 1, deg[h1]-deg[lc]: 6/13, deg[h2]-deg[lc]: 6/13, deg[la]-deg[lc]: 2/13, deg[lb]-deg[lc]: 2/13 | A^T y: todos 1 | b.y = 58/13
+soporte h1,h3,la,lb,lc,ld (orbita de 4) valor 14/3 | x: h1=1, h3=1, la..ld=2/3 | y: w[h1]<=1: 2/3, deg[h1]-deg[la]: 10/27, deg[h1]-deg[lc]: 14/27, deg[h1]-deg[ld]: 14/27, deg[h3]-deg[la]: 4/9, deg[h3]-deg[lb]: 22/27 | A^T y: todos 1 | b.y = 14/3
+soporte h1,h2,h3,h4,la,lb,lc (orbita de 4) valor 13/3 | x: h1=32/51, h2=32/51, h3=26/51, h4=26/51, la=9/17, lb=9/17, lc=1 | y: w[lc]<=1: 1/3, deg[h1]-deg[lb]: 2/3, deg[h2]-deg[la]: 2/3, deg[h3]-deg[lc]: 2/3, deg[h4]-deg[lc]: 2/3 | A^T y: todos 1 | b.y = 13/3
+soporte h1,h2,h3,la,lb,lc,ld (orbita de 4) valor 13/3 | x: h1=9/17, h2=9/17, h3=1, la=26/51, lb=26/51, lc=32/51, ld=32/51 | y: w[h3]<=1: 1/3, deg[h1]-deg[ld]: 2/3, deg[h2]-deg[lb]: 2/3, deg[h3]-deg[la]: 2/3, deg[h3]-deg[lc]: 2/3 | A^T y: todos 1 | b.y = 13/3
+soporte h1..h4,la..ld (orbita de 1) valor 4 | x: h1..h4=1, la..ld=0 | y: deg[h1]-deg[ld]: 2/3, deg[h2]-deg[lb]: 2/3, deg[h3]-deg[la]: 2/3, deg[h4]-deg[lc]: 2/3 | A^T y: todos 1 | b.y = 4
+```
+
+Notas de lectura: «cajas» = multiplicador 1 en w ≤ 1 de cada variable del soporte (Aᵀy = 1 trivialmente); las líneas con todas las restricciones son las que vale la pena auditar (valores 7/2, 17/5, 35/8, 45/13, 13/3, 22/5, 58/13, 9/2, 23/5, 14/3, y el 4 del soporte completo). Un coeficiente > 1 en Aᵀy (h4 = 4/3, la = 4/3) corresponde a una variable nula en el óptimo y sigue siendo válido. Las tablas exactas sin abreviar están en `codigo/ronda3/E/salidas/certificados_{C8,2K22}_rho_1-2.txt`, y las de ρ = 0 (óptimo global 5) en `..._rho_0.txt`.
+
+**4. Estado real del código.** Caso nuevo `orbitas-certificados` (8 y 32 automorfismos, órbitas que cubren 255 soportes sin repetidos, constancia por órbita, certificados a ρ = 1/2 y 0). Cuarta corrida del runner: 8 de 8 casos en código 0; `ejecutar.mjs` en 1 por falta de baseline; compuerta en 2; trazabilidad en 1 con 11 hallazgos. Sin PASS, sin baseline, sin `--aceptar`, mutaciones propuestas y no ejecutadas, sin Git, sin cambio de etiquetas. Code review ampliado al archivo nuevo; una observación de proceso anotada: la igualdad opt(0) = 5 dentro del caso de órbitas es comportamiento actual, no requisito, y debería separarse en un caso con oráculo débil.

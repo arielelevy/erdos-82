@@ -1,0 +1,25 @@
+  reinicio 1: mejor=0.430677
+  reinicio 2: mejor=0.373288
+  reinicio 3: mejor=0.926628
+  reinicio 4: mejor=0.373288
+  reinicio 5: mejor=0.850274
+  reinicio 6: mejor=0.926628
+  reinicio 7: mejor=0.373288
+  reinicio 8: mejor=0.850274
+  reinicio 9: mejor=0.405403
+  reinicio 10: mejor=0.926628
+  reinicio 11: mejor=0.926628
+  reinicio 12: mejor=0.926628
+  reinicio 13: mejor=0.926628
+  reinicio 14: mejor=0.463314
+  reinicio 15: mejor=0.373288
+  reinicio 16: mejor=0.926628
+  reinicio 17: mejor=0.451328
+  reinicio 18: mejor=0.926628
+  reinicio 19: mejor=0.463314
+  reinicio 20: mejor=0.463314
+== adversario n=10 obj=1 reinicios=20 pasos=20000 seed=82301: grafos=359937 conPrimo=326886 violaciones_r=0 violaciones_r2=69692 violaciones_entero=0 errores_decomp=0
+  peor_r    n=10 a=6 w=2 F=8 s=2 nprime=0 r=0.926628 r2=0.926628 FQmax=0 FQmin=0 intok=true g6=I]KEUOrqG 
+  peor_r2   n=10 a=3 w=3 F=6 s=9 nprime=1 r=0.330592 r2=1.047952 FQmax=5 FQmin=5 intok=true g6=IBtPcWe`O 
+  peor_F/FQ n=10 a=5 w=3 F=8 s=4 nprime=1 r=0.425137 r2=0.850274 FQmax=2 FQmin=2 intok=true g6=IlUDtPRmG 
+  peor_r|primo n=10 a=5 w=2 F=8 s=4 nprime=1 r=0.500000 r2=1.000000 FQmax=2 FQmin=2 intok=true g6=I]KEUWrqG 

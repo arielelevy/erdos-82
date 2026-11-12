@@ -1,0 +1,9 @@
+{
+  "fechaRegistroUtc": "2026-10-08T16:04:52.509534+00:00",
+  "archivos": {
+    "selector_mixto.py": "13d660e2384b562221433a71dc785d29250f0814576b6b6ab18cc3ff18bd413e",
+    "registrar_pruebas.py": "8a7c5ca920e34d2cad868040b16bc0f6847781db2723cb5ccffa2e826e975d4b",
+    "requirements.txt": "78152c0c8d0cbcae2336eb8c44b1b8db1c064e3476c708fb17f92f612428996b"
+  },
+  "nota": "Hashes al cierre; selector_mixto.py sin cambios desde las tres corridas directas."
+}

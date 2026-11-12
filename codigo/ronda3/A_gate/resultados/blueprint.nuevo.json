@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "estados": [
+    {
+      "id": "fuentes",
+      "nombre": "Entregas congeladas",
+      "url": "fuentes/",
+      "observado": false
+    },
+    {
+      "id": "certificados",
+      "nombre": "Auditoria exacta CLI",
+      "url": "auditar_certificados.py",
+      "observado": false
+    }
+  ],
+  "transiciones": [],
+  "flujos": [
+    {
+      "id": "auditoria-lp",
+      "nombre": "Reconstruir LP y cobertura",
+      "valor": "alto",
+      "estados": [
+        "fuentes",
+        "certificados"
+      ],
+      "observado": false,
+      "origen": "Encargo usuario 16:44"
+    }
+  ],
+  "elementos": []
+}

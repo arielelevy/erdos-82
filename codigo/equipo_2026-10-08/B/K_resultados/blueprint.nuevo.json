@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "estados": [
+    {
+      "id": "cli-k",
+      "nombre": "Controles K y grados condicionados",
+      "url": "",
+      "observado": true
+    }
+  ],
+  "transiciones": [],
+  "elementos": [],
+  "flujos": [
+    {
+      "id": "k-cuotas",
+      "nombre": "Dual, complemento y cuotas condicionadas",
+      "valor": "alto",
+      "estados": [
+        "cli-k"
+      ],
+      "observado": true,
+      "origen": "controles-k-final.log"
+    }
+  ]
+}

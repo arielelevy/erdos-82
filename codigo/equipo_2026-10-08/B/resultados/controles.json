@@ -1,0 +1,733 @@
+{
+  "scope": "finite independent controls; no acceptance PASS or asymptotic availability",
+  "base": {
+    "n": 6,
+    "F": 3,
+    "spread": 2,
+    "target": 1,
+    "B": 4,
+    "witness": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "base_lp": {
+    "mass": 3.0,
+    "x": [
+      1.0,
+      1.0,
+      1.0,
+      -0.0,
+      -0.0,
+      -0.0
+    ],
+    "status": 0,
+    "note": "floating LP optimum, not an exact certificate"
+  },
+  "exact_dual_mass": "3",
+  "anchored_certificate": {
+    "T": 4,
+    "target": 1,
+    "interval_width": 1.0,
+    "sufficient": true,
+    "profile": [
+      {
+        "u": 0,
+        "z": "2",
+        "q": 0,
+        "tau": 0.0
+      },
+      {
+        "u": 1,
+        "z": "2",
+        "q": 0,
+        "tau": 0.0
+      },
+      {
+        "u": 4,
+        "z": "1",
+        "q": 0,
+        "tau": 0.0
+      },
+      {
+        "u": 5,
+        "z": "1",
+        "q": 0,
+        "tau": 0.0
+      }
+    ]
+  },
+  "quota_outcomes": [
+    {
+      "S": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "spread": 2
+    },
+    {
+      "S": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "spread": 2
+    },
+    {
+      "S": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "spread": 1
+    },
+    {
+      "S": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "spread": 2
+    },
+    {
+      "S": [
+        0,
+        2,
+        3,
+        5
+      ],
+      "spread": 1
+    },
+    {
+      "S": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "spread": 2
+    },
+    {
+      "S": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "spread": 1
+    },
+    {
+      "S": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "spread": 2
+    },
+    {
+      "S": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "spread": 2
+    }
+  ],
+  "unanchored_certificate": {
+    "T": 4,
+    "target": 1,
+    "interval_width": 4.3766091299629695,
+    "sufficient": false,
+    "profile": [
+      {
+        "u": 0,
+        "z": "2",
+        "q": 2,
+        "tau": 1.782709687623856
+      },
+      {
+        "u": 1,
+        "z": "2",
+        "q": 2,
+        "tau": 1.782709687623856
+      },
+      {
+        "u": 2,
+        "z": "2",
+        "q": 2,
+        "tau": 1.782709687623856
+      },
+      {
+        "u": 3,
+        "z": "2/3",
+        "q": 1,
+        "tau": 1.2605661090057803
+      },
+      {
+        "u": 4,
+        "z": "2/3",
+        "q": 1,
+        "tau": 1.2605661090057803
+      },
+      {
+        "u": 5,
+        "z": "2/3",
+        "q": 1,
+        "tau": 1.2605661090057803
+      }
+    ]
+  },
+  "positive": {
+    "T": 3,
+    "target": 1,
+    "interval_width": 1.0,
+    "sufficient": true,
+    "profile": [
+      {
+        "u": 0,
+        "z": "2",
+        "q": 0,
+        "tau": 0.0
+      },
+      {
+        "u": 1,
+        "z": "1",
+        "q": 0,
+        "tau": 0.0
+      },
+      {
+        "u": 3,
+        "z": "1",
+        "q": 0,
+        "tau": 0.0
+      }
+    ]
+  },
+  "noisy_positive": {
+    "rows": [
+      262142,
+      5,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "certificate": {
+      "T": 11,
+      "target": 8,
+      "interval_width": 2.9049983494577436,
+      "sufficient": true,
+      "profile": [
+        {
+          "u": 1,
+          "z": "1/2",
+          "q": 1,
+          "tau": 1.4524991747288718
+        },
+        {
+          "u": 2,
+          "z": "1/2",
+          "q": 1,
+          "tau": 1.4524991747288718
+        },
+        {
+          "u": 3,
+          "z": "0",
+          "q": 0,
+          "tau": 0.0
+        },
+        {
+          "u": 4,
+          "z": "0",
+          "q": 0,
+          "tau": 0.0
+        },
+        {
+          "u": 5,
+          "z": "0",
+          "q": 0,
+          "tau": 0.0
+        },
+        {
+          "u": 6,
+          "z": "0",
+          "q": 0,
+          "tau": 0.0
+        },
+        {
+          "u": 7,
+          "z": "0",
+          "q": 0,
+          "tau": 0.0
+        },
+        {
+          "u": 8,
+          "z": "0",
+          "q": 0,
+          "tau": 0.0
+        },
+        {
+          "u": 9,
+          "z": "0",
+          "q": 0,
+          "tau": 0.0
+        },
+        {
+          "u": 10,
+          "z": "0",
+          "q": 0,
+          "tau": 0.0
+        },
+        {
+          "u": 11,
+          "z": "0",
+          "q": 0,
+          "tau": 0.0
+        },
+        {
+          "u": 12,
+          "z": "0",
+          "q": 0,
+          "tau": 0.0
+        },
+        {
+          "u": 13,
+          "z": "0",
+          "q": 0,
+          "tau": 0.0
+        },
+        {
+          "u": 14,
+          "z": "0",
+          "q": 0,
+          "tau": 0.0
+        },
+        {
+          "u": 15,
+          "z": "0",
+          "q": 0,
+          "tau": 0.0
+        },
+        {
+          "u": 16,
+          "z": "0",
+          "q": 0,
+          "tau": 0.0
+        },
+        {
+          "u": 17,
+          "z": "0",
+          "q": 0,
+          "tau": 0.0
+        }
+      ]
+    },
+    "witness": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "F_lower_bound": 16,
+    "scope": "positive control outside the F-small asymptotic regime"
+  },
+  "filters": {
+    "copies_2": {
+      "n": 12,
+      "F": 6,
+      "spread": 2,
+      "target": 1,
+      "B": 8,
+      "witness": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10
+      ],
+      "quota_certificate": {
+        "T": 8,
+        "target": 1,
+        "interval_width": 1.0,
+        "sufficient": true,
+        "profile": [
+          {
+            "u": 1,
+            "z": "2",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 2,
+            "z": "2",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 3,
+            "z": "1",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 4,
+            "z": "1",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 7,
+            "z": "2",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 8,
+            "z": "2",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 9,
+            "z": "1",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 10,
+            "z": "1",
+            "q": 0,
+            "tau": 0.0
+          }
+        ]
+      }
+    },
+    "complement": {
+      "n": 6,
+      "F": 3,
+      "spread": 2,
+      "target": 1,
+      "B": 4,
+      "witness": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "quota_certificate": {
+        "T": 4,
+        "target": 1,
+        "interval_width": 1.0,
+        "sufficient": true,
+        "profile": [
+          {
+            "u": 1,
+            "z": "1",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 2,
+            "z": "1",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 3,
+            "z": "2",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 4,
+            "z": "2",
+            "q": 0,
+            "tau": 0.0
+          }
+        ]
+      }
+    },
+    "union_complement": {
+      "n": 12,
+      "F": 6,
+      "spread": 3,
+      "target": 1,
+      "B": 8,
+      "witness": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10
+      ],
+      "quota_certificate": {
+        "T": 8,
+        "target": 1,
+        "interval_width": 1.0,
+        "sufficient": true,
+        "profile": [
+          {
+            "u": 1,
+            "z": "2",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 2,
+            "z": "2",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 3,
+            "z": "1",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 4,
+            "z": "1",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 7,
+            "z": "1",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 8,
+            "z": "1",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 9,
+            "z": "2",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 10,
+            "z": "2",
+            "q": 0,
+            "tau": 0.0
+          }
+        ]
+      }
+    },
+    "union_join": {
+      "n": 18,
+      "F": 7,
+      "spread": 8,
+      "target": 4,
+      "B": 14,
+      "witness": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        15,
+        16
+      ],
+      "quota_certificate": {
+        "T": 14,
+        "target": 4,
+        "interval_width": 4.0,
+        "sufficient": true,
+        "profile": [
+          {
+            "u": 0,
+            "z": "3",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 1,
+            "z": "3",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 2,
+            "z": "3",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 3,
+            "z": "1",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 4,
+            "z": "1",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 5,
+            "z": "1",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 6,
+            "z": "5",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 7,
+            "z": "5",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 9,
+            "z": "3",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 10,
+            "z": "4",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 11,
+            "z": "4",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 12,
+            "z": "5",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 15,
+            "z": "5",
+            "q": 0,
+            "tau": 0.0
+          },
+          {
+            "u": 16,
+            "z": "5",
+            "q": 0,
+            "tau": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "invalid_inputs_rejected": [
+    "carrier must be a nonempty subset",
+    "invalid integer quota",
+    "quotas must specify every carrier class"
+  ],
+  "complement_lp_probe": {
+    "rows": [
+      2,
+      1,
+      0,
+      0
+    ],
+    "complement_rows": [
+      12,
+      12,
+      11,
+      7
+    ],
+    "lp": {
+      "mass": 3.0,
+      "x": [
+        0.5,
+        0.5,
+        1.0,
+        1.0
+      ],
+      "status": 0,
+      "note": "floating LP optimum, not an exact certificate"
+    },
+    "complement_lp": {
+      "mass": 3.5,
+      "x": [
+        0.5,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "status": 0,
+      "note": "floating LP optimum, not an exact certificate"
+    },
+    "graphs_examined": 2
+  },
+  "exact_complement_counterexample": {
+    "star_rows": [
+      14,
+      1,
+      1,
+      1
+    ],
+    "complement_rows": [
+      0,
+      12,
+      10,
+      6
+    ],
+    "spread": 2,
+    "LP_star_exact": "3",
+    "LP_complement_exact": "5/2",
+    "integer_B_star": 3,
+    "integer_B_complement": 3,
+    "proof": "INFORME.md section 6; rational feasible points and matching upper bounds"
+  },
+  "elapsed_seconds": 0.3496508999960497
+}

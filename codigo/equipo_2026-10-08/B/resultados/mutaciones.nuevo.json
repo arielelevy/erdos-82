@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "mutaciones": [
+    {
+      "id": "aceptar-cuota-imposible",
+      "requisito": "contraste-y-cuotas",
+      "archivo": "selector_mixto.py",
+      "buscar": "not 0 <= quota <= len(group)",
+      "reemplazar": "not 0 <= quota <= len(group) + 1",
+      "por_que": "Permite una cuota mayor que la clase; propuesta, no ejecutada."
+    }
+  ]
+}

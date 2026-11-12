@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "estados": [
+    {
+      "id": "cli-selector",
+      "nombre": "Controles CLI por caso",
+      "url": "",
+      "observado": true
+    }
+  ],
+  "transiciones": [],
+  "elementos": [],
+  "flujos": [
+    {
+      "id": "mezcla-cuotas",
+      "nombre": "Certificado mixto y contraste LP-entero",
+      "valor": "alto",
+      "estados": [
+        "cli-selector"
+      ],
+      "observado": true,
+      "origen": "controles-positivo/negativo/borde.log"
+    }
+  ]
+}

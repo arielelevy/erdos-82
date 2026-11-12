@@ -1,0 +1,1766 @@
+{
+  "input_sha256": "59746635869fecf77c41f8f1ad51ad3d2974676de0d6c6ede96dfbd7796e45c0",
+  "rho": "1/2",
+  "budget": "3/2",
+  "tables": {
+    "C8": {
+      "automorphisms": 8,
+      "representatives": 50,
+      "covered_supports": 255,
+      "missing_masks": [],
+      "max_certificate": "14/3",
+      "certificates": [
+        {
+          "support": [
+            "h1"
+          ],
+          "value": "1",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1"
+          },
+          "cost": "1",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "la"
+          ],
+          "value": "1",
+          "orbit": 4,
+          "coefficients": {
+            "la": "1"
+          },
+          "cost": "1",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2"
+          ],
+          "value": "2",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1"
+          },
+          "cost": "2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h3"
+          ],
+          "value": "2",
+          "orbit": 2,
+          "coefficients": {
+            "h1": "1",
+            "h3": "1"
+          },
+          "cost": "2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "la"
+          ],
+          "value": "2",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "la": "1"
+          },
+          "cost": "2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "lb"
+          ],
+          "value": "2",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "lb": "1"
+          },
+          "cost": "2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "la",
+            "lb"
+          ],
+          "value": "2",
+          "orbit": 4,
+          "coefficients": {
+            "la": "1",
+            "lb": "1"
+          },
+          "cost": "2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "la",
+            "lc"
+          ],
+          "value": "2",
+          "orbit": 2,
+          "coefficients": {
+            "la": "1",
+            "lc": "1"
+          },
+          "cost": "2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "value": "3",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1"
+          },
+          "cost": "3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "la"
+          ],
+          "value": "3",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "la": "1"
+          },
+          "cost": "3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "lb"
+          ],
+          "value": "3",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "lb": "1"
+          },
+          "cost": "3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "lc"
+          ],
+          "value": "3",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "lc": "1"
+          },
+          "cost": "3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h3",
+            "la"
+          ],
+          "value": "3",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "h3": "1",
+            "la": "1"
+          },
+          "cost": "3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "la",
+            "lb"
+          ],
+          "value": "3",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "la": "1",
+            "lb": "1"
+          },
+          "cost": "3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "la",
+            "lc"
+          ],
+          "value": "3",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "la": "1",
+            "lc": "1"
+          },
+          "cost": "3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "la",
+            "ld"
+          ],
+          "value": "3",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "la": "1",
+            "ld": "1"
+          },
+          "cost": "3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "lb",
+            "lc"
+          ],
+          "value": "3",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "lb": "1",
+            "lc": "1"
+          },
+          "cost": "3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "la",
+            "lb",
+            "lc"
+          ],
+          "value": "3",
+          "orbit": 4,
+          "coefficients": {
+            "la": "1",
+            "lb": "1",
+            "lc": "1"
+          },
+          "cost": "3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "h4"
+          ],
+          "value": "4",
+          "orbit": 1,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "h4": "1"
+          },
+          "cost": "4",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "la"
+          ],
+          "value": "4",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "la": "1"
+          },
+          "cost": "4",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "lc"
+          ],
+          "value": "7/2",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "lc": "1"
+          },
+          "cost": "7/2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "la",
+            "lb"
+          ],
+          "value": "7/2",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "la": "1",
+            "lb": "1"
+          },
+          "cost": "7/2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "la",
+            "lc"
+          ],
+          "value": "17/5",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "la": "1",
+            "lc": "1"
+          },
+          "cost": "17/5",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "lb",
+            "lc"
+          ],
+          "value": "7/2",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "lb": "1",
+            "lc": "1"
+          },
+          "cost": "7/2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "lb",
+            "ld"
+          ],
+          "value": "4",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "lb": "1",
+            "ld": "1"
+          },
+          "cost": "4",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h3",
+            "la",
+            "lb"
+          ],
+          "value": "4",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h3": "1",
+            "la": "1",
+            "lb": "1"
+          },
+          "cost": "4",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h3",
+            "la",
+            "lc"
+          ],
+          "value": "4",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h3": "1",
+            "la": "1",
+            "lc": "1"
+          },
+          "cost": "4",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h3",
+            "la",
+            "ld"
+          ],
+          "value": "17/5",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h3": "1",
+            "la": "1",
+            "ld": "1"
+          },
+          "cost": "17/5",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "la",
+            "lb",
+            "lc"
+          ],
+          "value": "4",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "la": "1",
+            "lb": "1",
+            "lc": "1"
+          },
+          "cost": "4",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "la",
+            "lb",
+            "ld"
+          ],
+          "value": "7/2",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "la": "1",
+            "lb": "1",
+            "ld": "1"
+          },
+          "cost": "7/2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "la",
+            "lb",
+            "lc",
+            "ld"
+          ],
+          "value": "4",
+          "orbit": 1,
+          "coefficients": {
+            "la": "1",
+            "lb": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "4",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "la"
+          ],
+          "value": "9/2",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "h4": "1",
+            "la": "1"
+          },
+          "cost": "9/2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "la",
+            "lb"
+          ],
+          "value": "13/3",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "la": "1",
+            "lb": "1"
+          },
+          "cost": "13/3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "la",
+            "lc"
+          ],
+          "value": "35/8",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "la": "1",
+            "lc": "1"
+          },
+          "cost": "35/8",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "la",
+            "ld"
+          ],
+          "value": "7/2",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "la": "1",
+            "ld": "1"
+          },
+          "cost": "7/2",
+          "zero_coordinates": [
+            "la"
+          ]
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "lc",
+            "ld"
+          ],
+          "value": "9/2",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "9/2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "la",
+            "lb",
+            "lc"
+          ],
+          "value": "7/2",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "la": "1",
+            "lb": "1",
+            "lc": "1"
+          },
+          "cost": "7/2",
+          "zero_coordinates": [
+            "la"
+          ]
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "la",
+            "lb",
+            "ld"
+          ],
+          "value": "9/2",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "la": "1",
+            "lb": "1",
+            "ld": "1"
+          },
+          "cost": "9/2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "lb",
+            "lc",
+            "ld"
+          ],
+          "value": "13/3",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "lb": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "13/3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h3",
+            "la",
+            "lb",
+            "lc"
+          ],
+          "value": "35/8",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "h3": "1",
+            "la": "1",
+            "lb": "1",
+            "lc": "1"
+          },
+          "cost": "35/8",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "la",
+            "lb",
+            "lc",
+            "ld"
+          ],
+          "value": "9/2",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "la": "1",
+            "lb": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "9/2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "la",
+            "lb"
+          ],
+          "value": "13/3",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "h4": "4/3",
+            "la": "1",
+            "lb": "1"
+          },
+          "cost": "13/3",
+          "zero_coordinates": [
+            "h4"
+          ]
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "la",
+            "lc"
+          ],
+          "value": "14/3",
+          "orbit": 2,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "h4": "1",
+            "la": "1",
+            "lc": "1"
+          },
+          "cost": "14/3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "la",
+            "lb",
+            "lc"
+          ],
+          "value": "9/2",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "la": "1",
+            "lb": "1",
+            "lc": "1"
+          },
+          "cost": "9/2",
+          "zero_coordinates": [
+            "h1"
+          ]
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "la",
+            "lc",
+            "ld"
+          ],
+          "value": "9/2",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "la": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "9/2",
+          "zero_coordinates": [
+            "la"
+          ]
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "la",
+            "lb",
+            "lc",
+            "ld"
+          ],
+          "value": "13/3",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "la": "4/3",
+            "lb": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "13/3",
+          "zero_coordinates": [
+            "la"
+          ]
+        },
+        {
+          "support": [
+            "h1",
+            "h3",
+            "la",
+            "lb",
+            "lc",
+            "ld"
+          ],
+          "value": "14/3",
+          "orbit": 2,
+          "coefficients": {
+            "h1": "1",
+            "h3": "1",
+            "la": "1",
+            "lb": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "14/3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "la",
+            "lb",
+            "lc"
+          ],
+          "value": "23/5",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "h4": "1",
+            "la": "1",
+            "lb": "1",
+            "lc": "1"
+          },
+          "cost": "23/5",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "la",
+            "lb",
+            "lc",
+            "ld"
+          ],
+          "value": "23/5",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "la": "1",
+            "lb": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "23/5",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "la",
+            "lb",
+            "lc",
+            "ld"
+          ],
+          "value": "4",
+          "orbit": 1,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "h4": "1",
+            "la": "1",
+            "lb": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "4",
+          "zero_coordinates": [
+            "la",
+            "lb",
+            "lc",
+            "ld"
+          ]
+        }
+      ],
+      "findings": []
+    },
+    "2K22": {
+      "automorphisms": 32,
+      "representatives": 44,
+      "covered_supports": 255,
+      "missing_masks": [],
+      "max_certificate": "14/3",
+      "certificates": [
+        {
+          "support": [
+            "h1"
+          ],
+          "value": "1",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1"
+          },
+          "cost": "1",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "la"
+          ],
+          "value": "1",
+          "orbit": 4,
+          "coefficients": {
+            "la": "1"
+          },
+          "cost": "1",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2"
+          ],
+          "value": "2",
+          "orbit": 2,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1"
+          },
+          "cost": "2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h3"
+          ],
+          "value": "2",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h3": "1"
+          },
+          "cost": "2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "la"
+          ],
+          "value": "2",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "la": "1"
+          },
+          "cost": "2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "lc"
+          ],
+          "value": "2",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "lc": "1"
+          },
+          "cost": "2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "la",
+            "lb"
+          ],
+          "value": "2",
+          "orbit": 2,
+          "coefficients": {
+            "la": "1",
+            "lb": "1"
+          },
+          "cost": "2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "la",
+            "lc"
+          ],
+          "value": "2",
+          "orbit": 4,
+          "coefficients": {
+            "la": "1",
+            "lc": "1"
+          },
+          "cost": "2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "value": "3",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1"
+          },
+          "cost": "3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "la"
+          ],
+          "value": "3",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "la": "1"
+          },
+          "cost": "3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "lc"
+          ],
+          "value": "3",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "lc": "1"
+          },
+          "cost": "3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h3",
+            "la"
+          ],
+          "value": "3",
+          "orbit": 16,
+          "coefficients": {
+            "h1": "1",
+            "h3": "1",
+            "la": "1"
+          },
+          "cost": "3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "la",
+            "lb"
+          ],
+          "value": "3",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "la": "1",
+            "lb": "1"
+          },
+          "cost": "3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "la",
+            "lc"
+          ],
+          "value": "3",
+          "orbit": 16,
+          "coefficients": {
+            "h1": "1",
+            "la": "1",
+            "lc": "1"
+          },
+          "cost": "3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "lc",
+            "ld"
+          ],
+          "value": "3",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "la",
+            "lb",
+            "lc"
+          ],
+          "value": "3",
+          "orbit": 4,
+          "coefficients": {
+            "la": "1",
+            "lb": "1",
+            "lc": "1"
+          },
+          "cost": "3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "h4"
+          ],
+          "value": "4",
+          "orbit": 1,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "h4": "1"
+          },
+          "cost": "4",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "la"
+          ],
+          "value": "4",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "la": "1"
+          },
+          "cost": "4",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "lc"
+          ],
+          "value": "7/2",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "lc": "1"
+          },
+          "cost": "7/2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "la",
+            "lb"
+          ],
+          "value": "4",
+          "orbit": 2,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "la": "1",
+            "lb": "1"
+          },
+          "cost": "4",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "la",
+            "lc"
+          ],
+          "value": "17/5",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "la": "1",
+            "lc": "1"
+          },
+          "cost": "17/5",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "lc",
+            "ld"
+          ],
+          "value": "4",
+          "orbit": 2,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "4",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h3",
+            "la",
+            "lb"
+          ],
+          "value": "17/5",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "h3": "1",
+            "la": "1",
+            "lb": "1"
+          },
+          "cost": "17/5",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h3",
+            "la",
+            "lc"
+          ],
+          "value": "4",
+          "orbit": 16,
+          "coefficients": {
+            "h1": "1",
+            "h3": "1",
+            "la": "1",
+            "lc": "1"
+          },
+          "cost": "4",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "la",
+            "lb",
+            "lc"
+          ],
+          "value": "7/2",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "la": "1",
+            "lb": "1",
+            "lc": "1"
+          },
+          "cost": "7/2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "la",
+            "lc",
+            "ld"
+          ],
+          "value": "4",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "la": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "4",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "la",
+            "lb",
+            "lc",
+            "ld"
+          ],
+          "value": "4",
+          "orbit": 1,
+          "coefficients": {
+            "la": "1",
+            "lb": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "4",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "la"
+          ],
+          "value": "9/2",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "h4": "1",
+            "la": "1"
+          },
+          "cost": "9/2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "la",
+            "lb"
+          ],
+          "value": "22/5",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "la": "1",
+            "lb": "1"
+          },
+          "cost": "22/5",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "la",
+            "lc"
+          ],
+          "value": "35/8",
+          "orbit": 16,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "la": "1",
+            "lc": "1"
+          },
+          "cost": "35/8",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "lc",
+            "ld"
+          ],
+          "value": "45/13",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "45/13",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "la",
+            "lb",
+            "lc"
+          ],
+          "value": "45/13",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "la": "1",
+            "lb": "1",
+            "lc": "1"
+          },
+          "cost": "45/13",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "la",
+            "lc",
+            "ld"
+          ],
+          "value": "22/5",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "la": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "22/5",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h3",
+            "la",
+            "lb",
+            "lc"
+          ],
+          "value": "35/8",
+          "orbit": 16,
+          "coefficients": {
+            "h1": "1",
+            "h3": "1",
+            "la": "1",
+            "lb": "1",
+            "lc": "1"
+          },
+          "cost": "35/8",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "la",
+            "lb",
+            "lc",
+            "ld"
+          ],
+          "value": "9/2",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "la": "1",
+            "lb": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "9/2",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "la",
+            "lb"
+          ],
+          "value": "58/13",
+          "orbit": 2,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "h4": "1",
+            "la": "1",
+            "lb": "1"
+          },
+          "cost": "58/13",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "la",
+            "lc"
+          ],
+          "value": "14/3",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "h4": "1",
+            "la": "1",
+            "lc": "1"
+          },
+          "cost": "14/3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "la",
+            "lb",
+            "lc"
+          ],
+          "value": "35/8",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "la": "1",
+            "lb": "1",
+            "lc": "1"
+          },
+          "cost": "35/8",
+          "zero_coordinates": [
+            "lb"
+          ]
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "la",
+            "lc",
+            "ld"
+          ],
+          "value": "35/8",
+          "orbit": 8,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "la": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "35/8",
+          "zero_coordinates": [
+            "h1"
+          ]
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "la",
+            "lb",
+            "lc",
+            "ld"
+          ],
+          "value": "58/13",
+          "orbit": 2,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "la": "1",
+            "lb": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "58/13",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h3",
+            "la",
+            "lb",
+            "lc",
+            "ld"
+          ],
+          "value": "14/3",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h3": "1",
+            "la": "1",
+            "lb": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "14/3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "la",
+            "lb",
+            "lc"
+          ],
+          "value": "13/3",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "h4": "1",
+            "la": "1",
+            "lb": "1",
+            "lc": "1"
+          },
+          "cost": "13/3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "la",
+            "lb",
+            "lc",
+            "ld"
+          ],
+          "value": "13/3",
+          "orbit": 4,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "la": "1",
+            "lb": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "13/3",
+          "zero_coordinates": []
+        },
+        {
+          "support": [
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "la",
+            "lb",
+            "lc",
+            "ld"
+          ],
+          "value": "4",
+          "orbit": 1,
+          "coefficients": {
+            "h1": "1",
+            "h2": "1",
+            "h3": "1",
+            "h4": "1",
+            "la": "1",
+            "lb": "1",
+            "lc": "1",
+            "ld": "1"
+          },
+          "cost": "4",
+          "zero_coordinates": [
+            "la",
+            "lb",
+            "lc",
+            "ld"
+          ]
+        }
+      ],
+      "findings": []
+    }
+  },
+  "negative_controls": {
+    "altered_multiplier_rejected": true,
+    "missing_representative_detected": true
+  },
+  "elapsed_seconds": 0.05671140001504682
+}

@@ -1,0 +1,171 @@
+[
+  {
+    "rol": "Explorer",
+    "actor": "Codex 01a11bca-c456-7870-a545-465c7e0be059, A continua B",
+    "modo": "secuencial",
+    "inicioUtc": "2026-10-08T16:04:52.143169+00:00",
+    "finUtc": "2026-10-08T16:04:52.207032+00:00",
+    "entradas": [
+      "INFORME.md",
+      "selector_mixto.py"
+    ],
+    "salidas": [
+      "blueprint.nuevo.json"
+    ],
+    "comandos": [
+      {
+        "argv": [
+          "node",
+          "C:\\Users\\ArielLevy\\.codex\\plugins\\cache\\pruebas-agenticas\\pruebas-agenticas\\0.5.25\\runner\\delta.mjs",
+          "D:\\Apps\\Teorema\\codigo\\equipo_2026-10-08\\B\\pruebas-agenticas.json"
+        ],
+        "codigo": 1,
+        "log": "resultados\\delta.log"
+      }
+    ],
+    "limitaciones": [
+      "Sin UI. Tiempos de escritura/validación; observaciones directas previas registradas por comando."
+    ]
+  },
+  {
+    "rol": "Analyser",
+    "actor": "Codex 01a11bca-c456-7870-a545-465c7e0be059, A continua B",
+    "modo": "secuencial",
+    "inicioUtc": "2026-10-08T16:04:52.207046+00:00",
+    "finUtc": "2026-10-08T16:04:52.276231+00:00",
+    "entradas": [
+      "INFORME.md",
+      "selector_mixto.py"
+    ],
+    "salidas": [
+      "requisitos.nuevo.json"
+    ],
+    "comandos": [
+      {
+        "argv": [
+          "node",
+          "C:\\Users\\ArielLevy\\.codex\\plugins\\cache\\pruebas-agenticas\\pruebas-agenticas\\0.5.25\\runner\\certificar.mjs",
+          "D:\\Apps\\Teorema\\codigo\\equipo_2026-10-08\\B\\pruebas-agenticas.json"
+        ],
+        "codigo": 1,
+        "log": "resultados\\certificar.log"
+      }
+    ],
+    "limitaciones": [
+      "Requisitos nuevos sin aprobar; prueba propia sin gate externo."
+    ]
+  },
+  {
+    "rol": "Designer",
+    "actor": "Codex 01a11bca-c456-7870-a545-465c7e0be059, A continua B",
+    "modo": "secuencial",
+    "inicioUtc": "2026-10-08T16:04:52.276252+00:00",
+    "finUtc": "2026-10-08T16:04:52.346317+00:00",
+    "entradas": [
+      "INFORME.md",
+      "selector_mixto.py"
+    ],
+    "salidas": [
+      "casos.nuevo.json",
+      "mutaciones.nuevo.json"
+    ],
+    "comandos": [
+      {
+        "argv": [
+          "node",
+          "C:\\Users\\ArielLevy\\.codex\\plugins\\cache\\pruebas-agenticas\\pruebas-agenticas\\0.5.25\\runner\\trazabilidad.mjs",
+          "D:\\Apps\\Teorema\\codigo\\equipo_2026-10-08\\B\\pruebas-agenticas.json"
+        ],
+        "codigo": 1,
+        "log": "resultados\\trazabilidad.log"
+      }
+    ],
+    "limitaciones": [
+      "Casos y mutación propuestos, sin aceptación."
+    ]
+  },
+  {
+    "rol": "Executor",
+    "actor": "Codex 01a11bca-c456-7870-a545-465c7e0be059, A continua B",
+    "modo": "secuencial",
+    "inicioUtc": "2026-10-08T16:04:52.346331+00:00",
+    "finUtc": "2026-10-08T16:04:52.509512+00:00",
+    "entradas": [
+      "INFORME.md",
+      "selector_mixto.py"
+    ],
+    "salidas": [
+      "compuerta.log",
+      "ejecuciones-directas.json"
+    ],
+    "comandos": [
+      {
+        "codigo": 0,
+        "inicioUtc": "2026-10-08T16:01:29.5107461Z",
+        "log": "controles-positivo.log",
+        "finUtc": "2026-10-08T16:01:30.5829408Z",
+        "argv": [
+          "python",
+          "selector_mixto.py",
+          "--caso",
+          "positivo"
+        ]
+      },
+      {
+        "codigo": 0,
+        "inicioUtc": "2026-10-08T16:01:30.5839300Z",
+        "log": "controles-negativo.log",
+        "finUtc": "2026-10-08T16:01:31.3067569Z",
+        "argv": [
+          "python",
+          "selector_mixto.py",
+          "--caso",
+          "negativo"
+        ]
+      },
+      {
+        "codigo": 0,
+        "inicioUtc": "2026-10-08T16:01:31.3069093Z",
+        "log": "controles-borde.log",
+        "finUtc": "2026-10-08T16:01:32.0094975Z",
+        "argv": [
+          "python",
+          "selector_mixto.py",
+          "--caso",
+          "borde"
+        ]
+      },
+      {
+        "argv": [
+          "node",
+          "C:\\Users\\ArielLevy\\.codex\\plugins\\cache\\pruebas-agenticas\\pruebas-agenticas\\0.5.25\\runner\\compuerta.mjs",
+          "D:\\Apps\\Teorema\\codigo\\equipo_2026-10-08\\B\\pruebas-agenticas.json"
+        ],
+        "codigo": 2,
+        "log": "resultados\\compuerta.log"
+      }
+    ],
+    "limitaciones": [
+      "Directos previos con tiempos propios; sin suite aprobada ni mutaciones."
+    ]
+  },
+  {
+    "rol": "Detective",
+    "actor": "Codex 01a11bca-c456-7870-a545-465c7e0be059, A continua B",
+    "modo": "secuencial",
+    "inicioUtc": "2026-10-08T16:04:52.509524+00:00",
+    "finUtc": "2026-10-08T16:04:52.510243+00:00",
+    "entradas": [
+      "INFORME.md",
+      "selector_mixto.py"
+    ],
+    "salidas": [
+      "defectos.nuevo.json",
+      "estado-codigo.json"
+    ],
+    "comandos": [],
+    "limitaciones": [
+      "Compuerta 2 sin actual.json. No PASS; sin baseline aprobado; sin tickets externos."
+    ]
+  }
+]

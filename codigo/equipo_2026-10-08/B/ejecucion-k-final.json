@@ -1,0 +1,11 @@
+{
+  "inicioUtc": "2026-10-08T16:21:56.9010101Z",
+  "motivo": "Verificación de corrección de review: generación de grafos común, sin duplicación y menor nesting.",
+  "codigo": 0,
+  "finUtc": "2026-10-08T16:22:08.9748760Z",
+  "argv": [
+    "python",
+    "selector_k.py"
+  ],
+  "log": "controles-k-review.log"
+}

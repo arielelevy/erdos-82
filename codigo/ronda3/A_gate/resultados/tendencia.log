@@ -1,0 +1,14 @@
+== Corridas (las últimas 1) ==
+2026-10-08 19:50  completa  0/0 pasaron  estado 861ab2da
+
+== Casos inestables (mismo código, resultado distinto) ==
+Ninguno.
+
+== Zonas frágiles (rutas de "cubre" con más fallas en estas corridas) ==
+Ninguna (o los casos que fallan no declaran "cubre").
+
+== Tiempos ==
+Ningún caso se enlenteció de forma notable (o hay menos de 4 corridas sanas por caso).
+
+== Mutación ==
+Sin mediciones: correr mutar.mjs.

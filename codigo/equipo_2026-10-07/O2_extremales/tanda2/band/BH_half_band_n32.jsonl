@@ -1,0 +1,4 @@
+{"archivo": "G_n32_F8_sc1_cons_F8.edgelist", "n": 32, "log2n_ceil": 5, "spread": 14, "B_7": 23, "B_1": 13}
+{"archivo": "G_n32_F8_sc2_cons_F8.edgelist", "n": 32, "log2n_ceil": 5, "spread": 15, "B_7": 23, "B_1": 13}
+{"archivo": "G_n32_F8_sc3_cons_F8.edgelist", "n": 32, "log2n_ceil": 5, "spread": 13, "B_6": 21, "B_1": 13}
+{"archivo": "G_base_F5sa_n32_F8.edgelist", "n": 32, "log2n_ceil": 5, "spread": 18, "B_9": 25, "B_1": 12}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "requisitos": [
+    {
+      "id": "uniformidad-M",
+      "fuente": "INFORME.md §§2–4",
+      "cita": "El margen de cola relativo a δ tiende a cero uniformemente: J_s(δ)/δ≤H_s→0.",
+      "coherencia": 3,
+      "completitud": 3,
+      "testabilidad": 1,
+      "invest": {
+        "I": true,
+        "N": false,
+        "V": true,
+        "E": true,
+        "S": true,
+        "T": false
+      },
+      "conflictos": [],
+      "huecos": [
+        {
+          "descripcion": "Los controles finitos no prueban el límite asintótico.",
+          "pregunta": "Gate externo de la prueba escrita pendiente."
+        }
+      ],
+      "criterios_propuestos": [],
+      "nodos": [
+        "gate-uniforme"
+      ]
+    }
+  ]
+}

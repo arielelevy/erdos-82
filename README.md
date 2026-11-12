@@ -1,9 +1,10 @@
-# Erdős Problem #82 — estado vigente: (RAM) cerrada · paper A listo · plan unificado
+# Erdős Problem #82 — estado vigente (12/11/2026): abierto · P_L de pareja fija equivale a #82 · blanco: caso mínimo de spread 2
 
 > **Este README dice el estado vigente y nada más.** El registro histórico está en
 > [`historia/`](historia/) (la versión previa de este archivo:
 > `historia/readme_archivo_2026-08-21.md`) y en las notas fechadas de
-> [`documentos/`](documentos/). Última reescritura: **2026-08-21**.
+> [`documentos/`](documentos/). Última reescritura completa: **2026-08-21**; bloque de estado vigente actualizado el **2026-11-12**
+> (lo fechado en agosto más abajo es registro de esa etapa y se lee con ese bloque).
 
 **El problema.** Sea `F(G) = max{|U| : G[U] es regular}` (mayor subgrafo *inducido* regular)
 y `f(n) = min{F(G) : |V(G)| = n}`. Erdős, Fajtlowicz y Staton (~1980) conjeturaron
@@ -19,7 +20,29 @@ cota superior             f(n) <= C·sqrt(n)                  Dyson-McKay (arXiv
 
 ---
 
-## Dónde está el proyecto (21/08/2026)
+## Estado vigente (12/11/2026)
+
+**#82 sigue abierto.** La línea activa desde septiembre es la hipótesis fuerte *F chico*
+(suponer `F(G) ≤ K log n` y buscar contradicción); (RAM) está congelada y no se publican papers
+intermedios. Lectura de entrada: [`AGENTS.md`](AGENTS.md) → [`PLAN_2026-08-22.md`](PLAN_2026-08-22.md)
+→ [`MAPA.md`](MAPA.md) → [`documentos/factory_2026-11-11/CIERRE.md`](documentos/factory_2026-11-11/CIERRE.md).
+
+| línea | estado | fuente |
+|---|---|---|
+| Reducción a cocientes primos | #82 se reduce a primos de tamaño polinomial con F chico, sin pérdida `log log` (gate cruzado) | `documentos/equipo_2026-10-07/` |
+| Familia `Q4[R_r[G]]` | halving entero óptimo → 7/12 uniforme (revisión de un agente) | `documentos/equipo_2026-10-08/CIERRE.md` |
+| **Halving `P_L` de pareja fija** | **equivale a #82 en todas sus formas, sin endgame**: `θ=½` (lema `H_r`), `θ∈[½,1)` y `θ<½` (autor + gate de un agente; falta gate multiagente) | `documentos/factory_2026-11-11/` (A, C2, G1, G4) |
+| Reducción con pareja variable / descenso | `EST_σ ∧ Q ⟹ #82` (Teoremas U, A, B⁺; autor + gate) — la única forma que aún puede ser más débil que #82 | `factory_2026-11-11/` (C, A2, G2) |
+| Cografos | retención mínima = juego finito; constante óptima `8951/15881` hasta grado 9 (autor + gate) | `factory_2026-11-11/` (E2, G2) |
+| **Núcleo abierto** | halving en hosts casi-extremales de spread chico = endgame Q; caso mínimo **TC-2** (spread 2 → spread ≤ 1 con más de la mitad) | `factory_2026-11-11/CIERRE.md` §5–6 |
+
+Enterrado con testigo en noviembre: la conjetura EST sin control de spread, «toda obstrucción al
+halving es una sustitución», COLAPSO (A1) y la cota 3/5 en cografos. Detalle y retractaciones en
+el CIERRE. Cómputo: sólo en la VM de Azure (`AGENTS.md`), nunca en la PC local.
+
+---
+
+## Dónde estaba el proyecto el 21/08/2026 (registro de esa etapa)
 
 | línea | estado | qué falta |
 |---|---|---|
@@ -29,7 +52,7 @@ cota superior             f(n) <= C·sqrt(n)                  Dyson-McKay (arXiv
 | **paper unificado** | **PLAN escrito**, pero su apuesta (el lema ventana) se cayó el 21/08 | re-decidir el eje |
 | **R1** — C-Ramsey como hipótesis | vivo como material, no como paper | el **balance** de clases |
 
-**Entrada obligatoria**: [`CLAUDE.md`](CLAUDE.md) →
+**Entrada de entonces** (hoy: `AGENTS.md`; `PARA_EL_QUE_SIGA.md` pasó a `historia/PARA_EL_QUE_SIGA_archivo_2026-10-08.md`): [`CLAUDE.md`](CLAUDE.md) →
 [`paper/PLAN_unificado_2026-08-22.md`](paper/PLAN_unificado_2026-08-22.md) →
 [`MAPA.md`](MAPA.md) → [`PARA_EL_QUE_SIGA.md`](PARA_EL_QUE_SIGA.md) (los entierros con
 certificado — el material que ahorra meses) →

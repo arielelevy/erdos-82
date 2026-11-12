@@ -1,0 +1,13 @@
+{
+  "nombre": "B selector mixto",
+  "raiz": ".",
+  "resultados": "resultados",
+  "reglas": [
+    "No confundir control LP sobre V con spread del inducido.",
+    "Los controles finitos no prueban disponibilidad asint\u00f3tica.",
+    "Sin aceptar propuestas ni baseline."
+  ],
+  "precondiciones": [],
+  "casos": [],
+  "mutaciones": []
+}

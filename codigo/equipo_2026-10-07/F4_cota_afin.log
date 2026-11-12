@@ -1,0 +1,9 @@
+G_tabu_n16_t4_s1_gnp_F4.edgelist   n=16 s= 7 Δq_ext=  4.62 cota 2Δq/s²=0.1888  ε_aff medido=0.1156  OK
+G_esc_s1_n17_F5.edgelist           n=17 s= 9 Δq_ext=  1.94 cota 2Δq/s²=0.0479  ε_aff medido=0.0249  OK
+G_esc_s1_n18_F5.edgelist           n=18 s=11 Δq_ext=  6.67 cota 2Δq/s²=0.1102  ε_aff medido=0.0966  OK
+G_esc_s1_n19_F5.edgelist           n=19 s=10 Δq_ext=  2.58 cota 2Δq/s²=0.0516  ε_aff medido=0.0423  OK
+G_esc_s1_n20_F6.edgelist           n=20 s=11 Δq_ext=  4.80 cota 2Δq/s²=0.0793  ε_aff medido=0.0658  OK
+G_esc_s1_n21_F6.edgelist           n=21 s=12 Δq_ext=  5.71 cota 2Δq/s²=0.0794  ε_aff medido=0.0680  OK
+G_esc_s1_n22_F6.edgelist           n=22 s=15 Δq_ext=  8.27 cota 2Δq/s²=0.0735  ε_aff medido=0.0632  OK
+G_esc_s1_n23_F6.edgelist           n=23 s=16 Δq_ext=  6.65 cota 2Δq/s²=0.0520  ε_aff medido=0.0465  OK
+G_n20_s1_sa_gnp_F6.edgelist        n=20 s=11 Δq_ext=  0.60 cota 2Δq/s²=0.0099  ε_aff medido=0.0085  OK

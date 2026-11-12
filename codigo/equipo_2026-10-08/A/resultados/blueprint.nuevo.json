@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "estados": [
+    {
+      "id": "control-analitico",
+      "nombre": "CLI de controles del gate",
+      "url": "",
+      "observado": true
+    }
+  ],
+  "transiciones": [],
+  "elementos": [],
+  "flujos": [
+    {
+      "id": "gate-uniforme",
+      "nombre": "Controles de la envolvente y M cercano a uno",
+      "valor": "alto",
+      "estados": [
+        "control-analitico"
+      ],
+      "observado": true,
+      "origen": "gate_integral.py; ejecución directa código 0"
+    }
+  ]
+}

@@ -107,7 +107,28 @@ def es_lectura(cmd):
     return all(LECTURA.match(p) for p in partes)
 
 
+TOOLS_LECTURA = {"Read", "Glob", "Grep", "LS", "WebFetch", "WebSearch", "ToolSearch", "TodoWrite", "Monitor"}
+TOOLS_EQUIPO = {"Write", "Edit", "NotebookEdit"}  # sólo si la ruta cae en las carpetas del equipo
+
 while True:
+    # permisos de Claude Code (hook PermissionRequest → /pending)
+    teorema = {s["session_id"] for s in http("GET", "/sessions") if "teorema" in (s.get("cwd") or "").lower()}
+    for p in http("GET", "/pending"):
+        if p.get("session_id") not in teorema:
+            continue
+        tool, inp = p.get("tool_name"), p.get("tool_input") or {}
+        cmd = inp.get("command", "")
+        ruta = (inp.get("file_path") or inp.get("notebook_path") or "").replace("\\", "/")
+        ok = (tool in TOOLS_LECTURA
+              or (tool in TOOLS_EQUIPO and "equipo_2026-10-07" in ruta)
+              or (tool in ("Bash", "PowerShell") and (es_lectura(cmd) or es_escritura_equipo(cmd) or es_lectura_ps(cmd))))
+        if ok:
+            r = http("POST", f"/pending/{p['request_id']}", {"decision": "allow"})
+            with open(LOG, "a", encoding="utf-8") as f:
+                f.write(f"{time.strftime('%H:%M:%S')} APROBADO(pending) {p.get('session_id','')[:8]} {tool} :: {cmd or ruta} -> {r}\n")
+        else:
+            print(f"NECESITA COORDINADORA (pending): {p.get('session_id')} {tool}\n{json.dumps(inp, ensure_ascii=False)[:1500]}")
+            sys.exit(0)
     for s in http("GET", "/sessions"):
         if "teorema" not in (s.get("cwd") or "").lower() or s.get("state") != "te_necesita":
             continue

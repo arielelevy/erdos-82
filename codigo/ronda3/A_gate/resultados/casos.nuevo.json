@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "casos": [
+    {
+      "id": "tablas-racionales",
+      "archivo": "auditar_certificados.py",
+      "requisitos": [
+        "lp-independiente"
+      ],
+      "nodos": [
+        "fuentes",
+        "certificados"
+      ],
+      "tipo": "positivo",
+      "datos": [
+        "50 representantes C8",
+        "44 representantes 2K22"
+      ],
+      "tecnica": "tabla-decision",
+      "clase": "todos-los-soportes",
+      "oraculo": {
+        "fuente": "regla",
+        "ref": "Reconstruir grados ideales con rho=1/2 y presupuesto=3/2.",
+        "auditado": false
+      },
+      "escenario": {
+        "dado": "Certificados impresos",
+        "cuando": "Se calculan coeficientes y primales",
+        "entonces": "Las desigualdades y orbitas se verifican exactamente"
+      },
+      "justificacion": "Diseño sobre materiales sin aprobar; el valor global se deriva, no se usa como oraculo esperado.",
+      "comando": [
+        "python",
+        "auditar_certificados.py"
+      ],
+      "cubre": [
+        "auditar_certificados.py"
+      ]
+    },
+    {
+      "id": "certificado-invalido",
+      "archivo": "auditar_certificados.py",
+      "requisitos": [
+        "lp-independiente"
+      ],
+      "nodos": [
+        "certificados"
+      ],
+      "tipo": "negativo",
+      "datos": [
+        "Multiplicadores divididos por dos",
+        "Representante eliminado"
+      ],
+      "tecnica": "particion",
+      "clase": "entrada-corrupta",
+      "oraculo": {
+        "fuente": "regla",
+        "ref": "Reconstruir grados ideales con rho=1/2 y presupuesto=3/2.",
+        "auditado": false
+      },
+      "escenario": {
+        "dado": "Certificado o cobertura alterados en memoria",
+        "cuando": "Se valida",
+        "entonces": "Se detecta coeficiente insuficiente o soporte faltante"
+      },
+      "justificacion": "Controles negativos sin mutar archivos; casos propuestos, no aprobados.",
+      "comando": [
+        "python",
+        "auditar_certificados.py"
+      ],
+      "cubre": [
+        "auditar_certificados.py"
+      ]
+    }
+  ]
+}

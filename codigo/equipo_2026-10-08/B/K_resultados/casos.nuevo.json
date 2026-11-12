@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "casos": [
+    {
+      "id": "k-controles-conjuntos",
+      "archivo": "selector_k.py",
+      "requisitos": [
+        "k-predicciones"
+      ],
+      "nodos": [
+        "cli-k",
+        "k-cuotas"
+      ],
+      "tipo": "positivo",
+      "datos": [
+        "n<=4",
+        "estrella",
+        "bimodal"
+      ],
+      "tecnica": "tabla-decision",
+      "clase": "predicciones y control conjunto del nuevo instrumento",
+      "oraculo": {
+        "fuente": "requisito",
+        "ref": "k-predicciones",
+        "auditado": false
+      },
+      "escenario": {
+        "dado": "K y las predicciones de COORD",
+        "cuando": "Se controlan dual y leyes condicionadas",
+        "entonces": "Se contrastan óptimos y distribuciones sin usar simetría F4"
+      },
+      "justificacion": "Propuesta conjunta sobre material sin aprobar; corrida directa final código 0. Internamente incluye contraejemplos y bordes.",
+      "comando": [
+        "python",
+        "selector_k.py"
+      ],
+      "cubre": [
+        "selector_k.py",
+        "selector_mixto.py"
+      ]
+    }
+  ]
+}

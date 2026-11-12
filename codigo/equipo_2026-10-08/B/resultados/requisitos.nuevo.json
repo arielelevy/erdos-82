@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "requisitos": [
+    {
+      "id": "contraste-y-cuotas",
+      "fuente": "INFORME.md §§1,2,4,6",
+      "cita": "La presencia de x_u en la activación es esencial. El LP de F4 no es una relajación superior de (2); puede dar un óptimo inferior al entero.",
+      "coherencia": 3,
+      "completitud": 2,
+      "testabilidad": 3,
+      "invest": {
+        "I": true,
+        "N": false,
+        "V": true,
+        "E": true,
+        "S": true,
+        "T": true
+      },
+      "conflictos": [],
+      "huecos": [
+        {
+          "descripcion": "Control finito no demuestra disponibilidad bajo F chico.",
+          "pregunta": "Cómo garantizar carrier, cuotas y margen uniformemente en L?"
+        }
+      ],
+      "criterios_propuestos": [],
+      "nodos": [
+        "cli-selector",
+        "mezcla-cuotas"
+      ]
+    }
+  ]
+}

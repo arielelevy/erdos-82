@@ -1,0 +1,14 @@
+Requisitos: NO aprobados (requisitos.nuevo.json)
+Blueprint: NO aprobado (blueprint.nuevo.json)
+Embeddings: no configurados; se omiten las señales de similitud.
+
+Matriz requisito → casos (1 casos):
+  k-predicciones: k-controles-conjuntos[positivo]
+
+Oráculos: 1 requisito, 0 regla, 0 comportamiento-actual
+
+Hallazgos (1):
+- requisito sin caso negativo: k-predicciones
+Son señales y conteos: no dicen que un caso pruebe lo correcto. Leer una muestra de casos a mano contra su requisito antes de aprobar.
+
+No hay casos aprobados en D:\Apps\Teorema\codigo\equipo_2026-10-08\B\K_resultados\casos.json: revisar los nuevos y correr con --aceptar

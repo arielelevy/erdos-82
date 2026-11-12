@@ -1,0 +1,160 @@
+[
+  {
+    "rol": "Explorer",
+    "actor": "Codex 01a11bca-c456-7870-a545-465c7e0be059, B K",
+    "modo": "secuencial",
+    "inicioUtc": "2026-10-08T16:22:09.170780+00:00",
+    "finUtc": "2026-10-08T16:22:09.258892+00:00",
+    "entradas": [
+      "INFORME.md §8",
+      "selector_k.py"
+    ],
+    "salidas": [
+      "blueprint.nuevo.json"
+    ],
+    "comandos": [
+      {
+        "argv": [
+          "node",
+          "C:\\Users\\ArielLevy\\.codex\\plugins\\cache\\pruebas-agenticas\\pruebas-agenticas\\0.5.25\\runner\\delta.mjs",
+          "D:\\Apps\\Teorema\\codigo\\equipo_2026-10-08\\B\\pruebas-k.json"
+        ],
+        "codigo": 1,
+        "log": "K_resultados/delta.log"
+      }
+    ],
+    "limitaciones": [
+      "Registro de artefactos posterior al razonamiento; directo K conserva tiempos propios.",
+      "Sin aceptación de casos ni baseline; control conjunto, no aprobación de suite."
+    ]
+  },
+  {
+    "rol": "Analyser",
+    "actor": "Codex 01a11bca-c456-7870-a545-465c7e0be059, B K",
+    "modo": "secuencial",
+    "inicioUtc": "2026-10-08T16:22:09.258912+00:00",
+    "finUtc": "2026-10-08T16:22:09.355055+00:00",
+    "entradas": [
+      "INFORME.md §8",
+      "selector_k.py"
+    ],
+    "salidas": [
+      "requisitos.nuevo.json"
+    ],
+    "comandos": [
+      {
+        "argv": [
+          "node",
+          "C:\\Users\\ArielLevy\\.codex\\plugins\\cache\\pruebas-agenticas\\pruebas-agenticas\\0.5.25\\runner\\certificar.mjs",
+          "D:\\Apps\\Teorema\\codigo\\equipo_2026-10-08\\B\\pruebas-k.json"
+        ],
+        "codigo": 1,
+        "log": "K_resultados/certificar.log"
+      }
+    ],
+    "limitaciones": [
+      "Registro de artefactos posterior al razonamiento; directo K conserva tiempos propios.",
+      "Sin aceptación de casos ni baseline; control conjunto, no aprobación de suite."
+    ]
+  },
+  {
+    "rol": "Designer",
+    "actor": "Codex 01a11bca-c456-7870-a545-465c7e0be059, B K",
+    "modo": "secuencial",
+    "inicioUtc": "2026-10-08T16:22:09.355074+00:00",
+    "finUtc": "2026-10-08T16:22:09.441976+00:00",
+    "entradas": [
+      "INFORME.md §8",
+      "selector_k.py"
+    ],
+    "salidas": [
+      "casos.nuevo.json"
+    ],
+    "comandos": [
+      {
+        "argv": [
+          "node",
+          "C:\\Users\\ArielLevy\\.codex\\plugins\\cache\\pruebas-agenticas\\pruebas-agenticas\\0.5.25\\runner\\trazabilidad.mjs",
+          "D:\\Apps\\Teorema\\codigo\\equipo_2026-10-08\\B\\pruebas-k.json"
+        ],
+        "codigo": 1,
+        "log": "K_resultados/trazabilidad.log"
+      }
+    ],
+    "limitaciones": [
+      "Registro de artefactos posterior al razonamiento; directo K conserva tiempos propios.",
+      "Sin aceptación de casos ni baseline; control conjunto, no aprobación de suite."
+    ]
+  },
+  {
+    "rol": "Executor",
+    "actor": "Codex 01a11bca-c456-7870-a545-465c7e0be059, B K",
+    "modo": "secuencial",
+    "inicioUtc": "2026-10-08T16:22:09.441992+00:00",
+    "finUtc": "2026-10-08T16:22:10.092565+00:00",
+    "entradas": [
+      "INFORME.md §8",
+      "selector_k.py"
+    ],
+    "salidas": [
+      "actual.json",
+      "ejecutar.log",
+      "compuerta.log"
+    ],
+    "comandos": [
+      {
+        "inicioUtc": "2026-10-08T16:21:56.9010101Z",
+        "motivo": "Verificación de corrección de review: generación de grafos común, sin duplicación y menor nesting.",
+        "codigo": 0,
+        "finUtc": "2026-10-08T16:22:08.9748760Z",
+        "argv": [
+          "python",
+          "selector_k.py"
+        ],
+        "log": "controles-k-review.log"
+      },
+      {
+        "argv": [
+          "node",
+          "C:\\Users\\ArielLevy\\.codex\\plugins\\cache\\pruebas-agenticas\\pruebas-agenticas\\0.5.25\\runner\\ejecutar.mjs",
+          "D:\\Apps\\Teorema\\codigo\\equipo_2026-10-08\\B\\pruebas-k.json"
+        ],
+        "codigo": 1,
+        "log": "K_resultados/ejecutar.log"
+      },
+      {
+        "argv": [
+          "node",
+          "C:\\Users\\ArielLevy\\.codex\\plugins\\cache\\pruebas-agenticas\\pruebas-agenticas\\0.5.25\\runner\\compuerta.mjs",
+          "D:\\Apps\\Teorema\\codigo\\equipo_2026-10-08\\B\\pruebas-k.json"
+        ],
+        "codigo": 2,
+        "log": "K_resultados/compuerta.log"
+      }
+    ],
+    "limitaciones": [
+      "Registro de artefactos posterior al razonamiento; directo K conserva tiempos propios.",
+      "Sin aceptación de casos ni baseline; control conjunto, no aprobación de suite."
+    ]
+  },
+  {
+    "rol": "Detective",
+    "actor": "Codex 01a11bca-c456-7870-a545-465c7e0be059, B K",
+    "modo": "secuencial",
+    "inicioUtc": "2026-10-08T16:22:10.092580+00:00",
+    "finUtc": "2026-10-08T16:22:10.100950+00:00",
+    "entradas": [
+      "INFORME.md §8",
+      "selector_k.py"
+    ],
+    "salidas": [
+      "cierre.json",
+      "defectos.nuevo.json"
+    ],
+    "comandos": [],
+    "limitaciones": [
+      "Registro de artefactos posterior al razonamiento; directo K conserva tiempos propios.",
+      "Sin aceptación de casos ni baseline; control conjunto, no aprobación de suite."
+    ]
+  }
+]

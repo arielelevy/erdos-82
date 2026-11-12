@@ -1,0 +1,36 @@
+{
+  "fecha": "2026-10-08",
+  "actor": "Codex A 01a11bca-c456-7870-a545-465c7e0be059",
+  "estado_reparacion": "Prueba escrita, sin gate externo de la reparación",
+  "correccion": "INFORME.md sección 3: añadir -ln 4 dentro de L/(8 ell). El instrumento ya lo incluía.",
+  "codigo_modificado_en_este_cierre": false,
+  "corridas_nuevas_en_este_cierre": false,
+  "controles_directos_previos": {
+    "argv": ["python", "gate_integral.py"],
+    "codigo": 0,
+    "fuente_codigo_salida": "Salida de herramienta de la corrida anterior, preservada en transcript de esta sesión",
+    "evidencia": "resultados/controles.json",
+    "bordes_ramsey": 297,
+    "brechas_exactas": 400,
+    "puntos_convexidad": 404,
+    "filas_endpoints": 7,
+    "limite": "Controles finitos; no certifican el límite asintótico ni un umbral uniforme"
+  },
+  "validadores_previos_releidos": [
+    {"nombre": "delta", "codigo": 1, "log": "resultados/delta-real.log"},
+    {"nombre": "certificar", "codigo": 1, "log": "resultados/certificar-real.log"},
+    {"nombre": "trazabilidad", "codigo": 1, "log": "resultados/trazabilidad-real.log"},
+    {"nombre": "compuerta", "codigo": 2, "log": "resultados/compuerta-real.log"}
+  ],
+  "aceptacion": "No hay PASS: compuerta sin actual.json de aceptación",
+  "pendientes_reales": [
+    "Gate externo de la reparación",
+    "Propuestas no aprobadas y baseline no aprobado",
+    "Trazabilidad señala ausencia de caso positivo, negativo y vínculo al estado",
+    "Mutaciones propuestas sin ejecutar"
+  ],
+  "review": "code-review-2026-10-08.md",
+  "roles": "resultados/roles.json",
+  "limitacion_roles": "Primeras marcas temporales: escritura posterior de artefactos; no duración del razonamiento",
+  "baselines_aprobados_en_este_cierre": 0
+}

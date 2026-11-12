@@ -1,0 +1,12 @@
+{
+  "nombre": "A gate independiente F1 secci\u00f3n 4",
+  "raiz": ".",
+  "resultados": "resultados",
+  "reglas": [
+    "Controles finitos no prueban la asint\u00f3tica ni #82.",
+    "No aceptar baselines ni propuestas."
+  ],
+  "precondiciones": [],
+  "casos": [],
+  "mutaciones": []
+}

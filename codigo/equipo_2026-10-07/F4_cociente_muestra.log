@@ -1,0 +1,19 @@
+== MUESTRA n=7 ==
+  n=7 muestra 50000/300000 mismatches=0 [68.1 s]
+  n=7 muestra 100000/300000 mismatches=0 [131.2 s]
+  n=7 muestra 150000/300000 mismatches=0 [186.3 s]
+  n=7 muestra 200000/300000 mismatches=0 [244.4 s]
+  n=7 muestra 250000/300000 mismatches=0 [306.3 s]
+  n=7 muestra 300000/300000 mismatches=0 [366.5 s]
+MUESTRA n=7 grafos=300000 (semilla 20261008) mismatches=0 [366.5 s]
+== extensión prima por 1 vértice (n ≤ 6 completo) ==
+ext1 n=2 no_primos=2 sin_extension_prima_1v=2  exceso_minimo(F(G')-F(G)) -> conteo: Pair{Int64, Int64}[]  peor=(0, 0, 0)
+ext1 n=3 no_primos=8 sin_extension_prima_1v=2  exceso_minimo(F(G')-F(G)) -> conteo: [0 => 6]  peor=(0, 0, 0)
+ext1 n=4 no_primos=52 sin_extension_prima_1v=22  exceso_minimo(F(G')-F(G)) -> conteo: [0 => 30]  peor=(0, 0, 0)
+ext1 n=5 no_primos=832 sin_extension_prima_1v=172  exceso_minimo(F(G')-F(G)) -> conteo: [0 => 600, 1 => 60]  peor=(1, 31, 3)
+ext1 n=6 no_primos=21968 sin_extension_prima_1v=2984  exceso_minimo(F(G')-F(G)) -> conteo: [0 => 17184, 1 => 1800]  peor=(1, 619, 3)
+== injerto con aristas sobre primos (n ≤ 6, 60 primos a n=6) ==
+injerto n=4 primos_usados=12/12 tests=6336 fallas=0  max_extra=2
+injerto n=5 primos_usados=60/192 tests=124800 fallas=0  max_extra=2
+injerto n=6 primos_usados=60/10800 tests=495360 fallas=0  max_extra=2
+FIN

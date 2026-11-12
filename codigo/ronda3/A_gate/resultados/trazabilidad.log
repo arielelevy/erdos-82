@@ -1,0 +1,14 @@
+Requisitos: NO aprobados (requisitos.nuevo.json)
+Blueprint: NO aprobado (blueprint.nuevo.json)
+Embeddings: no configurados; se omiten las señales de similitud.
+
+Matriz requisito → casos (2 casos):
+  lp-independiente: tablas-racionales[positivo], certificado-invalido[negativo]
+
+Oráculos: 0 requisito, 2 regla, 0 comportamiento-actual
+
+Hallazgos (1):
+- flujo del blueprint sin casos: auditoria-lp
+Son señales y conteos: no dicen que un caso pruebe lo correcto. Leer una muestra de casos a mano contra su requisito antes de aprobar.
+
+No hay casos aprobados en D:\Apps\Teorema\codigo\ronda3\A_gate\resultados\casos.json: revisar los nuevos y correr con --aceptar

@@ -1,0 +1,11 @@
+{"n": 4, "alpha": 2, "omega": 2, "F": 2, "aristas": 3}
+n=4: 1 grafos criticos (hasta iso, con e <= C(n,2)/2; el complemento tambien es critico)
+n=5: 0 grafos criticos (hasta iso, con e <= C(n,2)/2; el complemento tambien es critico)
+{"n": 6, "alpha": 3, "omega": 2, "F": 4, "aristas": 6}
+n=6: 1 grafos criticos (hasta iso, con e <= C(n,2)/2; el complemento tambien es critico)
+{"n": 8, "familia": "bipartito", "primo": true, "critico": true, "F_bruto": 4, "hom": [4, 2]}
+{"n": 8, "familia": "a_clique", "primo": false, "critico": false, "F_bruto": 5, "hom": [4, 5]}
+{"n": 10, "familia": "bipartito", "primo": true, "critico": true, "F_bruto": 6, "hom": [5, 2]}
+{"n": 10, "familia": "a_clique", "primo": false, "critico": false, "F_bruto": 6, "hom": [5, 6]}
+{"n": 12, "familia": "bipartito", "primo": true, "critico": true, "F_bruto": null, "hom": null}
+{"n": 12, "familia": "a_clique", "primo": false, "critico": false, "F_bruto": null, "hom": null}

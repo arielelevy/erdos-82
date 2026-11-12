@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "requisitos": [
+    {
+      "id": "k-predicciones",
+      "fuente": "Adjunto COORD 20261008-130809-b42ac28f0452-mensaje.md; INFORME §8",
+      "cita": "Predicciones manuales a verificar: estrella K1,3 y complemento LP_K=14/5 (centro1,hojas3/5); bimodal triangulo+hojas LP_K=4 (altos1/3,bajos1).",
+      "coherencia": 3,
+      "completitud": 2,
+      "testabilidad": 3,
+      "invest": {
+        "I": true,
+        "N": false,
+        "V": true,
+        "E": true,
+        "S": true,
+        "T": true
+      },
+      "conflictos": [],
+      "huecos": [
+        {
+          "descripcion": "No incluye disponibilidad asintótica ni tasa en L.",
+          "pregunta": "Qué hipótesis desde F chico produce cuotas factibles con retención?"
+        }
+      ],
+      "criterios_propuestos": [],
+      "nodos": [
+        "cli-k",
+        "k-cuotas"
+      ]
+    }
+  ]
+}

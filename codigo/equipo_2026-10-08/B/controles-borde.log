@@ -1,0 +1,9 @@
+{
+  "invalid_inputs_rejected": [
+    "carrier must be a nonempty subset",
+    "invalid integer quota",
+    "quotas must specify every carrier class"
+  ],
+  "scope": "finite independent controls; no acceptance PASS or asymptotic availability",
+  "elapsed_seconds": 4.270000499673188e-05
+}

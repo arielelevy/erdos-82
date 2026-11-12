@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "casos": [
+    {
+      "id": "controles-integral",
+      "archivo": "gate_integral.py",
+      "requisitos": [
+        "uniformidad-M"
+      ],
+      "nodos": [
+        "gate-uniforme"
+      ],
+      "tipo": "borde",
+      "datos": [
+        "δ=2^-j, j=1..80",
+        "ln s=10^4..10^48"
+      ],
+      "tecnica": "limite",
+      "clase": "M hacia 1 y endpoints de la envolvente",
+      "oraculo": {
+        "fuente": "requisito",
+        "ref": "uniformidad-M",
+        "auditado": false
+      },
+      "escenario": {
+        "dado": "La prueba escrita",
+        "cuando": "Se controlan sus bordes finitos",
+        "entonces": "No aparece una contradicción en los valores examinados"
+      },
+      "justificacion": "Sobre blueprint y requisitos nuevos sin aprobar; ejecutado directamente con código 0. No prueba asintótica.",
+      "comando": [
+        "python",
+        "gate_integral.py"
+      ],
+      "cubre": [
+        "gate_integral.py"
+      ]
+    }
+  ]
+}

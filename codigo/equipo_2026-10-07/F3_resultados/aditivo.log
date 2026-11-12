@@ -1,0 +1,14 @@
+{"n": 20, "modelo": "aditivo", "primos": 20, "de": 20, "s_min": 20, "s_max": 20, "criticos": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0]}
+{"n": 20, "modelo": "gnp", "primos": 20, "de": 20, "s_min": 20, "s_max": 20, "criticos": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+{"n": 24, "modelo": "aditivo", "primos": 20, "de": 20, "s_min": 24, "s_max": 24, "criticos": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+{"n": 24, "modelo": "gnp", "primos": 20, "de": 20, "s_min": 24, "s_max": 24, "criticos": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+{"n": 28, "modelo": "aditivo", "primos": 20, "de": 20, "s_min": 28, "s_max": 28, "criticos": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+{"n": 28, "modelo": "gnp", "primos": 20, "de": 20, "s_min": 28, "s_max": 28, "criticos": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+{"n": 32, "modelo": "aditivo", "primos": 20, "de": 20, "s_min": 32, "s_max": 32, "criticos": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+{"n": 32, "modelo": "gnp", "primos": 20, "de": 20, "s_min": 32, "s_max": 32, "criticos": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+{"n": 40, "modelo": "aditivo", "primos": 20, "de": 20, "s_min": 40, "s_max": 40, "criticos": null}
+{"n": 40, "modelo": "gnp", "primos": 20, "de": 20, "s_min": 40, "s_max": 40, "criticos": null}
+{"n": 48, "modelo": "aditivo", "primos": 20, "de": 20, "s_min": 48, "s_max": 48, "criticos": null}
+{"n": 48, "modelo": "gnp", "primos": 20, "de": 20, "s_min": 48, "s_max": 48, "criticos": null}
+{"n": 60, "modelo": "aditivo", "primos": 20, "de": 20, "s_min": 60, "s_max": 60, "criticos": null}
+{"n": 60, "modelo": "gnp", "primos": 20, "de": 20, "s_min": 60, "s_max": 60, "criticos": null}

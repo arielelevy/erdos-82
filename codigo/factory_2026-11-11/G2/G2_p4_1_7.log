@@ -1,0 +1,9 @@
+n=2: grafos etiquetados=2 cografos conexos etiquetados=1 (esperado 1, ok=true) con grados en [1,8]=1 filas distintas=1
+n=3: grafos etiquetados=8 cografos conexos etiquetados=4 (esperado 4, ok=true) con grados en [1,8]=4 filas distintas=2
+n=4: grafos etiquetados=64 cografos conexos etiquetados=26 (esperado 26, ok=true) con grados en [1,8]=26 filas distintas=5
+n=5: grafos etiquetados=1024 cografos conexos etiquetados=236 (esperado 236, ok=true) con grados en [1,8]=236 filas distintas=11
+n=6: grafos etiquetados=32768 cografos conexos etiquetados=2752 (esperado 2752, ok=true) con grados en [1,8]=2752 filas distintas=29
+n=7: grafos etiquetados=2097152 cografos conexos etiquetados=39208 (esperado 39208, ok=true) con grados en [1,8]=39208 filas distintas=66
+n=8: grafos etiquetados=268435456 cografos conexos etiquetados=660032 (esperado 660032, ok=true) con grados en [1,8]=660032 filas distintas=160
+COMPARACION orden <= 8, par (1,7): filas por P4-libre etiquetado=274 filas por cotree=274 iguales=true solo_P4=0 solo_cotree=0
+FIN

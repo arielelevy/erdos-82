@@ -1,0 +1,4 @@
+t=8 m=16 cruce regular={np.int64(4)} sigma1=4.000 sigma2=2.000 spread=7 primo=True None gemelos=False cota_lema |S|<16.00 (ret<1.0000)
+  fuerza bruta (s, D, h, F) = (7, 3, 8, 8)
+t=32 m=64 cruce regular={np.int64(16)} sigma1=16.000 sigma2=4.000 spread=31 primo=True None gemelos=False cota_lema |S|<44.00 (ret<0.6875)
+  CP-SAT decisión |S|>=33: UNKNOWN

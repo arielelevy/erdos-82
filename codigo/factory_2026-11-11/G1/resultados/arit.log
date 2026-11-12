@@ -1,0 +1,8 @@
+(A) (1)=>(3): casos 200000 violaciones 0 ; theta>=1/2 y el maximo no es el 2do termino: 0
+(B) r_L>=2, 2 r lam < L <= 2(r+1) lam, L*log2(1+1/(2r)) < 1.94 lam: casos 400000 violaciones 0 max 1.931564445867325
+    g(r)=2(r+1)log2(1+1/(2r)): g(2)=1.931569 decreciente=False  g(2e5)=1.442700  1/ln2=1.442695
+(C) (5): casos 398601 violaciones 0 no-monotonia 0
+(D) REG: casos 20000 violaciones 0 ; peor exponente de spr/n' respecto de n': 0.0
+(E) T3 cadena: hosts 304688 violaciones de |H_i| >= rho n^a o del numero de pasos: 0
+(E') T3 umbral finito para K < L a: casos 20000 sin umbral o no monotono: 0
+(F) COR: L a_L <= 4 lam en los tres regimenes: casos 200000 violaciones 0

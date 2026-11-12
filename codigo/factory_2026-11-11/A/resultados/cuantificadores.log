@@ -1,0 +1,7 @@
+casos=1094733 fallas=0
+sup L*eps/C original (cota 16, abierta) = 959//60 = 15.983333333333333
+sup L*eps/C afinada  (cota 3, abierta)  = 719//240 = 2.995833333333333
+CTRL 12C (debe fallar): 12554 casos ; CTRL 5C/2 (debe fallar): 9233 casos
+L=1000: orig L*2/floor(L/4C) /C = 8.01068090787717 (->8) ; fina L/floor(L/2C)/C = 2.0026702269692924 (->2)
+L=100000: orig L*2/floor(L/4C) /C = 8.000213339022373 (->8) ; fina L/floor(L/2C)/C = 2.0000533347555933 (->2)
+L=10000000: orig L*2/floor(L/4C) /C = 8.000004266668942 (->8) ; fina L/floor(L/2C)/C = 2.000000133333342 (->2)

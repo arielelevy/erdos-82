@@ -1,0 +1,30 @@
+INICIO pid=24336 hilos=3 pasos_por_arista=300 semillas=6 n=[24] clases=FHC capF=20000 trabajos=84
+FPROG n=24 estr=- seed=1 pasos=1 F=11
+FPROG n=24 estr=A seed=1 pasos=2 F=12
+FPROG n=24 estr=B seed=1 pasos=24 F=11
+FPROG n=24 estr=- seed=1 pasos=24 F=10
+FPROG n=24 estr=B seed=1 pasos=32 F=10
+FPROG n=24 estr=- seed=1 pasos=63 F=9
+FPROG n=24 estr=- seed=1 pasos=148 F=8
+FPROG n=24 estr=A seed=1 pasos=63 F=11
+FPROG n=24 estr=- seed=1 pasos=282 F=7
+FPROG n=24 estr=- seed=1 pasos=1002 F=6
+FPROG n=24 estr=B seed=1 pasos=375 F=9
+FPROG n=24 estr=A seed=1 pasos=195 F=10
+FPROG n=24 estr=B seed=1 pasos=569 F=8
+FPROG n=24 estr=B seed=1 pasos=2429 F=7
+FPROG n=24 estr=A seed=1 pasos=1995 F=9
+FONLY n=24 estr=- seed=1 pasos=20000 Fmin=6 spread=14 g=27ed08.7bf320.340008.afeb65.22c120.3bcd9a.82e708.82b120.8eeafb.3094a.bac861.a1a729.206082.f99cb.ac157b.ba2dfb.aa2a2b.a9a7fb.38610d.f7e52a.ac8426.dfdc3f.a80002.7bcdc8
+FPROG n=24 estr=C seed=1 pasos=52 F=9
+FPROG n=24 estr=C seed=1 pasos=91 F=8
+FPROG n=24 estr=C seed=1 pasos=529 F=7
+FPROG n=24 estr=C seed=1 pasos=1619 F=6
+FONLY n=24 estr=B seed=1 pasos=20000 Fmin=7 spread=7 g=624620.621668.52418.5a6d56.7c4e6c.f1d293.b3691a.524e20.d00248.7391b3.e1d09f.b240d8.c622.43004c.139cf9.815620.eae664.d16acb.e80014.950018.aa4bf8.950e73.727bb.3f8d60
+FONLY n=24 estr=C seed=1 pasos=20000 Fmin=6 spread=14 g=9f106e.1803d.ed5a7b.c9aaf7.d77b6e.d7535f.376bbd.8a8048.854870.7edc7c.11a00.1c975c.44e35.5c0058.181374.8c0a8a.9e057f.502f1.fbbb75.95ea8d.4d6a71.c40244.34223c.2d81bd
+ARCH clase=C n=24 estr=A seed=1 paso=0 spread=3 h=17 nopt=2 g=b927cc.a48dc4.18670b.2a1a75.6f4448.e39d08.d1669b.536843.c4d027.57e04d.78a877.2634aa.33c928.8d4ec5.c3b3d4.9b5722.24f2f1.20dab8.b92b12.94a41d.cc96c5.c71c3b.b047f0.7ce163
+ARCH clase=C n=24 estr=A seed=1 paso=189 spread=3 h=16 nopt=9 g=b920f2.2487cd.1c338a.2e5a66.6b5441.c2b489.d1239b.5b6867.d69046.55684e.6a3832.26d688.734d3c.8146e5.e3ba98.dc4922.2c72d1.205db8.998b0e.95849d.ec93c5.535c1b.b0d7f0.5ce161
+ARCH clase=C n=24 estr=A seed=1 paso=1432 spread=2 h=18 nopt=3 g=b445e8.5ac2e0.8db898.2f8565.32e4c4.8b2e4b.11b33b.42f117.bc82c9.e45d62.11fa39.5d4624.4e46c4.cc04f4.241e93.f005de.ac0c6c.b410ba.437b0d.51392e.4a8d53.43c319.bcba82.43a325
+ARCH clase=C n=24 estr=A seed=1 paso=1836 spread=3 h=15 nopt=46 g=f8c9e2.4fc405.ee3c12.dfc520.7a6f84.823749.51aaa1.4ee251.aaa439.d450f0.91d93e.6f4455.3a6624.da11f4.801e9b.2705cb.e88c4a.14b9be.728a8e.91399f.6e3659.159915.152adf.9672d
+ARCH clase=C n=24 estr=A seed=1 paso=2139 spread=2 h=17 nopt=20 g=7ac132.4de225.ee0552.8dcf20.326705.e2364b.daa0a4.477a40.22b81d.d450ba.85983c.ef2588.3267a0.3859f2.cc329b.a3054b.788c8a.8099f5.304e8e.71684f.4d3251.db935.194ae7.2ce6c
+PROG clase=C n=24 estr=A seed=1 paso=8280 T=0.309 spread=3 h=17 nopt=2 acept=2804 rechF=0 corte=4930 eval=3014 seg=56.5
+FONLY n=24 estr=A seed=1 pasos=20000 Fmin=9 spread=3 g=d38faa.169b75.191eca.62a9c5.6a5ba2.43edd3.69de2e.a1583d.2c7e3b.57a157.de7165.9311ff.c5add6.f05728.ab25f0.87126b.a8dae5.9cce3b.fa9702.374554.4e2e07.4d61d8.343679.7fc81

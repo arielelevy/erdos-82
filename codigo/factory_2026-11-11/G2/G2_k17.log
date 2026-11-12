@@ -1,0 +1,10 @@
+K44 + (I3 v K2) + K13: n=17 aristas=26 grados=[1, 1, 1, 2, 2, 2, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] delta=1 Delta=4 s=3 D=1 P4_inducido=False h=10 (complemento: h=10, P4=False) techo(3n/5)=11 viola_E3f=True
+   maximo por ventana [a,a+D]: [(0, 10), (1, 10), (2, 10), (3, 8), (4, 8)]
+   un S optimo: [0, 1, 2, 4, 5, 6, 8, 9, 11, 12]
+K44 + ((P3+K1) v K1) + K13: n=17 aristas=25 grados=[1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4] delta=1 Delta=4 s=3 D=1 P4_inducido=False h=10 (complemento: h=10, P4=False) techo(3n/5)=11 viola_E3f=True
+   maximo por ventana [a,a+D]: [(0, 10), (1, 10), (2, 10), (3, 8), (4, 8)]
+   un S optimo: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12]
+K44 + K14 + (I2 v K2): n=17 aristas=25 grados=[1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4] delta=1 Delta=4 s=3 D=1 P4_inducido=False h=10 (complemento: h=10, P4=False) techo(3n/5)=11 viola_E3f=True
+   maximo por ventana [a,a+D]: [(0, 10), (1, 10), (2, 10), (3, 8), (4, 8)]
+   un S optimo: [0, 1, 2, 3, 9, 10, 11, 12, 13, 14]
+FIN

@@ -1,0 +1,7 @@
+n=1 grafos etiquetados=1  max(dg+dg_c)=0  (cota n-1=0)  violaciones=0  saturan=1
+n=2 grafos etiquetados=2  max(dg+dg_c)=1  (cota n-1=1)  violaciones=0  saturan=2
+n=3 grafos etiquetados=8  max(dg+dg_c)=2  (cota n-1=2)  violaciones=0  saturan=8
+n=4 grafos etiquetados=64  max(dg+dg_c)=3  (cota n-1=3)  violaciones=0  saturan=52
+n=5 grafos etiquetados=1024  max(dg+dg_c)=4  (cota n-1=4)  violaciones=0  saturan=604
+n=6 grafos etiquetados=32768  max(dg+dg_c)=5  (cota n-1=5)  violaciones=0  saturan=9488
+n=7 grafos etiquetados=2097152  max(dg+dg_c)=6  (cota n-1=6)  violaciones=0  saturan=200992

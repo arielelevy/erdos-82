@@ -1,4 +1,24 @@
-# MAPA — Erdős #82 — 2026-10-08
+# MAPA — Erdős #82 — 2026-10-08 (actualizado 2026-11-12)
+
+**FACTORY 11/11 (13 frentes Claude, tres olas; PAUSADA por Ariel).** Estado y retractaciones:
+`documentos/factory_2026-11-11/CIERRE.md`. Nada con gate multiagente; lo máximo es autor + gate
+de un agente independiente. **#82 sigue abierto.** Lo que cambia en este mapa:
+- **`P_L` con pareja fija equivale a #82 en todas sus formas**, sin endgame: `θ=½` (lema `H_r`,
+  constantes mejoradas: `½+1/(2r)`, `F=2rF(G)`), todo `θ ∈ [½,1)` (C2, gate G1) y `θ < ½`
+  (T3, prueba reparada por G1, gate G4). ⟹ el «Abierto P_L» del paso 3 de la cadena sólo sigue
+  vivo en la forma de **pareja variable por host o descenso con control de spread** (Teorema U
+  de C, gate A2), siempre con Q.
+- ⚠ «Restringido a inducidos de primos» a secas no restringe: todo grafo es inducido de un
+  primo; hay que fijar la familia (G4).
+- ⛔ Enterrados con testigo: EST sin cláusula de spread; «toda obstrucción es sustitución»
+  (`Q_t` cíclico/bent es primo y retiene ½); COLAPSO A1 (grafón T4 de B2); cota 3/5 en cografos
+  (orden 17, E2).
+- **Núcleo duro:** halving en hosts casi-extremales de spread chico = endgame. Caso mínimo
+  **TC-2** (spread 2 → spread ≤ 1 con `(1+ε_L)/2`). Medido sin decidir: a `n ≤ 28` spread 2
+  fuerza `F ≈ 0,4n`; el recocido por volteos no tiene poder desde `n = 16`.
+- Bibliografía: AKS Prop 2.2 ya itera halving de `Δ`; citarla. `erdosproblems.com/82` sin
+  verificar a mano (403).
+- VM: `erdos3` (80 cores, tenant innerBI). **Cómputo nunca en la PC local.**
 
 **RONDA CERRADA por Ariel.** Estado final: `documentos/equipo_2026-10-08/CIERRE.md`.
 El texto inferior conserva la evolución de la ronda; encargos «en curso» o «pendientes de

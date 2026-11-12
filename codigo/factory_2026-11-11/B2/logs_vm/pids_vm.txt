@@ -1,0 +1,6 @@
+3178 loteA.txt
+3180 loteB.txt
+7121 loteC.txt
+3185 loteF.txt
+3183 loteE.txt
+3181 loteD.txt

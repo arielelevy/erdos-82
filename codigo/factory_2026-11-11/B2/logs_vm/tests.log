@@ -1,0 +1,4 @@
+(T-ad)  instancias=2992 violaciones=0  max(chi - eps(1+eps)/2)=-9.135350813045116e-5
+(T-r1)  instancias=3000 violaciones=0  max(E|u-1|/2 - eps)=-0.001041015993059972
+(T-ext) instancias=1500 (nucleos con rho*=1/2: 628) violaciones=0  max(rho*(Ext) - a - (1-2a) rho*(C))=1.887379141862766e-15
+(T-dob) violaciones=0

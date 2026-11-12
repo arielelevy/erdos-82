@@ -1,0 +1,78 @@
+CAN M=7 tareas=37 hilos=2
+tarea 1/37 (0, 2, 0, 1) grafos=0 acum=0 univ_fail=0 t=0.3s
+tarea 3/37 (0, 4, 0, 1) grafos=0 acum=0 univ_fail=0 t=0.3s
+tarea 2/37 (0, 2, 1, 0) grafos=1 acum=1 univ_fail=0 t=0.3s
+tarea 4/37 (0, 4, 1, 0) grafos=1 acum=2 univ_fail=0 t=0.3s
+tarea 5/37 (0, 6, 0, 1) grafos=0 acum=2 univ_fail=0 t=0.3s
+tarea 6/37 (0, 6, 1, 0) grafos=3 acum=5 univ_fail=0 t=0.3s
+tarea 7/37 (1, 1, 0, 2) grafos=3 acum=8 univ_fail=0 t=0.3s
+tarea 8/37 (1, 3, 0, 2) grafos=2 acum=10 univ_fail=0 t=0.3s
+tarea 9/37 (1, 3, 1, 1) grafos=6 acum=16 univ_fail=0 t=0.3s
+tarea 11/37 (1, 5, 0, 2) grafos=3 acum=19 univ_fail=0 t=0.3s
+tarea 10/37 (1, 3, 2, 0) grafos=15 acum=34 univ_fail=0 t=0.3s
+tarea 12/37 (1, 5, 1, 1) grafos=7 acum=41 univ_fail=0 t=0.3s
+tarea 13/37 (1, 5, 2, 0) grafos=18 acum=59 univ_fail=0 t=0.3s
+tarea 14/37 (2, 2, 0, 3) grafos=15 acum=74 univ_fail=0 t=0.3s
+tarea 16/37 (2, 4, 0, 3) grafos=6 acum=80 univ_fail=0 t=0.3s
+tarea 15/37 (2, 2, 1, 2) grafos=31 acum=111 univ_fail=0 t=0.3s
+tarea 17/37 (2, 4, 1, 2) grafos=17 acum=128 univ_fail=0 t=0.3s
+tarea 18/37 (2, 4, 2, 1) grafos=36 acum=164 univ_fail=0 t=0.3s
+tarea 20/37 (2, 6, 2, 1) grafos=27 acum=191 univ_fail=0 t=0.3s
+tarea 19/37 (2, 4, 3, 0) grafos=70 acum=261 univ_fail=0 t=0.3s
+tarea 21/37 (2, 6, 3, 0) grafos=54 acum=315 univ_fail=0 t=0.3s
+tarea 23/37 (3, 3, 0, 4) grafos=13 acum=328 univ_fail=0 t=0.3s
+tarea 22/37 (3, 1, 0, 4) grafos=54 acum=382 univ_fail=0 t=0.3s
+tarea 24/37 (3, 3, 1, 3) grafos=27 acum=409 univ_fail=0 t=0.3s
+tarea 26/37 (3, 5, 2, 2) grafos=17 acum=426 univ_fail=0 t=0.3s
+tarea 25/37 (3, 3, 2, 2) grafos=54 acum=480 univ_fail=0 t=0.3s
+tarea 27/37 (3, 5, 3, 1) grafos=36 acum=516 univ_fail=0 t=0.3s
+tarea 29/37 (4, 2, 0, 5) grafos=12 acum=528 univ_fail=0 t=0.3s
+tarea 28/37 (3, 5, 4, 0) grafos=70 acum=598 univ_fail=0 t=0.3s
+tarea 31/37 (4, 4, 2, 3) grafos=7 acum=605 univ_fail=0 t=0.3s
+tarea 30/37 (4, 2, 1, 4) grafos=31 acum=636 univ_fail=0 t=0.3s
+tarea 32/37 (4, 4, 3, 2) grafos=18 acum=654 univ_fail=0 t=0.3s
+tarea 33/37 (4, 6, 4, 1) grafos=6 acum=660 univ_fail=0 t=0.3s
+tarea 34/37 (4, 6, 5, 0) grafos=15 acum=675 univ_fail=0 t=0.3s
+tarea 36/37 (5, 3, 2, 4) grafos=3 acum=678 univ_fail=0 t=0.3s
+tarea 37/37 (5, 5, 4, 2) grafos=1 acum=679 univ_fail=0 t=0.3s
+tarea 35/37 (5, 1, 0, 6) grafos=15 acum=694 univ_fail=0 t=0.3s
+== RESUMEN modo=can M=7 grafos=694
+univ_fail=0
+prueba: corridas=3816 salto>1=0 primer_spr>=2_no_exacto=0 host<M/2+1=0 testigo_bad=0
+rama_regular: corridas=88 final_malo=0 indep<M/4=0 max(a+b,2b)<(M+2)/3=0
+exceso_min 2|host|-(M+2) = 1
+control1 (sin complemento, d>(M-2)/2): corridas=1361 fallas=70
+control2 (u de grado maximo): corridas=1330 fallas=486
+HIST (d,F,h2,cls) -> cuenta ; cls 1: Delta<=1, 2: coDelta<=1, 0: resto
+H M=7 d=0 F=5 h2=0 cls=1 n=1 ej=2,1,8,4,0,0,0
+H M=7 d=0 F=6 h2=0 cls=1 n=4 ej=2,1,0,0,0,0,0
+H M=7 d=1 F=4 h2=6 cls=0 n=31 ej=18,24,42,1,1,2,4
+H M=7 d=1 F=5 h2=6 cls=0 n=2 ej=6,9,11,12,c,40,20
+H M=7 d=1 F=6 h2=6 cls=0 n=21 ej=6,1,1,10,8,40,20
+H M=7 d=2 F=4 h2=6 cls=0 n=14 ej=e,31,9,5,42,42,30
+H M=7 d=2 F=5 h2=6 cls=0 n=125 ej=70,1c,2a,46,3,5,9
+H M=7 d=2 F=6 h2=6 cls=0 n=117 ej=1c,2c,3,3,41,42,30
+H M=7 d=3 F=4 h2=6 cls=0 n=18 ej=3a,4d,72,13,d,45,26
+H M=7 d=3 F=5 h2=6 cls=0 n=109 ej=1e,d,23,43,61,54,38
+H M=7 d=3 F=6 h2=6 cls=0 n=144 ej=78,3c,5a,7,7,43,25
+H M=7 d=4 F=4 h2=6 cls=0 n=43 ej=3e,3d,4b,47,63,53,3c
+H M=7 d=4 F=5 h2=6 cls=0 n=12 ej=7c,7c,1b,27,47,4b,33
+H M=7 d=4 F=6 h2=6 cls=0 n=34 ej=76,3d,5b,76,f,4b,2d
+H M=7 d=5 F=5 h2=0 cls=2 n=3 ej=7e,7d,7b,37,4f,4f,37
+H M=7 d=5 F=6 h2=0 cls=2 n=16 ej=7e,7d,7b,77,6f,1f,1f
+CONST (al, be, c): grafos que violan 'F >= al*M  o  h2 >= be*M + c'
+C M=7 al=1//4 be=1//2 c=1 viol=0
+C M=7 al=1//3 be=1//2 c=1 viol=0
+C M=7 al=1//2 be=1//2 c=1 viol=0
+C M=7 al=2//3 be=1//2 c=1 viol=0
+C M=7 al=3//4 be=1//2 c=1 viol=4
+C M=7 al=1//1 be=1//2 c=1 viol=24
+C M=7 al=1//4 be=3//4 c=0 viol=0
+C M=7 al=1//4 be=1//1 c=-2 viol=0
+C M=7 al=1//4 be=1//1 c=-1 viol=0
+C M=7 al=1//4 be=1//1 c=0 viol=0
+C M=7 al=2//3 be=1//1 c=-2 viol=0
+C M=7 al=2//3 be=1//1 c=-1 viol=0
+C M=7 al=1//2 be=1//1 c=-1 viol=0
+C M=7 al=3//4 be=1//1 c=-2 viol=4
+FIN modo=can M=7 t=0.3s

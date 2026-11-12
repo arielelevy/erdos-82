@@ -1,0 +1,18 @@
+== n=4  (grafos etiquetados con s>=2)
+ s | grafos | A<=0 | fraccion | min A | codigo del minimo | F min (todos) | F min (A<=0)
+ 2 | 32 | 0 | 0.0 | 0.585 | 3 | 3 | -
+== n=5  (grafos etiquetados con s>=2)
+ s | grafos | A<=0 | fraccion | min A | codigo del minimo | F min (todos) | F min (A<=0)
+ 2 | 530 | 0 | 0.0 | 0.6781 | 3 | 3 | -
+ 3 | 230 | 0 | 0.0 | 0.7969 | 7 | 3 | -
+== n=6  (grafos etiquetados con s>=2)
+ s | grafos | A<=0 | fraccion | min A | codigo del minimo | F min (todos) | F min (A<=0)
+ 2 | 13504 | 0 | 0.0 | 0.415 | 102 | 3 | -
+ 3 | 12810 | 0 | 0.0 | 0.6309 | 103 | 3 | -
+ 4 | 3072 | 0 | 0.0 | 0.737 | 111 | 3 | -
+== n=7  (grafos etiquetados con s>=2)
+ s | grafos | A<=0 | fraccion | min A | codigo del minimo | F min (todos) | F min (A<=0)
+ 2 | 553714 | 0 | 0.0 | 0.5146 | 198 | 4 | -
+ 3 | 906892 | 0 | 0.0 | 0.6198 | 6643 | 4 | -
+ 4 | 478422 | 0 | 0.0 | 0.5963 | 6615 | 4 | -
+ 5 | 74466 | 0 | 0.0 | 0.6982 | 6879 | 4 | -

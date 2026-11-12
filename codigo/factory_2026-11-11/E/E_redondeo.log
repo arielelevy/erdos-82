@@ -1,0 +1,32 @@
+DUALIDAD LP(s/2)=m/2+R/2: 1868 grafos (exhaustivo n<=5, muestra n=6..7), error max=8.88e-16
+G(n,1/2)               m= 2000 V          a=0.50 spr(Y)=  159 t=   69.8 exito=193/200 max|dS-a d|/t=1.025 max(spr(S)-a*spr(Y))/(2t)=0.340
+G(n,1/2)               m= 2000 V          a=0.25 spr(Y)=  159 t=   69.8 exito=196/200 max|dS-a d|/t=0.982 max(spr(S)-a*spr(Y))/(2t)=0.360
+G(n,1/2)               m= 2000 V          a=0.75 spr(Y)=  159 t=   69.8 exito=194/200 max|dS-a d|/t=0.946 max(spr(S)-a*spr(Y))/(2t)=0.242
+G(n,1/2)               m= 2000 Y=60%azar  a=0.50 spr(Y)=  116 t=   52.8 exito=193/200 max|dS-a d|/t=1.013 max(spr(S)-a*spr(Y))/(2t)=0.454
+G(n,1/2)               m= 2000 Y=60%azar  a=0.25 spr(Y)=  116 t=   52.8 exito=198/200 max|dS-a d|/t=0.980 max(spr(S)-a*spr(Y))/(2t)=0.360
+G(n,1/2)               m= 2000 Y=60%azar  a=0.75 spr(Y)=  116 t=   52.8 exito=197/200 max|dS-a d|/t=0.862 max(spr(S)-a*spr(Y))/(2t)=0.265
+bimodal                m= 2000 V          a=0.50 spr(Y)=  728 t=   78.2 exito=198/200 max|dS-a d|/t=1.030 max(spr(S)-a*spr(Y))/(2t)=0.320
+bimodal                m= 2000 V          a=0.25 spr(Y)=  728 t=   78.2 exito=198/200 max|dS-a d|/t=0.889 max(spr(S)-a*spr(Y))/(2t)=0.307
+bimodal                m= 2000 V          a=0.75 spr(Y)=  728 t=   78.2 exito=199/200 max|dS-a d|/t=0.870 max(spr(S)-a*spr(Y))/(2t)=0.237
+bimodal                m= 2000 Y=60%azar  a=0.50 spr(Y)=  448 t=   59.1 exito=197/200 max|dS-a d|/t=1.024 max(spr(S)-a*spr(Y))/(2t)=0.440
+bimodal                m= 2000 Y=60%azar  a=0.25 spr(Y)=  448 t=   59.1 exito=198/200 max|dS-a d|/t=0.745 max(spr(S)-a*spr(Y))/(2t)=0.313
+bimodal                m= 2000 Y=60%azar  a=0.75 spr(Y)=  448 t=   59.1 exito=198/200 max|dS-a d|/t=0.919 max(spr(S)-a*spr(Y))/(2t)=0.305
+Q_t circulante t=1000  m= 2000 V          a=0.50 spr(Y)=  999 t=   82.1 exito=191/200 max|dS-a d|/t=0.920 max(spr(S)-a*spr(Y))/(2t)=0.356
+Q_t circulante t=1000  m= 2000 V          a=0.25 spr(Y)=  999 t=   82.1 exito=199/200 max|dS-a d|/t=0.691 max(spr(S)-a*spr(Y))/(2t)=0.324
+Q_t circulante t=1000  m= 2000 V          a=0.75 spr(Y)=  999 t=   82.1 exito=195/200 max|dS-a d|/t=0.734 max(spr(S)-a*spr(Y))/(2t)=0.382
+Q_t circulante t=1000  m= 2000 Y=60%azar  a=0.50 spr(Y)=  639 t=   62.1 exito=196/200 max|dS-a d|/t=0.910 max(spr(S)-a*spr(Y))/(2t)=0.278
+Q_t circulante t=1000  m= 2000 Y=60%azar  a=0.25 spr(Y)=  639 t=   62.1 exito=199/200 max|dS-a d|/t=0.705 max(spr(S)-a*spr(Y))/(2t)=0.292
+Q_t circulante t=1000  m= 2000 Y=60%azar  a=0.75 spr(Y)=  639 t=   62.1 exito=199/200 max|dS-a d|/t=0.906 max(spr(S)-a*spr(Y))/(2t)=0.264
+H_r(G) r=10,G(50,.5)   m= 2000 V          a=0.50 spr(Y)=  968 t=   81.7 exito=193/200 max|dS-a d|/t=1.004 max(spr(S)-a*spr(Y))/(2t)=0.337
+H_r(G) r=10,G(50,.5)   m= 2000 V          a=0.25 spr(Y)=  968 t=   81.7 exito=198/200 max|dS-a d|/t=0.783 max(spr(S)-a*spr(Y))/(2t)=0.263
+H_r(G) r=10,G(50,.5)   m= 2000 V          a=0.75 spr(Y)=  968 t=   81.7 exito=199/200 max|dS-a d|/t=0.676 max(spr(S)-a*spr(Y))/(2t)=0.275
+H_r(G) r=10,G(50,.5)   m= 2000 Y=60%azar  a=0.50 spr(Y)=  603 t=   61.5 exito=195/200 max|dS-a d|/t=1.025 max(spr(S)-a*spr(Y))/(2t)=0.305
+H_r(G) r=10,G(50,.5)   m= 2000 Y=60%azar  a=0.25 spr(Y)=  603 t=   61.5 exito=197/200 max|dS-a d|/t=0.691 max(spr(S)-a*spr(Y))/(2t)=0.303
+H_r(G) r=10,G(50,.5)   m= 2000 Y=60%azar  a=0.75 spr(Y)=  603 t=   61.5 exito=200/200 max|dS-a d|/t=0.764 max(spr(S)-a*spr(Y))/(2t)=0.315
+H_r(G) r=25,G(40,.3)   m= 4000 V          a=0.50 spr(Y)= 1972 t=  120.1 exito=196/200 max|dS-a d|/t=0.916 max(spr(S)-a*spr(Y))/(2t)=0.312
+H_r(G) r=25,G(40,.3)   m= 4000 V          a=0.25 spr(Y)= 1972 t=  120.1 exito=197/200 max|dS-a d|/t=0.687 max(spr(S)-a*spr(Y))/(2t)=0.271
+H_r(G) r=25,G(40,.3)   m= 4000 V          a=0.75 spr(Y)= 1972 t=  120.1 exito=198/200 max|dS-a d|/t=0.662 max(spr(S)-a*spr(Y))/(2t)=0.258
+H_r(G) r=25,G(40,.3)   m= 4000 Y=60%azar  a=0.50 spr(Y)= 1219 t=   91.2 exito=193/200 max|dS-a d|/t=0.795 max(spr(S)-a*spr(Y))/(2t)=0.326
+H_r(G) r=25,G(40,.3)   m= 4000 Y=60%azar  a=0.25 spr(Y)= 1219 t=   91.2 exito=197/200 max|dS-a d|/t=0.773 max(spr(S)-a*spr(Y))/(2t)=0.248
+H_r(G) r=25,G(40,.3)   m= 4000 Y=60%azar  a=0.75 spr(Y)= 1219 t=   91.2 exito=197/200 max|dS-a d|/t=0.669 max(spr(S)-a*spr(Y))/(2t)=0.289
+OK

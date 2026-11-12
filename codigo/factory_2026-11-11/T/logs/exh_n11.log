@@ -1,0 +1,58 @@
+hilos = 8
+n=2 spread2=0 t_gen=0.2s
+   lista completa n=2: 2 = A000088 OK; spread 2 por filtro directo = 0 OK t=0.1s
+n=3 spread2=0 t_gen=0.0s
+   lista completa n=3: 4 = A000088 OK; spread 2 por filtro directo = 0 OK t=0.0s
+n=4 spread2=4 t_gen=0.0s
+   lista completa n=4: 11 = A000088 OK; spread 2 por filtro directo = 4 OK t=0.0s
+n=4 spread2=4 Fmin=3 h1min=3 (n/2=2.0) control h1>=n/2: OK t_stats=0.1s
+   CURVA n=4 F<=3 min_h1=3 (min con F==3: 3)
+n=5 spread2=13 t_gen=0.0s
+   lista completa n=5: 34 = A000088 OK; spread 2 por filtro directo = 13 OK t=0.0s
+n=5 spread2=13 Fmin=3 h1min=4 (n/2=2.5) control h1>=n/2: OK t_stats=0.0s
+   CURVA n=5 F<=3 min_h1=4 (min con F==3: 4)
+   CURVA n=5 F<=4 min_h1=4 (min con F==4: 4)
+n=6 spread2=58 t_gen=0.0s
+   lista completa n=6: 156 = A000088 OK; spread 2 por filtro directo = 58 OK t=0.0s
+n=6 spread2=58 Fmin=3 h1min=4 (n/2=3.0) control h1>=n/2: OK t_stats=0.0s
+   CURVA n=6 F<=3 min_h1=4 (min con F==3: 4)
+   CURVA n=6 F<=4 min_h1=4 (min con F==4: 4)
+   CURVA n=6 F<=5 min_h1=4 (min con F==5: 5)
+n=7 spread2=260 t_gen=0.0s
+   lista completa n=7: 1044 = A000088 OK; spread 2 por filtro directo = 260 OK t=0.0s
+n=7 spread2=260 Fmin=4 h1min=5 (n/2=3.5) control h1>=n/2: OK t_stats=0.0s
+   CURVA n=7 F<=4 min_h1=5 (min con F==4: 5)
+   CURVA n=7 F<=5 min_h1=5 (min con F==5: 5)
+   CURVA n=7 F<=6 min_h1=5 (min con F==6: 6)
+n=8 spread2=1868 t_gen=0.0s
+   lista completa n=8: 12346 = A000088 OK; spread 2 por filtro directo = 1868 OK t=0.0s
+n=8 spread2=1868 Fmin=4 h1min=6 (n/2=4.0) control h1>=n/2: OK t_stats=0.0s
+   CURVA n=8 F<=4 min_h1=6 (min con F==4: 6)
+   CURVA n=8 F<=5 min_h1=6 (min con F==5: 6)
+   CURVA n=8 F<=6 min_h1=6 (min con F==6: 6)
+   CURVA n=8 F<=7 min_h1=6 (min con F==7: 7)
+n=9 spread2=20978 t_gen=0.0s
+   lista completa n=9: 274668 = A000088 OK; spread 2 por filtro directo = 20978 OK t=0.1s
+n=9 spread2=20978 Fmin=4 h1min=6 (n/2=4.5) control h1>=n/2: OK t_stats=0.0s
+   CURVA n=9 F<=4 min_h1=6 (min con F==4: 6)
+   CURVA n=9 F<=5 min_h1=6 (min con F==5: 6)
+   CURVA n=9 F<=6 min_h1=6 (min con F==6: 6)
+   CURVA n=9 F<=7 min_h1=6 (min con F==7: 7)
+   CURVA n=9 F<=8 min_h1=6 (min con F==8: 8)
+n=10 spread2=440376 t_gen=0.4s
+   lista completa n=10: 12005168 = A000088 OK; spread 2 por filtro directo = 440376 OK t=4.9s
+n=10 spread2=440376 Fmin=4 h1min=6 (n/2=5.0) control h1>=n/2: OK t_stats=0.3s
+   CURVA n=10 F<=4 min_h1=7 (min con F==4: 7)
+   CURVA n=10 F<=5 min_h1=7 (min con F==5: 7)
+   CURVA n=10 F<=6 min_h1=6 (min con F==6: 6)
+   CURVA n=10 F<=7 min_h1=6 (min con F==7: 7)
+   CURVA n=10 F<=8 min_h1=6 (min con F==8: 8)
+   CURVA n=10 F<=9 min_h1=6 (min con F==9: 9)
+n=11 spread2=16903598 t_gen=14.7s
+n=11 spread2=16903598 Fmin=5 h1min=7 (n/2=5.5) control h1>=n/2: OK t_stats=26.8s
+   CURVA n=11 F<=5 min_h1=7 (min con F==5: 7)
+   CURVA n=11 F<=6 min_h1=7 (min con F==6: 7)
+   CURVA n=11 F<=7 min_h1=7 (min con F==7: 7)
+   CURVA n=11 F<=8 min_h1=7 (min con F==8: 8)
+   CURVA n=11 F<=9 min_h1=7 (min con F==9: 9)
+   CURVA n=11 F<=10 min_h1=7 (min con F==10: 10)

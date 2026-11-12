@@ -1,0 +1,318 @@
+INICIO pid=5748 hilos=1 pasos_por_arista=300 semillas=6 n=[16, 20, 24] clases=F capF=20000 T0=0.4 T1=0.03 estratos=ABCQZ trabajos=72
+FPROG n=16 estr=- seed=1 pasos=19 F=7
+FPROG n=16 estr=- seed=1 pasos=28 F=6
+FPROG n=16 estr=- seed=1 pasos=175 F=5
+FPROG n=16 estr=- seed=1 pasos=13013 F=4
+FONLY n=16 estr=- seed=1 pasos=20000 Fmin=4 spread=7 g=e330.ade0.a330.1460.bf65.d8df.10ba.bd62.f097.8015.189a.14b2.adf8.5197.a121.53b7
+FPROG n=16 estr=A seed=1 pasos=2 F=9
+FPROG n=16 estr=A seed=1 pasos=25 F=8
+FPROG n=16 estr=A seed=1 pasos=168 F=7
+FPROG n=16 estr=A seed=1 pasos=447 F=6
+FONLY n=16 estr=A seed=1 pasos=20000 Fmin=6 spread=3 g=ba0a.d3b9.70d8.b3a7.31e6.be9a.dc14.423e.aa1a.b5ab.7a60.a561.867f.4f3d.a4c6.5b6b
+FPROG n=16 estr=B seed=1 pasos=2 F=7
+FPROG n=16 estr=B seed=1 pasos=29 F=6
+FPROG n=16 estr=B seed=1 pasos=734 F=5
+FPROG n=16 estr=B seed=1 pasos=7322 F=4
+FONLY n=16 estr=B seed=1 pasos=20000 Fmin=4 spread=7 g=89e6.9101.99f1.dfe0.8984.74cd.362d.be3d.901f.4c8.c2e8.109d.e9ee.d0e0.3428.359f
+FPROG n=16 estr=C seed=1 pasos=15 F=7
+FPROG n=16 estr=C seed=1 pasos=22 F=6
+FPROG n=16 estr=C seed=1 pasos=475 F=5
+FONLY n=16 estr=C seed=1 pasos=20000 Fmin=5 spread=9 g=d028.8c1c.b7da.bbf7.cdee.8399.ae9c.497c.b0bc.d06c.56.30da.b0d.c94c.a291.637f
+FPROG n=16 estr=- seed=2 pasos=2 F=7
+FPROG n=16 estr=- seed=2 pasos=18 F=6
+FPROG n=16 estr=- seed=2 pasos=276 F=5
+FPROG n=16 estr=- seed=2 pasos=4323 F=4
+FONLY n=16 estr=- seed=2 pasos=20000 Fmin=4 spread=7 g=3736.187d.373b.3f76.cccf.80f.669a.2650.100d.eccd.cadd.163a.90f.42cd.a650.4610
+FPROG n=16 estr=A seed=2 pasos=21 F=7
+FPROG n=16 estr=A seed=2 pasos=364 F=6
+FONLY n=16 estr=A seed=2 pasos=20000 Fmin=6 spread=3 g=38e.28bd.703.8d63.c782.920a.6188.5653.525d.45b5.3a9c.640a.45a0.8c42.9bd0.6038
+FPROG n=16 estr=B seed=2 pasos=15 F=7
+FPROG n=16 estr=B seed=2 pasos=25 F=6
+FPROG n=16 estr=B seed=2 pasos=242 F=5
+FONLY n=16 estr=B seed=2 pasos=20000 Fmin=5 spread=7 g=4c96.2421.90b9.c2d4.ce2d.f6d6.4428.b12d.8680.5d38.e373.8211.c2a4.44a2.b679.5dbc
+FPROG n=16 estr=C seed=2 pasos=6 F=6
+FPROG n=16 estr=C seed=2 pasos=252 F=5
+FONLY n=16 estr=C seed=2 pasos=20000 Fmin=5 spread=10 g=6772.2b69.478.b2f6.322d.ab5f.822f.608.ac23.ecfb.1385.2322.8418.8b3b.201.3368
+FPROG n=16 estr=- seed=3 pasos=8 F=7
+FPROG n=16 estr=- seed=3 pasos=32 F=6
+FPROG n=16 estr=- seed=3 pasos=370 F=5
+FONLY n=16 estr=- seed=3 pasos=20000 Fmin=5 spread=8 g=fdd4.7470.caf9.1404.df27.40d6.4527.8025.d051.9c14.d25b.4215.871b.4003.ad77.5795
+FPROG n=16 estr=A seed=3 pasos=16 F=8
+FPROG n=16 estr=A seed=3 pasos=163 F=6
+FONLY n=16 estr=A seed=3 pasos=20000 Fmin=6 spread=3 g=59e8.4ba4.944a.3a65.bbe0.881b.c71d.a813.1853.b45a.f244.c1bb.71d.c698.2c43.2ef4
+FPROG n=16 estr=B seed=3 pasos=10 F=7
+FPROG n=16 estr=B seed=3 pasos=21 F=6
+FPROG n=16 estr=B seed=3 pasos=213 F=5
+FONLY n=16 estr=B seed=3 pasos=20000 Fmin=5 spread=7 g=f4c.dc20.9df1.34f1.882c.99de.6ad.af6c.dca5.c1.29cf.55b7.92e.488.902.1b6
+FPROG n=16 estr=C seed=3 pasos=2 F=7
+FPROG n=16 estr=C seed=3 pasos=28 F=6
+FPROG n=16 estr=C seed=3 pasos=262 F=5
+FONLY n=16 estr=C seed=3 pasos=20000 Fmin=5 spread=9 g=b5d8.6534.20ba.f535.7aef.771e.2011.3315.46ab.61b0.492b.6410.80b9.8aff.f3a.3009
+FPROG n=16 estr=- seed=4 pasos=4 F=7
+FPROG n=16 estr=- seed=4 pasos=49 F=6
+FPROG n=16 estr=- seed=4 pasos=282 F=5
+FONLY n=16 estr=- seed=4 pasos=20000 Fmin=5 spread=9 g=ba5a.d579.260.51e3.7ae3.fe9e.721f.d038.420a.6175.5022.2031.64fb.5a71.b7fa.40a3
+FPROG n=16 estr=A seed=4 pasos=20 F=7
+FPROG n=16 estr=A seed=4 pasos=119 F=6
+FONLY n=16 estr=A seed=4 pasos=20000 Fmin=6 spread=3 g=6650.9bf0.8698.cb4.c2cf.c5ca.5e33.a03e.b222.c957.f06d.624a.a542.1d81.e71.17b6
+FPROG n=16 estr=B seed=4 pasos=35 F=7
+FPROG n=16 estr=B seed=4 pasos=55 F=6
+FPROG n=16 estr=B seed=4 pasos=641 F=5
+FONLY n=16 estr=B seed=4 pasos=20000 Fmin=5 spread=7 g=eace.c865.ea63.6761.c040.c28e.9e1f.e821.1a08.556d.8a48.5c7.340.408d.a2bf.44f7
+FPROG n=16 estr=C seed=4 pasos=1 F=7
+FPROG n=16 estr=C seed=4 pasos=22 F=6
+FPROG n=16 estr=C seed=4 pasos=236 F=5
+FONLY n=16 estr=C seed=4 pasos=20000 Fmin=5 spread=9 g=5626.fbbd.2b3.4182.1a66.fed7.5430.ff2e.de8a.91b7.69e1.75b2.bf3.ca2.8deb.43a2
+FPROG n=16 estr=- seed=5 pasos=11 F=7
+FPROG n=16 estr=- seed=5 pasos=47 F=6
+FPROG n=16 estr=- seed=5 pasos=431 F=5
+FPROG n=16 estr=- seed=5 pasos=3936 F=4
+FONLY n=16 estr=- seed=5 pasos=20000 Fmin=4 spread=7 g=73f6.43e5.ae3b.274.a6d.ac1f.ae1b.f003.e003.e85f.864.674.a081.d3e5.a383.73e4
+FPROG n=16 estr=A seed=5 pasos=4 F=8
+FPROG n=16 estr=A seed=5 pasos=67 F=7
+FPROG n=16 estr=A seed=5 pasos=221 F=6
+FONLY n=16 estr=A seed=5 pasos=20000 Fmin=6 spread=3 g=e494.ad70.47b9.3514.5a0f.dc46.b7a2.4645.944e.48d4.81ef.6232.4178.484b.3ab5.563
+FPROG n=16 estr=B seed=5 pasos=35 F=6
+FPROG n=16 estr=B seed=5 pasos=783 F=5
+FPROG n=16 estr=B seed=5 pasos=9238 F=4
+FONLY n=16 estr=B seed=5 pasos=20000 Fmin=4 spread=7 g=50d4.2a08.76a9.cb76.7e69.c95c.36b9.4045.aa28.ed5e.5254.233a.4455.cb56.36bd.2328
+FPROG n=16 estr=C seed=5 pasos=11 F=7
+FPROG n=16 estr=C seed=5 pasos=60 F=6
+FPROG n=16 estr=C seed=5 pasos=356 F=5
+FONLY n=16 estr=C seed=5 pasos=20000 Fmin=5 spread=9 g=a9e2.9705.bfd2.8100.fac4.2201.a095.b855.20f.a936.2806.6695.4096.4ef5.b810.42df
+FPROG n=16 estr=- seed=6 pasos=8 F=7
+FPROG n=16 estr=- seed=6 pasos=12 F=6
+FPROG n=16 estr=- seed=6 pasos=178 F=5
+FPROG n=16 estr=- seed=6 pasos=1436 F=4
+FONLY n=16 estr=- seed=6 pasos=20000 Fmin=4 spread=7 g=5a08.9328.f778.9d57.7b8c.8146.172c.7210.887e.d8d7.804c.7319.aadf.9894.8a95.772e
+FPROG n=16 estr=A seed=6 pasos=9 F=8
+FPROG n=16 estr=A seed=6 pasos=102 F=7
+FPROG n=16 estr=A seed=6 pasos=204 F=6
+FONLY n=16 estr=A seed=6 pasos=20000 Fmin=6 spread=3 g=20be.10d9.e619.4e67.3747.cbc9.3aba.5963.16b0.957c.2b1c.14e8.8bd2.c455.a0ac.7224
+FPROG n=16 estr=B seed=6 pasos=298 F=5
+FONLY n=16 estr=B seed=6 pasos=20000 Fmin=5 spread=7 g=cb6e.821.3f71.bbe1.224.8a9f.e98d.7968.aecd.993d.2904.7ef.28c.85cc.80c1.6369
+FPROG n=16 estr=C seed=6 pasos=4 F=8
+FPROG n=16 estr=C seed=6 pasos=12 F=6
+FPROG n=16 estr=C seed=6 pasos=194 F=5
+FONLY n=16 estr=C seed=6 pasos=20000 Fmin=5 spread=9 g=26fe.8241.a9f9.edf5.666d.889d.d41f.772d.948c.a893.21d9.222c.1c0.ce9d.20d8.236e
+FPROG n=20 estr=- seed=1 pasos=77 F=7
+FPROG n=20 estr=- seed=1 pasos=130 F=6
+FONLY n=20 estr=- seed=1 pasos=20000 Fmin=6 spread=9 g=a0e46.8c325.e77cb.44724.d0b60.76f1a.ef795.49f44.64afe.ec1ff.fe0ed.f01b1.260c4.c1464.c176e.206c2.60c30.d9f65.b6ffc.66e57
+FPROG n=20 estr=A seed=1 pasos=46 F=9
+FPROG n=20 estr=A seed=1 pasos=84 F=8
+FONLY n=20 estr=A seed=1 pasos=20000 Fmin=8 spread=3 g=1b836.c4c8d.3317b.d7d06.78505.d3e45.ceca4.6f142.5c9c.f3420.4e37a.8916b.8cbad.2c6ed.835ca.e3cd1.c023d.ca294.386fa.3da6a
+FPROG n=20 estr=B seed=1 pasos=8 F=9
+FPROG n=20 estr=B seed=1 pasos=22 F=8
+FPROG n=20 estr=B seed=1 pasos=178 F=7
+FPROG n=20 estr=B seed=1 pasos=383 F=6
+FONLY n=20 estr=B seed=1 pasos=20000 Fmin=6 spread=7 g=c4420.de88c.6526a.81826.b5ae0.e38dd.4f134.acc32.36840.81814.e0881.8b7ba.f2a7c.25962.621d7.208c2.21112.5f5b4.a5467.41ebb
+FPROG n=20 estr=C seed=1 pasos=2 F=9
+FPROG n=20 estr=C seed=1 pasos=27 F=8
+FPROG n=20 estr=C seed=1 pasos=87 F=7
+FPROG n=20 estr=C seed=1 pasos=265 F=6
+FONLY n=20 estr=C seed=1 pasos=20000 Fmin=6 spread=13 g=43b2.d2f11.dbeb0.4a000.de7c7.50a85.4a610.79335.42c93.ff8f7.d2956.ae726.46284.f1f5e.d1a11.90adc.2e6b6.92a80.77fe.2ee16
+FPROG n=20 estr=- seed=2 pasos=15 F=8
+FPROG n=20 estr=- seed=2 pasos=165 F=7
+FPROG n=20 estr=- seed=2 pasos=430 F=6
+FONLY n=20 estr=- seed=2 pasos=20000 Fmin=6 spread=12 g=cefb8.45310.e1020.dff31.c5beb.6da1d.57110.c6a11.c2c5b.e98bb.47109.333b9.fee7e.65dc9.b4fb.45229.1848.43a24.2b7ff.139d
+FPROG n=20 estr=A seed=2 pasos=14 F=9
+FPROG n=20 estr=A seed=2 pasos=216 F=8
+FONLY n=20 estr=A seed=2 pasos=20000 Fmin=8 spread=3 g=8cb84.66e24.55f13.2f170.f20cc.e290a.2ee98.3b751.f0ad.f28c7.1d8c6.41667.5cd8c.c43fa.6354f.615c9.a1694.9c2fa.8fa36.72231
+FPROG n=20 estr=B seed=2 pasos=14 F=8
+FPROG n=20 estr=B seed=2 pasos=72 F=7
+FPROG n=20 estr=B seed=2 pasos=598 F=6
+FONLY n=20 estr=B seed=2 pasos=20000 Fmin=6 spread=7 g=5cfb6.28219.7491.28682.ecae7.c8711.7e190.eda5d.24861.628bb.5402d.f1391.7c884.8c244.7b5d5.570fb.adc41.d5bda.adef1.728b0
+FPROG n=20 estr=C seed=2 pasos=4 F=9
+FPROG n=20 estr=C seed=2 pasos=5 F=8
+FPROG n=20 estr=C seed=2 pasos=51 F=7
+FPROG n=20 estr=C seed=2 pasos=250 F=6
+FONLY n=20 estr=C seed=2 pasos=20000 Fmin=6 spread=10 g=cc46.a8181.124d1.5b80.69e4.ac810.66d15.5941e.f4c5a.24c08.aa3c5.ad379.40888.a4454.fab79.a4ca3.a4184.def62.251c0.3ed22
+FPROG n=20 estr=- seed=3 pasos=5 F=9
+FPROG n=20 estr=- seed=3 pasos=11 F=8
+FPROG n=20 estr=- seed=3 pasos=67 F=7
+FPROG n=20 estr=- seed=3 pasos=177 F=6
+FONLY n=20 estr=- seed=3 pasos=20000 Fmin=6 spread=14 g=ffbfe.f3dd5.fd04b.3d9d5.9c2eb.c8811.f801f.3ea1b.200b.f1491.40a02.ea4ab.8820f.20983.1009d.d18fd.ec2df.12acf.18e67.19a77
+FPROG n=20 estr=A seed=3 pasos=40 F=9
+FPROG n=20 estr=A seed=3 pasos=216 F=8
+FONLY n=20 estr=A seed=3 pasos=20000 Fmin=8 spread=3 g=85d86.c2939.55461.4ef42.57f02.5b686.24d8c.d2f61.418db.e18b8.560fd.983db.7a335.ad4ba.3245d.73828.adcb4.9f240.97be.32a83
+FPROG n=20 estr=B seed=3 pasos=1 F=9
+FPROG n=20 estr=B seed=3 pasos=19 F=8
+FPROG n=20 estr=B seed=3 pasos=89 F=7
+FPROG n=20 estr=B seed=3 pasos=172 F=6
+FONLY n=20 estr=B seed=3 pasos=20000 Fmin=6 spread=7 g=20d4.3ebc.b020b.28006.ad643.f4542.71a31.b3603.13020.e20d6.808b2.81442.b49d2.f4383.43030.b0018.eb1e4.1b2fc.16260.1beb4
+FPROG n=20 estr=C seed=3 pasos=1 F=9
+FPROG n=20 estr=C seed=3 pasos=31 F=8
+FPROG n=20 estr=C seed=3 pasos=101 F=7
+FPROG n=20 estr=C seed=3 pasos=184 F=6
+FONLY n=20 estr=C seed=3 pasos=20000 Fmin=6 spread=14 g=bf880.a8194.9b24a.79244.995c2.a0080.b4a1c.eef33.e4692.fe5cc.b8390.bb0c1.2281d.61a85.303c1.f0e9f.ace5d.dffeb.aa388.78ff7
+FPROG n=20 estr=- seed=4 pasos=22 F=8
+FPROG n=20 estr=- seed=4 pasos=161 F=7
+FPROG n=20 estr=- seed=4 pasos=310 F=6
+FONLY n=20 estr=- seed=4 pasos=20000 Fmin=6 spread=12 g=e5d76.37fc1.af1d1.49540.25125.47f51.c012f.4006.cf87f.ea022.9482b.3b523.e693f.25b26.fb5b7.24b0c.a4c02.1fa17.5369.15745
+FPROG n=20 estr=A seed=4 pasos=4 F=10
+FPROG n=20 estr=A seed=4 pasos=35 F=9
+FPROG n=20 estr=A seed=4 pasos=180 F=8
+FONLY n=20 estr=A seed=4 pasos=20000 Fmin=8 spread=3 g=49c1a.b1f25.8a43a.956b5.1a36d.7585e.bb5b0.63748.354d2.4c89a.621cf.d8223.c41eb.2c4d4.33328.82a55.e497a.165e2.11ea1.1984e
+FPROG n=20 estr=B seed=4 pasos=8 F=8
+FPROG n=20 estr=B seed=4 pasos=51 F=7
+FPROG n=20 estr=B seed=4 pasos=907 F=6
+FONLY n=20 estr=B seed=4 pasos=20000 Fmin=6 spread=7 g=bbfb6.4bf11.5a859.7aa04.a5ee7.c24d1.3fab4.31271.16e03.bdddb.bfb33.7e75f.206d3.3cd6f.32f50.52e4f.aefcd.d7ed9.a882e.70631
+FPROG n=20 estr=C seed=4 pasos=100 F=7
+FPROG n=20 estr=C seed=4 pasos=180 F=6
+FONLY n=20 estr=C seed=4 pasos=20000 Fmin=6 spread=10 g=1d50.c55d0.1e98.b46b4.e1faf.d57d8.faa3.a9b7e.afeb3.f79fc.1913f.993d5.6eff7.19340.b136a.23dc0.6e28.8d398.81232.64bba
+FPROG n=20 estr=- seed=5 pasos=7 F=8
+FPROG n=20 estr=- seed=5 pasos=113 F=7
+FPROG n=20 estr=- seed=5 pasos=161 F=6
+FONLY n=20 estr=- seed=5 pasos=20000 Fmin=6 spread=11 g=52400.526d4.e6d7a.304.c0466.57594.6cb16.a7622.2546c.264ca.f33b7.46044.405a0.64ea7.7abe4.e4040.24423.de7c4.afc77.68494
+FPROG n=20 estr=A seed=5 pasos=3 F=10
+FPROG n=20 estr=A seed=5 pasos=4 F=9
+FPROG n=20 estr=A seed=5 pasos=265 F=8
+FONLY n=20 estr=A seed=5 pasos=20000 Fmin=8 spread=3 g=3b0e4.26d3c.2aaf3.82e32.a93ae.94c5f.f23a5.bc555.75ad2.6d55c.c8aaa.8152e.16b11.c104f.d13a2.c0695.a51e1.503d7.2e740.1ecf8
+FPROG n=20 estr=B seed=5 pasos=26 F=8
+FPROG n=20 estr=B seed=5 pasos=265 F=7
+FPROG n=20 estr=B seed=5 pasos=494 F=6
+FONLY n=20 estr=B seed=5 pasos=20000 Fmin=6 spread=7 g=40c3c.d4188.85019.5d9d7.f508d.92b41.a9c28.17b1a.ff8aa.e14a0.da41.c85e9.ea7dc.c11a0.f859e.45d48.41ba.c5350.afb1b.67b76
+FPROG n=20 estr=C seed=5 pasos=19 F=9
+FPROG n=20 estr=C seed=5 pasos=25 F=8
+FPROG n=20 estr=C seed=5 pasos=70 F=7
+FPROG n=20 estr=C seed=5 pasos=161 F=6
+FONLY n=20 estr=C seed=5 pasos=20000 Fmin=6 spread=12 g=39652.bc069.3c4b0.34072.fda6d.bcbde.787bb.1164.cd2e0.b6971.b9045.4230.70591.24200.5ab3e.74577.ed67f.5b67f.bd150.50732
+FPROG n=20 estr=- seed=6 pasos=6 F=8
+FPROG n=20 estr=- seed=6 pasos=76 F=7
+FPROG n=20 estr=- seed=6 pasos=173 F=6
+FONLY n=20 estr=- seed=6 pasos=20000 Fmin=6 spread=10 g=d72a6.7f0fd.8d7f3.8f1c2.95366.18097.8e01e.dd22f.3921c.18195.31804.91400.5cd9f.a404b.7b0df.253ee.85fb3.8e502.5083.328dd
+FPROG n=20 estr=A seed=6 pasos=26 F=9
+FPROG n=20 estr=A seed=6 pasos=349 F=8
+FONLY n=20 estr=A seed=6 pasos=20000 Fmin=8 spread=3 g=c2ade.65899.fc1a1.bb483.c9143.5ab44.b45b1.48c4f.ac074.d6421.25ac8.174a3.a2c1a.c9a29.58f46.61bc.c4a6c.8154e.162b7.3335d
+FPROG n=20 estr=B seed=6 pasos=24 F=8
+FPROG n=20 estr=B seed=6 pasos=113 F=7
+FPROG n=20 estr=B seed=6 pasos=324 F=6
+FONLY n=20 estr=B seed=6 pasos=20000 Fmin=6 spread=7 g=5e6.94161.148c1.19700.35aa0.347d3.7c727.1de35.c766b.d79f8.c71e9.a2294.3c798.58f00.917f6.830c8.c72fe.81870.12740.3cf02
+FPROG n=20 estr=C seed=6 pasos=49 F=8
+FPROG n=20 estr=C seed=6 pasos=113 F=7
+FPROG n=20 estr=C seed=6 pasos=302 F=6
+FONLY n=20 estr=C seed=6 pasos=20000 Fmin=6 spread=11 g=dfb7a.fe9e5.ea122.2cc41.18981.a4e87.8088b.edb72.c8a97.65a1.aca28.7d5fb.a2881.d207.6aeab.e6d9f.813.dcae.c987.95e7
+FPROG n=24 estr=- seed=1 pasos=1 F=11
+FPROG n=24 estr=- seed=1 pasos=24 F=10
+FPROG n=24 estr=- seed=1 pasos=63 F=9
+FPROG n=24 estr=- seed=1 pasos=148 F=8
+FPROG n=24 estr=- seed=1 pasos=282 F=7
+FPROG n=24 estr=- seed=1 pasos=1002 F=6
+FONLY n=24 estr=- seed=1 pasos=20000 Fmin=6 spread=14 g=27ed08.7bf320.340008.afeb65.22c120.3bcd9a.82e708.82b120.8eeafb.3094a.bac861.a1a729.206082.f99cb.ac157b.ba2dfb.aa2a2b.a9a7fb.38610d.f7e52a.ac8426.dfdc3f.a80002.7bcdc8
+FPROG n=24 estr=A seed=1 pasos=2 F=12
+FPROG n=24 estr=A seed=1 pasos=63 F=11
+FPROG n=24 estr=A seed=1 pasos=195 F=10
+FPROG n=24 estr=A seed=1 pasos=1995 F=9
+FONLY n=24 estr=A seed=1 pasos=20000 Fmin=9 spread=3 g=d38faa.169b75.191eca.62a9c5.6a5ba2.43edd3.69de2e.a1583d.2c7e3b.57a157.de7165.9311ff.c5add6.f05728.ab25f0.87126b.a8dae5.9cce3b.fa9702.374554.4e2e07.4d61d8.343679.7fc81
+FPROG n=24 estr=B seed=1 pasos=24 F=11
+FPROG n=24 estr=B seed=1 pasos=32 F=10
+FPROG n=24 estr=B seed=1 pasos=375 F=9
+FPROG n=24 estr=B seed=1 pasos=569 F=8
+FPROG n=24 estr=B seed=1 pasos=2429 F=7
+FONLY n=24 estr=B seed=1 pasos=20000 Fmin=7 spread=7 g=624620.621668.52418.5a6d56.7c4e6c.f1d293.b3691a.524e20.d00248.7391b3.e1d09f.b240d8.c622.43004c.139cf9.815620.eae664.d16acb.e80014.950018.aa4bf8.950e73.727bb.3f8d60
+FPROG n=24 estr=C seed=1 pasos=52 F=9
+FPROG n=24 estr=C seed=1 pasos=91 F=8
+FPROG n=24 estr=C seed=1 pasos=529 F=7
+FPROG n=24 estr=C seed=1 pasos=1619 F=6
+FONLY n=24 estr=C seed=1 pasos=20000 Fmin=6 spread=14 g=9f106e.1803d.ed5a7b.c9aaf7.d77b6e.d7535f.376bbd.8a8048.854870.7edc7c.11a00.1c975c.44e35.5c0058.181374.8c0a8a.9e057f.502f1.fbbb75.95ea8d.4d6a71.c40244.34223c.2d81bd
+FPROG n=24 estr=- seed=2 pasos=2 F=10
+FPROG n=24 estr=- seed=2 pasos=36 F=9
+FPROG n=24 estr=- seed=2 pasos=140 F=8
+FPROG n=24 estr=- seed=2 pasos=400 F=7
+FPROG n=24 estr=- seed=2 pasos=1348 F=6
+FONLY n=24 estr=- seed=2 pasos=20000 Fmin=6 spread=15 g=211c24.e3b7d4.7bf793.82140.426906.61d901.4c4d0a.188c06.fcfe7e.240906.9be9c7.a577f1.2d6927.f95d1e.f33d74.7205a6.6c7c27.78c416.211b40.4335cc.2e584.c7fb27.abe176.606d02
+FPROG n=24 estr=A seed=2 pasos=2 F=12
+FPROG n=24 estr=A seed=2 pasos=5 F=11
+FPROG n=24 estr=A seed=2 pasos=36 F=10
+FPROG n=24 estr=A seed=2 pasos=2891 F=9
+FONLY n=24 estr=A seed=2 pasos=20000 Fmin=9 spread=3 g=f02246.d74389.11e0f9.1a5d66.89bb84.95f10c.79b8d.dcc456.a6e07a.23b053.636888.1b9458.aa2a78.619735.9e05ae.382bf4.642e76.5f4a.3141e2.60d898.64c8af.1db701.992483.4051b3
+FPROG n=24 estr=B seed=2 pasos=14 F=10
+FPROG n=24 estr=B seed=2 pasos=74 F=9
+FPROG n=24 estr=B seed=2 pasos=553 F=8
+FPROG n=24 estr=B seed=2 pasos=6569 F=7
+FONLY n=24 estr=B seed=2 pasos=20000 Fmin=7 spread=7 g=777666.5c9ecd.a94883.c408b2.172268.fd4799.945593.dec36e.c182e0.db59b3.485063.54820e.844643.b54011.5cb6e5.a14982.c2a335.750291.9a78fb.446a6.e66af3.52a025.b34fab.55b3ec
+FPROG n=24 estr=C seed=2 pasos=24 F=9
+FPROG n=24 estr=C seed=2 pasos=69 F=8
+FPROG n=24 estr=C seed=2 pasos=657 F=7
+FPROG n=24 estr=C seed=2 pasos=1471 F=6
+FONLY n=24 estr=C seed=2 pasos=20000 Fmin=6 spread=17 g=7dd656.df7ed1.13e4a9.40004.4cd343.595c04.1ff793.c9d646.41d650.1c1d3.5fe1e7.114022.2581f3.dfc446.bbaff7.4f77d5.e4ffe7.40e446.51b45b.a0e4f3.46c67.95001.87a5b3.496082
+FPROG n=24 estr=- seed=3 pasos=3 F=9
+FPROG n=24 estr=- seed=3 pasos=159 F=8
+FPROG n=24 estr=- seed=3 pasos=495 F=7
+FPROG n=24 estr=- seed=3 pasos=1918 F=6
+FONLY n=24 estr=- seed=3 pasos=20000 Fmin=6 spread=14 g=4172dc.223710.b9bb99.6af775.63beaf.a7f318.280009.289515.6cf6ae.72153f.aa739a.290014.7967bf.77d53f.84b529.2a61bc.2c3835.44a63a.ab6120.359dcc.483204.4dbffe.323319.44424
+FPROG n=24 estr=A seed=3 pasos=4 F=12
+FPROG n=24 estr=A seed=3 pasos=27 F=11
+FPROG n=24 estr=A seed=3 pasos=90 F=10
+FPROG n=24 estr=A seed=3 pasos=9274 F=9
+FONLY n=24 estr=A seed=3 pasos=20000 Fmin=9 spread=3 g=ced350.b836a8.5bf228.9b4716.701bc9.b4fc46.3a24b1.9ad952.c74099.8d581f.45a86a.f4d6b0.88ab7.b48466.30bad.6d3ca5.f4c70c.7c41cd.a3af21.b292cf.4b28fe.cfa872.338d15.2d2bab
+FPROG n=24 estr=B seed=3 pasos=17 F=10
+FPROG n=24 estr=B seed=3 pasos=99 F=9
+FPROG n=24 estr=B seed=3 pasos=236 F=8
+FPROG n=24 estr=B seed=3 pasos=3904 F=7
+FONLY n=24 estr=B seed=3 pasos=20000 Fmin=7 spread=7 g=64240a.3c9fa9.abf688.d565c7.a3e000.4c8282.326408.dee12e.28448a.48c026.6e894f.1b7402.21c806.79c8dd.45bbdc.4b76b6.daf81c.498cd4.a044ab.63afa6.128ca.4c3557.abe6a9.45009c
+FPROG n=24 estr=C seed=3 pasos=22 F=9
+FPROG n=24 estr=C seed=3 pasos=27 F=8
+FPROG n=24 estr=C seed=3 pasos=195 F=7
+FPROG n=24 estr=C seed=3 pasos=1672 F=6
+FONLY n=24 estr=C seed=3 pasos=20000 Fmin=6 spread=12 g=3df2b8.584130.9fc1d0.1a0221.ffcd87.7e7d8b.12cd84.df5f75.f258f6.4a9889.1810f0.fef3f0.9d2fa1.24d821.7ca9f7.196a55.89095.1c0bfc.3a78b5.a7debf.86ddff.c6931.804bb2.581994
+FPROG n=24 estr=- seed=4 pasos=3 F=10
+FPROG n=24 estr=- seed=4 pasos=57 F=9
+FPROG n=24 estr=- seed=4 pasos=78 F=8
+FPROG n=24 estr=- seed=4 pasos=544 F=7
+FPROG n=24 estr=- seed=4 pasos=1428 F=6
+FONLY n=24 estr=- seed=4 pasos=20000 Fmin=6 spread=13 g=2a0050.565d54.ba0f82.198b90.d18dab.336c90.5c8183.fa9d7c.b86de.90c.7f99b6.3bf6be.12cc82.1a0820.219822.ff5dd8.e2cd38.69bda7.408442.52adcd.48bcfe.c3cca5.3f84d2.218094
+FPROG n=24 estr=A seed=4 pasos=13 F=11
+FPROG n=24 estr=A seed=4 pasos=193 F=10
+FPROG n=24 estr=A seed=4 pasos=3825 F=9
+FONLY n=24 estr=A seed=4 pasos=20000 Fmin=9 spread=3 g=e17b0e.48755d.1e3d53.e93083.8857c6.b68d80.b39896.d3878.b34237.f71d11.28ca36.35c6e5.e82df.7c008f.590d13.ab1c60.6ccbc9.d49364.eb3aa4.85f49e.426b64.45af69.37620b.e8379
+FPROG n=24 estr=B seed=4 pasos=11 F=10
+FPROG n=24 estr=B seed=4 pasos=137 F=9
+FPROG n=24 estr=B seed=4 pasos=243 F=8
+FPROG n=24 estr=B seed=4 pasos=3241 F=7
+FONLY n=24 estr=B seed=4 pasos=20000 Fmin=7 spread=7 g=948948.aef770.3403d0.285911.de23ee.737652.a7f137.353614.cee85f.ad70b6.2170a2.86d109.d6ceea.e3c7f2.333f6a.123943.4266e0.e9f972.f81bd7.86031a.84d0b5.c666ee.a73130.7e3b53
+FPROG n=24 estr=C seed=4 pasos=5 F=11
+FPROG n=24 estr=C seed=4 pasos=11 F=10
+FPROG n=24 estr=C seed=4 pasos=50 F=9
+FPROG n=24 estr=C seed=4 pasos=98 F=8
+FPROG n=24 estr=C seed=4 pasos=720 F=7
+FPROG n=24 estr=C seed=4 pasos=1577 F=6
+FONLY n=24 estr=C seed=4 pasos=20000 Fmin=6 spread=14 g=8a67f6.2a3455.9a23c3.909290.8fbf8b.a22301.2c0507.df061d.9ffe75.9f55bd.123bd3.a1510.1e2f1a.fb9537.960301.162118.722390.7dffb7.92d3d0.f23bd7.6ff78c.9b2062.1b2080.2c63bd
+FPROG n=24 estr=- seed=5 pasos=17 F=9
+FPROG n=24 estr=- seed=5 pasos=39 F=8
+FPROG n=24 estr=- seed=5 pasos=164 F=7
+FPROG n=24 estr=- seed=5 pasos=2972 F=6
+FONLY n=24 estr=- seed=5 pasos=20000 Fmin=6 spread=13 g=88dbe8.9cca40.8090c0.539ae1.f8fb00.900a09.cfab8f.53a4d.dcde51.97ddfb.111300.1db3fb.bdaf9d.b098d0.d0313.cf3b5f.9edec8.518248.b9dbc2.15d953.8f3f3a.843010.28158.35b377
+FPROG n=24 estr=A seed=5 pasos=44 F=11
+FPROG n=24 estr=A seed=5 pasos=107 F=10
+FPROG n=24 estr=A seed=5 pasos=2987 F=9
+FONLY n=24 estr=A seed=5 pasos=20000 Fmin=9 spread=3 g=f24d88.39f7a4.7376d2.53fec1.ccf224.6d8d12.f5278c.5b814f.c28ce3.e71c5e.124b6f.3dc729.2e621e.ae505e.4bc1f.b549ba.f08aee.90378d.78fa70.e438b2.c78ccf.4dba67.3d03fd.1ba351
+FPROG n=24 estr=B seed=5 pasos=143 F=9
+FPROG n=24 estr=B seed=5 pasos=507 F=8
+FPROG n=24 estr=B seed=5 pasos=3762 F=7
+FONLY n=24 estr=B seed=5 pasos=20000 Fmin=7 spread=7 g=b3fa50.40ec0c.1c1c82.921252.38bb09.a0e640.96a9.f7f644.c39a10.8b35f9.f6d2e6.d7f117.bafdd.bf1ab3.900ca3.921df3.103b81.bcbf89.b22c84.f23214.4fec9d.ce24b1.380d82.2eefa9
+FPROG n=24 estr=C seed=5 pasos=5 F=10
+FPROG n=24 estr=C seed=5 pasos=20 F=9
+FPROG n=24 estr=C seed=5 pasos=93 F=8
+FPROG n=24 estr=C seed=5 pasos=505 F=7
+FPROG n=24 estr=C seed=5 pasos=1978 F=6
+FONLY n=24 estr=C seed=5 pasos=20000 Fmin=6 spread=15 g=249d00.377b18.705c40.302252.77bf4a.912700.f4f71c.204200.39fa73.69e5fa.f9ea75.34b517.644957.8cf7a.38b7c6.f86f51.e80732.c0012.1a1853.27e700.64cd7e.99dfdf.119654.218460
+FPROG n=24 estr=- seed=6 pasos=18 F=10
+FPROG n=24 estr=- seed=6 pasos=25 F=9
+FPROG n=24 estr=- seed=6 pasos=67 F=8
+FPROG n=24 estr=- seed=6 pasos=297 F=7
+FPROG n=24 estr=- seed=6 pasos=2452 F=6
+FONLY n=24 estr=- seed=6 pasos=20000 Fmin=6 spread=14 g=f3c126.1242e9.b7ed69.bb73b6.1e028.33bfdf.33ffa6.33a76a.5546ed.35ea.927be4.253464.836e68.f5efc.3bb55f.1240f5.5679fd.5df4ef.332904.26008.47c5ef.448ed.130101.140d
+FPROG n=24 estr=A seed=6 pasos=1567 F=9
+FONLY n=24 estr=A seed=6 pasos=20000 Fmin=9 spread=3 g=3e141a.e65a35.8133f2.7c2c51.881d0f.31b486.3dc60c.177124.1eb094.87a846.26f879.ca461a.ae5b7.a0d7ac.cf3cc2.5b3760.76c2e4.19df83.c947cb.a6d959.c381e9.c9246b.b5c80a.7c6a16
+FPROG n=24 estr=B seed=6 pasos=36 F=10
+FPROG n=24 estr=B seed=6 pasos=192 F=9
+FPROG n=24 estr=B seed=6 pasos=329 F=8
+FPROG n=24 estr=B seed=6 pasos=5528 F=7
+FONLY n=24 estr=B seed=6 pasos=20000 Fmin=7 spread=7 g=5e5cf2.efb39.c21898.a1466.6ce5c7.99e84b.27f8b9.84455.2a9012.60d802.2a099.f19267.f24b4f.76c472.61b2f3.2a6f72.b04860.e8b54f.602053.2281bb.813821.8ffb50.67a15.331824
+FPROG n=24 estr=C seed=6 pasos=23 F=9
+FPROG n=24 estr=C seed=6 pasos=106 F=8
+FPROG n=24 estr=C seed=6 pasos=334 F=7
+FPROG n=24 estr=C seed=6 pasos=1173 F=6
+FONLY n=24 estr=C seed=6 pasos=20000 Fmin=6 spread=13 g=82dcf0.26014.261da.d75dd4.cf77cf.844301.cf709d.137c5d.f7203c.170030.97899.af7489.104cd9.b74dd6.e13cff.950001.beefd8.152bdf.f3ab78.510c50.4fb388.56900.1c4158.5e979
+TERMINADO

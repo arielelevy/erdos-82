@@ -1,0 +1,22 @@
+INICIO pid=26152 hilos=3 pasos_por_arista=300 semillas=6 n=[24] clases=FHC trabajos=84
+FPROG n=24 estr=- seed=1 pasos=1 F=11
+FPROG n=24 estr=A seed=1 pasos=2 F=12
+FPROG n=24 estr=B seed=1 pasos=24 F=11
+FPROG n=24 estr=B seed=1 pasos=32 F=10
+FPROG n=24 estr=- seed=1 pasos=24 F=10
+FPROG n=24 estr=- seed=1 pasos=63 F=9
+FPROG n=24 estr=- seed=1 pasos=148 F=8
+FPROG n=24 estr=A seed=1 pasos=63 F=11
+FPROG n=24 estr=- seed=1 pasos=282 F=7
+FPROG n=24 estr=B seed=1 pasos=375 F=9
+FPROG n=24 estr=- seed=1 pasos=1002 F=6
+FPROG n=24 estr=A seed=1 pasos=212 F=10
+FPROG n=24 estr=B seed=1 pasos=569 F=8
+FPROG n=24 estr=B seed=1 pasos=3040 F=7
+FPROG n=24 estr=A seed=1 pasos=6976 F=9
+FONLY n=24 estr=- seed=1 pasos=82800 Fmin=6 spread=14 g=27ed08.7bf320.340008.afeb65.22c120.3bcd9a.82e708.82b120.8eeafb.3094a.bac861.a1a729.206082.f99cb.ac157b.ba2dfb.aa2a2b.a9a7fb.38610d.f7e52a.ac8426.dfdc3f.a80002.7bcdc8
+FPROG n=24 estr=C seed=1 pasos=52 F=9
+FPROG n=24 estr=C seed=1 pasos=91 F=8
+FPROG n=24 estr=C seed=1 pasos=529 F=7
+FPROG n=24 estr=C seed=1 pasos=1876 F=6
+FONLY n=24 estr=B seed=1 pasos=82800 Fmin=7 spread=7 g=4106b0.62278c.1209a.5a6596.7c16cd.f1dac1.924030.62173f.90068a.7389b3.ed419b.a24220.1380b0.61000e.b78c68.a05220.ea7625.d15aca.584410.a50418.c65378.89eeb2.1726bb.3bcd60

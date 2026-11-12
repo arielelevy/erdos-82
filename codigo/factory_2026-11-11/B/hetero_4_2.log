@@ -1,0 +1,10 @@
+r=4 n=2 |H|=32 cota 2N+4n-4=20  asignaciones posibles=65536  muestras=4
+  mods=[0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0] spread=15 D=7 max|S|=18  retencion=0.5625
+  mods=[0, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0] spread=15 D=7 max|S|=18  retencion=0.5625
+  mods=[1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1] spread=15 D=7 max|S|=18  retencion=0.5625
+  mods=[1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0] spread=15 D=7 max|S|=18  retencion=0.5625
+RESUMEN r=4 n=2: asignaciones=4  max|S| admisible global=18  cota=20  violaciones=0
+
+real	1m5.237s
+user	0m0.000s
+sys	0m0.015s

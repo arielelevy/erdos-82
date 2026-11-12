@@ -1,0 +1,267 @@
+CAN M=11 tareas=74 hilos=2
+tarea 1/74 (0, 2, 0, 1) grafos=0 acum=0 univ_fail=0 t=0.3s
+tarea 3/74 (0, 4, 0, 1) grafos=0 acum=0 univ_fail=0 t=0.3s
+tarea 2/74 (0, 2, 1, 0) grafos=1 acum=1 univ_fail=0 t=0.3s
+tarea 5/74 (0, 6, 0, 1) grafos=0 acum=1 univ_fail=0 t=0.3s
+tarea 4/74 (0, 4, 1, 0) grafos=1 acum=2 univ_fail=0 t=0.3s
+tarea 7/74 (0, 8, 0, 1) grafos=0 acum=2 univ_fail=0 t=0.3s
+tarea 6/74 (0, 6, 1, 0) grafos=3 acum=5 univ_fail=0 t=0.3s
+tarea 9/74 (0, 10, 0, 1) grafos=0 acum=5 univ_fail=0 t=0.3s
+tarea 8/74 (0, 8, 1, 0) grafos=15 acum=20 univ_fail=0 t=0.3s
+tarea 11/74 (1, 1, 0, 2) grafos=105 acum=125 univ_fail=0 t=0.3s
+tarea 10/74 (0, 10, 1, 0) grafos=105 acum=230 univ_fail=0 t=0.3s
+tarea 12/74 (1, 3, 0, 2) grafos=180 acum=410 univ_fail=0 t=0.3s
+tarea 13/74 (1, 3, 1, 1) grafos=420 acum=830 univ_fail=0 t=0.3s
+tarea 15/74 (1, 5, 0, 2) grafos=393 acum=1223 univ_fail=0 t=0.3s
+tarea 14/74 (1, 3, 2, 0) grafos=945 acum=2168 univ_fail=0 t=0.3s
+tarea 16/74 (1, 5, 1, 1) grafos=915 acum=3083 univ_fail=0 t=0.3s
+tarea 17/74 (1, 5, 2, 0) grafos=2100 acum=5183 univ_fail=0 t=0.3s
+tarea 18/74 (1, 7, 0, 2) grafos=1072 acum=6255 univ_fail=0 t=0.3s
+tarea 19/74 (1, 7, 1, 1) grafos=2466 acum=8721 univ_fail=0 t=0.3s
+tarea 21/74 (1, 9, 0, 2) grafos=3507 acum=12228 univ_fail=0 t=0.3s
+tarea 20/74 (1, 7, 2, 0) grafos=5625 acum=17853 univ_fail=0 t=0.4s
+tarea 22/74 (1, 9, 1, 1) grafos=7969 acum=25822 univ_fail=0 t=0.4s
+tarea 23/74 (1, 9, 2, 0) grafos=18012 acum=43834 univ_fail=0 t=0.4s
+tarea 24/74 (2, 2, 0, 3) grafos=39061 acum=82895 univ_fail=0 t=0.6s
+tarea 25/74 (2, 2, 1, 2) grafos=67259 acum=150154 univ_fail=0 t=0.9s
+tarea 26/74 (2, 4, 0, 3) grafos=55656 acum=205810 univ_fail=0 t=0.9s
+tarea 27/74 (2, 4, 1, 2) grafos=97349 acum=303159 univ_fail=0 t=1.5s
+tarea 28/74 (2, 4, 2, 1) grafos=168112 acum=471271 univ_fail=0 t=2.0s
+tarea 30/74 (2, 6, 0, 3) grafos=91125 acum=562396 univ_fail=0 t=2.4s
+tarea 31/74 (2, 6, 1, 2) grafos=159481 acum=721877 univ_fail=0 t=3.3s
+tarea 29/74 (2, 4, 3, 0) grafos=286884 acum=1008761 univ_fail=0 t=3.4s
+tarea 32/74 (2, 6, 2, 1) grafos=276921 acum=1285682 univ_fail=0 t=4.8s
+tarea 34/74 (2, 8, 0, 3) grafos=171430 acum=1457112 univ_fail=0 t=5.6s
+tarea 33/74 (2, 6, 3, 0) grafos=476644 acum=1933756 univ_fail=0 t=6.1s
+tarea 35/74 (2, 8, 1, 2) grafos=298115 acum=2231871 univ_fail=0 t=7.0s
+tarea 36/74 (2, 8, 2, 1) grafos=516030 acum=2747901 univ_fail=0 t=8.5s
+tarea 37/74 (2, 8, 3, 0) grafos=888292 acum=3636193 univ_fail=0 t=11.4s
+tarea 38/74 (2, 10, 2, 1) grafos=1084405 acum=4720598 univ_fail=0 t=13.2s
+tarea 39/74 (2, 10, 3, 0) grafos=1858980 acum=6579578 univ_fail=0 t=19.7s
+tarea 40/74 (3, 1, 0, 4) grafos=1858980 acum=8438558 univ_fail=0 t=29.2s
+tarea 41/74 (3, 3, 0, 4) grafos=1776340 acum=10214898 univ_fail=0 t=34.0s
+tarea 42/74 (3, 3, 1, 3) grafos=2788470 acum=13003368 univ_fail=0 t=51.7s
+tarea 44/74 (3, 5, 0, 4) grafos=1859694 acum=14863062 univ_fail=0 t=65.5s
+tarea 43/74 (3, 3, 2, 2) grafos=4337620 acum=19200682 univ_fail=0 t=69.8s
+tarea 45/74 (3, 5, 1, 3) grafos=2949352 acum=22150034 univ_fail=0 t=89.1s
+tarea 46/74 (3, 5, 2, 2) grafos=4634680 acum=26784714 univ_fail=0 t=106.8s
+tarea 47/74 (3, 5, 3, 1) grafos=7224420 acum=34009134 univ_fail=0 t=143.1s
+tarea 49/74 (3, 7, 0, 4) grafos=2173473 acum=36182607 univ_fail=0 t=158.7s
+tarea 50/74 (3, 7, 1, 3) grafos=3451657 acum=39634264 univ_fail=0 t=182.5s
+tarea 48/74 (3, 5, 4, 0) grafos=11180820 acum=50815084 univ_fail=0 t=192.8s
+tarea 51/74 (3, 7, 2, 2) grafos=5442778 acum=56257862 univ_fail=0 t=220.8s
+tarea 52/74 (3, 7, 3, 1) grafos=8524440 acum=64782302 univ_fail=0 t=255.9s
+tarea 54/74 (3, 9, 2, 2) grafos=7083837 acum=71866139 univ_fail=0 t=304.0s
+tarea 53/74 (3, 7, 4, 0) grafos=13265420 acum=85131559 univ_fail=0 t=318.1s
+tarea 55/74 (3, 9, 3, 1) grafos=11084736 acum=96216295 univ_fail=0 t=375.7s
+tarea 56/74 (3, 9, 4, 0) grafos=17262690 acum=113478985 univ_fail=0 t=436.2s
+
+[96996] signal 15: Terminated
+in expression starting at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:254
+unknown function (ip: 0x7318e2498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x7318e249cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7318e2529ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+getindex at ./essentials.jl:919 [inlined]
+degrange at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_common.jl:13 [inlined]
+spread at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_common.jl:20 [inlined]
+procedimiento at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_common.jl:61
+correr_prueba! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:45
+evaluar! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:81
+#correr_tarea_can##2 at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:166 [inlined]
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:118
+unknown function (ip: 0x7318c5713777) at (unknown file)
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:125
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:121
+unknown function (ip: 0x7318c5713777) at (unknown file)
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:125
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:121
+unknown function (ip: 0x7318c5713777) at (unknown file)
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:125
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:121
+unknown function (ip: 0x7318c5713777) at (unknown file)
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:125
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:121
+unknown function (ip: 0x7318c5713777) at (unknown file)
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:125
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:121
+unknown function (ip: 0x7318c5713777) at (unknown file)
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:125
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:121
+unknown function (ip: 0x7318c5713777) at (unknown file)
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:125
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:121
+unknown function (ip: 0x7318c5713777) at (unknown file)
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:125
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:121
+unknown function (ip: 0x7318c5713777) at (unknown file)
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:125
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:121 [inlined]
+correr_tarea_can at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:166
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:242 [inlined]
+#main##2 at ./threadingconstructs.jl:279
+#main##0 at ./threadingconstructs.jl:246 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+unknown function (ip: 0x7318c57115c8) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+unknown function (ip: (nil)) at (unknown file)
+ifelse at ./essentials.jl:799 [inlined]
+<< at ./int.jl:542 [inlined]
+bit at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_common.jl:4 [inlined]
+procedimiento at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_common.jl:60
+correr_prueba! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:45
+evaluar! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:81
+#correr_tarea_can##2 at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:166 [inlined]
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:118
+unknown function (ip: 0x7318c5713777) at (unknown file)
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:125
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:121
+unknown function (ip: 0x7318c5713777) at (unknown file)
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:125
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:121
+unknown function (ip: 0x7318c5713777) at (unknown file)
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:125
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:121
+unknown function (ip: 0x7318c5713777) at (unknown file)
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:125
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:121
+unknown function (ip: 0x7318c5713777) at (unknown file)
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:125
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:121
+unknown function (ip: 0x7318c5713777) at (unknown file)
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:125
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:121
+unknown function (ip: 0x7318c5713777) at (unknown file)
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:125
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:121
+unknown function (ip: 0x7318c5713777) at (unknown file)
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:125
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:121
+unknown function (ip: 0x7318c5713777) at (unknown file)
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:125
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:134
+elegir! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:137
+filas! at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:121 [inlined]
+correr_tarea_can at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:166
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:242 [inlined]
+#main##2 at ./threadingconstructs.jl:279
+#main##0 at ./threadingconstructs.jl:246 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+unknown function (ip: 0x7318c57115c8) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7318e2498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+#wait#398 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_wait at ./task.jl:312
+threading_run at ./threadingconstructs.jl:192
+macro expansion at ./threadingconstructs.jl:216 [inlined]
+main at /home/azureuser/factory/codigo/factory_2026-11-11/G4/g4_exh.jl:238
+unknown function (ip: 0x7318c5708e0f) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+do_call at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:123
+eval_value at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:243
+eval_stmt_value at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:194 [inlined]
+eval_body at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:707
+jl_interpret_toplevel_thunk at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:898
+jl_toplevel_eval_flex at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1035
+jl_toplevel_eval_flex at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:975
+ijl_toplevel_eval at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1047
+ijl_toplevel_eval_in at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1092
+eval at ./boot.jl:489
+include_string at ./loading.jl:2874
+_include at ./loading.jl:2934
+include at ./Base.jl:306
+exec_options at ./client.jl:317
+_start at ./client.jl:550
+jfptr__start_63319.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+true_main at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/jlapi.c:971
+jl_repl_entrypoint at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/jlapi.c:1139
+main at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/cli/loader_exe.c:58
+unknown function (ip: 0x7318e242a1c9) at /lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x4010b8) at /workspace/srcdir/glibc-2.17/csu/../sysdeps/x86_64/start.S
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 24266437796 (Pool: 24266437773; Big: 23); GC: 80543

@@ -1,0 +1,30 @@
+INICIO pid=140820 hilos=4 clase=C pasos_por_arista=6000.0 semillas=1:4 n=[24] topes=[0] p=0.5 trabajos=4
+ARCH clase=C n=24 seed=4 tope=24 p=0.5 paso=0 h1=21 nopt=2 grados=11:7/10/7 g=f422ba.a63b89.f1d930.4d83b3.ef024d.3f518d.e81f90.13ae6b.51b46e.c6a0db.cb69c0.64f4c6.98c966.3f0f83.de1c24.951b8c.72a5bc.d566b2.8aea3b.347478.bf1a5.492877.234f5d.6d657
+ARCH clase=C n=24 seed=2 tope=24 p=0.5 paso=0 h1=17 nopt=18 grados=10:8/8/8 g=d0b990.4f18a8.29bfa0.4cc722.77741.3e0c4e.399eb0.879a47.8db81d.7864dc.87827c.6021e7.d241d7.c90b15.bf9218.4245cd.a465d6.34d4b2.4345ba.90636e.6a5261.d34a64.34ba0b.297581
+ARCH clase=C n=24 seed=1 tope=24 p=0.5 paso=0 h1=19 nopt=7 grados=11:6/8/10 g=d95678.f17a54.ded2c2.5b1ec1.5f8383.9eb341.e5842f.951e1c.e75630.806dbf.86bbc9.e6e68a.1e05af.7f4e22.6bab07.3c4c74.2261db.217d3c.c0bdf4.90f03d.28b0bf.93e942.4695f.2c0fe7
+ARCH clase=C n=24 seed=3 tope=24 p=0.5 paso=0 h1=19 nopt=1 grados=10:10/6/8 g=d198c6.d82b35.f228b3.3ca170.a780ce.88c78e.257b19.a45435.166c6a.e86462.a6eba0.4b1547.b9c8c1.4b474e.34b7e0.385439.cc3851.f02d14.4945d8.5ba2a.22d10f.12d6dc.872a07.4316b7
+ARCH clase=C n=24 seed=4 tope=24 p=0.5 paso=24 h1=19 nopt=1 grados=11:8/10/6 g=b4239a.a63b89.f1d930.4d83b3.ef024d.7f518c.e91b90.13ae6b.11b46f.c6a0db.cbe980.64f4c6.98c966.3f0f83.de1c24.941f8c.7225fc.d566b2.8aea3b.347478.bf1a5.492877.234e7c.6d657
+ARCH clase=C n=24 seed=3 tope=24 p=0.5 paso=5 h1=18 nopt=3 grados=10:8/6/10 g=d998c6.d82b35.f228b3.3ca170.a780ce.88c78e.257b19.a45435.166c6a.e86462.a6eba0.4b1547.b9c8c1.4b474e.34b7e0.385439.cc3851.f82d14.4945d8.7ba2b.22d10f.12d6dc.872a07.4316b7
+ARCH clase=C n=24 seed=4 tope=24 p=0.5 paso=40 h1=18 nopt=10 grados=11:9/8/7 g=b4239a.a63b89.f1d938.4d83b7.fb024d.7f518c.e91b90.13ae6b.11b46f.c6a0db.cbe980.46f4c6.98c966.3b0f83.de1c24.941f8c.7225fc.c56eb2.8aca2b.347478.29f1b5.592077.234e7c.6d657
+ARCH clase=C n=24 seed=3 tope=24 p=0.5 paso=100 h1=17 nopt=43 grados=10:9/10/5 g=d198d2.552b35.f228b2.3ca170.af004f.8ac78e.275a19.a47225.966c2a.e964e2.ae8b20.431547.b9c8c1.43838e.3493e0.387429.4c3a53.782d74.4945da.879638.22d10f.12d6dc.872a07.4817b5
+ARCH clase=C n=24 seed=1 tope=24 p=0.5 paso=94 h1=18 nopt=2 grados=11:9/6/9 g=d9563c.e07b74.fec043.5b0ec1.5807e3.1fa153.6485be.871e58.e75472.80f49b.86abd9.f4c48a.1f2383.5f5622.6bab07.3f4e64.e2f1a9.a1f5ac.c0bde4.90f03d.28b83d.93c946.5695f.2f0f87
+ARCH clase=C n=24 seed=1 tope=24 p=0.5 paso=97 h1=17 nopt=10 grados=11:9/6/9 g=d9563c.e07b74.fcd043.5b0ec1.5807e3.1fa153.6485be.871e58.e75472.80f49b.86abd9.f4c48a.172387.5f5622.6bab07.3f4e64.e2f1a9.a9f5a8.c0bde4.92e03d.28b83d.93c946.5695f.2f0f87
+ARCH clase=C n=24 seed=4 tope=24 p=0.5 paso=224 h1=17 nopt=22 grados=11:13/6/5 g=b5071a.865b89.73d918.6c8c27.7b2345.3ede88.6d8b90.922f62.10b8d7.ca20f3.4bd8a9.c495ee.9d8d26.b78390.f70426.8d3d6c.72f455.c566b6.af86b.549678.2971b5.91607d.b4e5c.22fa83
+ARCH clase=C n=24 seed=3 tope=24 p=0.5 paso=2385 h1=16 nopt=29 grados=10:9/8/7 g=510e4e.1a6a39.5a34e9.49b487.6711a2.459ad6.961d25.a4703c.38fe50.b2a923.8ce14d.584363.1921fc.e2178e.7e8d82.b74728.e49039.a0e256.49c4f0.145d0e.8db47.c3e390.a5683d.63a6c0
+ARCH clase=C n=24 seed=1 tope=24 p=0.5 paso=2815 h1=16 nopt=44 grados=11:10/6/8 g=e8c772.974391.d0b5d0.f99a20.cc5827.cb2c99.c43f85.5ec66.3e4247.53194b.ca98e5.2f06f8.6da65c.8f90e4.dd8193.f2748d.667aaa.9daf22.3379d2.327d39.2ec30e.5d9909.21d67d.2e47f
+ARCH clase=C n=24 seed=2 tope=24 p=0.5 paso=3721 h1=16 nopt=24 grados=10:11/4/9 g=32712c.671930.58bf09.a43cb5.b9448a.a3930b.bf5680.dcc958.d416a7.54c964.c1395c.90668e.40856f.e58c0d.2e0ad1.5b32a4.92a472.d1c063.2863ca.e4c0d4.238bd5.5c607b.2ab786.b2df8
+ARCH clase=C n=24 seed=4 tope=24 p=0.5 paso=5106 h1=16 nopt=10 grados=11:10/4/10 g=d0c66e.706e5d.b32463.4d8c53.8f05aa.ca3d95.69198f.d73a70.963a70.d0d983.7f003f.15e3ea.b643e0.74c9a6.adba03.6b6a09.accdc.6d95b4.9a7d98.77c478.2c3f87.1af446.8aa6eb.4453b5
+PROG clase=C n=24 seed=2 tope=24 p=0.5 paso=165600 T=0.309 h1=18 nopt=6 mejor=16 prop=58602 acept=31987 rechF=0 corte=24403 eval=34199 seg=164.2
+PROG clase=C n=24 seed=3 tope=24 p=0.5 paso=165600 T=0.309 h1=17 nopt=10 mejor=16 prop=58168 acept=31051 rechF=0 corte=24967 eval=33201 seg=166.0
+PROG clase=C n=24 seed=4 tope=24 p=0.5 paso=165600 T=0.309 h1=18 nopt=2 mejor=16 prop=54476 acept=29637 rechF=0 corte=22884 eval=31592 seg=169.0
+PROG clase=C n=24 seed=1 tope=24 p=0.5 paso=165600 T=0.309 h1=17 nopt=6 mejor=16 prop=54738 acept=29858 rechF=0 corte=22828 eval=31910 seg=169.2
+PROG clase=C n=24 seed=2 tope=24 p=0.5 paso=331200 T=0.238 h1=17 nopt=21 mejor=16 prop=115764 acept=58607 rechF=0 corte=52596 eval=63168 seg=332.4
+PROG clase=C n=24 seed=3 tope=24 p=0.5 paso=331200 T=0.238 h1=17 nopt=13 mejor=16 prop=115516 acept=57272 rechF=0 corte=53793 eval=61723 seg=336.8
+PROG clase=C n=24 seed=4 tope=24 p=0.5 paso=331200 T=0.238 h1=16 nopt=46 mejor=16 prop=108076 acept=53741 rechF=0 corte=50203 eval=57873 seg=342.2
+PROG clase=C n=24 seed=1 tope=24 p=0.5 paso=331200 T=0.238 h1=18 nopt=3 mejor=16 prop=108660 acept=54683 rechF=0 corte=49708 eval=58952 seg=345.5
+PROG clase=C n=24 seed=2 tope=24 p=0.5 paso=496800 T=0.184 h1=17 nopt=9 mejor=16 prop=172428 acept=80041 rechF=0 corte=85217 eval=87211 seg=506.0
+PROG clase=C n=24 seed=3 tope=24 p=0.5 paso=496800 T=0.184 h1=17 nopt=17 mejor=16 prop=171936 acept=78555 rechF=0 corte=86426 eval=85510 seg=511.0
+PROG clase=C n=24 seed=4 tope=24 p=0.5 paso=496800 T=0.184 h1=16 nopt=24 mejor=16 prop=161468 acept=73627 rechF=0 corte=81314 eval=80154 seg=522.6
+PROG clase=C n=24 seed=1 tope=24 p=0.5 paso=496800 T=0.184 h1=17 nopt=8 mejor=16 prop=161670 acept=74281 rechF=0 corte=80779 eval=80891 seg=525.5
+PROG clase=C n=24 seed=2 tope=24 p=0.5 paso=662400 T=0.142 h1=17 nopt=7 mejor=16 prop=227888 acept=96098 rechF=0 corte=122282 eval=105606 seg=682.5
+PROG clase=C n=24 seed=3 tope=24 p=0.5 paso=662400 T=0.142 h1=16 nopt=34 mejor=16 prop=227363 acept=95657 rechF=0 corte=122181 eval=105182 seg=688.6

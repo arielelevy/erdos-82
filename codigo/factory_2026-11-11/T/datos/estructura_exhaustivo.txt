@@ -1,0 +1,100 @@
+== g6:IKYVnpnfw  n=10 m=29 grados 5..7 clases [6, 0, 4]  F=6 h1=6 (nopt=31)  h1-n/2=1.0  (h1/n-1/2)*F=0.6
+   primo=false (menor clausura 2) mindist=0 comps G=[10] comps co-G=[10] omega,alpha=(5, 2)
+   A(d): |.|=6 grados internos [2, 2, 2, 2, 2, 2] comps [3, 3]  hacia B(d+2) [3, 3, 3, 3, 3, 3]
+   B(d+2): |.|=4 grados internos [2, 2, 3, 3] comps [4]  hacia A(d) [4, 4, 5, 5]
+   un S optimo: toma [3, 0, 3] de las clases; grados en S 3..4; un regular maximo toma [6, 0, 0]
+   particion en dos partes de spread <= 1: existe
+== g6:I_QGggjIo  n=10 m=16 grados 2..4 clases [4, 0, 6]  F=6 h1=6 (nopt=31)  h1-n/2=1.0  (h1/n-1/2)*F=0.6
+   primo=false (menor clausura 2) mindist=0 comps G=[10] comps co-G=[10] omega,alpha=(2, 5)
+   A(d): |.|=4 grados internos [0, 0, 1, 1] comps [2, 1, 1]  hacia B(d+2) [1, 1, 2, 2]
+   B(d+2): |.|=6 grados internos [3, 3, 3, 3, 3, 3] comps [6]  hacia A(d) [1, 1, 1, 1, 1, 1]
+   un S optimo: toma [0, 0, 6] de las clases; grados en S 3..3; un regular maximo toma [0, 0, 6]
+   particion en dos partes de spread <= 1: existe
+== g6:Io@\JGZEw  n=10 m=20 grados 3..5 clases [5, 0, 5]  F=6 h1=6 (nopt=29)  h1-n/2=1.0  (h1/n-1/2)*F=0.6
+   primo=false (menor clausura 2) mindist=0 comps G=[10] comps co-G=[10] omega,alpha=(3, 4)
+   A(d): |.|=5 grados internos [0, 0, 1, 1, 2] comps [3, 1, 1]  hacia B(d+2) [1, 2, 2, 3, 3]
+   B(d+2): |.|=5 grados internos [2, 3, 3, 3, 3] comps [5]  hacia A(d) [2, 2, 2, 2, 3]
+   un S optimo: toma [1, 0, 5] de las clases; grados en S 3..4; un regular maximo toma [3, 0, 3]
+   particion en dos partes de spread <= 1: existe
+== g6:IoAZJGZEw  n=10 m=20 grados 3..5 clases [5, 0, 5]  F=6 h1=6 (nopt=39)  h1-n/2=1.0  (h1/n-1/2)*F=0.6
+   primo=false (menor clausura 2) mindist=0 comps G=[10] comps co-G=[10] omega,alpha=(3, 5)
+   A(d): |.|=5 grados internos [0, 0, 1, 1, 2] comps [3, 1, 1]  hacia B(d+2) [1, 2, 2, 3, 3]
+   B(d+2): |.|=5 grados internos [2, 3, 3, 3, 3] comps [5]  hacia A(d) [2, 2, 2, 2, 3]
+   un S optimo: toma [1, 0, 5] de las clases; grados en S 3..4; un regular maximo toma [3, 0, 3]
+   particion en dos partes de spread <= 1: existe
+== g6:IoD~FC^Fw  n=10 m=25 grados 4..6 clases [5, 0, 5]  F=6 h1=6 (nopt=39)  h1-n/2=1.0  (h1/n-1/2)*F=0.6
+   primo=false (menor clausura 2) mindist=0 comps G=[10] comps co-G=[10] omega,alpha=(5, 3)
+   A(d): |.|=5 grados internos [1, 1, 1, 1, 2] comps [3, 2]  hacia B(d+2) [2, 3, 3, 3, 3]
+   B(d+2): |.|=5 grados internos [2, 3, 3, 4, 4] comps [5]  hacia A(d) [2, 2, 3, 3, 4]
+   un S optimo: toma [3, 0, 3] de las clases; grados en S 2..3; un regular maximo toma [3, 0, 3]
+   particion en dos partes de spread <= 1: existe
+== g6:IoFvBS^Fw  n=10 m=25 grados 4..6 clases [5, 0, 5]  F=6 h1=6 (nopt=29)  h1-n/2=1.0  (h1/n-1/2)*F=0.6
+   primo=false (menor clausura 2) mindist=0 comps G=[10] comps co-G=[10] omega,alpha=(4, 3)
+   A(d): |.|=5 grados internos [1, 1, 1, 1, 2] comps [3, 2]  hacia B(d+2) [2, 3, 3, 3, 3]
+   B(d+2): |.|=5 grados internos [2, 3, 3, 4, 4] comps [5]  hacia A(d) [2, 2, 3, 3, 4]
+   un S optimo: toma [3, 0, 3] de las clases; grados en S 2..3; un regular maximo toma [3, 0, 3]
+   particion en dos partes de spread <= 1: existe
+== g6:JQqztYjTyn_  n=11 m=34 grados 5..7 clases [4, 1, 6]  F=5 h1=7 (nopt=22)  h1-n/2=1.5  (h1/n-1/2)*F=0.682
+   primo=false (menor clausura 2) mindist=0 comps G=[11] comps co-G=[11] omega,alpha=(5, 3)
+   A(d): |.|=4 grados internos [1, 1, 1, 1] comps [2, 2]  hacia M(d+1) [0, 0, 1, 1]  hacia B(d+2) [3, 3, 4, 4]
+   M(d+1): |.|=1 grados internos [0] comps [1]  hacia A(d) [2]  hacia B(d+2) [4]
+   B(d+2): |.|=6 grados internos [3, 3, 4, 4, 5, 5] comps [6]  hacia A(d) [2, 2, 2, 2, 3, 3]  hacia M(d+1) [0, 0, 1, 1, 1, 1]
+   un S optimo: toma [0, 1, 6] de las clases; grados en S 4..5; un regular maximo toma [1, 0, 4]
+   particion en dos partes de spread <= 1: existe
+== g6:JSP@x~KkiZ_  n=11 m=28 grados 4..6 clases [4, 2, 5]  F=5 h1=7 (nopt=28)  h1-n/2=1.5  (h1/n-1/2)*F=0.682
+   primo=false (menor clausura 2) mindist=0 comps G=[11] comps co-G=[11] omega,alpha=(4, 4)
+   A(d): |.|=4 grados internos [0, 1, 1, 2] comps [3, 1]  hacia M(d+1) [0, 0, 0, 2]  hacia B(d+2) [2, 2, 3, 3]
+   M(d+1): |.|=2 grados internos [0, 0] comps [1, 1]  hacia A(d) [1, 1]  hacia B(d+2) [4, 4]
+   B(d+2): |.|=5 grados internos [2, 2, 2, 3, 3] comps [5]  hacia A(d) [1, 2, 2, 2, 3]  hacia M(d+1) [0, 2, 2, 2, 2]
+   un S optimo: toma [1, 1, 5] de las clases; grados en S 3..4; un regular maximo toma [1, 1, 3]
+   particion en dos partes de spread <= 1: existe
+== g6:JSP@|eMTZR_  n=11 m=27 grados 4..6 clases [6, 0, 5]  F=5 h1=7 (nopt=22)  h1-n/2=1.5  (h1/n-1/2)*F=0.682
+   primo=true (menor clausura 0) mindist=2 comps G=[11] comps co-G=[11] omega,alpha=(3, 4)
+   A(d): |.|=6 grados internos [1, 1, 1, 1, 2, 2] comps [3, 3]  hacia B(d+2) [2, 2, 3, 3, 3, 3]
+   B(d+2): |.|=5 grados internos [2, 3, 3, 3, 3] comps [5]  hacia A(d) [3, 3, 3, 3, 4]
+   un S optimo: toma [3, 0, 4] de las clases; grados en S 3..4; un regular maximo toma [2, 0, 3]
+   particion en dos partes de spread <= 1: existe
+== g6:JSRaq[mcxj_  n=11 m=28 grados 4..6 clases [5, 0, 6]  F=5 h1=7 (nopt=17)  h1-n/2=1.5  (h1/n-1/2)*F=0.682
+   primo=true (menor clausura 0) mindist=2 comps G=[11] comps co-G=[11] omega,alpha=(4, 3)
+   A(d): |.|=5 grados internos [1, 1, 1, 1, 2] comps [3, 2]  hacia B(d+2) [2, 3, 3, 3, 3]
+   B(d+2): |.|=6 grados internos [3, 3, 4, 4, 4, 4] comps [6]  hacia A(d) [2, 2, 2, 2, 3, 3]
+   un S optimo: toma [3, 0, 4] de las clases; grados en S 2..3; un regular maximo toma [1, 0, 4]
+   particion en dos partes de spread <= 1: existe
+== g6:JYECH|MRlb_  n=11 m=27 grados 4..6 clases [5, 2, 4]  F=5 h1=7 (nopt=28)  h1-n/2=1.5  (h1/n-1/2)*F=0.682
+   primo=false (menor clausura 2) mindist=0 comps G=[11] comps co-G=[11] omega,alpha=(4, 4)
+   A(d): |.|=5 grados internos [1, 1, 2, 2, 2] comps [5]  hacia M(d+1) [0, 0, 0, 0, 2]  hacia B(d+2) [1, 2, 2, 2, 3]
+   M(d+1): |.|=2 grados internos [1, 1] comps [2]  hacia A(d) [1, 1]  hacia B(d+2) [3, 3]
+   B(d+2): |.|=4 grados internos [1, 2, 2, 3] comps [4]  hacia A(d) [2, 2, 3, 3]  hacia M(d+1) [0, 2, 2, 2]
+   un S optimo: toma [2, 1, 4] de las clases; grados en S 3..4; un regular maximo toma [2, 1, 2]
+   particion en dos partes de spread <= 1: existe
+== g6:J]?GUncJgv_  n=11 m=26 grados 4..6 clases [7, 0, 4]  F=5 h1=7 (nopt=26)  h1-n/2=1.5  (h1/n-1/2)*F=0.682
+   primo=false (menor clausura 2) mindist=0 comps G=[11] comps co-G=[11] omega,alpha=(4, 4)
+   A(d): |.|=7 grados internos [1, 1, 2, 2, 2, 2, 2] comps [4, 3]  hacia B(d+2) [2, 2, 2, 2, 2, 3, 3]
+   B(d+2): |.|=4 grados internos [1, 2, 2, 3] comps [4]  hacia A(d) [3, 4, 4, 5]
+   un S optimo: toma [4, 0, 3] de las clases; grados en S 2..3; un regular maximo toma [2, 0, 3]
+   particion en dos partes de spread <= 1: existe
+== g6:G?Ca[W  n=8 m=8 grados 1..3 clases [4, 0, 4]  F=4 h1=6 (nopt=2)  h1-n/2=2.0  (h1/n-1/2)*F=1.0
+   primo=true (menor clausura 0) mindist=2 comps G=[8] comps co-G=[8] omega,alpha=(2, 4)
+   A(d): |.|=4 grados internos [0, 0, 0, 0] comps [1, 1, 1, 1]  hacia B(d+2) [1, 1, 1, 1]
+   B(d+2): |.|=4 grados internos [2, 2, 2, 2] comps [4]  hacia A(d) [1, 1, 1, 1]
+   un S optimo: toma [4, 0, 2] de las clases; grados en S 0..1; un regular maximo toma [0, 0, 4]
+   particion en dos partes de spread <= 1: existe
+== g6:G?F?pK  n=8 m=8 grados 1..3 clases [3, 2, 3]  F=4 h1=6 (nopt=4)  h1-n/2=2.0  (h1/n-1/2)*F=1.0
+   primo=false (menor clausura 2) mindist=0 comps G=[8] comps co-G=[8] omega,alpha=(3, 4)
+   A(d): |.|=3 grados internos [0, 0, 0] comps [1, 1, 1]  hacia M(d+1) [0, 0, 0]  hacia B(d+2) [1, 1, 1]
+   M(d+1): |.|=2 grados internos [1, 1] comps [2]  hacia A(d) [0, 0]  hacia B(d+2) [1, 1]
+   B(d+2): |.|=3 grados internos [1, 1, 2] comps [3]  hacia A(d) [0, 1, 2]  hacia M(d+1) [0, 0, 2]
+   un S optimo: toma [2, 2, 2] de las clases; grados en S 1..2; un regular maximo toma [0, 2, 2]
+   particion en dos partes de spread <= 1: existe
+== g6:G?Ku]W  n=8 m=12 grados 2..4 clases [4, 0, 4]  F=4 h1=6 (nopt=4)  h1-n/2=2.0  (h1/n-1/2)*F=1.0
+   primo=false (menor clausura 2) mindist=0 comps G=[8] comps co-G=[8] omega,alpha=(2, 4)
+   A(d): |.|=4 grados internos [0, 0, 0, 0] comps [1, 1, 1, 1]  hacia B(d+2) [2, 2, 2, 2]
+   B(d+2): |.|=4 grados internos [2, 2, 2, 2] comps [4]  hacia A(d) [2, 2, 2, 2]
+   un S optimo: toma [2, 0, 4] de las clases; grados en S 2..3; un regular maximo toma [0, 0, 4]
+   particion en dos partes de spread <= 1: existe
+== g6:G?K}MS  n=8 m=12 grados 2..4 clases [4, 0, 4]  F=4 h1=6 (nopt=6)  h1-n/2=2.0  (h1/n-1/2)*F=1.0
+   primo=false (menor clausura 2) mindist=0 comps G=[8] comps co-G=[8] omega,alpha=(3, 4)
+   A(d): |.|=4 grados internos [0, 0, 0, 0] comps [1, 1, 1, 1]  hacia B(d+2) [2, 2, 2, 2]
+   B(d+2): |.|=4 grados internos [2, 2, 2, 2] comps [4]  hacia A(d) [2, 2, 2, 2]
+   un S optimo: toma [2, 0, 4] de las clases; grados en S 2..3; un regular maximo toma [0, 0, 4]
+   particion en dos partes de spread <= 1: existe

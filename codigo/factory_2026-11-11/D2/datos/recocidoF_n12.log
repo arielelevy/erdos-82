@@ -1,0 +1,77 @@
+FPROG n=12 estr=- seed=1 pasos=10 F=5
+FPROG n=12 estr=A seed=1 pasos=1 F=6
+FPROG n=12 estr=- seed=1 pasos=21 F=4
+FPROG n=12 estr=A seed=1 pasos=30 F=5
+FPROG n=12 estr=A seed=1 pasos=2936 F=4
+FONLY n=12 estr=- seed=1 pasos=19800 Fmin=4 spread=6 g=144.6d8.269.7d6.c0a.204.d8f.a4a.649.9ae.95a.6d0
+FPROG n=12 estr=B seed=1 pasos=34 F=5
+FPROG n=12 estr=B seed=1 pasos=116 F=4
+FONLY n=12 estr=A seed=1 pasos=19800 Fmin=4 spread=3 g=e82.b05.dba.fd4.c6c.754.c38.30d.eae.dab.37d.35f
+FPROG n=12 estr=C seed=1 pasos=20 F=5
+FPROG n=12 estr=C seed=1 pasos=93 F=4
+FONLY n=12 estr=B seed=1 pasos=19800 Fmin=4 spread=7 g=c02.975.142.f0.5ea.c5a.cbe.658.816.80.8f1.563
+FONLY n=12 estr=C seed=1 pasos=19800 Fmin=4 spread=8 g=e34.6dc.8eb.dc6.c43.a05.c1e.80e.808.823.85b.7fd
+FPROG n=12 estr=- seed=2 pasos=13 F=5
+FPROG n=12 estr=- seed=2 pasos=65 F=4
+FONLY n=12 estr=- seed=2 pasos=19800 Fmin=4 spread=7 g=fdc.20c.a0b.cc7.da1.810.89.c59.c11.c07.399.3bd
+FPROG n=12 estr=A seed=2 pasos=84 F=5
+FPROG n=12 estr=A seed=2 pasos=569 F=4
+FONLY n=12 estr=A seed=2 pasos=19800 Fmin=4 spread=3 g=392.72d.2a2.f92.489.ac6.ca0.47d.20b.52f.ada.468
+FPROG n=12 estr=B seed=2 pasos=16 F=5
+FPROG n=12 estr=B seed=2 pasos=109 F=4
+FPROG n=12 estr=C seed=2 pasos=5 F=5
+FPROG n=12 estr=C seed=2 pasos=57 F=4
+FONLY n=12 estr=B seed=2 pasos=19800 Fmin=4 spread=7 g=f06.ac1.e71.80.144.f04.396.a4a.c71.8e7.925.7a7
+FONLY n=12 estr=C seed=2 pasos=19800 Fmin=4 spread=8 g=2e0.d04.67a.704.2e4.795.795.271.66a.dfd.36e.202
+FPROG n=12 estr=- seed=3 pasos=19 F=5
+FPROG n=12 estr=- seed=3 pasos=89 F=4
+FONLY n=12 estr=- seed=3 pasos=19800 Fmin=4 spread=7 g=9d8.5d4.bd2.f1.8af.898.b0f.e3f.847.c4.82.1f5
+FPROG n=12 estr=A seed=3 pasos=64 F=5
+FPROG n=12 estr=A seed=3 pasos=9116 F=4
+FPROG n=12 estr=B seed=3 pasos=37 F=5
+FPROG n=12 estr=B seed=3 pasos=247 F=4
+FONLY n=12 estr=A seed=3 pasos=19800 Fmin=4 spread=3 g=db6.859.f19.9f6.9af.7d9.92a.439.67d.d24.ba5.65f
+FPROG n=12 estr=C seed=3 pasos=9 F=5
+FPROG n=12 estr=C seed=3 pasos=58 F=4
+FONLY n=12 estr=C seed=3 pasos=19800 Fmin=4 spread=8 g=a92.3d1.720.3b0.34b.18c.992.b6b.efe.99f.104.3c1
+FONLY n=12 estr=B seed=3 pasos=19800 Fmin=4 spread=6 g=e3a.f79.830.a23.1e7.59f.92.970.cb2.b.123.18f
+FPROG n=12 estr=- seed=4 pasos=35 F=5
+FPROG n=12 estr=- seed=4 pasos=107 F=4
+FONLY n=12 estr=- seed=4 pasos=19800 Fmin=4 spread=6 g=a62.369.650.be2.e4.39b.69f.778.aa.cef.2c4.209
+FPROG n=12 estr=A seed=4 pasos=8 F=8
+FPROG n=12 estr=A seed=4 pasos=10 F=7
+FPROG n=12 estr=A seed=4 pasos=13 F=6
+FPROG n=12 estr=A seed=4 pasos=201 F=5
+FPROG n=12 estr=A seed=4 pasos=1109 F=4
+FONLY n=12 estr=A seed=4 pasos=19800 Fmin=4 spread=3 g=84e.e75.66b.6f5.d0a.bce.82f.728.6b0.dae.b9e.673
+FPROG n=12 estr=B seed=4 pasos=28 F=5
+FPROG n=12 estr=B seed=4 pasos=102 F=4
+FPROG n=12 estr=C seed=4 pasos=9 F=5
+FPROG n=12 estr=C seed=4 pasos=165 F=4
+FONLY n=12 estr=B seed=4 pasos=19800 Fmin=4 spread=5 g=434.8c8.499.e76.7cd.5c9.eba.276.430.8d8.17d.24a
+FONLY n=12 estr=C seed=4 pasos=19800 Fmin=4 spread=8 g=9c6.839.c69.56.82a.fd6.d2d.d21.8e1.20.e4.1f7
+FPROG n=12 estr=- seed=5 pasos=29 F=5
+FPROG n=12 estr=- seed=5 pasos=162 F=4
+FONLY n=12 estr=- seed=5 pasos=19800 Fmin=4 spread=6 g=906.cd1.c41.530.1ca.148.fb6.552.cf9.c40.bce.747
+FPROG n=12 estr=A seed=5 pasos=9 F=6
+FPROG n=12 estr=A seed=5 pasos=118 F=5
+FPROG n=12 estr=A seed=5 pasos=2945 F=4
+FONLY n=12 estr=A seed=5 pasos=19800 Fmin=4 spread=3 g=36e.cd1.ad9.1a5.3a6.99.607.33e.99.cd5.a42.606
+FPROG n=12 estr=B seed=5 pasos=40 F=4
+FPROG n=12 estr=C seed=5 pasos=5 F=5
+FPROG n=12 estr=C seed=5 pasos=85 F=4
+FONLY n=12 estr=C seed=5 pasos=19800 Fmin=4 spread=8 g=c86.bed.e63.f62.20.9de.ae.c63.22a.10e.88d.4af
+FONLY n=12 estr=B seed=5 pasos=19800 Fmin=4 spread=5 g=bb8.488.8b0.6a3.c25.d5d.4a0.74f.2a1.589.2fa.35
+FPROG n=12 estr=- seed=6 pasos=26 F=5
+FPROG n=12 estr=- seed=6 pasos=156 F=4
+FONLY n=12 estr=- seed=6 pasos=19800 Fmin=4 spread=7 g=d30.458.620.d52.56b.fd5.3a.220.a39.da4.23f.329
+FPROG n=12 estr=A seed=6 pasos=19 F=6
+FPROG n=12 estr=A seed=6 pasos=68 F=5
+FPROG n=12 estr=A seed=6 pasos=1793 F=4
+FONLY n=12 estr=A seed=6 pasos=19800 Fmin=4 spread=3 g=310.a5c.422.4f2.a8b.40c.40a.818.a01.d13.a6c.792
+FPROG n=12 estr=B seed=6 pasos=3 F=5
+FPROG n=12 estr=B seed=6 pasos=51 F=4
+FPROG n=12 estr=C seed=6 pasos=6 F=5
+FPROG n=12 estr=C seed=6 pasos=255 F=4
+FONLY n=12 estr=B seed=6 pasos=19800 Fmin=4 spread=5 g=63c.234.f63.421.fc3.d4f.5b4.150.f4.c17.a7d.634
+FONLY n=12 estr=C seed=6 pasos=19800 Fmin=4 spread=8 g=75c.0.dc9.d45.781.780.a0d.634.23d.5f1.abd.44c

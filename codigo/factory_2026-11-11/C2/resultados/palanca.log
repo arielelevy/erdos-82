@@ -1,0 +1,10 @@
+== (a) H_r(G) con G = K_{n-1} + K_1 (un vertice aislado): paso con theta cerca de 1
+(n,r)=(3,1): s=4 (pred 4);  h_{2}=10 (pred >= 10);  a del paso predicho=0.737;  max a en theta>=1/2: 0.737 (D=2);  con G vacio: 0.5503;  log2(1+1/2r)=0.585
+(n,r)=(4,1): s=6 (pred 6);  h_{3}=14 (pred >= 14);  a del paso predicho=0.8074;  max a en theta>=1/2: 0.8074 (D=3);  con G vacio: 0.585;  log2(1+1/2r)=0.585
+(n,r)=(5,1): s=8 (pred 8);  h_{4}=18 (pred >= 18);  a del paso predicho=0.848;  max a en theta>=1/2: 0.848 (D=4);  con G vacio: 0.5632;  log2(1+1/2r)=0.585
+(n,r)=(6,1): s=10 (pred 10);  h_{5}=22 (pred >= 22);  a del paso predicho=0.8745;  max a en theta>=1/2: 0.8745 (D=5);  con G vacio: 0.585;  log2(1+1/2r)=0.585
+(n,r)=(3,2): s=10 (pred 10);  h_{7}=20 (pred >= 20);  a del paso predicho=0.4888;  max a en theta>=1/2: 0.4888 (D=7);  con G vacio: 0.3102;  log2(1+1/2r)=0.3219
+== (b) constantes
+(b1) pares (r,u): 400000  violaciones de g<=log2(1+1/2r): 0  no monotonia: 0
+(b2) pares (lam,L): 4800000  violaciones de L*a < 2 lam/ln2: 0   [control] casos con L*a >= 1.05 lam/ln2: 538800   max (L*a)/lam = 1.9316  (2/ln2 = 2.8854, 1/ln2 = 1.4427)
+(b3) pares (r,theta<1/2): 98901  discrepancias del umbral theta*=(r-1)/(2r-1): 0

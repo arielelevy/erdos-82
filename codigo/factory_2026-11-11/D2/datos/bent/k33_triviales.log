@@ -1,0 +1,4 @@
+Qbent_t32 n=64 spread=31 D=15 k=33 limite=600.0s workers=1
+  c=0: UNSAT 0.0s
+  c=1: UNSAT 20.9s
+k=33: NO (UNSAT para todo c)  =>  h <= 32

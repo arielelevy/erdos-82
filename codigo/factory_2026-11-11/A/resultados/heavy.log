@@ -1,0 +1,17 @@
+hr_gate.jl modo=heavy hilos=2
+control conteo de clases de isomorfismo n=1: 1 (esperado 1)
+control conteo de clases de isomorfismo n=2: 2 (esperado 2)
+control conteo de clases de isomorfismo n=3: 4 (esperado 4)
+control conteo de clases de isomorfismo n=4: 11 (esperado 11)
+control conteo de clases de isomorfismo n=5: 34 (esperado 34)
+control conteo de clases de isomorfismo n=6: 156 (esperado 156)
+I1-etiq n=1 r=7 |H|=28 grafos=1 maxAdm=[14,14] cota=14 retMax=0.5 cotaRet=0.5 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 0/1; CTRL F<=2rF-1 falla en 1/1 argmax=0x0
+   (t=1.7s; diferencias I1/I2 acumuladas=0; spread!=formula acumuladas=0)
+I1-etiq n=1 r=8 |H|=32 grafos=1 maxAdm=[16,16] cota=16 retMax=0.5 cotaRet=0.5 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 0/1; CTRL F<=2rF-1 falla en 1/1 argmax=0x0
+   (t=32.1s; diferencias I1/I2 acumuladas=0; spread!=formula acumuladas=0)
+I1-etiq n=2 r=4 |H|=32 grafos=2 maxAdm=[18,18] cota=20 retMax=0.5625 cotaRet=0.625 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 2/2; CTRL F<=2rF-1 falla en 2/2 argmax=0x0
+   (t=65.5s; diferencias I1/I2 acumuladas=0; spread!=formula acumuladas=0)
+I1-reps n=4 r=2 |H|=32 grafos=11 maxAdm=[18,22] cota=28 retMax=0.6875 cotaRet=0.875 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 11/11; CTRL F<=2rF-1 falla en 11/11 argmax=0x3
+   (t=482.2s; diferencias I1/I2 acumuladas=0; spread!=formula acumuladas=0)
+CROSS TOTAL: instancias (G,r)=15 ; diferencias I1 vs I2 = 0 ; spread(H) != 2N-n+s_G en 0
+FIN modo=heavy

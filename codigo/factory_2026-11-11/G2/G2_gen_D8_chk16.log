@@ -1,0 +1,47 @@
+control1 n=1 conexos=1 disconexos=0 total=1 A000084=1 ok=True
+control1 n=2 conexos=1 disconexos=1 total=2 A000084=2 ok=True
+control1 n=3 conexos=2 disconexos=2 total=4 A000084=4 ok=True
+control1 n=4 conexos=5 disconexos=5 total=10 A000084=10 ok=True
+control1 n=5 conexos=12 disconexos=12 total=24 A000084=24 ok=True
+control1 n=6 conexos=33 disconexos=33 total=66 A000084=66 ok=True
+control1 n=7 conexos=90 disconexos=90 total=180 A000084=180 ok=True
+control1 n=8 conexos=261 disconexos=261 total=522 A000084=522 ok=True
+control1 n=9 conexos=766 disconexos=766 total=1532 A000084=1532 ok=True
+control1 n=10 conexos=2312 disconexos=2312 total=4624 A000084=4624 ok=True
+control1 n=11 conexos=7068 disconexos=7068 total=14136 A000084=14136 ok=True
+control1 n=12 conexos=21965 disconexos=21965 total=43930 A000084=43930 ok=True
+control1 n=13 conexos=68954 disconexos=68954 total=137908 A000084=137908 ok=True
+control1 n=14 conexos=218751 disconexos=218751 total=437502 A000084=437502 ok=True
+control1 n=15 conexos=699534 disconexos=699534 total=1399068 A000084=1399068 ok=True
+control1 n=16 conexos=2253676 disconexos=2253676 total=4507352 A000084=4507352 ok=True
+control2 n=2 podado=1 filtrado=1 iguales=True
+control2 n=3 podado=2 filtrado=2 iguales=True
+control2 n=4 podado=5 filtrado=5 iguales=True
+control2 n=5 podado=12 filtrado=12 iguales=True
+control2 n=6 podado=33 filtrado=33 iguales=True
+control2 n=7 podado=90 filtrado=90 iguales=True
+control2 n=8 podado=261 filtrado=261 iguales=True
+control2 n=9 podado=766 filtrado=766 iguales=True
+control2 n=10 podado=780 filtrado=780 iguales=True
+control2 n=11 podado=591 filtrado=591 iguales=True
+control2 n=12 podado=332 filtrado=332 iguales=True
+control2 n=13 podado=135 filtrado=135 iguales=True
+control2 n=14 podado=33 filtrado=33 iguales=True
+control2 n=15 podado=5 filtrado=5 iguales=True
+control2 n=16 podado=1 filtrado=1 iguales=True
+orden 2: 1 conexos con Delta <= 8 (acumulado 1)
+orden 3: 2 conexos con Delta <= 8 (acumulado 3)
+orden 4: 5 conexos con Delta <= 8 (acumulado 8)
+orden 5: 12 conexos con Delta <= 8 (acumulado 20)
+orden 6: 33 conexos con Delta <= 8 (acumulado 53)
+orden 7: 90 conexos con Delta <= 8 (acumulado 143)
+orden 8: 261 conexos con Delta <= 8 (acumulado 404)
+orden 9: 766 conexos con Delta <= 8 (acumulado 1170)
+orden 10: 780 conexos con Delta <= 8 (acumulado 1950)
+orden 11: 591 conexos con Delta <= 8 (acumulado 2541)
+orden 12: 332 conexos con Delta <= 8 (acumulado 2873)
+orden 13: 135 conexos con Delta <= 8 (acumulado 3008)
+orden 14: 33 conexos con Delta <= 8 (acumulado 3041)
+orden 15: 5 conexos con Delta <= 8 (acumulado 3046)
+orden 16: 1 conexos con Delta <= 8 (acumulado 3047)
+FIN total=3047

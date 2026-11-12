@@ -1,0 +1,14 @@
+COGRAFOS n=4 con s>=2: 4 | min banda*/n=0.75 testigo(adj,s,banda,h)=([8, 8, 8, 7], 2, 3, 3) | #(banda*<n/2)=0 | min h/n=0.75
+COGRAFOS n=5 con s>=2: 14 | min banda*/n=0.6 testigo(adj,s,banda,h)=([24, 24, 24, 23, 15], 2, 3, 4) | #(banda*<n/2)=0 | min h/n=0.8
+COGRAFOS n=6 con s>=2: 50 | min banda*/n=0.5 testigo(adj,s,banda,h)=([56, 56, 56, 55, 47, 31], 2, 3, 5) | #(banda*<n/2)=0 | min h/n=0.6667
+COGRAFOS n=7 con s>=2: 160 | min banda*/n=0.4286 testigo(adj,s,banda,h)=([114, 113, 112, 112, 47, 31, 15], 2, 3, 6) | #(banda*<n/2)=6 | min h/n=0.7143
+COGRAFOS n=8 con s>=2: 488 | min banda*/n=0.25 testigo(adj,s,banda,h)=([230, 229, 227, 224, 224, 31, 31, 31], 2, 2, 7) | #(banda*<n/2)=8 | min h/n=0.75
+COGRAFOS n=9 con s>=2: 1486 | min banda*/n=0.2222 testigo(adj,s,banda,h)=([462, 461, 459, 455, 448, 448, 63, 63, 63], 3, 2, 7) | #(banda*<n/2)=54 | min h/n=0.6667
+COGRAFOS n=10 con s>=2: 4560 | min banda*/n=0.2 testigo(adj,s,banda,h)=([926, 925, 923, 919, 911, 960, 928, 127, 127, 127], 3, 2, 8) | #(banda*<n/2)=112 | min h/n=0.6
+COGRAFOS n=11 con s>=2: 14044 | min banda*/n=0.0909 testigo(adj,s,banda,h)=([1988, 1988, 1987, 2000, 1992, 1984, 191, 127, 575, 319, 63], 2, 1, 10) | #(banda*<n/2)=450 | min h/n=0.6364
+TODOS(etiq) n=4 con s>=2: 32 | min banda*/n=0.75 testigo(adj,s,banda,h)=([6, 1, 1, 0], 2, 3, 3) | #(banda*<n/2)=0 | min h/n=0.75
+TODOS(etiq) n=5 con s>=2: 760 | min banda*/n=0.6 testigo(adj,s,banda,h)=([6, 5, 3, 0, 0], 2, 3, 4) | #(banda*<n/2)=0 | min h/n=0.8
+TODOS(etiq) n=6 con s>=2: 29386 | min banda*/n=0.5 testigo(adj,s,banda,h)=([6, 5, 3, 0, 0, 0], 2, 3, 5) | #(banda*<n/2)=0 | min h/n=0.6667
+TODOS(etiq) n=7 con s>=2: 2013494 | min banda*/n=0.1429 testigo(adj,s,banda,h)=([98, 57, 56, 22, 14, 7, 1], 3, 1, 5) | #(banda*<n/2)=84700 | min h/n=0.5714
+
+[exited with code 0]

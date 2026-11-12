@@ -1,0 +1,33 @@
+CAN M=4 tareas=5 hilos=1
+tarea 1/5 (0, 2, 0, 1) grafos=0 acum=0 univ_fail=0 t=0.3s
+tarea 2/5 (0, 2, 1, 0) grafos=1 acum=1 univ_fail=0 t=0.4s
+tarea 3/5 (1, 2, 0, 2) grafos=0 acum=1 univ_fail=0 t=0.4s
+tarea 4/5 (1, 2, 1, 1) grafos=1 acum=2 univ_fail=0 t=0.4s
+tarea 5/5 (2, 2, 1, 2) grafos=1 acum=3 univ_fail=0 t=0.4s
+== RESUMEN modo=can M=4 grafos=3
+univ_fail=0
+prueba: corridas=8 salto>1=0 primer_spr>=2_no_exacto=0 host<M/2+1=0 testigo_bad=0
+rama_regular: corridas=8 final_malo=0 indep<M/4=0 max(a+b,2b)<(M+2)/3=0
+exceso_min 2|host|-(M+2) = -1
+control1 (sin complemento, d>(M-2)/2): corridas=2 fallas=0
+control2 (u de grado maximo): corridas=4 fallas=0
+HIST (d,F,h2,cls) -> cuenta ; cls 1: Delta<=1, 2: coDelta<=1, 0: resto
+H M=4 d=0 F=3 h2=0 cls=1 n=1 ej=2,1,0,0
+H M=4 d=1 F=2 h2=0 cls=0 n=1 ej=6,9,1,2
+H M=4 d=2 F=3 h2=0 cls=2 n=1 ej=e,d,3,3
+CONST (al, be, c): grafos que violan 'F >= al*M  o  h2 >= be*M + c'
+C M=4 al=1//4 be=1//2 c=1 viol=0
+C M=4 al=1//3 be=1//2 c=1 viol=0
+C M=4 al=1//2 be=1//2 c=1 viol=0
+C M=4 al=2//3 be=1//2 c=1 viol=1
+C M=4 al=3//4 be=1//2 c=1 viol=1
+C M=4 al=1//1 be=1//2 c=1 viol=3
+C M=4 al=1//4 be=3//4 c=0 viol=0
+C M=4 al=1//4 be=1//1 c=-2 viol=0
+C M=4 al=1//4 be=1//1 c=-1 viol=0
+C M=4 al=1//4 be=1//1 c=0 viol=0
+C M=4 al=2//3 be=1//1 c=-2 viol=1
+C M=4 al=2//3 be=1//1 c=-1 viol=1
+C M=4 al=1//2 be=1//1 c=-1 viol=0
+C M=4 al=3//4 be=1//1 c=-2 viol=1
+FIN modo=can M=4 t=0.4s

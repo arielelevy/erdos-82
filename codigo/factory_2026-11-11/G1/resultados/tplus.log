@@ -1,0 +1,5 @@
+M=3 terminales(spr=1)=6 pares(T,X)=12 receta_imposible=0 spr!=2: 0 F(T+x)>F(T)+1: 0 | control sin grado d+1 en X: spr!=2 en 0/0 ; control sin omitir grado d: spr!=2 en 0/0
+M=4 terminales(spr=1)=24 pares(T,X)=84 receta_imposible=0 spr!=2: 0 F(T+x)>F(T)+1: 48 | control sin grado d+1 en X: spr!=2 en 12/12 ; control sin omitir grado d: spr!=2 en 12/12
+M=5 terminales(spr=1)=250 pares(T,X)=1660 receta_imposible=0 spr!=2: 0 F(T+x)>F(T)+1: 0 | control sin grado d+1 en X: spr!=2 en 210/210 ; control sin omitir grado d: spr!=2 en 210/210
+M=6 terminales(spr=1)=3210 pares(T,X)=44220 receta_imposible=0 spr!=2: 0 F(T+x)>F(T)+1: 3480 | control sin grado d+1 en X: spr!=2 en 5010/5010 ; control sin omitir grado d: spr!=2 en 5010/5010
+M=7 terminales(spr=1)=82726 pares(T,X)=2250934 receta_imposible=0 spr!=2: 0 F(T+x)>F(T)+1: 126420 | control sin grado d+1 en X: spr!=2 en 202545/202545 ; control sin omitir grado d: spr!=2 en 202545/202545

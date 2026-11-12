@@ -1,0 +1,2 @@
+r=3 n=2 |H|=24 cota 2N+4n-4=16  asignaciones posibles=4096  muestras=4096
+RESUMEN r=3 n=2: asignaciones=4096  max|S| admisible global=16  cota=16  violaciones=0

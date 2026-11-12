@@ -1,0 +1,4 @@
+[v1, detenidas por presupuesto mal dimensionado de la prefase/solo-F; se conserva n=12 completo] PIDs 16376 (n=12,16,20), 26152 (n=24), 28048 (R[G])
+PA (n=16,20; -t 2; 300 pasos/arista; 6 semillas; solo-F <= 20000 pasos) PID 14264
+PB (n=24; -t 3; idem) PID 24336
+PC (R[G] exacto, 1 hilo, nodecap 2e7) PID 17248

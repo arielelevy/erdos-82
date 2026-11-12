@@ -1,0 +1,13 @@
+== (1) paso de C2: F(T+x) <= F(T)+1 ==
+M=3 terminales=6 con algun X que viola=0 con TODO X admisible violando=0 max F(T+x)-F(T)=0 ejemplo (mascara aristas T, X, F(T), F(T+x))=nothing
+M=4 terminales=24 con algun X que viola=12 con TODO X admisible violando=0 max F(T+x)-F(T)=2 ejemplo (mascara aristas T, X, F(T), F(T+x))=(13, 0x0000000000000005, 2, 4)
+M=5 terminales=250 con algun X que viola=0 con TODO X admisible violando=0 max F(T+x)-F(T)=0 ejemplo (mascara aristas T, X, F(T), F(T+x))=nothing
+M=6 terminales=3210 con algun X que viola=1740 con TODO X admisible violando=0 max F(T+x)-F(T)=2 ejemplo (mascara aristas T, X, F(T), F(T+x))=(632, 0x0000000000000011, 4, 6)
+M=7 terminales=82726 con algun X que viola=21630 con TODO X admisible violando=0 max F(T+x)-F(T)=3 ejemplo (mascara aristas T, X, F(T), F(T+x))=(6576, 0x0000000000000021, 4, 7)
+== (2) lema de reparacion por borrado ==
+M=2 T con spr<=1: 2 corridas=0 salida spread2=0 salida regular=0 | viol: salto>1 0, orden<M/2+1 0, rama regular 0, enunciado universal 0
+M=3 T con spr<=1: 8 corridas=12 salida spread2=0 salida regular=12 | viol: salto>1 0, orden<M/2+1 0, rama regular 0, enunciado universal 0
+M=4 T con spr<=1: 32 corridas=96 salida spread2=0 salida regular=96 | viol: salto>1 0, orden<M/2+1 0, rama regular 0, enunciado universal 0
+M=5 T con spr<=1: 264 corridas=1220 salida spread2=800 salida regular=420 | viol: salto>1 0, orden<M/2+1 0, rama regular 0, enunciado universal 0
+M=6 T con spr<=1: 3382 corridas=18360 salida spread2=16320 salida regular=2040 | viol: salto>1 0, orden<M/2+1 0, rama regular 0, enunciado universal 0
+M=7 T con spr<=1: 83658 corridas=527856 salida spread2=523236 salida regular=4620 | viol: salto>1 0, orden<M/2+1 0, rama regular 0, enunciado universal 0

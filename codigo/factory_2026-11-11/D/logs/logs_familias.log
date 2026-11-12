@@ -1,0 +1,75 @@
+base H_1(G3:B?)=Q_2[G] n=12 h=8 F=6 t=0.0
+base H_1(G3:BG)=Q_2[G] n=12 h=10 F=4 t=0.0
+base H_1(G3:BW)=Q_2[G] n=12 h=10 F=4 t=0.0
+base H_1(G3:Bw)=Q_2[G] n=12 h=8 F=6 t=0.0
+base H_1(G4:C?)=Q_2[G] n=16 h=12 F=8 t=0.0
+base H_1(G4:C@)=Q_2[G] n=16 h=12 F=7 t=0.0
+base H_1(G4:CB)=Q_2[G] n=16 h=12 F=7 t=0.0
+base H_1(G4:CF)=Q_2[G] n=16 h=14 F=7 t=0.0
+base H_1(G4:CJ)=Q_2[G] n=16 h=14 F=7 t=0.0
+base H_1(G4:CK)=Q_2[G] n=16 h=12 F=8 t=0.0
+base H_1(G4:CL)=Q_2[G] n=16 h=10 F=4 t=0.0
+base H_1(G4:CN)=Q_2[G] n=16 h=12 F=7 t=0.0
+base H_1(G4:C])=Q_2[G] n=16 h=12 F=8 t=0.0
+base H_1(G4:C^)=Q_2[G] n=16 h=12 F=7 t=0.0
+base H_1(G4:C~)=Q_2[G] n=16 h=12 F=8 t=0.0
+base H_2(G2:A?) n=16 h=10 F=8 t=0.0
+base Q_4ciclo[G2:A?] n=16 h=10 F=8 t=0.0
+base H_2(G2:A_) n=16 h=10 F=8 t=0.0
+base Q_4ciclo[G2:A_] n=16 h=10 F=8 t=0.0
+base H_2(K1)=Q_4bloques n=8 h=4 F=4 t=0.0
+base H_3(K1)=Q_6bloques n=12 h=6 F=6 t=0.0
+base H_4(K1)=Q_8bloques n=16 h=8 F=8 t=0.0
+base Q_4ciclo n=8 h=4 F=4 t=0.0
+base Q_6ciclo n=12 h=6 F=6 t=0.0
+base Q_8ciclo n=16 h=8 F=8 t=0.0
+base H_2(G3:B?) n=24 h=14 F=12 t=0.1
+base Q_4ciclo[G3:B?] n=24 h=14 F=12 t=0.0
+base H_2(G3:BG) n=24 h=16 F=8 t=0.1
+base Q_4ciclo[G3:BG] n=24 h=16 F=8 t=0.0
+base H_2(G3:BW) n=24 h=16 F=8 t=0.1
+base Q_4ciclo[G3:BW] n=24 h=16 F=8 t=0.1
+base H_2(G3:Bw) n=24 h=14 F=12 t=0.0
+base Q_4ciclo[G3:Bw] n=24 h=14 F=12 t=0.0
+base H_3(G2:A?) n=24 h=14 F=12 t=0.0
+base Q_6ciclo[G2:A?] n=24 h=14 F=12 t=0.0
+base H_3(G2:A_) n=24 h=14 F=12 t=0.1
+base Q_6ciclo[G2:A_] n=24 h=14 F=12 t=0.1
+perturbaciones H_1(G3:B?)=Q_2[G] t=0.1
+perturbaciones H_1(G3:BG)=Q_2[G] t=0.0
+perturbaciones H_1(G3:BW)=Q_2[G] t=0.0
+perturbaciones H_1(G3:Bw)=Q_2[G] t=0.1
+perturbaciones H_1(G4:C?)=Q_2[G] t=0.6
+perturbaciones H_1(G4:C@)=Q_2[G] t=0.9
+perturbaciones H_1(G4:CB)=Q_2[G] t=1.0
+perturbaciones H_1(G4:CF)=Q_2[G] t=1.2
+perturbaciones H_1(G4:CJ)=Q_2[G] t=1.2
+perturbaciones H_1(G4:CK)=Q_2[G] t=0.7
+perturbaciones H_1(G4:CL)=Q_2[G] t=1.3
+perturbaciones H_1(G4:CN)=Q_2[G] t=1.2
+perturbaciones H_1(G4:C])=Q_2[G] t=0.7
+perturbaciones H_1(G4:C^)=Q_2[G] t=1.1
+perturbaciones H_1(G4:C~)=Q_2[G] t=0.7
+perturbaciones H_2(G2:A?) t=0.9
+perturbaciones Q_4ciclo[G2:A?] t=1.0
+perturbaciones H_2(G2:A_) t=0.8
+perturbaciones Q_4ciclo[G2:A_] t=1.0
+perturbaciones H_2(K1)=Q_4bloques t=0.0
+perturbaciones H_3(K1)=Q_6bloques t=0.0
+perturbaciones H_4(K1)=Q_8bloques t=0.9
+perturbaciones Q_4ciclo t=0.0
+perturbaciones Q_6ciclo t=0.0
+perturbaciones Q_8ciclo t=1.1
+perturbaciones H_2(G3:B?) t=8.2
+perturbaciones Q_4ciclo[G3:B?] t=8.4
+perturbaciones H_2(G3:BG) t=12.8
+perturbaciones Q_4ciclo[G3:BG] t=13.8
+perturbaciones H_2(G3:BW) t=12.8
+perturbaciones Q_4ciclo[G3:BW] t=14.0
+perturbaciones H_2(G3:Bw) t=5.9
+perturbaciones Q_4ciclo[G3:Bw] t=7.4
+perturbaciones H_3(G2:A?) t=6.9
+perturbaciones Q_6ciclo[G2:A?] t=10.7
+perturbaciones H_3(G2:A_) t=9.5
+perturbaciones Q_6ciclo[G2:A_] t=12.7
+FIN

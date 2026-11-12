@@ -1,0 +1,768 @@
+INICIO pid=43468 hilos=16 pasos_por_arista=1500 semillas=6 n=[12, 16, 20, 24] clases=C capF=9223372036854775807 T0=0.4 T1=0.03 estratos=Z trabajos=24
+ARCH clase=C n=20 estr=Z seed=4 paso=0 spread=9 h=16 nopt=4 g=2fee2.5afed.2dfaa.d2806.4f520.1817.f1703.ed907.85ed6.ae947.5157.9e3af.365f5.b1a1b.11f95.20a97.a784a.1b2c5.da.12bc8
+ARCH clase=C n=20 estr=Z seed=3 paso=0 spread=7 h=16 nopt=36 g=62674.16364.42d43.6a730.5b029.7a51b.32387.7140.434ee.8444b.9b2d.15404.c4d90.301ff.99a82.34438.8e872.4a069.2113d.15200
+ARCH clase=C n=16 estr=Z seed=1 paso=0 spread=9 h=14 nopt=4 g=b75a.b56d.6b12.4d13.e7cd.de82.e393.e370.ecdf.68f5.a93b.c72c.23.7d7.8bfc.4df3
+ARCH clase=C n=12 estr=Z seed=4 paso=0 spread=5 h=9 nopt=15 g=576.665.c2b.114.949.507.693.640.639.dc2.3e7.214
+ARCH clase=C n=12 estr=Z seed=1 paso=0 spread=5 h=9 nopt=12 g=5c4.2c0.f21.2e0.220.f1c.50b.60b.465.8be.1e5.224
+ARCH clase=C n=16 estr=Z seed=3 paso=0 spread=9 h=13 nopt=3 g=f3aa.f595.25ea.d1b5.600a.af0d.d184.e34f.76ef.c5a1.5b26.1420.cd4b.c1b7.37db.32eb
+ARCH clase=C n=16 estr=Z seed=4 paso=0 spread=6 h=13 nopt=24 g=247e.1115.9d93.3f61.d847.e109.f299.1644.b62e.51c8.b18d.f01c.8fde.4d69.2a70.1d74
+ARCH clase=C n=16 estr=Z seed=5 paso=0 spread=7 h=14 nopt=1 g=193c.167c.103.3f53.248b.4bc3.68aa.d370.d8ad.a4aa.2a1a.f569.a98b.de58.a9e0.7b80
+ARCH clase=C n=16 estr=Z seed=2 paso=0 spread=8 h=14 nopt=3 g=c914.c518.67b9.d096.412f.7dd4.e820.9d2c.d2b7.ed04.caa6.76e1.29a8.da64.af7f.67cb
+ARCH clase=C n=20 estr=Z seed=2 paso=0 spread=8 h=16 nopt=4 g=ec2b2.e08a9.c22c8.eef46.5321.dced3.3572c.76f27.7c0d8.d58fd.8b8e8.8b6aa.42e50.41c8c.a03f9.60d29.3e0.c1cb.b3af.4e2f
+ARCH clase=C n=12 estr=Z seed=5 paso=0 spread=6 h=9 nopt=16 g=1e0.68.608.766.640.14b.bbb.541.6e9.d5c.b9c.640
+ARCH clase=C n=16 estr=Z seed=6 paso=0 spread=8 h=14 nopt=1 g=12e4.7848.fd29.34c6.f880.f645.b3ab.b159.74c4.1461.1b2c.e416.a7ff.59fe.a936.58f4
+ARCH clase=C n=12 estr=Z seed=6 paso=0 spread=5 h=9 nopt=9 g=7c8.998.810.283.9e6.dd0.131.23b.a73.589.221.136
+ARCH clase=C n=12 estr=Z seed=3 paso=0 spread=6 h=10 nopt=1 g=7da.89.318.507.4e5.50.7b1.953.acd.145.59.180
+ARCH clase=C n=20 estr=Z seed=1 paso=0 spread=6 h=17 nopt=8 g=56c46.46c85.9a1db.69cb4.2fb0c.92e08.6ec85.82c4e.59a14.d3930.810eb.4c3fb.f8718.202f7.58853.e595c.45325.4b058.bdb4b.496a4
+ARCH clase=C n=12 estr=Z seed=2 paso=0 spread=4 h=9 nopt=8 g=4cc.c30.971.931.c2e.15e.ea5.241.2c.8c0.853.65e
+ARCH clase=C n=16 estr=Z seed=4 paso=3 spread=5 h=13 nopt=1 g=247e.1115.8d93.3f61.d847.e109.f299.1644.b62e.51c8.b18d.f01c.8fda.4d69.2a70.1d74
+ARCH clase=C n=16 estr=Z seed=5 paso=1 spread=7 h=13 nopt=11 g=193c.147c.103.3f53.248b.4bc3.68aa.d370.d8ad.a4a8.2a1a.f569.a98b.de58.a9e0.7b80
+ARCH clase=C n=12 estr=Z seed=3 paso=1 spread=7 h=9 nopt=11 g=7da.89.318.507.4c5.40.7b1.953.acd.145.59.180
+ARCH clase=C n=16 estr=Z seed=3 paso=2 spread=8 h=13 nopt=24 g=f3aa.f595.25ea.d1b5.604a.af0d.d194.e34f.76ef.cda1.5b26.1620.cd4b.c1b7.37db.32eb
+ARCH clase=C n=12 estr=Z seed=5 paso=3 spread=5 h=8 nopt=7 g=1e0.68.608.f66.640.14b.b3b.501.ee9.d5c.b9c.748
+ARCH clase=C n=16 estr=Z seed=6 paso=1 spread=7 h=13 nopt=1 g=12e4.7848.fd29.34c6.f880.f645.b3ab.a159.74c4.1461.1b2c.e416.a77f.59fe.a936.58f4
+ARCH clase=C n=16 estr=Z seed=2 paso=2 spread=7 h=13 nopt=7 g=c914.c518.67b9.d296.412f.7dd4.e820.9d2c.d2b7.ed0c.caa6.36e1.29a8.da64.a77f.67cb
+ARCH clase=C n=12 estr=Z seed=3 paso=5 spread=6 h=9 nopt=9 g=7da.89.398.587.4c5.840.fb1.95f.acd.145.59.1e0
+ARCH clase=C n=12 estr=Z seed=2 paso=4 spread=5 h=9 nopt=10 g=4cc.e38.971.933.c2e.95e.ea5.241.2c.8c2.853.67e
+ARCH clase=C n=20 estr=Z seed=2 paso=1 spread=8 h=15 nopt=32 g=ec2b2.e08a9.c22c8.eef46.4321.dced3.3572c.76f27.7c0d8.d58fd.8b8e8.8b6aa.42e40.41c8c.a03f9.60d29.3e0.c1cb.b3af.4e2f
+ARCH clase=C n=16 estr=Z seed=6 paso=2 spread=6 h=13 nopt=4 g=12e4.7848.fd29.34c6.f880.f645.b3ab.a159.74c4.1461.b2c.e416.a37f.59fe.a936.58f4
+ARCH clase=C n=20 estr=Z seed=4 paso=2 spread=8 h=16 nopt=17 g=2fee2.5abed.2dfaa.d2806.4f520.5817.f1703.ed907.85ed6.ae947.5155.9e3af.365f5.b1a1b.11fb5.20a97.a784a.1b2c5.da.12bc8
+ARCH clase=C n=16 estr=Z seed=3 paso=8 spread=7 h=13 nopt=1 g=f3aa.f595.35ea.d1b5.604a.ae0d.5194.e34f.76cf.c5a1.5b26.9420.cd4f.c1b7.37db.3aab
+ARCH clase=C n=20 estr=Z seed=2 paso=2 spread=9 h=15 nopt=11 g=ec2ba.e08a9.c22c8.eef47.4321.dced3.3572c.76f27.7c0d8.d58fd.8b8e8.8b6aa.42e40.41c8c.a03f9.60d29.3e0.c1cb.b3af.4e2f
+ARCH clase=C n=16 estr=Z seed=4 paso=6 spread=5 h=12 nopt=1 g=2c7e.1115.8d93.3f61.d847.e109.f299.1644.b62e.11c8.b18d.f01d.8fda.4d69.2870.1d74
+ARCH clase=C n=12 estr=Z seed=4 paso=30 spread=4 h=10 nopt=1 g=332.5dd.e2a.416.94b.585.e92.462.e33.d45.3ee.354
+ARCH clase=C n=16 estr=Z seed=1 paso=8 spread=8 h=15 nopt=1 g=b75a.b56d.6b52.4d13.e3cd.dec2.e3b7.e370.ccdf.e8f5.a92b.c72c.23.6d7.8bfc.4ff3
+ARCH clase=C n=12 estr=Z seed=4 paso=31 spread=4 h=9 nopt=14 g=332.5dd.62a.416.94b.585.e92.462.e33.d45.3ee.350
+ARCH clase=C n=16 estr=Z seed=5 paso=7 spread=6 h=13 nopt=16 g=193c.1474.103.3f51.248b.4bc3.60aa.d770.d8ad.a4a8.ea9a.f529.a98b.de58.ade0.7f80
+ARCH clase=C n=12 estr=Z seed=6 paso=27 spread=4 h=9 nopt=5 g=3f8.158.890.ea3.187.309.183.a5d.a73.da9.a08.78c
+ARCH clase=C n=16 estr=Z seed=1 paso=9 spread=7 h=14 nopt=3 g=b75a.b56d.6b52.5d13.e3cd.dec2.e3b7.e370.ccdf.e8f5.a92b.c72c.2b.6d7.8bfc.4ff3
+ARCH clase=C n=16 estr=Z seed=2 paso=9 spread=7 h=12 nopt=15 g=c914.c418.e7b9.d296.410f.75c4.e820.9d2c.c0b5.ec0c.caa6.36c1.28a8.da64.a77f.67cf
+ARCH clase=C n=16 estr=Z seed=3 paso=12 spread=6 h=13 nopt=28 g=f3aa.f595.35fa.d1b5.604e.ae0d.5794.e34f.76cf.cde1.5b66.9620.cd4f.c1b7.37db.3aab
+ARCH clase=C n=16 estr=Z seed=1 paso=12 spread=6 h=14 nopt=4 g=b75a.356d.6b52.5d13.e3cd.dec2.e3b7.e370.ccdf.e8f5.a92b.c72c.202b.16d7.8bfc.4ff1
+ARCH clase=C n=20 estr=Z seed=4 paso=4 spread=7 h=16 nopt=3 g=2fee2.5abed.2dfaa.d2806.4f520.5817.f1703.ed907.85ed6.ae947.d155.9e3af.365f5.f1a1b.11fb5.20e97.a784a.1b2c5.20da.12bc8
+ARCH clase=C n=16 estr=Z seed=5 paso=9 spread=5 h=12 nopt=13 g=193c.1474.4103.3f51.248b.4bc3.60aa.d770.d8ad.a4a8.ea9a.f529.a98b.de58.ade4.7f80
+ARCH clase=C n=12 estr=Z seed=6 paso=34 spread=5 h=8 nopt=15 g=b78.58.890.ea3.987.309.183.b5c.af1.da9.a08.79d
+ARCH clase=C n=16 estr=Z seed=6 paso=9 spread=8 h=13 nopt=21 g=16a4.2848.fd29.34c6.f880.f645.b3aa.b159.34c4.1461.1b2d.e416.a7fd.59fe.a834.58f4
+ARCH clase=C n=16 estr=Z seed=1 paso=13 spread=6 h=13 nopt=44 g=b75a.3565.6b52.5d11.e3cd.dec2.e3b7.e370.ccdf.e8f5.a92b.c72c.202b.16d7.8bfc.4ff1
+ARCH clase=C n=12 estr=Z seed=2 paso=32 spread=3 h=10 nopt=1 g=de.60d.d33.833.c2d.d1c.781.341.e4.8c2.876.63c
+ARCH clase=C n=12 estr=Z seed=3 paso=30 spread=5 h=9 nopt=3 g=bda.cc5.b1a.de5.c85.948.fab.15b.aed.145.5a.17f
+ARCH clase=C n=12 estr=Z seed=2 paso=36 spread=3 h=9 nopt=3 g=2de.74d.d33.833.c2d.91c.783.341.e6.8c3.856.63c
+ARCH clase=C n=12 estr=Z seed=3 paso=34 spread=4 h=9 nopt=9 g=bda.cd5.b9a.de5.c87.948.7ab.15f.aed.145.5a.13f
+ARCH clase=C n=16 estr=Z seed=3 paso=17 spread=7 h=12 nopt=57 g=f3aa.f595.75fa.d1b5.604e.bc0d.5794.e34f.54cf.ccc1.5b66.9620.cd6f.c0b7.37df.3aab
+ARCH clase=C n=16 estr=Z seed=4 paso=12 spread=5 h=11 nopt=12 g=2c7e.1115.8dd3.bf61.d847.e109.f29d.1644.b62e.11c8.918d.f01d.8fda.4969.2870.1d7c
+ARCH clase=C n=12 estr=Z seed=5 paso=45 spread=7 h=9 nopt=9 g=5f0.54c.682.542.761.591.b1b.525.6fb.d54.bbf.640
+ARCH clase=C n=16 estr=Z seed=6 paso=17 spread=9 h=13 nopt=10 g=16e4.2048.fd29.b1c6.fc80.f645.b3ab.b159.34cc.1461.1b35.e414.a7fd.59fe.a834.58fc
+ARCH clase=C n=12 estr=Z seed=2 paso=51 spread=3 h=8 nopt=8 g=2de.7cd.533.933.d6d.95c.7b3.343.fe.8c3.856.638
+ARCH clase=C n=12 estr=Z seed=4 paso=65 spread=6 h=10 nopt=8 g=2f2.59d.27a.456.64f.cc5.fbd.663.a42.9d5.8fa.760
+ARCH clase=C n=16 estr=Z seed=1 paso=18 spread=5 h=13 nopt=5 g=b75a.3565.7b52.5d11.e3cd.fe42.e3b7.e350.ccdf.e8f5.e92b.c72c.202f.16f7.8ffc.4ff1
+ARCH clase=C n=12 estr=Z seed=1 paso=55 spread=6 h=10 nopt=5 g=fde.371.a29.295.32b.896.503.629.453.c9f.3c1.225
+ARCH clase=C n=12 estr=Z seed=1 paso=57 spread=7 h=10 nopt=1 g=fde.371.229.295.32b.896.503.229.453.c9f.341.221
+ARCH clase=C n=12 estr=Z seed=4 paso=79 spread=6 h=9 nopt=28 g=262.78d.67a.456.64c.4c5.ebd.662.e02.1d7.9fe.540
+ARCH clase=C n=16 estr=Z seed=4 paso=17 spread=6 h=12 nopt=24 g=2c6e.1105.8dd3.bf61.d844.e109.f29d.1644.be2e.11c8.918d.f11d.8fda.4969.2870.1d7c
+ARCH clase=C n=16 estr=Z seed=1 paso=21 spread=4 h=13 nopt=5 g=b75a.3565.7b52.5d11.e3cd.fe42.e337.f310.ccdf.e8f5.e92b.c72c.20af.96f7.8ffc.6ff1
+ARCH clase=C n=12 estr=Z seed=5 paso=67 spread=4 h=9 nopt=10 g=4d0.458.7e0.d42.3e3.194.b1f.535.6fc.d54.b8f.648
+ARCH clase=C n=16 estr=Z seed=6 paso=29 spread=7 h=12 nopt=46 g=16c4.6048.e929.b1c6.fc80.f644.b3ab.b159.34cc.1461.5b31.e414.a7f9.59fe.ac36.58fc
+ARCH clase=C n=12 estr=Z seed=3 paso=71 spread=8 h=10 nopt=6 g=adc.8a4.fdb.d65.985.94a.bad.257.87c.c5.c.17f
+ARCH clase=C n=12 estr=Z seed=4 paso=92 spread=7 h=9 nopt=4 g=262.68d.67a.4e6.244.2cd.ebd.66a.e00.1f7.1ce.140
+ARCH clase=C n=12 estr=Z seed=1 paso=85 spread=4 h=9 nopt=18 g=7ca.4f5.43a.e35.22e.1e.103.803.e41.519.30f.188
+ARCH clase=C n=12 estr=Z seed=3 paso=77 spread=8 h=9 nopt=28 g=adc.884.fdb.d75.18d.9c8.bad.77.87c.45.c.16f
+ARCH clase=C n=20 estr=Z seed=3 paso=12 spread=6 h=16 nopt=31 g=63674.16364.43d43.6a730.5b029.7a11b.32387.7040.4306e.8444b.8a0d.14404.c4195.201ff.99a82.34438.ac872.1a069.113d.15200
+ARCH clase=C n=12 estr=Z seed=6 paso=94 spread=3 h=9 nopt=5 g=e78.558.c90.aa3.b07.509.603.f0c.2b2.1d9.8e7.49d
+ARCH clase=C n=12 estr=Z seed=4 paso=97 spread=5 h=8 nopt=31 g=260.68c.67a.4e6.244.8d.e1d.62a.e00.1d7.1ce.140
+ARCH clase=C n=12 estr=Z seed=6 paso=99 spread=3 h=8 nopt=15 g=e78.458.c90.ba3.b07.509.603.f0c.2b8.1d9.8e7.49d
+ARCH clase=C n=12 estr=Z seed=5 paso=95 spread=7 h=8 nopt=81 g=b54.440.b61.c40.be1.b94.b9f.570.ef5.d75.b8a.77d
+ARCH clase=C n=12 estr=Z seed=5 paso=101 spread=8 h=9 nopt=29 g=754.440.b61.c40.b61.bd4.bbf.560.ef5.d75.b8b.77c
+ARCH clase=C n=16 estr=Z seed=3 paso=34 spread=6 h=12 nopt=35 g=53aa.f595.75ba.dbb5.604e.9c0d.5590.e34f.54cf.c489.5b66.d428.8d6f.c096.2fdf.3aaa
+ARCH clase=C n=16 estr=Z seed=2 paso=33 spread=6 h=13 nopt=2 g=e954.c43c.e7bb.d296.a12f.f5d6.e821.9d2c.60b5.f80c.c8a6.36c1.2aa8.db75.a76f.66ff
+ARCH clase=C n=20 estr=Z seed=4 paso=11 spread=7 h=15 nopt=10 g=2fea2.5abed.25faa.d2806.4f520.5817.f1702.ed907.85ed6.ae947.d155.9e3af.365f5.f5a1b.13fb5.20e93.a784a.1b2c5.20da.12bc8
+ARCH clase=C n=16 estr=Z seed=2 paso=34 spread=6 h=12 nopt=18 g=e954.c43c.e7bb.d296.b12f.f5d6.e821.9d2c.60b5.e80c.c8a6.36c1.28b8.db75.a76f.66ff
+ARCH clase=C n=16 estr=Z seed=3 paso=36 spread=5 h=11 nopt=6 g=53aa.f595.75ba.dbb5.604e.8c0d.5590.e34f.14cf.c489.5b66.d428.8d4f.c096.2edf.3aaa
+ARCH clase=C n=12 estr=Z seed=2 paso=125 spread=6 h=10 nopt=6 g=31e.7c9.111.923.505.ac8.5a2.162.cdf.23.952.528
+ARCH clase=C n=16 estr=Z seed=5 paso=27 spread=4 h=13 nopt=12 g=993c.1474.4503.3f51.248b.5bc3.60aa.5770.d8ad.eca8.aa9e.3729.a9ab.de58.23e4.3701
+ARCH clase=C n=12 estr=Z seed=1 paso=129 spread=6 h=9 nopt=26 g=7de.485.47b.f75.46d.adc.13d.d23.4c9.29.19f.a8
+ARCH clase=C n=12 estr=Z seed=2 paso=140 spread=6 h=9 nopt=4 g=10a.fc9.190.903.584.bc0.a2.b76.cbf.a2.912.5aa
+ARCH clase=C n=12 estr=Z seed=2 paso=144 spread=7 h=9 nopt=16 g=10a.fc9.190.913.58c.bc0.1a2.376.cff.8a2.912.72a
+ARCH clase=C n=12 estr=Z seed=4 paso=154 spread=4 h=8 nopt=15 g=e66.601.c61.4a0.8c0.88d.d95.e78.c40.83.1cf.1f5
+ARCH clase=C n=20 estr=Z seed=1 paso=10 spread=6 h=16 nopt=21 g=5fc46.46c85.9a1db.69cf4.2d30c.92e08.6ec8d.a2c4e.59a14.d3130.810eb.4c1eb.f8719.202e7.48853.e595d.41325.4b0d8.bdb4b.496a4
+ARCH clase=C n=12 estr=Z seed=5 paso=153 spread=3 h=9 nopt=1 g=3b0.468.d40.962.761.69b.b1e.f21.8dd.cf1.ab6.7cc
+ARCH clase=C n=16 estr=Z seed=2 paso=42 spread=5 h=12 nopt=1 g=e954.c4bc.e7b3.d692.b52f.f5d6.e821.9c2e.6035.e80c.48be.36c1.28b8.db75.a76f.62ff
+ARCH clase=C n=20 estr=Z seed=1 paso=11 spread=7 h=16 nopt=12 g=5fc46.46c85.9a1db.69cf4.2930c.92e08.6ec8d.a2c4e.59a14.d3130.810eb.4c1eb.f8719.202e7.48843.e595d.41325.4b0d8.bdb4b.496a4
+ARCH clase=C n=12 estr=Z seed=2 paso=175 spread=5 h=8 nopt=6 g=8c2.fc9.190.912.58c.1c0.fa3.177.8fe.842.52.34b
+ARCH clase=C n=12 estr=Z seed=6 paso=176 spread=2 h=10 nopt=6 g=d0c.474.293.f61.b86.f0a.e0a.f14.b9.fc.eb.f9
+ARCH clase=C n=12 estr=Z seed=6 paso=182 spread=2 h=9 nopt=9 g=d0c.470.291.f21.b86.f0a.e02.f14.b9.fc.eb.f9
+ARCH clase=C n=16 estr=Z seed=1 paso=47 spread=7 h=13 nopt=7 g=b75a.7425.5e52.5811.738d.de42.e325.6710.ecd1.e0f5.c9a7.652c.203f.9bd3.8ffe.6761
+ARCH clase=C n=12 estr=Z seed=3 paso=168 spread=5 h=8 nopt=34 g=83a.8fd.b52.eb3.18f.8b.886.97a.a94.50c.a08.5cf
+ARCH clase=C n=12 estr=Z seed=4 paso=209 spread=3 h=8 nopt=2 g=e36.635.443.c90.acb.143.db4.658.c60.93.1cf.159
+ARCH clase=C n=16 estr=Z seed=4 paso=39 spread=4 h=12 nopt=9 g=2c4e.1505.8cd3.bb61.e884.e108.f28d.9654.3a2a.11c8.8087.f11d.8bca.4979.2870.1cfc
+ARCH clase=C n=12 estr=Z seed=6 paso=216 spread=6 h=10 nopt=1 g=40.1f4.a82.b80.982.a82.f03.63e.5a.ec.c0.7c
+ARCH clase=C n=16 estr=Z seed=5 paso=53 spread=5 h=11 nopt=19 g=793c.1470.51a1.3a51.208b.d3c7.60aa.5774.c0a5.6ca8.aa82.3609.a8af.de59.23e5.3520
+ARCH clase=C n=20 estr=Z seed=3 paso=33 spread=8 h=16 nopt=49 g=62670.163ec.47d42.6a732.b069.fe11b.3a397.5042.c306e.8544b.1820d.34004.c4394.1017f.99aa6.b4478.aec62.18869.112d.1d320
+ARCH clase=C n=16 estr=Z seed=6 paso=74 spread=6 h=12 nopt=21 g=1ede.60d9.fd09.fbc7.bca3.f250.38ab.b35b.348c.14a9.5315.205d.a7fd.59fe.242e.10bc
+ARCH clase=C n=12 estr=Z seed=5 paso=241 spread=3 h=8 nopt=21 g=d4.d8.d49.156.20b.580.a0f.b23.8ac.d0.824.5c4
+ARCH clase=C n=20 estr=Z seed=1 paso=22 spread=8 h=17 nopt=11 g=5fc46.46c85.9a1db.69cf4.2130c.92e08.6ec8d.a2c4e.79e14.d3130.411eb.4c1eb.f8719.202e7.48843.e594d.41325.4b1d8.bdf4b.492a4
+ARCH clase=C n=16 estr=Z seed=5 paso=63 spread=6 h=12 nopt=10 g=793c.1470.51a1.3ad1.608b.d3c7.60aa.777c.c0a5.2ca8.aa82.3609.e8af.ded9.31f5.3520
+ARCH clase=C n=16 estr=Z seed=5 paso=66 spread=7 h=12 nopt=5 g=793c.1470.51a1.3cd1.608b.d3c7.60aa.7f7c.c0a5.2ca0.aa8a.3689.e8af.ded9.31f5.3520
+ARCH clase=C n=16 estr=Z seed=1 paso=78 spread=5 h=12 nopt=14 g=b71e.7425.9e13.5881.7305.fe82.e300.6728.ccd1.b0f5.c1a7.212c.823f.8af3.85fa.7765
+ARCH clase=C n=16 estr=Z seed=5 paso=68 spread=7 h=11 nopt=76 g=792c.1470.51a1.3cd1.608a.d3c7.60aa.7f7c.c0a5.2ca0.ea8a.3689.e8af.ded9.35f5.3520
+ARCH clase=C n=12 estr=Z seed=1 paso=310 spread=3 h=8 nopt=4 g=f98.2e8.bb8.a37.6cd.a8e.912.a37.445.bf.911.4ed
+ARCH clase=C n=12 estr=Z seed=3 paso=301 spread=3 h=8 nopt=14 g=7ae.f69.ae9.cc7.f20.417.50e.90d.d3.c17.27b.29e
+ARCH clase=C n=16 estr=Z seed=1 paso=89 spread=4 h=12 nopt=13 g=b71e.7425.9e33.5a81.7305.fe86.eb00.6728.ccd1.b0fd.c1a7.216c.823f.caf3.a5fa.7765
+ARCH clase=C n=12 estr=Z seed=6 paso=353 spread=7 h=10 nopt=1 g=46.ff5.97b.464.ce6.8de.43f.f32.a86.582.ada.5b6
+ARCH clase=C n=16 estr=Z seed=6 paso=106 spread=5 h=13 nopt=1 g=14ce.61f9.ff89.bf47.eea2.f252.bcab.b257.3a0e.15bc.525d.215c.a7ed.59fe.2436.10fc
+ARCH clase=C n=12 estr=Z seed=6 paso=354 spread=7 h=9 nopt=20 g=46.ff5.97b.c64.ce6.8de.43f.f32.a86.582.ada.5be
+ARCH clase=C n=12 estr=Z seed=6 paso=362 spread=6 h=9 nopt=28 g=446.ff5.1fb.ce4.ce6.89e.41f.f3e.a86.582.adb.5ba
+ARCH clase=C n=16 estr=Z seed=4 paso=69 spread=7 h=13 nopt=6 g=2cee.459d.aec3.bb63.ebc2.e909.f29d.df57.3aba.5dc.287.f1bd.a9c8.597d.28f2.18fc
+ARCH clase=C n=12 estr=Z seed=3 paso=345 spread=2 h=9 nopt=6 g=32a.f61.af8.cc5.d24.c57.72e.d0c.d3.c47.2fa.2be
+ARCH clase=C n=16 estr=Z seed=2 paso=107 spread=5 h=11 nopt=24 g=e1d4.54a4.6fb3.1f30.1d2d.f95e.ac21.9d07.46bd.a90c.9de.76fc.8ba.ca65.a927.62e1
+ARCH clase=C n=16 estr=Z seed=6 paso=117 spread=4 h=13 nopt=6 g=16ce.61f1.ff81.bf41.eea2.fa12.bc8b.b257.3a0e.11bd.505d.217c.a7ed.59fe.a436.50fc
+ARCH clase=C n=12 estr=Z seed=6 paso=402 spread=8 h=9 nopt=47 g=4c2.efd.7b2.482.8a6.896.3.93f.e84.506.b0f.5b2
+ARCH clase=C n=16 estr=Z seed=4 paso=78 spread=8 h=13 nopt=26 g=2cee.159d.aec3.bbe3.eac2.e909.f29d.df5f.2aaa.5dc.287.f1bd.a8ca.597d.28f0.18fc
+ARCH clase=C n=12 estr=Z seed=4 paso=419 spread=8 h=10 nopt=1 g=b34.9a0.a1.820.8a1.f9f.d00.236.e63.5a1.b60.57b
+ARCH clase=C n=16 estr=Z seed=6 paso=124 spread=5 h=12 nopt=10 g=16ce.61f1.ff91.bf41.eea6.fa12.bc8b.b357.3a8e.91bd.f05d.217c.e7ed.5dfe.b436.56fc
+ARCH clase=C n=12 estr=Z seed=1 paso=398 spread=5 h=8 nopt=32 g=c10.230.bb0.f30.aaf.85e.aa0.254.c0c.de.909.57d
+ARCH clase=C n=16 estr=Z seed=4 paso=86 spread=7 h=12 nopt=30 g=2cee.159d.aec3.bb63.aac2.c9c9.f2bd.dd77.2aaa.55c.287.f1bd.a8ca.595d.28e0.18fc
+ARCH clase=C n=16 estr=Z seed=1 paso=107 spread=5 h=11 nopt=57 g=b71a.3425.1e2a.4a85.7301.fe86.eb00.4728.c8d1.b4fd.c2a7.a16c.8237.ca73.a5f8.7f61
+ARCH clase=C n=12 estr=Z seed=4 paso=467 spread=7 h=8 nopt=58 g=eb4.a0.381.400.a01.183.0.727.ea4.d95.389.311
+ARCH clase=C n=20 estr=Z seed=3 paso=64 spread=7 h=15 nopt=31 g=47460.14bec.43852.2a722.9064.fc01b.3a397.d842.6b24a.8554a.10209.14086.c4395.3014d.19aa3.941f8.aec62.12168.1125.19220
+ARCH clase=C n=12 estr=Z seed=2 paso=541 spread=7 h=8 nopt=64 g=382.bd5.b92.230.fce.88.392.577.2d7.d5f.290.216
+ARCH clase=C n=16 estr=Z seed=4 paso=126 spread=9 h=14 nopt=1 g=2cee.c59d.2ad3.b503.28c6.59c1.f2b5.df77.88aa.4c4.328b.d1b5.6ce8.545d.38e2.9ca
+ARCH clase=C n=16 estr=Z seed=4 paso=130 spread=9 h=13 nopt=18 g=2cee.c5bd.2bd3.b503.20c6.59c3.f2b5.df77.88ae.4c4.328b.d1a5.6ce8.545d.38e2.9ca
+ARCH clase=C n=16 estr=Z seed=5 paso=142 spread=8 h=13 nopt=2 g=315e.5c71.5881.7fe1.54c3.daca.50bb.5a7c.d009.38a8.681a.a6ae.63ff.de09.35fe.2920
+ARCH clase=C n=16 estr=Z seed=4 paso=139 spread=10 h=14 nopt=5 g=2cee.c5bd.2bd3.1543.2086.59c3.f2ad.ff77.cae.4c4.338b.d1a5.6ce8.54d5.38e2.8c2
+ARCH clase=C n=16 estr=Z seed=3 paso=125 spread=8 h=12 nopt=69 g=f28a.f08d.27aa.dbb7.a148.890c.4490.a64f.e63c.c58d.f3c4.f028.c0b.cd97.2f4b.2fbb
+ARCH clase=C n=16 estr=Z seed=4 paso=141 spread=10 h=13 nopt=22 g=2cee.e5bd.2bd3.1543.2086.59c3.f2ad.ff77.4cae.4c4.338b.d1a5.6ce8.54d7.39e2.8c2
+ARCH clase=C n=16 estr=Z seed=4 paso=142 spread=11 h=13 nopt=1 g=2cee.e5bd.29d3.1543.2086.59c3.f2ad.ff77.4cae.4c0.338b.d1a5.6ce8.54d7.39e2.8c2
+ARCH clase=C n=16 estr=Z seed=4 paso=147 spread=11 h=12 nopt=65 g=2cee.edad.9d3.1443.2084.59c3.f2ad.ff77.4ca6.4c0.338b.d1a7.6ce8.54d3.39e2.8c2
+ARCH clase=C n=16 estr=Z seed=4 paso=160 spread=10 h=12 nopt=24 g=2dee.fded.9d3.1543.2084.5bc3.e3af.fd77.4cef.4060.718b.d1a7.6caa.54d3.3fe2.8c2
+ARCH clase=C n=12 estr=Z seed=2 paso=685 spread=8 h=10 nopt=1 g=222.c65.b2.b0.a8c.ecf.222.f3c.80.f1.8a2.4b2
+ARCH clase=C n=16 estr=Z seed=5 paso=163 spread=4 h=12 nopt=6 g=335e.5c35.4883.7d61.10c3.caca.d0b9.5e74.c809.30a1.688a.a5ae.22db.de09.25ee.2960
+ARCH clase=C n=12 estr=Z seed=1 paso=658 spread=4 h=8 nopt=42 g=4b4.dfc.6a3.962.ee3.d9f.e9a.d77.eaa.954.9f7.7fa
+ARCH clase=C n=16 estr=Z seed=4 paso=198 spread=9 h=12 nopt=2 g=3d8e.7fe5.2993.3501.68a4.79d2.e3a2.f977.6cef.c842.690b.37b7.68ab.1dff.17f2.2c0
+ARCH clase=C n=16 estr=Z seed=4 paso=203 spread=8 h=12 nopt=15 g=3d8a.7fe5.2992.3501.68a4.79d2.e3a2.f977.4cef.c842.690b.37b7.68ab.9cff.17f2.22c0
+ARCH clase=C n=16 estr=Z seed=3 paso=157 spread=7 h=11 nopt=45 g=f30a.f09d.78a.9eb7.e64a.8988.5490.a66e.a625.e59d.fbdc.e428.244b.df93.2e53.2fbb
+ARCH clase=C n=20 estr=Z seed=2 paso=115 spread=10 h=16 nopt=25 g=e47a2.e2109.ca3c8.e5b16.4308.528c1.135a4.46e65.6a05f.f389d.838c1.826a8.46648.41fe6.61099.20104.40260.8c30b.973af.60e0f
+ARCH clase=C n=20 estr=Z seed=1 paso=78 spread=6 h=15 nopt=121 g=5bc46.46ec5.bb1cb.68cb4.21328.93f18.6fc87.2354e.796b4.d2132.b1eb.5c06b.e85f5.206e7.68842.95d4d.48b25.471dc.b5b4b.49224
+ARCH clase=C n=16 estr=Z seed=4 paso=217 spread=9 h=11 nopt=50 g=39c2.7be5.29b2.3100.68a4.79d6.c3a3.f977.4eef.c942.4900.37b7.68ab.18bf.17f2.2c0
+ARCH clase=C n=12 estr=Z seed=4 paso=922 spread=8 h=9 nopt=12 g=1a.d7d.bba.df7.46f.91e.b1a.c.86e.844.1a.36e
+ARCH clase=C n=20 estr=Z seed=4 paso=70 spread=6 h=16 nopt=12 g=2ee3e.5b8ed.21dab.5b887.6b501.15807.f1602.e590e.86694.2e541.2c355.9c0af.360fe.ed31b.13fa1.22e1b.a586a.1b6d5.20da.129c0
+ARCH clase=C n=12 estr=Z seed=1 paso=843 spread=7 h=9 nopt=7 g=540.d64.ffa.344.dc4.e06.d9f.54.25f.12c.877.476
+ARCH clase=C n=12 estr=Z seed=1 paso=873 spread=7 h=8 nopt=67 g=500.d20.778.714.f4c.206.b94.140.adf.d7c.a1f.752
+ARCH clase=C n=12 estr=Z seed=1 paso=926 spread=8 h=9 nopt=19 g=500.b34.ffa.b14.e0e.606.104.904.acf.93e.835.79e
+ARCH clase=C n=16 estr=Z seed=2 paso=224 spread=4 h=13 nopt=11 g=89d4.ccc0.afe1.f330.15a9.b11c.bd07.b17.46fd.a18c.2956.54c7.4878.c66c.390a.226f
+ARCH clase=C n=16 estr=Z seed=1 paso=215 spread=6 h=12 nopt=46 g=b7cc.a42c.e2b.d997.5388.fb46.2521.6319.a8f9.70b5.8047.e12c.6239.dbe3.bab8.6d2b
+ARCH clase=C n=16 estr=Z seed=1 paso=216 spread=7 h=12 nopt=27 g=b3cc.a42c.e2b.d997.5388.fb46.2521.6319.a8f9.70b5.8046.e12c.6239.dbe3.bab8.6d2b
+ARCH clase=C n=16 estr=Z seed=1 paso=231 spread=8 h=13 nopt=10 g=b3cc.2c2c.2e2b.d997.4388.fb46.2521.6319.a8f9.30b5.8046.e12e.6229.dbe7.b8b8.6d29
+ARCH clase=C n=20 estr=Z seed=1 paso=98 spread=5 h=16 nopt=4 g=5b846.46ec5.bb1c3.68cb0.23328.93f18.6ec87.354e.796b4.d2d32.f3ea.1c26b.f85b5.206f7.78c42.d5d4d.4db25.c715c.bd34b.69224
+ARCH clase=C n=16 estr=Z seed=1 paso=248 spread=9 h=13 nopt=7 g=f34c.2c2c.2e2b.d997.308.7b46.25a1.e348.e8f9.30b5.8046.a12e.6229.dbe7.b1a9.6d89
+ARCH clase=C n=16 estr=Z seed=1 paso=250 spread=9 h=12 nopt=16 g=f34c.2c2c.2e2b.d9b7.308.7b4e.25a1.e348.e8f9.20b5.8046.a12e.6029.dbe7.b1a9.6d89
+ARCH clase=C n=16 estr=Z seed=1 paso=258 spread=8 h=12 nopt=48 g=f16c.2c2c.8e2b.d9b7.308.7b4f.25a1.e348.e8f9.20b4.8046.a12e.6029.dbe3.b1a9.6d8d
+ARCH clase=C n=20 estr=Z seed=1 paso=104 spread=5 h=15 nopt=30 g=5b842.46ec5.bb1c2.28cb0.23328.93f18.6ec87.2354e.6b6b4.d2d32.f3ea.1c26b.f85b5.207f7.78c42.d5d4d.4da25.c71dc.bd343.69224
+ARCH clase=C n=20 estr=Z seed=4 paso=88 spread=6 h=15 nopt=22 g=2ee2e.5b8ed.21dab.db887.6b500.15807.b9d02.e590e.a66d4.2ed01.2c355.9e2ef.160fe.edb1b.3bfa1.66e5b.a586a.5e7d5.2a09a.129c8
+ARCH clase=C n=16 estr=Z seed=4 paso=346 spread=7 h=11 nopt=24 g=a9c6.2b55.38fb.3d04.5926.6854.21a7.ff45.7cdb.e482.2b88.e5bf.219c.9fef.8bb0.6a81
+ARCH clase=C n=12 estr=Z seed=6 paso=1240 spread=7 h=8 nopt=45 g=f6e.8c5.77b.905.604.f45.227.202.a2d.df5.a35.72b
+ARCH clase=C n=12 estr=Z seed=1 paso=1217 spread=6 h=8 nopt=54 g=94c.288.de9.bc7.c0.104.39d.e5e.26d.dca.284.28d
+ARCH clase=C n=16 estr=Z seed=6 paso=299 spread=8 h=12 nopt=140 g=12d6.b5f9.1c01.9e52.f6b.4012.b59b.a943.a4d2.f019.115e.c09c.a64f.93c2.8a20.7bca
+ARCH clase=C n=20 estr=Z seed=4 paso=99 spread=9 h=15 nopt=57 g=2ee2e.5f8ed.21cab.5b887.6b500.15807.b9d02.e990e.a66d0.2ad01.2c355.9e2ef.360fe.6db1b.3bd23.66edb.a586a.5f7d5.2a09a.109c0
+ARCH clase=C n=16 estr=Z seed=6 paso=325 spread=7 h=11 nopt=32 g=16d2.b5f1.3c00.fc50.4f6b.4012.f49b.2043.8412.2011.315f.c01c.244f.96ce.8878.694a
+ARCH clase=C n=20 estr=Z seed=2 paso=185 spread=7 h=16 nopt=2 g=e5e86.e2309.183c9.e1316.e1c8.360c0.d34b4.7275.ca01e.f608f.a3841.46401.64c9.61ff2.1ab1.a0114.80264.a62b.2b4b.1874b
+ARCH clase=C n=20 estr=Z seed=4 paso=108 spread=8 h=15 nopt=67 g=2ee2e.5f8cd.23cab.5b807.6b500.15805.bbd02.e9906.a66d0.2ad01.2c355.9e2ef.b20fe.6db5f.3ad23.66edb.a586a.5f7d5.2a09a.119c0
+ARCH clase=C n=12 estr=Z seed=1 paso=1398 spread=2 h=9 nopt=3 g=15e.cc5.64b.925.5a1.d58.2a7.852.39.c44.a36.6aa
+ARCH clase=C n=20 estr=Z seed=2 paso=189 spread=6 h=16 nopt=4 g=e5e86.a2309.183c9.e1316.e1c8.b40c0.d34b4.7275.ca01e.f608f.ab841.46401.64c9.61fd2.1ab1.a0514.80264.a62b.2b49.1876b
+ARCH clase=C n=16 estr=Z seed=6 paso=355 spread=6 h=11 nopt=79 g=97d2.b5b1.3800.fc10.4e6b.4812.f491.2043.403.a011.a95b.43c.204f.96ce.8078.664b
+ARCH clase=C n=12 estr=Z seed=3 paso=1512 spread=7 h=8 nopt=36 g=7ae.189.7e9.5a7.300.38d.204.42f.e3f.d75.b8d.700
+ARCH clase=C n=12 estr=Z seed=3 paso=1514 spread=6 h=8 nopt=29 g=7ae.81.7e9.5a5.300.38d.204.42f.e3d.d75.b8d.700
+ARCH clase=C n=20 estr=Z seed=1 paso=141 spread=7 h=15 nopt=70 g=1b860.c6c24.ab102.22ca0.23320.93f1b.6ec81.23548.b2b4.d2d30.f2ea.3d26b.f8db5.207ff.68c42.d5d45.c9a21.878dc.9d242.79226
+ARCH clase=C n=16 estr=Z seed=2 paso=372 spread=8 h=13 nopt=17 g=20da.7855.e7aa.6175.54ab.e55c.35ab.cb55.2cec.a484.6374.182.c052.c76f.34be.32a4
+ARCH clase=C n=20 estr=Z seed=4 paso=129 spread=10 h=16 nopt=15 g=2ae2c.5f8ec.23eeb.5b847.6a500.35c07.aad0e.eb906.a66d0.a2d05.2c375.de2ef.220ae.6dbdf.3ad22.66cdb.a482a.df7f5.2a89a.30bc0
+ARCH clase=C n=20 estr=Z seed=2 paso=200 spread=7 h=15 nopt=12 g=e5e8e.a2309.583c9.e1397.e1c8.b42c0.d34b4.7a7d.8a01e.f20af.ab841.66481.64c9.e1fd2.18b1.e0514.80264.ae2b.aa4d.1a76b
+ARCH clase=C n=12 estr=Z seed=4 paso=1798 spread=6 h=8 nopt=38 g=504.fcc.bd3.42.804.840.dae.a46.47.c86.243.2f6
+ARCH clase=C n=12 estr=Z seed=5 paso=1689 spread=2 h=9 nopt=6 g=b6c.6dc.32b.ce7.ec2.e8d.f1b.b3a.ac5.1f7.87a.5f9
+ARCH clase=C n=12 estr=Z seed=4 paso=1855 spread=2 h=10 nopt=1 g=584.5e4.713.2d0.94c.c82.19a.26b.257.98c.827.630
+ARCH clase=C n=12 estr=Z seed=2 paso=1791 spread=2 h=10 nopt=2 g=a46.371.5f1.dc0.a26.5d6.2f.f2c.4ae.c93.bac.699
+ARCH clase=C n=12 estr=Z seed=2 paso=1943 spread=2 h=9 nopt=8 g=b4e.3e9.eb1.c43.b24.656.cab.b46.493.b7.96c.4dd
+ARCH clase=C n=16 estr=Z seed=2 paso=479 spread=7 h=11 nopt=65 g=fe2.fa55.6da2.2140.5002.3345.b5ab.cb45.eed.25a3.b45.587.8072.426e.2096.10c2
+ARCH clase=C n=12 estr=Z seed=3 paso=2105 spread=4 h=8 nopt=37 g=110.d4c.322.862.d61.d1c.99a.440.77.404.2b2.7a
+ARCH clase=C n=20 estr=Z seed=1 paso=202 spread=8 h=16 nopt=18 g=1b120.c6964.ab102.12ca0.3320.9bf1b.2dc82.33548.488b7.92c30.2f2e8.7d36a.f4cf5.286bf.c9c42.d6d65.a9aa9.93cc4.8d902.7d226
+ARCH clase=C n=20 estr=Z seed=3 paso=211 spread=6 h=15 nopt=17 g=72f4.1e17c.91c5b.22766.2e567.f941b.9829f.cfd41.cf09a.3049.e00bc.15084.d2ba5.3139b.8993.941f2.ab866.12438.15a0.195e4
+ARCH clase=C n=20 estr=Z seed=1 paso=214 spread=9 h=16 nopt=10 g=1b120.c2964.ab102.128a0.13320.89f1b.2d882.33548.488b7.93c30.8f2a0.7d36a.f4ef5.2869f.c9c40.d6d65.a9a99.938c4.d902.3d626
+ARCH clase=C n=20 estr=Z seed=1 paso=218 spread=10 h=17 nopt=8 g=19120.c2964.ab102.120a0.13320.89d1b.2d882.23548.488b7.93c10.8f2a0.7d362.f4ef5.2869e.c9c40.d6d65.a9a19.938c4.d902.3d626
+ARCH clase=C n=20 estr=Z seed=2 paso=262 spread=6 h=15 nopt=45 g=e548e.a0319.58241.f5393.4e3ea.b4ad0.f25b4.e279.8e05a.700be.af841.66420.a4409.e4dd0.3db9.c0594.8026c.3e6b.8aa5d.5b56b
+ARCH clase=C n=20 estr=Z seed=1 paso=229 spread=11 h=17 nopt=1 g=19120.ca964.23102.100a0.13320.19d5b.2d8a2.33548.488b7.93410.8f2a0.7f162.f4ef5.28e96.e9c40.d6d63.a9ab9.978c4.d902.3d602
+ARCH clase=C n=20 estr=Z seed=1 paso=237 spread=11 h=16 nopt=42 g=19120.ca924.23102.100a0.13320.1dd5b.2dc20.33508.488b7.83410.8f2e0.7f162.f4ef5.28e96.e1c60.d2d63.a98b9.978c4.d902.3d602
+ARCH clase=C n=20 estr=Z seed=1 paso=246 spread=10 h=16 nopt=26 g=199a0.ca960.23100.104a0.1b320.1dd5b.2d822.b3509.488b7.83410.8f2a8.7f163.f4ef5.28e96.e1c60.d2d73.a98b9.978c4.d902.3d682
+ARCH clase=C n=20 estr=Z seed=1 paso=247 spread=9 h=15 nopt=28 g=199a0.ca960.23100.104a0.1b320.1dd5b.2d822.b3509.488b7.83410.8f2a8.7f163.b4ef5.28e96.e1c60.d2d73.a98b9.978c4.c902.3d682
+ARCH clase=C n=16 estr=Z seed=6 paso=676 spread=9 h=12 nopt=22 g=1a80.fc94.958a.b404.3c02.540.9720.3107.fee4.5541.837e.9113.cbdf.419a.3302.1d4e
+ARCH clase=C n=16 estr=Z seed=3 paso=706 spread=9 h=12 nopt=9 g=8012.7bdd.8a42.d2a2.8a3.bf98.1706.fe3a.1262.cdee.52e0.22b6.85ea.48a2.268a.12ad
+ARCH clase=C n=16 estr=Z seed=6 paso=692 spread=10 h=12 nopt=40 g=ba00.fc94.b582.9400.bd02.540.9720.b106.fef4.5541.937e.9113.cfdf.4197.3302.1ddf
+ARCH clase=C n=20 estr=Z seed=4 paso=269 spread=10 h=15 nopt=86 g=3aae2.464a1.b2ee0.7bc90.ea508.a2d07.ebd85.ead4f.eecf0.62c05.2ebfe.da7ed.32048.29fff.18502.d6dd9.ad80d.937fd.8bda.389f4
+ARCH clase=C n=12 estr=Z seed=2 paso=3125 spread=4 h=8 nopt=31 g=820.204.46a.9b4.b48.c4d.234.208.18.cd2.224.239
+ARCH clase=C n=16 estr=Z seed=2 paso=740 spread=8 h=12 nopt=74 g=ca8e.f8f9.9111.a943.9d46.18c2.9bba.9363.9cdc.9cc1.ab10.e77b.23f6.5c0a.2803.fdf
+ARCH clase=C n=12 estr=Z seed=6 paso=3273 spread=6 h=8 nopt=51 g=d7c.884.fc3.81.41.dc1.db5.6e.465.804.165.267
+ARCH clase=C n=20 estr=Z seed=4 paso=275 spread=9 h=14 nopt=104 g=38ee2.464a1.b2ee0.7bc90.ea508.a2d47.ebda5.ead4f.eecf0.62c05.26bff.da7ed.32048.29ffe.18502.569d9.ad80d.937fd.8bda.309f4
+ARCH clase=C n=20 estr=Z seed=1 paso=288 spread=8 h=15 nopt=46 g=1fd68.ca960.a3100.c14b1.1b328.1fd1b.28c03.b3d08.48cb7.83410.8b3e9.7f1e3.b4ebd.28eb7.e1821.f2d73.a98b1.9f8c4.c90a.3d68e
+ARCH clase=C n=20 estr=Z seed=2 paso=322 spread=7 h=14 nopt=72 g=6748e.a8599.58cc1.f5393.6e3ea.3c2d0.a25b4.2e07f.c245a.70438.b3b47.62404.24409.c0dd1.10b9.e00b6.62c.9efb.8ab1d.4a54a
+ARCH clase=C n=16 estr=Z seed=2 paso=786 spread=4 h=12 nopt=19 g=c3ee.f8d9.d121.3943.37c2.55c5.1a3b.d333.9cbd.1cd1.8b30.e74a.23fe.581a.28a7.d87
+ARCH clase=C n=20 estr=Z seed=3 paso=289 spread=5 h=14 nopt=11 g=47af0.e03c.c7c5a.a226.385e7.e911b.88a15.46d11.cf4b0.2b049.e9194.940c5.d2725.3938f.987.1277a.2b810.92630.15a5.21d64
+ARCH clase=C n=12 estr=Z seed=3 paso=4303 spread=9 h=10 nopt=1 g=5ba.4c1.4f0.561.445.4cd.73e.227.449.4c0.37f.0
+ARCH clase=C n=20 estr=Z seed=2 paso=390 spread=6 h=14 nopt=47 g=e708e.a8fa9.580c1.b5393.fc6c8.3c2c2.aa7b4.2a07f.c044a.b0c7a.22352.a2202.a4009.d0cc1.1039.f6.223c.1efb.2115.3b5b
+ARCH clase=C n=16 estr=Z seed=2 paso=1027 spread=9 h=12 nopt=21 g=fccc.bc8.d369.df67.b440.364c.f63f.1003.fc0e.346e.6b79.350b.6bfd.5f71.b54d.415d
+ARCH clase=C n=16 estr=Z seed=2 paso=1033 spread=10 h=12 nopt=76 g=fccc.b88.d369.df67.b440.364c.f63d.1003.f40e.346e.6b79.340b.ebfd.5f71.b54d.515d
+ARCH clase=C n=16 estr=Z seed=3 paso=1133 spread=4 h=12 nopt=7 g=eb4e.a6f5.5f0b.c245.69e2.6892.5c1b.5e32.1e15.18f.71c6.81f5.85c4.c433.24fd.380b
+ARCH clase=C n=16 estr=Z seed=6 paso=1176 spread=5 h=11 nopt=14 g=3206.db2d.b6cb.5c06.7380.18c2.15a4.b074.2452.8017.214c.f02a.28ff.dd95.a81a.6a86
+ARCH clase=C n=12 estr=Z seed=4 paso=4801 spread=2 h=9 nopt=5 g=19c.3c4.673.991.72d.ed4.9a6.96b.4db.c36.334.2e8
+ARCH clase=C n=20 estr=Z seed=1 paso=426 spread=5 h=14 nopt=24 g=bf478.5e900.a37c8.d35d5.53309.bfac1.52e2d.1d02c.aae1e.e3d74.5b34d.b6362.b46bd.40f7f.f18a3.205a3.25cfb.9db25.8665a.65b2d
+ARCH clase=C n=12 estr=Z seed=2 paso=5793 spread=8 h=9 nopt=27 g=18.ebc.d5a.fd7.36f.a12.b1c.10a.dc.7a.e.6e
+ARCH clase=C n=12 estr=Z seed=1 paso=6039 spread=5 h=7 nopt=61 g=794.504.6b3.680.e85.104.300.51d.6e3.95d.19f.210
+ARCH clase=C n=16 estr=Z seed=1 paso=1451 spread=7 h=11 nopt=55 g=201c.ee48.2df9.f437.2f0d.64c.2626.a04.4214.51f2.87e.2496.8208.c85f.230a.300a
+ARCH clase=C n=12 estr=Z seed=6 paso=6504 spread=4 h=8 nopt=36 g=b1c.a0c.8bb.ad7.7cd.2c4.eb8.d7c.491.87b.1d0.2cf
+ARCH clase=C n=12 estr=Z seed=5 paso=6315 spread=6 h=8 nopt=52 g=e6c.508.f19.627.6a4.fd9.621.230.426.4fd.37f.25
+ARCH clase=C n=16 estr=Z seed=1 paso=1476 spread=6 h=11 nopt=34 g=1c.6648.2d79.f427.6e05.60c.2606.4600.4204.c1f2.8fe.6414.a008.d85e.2b9a.3208
+ARCH clase=C n=16 estr=Z seed=3 paso=1566 spread=5 h=10 nopt=50 g=f8e2.4c09.c448.2206.3300.2481.4205.9421.9610.bd58.c3a6.1203.eb91.d239.b447.7785
+ARCH clase=C n=12 estr=Z seed=4 paso=6591 spread=3 h=7 nopt=14 g=8a8.7e0.db8.6e5.e4.15f.3a.91f.ea6.50a.30e.185
+ARCH clase=C n=20 estr=Z seed=4 paso=554 spread=11 h=16 nopt=24 g=ecefa.aae9.10ca0.2ac73.c34c9.2888f.9ff9b.d4377.278c0.62cc3.3ea5d.9a76f.be150.a9f5a.315c1.93c6b.2dcc4.97729.291.2b8d1
+ARCH clase=C n=20 estr=Z seed=4 paso=555 spread=12 h=17 nopt=7 g=ecefa.aae9.10ca0.2ac73.c34c9.2888f.9ff9b.d4377.278c0.22cc3.3ea5d.9a76f.be150.a9f5a.315c1.93c6b.2dcc4.97729.91.2b8d1
+ARCH clase=C n=20 estr=Z seed=3 paso=423 spread=4 h=15 nopt=19 g=871a2.784d.fd44a.4a226.7c160.a5119.8a216.cc501.cceb1.29548.99384.d5102.c2e27.3d04b.29b7.127dc.aac14.92234.199c.31de5
+ARCH clase=C n=20 estr=Z seed=3 paso=513 spread=7 h=14 nopt=100 g=838a6.2c05.7d4cb.67124.64120.85159.8e5a4.cc445.f8e78.a1500.a93c6.55103.8ae2d.504b.e28fc.115c4.a8904.9471c.499c.357e1
+ARCH clase=C n=20 estr=Z seed=4 paso=675 spread=7 h=14 nopt=44 g=e5672.6ad79.30928.39ee6.61fa3.2a9df.beab.e5778.78b6.84d9.f82db.5b17e.2e9d9.89962.b1181.a3e6a.4c0c.4d4bf.20c93.e481
+ARCH clase=C n=12 estr=Z seed=6 paso=8191 spread=2 h=8 nopt=17 g=d8c.3cc.273.243.7a4.914.18e.453.273.91e.891.621
+ARCH clase=C n=16 estr=Z seed=4 paso=2086 spread=5 h=10 nopt=21 g=1a80.1be4.b63a.8c4.34a4.dc56.82a.e81b.e002.8007.2034.e0eb.2037.dd94.a9a0.6ba4
+ARCH clase=C n=16 estr=Z seed=1 paso=1948 spread=3 h=11 nopt=1 g=c842.d185.db22.f550.2a48.bc44.939.6302.68ce.8494.3228.3175.8c2e.4db8.218f.122f
+ARCH clase=C n=16 estr=Z seed=5 paso=2153 spread=9 h=13 nopt=5 g=af76.6085.76d3.8400.8d45.c001.4395.7b46.eed1.79c5.911d.9391.6e84.d387.b3e6.6d39
+ARCH clase=C n=16 estr=Z seed=5 paso=2175 spread=9 h=12 nopt=71 g=8bf6.6885.c2d3.8400.9f65.8411.395.fb47.aed1.59d5.9138.9393.6e90.d182.3286.2dbd
+ARCH clase=C n=16 estr=Z seed=5 paso=2206 spread=10 h=13 nopt=38 g=8976.6801.e2f1.8200.df65.8c15.2b95.bf44.e6d1.c1dc.91b0.90f3.ac90.d1c6.2316.3fbd
+ARCH clase=C n=16 estr=Z seed=5 paso=2209 spread=8 h=12 nopt=66 g=8d76.4801.e2f1.c200.df65.8c15.2b95.bf44.e6d1.c1dc.91b1.90f3.2c90.d1c4.231e.2fbd
+ARCH clase=C n=20 estr=Z seed=3 paso=595 spread=9 h=17 nopt=1 g=81e62.4a461.6d448.47334.61028.8bb5b.8cd27.c3100.eaee8.e1529.a9347.56161.ba6bd.d9aa.e284c.93566.29800.95714.84b9e.6d7e1
+ARCH clase=C n=20 estr=Z seed=3 paso=599 spread=9 h=16 nopt=15 g=81e62.4a461.6d448.47334.61008.abb4b.8cd27.c7100.eaee8.e1529.a9347.56161.ba6bd.d9aa.e28cc.93566.29800.d5734.a4b9e.6d7e1
+ARCH clase=C n=20 estr=Z seed=3 paso=617 spread=8 h=15 nopt=64 g=89c62.a461.6d448.4fb34.e0008.eab4b.8cd27.c5100.ea6e8.69528.a1347.16069.ba68d.d92a.e28cc.9336f.29800.d5734.a43bc.6d5f1
+ARCH clase=C n=20 estr=Z seed=3 paso=628 spread=9 h=15 nopt=33 g=89e62.a461.6d448.4fb34.e0008.eab4b.8cd27.c5100.ea6e8.69129.a1147.6069.ba68d.992a.c08cc.9336f.29000.d1734.a43bc.6d5f1
+ARCH clase=C n=20 estr=Z seed=1 paso=692 spread=4 h=15 nopt=8 g=f64da.7c995.3e6a.a4df5.143cb.e2e8c.d2b1d.df43b.8ac5a.b3074.e9ad.bd56e.d6a84.c97e5.19c9b.a6d82.5ad3.c8a2b.a30e3.6bbe9
+ARCH clase=C n=16 estr=Z seed=6 paso=2283 spread=4 h=12 nopt=19 g=b4a8.a0e0.4d60.e421.c8c0.1f0f.3b96.3d53.1ce4.b060.c1ad.b1f4.4be1.8acb.141c.2e1b
+ARCH clase=C n=12 estr=Z seed=5 paso=9510 spread=2 h=8 nopt=13 g=d80.678.d68.286.262.b16.816.609.425.8ba.987.665
+ARCH clase=C n=16 estr=Z seed=1 paso=2165 spread=2 h=13 nopt=5 g=18e2.8d11.d228.7894.71aa.ac95.3701.c339.6cd2.58c4.c162.832b.225d.5178.279c.ca6
+PROG clase=C n=12 estr=Z seed=6 paso=9900 T=0.309 spread=5 h=10 nopt=1 acept=5439 rechF=0 corte=3041 eval=6006 seg=0.2
+ARCH clase=C n=12 estr=Z seed=5 paso=9768 spread=3 h=7 nopt=23 g=aa.96d.3f2.ac3.564.c97.69e.a6d.416.cc.170.aa
+PROG clase=C n=12 estr=Z seed=5 paso=9900 T=0.309 spread=3 h=8 nopt=13 acept=5060 rechF=0 corte=3568 eval=5514 seg=0.2
+PROG clase=C n=12 estr=Z seed=4 paso=9900 T=0.309 spread=5 h=8 nopt=29 acept=5184 rechF=0 corte=3380 eval=5699 seg=0.2
+PROG clase=C n=12 estr=Z seed=3 paso=9900 T=0.309 spread=7 h=9 nopt=23 acept=5391 rechF=0 corte=3183 eval=5896 seg=0.2
+ARCH clase=C n=16 estr=Z seed=1 paso=2252 spread=3 h=10 nopt=42 g=10e2.d19.d268.6c96.71aa.8c95.1e85.c079.3212.dd44.aa6a.866a.a355.1518.29c.1ea4
+ARCH clase=C n=12 estr=Z seed=2 paso=10652 spread=5 h=7 nopt=52 g=f2e.15.c73.221.fa6.61d.a04.a10.811.8f9.835.7d5
+ARCH clase=C n=20 estr=Z seed=4 paso=889 spread=6 h=14 nopt=3 g=74042.e9d35.8413a.6ef24.b5ea6.bb51e.9c81.25150.97aae.11d18.a027a.eb35a.74bf2.90928.b919d.486a.87331.c5cbb.2180b.36d36
+ARCH clase=C n=12 estr=Z seed=6 paso=11237 spread=3 h=7 nopt=27 g=564.74c.c83.882.460.51.933.a0c.843.482.a17.5cc
+ARCH clase=C n=20 estr=Z seed=4 paso=891 spread=7 h=13 nopt=85 g=74042.e9d35.8413a.6ef24.b5ea6.bb51e.9c81.25150.97aae.11d18.a027a.fb35a.74bf2.90928.b919d.486a.87b31.c5cbb.2180b.36d36
+ARCH clase=C n=12 estr=Z seed=1 paso=11223 spread=9 h=9 nopt=6 g=240.cfc.a02.4d2.2ca.242.ebb.e5a.0.8f5.ca.2c6
+ARCH clase=C n=12 estr=Z seed=3 paso=11476 spread=3 h=7 nopt=34 g=8b6.e95.413.970.c4f.7c9.938.223.468.8a2.936.65b
+ARCH clase=C n=16 estr=Z seed=5 paso=3032 spread=11 h=13 nopt=13 g=b632.d261.8820.30.1869.ebdf.b432.2d20.6aa0.c923.78c1.77b4.4c53.de1.9f22.4267
+ARCH clase=C n=16 estr=Z seed=5 paso=3046 spread=12 h=14 nopt=1 g=b632.d261.8820.20.1061.ebdf.b432.2d20.6aa0.8923.e8c1.77a4.4853.de1.9d22.4667
+ARCH clase=C n=16 estr=Z seed=1 paso=2829 spread=4 h=11 nopt=26 g=9d10.eaac.d65a.2146.5c45.ddc2.183c.bf22.2a9.986.b8b5.26f3.c4f5.c8a.1036.14a7
+ARCH clase=C n=16 estr=Z seed=5 paso=3280 spread=6 h=11 nopt=11 g=70c0.dfe8.85a0.5242.d0a0.ef96.e08b.e077.e826.942a.ea26.2522.e21b.dde1.35fb.37f6
+ARCH clase=C n=16 estr=Z seed=3 paso=2949 spread=3 h=11 nopt=4 g=2fe2.ca31.34b8.3134.c3ce.874f.c1b1.f855.6279.7933.9825.2683.c68c.cb8d.b3d2.74f2
+ARCH clase=C n=20 estr=Z seed=4 paso=1139 spread=5 h=15 nopt=9 g=613c0.c31d8.9e398.6f836.ada2e.77058.40923.6ca07.e4647.a0995.3a900.3a6d8.7403b.c4c2e.131bc.c9c.c5c24.81fb9.131eb.32316
+ARCH clase=C n=12 estr=Z seed=1 paso=14093 spread=2 h=8 nopt=30 g=232.1a9.298.856.a0d.83.f08.526.6c2.155.1c0.58
+ARCH clase=C n=20 estr=Z seed=2 paso=1174 spread=5 h=15 nopt=5 g=c4fca.6027d.66b52.42b03.3d506.69342.57927.b5901.1cfd.3cc2f.42b11.b07cd.b01f0.a044c.d82d5.a4230.c5ad0.4bab6.b446f.5f881
+ARCH clase=C n=20 estr=Z seed=4 paso=1163 spread=4 h=15 nopt=18 g=e13c0.c39d8.9e398.6f836.ada2e.77058.42923.68a07.f4647.a2995.ba900.3a6da.9003b.c4e6e.1213c.10c9c.4dd24.80fb9.121eb.23717
+ARCH clase=C n=12 estr=Z seed=2 paso=14377 spread=2 h=8 nopt=11 g=31c.e04.353.191.8ad.550.e24.b18.8ad.c7.862.5d2
+ARCH clase=C n=20 estr=Z seed=4 paso=1204 spread=5 h=14 nopt=29 g=e11c8.c2958.de798.6f837.bda2e.77058.52123.69a05.f4647.a2994.9a904.3969a.f08b9.c466e.1213c.30c9c.4dd74.89bb9.131ef.23717
+ARCH clase=C n=16 estr=Z seed=3 paso=3329 spread=4 h=11 nopt=19 g=4c5c.a8d0.7dc9.5bd5.a2b.dfd0.74af.706e.1e2c.1538.7b65.a53f.a7ec.dcc6.a4ed.7822
+ARCH clase=C n=12 estr=Z seed=2 paso=14921 spread=3 h=7 nopt=15 g=660.f70.588.7e4.a22.d1b.48b.14c.aae.51b.26f.132
+ARCH clase=C n=20 estr=Z seed=4 paso=1254 spread=5 h=13 nopt=26 g=631c0.c0958.de798.6f836.bda2e.7f258.52123.68a05.74647.b3db4.bb304.2929a.f2e39.c166d.3813c.74cbc.4d774.dfb9.1b1ef.3616
+ARCH clase=C n=12 estr=Z seed=6 paso=17811 spread=5 h=7 nopt=60 g=12.47d.42a.5b6.d2b.81e.c02.808.818.c00.a5e.7f0
+ARCH clase=C n=20 estr=Z seed=2 paso=1413 spread=5 h=14 nopt=52 g=d678a.f12d.e439a.26917.a52cc.1d442.27130.90b15.1aacf.add95.d0a21.b3788.90a72.c894b.f027f.32322.edda1.5ca5c.36405.17e95
+ARCH clase=C n=12 estr=Z seed=5 paso=17981 spread=4 h=8 nopt=32 g=f9a.789.710.883.fc5.7c0.630.e3b.837.4f7.2f7.199
+ARCH clase=C n=16 estr=Z seed=6 paso=4438 spread=7 h=10 nopt=128 g=37f8.c020.118.c775.f82d.d2db.eea9.c161.4c8d.6869.149.350.8031.251.83fa.50fa
+ARCH clase=C n=16 estr=Z seed=2 paso=4555 spread=9 h=11 nopt=75 g=b080.44a8.818.7df6.74ec.d9a.3218.b73b.44a8.6cc0.ebba.662c.60d9.ded9.3f1a.2481
+ARCH clase=C n=16 estr=Z seed=4 paso=4646 spread=6 h=11 nopt=25 g=dc24.5808.e639.5c56.196c.15.c618.8a00.8410.50c4.f14d.909b.ae1b.1404.864f.5dc5
+ARCH clase=C n=16 estr=Z seed=2 paso=4708 spread=6 h=11 nopt=38 g=7088.4c34.1c1a.2f55.5cee.c412.3c98.fb51.d088.2c88.da7e.d6de.edd5.52c9.bdb3.5da0
+PROG clase=C n=12 estr=Z seed=5 paso=19800 T=0.238 spread=5 h=9 nopt=5 acept=9059 rechF=0 corte=8142 eval=9989 seg=0.3
+ARCH clase=C n=20 estr=Z seed=2 paso=1561 spread=4 h=15 nopt=9 g=94780.1f63c.e198a.b6056.8528a.9d442.af828.21515.98a85.2fd13.f12a3.f1344.48ef6.f024a.f027b.11362.2ed2b.56ecc.27c04.6d7d
+PROG clase=C n=12 estr=Z seed=3 paso=19800 T=0.238 spread=5 h=9 nopt=4 acept=9693 rechF=0 corte=7437 eval=10712 seg=0.3
+PROG clase=C n=12 estr=Z seed=2 paso=19800 T=0.238 spread=3 h=8 nopt=9 acept=9392 rechF=0 corte=7821 eval=10408 seg=0.3
+ARCH clase=C n=16 estr=Z seed=3 paso=4630 spread=10 h=13 nopt=27 g=40e.4259.8d09.1ed7.c7ca.8200.a69a.e558.8494.547a.f3dd.600c.6608.dcc0.be92.65f4
+ARCH clase=C n=16 estr=Z seed=4 paso=5213 spread=4 h=11 nopt=20 g=3f8.93d0.dc48.dde5.9a43.a349.8bbf.764b.5e6b.f1f3.398c.f55c.af9e.5ea0.2b8c.1a7e
+ARCH clase=C n=12 estr=Z seed=1 paso=21564 spread=3 h=7 nopt=28 g=93e.ea5.ab3.dd1.fed.bd7.db8.f7e.cf9.cb6.3da.3ff
+ARCH clase=C n=20 estr=Z seed=1 paso=1530 spread=7 h=14 nopt=33 g=cc59e.cdd35.be4db.17905.647c7.64f02.b94.5fb55.e98fb.9d0f0.2b837.e85ea.2078a.4448c.ea2bf.f4f87.2828c.5dd34.2e9b3.cb07
+ARCH clase=C n=16 estr=Z seed=2 paso=5678 spread=4 h=11 nopt=25 g=628e.d5dd.c613.1ef3.cfae.d318.7f8a.af5b.2ef2.a9fd.f1de.83d8.a46a.17c1.477.1eb6
+ARCH clase=C n=16 estr=Z seed=2 paso=5858 spread=3 h=12 nopt=1 g=3470.82ac.b60a.7e6.d881.d70b.7289.c35a.68a8.18ee.d02d.d310.2e75.5145.2df0.cb6
+ARCH clase=C n=16 estr=Z seed=2 paso=5884 spread=3 h=11 nopt=6 g=b470.82ac.f20a.17e6.dc81.c74b.3329.431a.68e8.18ee.d039.d310.2e5d.5145.adb4.4c37
+ARCH clase=C n=12 estr=Z seed=3 paso=25440 spread=5 h=7 nopt=34 g=8c2.ed9.4c8.446.fe2.fd0.cbf.d77.8b0.432.afe.5f3
+ARCH clase=C n=16 estr=Z seed=5 paso=6554 spread=7 h=10 nopt=58 g=fe7c.e3c.481b.5fb7.e60f.fdcb.4a21.4728.44a8.dcdb.dbbb.766f.ee29.1831.1ffd.1631
+ARCH clase=C n=12 estr=Z seed=4 paso=27329 spread=5 h=7 nopt=69 g=c8.604.a82.de1.e00.648.fa9.74d.c8.cf6.afa.65c
+ARCH clase=C n=16 estr=Z seed=5 paso=6684 spread=9 h=11 nopt=81 g=fe5c.589c.422b.5b37.fa0b.7fcc.1621.1622.5c28.dcfd.5be1.f73b.6ffb.1831.1f3f.a11
+ARCH clase=C n=20 estr=Z seed=3 paso=1958 spread=10 h=16 nopt=9 g=7b7d6.dfec9.fb81.1ceb2.acd09.5a548.20a3.fde4f.ac235.5518f.c50bb.ed09e.a0e87.8067.d8f9e.869bf.a42ab.51991.a4ea3.5dd92
+ARCH clase=C n=16 estr=Z seed=5 paso=6886 spread=4 h=11 nopt=41 g=585c.5a9c.5afb.df17.f46f.9754.b835.7606.fe28.8dae.2bb8.b74f.29ff.1dd0.19f.b78
+PROG clase=C n=12 estr=Z seed=6 paso=29700 T=0.184 spread=5 h=8 nopt=9 acept=12973 rechF=0 corte=12688 eval=14532 seg=0.4
+ARCH clase=C n=20 estr=Z seed=3 paso=2105 spread=11 h=17 nopt=23 g=79ed4.eeecc.233c3.e8ca2.bac01.8e4c8.33a27.e4d2f.80084.a4c47.c7abb.656db.b8c45.6c476.eaea2.b703b.69051.1fadf.16c8b.d7ba
+PROG clase=C n=12 estr=Z seed=4 paso=29700 T=0.184 spread=3 h=8 nopt=3 acept=13049 rechF=0 corte=12685 eval=14545 seg=0.4
+PROG clase=C n=12 estr=Z seed=5 paso=29700 T=0.184 spread=5 h=8 nopt=9 acept=12373 rechF=0 corte=13426 eval=13753 seg=0.4
+PROG clase=C n=12 estr=Z seed=2 paso=29700 T=0.184 spread=5 h=9 nopt=12 acept=12511 rechF=0 corte=13360 eval=13936 seg=0.4
+ARCH clase=C n=20 estr=Z seed=2 paso=2115 spread=7 h=13 nopt=75 g=a2508.296e0.42098.b27b5.f374c.6c88a.b0212.f922e.d1e19.f49da.f591b.69720.44d92.8001d.21620.808a2.407d8.44efb.31fb4.a7d9
+ARCH clase=C n=20 estr=Z seed=3 paso=2236 spread=11 h=16 nopt=34 g=fbffa.e6e89.bb9b0.4d5d3.51c2d.e0d5.b9aa9.f5e6f.8180d.e8cc3.a529b.253d7.bcddd.cc027.6bcaa.f726d.690d5.1dec7.1e29b.b7c7
+ARCH clase=C n=20 estr=Z seed=3 paso=2245 spread=12 h=17 nopt=30 g=fbffa.e6e09.bb9b0.4d5d3.51c6d.e0d5.b9ab9.fde6d.180d.e8cc3.b529b.253d7.bcddd.cc027.6bcaa.f72ed.694d5.1dec7.1e29b.b6c7
+ARCH clase=C n=16 estr=Z seed=3 paso=6922 spread=10 h=12 nopt=10 g=d9e8.68.52d8.fcf7.e8cc.c00b.fd1f.e91d.48c1.1804.9848.f7d9.6e4d.98d8.19fd.2cf9
+ARCH clase=C n=16 estr=Z seed=3 paso=6932 spread=9 h=11 nopt=105 g=f9e8.60.5ad8.f4f5.e8cc.c00b.f51f.e91d.8c1.9804.9848.f795.6e4d.18d9.18fd.ef9
+ARCH clase=C n=12 estr=Z seed=5 paso=30900 spread=5 h=7 nopt=40 g=8c8.d08.5c0.f73.548.a48.dbd.f45.ede.9a8.9de.7eb
+ARCH clase=C n=12 estr=Z seed=6 paso=35202 spread=8 h=8 nopt=129 g=c08.10.250.7f1.7ee.618.71c.618.658.5fc.bf9.401
+ARCH clase=C n=12 estr=Z seed=4 paso=38124 spread=2 h=8 nopt=17 g=368.de8.b90.643.5a4.b93.b8b.676.277.1ed.89a.466
+ARCH clase=C n=16 estr=Z seed=3 paso=8886 spread=3 h=10 nopt=12 g=e0c2.3e1.bd98.c7d4.4b0c.7442.1dab.2d4f.30de.941a.2aec.14d4.eb64.d5a5.3039.320d
+ARCH clase=C n=12 estr=Z seed=2 paso=39313 spread=6 h=8 nopt=52 g=e66.3f1.21.140.42.147.d3b.502.cea.3.1c1.141
+PROG clase=C n=12 estr=Z seed=6 paso=39600 T=0.142 spread=5 h=8 nopt=12 acept=16457 rechF=0 corte=17671 eval=18650 seg=0.6
+ARCH clase=C n=16 estr=Z seed=2 paso=9428 spread=5 h=10 nopt=25 g=76da.f265.10ea.9925.c601.9bce.eb27.325.b6e8.99f3.a111.2268.c32f.d43.9053.577a
+ARCH clase=C n=12 estr=Z seed=3 paso=42531 spread=2 h=8 nopt=21 g=278.d04.7a.a5.b25.dd.725.328.cd2.d1.942.512
+ARCH clase=C n=16 estr=Z seed=1 paso=10517 spread=10 h=13 nopt=9 g=7c0a.fdfd.889a.bfe7.c66.ef5a.93ba.1a4e.186a.b8e8.83b.7bf.83cb.822b.8023.726e
+ARCH clase=C n=16 estr=Z seed=1 paso=10528 spread=10 h=12 nopt=48 g=7c0a.7ded.888a.bfe7.860.ef5a.97ba.3a4e.1a6a.b9e8.86b.97bf.8bcb.82ab.8023.7a6c
+ARCH clase=C n=16 estr=Z seed=1 paso=10533 spread=8 h=11 nopt=112 g=7c0a.79ed.888a.bbe7.2860.efda.97ba.3a6e.1a6a.b9e8.861.97bf.abcb.92bb.8023.7a6c
+ARCH clase=C n=16 estr=Z seed=1 paso=10534 spread=9 h=11 nopt=48 g=3c0a.79ed.888a.bbe7.2860.efda.97ba.3a6e.1a6a.b9e8.861.97bf.abcb.92bb.8022.7a6c
+ARCH clase=C n=16 estr=Z seed=6 paso=11509 spread=5 h=10 nopt=29 g=11bc.54c0.f591.3db1.b94d.b809.b12.be0f.6e5d.29c0.f98e.17f8.2cbf.57bc.2506.4b4
+ARCH clase=C n=16 estr=Z seed=2 paso=11966 spread=3 h=10 nopt=58 g=85e6.5835.9ec3.ace0.eaa2.31db.2e2d.c93d.64a1.2c54.434d.a2de.e026.9b78.1592.389d
+ARCH clase=C n=16 estr=Z seed=2 paso=12037 spread=2 h=12 nopt=8 g=85ee.913d.8e83.e6c3.7aa2.31d3.6e29.c93d.64a3.ac5c.4b4d.b6d4.e832.9b78.15d8.3a8f
+ARCH clase=C n=16 estr=Z seed=6 paso=13090 spread=4 h=11 nopt=34 g=8efe.49a5.59db.59e5.b885.b20b.f78d.d55f.eace.ad61.9ac1.e71f.4fc.cb70.a9ce.6ff1
+PROG clase=C n=12 estr=Z seed=3 paso=59400 T=0.085 spread=5 h=7 nopt=40 acept=19703 rechF=0 corte=32198 eval=22371 seg=0.8
+PROG clase=C n=12 estr=Z seed=6 paso=59400 T=0.085 spread=5 h=7 nopt=25 acept=20411 rechF=0 corte=31087 eval=23417 seg=0.8
+ARCH clase=C n=16 estr=Z seed=5 paso=14670 spread=3 h=13 nopt=1 g=3ce2.c075.179a.8264.69c6.ca0b.469b.c055.e14.c16c.a945.9531.6805.5411.32f2.eaa
+ARCH clase=C n=16 estr=Z seed=5 paso=14671 spread=3 h=12 nopt=9 g=3ce2.c075.179a.8264.69c6.da0b.469b.c055.e14.c16c.a945.9531.6825.5411.32f2.eaa
+ARCH clase=C n=20 estr=Z seed=2 paso=4444 spread=5 h=13 nopt=76 g=55d6.c5491.5f749.5ce04.fd503.19ac0.383a5.bb963.66ad5.f616c.501f.511a8.ecb7.c1384.b171f.10fc.e4afc.543d0.32b1e.16292
+ARCH clase=C n=20 estr=Z seed=1 paso=4796 spread=11 h=15 nopt=108 g=5ead6.b6db5.1a9bb.48164.e4b67.dc9de.24b9.6ff67.164be.a0491.fbc2.5d4b7.8c80.845c7.42db3.81cad.c0927.40292.b48b9.5a232
+ARCH clase=C n=20 estr=Z seed=1 paso=4798 spread=12 h=16 nopt=73 g=5ead6.b6db5.1a9bb.48164.64be7.dc9de.24b9.6ff77.164be.a0491.fbc2.5d4b7.8c80.845c7.42db3.81cad.c0927.40292.b48b9.5a222
+ARCH clase=C n=12 estr=Z seed=3 paso=74463 spread=5 h=6 nopt=112 g=1a.1fd.7ba.9d7.78f.86.10a.b3e.cde.94.114.188
+ARCH clase=C n=20 estr=Z seed=1 paso=5007 spread=9 h=14 nopt=124 g=24d72.18d51.58510.66980.9df47.59101.61693.fac48.7dc3f.a0450.5dbd7.cf59b.4cd70.cc888.63d19.63db6.c05b6.4c3c9.3fdec.12a90
+PROG clase=C n=12 estr=Z seed=5 paso=89100 T=0.039 spread=3 h=7 nopt=37 acept=17596 rechF=0 corte=61903 eval=19870 seg=1.0
+ARCH clase=C n=16 estr=Z seed=1 paso=16154 spread=11 h=13 nopt=2 g=eb2c.4008.a3a9.bfe7.2840.f14d.9c38.660c.c22d.ad8d.cac8.a659.4068.8abd.95a3.6f6d
+FIN clase=C n=12 estr=Z seed=4 tope=12 pasos=99000 prepasos=0 spread=3 h=7 nopt=23 acept=16678 rechF=0 corte=72033 eval=18849 seg=1.0 g=2ea.bf1.e18.db5.d6e.e1b.993.14b.da.827.83c.67e
+ARCH clase=C n=20 estr=Z seed=5 paso=0 spread=9 h=17 nopt=10 g=22cae.b1785.6fc23.5e051.d24c8.37b85.c7b18.27933.1bce2.e5062.1f117.2e1e5.767e6.5ddfd.5beec.56d0c.ef53a.11aa7.9f25c.50252
+ARCH clase=C n=20 estr=Z seed=5 paso=2 spread=8 h=17 nopt=11 g=22cae.b1795.6fc23.5e051.d24ca.37b85.c5b18.27933.1bce2.e5062.1f117.2e1e5.767e6.5ddbd.5beec.56d0c.ef53a.11aa7.9f25c.50252
+ARCH clase=C n=20 estr=Z seed=5 paso=3 spread=7 h=17 nopt=2 g=22cae.b1795.6fc23.5e051.d24ca.b7b85.c5b18.27933.1bce2.e5062.1f117.2e1e5.767e6.5ddbd.5beec.56d0c.ef53a.11aa7.9f25c.50272
+ARCH clase=C n=20 estr=Z seed=5 paso=9 spread=7 h=16 nopt=7 g=22cae.f1795.6fc23.5e051.d66ca.b7b85.c5b18.27d33.1bce2.e5072.17197.2e1e5.567e6.5ddbd.5befc.5690c.ef53a.10aa7.9f25e.50272
+ARCH clase=C n=20 estr=Z seed=5 paso=16 spread=7 h=15 nopt=5 g=22c2e.f1795.6fc23.5e051.de0ca.f7b85.c5b18.27d32.5bce2.e5062.17187.2e1e5.5e7e6.5ddbd.5befc.5791c.ef53a.10aa7.9f37e.50272
+ARCH clase=C n=20 estr=Z seed=5 paso=17 spread=8 h=16 nopt=26 g=22c2e.f5795.6fc23.5e051.de0ca.f7b85.c5b18.27d32.5bce2.e5062.17187.2e1e5.5e7e6.5ddbd.5befe.5791c.ef53a.10aa7.9f37e.50272
+ARCH clase=C n=20 estr=Z seed=5 paso=20 spread=6 h=15 nopt=9 g=22c2e.f1795.6f823.5e051.de0ca.f7b85.c5b18.a7d32.5bce2.e5062.17183.2e1e5.5e7e6.5ddbd.5befc.5791c.ef53a.10aa7.9f37e.502f2
+ARCH clase=C n=16 estr=Z seed=3 paso=16535 spread=2 h=12 nopt=2 g=1e7c.3538.6dd1.d993.362f.d593.6a85.a76c.c0ae.2cd1.52b7.e24d.843b.8ad6.8d6c.79a8
+ARCH clase=C n=20 estr=Z seed=5 paso=28 spread=7 h=14 nopt=54 g=22c2e.f1795.6f823.5e051.d68ca.f7b85.c7b98.a6d72.5fce2.e5062.17183.2e1f5.5e766.5ddfd.5bffc.5790c.ef53a.10aa7.9f37e.502f2
+FIN clase=C n=12 estr=Z seed=3 tope=12 pasos=99000 prepasos=0 spread=5 h=6 nopt=112 acept=21006 rechF=0 corte=66952 eval=24013 seg=1.0 g=1a.1fd.7ba.9d7.78f.86.10a.b3e.cde.94.114.188
+ARCH clase=C n=20 estr=Z seed=6 paso=0 spread=4 h=17 nopt=3 g=e4046.16c39.b4861.b8aa2.5bc42.b804e.58035.dc608.6c600.b0588.49b92.2f41e.5ac10.29812.987.3df8.212fe.12b2d.815d1.402ad
+ARCH clase=C n=20 estr=Z seed=6 paso=2 spread=4 h=16 nopt=7 g=e4446.16c39.b4861.b8ab2.5bc4a.b804e.58035.dc608.6c600.b0588.49b93.2f41e.5ac10.29812.987.3df8.212fe.12b2d.815d1.402ad
+ARCH clase=C n=20 estr=Z seed=6 paso=3 spread=5 h=16 nopt=4 g=e4446.1ec39.b4861.b8ab2.5bc4a.b804e.58035.dc608.6c600.b0588.49b93.2f41e.5ac10.29812.987.3dfa.212fe.12b2d.815d1.402ad
+ARCH clase=C n=20 estr=Z seed=6 paso=10 spread=5 h=15 nopt=6 g=e4c46.1ec39.b4861.b8ab2.7bc4a.a804e.58035.9c608.6c600.b0588.4db93.2f41f.5ac10.29812.d87.3dfa.212de.12b3d.81551.402ad
+ARCH clase=C n=20 estr=Z seed=5 paso=126 spread=9 h=16 nopt=12 g=52e2e.51391.6b831.5e011.764ae.f7195.c4a00.a4f32.1b4a2.230c3.17191.ea0c5.94726.c4f3d.5b4f8.5490c.ed53b.50ab4.be87f.538e0
+ARCH clase=C n=20 estr=Z seed=5 paso=130 spread=9 h=15 nopt=127 g=52e2e.51391.6b831.5e011.764ae.f7095.c4a00.a5d32.13482.23043.17191.ea0c5.947a6.c4f3d.5b4f8.5480c.ed53b.50ab4.be87f.538e0
+ARCH clase=C n=20 estr=Z seed=5 paso=132 spread=10 h=16 nopt=112 g=52e2e.51391.6b831.5e011.764ae.f7095.c4a00.a5d32.13482.63043.17191.ea0c5.947a6.c4f3d.5b4f8.5480c.ed53b.50ab4.bea7f.538e0
+ARCH clase=C n=20 estr=Z seed=5 paso=141 spread=8 h=15 nopt=30 g=52e2c.51190.6b831.1e411.72cae.f7095.c4a00.a7d32.13482.23041.17199.ea0d5.947a6.c4fbd.5b4e8.5480c.ed53b.50ab4.be877.538e0
+ARCH clase=C n=16 estr=Z seed=3 paso=16870 spread=2 h=11 nopt=18 g=6b98.65b4.6cda.bd45.3247.9f02.721c.f507.84ab.9c71.1bae.d62d.8ef8.c0df.28c7.3ba8
+ARCH clase=C n=20 estr=Z seed=6 paso=73 spread=5 h=14 nopt=47 g=c6c4e.1cc59.b0861.bc4b3.bbc4a.a814c.48037.94608.65620.31d80.54b9b.39617.5ab10.69011.58b.8387a.21e9e.d2b3c.a3541.680bd
+FIN clase=C n=12 estr=Z seed=5 tope=12 pasos=99000 prepasos=0 spread=3 h=7 nopt=28 acept=18029 rechF=0 corte=70408 eval=20461 seg=1.1 g=766.f45.d1b.254.60c.981.b8b.c60.67.c5b.297.2e6
+ARCH clase=C n=24 estr=Z seed=1 paso=0 spread=9 h=22 nopt=1 g=21059c.dff87c.d6e8b3.6a5c03.1db327.d0b156.de6622.bbd205.34c31.53d0d0.48a949.cd750e.838aba.b30c76.cd0bce.3116b6.30fb93.e833ce.504856.c24cda.45a2f6.c3a089.3e4e6e.2a78e6
+ARCH clase=C n=24 estr=Z seed=1 paso=3 spread=8 h=22 nopt=1 g=210d9c.dfd87c.d6e8b3.6a5d03.1db327.d0b156.de6622.bbd205.34c39.53d0d0.48a949.cd750f.838aba.b30c74.cd0bce.3116b6.30fb93.e833ce.504856.c24cda.45a2f6.c3a089.3e4e6e.2a78e6
+PROG clase=C n=16 estr=Z seed=5 paso=18000 T=0.309 spread=5 h=11 nopt=9 acept=10948 rechF=0 corte=4900 eval=11981 seg=1.1
+ARCH clase=C n=24 estr=Z seed=1 paso=27 spread=9 h=21 nopt=6 g=210d9c.dfd87c.36e8b3.62dd03.1db327.d09156.9e6622.b3d205.30839.4558d0.48b849.cd770f.c38eba.b30c54.8d0ace.3114be.30fb93.a831ce.d04a56.c24c52.45a0f6.c3a08d.3c1e2a.2e78e2
+ARCH clase=C n=24 estr=Z seed=1 paso=36 spread=8 h=21 nopt=10 g=210ddc.dfd87c.36e8b3.62dd03.1db327.d09156.9e6623.b35205.30c39.4558d0.40b949.cd770f.c38eba.b30c54.8d0ace.31143e.30fb93.a831ce.d04a56.c24852.45a0f6.c3a08d.3c1e2a.2e78e2
+ARCH clase=C n=24 estr=Z seed=1 paso=38 spread=9 h=20 nopt=27 g=610ddc.dfd87c.36e8b3.62dd03.1db327.d09156.9e6223.b35205.30839.4558d0.40b809.cd770f.c38eba.b30c54.8d0ace.31143e.30fb93.a831ce.d04a56.c24852.45a0f6.c3a08d.3c1e2b.2e78e2
+ARCH clase=C n=24 estr=Z seed=1 paso=40 spread=8 h=20 nopt=24 g=650ddc.dfd85c.36e8b3.62dd03.1db327.d09154.9e6223.b35205.30839.4558d0.40b809.cd770f.c38eba.b30c54.8d0ace.31143e.30fb93.a831ce.d04a57.c24852.45a0f6.c3a08d.3c1e2b.2e78e2
+ARCH clase=C n=24 estr=Z seed=1 paso=69 spread=9 h=19 nopt=40 g=658fdc.dbd85c.37a8b3.22dd03.b9b3e7.d091d4.9e6333.b35235.230079.4518d1.40b809.dd760f.c78eba.b30c54.dd08ca.35143f.b0fb97.a031ce.d0da45.c04852.45e8f6.c3a19d.3c5e23.2f78f2
+ARCH clase=C n=20 estr=Z seed=6 paso=134 spread=4 h=15 nopt=7 g=56c4c.1cc58.f0861.194a3.bbcc2.a854c.4e137.94618.e7e60.13d80.543bb.34317.52318.49351.dc3.8207a.21e9f.d0934.a3545.681b4
+ARCH clase=C n=24 estr=Z seed=1 paso=74 spread=10 h=20 nopt=51 g=658fdc.dbd85c.37a8b3.22dd03.b9b3e7.d091d4.9e6333.b35235.230079.4518d1.40a809.d9760f.878aba.b30c54.dd08ca.35143f.90fb97.a031ce.d0d245.c04852.45e8f6.c2a19d.3c4e23.2f78f2
+ARCH clase=C n=20 estr=Z seed=6 paso=172 spread=6 h=16 nopt=21 g=1e55c.7ccdc.f4863.d94b3.bbc4b.e454c.6e337.9660a.e7e61.12dc0.54bbb.24716.52118.c93d1.de7.8205b.2169f.90976.8356e.6a1bc
+ARCH clase=C n=20 estr=Z seed=6 paso=173 spread=7 h=16 nopt=6 g=1e55c.7ecdc.f4863.d94b3.bbc4b.e454c.6e337.9660a.e7e61.12dc0.54bbb.24716.52118.c93d3.de7.8205b.2169f.90976.8356e.6a1bc
+ARCH clase=C n=20 estr=Z seed=6 paso=228 spread=7 h=15 nopt=13 g=19442.7e8d5.f0842.d94f0.bbe6a.e67d8.4f33f.9662a.f6e60.72df0.1cbb9.4716.52059.cd3f2.2de2.8245b.179f.40336.a336e.4a1bc
+ARCH clase=C n=24 estr=Z seed=1 paso=170 spread=8 h=19 nopt=136 g=578fd4.f89878.b7e891.42df22.b9b3e7.e50ada.9e6333.f50a35.230459.47b8f9.40b909.d936af.868e1a.3b0e54.dc004c.3e161f.902bb5.60b34d.f0d2e5.40e852.45e8d7.46a1b6.3e4eab.558f6
+ARCH clase=C n=24 estr=Z seed=1 paso=171 spread=7 h=19 nopt=7 g=578fd4.f89868.b7e891.42df22.b9b3e5.e50ada.9e6333.f50a35.230459.47b8f9.40b909.d936af.868e1a.3b0e54.dc004c.3e161f.902bb5.60b34d.f0d2e5.40e852.45e8d7.46a1b6.3e4eab.558f6
+ARCH clase=C n=24 estr=Z seed=1 paso=173 spread=7 h=18 nopt=24 g=578fd4.f89868.b7e891.42df22.b9b3e5.e50ada.9e6333.f50a35.230459.47b8f9.40b909.d936af.868e1a.3e0e54.dc004c.3e161f.900bb5.60b34d.f0f2e5.40e852.45e8d7.46a1b6.3e4eab.558f6
+FIN clase=C n=12 estr=Z seed=1 tope=12 pasos=99000 prepasos=0 spread=3 h=7 nopt=40 acept=19291 rechF=0 corte=68822 eval=22071 seg=1.1 g=b2a.929.6e0.fc3.760.697.49c.76c.e9b.1bd.9fc.50b
+ARCH clase=C n=24 estr=Z seed=2 paso=0 spread=7 h=19 nopt=11 g=8022ec.f383cc.b9b36b.be81f7.16b808.c8a0d.f8680f.6d4d0b.cb768e.a6a927.7a7980.8cf6f0.616d14.2c1f55.a89dc0.cb4a3e.769186.35871a.632ab8.20edec.83045e.f76ce.8595c2.50cb4f
+PROG clase=C n=16 estr=Z seed=4 paso=18000 T=0.309 spread=5 h=11 nopt=4 acept=10674 rechF=0 corte=5169 eval=11679 seg=1.1
+ARCH clase=C n=20 estr=Z seed=6 paso=333 spread=8 h=16 nopt=8 g=19442.7be5d.e186a.b5176.d1e6a.e37dc.4713f.b6720.f6ee8.725b2.e9bb3.49516.12c7f.d3e2.a1c8.6c03.2139b.107ae.80f76.405bc
+ARCH clase=C n=24 estr=Z seed=2 paso=18 spread=6 h=19 nopt=51 g=9022ec.f781cc.b9b36b.bc8177.96f928.c8a1d.f8680f.6d4d03.cb769e.a6a125.7a7980.88f4f0.696d14.2c1f55.a89dd0.cb4a3e.769186.318712.6922ba.24fdec.83045f.f76ce.595c2.10cb5f
+PROG clase=C n=16 estr=Z seed=2 paso=18000 T=0.309 spread=8 h=12 nopt=16 acept=10255 rechF=0 corte=5575 eval=11292 seg=1.1
+ARCH clase=C n=24 estr=Z seed=2 paso=24 spread=8 h=20 nopt=10 g=9022ec.b781cc.b9b36b.be8157.96f908.c8a05.f8480f.6d4d03.cb769e.a6a125.7a7980.88f4f0.696d14.2c1f15.a89dd0.cb4a3e.769186.31871a.6922ba.24fdec.3045f.f76ce.595c0.cb5f
+ARCH clase=C n=16 estr=Z seed=2 paso=18120 spread=8 h=11 nopt=62 g=5c.bbdc.1ae3.f273.ee6b.b85c.b33f.1206.a42.7dde.1a10.a736.a6ee.9a7a.8218.787a
+PROG clase=C n=16 estr=Z seed=3 paso=18000 T=0.309 spread=9 h=12 nopt=27 acept=10173 rechF=0 corte=5809 eval=11058 seg=1.1
+ARCH clase=C n=16 estr=Z seed=3 paso=18285 spread=6 h=11 nopt=49 g=8c84.c054.dadb.f574.762e.db98.630e.9025.6068.dc74.8219.9225.6abc.9158.937e.6eaf
+ARCH clase=C n=16 estr=Z seed=1 paso=19241 spread=5 h=10 nopt=50 g=9f8c.b600.1a09.d845.8b60.b490.df18.a821.2251.ad57.5a63.66dd.e46f.9ba2.1c48.32fb
+ARCH clase=C n=24 estr=Z seed=2 paso=118 spread=7 h=18 nopt=72 g=d022e4.958948.39bbb9.bea176.d5d9cc.c8a0d.fa509b.684b55.cb7c9e.e640a5.6a7100.ced1b6.896d54.a4150d.309fd0.df483e.d69116.318f48.69aa3a.649dec.83c05f.e66cc.d8fd1.11bb5b
+ARCH clase=C n=16 estr=Z seed=6 paso=19696 spread=3 h=12 nopt=1 g=ec26.f625.f9b.6584.4d44.4f43.db30.dc0c.9c7c.3066.11bf.91f5.2fc2.520b.a0fb.49c3
+ARCH clase=C n=16 estr=Z seed=6 paso=19698 spread=3 h=11 nopt=10 g=ec26.f625.f9b.6584.4d44.4fc3.db30.dc2c.9c7c.3066.11bf.91f5.2fc2.520b.a0fb.49c3
+ARCH clase=C n=24 estr=Z seed=1 paso=256 spread=10 h=19 nopt=171 g=568fd4.b89840.356899.e29f24.b9b7e5.e78a98.9ca113.f38a35.230259.45b9b9.4c9819.9936af.d48e1a.5e0a54.dc0004.b616fb.1c0bb4.e0a1a9.b1f665.16c52.65f8d7.d681be.3276a9.26d8fa
+ARCH clase=C n=16 estr=Z seed=6 paso=20032 spread=3 h=10 nopt=27 g=be0a.9eb1.bf90.4351.666e.d3d2.92b8.d566.70ac.607f.5897.9407.de7.4315.27b8.8e7
+ARCH clase=C n=20 estr=Z seed=4 paso=5911 spread=8 h=14 nopt=64 g=37834.d7d64.e3a53.5f890.ff1cd.86b03.9c16.66018.c7c32.4b424.1eb42.9f56f.f4b5f.c4fbf.73dbb.e58.c5c1b.5095.1739e.13936
+ARCH clase=C n=20 estr=Z seed=5 paso=997 spread=9 h=14 nopt=68 g=eb4be.549b9.75d11.f1c63.25f67.ef91b.47018.28103.fccb6.c410.7231d.e613e.1007d.e0c61.60b76.503a1.2950e.56dbd.2ed6f.2929
+ARCH clase=C n=12 estr=Z seed=6 paso=97254 spread=5 h=6 nopt=120 g=d00.a80.980.2a0.620.fd8.520.f2e.ee5.dba.bf1.7a7
+ARCH clase=C n=20 estr=Z seed=1 paso=6334 spread=6 h=14 nopt=10 g=b33ce.8f5b9.65881.7ab53.de86a.21312.6499.80847.f722b.82129.2d042.6f09c.6cd27.68b5b.e9d56.37c1a.c8119.4fd2d.b791c.54393
+FIN clase=C n=12 estr=Z seed=6 tope=12 pasos=99000 prepasos=0 spread=5 h=6 nopt=120 acept=23383 rechF=0 corte=63374 eval=27530 seg=1.2 g=d00.a80.980.2a0.620.fd8.520.f2e.ee5.dba.bf1.7a7
+ARCH clase=C n=24 estr=Z seed=3 paso=0 spread=10 h=21 nopt=3 g=7b710a.cf81c9.6ee2b8.5bb037.8f698c.ea610c.42082.a9d156.610eb3.aff104.4c9100.e0d110.214e89.5f027d.ca9ab5.754e8e.84b39b.54623f.63a656.b066bf.8aa009.4c9ba5.26ed2f.194ab2
+ARCH clase=C n=24 estr=Z seed=3 paso=5 spread=10 h=20 nopt=15 g=7b710a.cf81cd.6ee2ba.dbb037.8f498c.ea610c.42082.a9d356.610eb3.aff184.4c9100.e0d110.214e89.5f026d.ca9ab5.754e8e.84b39b.54623f.63a656.b066bf.8aa009.4c9ba5.26ed2f.194aba
+ARCH clase=C n=24 estr=Z seed=3 paso=7 spread=9 h=20 nopt=1 g=7b710a.cf81cd.6ee2ba.dbb037.8f498c.ea610c.43082.a9d356.610eb3.aff184.4c9100.e0d110.214ec9.5f026d.ca9ab5.754e8e.84b39b.44623f.63a656.b066bf.88a009.4c9ba5.26ed2f.194aba
+ARCH clase=C n=24 estr=Z seed=3 paso=9 spread=9 h=19 nopt=8 g=7b710a.cf81cd.6ee2ba.dbb037.8f498c.ea610c.43082.a9d356.610eb3.aff184.4c9100.b0d110.214ec9.5f026d.ca9ab5.754e8e.84b39b.44623f.63a656.b066bf.88a809.4c9ba5.26e52f.194aba
+ARCH clase=C n=24 estr=Z seed=3 paso=11 spread=8 h=19 nopt=10 g=7b710a.cfc1cd.6ee2ba.dbb037.8f498c.ea610c.443082.a9d356.610eb3.aff184.4c9100.b0d110.214ec9.5f026d.ca9ab7.754e8e.84b39b.44623f.63a656.b066bf.88a809.4c9ba5.26e56f.194aba
+ARCH clase=C n=24 estr=Z seed=2 paso=187 spread=8 h=19 nopt=69 g=c026f4.558848.3fabb9.bea316.d1d8ed.cd8b15.f85093.6c6f55.d37cac.e240ad.626981.6ed5b6.816950.a4158d.309fd0.d1483e.d49136.300f0c.6928ae.6408ec.83c15e.8e6ecc.d8ff3.31b379
+ARCH clase=C n=24 estr=Z seed=3 paso=22 spread=9 h=18 nopt=43 g=7b710a.cfc1cd.6ef2ba.dbb037.8f498c.e8610c.443082.a1d356.210eb3.aff184.4c9100.b0d110.214ecd.4f026d.cb9ab7.754e8e.84f39b.44621f.6ba656.b4663f.888809.4c9ba5.26e46f.194aba
+ARCH clase=C n=24 estr=Z seed=3 paso=33 spread=10 h=19 nopt=103 g=7b7102.cfc1cd.6ef2ba.dbb836.8f498c.e8610c.43082.a1d356.210eb3.aff184.4c9100.b0d118.14ecd.4f026d.cb9ab7.774e8e.94f39b.44e21f.6ba656.b4663f.898809.4c8ba5.26e42f.194aba
+FIN clase=C n=12 estr=Z seed=2 tope=12 pasos=99000 prepasos=0 spread=5 h=7 nopt=47 acept=22237 rechF=0 corte=64218 eval=26598 seg=1.2 g=a20.6fc.622.972.faa.e1f.80a.c12.418.c37.bb6.6f9
+ARCH clase=C n=24 estr=Z seed=4 paso=0 spread=9 h=20 nopt=3 g=df738.e6e8b4.2cc18a.f07045.c2b383.f01883.756e08.224336.237895.4288d1.4e041.142362.932139.ab9d5b.c205cf.cf2617.fab141.b5f392.928c47.41a005.e71868.5321ee.b9c27a.57f03a
+ARCH clase=C n=24 estr=Z seed=4 paso=1 spread=9 h=19 nopt=42 g=df738.e6e8b4.2cc18a.f07045.c2b383.f01883.756c08.224336.237895.428891.4e041.142362.932139.ab9d5b.c205cf.cf2617.fab141.b5f392.928c47.41a005.e71868.5321ee.b9c27a.57f03a
+ARCH clase=C n=24 estr=Z seed=3 paso=73 spread=7 h=17 nopt=83 g=7b71c2.8fc1dd.66e2ba.dba026.97c986.e8410c.143083.a1d257.210e33.aff584.4d4300.b2d110.14ac1.6f024d.4a9eb7.e34a9e.98b79b.44ea1f.6a2656.b5662b.a90859.5caba5.26e42d.198aba
+ARCH clase=C n=24 estr=Z seed=4 paso=33 spread=8 h=20 nopt=21 g=cf738.e6e8b4.34c18a.ec3055.c3328b.f81c83.756c08.224336.237885.428891.4e061.94a362.d3e139.ab9d5b.c215c7.cf3e07.f8b150.b4f392.b28c4f.51a029.cf1864.c721ee.b9d27a.77f83a
+ARCH clase=C n=24 estr=Z seed=4 paso=57 spread=10 h=21 nopt=21 g=8f530.e6ccb4.34c18a.6c3014.c3328b.fe9c83.756d00.2e4736.2368c5.428890.4e0e3.94a362.d3a039.ab9d59.8285c7.cf7e27.f8b150.b4f3b2.b28cee.51a0a9.ef1864.d721ee.b9927a.77f832
+ARCH clase=C n=24 estr=Z seed=4 paso=84 spread=7 h=18 nopt=20 g=8e532.e6ccf5.34d58a.6c3214.c3320b.fedc83.756d02.6a4726.2260c5.c28898.4e0e7.94a262.d3a03c.a99d59.1285e7.4f7e27.f8b050.3cd3b2.b28c6e.53a0a9.ef5864.d721ee.b992fa.753a32
+ARCH clase=C n=16 estr=Z seed=4 paso=20585 spread=3 h=11 nopt=5 g=eac2.13d5.cf22.2870.32a.719c.b80b.ec23.236.1117.9884.34cd.6e62.18e9.10a5.4c5
+ARCH clase=C n=24 estr=Z seed=1 paso=441 spread=6 h=20 nopt=1 g=ce0bd4.98bd10.377c11.71b040.9c7727.87a890.95a189.fa2961.23d2d3.5a0d11.4c1a16.8d76a7.9f0d1e.6c08fe.6c0914.b2016a.18196c.c493a5.b27c75.817e93.c592de.84e18c.126689.3e98f3
+ARCH clase=C n=16 estr=Z seed=4 paso=20861 spread=2 h=12 nopt=9 g=6da8.174c.43ca.9867.5b80.21c9.642e.9c35.237.f116.28c3.3499.aa9a.9e61.8255.7288
+ARCH clase=C n=16 estr=Z seed=4 paso=20980 spread=3 h=10 nopt=38 g=8daa.114d.53e2.9ce3.5b80.a1cd.e62e.8e3d.237.75d4.7ac9.9499.ae1e.9660.8654.78e9
+ARCH clase=C n=20 estr=Z seed=6 paso=988 spread=6 h=15 nopt=45 g=97776.1fb55.98513.61a30.e832f.7e0d9.9dda3.61d60.6aad7.e691b.c50c5.843ca.684cb.94323.fae63.45176.6067.453b8.ad7b8.46e55
+ARCH clase=C n=20 estr=Z seed=6 paso=1037 spread=9 h=16 nopt=6 g=97f66.fb55.c879b.43a34.e010e.7e049.bc5a3.63544.6aad7.e6d0f.c12c5.430b.4848b.b43ab.e2a63.41166.2061.463f0.ad7bc.46655
+ARCH clase=C n=24 estr=Z seed=1 paso=494 spread=6 h=18 nopt=15 g=44035c.88bd10.777c21.753041.9c7503.c78884.958989.fa0960.63d2d3.5a4d01.481a16.8d76e6.8f0d1e.6c081e.6c0b14.b20162.d0196c.c493a4.92787d.c07e92.c582dc.80e18c.1b67ad.3f98f2
+ARCH clase=C n=20 estr=Z seed=6 paso=1071 spread=7 h=14 nopt=25 g=d7b26.1ff55.c87e3.53a70.a018a.7a04d.bd5ae.60454.62a57.76d0f.892c6.430b.4844b.f432b.e2a43.1466.226b.463f0.a73ad.46455
+ARCH clase=C n=20 estr=Z seed=6 paso=1092 spread=6 h=14 nopt=42 g=d7b26.1bf51.ca7e9.53e74.a018a.7a14d.ad5ae.60454.62a77.76d0f.a92ce.430b.4844b.f432f.d2a41.1466.622b.427f0.a73ad.46455
+ARCH clase=C n=24 estr=Z seed=3 paso=156 spread=6 h=18 nopt=5 g=fb7086.fc1d5.a2423b.9ba024.1dc9a6.e2401c.343082.a3da53.290e12.3ef584.4d2300.30d190.14ac1.6b0649.c29ab7.f34a9a.88b59b.54e2af.aa0652.95271b.ea8a59.54abe5.32e421.1dc0ad
+ARCH clase=C n=24 estr=Z seed=1 paso=505 spread=7 h=17 nopt=73 g=44035c.88bd10.777c21.753041.9c3523.c78894.958989.f20960.63dad3.5e4d01.481a16.8d77e6.8f8d1e.6c081e.6e0b04.b21162.d2196c.c5d3a4.9a7a7d.c47e12.c582dc.80e18c.1b67ad.3f98f2
+ARCH clase=C n=16 estr=Z seed=5 paso=22770 spread=5 h=10 nopt=42 g=ea92.d775.eeda.b344.bd67.a852.8f3e.6605.a45a.f4cf.7bd6.8475.461a.7bd.1687.b7f
+ARCH clase=C n=24 estr=Z seed=4 paso=191 spread=8 h=19 nopt=6 g=2e512.ac82f5.52e70a.62a314.e6308b.fedd82.626d02.4a2f32.2360ed.c6c88e.42e0e5.1422e0.93e030.a99ddd.129765.4f762f.b8b100.10d7fd.308a32.51a0a2.af5824.d5217a.2886fc.313232
+ARCH clase=C n=20 estr=Z seed=1 paso=6936 spread=10 h=15 nopt=395 g=f6d42.9e1.ef890.1cd60.9cd84.700a.a6b8b.e0756.99cdb.60c0.c6999.fa55f.8e124.35e65.7b67d.3591c.ce919.8e8c5.94c85.71dd5
+ARCH clase=C n=20 estr=Z seed=6 paso=1203 spread=10 h=17 nopt=1 g=e6f42.19f51.dc5c8.53374.be3ca.6a248.ec5bf.b2d54.26edf.5653b.a33c7.24183.840a.f47b9.72b55.1076.4629e.46df1.b626d.424d5
+ARCH clase=C n=20 estr=Z seed=6 paso=1206 spread=10 h=16 nopt=22 g=e6b42.19f51.dc1c8.53374.be3ca.6a248.ec5bf.b2d54.26edf.7653b.a33c2.24183.840a.f47b9.72b55.1076.4629e.46ff1.b626d.424d5
+ARCH clase=C n=20 estr=Z seed=6 paso=1212 spread=9 h=15 nopt=25 g=e6b42.11f51.dc1c8.53374.bf3ca.6a648.ec5bf.b2d54.26edf.7653b.a33e2.24183.841a.f47b9.72b55.1074.4629e.46ff1.b626d.424d5
+ARCH clase=C n=20 estr=Z seed=6 paso=1292 spread=8 h=15 nopt=104 g=7632a.90dd1.dd1e8.51365.fd3c2.6a40d.ee59e.e0d56.a2edf.32119.e41e2.60182.1c01c.4361.d3455.1074.4521f.40ff1.b4cfd.445d6
+ARCH clase=C n=16 estr=Z seed=6 paso=22804 spread=9 h=11 nopt=98 g=2cc8.4104.b89a.f435.ffac.d498.1201.da35.9012.84d0.c239.f095.e9fc.d81d.bcba.7fbc
+ARCH clase=C n=20 estr=Z seed=5 paso=2328 spread=10 h=15 nopt=81 g=abb2.3f9f5.6bfa2.bf30.a9b4b.ca74f.8b9b2.61147.33eff.9c13d.992c.955f.fadde.8916f.f8202.f7e7f.4d302.8d196.1d0a4.2f270
+ARCH clase=C n=16 estr=Z seed=1 paso=23454 spread=7 h=10 nopt=81 g=a7ee.5ee9.20c9.72d7.8c8.bac3.27bf.8b7f.40c1.74eb.4243.b2.422a.c26d.370a.20a1
+ARCH clase=C n=20 estr=Z seed=3 paso=7497 spread=9 h=14 nopt=212 g=c7308.507c0.94e38.7ea15.282c.9e954.514a2.12242.7f223.71d8f.f3246.5e23c.4e741.dddb9.eb92d.7928.e2fee.14708.97f4b.56425
+ARCH clase=C n=20 estr=Z seed=3 paso=7522 spread=10 h=15 nopt=119 g=cf30a.507c1.94638.7ea15.282c.9e454.514a2.12242.6f203.74d8f.d3266.5e218.f6541.dddb9.fbb2d.6929.e7eee.15308.97f4b.57425
+ARCH clase=C n=20 estr=Z seed=3 paso=7526 spread=11 h=15 nopt=45 g=c720a.547c1.94628.7ea15.2828.9e454.514a2.12242.6f202.74d8f.d3266.5e218.e6541.dddb9.fbb2f.6928.e6eee.15308.97f4b.57425
+ARCH clase=C n=24 estr=Z seed=4 paso=385 spread=6 h=19 nopt=1 g=228788.26dce4.5be722.f7ab11.267988.4ade86.430f02.436b33.2008dd.10d8ed.7ea067.8d33fa.9b8a32.298c9c.4202b6.4e362f.8038cc.10d4ff.f08c1a.50bc24.ae160c.d4251b.acc4ec.751808
+ARCH clase=C n=24 estr=Z seed=2 paso=509 spread=9 h=19 nopt=15 g=c4f414.d1a02c.8361bb.db5f76.200b4d.21be4e.aa5238.aeeb04.89e89c.e1fcf8.c3aa29.f387b8.c92269.a597a7.7b83cd.756fa3.b4ff2e.944ccc.3ba081.3451c8.8fc80a.deaf0.80de0b.533fcf
+ARCH clase=C n=24 estr=Z seed=2 paso=530 spread=10 h=20 nopt=6 g=c4b514.d1aa4c.8361bb.9b5f76.a00b4d.21be4c.aa423a.aeeb04.89e89d.c16cfa.c3aa29.f387ba.c90029.a187a7.7983cc.756da3.b4ff2e.940ccc.3b8081.3451c8.8fc80a.de8f0.80de03.533fdf
+ARCH clase=C n=24 estr=Z seed=2 paso=535 spread=10 h=19 nopt=97 g=c4b514.d1aa4c.8361bb.9b5f76.a00b4d.21be4c.aa403a.aeeb04.abec9d.c1ecba.c3ab29.f387ba.c90029.a187a7.7983cc.756fa3.b4ff2e.940dcc.3b8081.3451c8.8fc80a.de9f0.80de03.533fdf
+ARCH clase=C n=24 estr=Z seed=4 paso=419 spread=6 h=18 nopt=12 g=22878a.24dce5.5fe522.f7a811.267988.4adf86.430d02.436b33.8f5.10d0a1.3ea067.8d31fa.9b8a32.298c9c.a02b6.4e362f.8038cc.10d4fd.f08c1e.50fc24.ae160c.54241b.ac80ec.551808
+ARCH clase=C n=24 estr=Z seed=2 paso=551 spread=9 h=18 nopt=40 g=c4b514.91aa4c.8369a3.9b5f72.b009c9.21be4c.a2423a.aeeb14.bbcc9d.c1ecea.c3bb29.f3c7be.c90429.a986a7.798bcc.756fa3.b4ff2e.940dcc.3b8081.347188.cfc91a.de9f0.90de01.533fdf
+ARCH clase=C n=24 estr=Z seed=4 paso=492 spread=5 h=18 nopt=2 g=2247ca.21fce5.5dc53a.77aa15.2ef98c.4ed786.590d83.436773.4008f5.3074a9.34e2e7.9d215a.928232.98e9a.a06b7.66343e.9a28ce.15d0b9.fa8c3c.e56874.a71e4c.dc861b.ac81ec.7d1800
+ARCH clase=C n=24 estr=Z seed=4 paso=499 spread=5 h=17 nopt=12 g=2247ca.21fce5.5dc53a.77aa15.2ef98c.4ed786.590d83.436773.4008f5.3074a9.34e2e7.9d215a.928232.98e9a.b06b7.67343e.9ae8ce.15d0b9.fa8c3c.f56874.af1e4c.dc861b.ac81ec.7d1800
+ARCH clase=C n=20 estr=Z seed=6 paso=1886 spread=5 h=13 nopt=24 g=2700e.ecd55.a48b.7ca55.6c08a.9ae00.ce00a.78814.f3602.1ad28.bdb26.b76aa.68d01.20b65.40c5b.416fe.e0fa8.13d9b.1d1da.10d62
+ARCH clase=C n=20 estr=Z seed=5 paso=2901 spread=5 h=14 nopt=10 g=46afa.13b69.632e8.68447.efe21.4e557.31eaf.19e45.c3622.e91d7.ea9f8.444d3.7c3d6.e4537.33831.616b8.a50c2.9f65c.bf3d.32710
+ARCH clase=C n=20 estr=Z seed=5 paso=2986 spread=11 h=16 nopt=31 g=e6af4.2a40.413e9.a8524.6bea1.5761d.2d687.1fe55.c060c.ed9f7.ea9f8.4693.382f4.c04b3.18ae1.e56d8.a50a0.d9659.2a735.3a709
+ARCH clase=C n=16 estr=Z seed=3 paso=24187 spread=8 h=11 nopt=54 g=cfde.c43d.dd33.9f33.de6f.6f9e.291.4c61.2e2d.179.b9bf.e5bd.841c.d20.8b7.1c1f
+ARCH clase=C n=16 estr=Z seed=3 paso=24355 spread=7 h=10 nopt=46 g=deb6.4405.6d7b.1414.6ead.6f95.a84.471.6224.7d71.3abf.a675.4609.8f34.9337.6801
+ARCH clase=C n=20 estr=Z seed=1 paso=8220 spread=5 h=13 nopt=53 g=f2060.19a50.f9db0.3c340.f6d46.60c85.be61b.79824.ce01c.c244a.14274.e90b6.3a886.7d351.ea558.c79ce.34df.78fd.8ebb5.4cb55
+ARCH clase=C n=24 estr=Z seed=1 paso=872 spread=8 h=18 nopt=218 g=e0303a.a2971d.647a22.ad3913.906eab.8cca95.bef400.c16330.b1fe8a.7afdb6.decb52.e8673c.1a034f.dbcbdd.ceaff4.4c6762.d62188.717642.99c46c.54fe68.cf3750.20b4f.9bee85.556dfb
+ARCH clase=C n=24 estr=Z seed=1 paso=876 spread=9 h=18 nopt=97 g=e0203a.a2971d.647a22.ad3913.906eab.8cca95.bef400.c16330.b17e8a.7afdb6.decb52.e8773c.1a0b4e.dbcbdd.ceaff4.4c6662.d62188.717642.99c46c.54fe68.cf3750.20b4f.9bee85.556dfb
+ARCH clase=C n=16 estr=Z seed=1 paso=26333 spread=2 h=12 nopt=6 g=5234.4578.729.dc86.dc23.2997.9582.6e68.1a66.e585.82de.21b8.2159.daa0.a29b.6658
+ARCH clase=C n=24 estr=Z seed=3 paso=566 spread=8 h=18 nopt=108 g=68e7de.1c4241.d0ab79.850985.6b0ee5.293ad4.109237.8c9639.c2fc0d.dc04f7.7c2b91.48853c.1121e0.7bd525.252103.9c29c5.107038.782110.10c68a.f2aeb3.cfb646.ca6431.3a2f15.38838c
+ARCH clase=C n=24 estr=Z seed=3 paso=628 spread=11 h=20 nopt=1 g=68e79e.3c4261.e0abf9.c9a985.620645.2b2cc6.119236.8c942d.c2ec0d.be2457.788bb1.48052c.1120c0.7bd32d.252103.8d25cd.18f068.382330.60c282.f3aeab.cb3642.ce6637.3c2d1d.38838c
+ARCH clase=C n=24 estr=Z seed=3 paso=636 spread=11 h=19 nopt=2 g=68e69e.3c4261.e0abf9.c9a985.620645.2b2ec6.118236.8c942d.c0ec0c.be2477.788bb1.52c.112080.7bd32d.52103.8d25cd.18f068.382230.e0c282.f3a6ab.cb3642.ce2637.3c251d.3c838c
+ARCH clase=C n=24 estr=Z seed=3 paso=648 spread=12 h=19 nopt=36 g=68e49e.3ce261.e0abf9.c9a985.620645.2b26c6.118236.8c942d.e0ec0c.be3476.788bb1.50c.112280.7b532f.5a103.df45cf.18f068.38a230.e0c282.f3a6ab.cbb642.ce2737.3ca51d.3c838c
+ARCH clase=C n=24 estr=Z seed=3 paso=649 spread=11 h=18 nopt=57 g=68e49e.3ce261.e0abf9.c9a985.620645.2b26c6.118236.8c942d.e0ec0c.be3476.788bb1.50c.112280.7b532f.5a103.dd45cf.18f068.382230.e0c282.f3a6ab.cbb642.ce2737.3ca51d.3c838c
+ARCH clase=C n=24 estr=Z seed=3 paso=701 spread=10 h=18 nopt=38 g=68c49e.38c2e9.e0bb71.e9ad83.620605.2b3686.118206.88952b.e0e88c.bf1476.78aab9.40150c.102aa4.69152c.58103.fd45cf.8e268.b80230.e8c200.f7a6ab.8a9642.cea73f.2cad1d.3e838c
+ARCH clase=C n=24 estr=Z seed=2 paso=973 spread=8 h=18 nopt=95 g=80e57c.51aabc.8fa183.ed5a53.22c60b.e776c3.2e8029.efcd26.a5485.f9e43a.ad6bb1.26048a.c26128.939627.6d97b9.c62d7.fc66ae.fc39f4.83ccec.e3c7cc.e32202.1b4ef8.1b52aa.1f36ad
+ARCH clase=C n=16 estr=Z seed=2 paso=26628 spread=2 h=11 nopt=11 g=d2ba.f705.64e2.5951.29c9.3bc5.c9bc.c75.2e7a.9523.a386.e1f8.c22b.d36.184f.1e43
+ARCH clase=C n=24 estr=Z seed=2 paso=1040 spread=9 h=17 nopt=27 g=e0e53e.9128ed.8f8083.2d4a93.a24509.ef76c3.2b8022.efc92e.85691.fbe128.ac6931.26048a.c26120.939623.6f97b9.c62c5.dc62ee.fc7af4.a3ccac.e3c7ec.e32202.5e4ef9.3b52a1.1f36b7
+ARCH clase=C n=24 estr=Z seed=4 paso=728 spread=7 h=17 nopt=105 g=a2c10c.a29cac.1dc01b.d5a297.df71cc.7eddc2.7b59b0.64747a.449071.f12408.22f2a2.a4b062.308df2.288e98.5a04f5.d33d2f.ba825c.15c473.4209bc.716074.8bd27c.493ee3.2cc3f8.118a1b
+ARCH clase=C n=24 estr=Z seed=2 paso=1082 spread=11 h=19 nopt=55 g=e0e57e.9128e9.878029.2c0297.a65549.ef76c7.eb8233.efc92a.483691.bbd168.ac6931.260482.d26330.97d523.6fb6b1.862c5.dc62e6.fc7af4.a36cbc.e3c7e8.e33202.1e4ef9.1b51e1.1f36f7
+ARCH clase=C n=20 estr=Z seed=5 paso=4117 spread=4 h=16 nopt=2 g=5e078.f5af0.4ccd8.9c5d5.db24f.3fec3.e51bf.68d6e.ae2c8.fa932.bc8ac.d46a6.da072.c5331.a2d6f.b17bd.49e3b.c7e2.93ad7.4ff5a
+ARCH clase=C n=24 estr=Z seed=3 paso=1170 spread=9 h=17 nopt=79 g=facb90.e439a0.2dfc0.700d00.414241.634ac2.5144b4.b95d67.56ce8f.7d1d35.5c23cc.b033af.9bca86.b0c02.cf91f5.d05105.4472f0.807125.514702.f07681.cc9fc9.80aab.1dc77b.1ad883
+ARCH clase=C n=20 estr=Z seed=2 paso=8302 spread=11 h=16 nopt=22 g=8226.88a41.b09d1.42240.36064.eced1.8dabe.b7b64.29284.7edeb.e0220.9b2e6.949c0.1ca98.9b2f0.16b63.2fa94.507b4.a0628.45ce6
+ARCH clase=C n=20 estr=Z seed=2 paso=8319 spread=12 h=16 nopt=68 g=a226.aaa61.a29d1.42240.36064.eced3.8dabe.b7f64.a9284.fedeb.602a0.9b2e6.949c0.1ca9f.b2f0.36b63.2ba90.587b6.a0628.41be6
+ARCH clase=C n=20 estr=Z seed=2 paso=8328 spread=13 h=16 nopt=102 g=a226.aea61.a29d1.42240.36264.eced3.dabe.b6f64.a7284.fedfb.602a0.9b2e6.94940.1cb9f.b3f2.36a63.2ba90.587b6.a0628.41ba6
+ARCH clase=C n=16 estr=Z seed=6 paso=30841 spread=11 h=13 nopt=2 g=b354.ab98.401.ebf2.fdeb.5058.fdb9.c65a.405b.a08b.48d4.345a.6871.5a5b.b5f8.42db
+ARCH clase=C n=16 estr=Z seed=6 paso=30938 spread=11 h=12 nopt=38 g=b060.8290.3920.e1e0.f2e2.5bdd.fbb9.7b7a.daec.99f2.2000.33e4.ebf5.5cdd.b1f8.535b
+ARCH clase=C n=24 estr=Z seed=2 paso=1424 spread=10 h=18 nopt=203 g=772e5a.15357d.f6822a.321107.f6fd43.2eec06.e33913.4d2100.b63cda.c2b805.ec2933.e65771.b82b5a.f157f3.7da830.84234.1460c3.640b7d.3b4db7.a4d4a0.c5711f.8e7d7d.926ed5.783f54
+ARCH clase=C n=24 estr=Z seed=2 paso=1452 spread=11 h=18 nopt=86 g=f76e5e.15357d.b6902b.321087.f6fd43.2eee46.633933.6d2108.b63cd2.c2b021.ec2933.c65571.f82b5e.f157f3.7da831.84234.1c60c3.740b7d.334db7.b1d4a0.ef711f.9e75fd.927ed1.783f15
+ARCH clase=C n=24 estr=Z seed=2 paso=1532 spread=12 h=20 nopt=3 g=af6c7e.d7395d.b6aa2b.311007.f7fde3.2edf15.673913.7d2f10.a43cf2.c2b0a4.7939b1.eee5f7.f8277a.f11fd7.fd8831.a84a34.c64db.640a77.3349f7.b1dca1.ec749e.1efdfd.927ed2.58fb17
+ARCH clase=C n=20 estr=Z seed=5 paso=5134 spread=12 h=17 nopt=10 g=29138.288.75328.57257.1349.9f85.19398.11762.fcef5.559fe.a49a0.2a720.d22fd.e9808.a870c.56961.93cc.c6d05.ab30c.67500
+ARCH clase=C n=24 estr=Z seed=2 paso=1670 spread=7 h=17 nopt=78 g=a35d7e.9730dd.bd336b.919047.53fde3.1eff95.7b3d1f.186e32.847875.c2c4a4.3c7af1.ca75f1.2cad7f.391df6.758fb1.a45238.8605f.780a73.e8d526.b73ce4.ca64fe.8ef445.964a50.7c8b0f
+ARCH clase=C n=20 estr=Z seed=6 paso=4217 spread=11 h=17 nopt=7 g=7e7ce.8e425.32063.3c251.98b08.3406.e3a0d.40801.14211.1b559.b7223.bb0d0.2ae60.45e67.8a50b.55a1b.28f1d.91c4d.8a0c1.64c52
+ARCH clase=C n=20 estr=Z seed=6 paso=4225 spread=11 h=16 nopt=38 g=7e7ce.8a425.36063.34251.9cb08.3406.a3a0d.40801.14211.1b559.b7223.bb0d0.3ae60.45e67.8a51d.55a13.29f1d.91c4d.8a081.64c52
+ARCH clase=C n=16 estr=Z seed=6 paso=33750 spread=2 h=11 nopt=6 g=9b40.bcd0.e288.a2a4.47c2.ee48.8433.461e.fc11.28bd.51f2.1323.2d03.532e.a5b4.416f
+ARCH clase=C n=20 estr=Z seed=6 paso=4298 spread=10 h=15 nopt=241 g=3ed8c.8e224.b61fb.3c955.9cbcc.3406.abc1c.40815.1421d.19112.a7061.af0d9.38e60.18c67.f8d1f.f7a5b.2f31d.9dc4d.8c080.6cc56
+ARCH clase=C n=24 estr=Z seed=4 paso=1201 spread=9 h=18 nopt=83 g=a0ced4.323b54.23d59b.b50584.42b8a7.50ad50.72fda3.7e6c5d.911c6e.b0c003.e0b1ed.f531f3.916d56.c5cf2.4a32c5.f00675.aa190c.a140d6.482888.956080.889bea.c38ecf.24ccf0.3b9f09
+ARCH clase=C n=24 estr=Z seed=4 paso=1222 spread=8 h=18 nopt=117 g=aa8cd4.3233f4.23d59b.b40504.3f887.50ad42.72fd23.7e6c17.911c6e.b0c002.e0b1ed.f531f1.916d56.c5cf2.4a32d4.f00675.8a1914.a140d7.482888.956081.889bea.828ecf.4cce0.3b9f09
+ARCH clase=C n=20 estr=Z seed=5 paso=6025 spread=5 h=13 nopt=39 g=be0aa.2c3e5.69c1a.4e9d5.75aec.7bc53.69eba.6015b.6828a.c4152.ac064.1807c.36074.8d029.3b61b.6d6f.85831.855f7.803fc.72601
+ARCH clase=C n=20 estr=Z seed=6 paso=4705 spread=9 h=14 nopt=110 g=74088.e0004.fd13a.23295.f90ac.bba94.e800.75239.80804.c4a8.90200.81160.648bc.d8068.592c5.a6274.a64b5.d90bf.a7097.7ad36
+PROG clase=C n=16 estr=Z seed=5 paso=36000 T=0.238 spread=7 h=12 nopt=5 acept=20311 rechF=0 corte=11338 eval=22405 seg=2.1
+ARCH clase=C n=24 estr=Z seed=4 paso=1408 spread=10 h=20 nopt=59 g=a0355c.3af7fc.c3e51b.949d07.b99f07.7d2042.62fda3.742c42.13a5f.b8ed12.e432df.3c03d8.11655b.89d7e7.523246.c1225e.f4b134.8c4046.4b0ca8.62a32.815aba.810ef3.5c4e4.33a61d
+ARCH clase=C n=20 estr=Z seed=3 paso=11117 spread=5 h=13 nopt=63 g=50f0c.7eeb4.67abb.81bf5.565ee.ce6de.fb3b8.86d7e.b7ad9.98d6f.482b3.2038f.ca14c.111f6.c01b6.e1662.82353.c8946.2d477.3d3e8
+PROG clase=C n=16 estr=Z seed=4 paso=36000 T=0.238 spread=6 h=12 nopt=26 acept=19640 rechF=0 corte=11952 eval=21767 seg=2.3
+PROG clase=C n=16 estr=Z seed=1 paso=36000 T=0.238 spread=5 h=11 nopt=4 acept=18375 rechF=0 corte=13488 eval=20238 seg=2.3
+PROG clase=C n=16 estr=Z seed=3 paso=36000 T=0.238 spread=7 h=12 nopt=7 acept=19134 rechF=0 corte=12758 eval=21019 seg=2.3
+ARCH clase=C n=20 estr=Z seed=2 paso=10234 spread=9 h=14 nopt=57 g=9cd5e.a0d.bbbe3.55363.381c1.8edcc.b1f3d.c3734.cdcfd.298ce.6b9e1.ab767.a8fcc.ca4.c8129.f5f35.805d.89e54.c588.2d9e5
+ARCH clase=C n=20 estr=Z seed=2 paso=10375 spread=10 h=15 nopt=148 g=8cce4.c88fc.99bf3.b5372.1806e.ae9df.b5b3f.6b327.c8aec.e19cc.4b801.cb767.28ecc.ca0.40069.c1db7.c005c.12e8.9cf82.58b6f
+PROG clase=C n=16 estr=Z seed=2 paso=36000 T=0.238 spread=7 h=12 nopt=8 acept=18088 rechF=0 corte=13758 eval=19958 seg=2.3
+ARCH clase=C n=20 estr=Z seed=2 paso=10741 spread=11 h=15 nopt=113 g=fe3ec.9c94c.d23fb.b9377.fe0ec.a865d.d883f.1a215.5d20f.4d9ad.38020.3242.6cb08.28895.41313.737fb.85df.b439.8d355.4007f
+ARCH clase=C n=20 estr=Z seed=3 paso=11738 spread=6 h=14 nopt=136 g=afa2.31ca5.f283a.a1054.baa2c.ef117.5a808.b7f03.288a1.71891.57083.b23d7.786aa.8ccf5.c24a0.83171.e1ed6.51bbe.b5664.5e8bc
+ARCH clase=C n=24 estr=Z seed=4 paso=1725 spread=10 h=19 nopt=33 g=801534.b986e4.821e8b.f0304.9b8541.15d043.e0feb2.4fbd46.84b299.a74d4e.f732d7.fc02c4.19c5e5.af85c0.e11260.b331f2.fcf6ba.aca69c.732fa8.83389a.59c32.c7ee42.254cc0.2bef57
+ARCH clase=C n=24 estr=Z seed=2 paso=2464 spread=6 h=18 nopt=53 g=4b1af2.63fa59.b41dc0.da0ed2.c2302b.447191.4f468f.1bf86d.5d1824.edbc4b.375a4c.49e78f.55c7b7.5a8ab2.bc1ce2.713a82.269fc3.b924db.395764.d66bc9.8ef58c.47c606.a8bb7b.5a421c
+ARCH clase=C n=24 estr=Z seed=4 paso=1874 spread=9 h=17 nopt=148 g=240570.aa2c90.a38ea8.c61354.1ec58b.b4f045.e8fea9.4bff56.8caa99.b6edcc.f63ad7.ed17c6.bece8.ad97e2.e412f0.ba33f4.303884.bc969e.e26f39.82b9d2.438630.c7ee67.344cc8.2eef6e
+ARCH clase=C n=24 estr=Z seed=1 paso=1905 spread=7 h=16 nopt=107 g=2b8998.64f6fc.7232a2.377be3.e62043.b6980e.166a9a.c46b4f.fdbe89.f9b9ce.8d6902.8587e9.fa232e.a3d7de.ef24ca.8e2b23.d06f09.b4f07d.eacdfa.24d701.e3136c.9e733f.155396.37ffb0
+ARCH clase=C n=24 estr=Z seed=4 paso=1898 spread=11 h=19 nopt=33 g=240570.aa2c90.ae8eb8.c61354.1ee58f.b4f145.e0fea9.5bff56.8caab9.b6edcc.b6bad7.ed57c6.bece8.bd97f2.e41af0.fa37f4.303880.bc969e.b26f3d.82b996.47a6b0.47ee67.30c8c8.eef6e
+ARCH clase=C n=16 estr=Z seed=6 paso=42674 spread=8 h=11 nopt=114 g=cab0.1210.8e98.d7d4.ce6f.6091.cd18.da2d.448.ec9f.d35c.82d5.48a.4220.a6f9.4edd
+ARCH clase=C n=16 estr=Z seed=2 paso=41048 spread=7 h=10 nopt=106 g=5588.8584.df9a.3cc5.2304.30c0.4228.6f2f.3e97.fdd4.138f.438c.e72d.13b8.1ac5.1206
+ARCH clase=C n=16 estr=Z seed=1 paso=41594 spread=11 h=12 nopt=52 g=3dec.e844.f9f3.4061.3fa4.181d.480f.5c15.8815.810.4891.e7f7.20b5.1817.cce.906
+ARCH clase=C n=16 estr=Z seed=3 paso=42539 spread=11 h=13 nopt=6 g=4382.88cd.c742.b982.700.900.4906.9f0b.defd.3d95.d394.f3ea.f88.ca08.2d45.2d8e
+ARCH clase=C n=16 estr=Z seed=3 paso=42543 spread=12 h=13 nopt=11 g=4382.89cd.c742.b982.700.900.4906.9f0b.deff.bd95.d394.f3ea.f88.ca08.2d45.2f8e
+ARCH clase=C n=16 estr=Z seed=5 paso=47631 spread=10 h=12 nopt=24 g=e9de.a2c9.9999.b9f7.51ed.a8d8.cc3b.bf3f.a89d.2082.28c0.85ed.a09c.97ab.51.39ef
+ARCH clase=C n=24 estr=Z seed=1 paso=2355 spread=11 h=19 nopt=45 g=27280c.3696d4.5298eb.3b12e5.3b58a2.56861c.bd20e.341d1e.71ca80.fba96a.2a20a2.5c8395.5360de.a45601.e6b150.464b66.1a1359.d5d67f.bae8a3.350e58.af1bbe.5c679b.22db24.166200
+ARCH clase=C n=24 estr=Z seed=4 paso=2596 spread=9 h=16 nopt=170 g=a4fb28.2bfa78.d8f378.b00007.2a8006.1ffb07.a2f086.904a40.649a25.725da7.724200.abf3a3.90cb67.368867.aa9ee7.637977.b08822.1cee72.622121.824836.8336ac.5ef5b.48704.1958cd
+ARCH clase=C n=24 estr=Z seed=1 paso=2371 spread=12 h=20 nopt=24 g=27390c.3696d4.52986b.3312e5.3b58a2.56861c.1bd20e.b41c1a.71ca01.fba96a.2a20a2.5c8395.5360df.a45601.e6b150.464b66.1a1359.d5d67f.3ae8a3.350e50.ef1bfe.5c679b.32db24.126280
+ARCH clase=C n=24 estr=Z seed=1 paso=2426 spread=9 h=17 nopt=134 g=f290c.361694.72986b.224265.298d82.5e040c.1ec20c.b41c12.718e11.fbb94a.2f21b2.5c0395.114286.a44601.a7b048.264354.1e5711.d5c66f.bbece3.350e71.ef1be6.5ce79e.320b24.166280
+ARCH clase=C n=24 estr=Z seed=4 paso=2626 spread=10 h=18 nopt=24 g=a4fb38.2bfa58.58f370.b00103.2e8007.1ffb45.baf4a6.904a40.641a2d.627da7.72d240.abd3a3.94cf67.268267.aa9ee7.637c77.a08822.1cee72.223131.824876.a214ec.15ef5b.8704.1958c9
+ARCH clase=C n=24 estr=Z seed=1 paso=2478 spread=11 h=18 nopt=66 g=f2d2c.72b68c.32386b.234267.290d80.5a050d.16400c.b41412.758e31.fbf90a.6f21b3.7e8315.3b4286.a44607.b33248.260b02.1e5719.d5de6f.bbadc1.351e31.ef5be6.5cff9e.320f22.166280
+ARCH clase=C n=20 estr=Z seed=5 paso=10524 spread=7 h=13 nopt=44 g=cefe4.56434.10cfb.64ab4.db4ae.6a29f.50705.53a3d.60641.97de9.f1b57.9068d.90690.682b3.5020b.62031.45ed6.a528.1e5fb.1e11
+ARCH clase=C n=24 estr=Z seed=1 paso=2523 spread=10 h=18 nopt=39 g=73d2e.70b6dd.32186b.2366e7.290582.1a250d.14420e.ff141a.7d9631.fbf94a.2f21bb.7e8205.bb4387.a6462b.b23248.260b02.1c1799.d4fead.bbadc1.351fb0.ef5be6.5cff9e.320b82.167280
+ARCH clase=C n=20 estr=Z seed=5 paso=10730 spread=8 h=14 nopt=129 g=fab66.7d711.77d61.5c030.62a.6861d.3d685.e0940.76687.93d73.f8376.10285.44246.4c305.1b14e.7646b.6cf4f.185e7.9b5af.40681
+ARCH clase=C n=24 estr=Z seed=1 paso=2730 spread=12 h=19 nopt=23 g=7b7ce.7a7f9d.b27b63.2201e3.149ca2.349cdc.f443ad.73177b.bd46cf.fab9c7.7f01b3.7e1236.ba6ab7.a01207.f01146.460231.140581.d49e8f.338d71.701f02.cf5ff6.4c7fee.3acec2.127344
+ARCH clase=C n=24 estr=Z seed=1 paso=2746 spread=13 h=19 nopt=29 g=7b7c6.7a7f9d.b25b63.2201e2.149ca2.3494dc.f443ad.73377b.9c46cf.fab9c7.1b21b3.7e5216.ba6ab7.a01683.f01946.460231.140481.d49e8f.338971.301f02.cf5ff6.4c7aee.32cac2.127344
+ARCH clase=C n=24 estr=Z seed=4 paso=3016 spread=12 h=20 nopt=7 g=bf9c.43900.dfbb71.bca551.26c3ed.e782d4.282bc.c52f71.ce5c9f.6ff4f5.b06b89.3e8587.41c307.31068f.a89710.675a7d.4b2a4.f08b74.998bbe.d44b0c.ee2c0c.92ee38.9a93a4.7e45ac
+ARCH clase=C n=24 estr=Z seed=4 paso=3021 spread=13 h=20 nopt=15 g=80bf9c.43100.dfbb71.bcb551.6c3ad.e782d4.282ac.c52f71.ce5c9f.6ff4f5.b06b89.3e8585.41c30f.31068f.a89710.675a7d.4b2a4.f08b74.998bbe.d44b0c.ee2c0c.92ee28.9a93a4.7e45ad
+ARCH clase=C n=24 estr=Z seed=4 paso=3045 spread=12 h=19 nopt=99 g=80bf94.43110.ddbb71.bcb450.6c7af.a781d4.282ac.c42f71.eedcb7.6ff4d5.b06b99.368585.41c30f.11068f.a89710.6a5b7d.43224.f08b70.b90bbe.d4c30c.6e2c0c.96cf28.9a9384.6e45ad
+ARCH clase=C n=24 estr=Z seed=4 paso=3049 spread=11 h=18 nopt=277 g=80bf94.43310.ddbb71.bcb450.6c7af.a781d4.282ac.c42f71.ee7cb7.6ff4d7.b06b99.368585.41c30f.11078f.a89710.2a5a7d.43224.f08b70.b90bbe.d4c30c.6e2c0c.96cf28.9a1384.6e45ad
+ARCH clase=C n=20 estr=Z seed=6 paso=10325 spread=8 h=14 nopt=191 g=dd8f2.e3e05.1254a.31024.a2b01.98c89.97d85.95861.e3854.e0012.e3866.5d5f3.64dcb.f4556.738c1.60821.e68ed.df71a.bff03.727f3
+PROG clase=C n=16 estr=Z seed=5 paso=54000 T=0.184 spread=5 h=11 nopt=8 acept=28137 rechF=0 corte=19329 eval=31329 seg=3.3
+ARCH clase=C n=24 estr=Z seed=4 paso=3432 spread=7 h=16 nopt=55 g=a2bc6e.b6576d.83b223.422163.8a9660.c561df.a7a13b.8c2f20.c1dcea.a1496.873b93.d6f581.7b2f17.561ced.9a8922.104955.841564.2c7e5f.cb2ce2.265290.60f802.5a1043.b43928.454df7
+ARCH clase=C n=16 estr=Z seed=4 paso=53043 spread=8 h=11 nopt=73 g=fd68.8c80.bad0.9021.5804.fec9.98a5.f966.881.2024.3023.d1f7.2cfd.96a5.88b1.68ef
+ARCH clase=C n=16 estr=Z seed=4 paso=53088 spread=7 h=10 nopt=53 g=ac68.8880.aad8.8025.7844.f6c9.d9b5.f966.28c0.2024.2021.d1d7.28f0.97b5.88f0.68ef
+PROG clase=C n=16 estr=Z seed=1 paso=54000 T=0.184 spread=5 h=11 nopt=43 acept=26328 rechF=0 corte=21237 eval=29356 seg=3.5
+ARCH clase=C n=20 estr=Z seed=3 paso=17217 spread=7 h=13 nopt=64 g=5cbfc.7cc00.98049.f4105.a6801.43901.7a605.fae01.56029.d0c1.6b0c2.ff0b3.50e20.7cdf0.a2b1b.f2ec7.b9cf.cecda.2bdeb.2c89c
+ARCH clase=C n=24 estr=Z seed=1 paso=4123 spread=8 h=17 nopt=99 g=3a5022.a63265.5dbb3a.a85664.1a4744.bfc70f.93f69a.eb9240.3b5234.a30dfe.3e5278.8b3204.390dcf.760846.118579.cb40e4.bedbe4.61aff3.512426.b19dbd.ed7575.db37ab.36a084.398aea
+ARCH clase=C n=20 estr=Z seed=6 paso=13052 spread=7 h=13 nopt=70 g=9841c.956fc.ee36b.a55e7.8e4e3.add5e.1eabe.a105a.ca42c.50446.db33b.4b060.caa.8cd54.9207e.52d75.c643.c00ac.a8f04.665bf
+ARCH clase=C n=24 estr=Z seed=3 paso=4265 spread=5 h=18 nopt=2 g=d89142.942d31.bc3e70.5efd50.47050e.2ad206.bd260d.f1f100.567a9b.4b9564.a5b25e.deb10e.c34fad.54dce.3b31a8.c40ea9.5c76d0.a05b38.b1ad5e.414a6d.6549cf.d644e4.b99b99.669cc7
+ARCH clase=C n=24 estr=Z seed=3 paso=4273 spread=5 h=17 nopt=34 g=d89142.842d31.bc3e70.5efd50.47050e.2ad206.bd260d.f9f100.567a9b.4b9564.a5b25e.deb10e.c34fad.54dce.3b31a8.c40ea9.4c76d0.a85b38.b1ad5e.434aed.4449cd.c644e4.b99b99.669cc7
+ARCH clase=C n=24 estr=Z seed=3 paso=4313 spread=4 h=18 nopt=24 g=e8d142.846db1.bc3670.5efd50.4f050e.2ad606.bd268d.d97042.567a1b.5bd564.a5b27e.deb10a.c34fad.254dce.2b33ab.f40e29.2c76d0.285b38.b1ad5e.c34afd.448bcc.87e465.989b99.6c9cc7
+ARCH clase=C n=20 estr=Z seed=5 paso=14968 spread=6 h=14 nopt=91 g=92158.158bc.6418a.975d7.dcaeb.d5e92.fea19.843e.34c0d.b6070.779a8.ea572.6e42a.1e49.5177e.518d0.6c77b.d1f44.3dc74.20a79
+ARCH clase=C n=20 estr=Z seed=1 paso=18871 spread=3 h=14 nopt=4 g=f608a.d4d01.1e6d0.277e1.7ae64.17b98.6521c.a1f2d.ec4aa.c40fc.8099e.694b2.cc8e8.b003d.a136f.71914.ea037.1e9d9.99b53.57783
+ARCH clase=C n=20 estr=Z seed=5 paso=16034 spread=11 h=15 nopt=50 g=20696.8cf35.d4ddb.63c94.f8ecf.5842.20134.9001d.e1c46.43813.6291f.3d73e.70b28.608.a0826.40812.21894.95d59.971c.24196
+ARCH clase=C n=20 estr=Z seed=1 paso=19169 spread=3 h=13 nopt=20 g=b472c.d4d88.4e691.63483.aa744.4fcc1.77ab0.81c6e.1d613.4a555.883bf.950e2.c89e8.f027c.b8967.75734.ee943.1e059.9b26e.57c93
+ARCH clase=C n=20 estr=Z seed=1 paso=20030 spread=2 h=14 nopt=5 g=4b53a.6f231.3af00.88e51.38ab.8c193.73288.b9a70.c4c25.170ce.dc90d.a059c.442d3.e8257.89722.164af.686c4.d28c6.b3543.66da8
+PROG clase=C n=16 estr=Z seed=2 paso=72000 T=0.142 spread=5 h=11 nopt=6 acept=32856 rechF=0 corte=30373 eval=37065 seg=4.7
+ARCH clase=C n=16 estr=Z seed=1 paso=73835 spread=6 h=10 nopt=90 g=ef86.375d.1083.bf92.f90a.a900.9402.200d.b23b.10b.984b.7439.ad5e.99bb.8811.7579
+ARCH clase=C n=20 estr=Z seed=5 paso=19950 spread=4 h=15 nopt=13 g=9e99a.dbaa9.a7250.32643.fa525.dd3d2.fa52c.59a23.ebc71.160ae.b9958.66583.b65a6.db5f.a3a25.a25f3.216fb.1dd5c.809f2.4d577
+ARCH clase=C n=20 estr=Z seed=2 paso=24229 spread=8 h=14 nopt=79 g=7fdf0.a8ca0.f9b70.71410.722ad.d7b97.95a05.5ca33.f2225.1f4.5080b.334e7.e286d.a9931.900e1.d2087.6cdfd.d391f.b95bd.6f166
+ARCH clase=C n=24 estr=Z seed=4 paso=5842 spread=4 h=18 nopt=9 g=476826.25de79.bb98d1.9bde2.635346.e7e18b.514f9e.960e6c.b65c78.de94d2.b60bca.a8b5cf.7e0b1e.ab8829.138173.cf6a2e.20e07f.60f7b5.5897a3.c4ba0c.8457c4.833d36.8e9271.78afa4
+ARCH clase=C n=24 estr=Z seed=2 paso=6946 spread=7 h=16 nopt=96 g=bf9db8.8522ec.769172.b6c143.eff705.7be3c7.d78fae.702663.d9d47d.e10cf2.b47bd1.da4641.2cc515.3284b2.621d38.29317d.808373.b4687d.2a145f.849931.22ded.86f6bd.4bf4.2b0f5b
+ARCH clase=C n=24 estr=Z seed=2 paso=7072 spread=5 h=18 nopt=6 g=b94f8a.85660d.268572.7441c3.efb604.7ee344.558fac.312249.59d46d.e088f3.c37157.da4241.2cc510.b284b2.521d2b.253374.8c85d3.946c34.23907e.811931.e269e9.94b2bd.904f78.7b2e13
+ARCH clase=C n=24 estr=Z seed=2 paso=7078 spread=5 h=17 nopt=19 g=b84f8a.85660d.268572.7441c3.efb604.7ee344.548fac.312249.59d46d.e088f3.c37157.da4241.2cc510.b284b2.501d2b.253374.8c8592.942c34.23907e.811931.e269e9.94b2bd.904f78.7b2e13
+ARCH clase=C n=20 estr=Z seed=2 paso=26333 spread=3 h=13 nopt=12 g=73882.cf615.e7952.91d70.2c2ce.9a588.8e51c.fa031.1c86c.cb812.f286a.da70d.e20f.5ee7.3b156.25bf2.e4da9.dc495.30e87.30eee
+ARCH clase=C n=24 estr=Z seed=2 paso=7238 spread=4 h=18 nopt=43 g=a47f8a.856249.54c7f8.e48147.3bb804.fec344.3599ae.638e45.58d66d.2159a7.c33185.df12d1.cef51.a29413.501327.2d31fc.8c8ed2.7c2cb0.4b986f.b79930.aa4974.9aa2f9.864dac.792c2b
+ARCH clase=C n=16 estr=Z seed=2 paso=87695 spread=5 h=9 nopt=168 g=428a.6add.1d7a.b8b7.1d6e.85c.9836.d70b.c94.1483.bb94.957e.6edc.540a.3083.cc8
+ARCH clase=C n=24 estr=Z seed=3 paso=6807 spread=6 h=17 nopt=27 g=bd5ec4.b16030.c73511.e09610.c0b7ae.271a92.71b01.c86131.a888d4.e7a479.3121d.354161.ec47d.64c296.fd3883.c13318.b8ce67.c01664.707a65.915181.2d4803.d56b2b.26e29c.2bc39f
+ARCH clase=C n=16 estr=Z seed=4 paso=89767 spread=6 h=10 nopt=65 g=d108.1c30.1b8.d775.f56e.d79e.f398.2164.9cfd.c068.993a.9502.6d7b.90d0.9279.6f79
+ARCH clase=C n=20 estr=Z seed=3 paso=27404 spread=8 h=14 nopt=51 g=10a20.24c00.c8808.9b9f4.98ae8.ba9d9.8beb8.4bf78.44a8.304d1.923c2.a60ff.20c8.5dce8.1a902.f60fc.e639.8a22.a084.8c7c
+ARCH clase=C n=20 estr=Z seed=3 paso=27432 spread=9 h=13 nopt=112 g=10830.20c08.c8808.9b9f6.9dee9.b89d9.8aeb8.4bf78.44a8.2c4d0.923d2.a60ff.2098.ddcc8.9ab10.f62fc.e439.8a22.a084.ec7c
+ARCH clase=C n=20 estr=Z seed=3 paso=27436 spread=10 h=14 nopt=108 g=10830.20c88.48808.9b9f6.9dee9.b89d9.8aeb8.cbf7a.44a8.2c4d0.923d2.a60ff.2098.ddcc8.9ab10.f62fc.e439.8a22.a084.ecf8
+PROG clase=C n=16 estr=Z seed=4 paso=90000 T=0.11 spread=7 h=10 nopt=78 acept=40035 rechF=0 corte=38560 eval=45891 seg=5.9
+PROG clase=C n=20 estr=Z seed=4 paso=28500 T=0.309 spread=5 h=15 nopt=16 acept=17980 rechF=0 corte=7407 eval=19661 seg=5.9
+PROG clase=C n=20 estr=Z seed=3 paso=28500 T=0.309 spread=5 h=14 nopt=17 acept=17572 rechF=0 corte=7870 eval=19178 seg=6.1
+ARCH clase=C n=20 estr=Z seed=6 paso=24811 spread=4 h=14 nopt=7 g=369ee.d4fb1.d2079.cf395.6de2e.7c657.2e425.9610b.9d88b.3fc3a.38272.b1313.4cb18.1c2cd.833fb.73778.8afa7.48e71.2903e.1498e
+ARCH clase=C n=20 estr=Z seed=1 paso=24989 spread=7 h=13 nopt=97 g=1dec2.c772d.371ca.3fd26.b4100.f050a.1a05.84d05.aa4be.11043.c21ab.830c9.9ea4f.15d0e.b309f.d1109.cf23d.413c.98422.5ddb2
+ARCH clase=C n=16 estr=Z seed=3 paso=97074 spread=3 h=9 nopt=72 g=206e.cb55.57a3.b901.f382.ac05.7103.9f14.64de.4496.13a4.30aa.acdc.9979.356.30ba
+ARCH clase=C n=24 estr=Z seed=3 paso=7586 spread=7 h=16 nopt=26 g=4a6c30.ae1184.aeedf2.4df880.7abbe5.185395.d3c194.8eba7e.d3fa76.e721b0.c57005.ff519d.4e6dba.e1579d.d2bd6d.6a41dc.902f48.8dbd7.c01e8e.a298bf.e14970.d8aa16.34ff59.3d6fc6
+ARCH clase=C n=24 estr=Z seed=2 paso=8489 spread=12 h=19 nopt=388 g=a5817a.cac5b5.867392.d59691.1d890f.581343.158721.7c830e.775ef7.34c1ec.7dc14a.13b110.16492c.28c804.cfb706.bc6edb.b84d59.5c5906.72d7dd.e3e4b2.c79ff8.8da781.9e45aa.79c00f
+ARCH clase=C n=20 estr=Z seed=5 paso=27940 spread=4 h=14 nopt=29 g=ac04e.5a3f9.e3ed1.b0263.2df26.c7d5a.89baf.77646.ada72.ad1de.270b4.b1174.58ff4.d04a6.e07b1.11353.8b88a.c4f9d.270a6.36b6d
+PROG clase=C n=20 estr=Z seed=1 paso=28500 T=0.309 spread=5 h=15 nopt=2 acept=16531 rechF=0 corte=9119 eval=17977 seg=6.9
+PROG clase=C n=16 estr=Z seed=5 paso=108000 T=0.085 spread=5 h=10 nopt=39 acept=41051 rechF=0 corte=54621 eval=46716 seg=7.1
+PROG clase=C n=16 estr=Z seed=6 paso=108000 T=0.085 spread=5 h=10 nopt=21 acept=41788 rechF=0 corte=53635 eval=47739 seg=7.2
+ARCH clase=C n=16 estr=Z seed=1 paso=112094 spread=4 h=10 nopt=51 g=13c8.c424.69da.7f05.1524.6412.2905.7f05.94dd.5089.d1ba.20cc.a799.d8ec.a6ae.7502
+ARCH clase=C n=20 estr=Z seed=3 paso=33902 spread=4 h=14 nopt=43 g=5e0fa.71841.623c0.516b1.ac309.cbcc9.cc3a7.4526d.1c454.3acdc.b328.97222.e0caa.8e25.f89d1.36771.ecb0b.1d216.950ef.55870
+ARCH clase=C n=20 estr=Z seed=6 paso=31873 spread=11 h=15 nopt=105 g=9f2fa.21001.e1aa0.234a1.81281.5198d.f7d01.afb3d.f32e0.40195.59048.190e4.e0dff.981c9.c00c1.62c81.22d61.591ce.2d764.71d5
+ARCH clase=C n=20 estr=Z seed=6 paso=32008 spread=12 h=16 nopt=12 g=b92fa.256c5.d18aa.b3ca5.2381.510cd.f7fa3.ef77f.83ad0.409d3.510ca.b34c.e6def.fd9d8.130c2.62881.2646d.1b0cb.b6e4.31cd
+ARCH clase=C n=20 estr=Z seed=6 paso=32185 spread=13 h=17 nopt=4 g=352da.266e5.90afa.86bf5.8220d.e744e.63faf.3764f.17848.c28df.800e2.c034c.221e1.e13fa.201ab.10000.48185.470e3.b2a60.42e3c
+ARCH clase=C n=20 estr=Z seed=1 paso=32696 spread=8 h=14 nopt=89 g=dbb76.2c025.8d023.94b80.5fd81.a1b07.94c01.1e018.df039.89029.95050.37079.7cf35.9c991.a3dde.d3397.ebdd9.15822.19111.1e76d
+ARCH clase=C n=24 estr=Z seed=3 paso=9048 spread=8 h=17 nopt=83 g=82c730.5632d0.2363e0.699db0.5ce6eb.d5af9d.feaf96.9dba7e.fbb66d.48f5f7.782b79.9eb4e8.64b8a.cf8ff6.159215.f66bf9.9061ac.20b947.c0f8f2.602fd8.c1cdf2.8a854c.1ca77a.35a9e1
+ARCH clase=C n=16 estr=Z seed=5 paso=127917 spread=4 h=10 nopt=94 g=932a.cad5.1e82.3d1.72a.f5d1.dbaa.4f6e.36f9.51df.71b4.50c6.6f65.d520.bee2.6063
+ARCH clase=C n=16 estr=Z seed=4 paso=126081 spread=7 h=9 nopt=107 g=dbf8.5210.c090.f771.f4af.1a99.c009.d735.4089.10ab.8098.5021.eabb.9018.99df.74dd
+ARCH clase=C n=24 estr=Z seed=2 paso=11201 spread=5 h=16 nopt=14 g=8e1868.bc2ac0.892f10.225c61.cadee4.815ad9.ce0dbb.13a072.9d8444.252436.ff35c.63d07f.b56c39.e71686.6a9c38.714d90.b8bfa4.786cd9.b83743.274557.479182.cffa0a.32e850.253177
+FIN clase=C n=16 estr=Z seed=3 tope=16 pasos=180000 prepasos=0 spread=3 h=9 nopt=28 acept=35062 rechF=0 corte=129367 eval=39540 seg=9.4 g=caf2.3b2d.ed52.3832.aaad.809b.bb05.2631.5246.a5d3.ca84.945f.294a.52de.a505.4e75
+ARCH clase=C n=24 estr=Z seed=5 paso=0 spread=13 h=20 nopt=103 g=98f968.bfa188.80440.777cb3.3bac68.6ff19.c40c15.c6060a.3f0c23.def8a0.2259fc.32d779.31ce29.78c23b.3d3e29.f73a33.dad11a.698fba.48c3ea.d76317.e9fb1b.52fd1a.bfa2c8.5982c3
+ARCH clase=C n=24 estr=Z seed=5 paso=2 spread=14 h=21 nopt=7 g=98f968.bfa188.80440.f77cb3.3bac68.6ff19.c40c15.c6060a.3f0c23.def8a0.2279fc.32d779.31ce29.78c63b.3d3e29.f73a33.dad11a.698fba.48c3ea.d76317.e9fb1b.52fd1a.bfa2c8.5982cb
+ARCH clase=C n=24 estr=Z seed=5 paso=32 spread=12 h=21 nopt=35 g=ade96a.2fb1d9.804c8.3f7cb7.3aac6a.2be19.c40c17.c6060e.3b0e03.ced9a0.2279fc.32d779.39ce2a.78c43b.3d3e09.d73a33.dad10b.698fba.48c2cb.d7731f.e9f918.527d1b.bfa2c0.5982c1
+ARCH clase=C n=24 estr=Z seed=5 paso=40 spread=11 h=21 nopt=6 g=a9e96a.2fb1c1.804c8.3f7cb5.3aac68.2be19.c40c17.c6060e.3b0e03.ced9a0.2279fc.32d779.79ce2a.78c43b.3d3e09.973a33.dad10b.698fba.48c2ca.d7731f.e9f918.d27d1b.bf32c0.7982c1
+ARCH clase=C n=24 estr=Z seed=5 paso=56 spread=10 h=21 nopt=12 g=a9e96e.2f31c1.1804c9.3f7cb5.3aac68.2be19.e52c17.c6060e.3b0e03.ccd9a0.2179fc.165779.79ce2a.58c47b.3d3e09.9f3231.dad54b.6989ba.c8caca.d7f31f.a9f91c.d2555b.af32c0.7d82c1
+ARCH clase=C n=24 estr=Z seed=5 paso=57 spread=9 h=21 nopt=1 g=a9e96e.2f31c1.1814c9.3f7cb5.3aac68.2be19.e52c17.c6060e.3b0e03.ccd9a0.2179fc.165779.79ce2e.58c47b.3d3e09.9f3231.dad54b.6989ba.c8caca.d7f31f.a9f91c.d2555b.af32c0.7d82c1
+ARCH clase=C n=24 estr=Z seed=5 paso=58 spread=9 h=20 nopt=36 g=a9e96e.2f31c1.1814c9.3f7cb5.3aac68.2be19.e52c17.c6060e.3b0e03.ccd9a0.2179fc.165779.79ce2e.58c47b.393e09.9f3231.dad54b.6989ba.c88aca.d7f31f.a9f91c.d2555b.af32c0.7d82c1
+ARCH clase=C n=24 estr=Z seed=5 paso=61 spread=8 h=20 nopt=67 g=a9e96e.2f11c1.9814c9.3f7cb5.3aac68.2be19.e52c17.c6060e.3b0e03.ccd9a0.2179fc.165779.79ce2e.58c479.393e09.9d3231.dad54b.6909ba.c88aca.d7f31f.a9f91c.d2555b.af32c0.7d82c5
+ARCH clase=C n=24 estr=Z seed=5 paso=78 spread=8 h=19 nopt=126 g=a8e96c.2f11c0.9804c9.3f7cb5.7aac68.ba59.e52c37.c6020e.1b0e03.dcd9a0.21795c.164779.79c62a.18c479.393e09.9d3231.dad54a.61099a.c88aca.d5f31f.a9fb1c.d2545b.af12d0.7d82c5
+ARCH clase=C n=24 estr=Z seed=5 paso=79 spread=9 h=19 nopt=87 g=a8e96c.2f11c0.980489.3f7cb5.7aac68.ba59.e52c33.c6020e.1b0e03.dcd9a0.21795c.164779.79c62a.18c479.393e09.9d3231.dad54a.61099a.c88aca.d5f31f.a9fb1c.d2545b.af12d0.7d82c5
+ARCH clase=C n=24 estr=Z seed=5 paso=103 spread=11 h=20 nopt=17 g=e9f96c.2f1160.980489.bf7cb5.5a8c68.aa5b.b52833.c6000c.1b0e03.dc5920.21391c.164779.79c60b.30c469.193a09.9d3031.dad54b.61099a.c88aca.55d31f.a9fb5c.d2344b.af1291.7582cd
+ARCH clase=C n=24 estr=Z seed=5 paso=120 spread=11 h=19 nopt=4 g=e9f97c.2f1060.980489.bf7cb5.528c69.8ab5b.bd2833.c6000c.1b0e21.dc5920.21391c.1f4779.79c60b.38c469.93a09.9d3031.dadd4b.61099a.c88aca.55fb6f.a9bb5c.92344b.8f1291.7582cd
+ARCH clase=C n=24 estr=Z seed=5 paso=128 spread=11 h=18 nopt=75 g=e9f97c.2f1860.981489.bf7cb5.528c69.8ab5b.bd2833.c6000c.1b0e21.dc1920.21391c.5f477b.78c60f.38c469.93809.9d3031.dacd4b.21099a.c88aca.55fb6f.a9bb5c.92344b.8d1a91.7582cd
+ARCH clase=C n=24 estr=Z seed=5 paso=131 spread=10 h=19 nopt=10 g=e9f97c.2f1860.981489.bf7cb5.728c69.8ab5b.bd2833.c6800c.1b0e21.dc1920.21391c.5f477b.78c60f.38c469.93809.9d30b1.dacd4b.21099a.c88aca.55fb6f.a9bb5c.92345b.8d1a91.7582cd
+ARCH clase=C n=24 estr=Z seed=5 paso=156 spread=9 h=18 nopt=25 g=e1f97c.ef1860.1a1089.bf5ca5.728461.8eb5b.ad0833.46800c.1b0e21.dc1920.213918.5b476b.50c60f.38c421.93829.9d30b1.dacd4b.21099e.c882ca.55eb6e.a9bb1c.92245b.8d1a93.75824b
+ARCH clase=C n=24 estr=Z seed=5 paso=250 spread=8 h=18 nopt=55 g=f1e87c.ef1840.ae0281.bf5ca1.528441.c149.af8933.46040c.3b0e60.4c1904.3d0998.57474b.1c20a.338001.419829.9c7071.ca7d4b.2129de.e88ece.15874e.88ad19.6254f.854a93.55804f
+ARCH clase=C n=24 estr=Z seed=4 paso=12138 spread=11 h=17 nopt=159 g=ccdffa.4fedcd.bd11e2.ed5803.eba901.bc0005.c05287.1fdf47.1c4c97.fbe8c1.841983.ddc79b.8c04cd.99c212.d8abcb.3b6a93.98aa9e.908292.901daf.c1fbbf.87eba4.823c.84a5b.1f7e7d
+ARCH clase=C n=20 estr=Z seed=2 paso=35294 spread=2 h=14 nopt=10 g=10756.2c1bd.1e333.f16a2.41167.3b21e.42791.a0b4a.262d7.c05ed.6da49.77480.5ac38.99964.f8d06.97426.8f82d.84daa.5e58.3e288
+ARCH clase=C n=24 estr=Z seed=5 paso=436 spread=8 h=17 nopt=95 g=e9e9dc.c6cce4.c52a83.ad5df1.da9469.d9a15a.ac813b.cd870f.4d2ee9.4c0984.19199a.df270f.29c418.238925.41900b.bd70f3.c8fdad.e02812.888bce.159ff9.888c30.42b049.a34bb7.5788ff
+ARCH clase=C n=24 estr=Z seed=5 paso=437 spread=9 h=17 nopt=80 g=e9eddc.c6cce4.c52a83.ad5df1.da9469.d9a15a.ac813b.cd870f.4d2ee9.4c0984.19199b.df270f.29c418.238925.41900b.bd70f3.c8fdad.e02812.888bce.159ff9.888c30.42b049.a34bb7.5788ff
+ARCH clase=C n=24 estr=Z seed=1 paso=12892 spread=6 h=17 nopt=38 g=af4fac.ec3220.4aac81.f53c61.2f0d40.15074b.194638.e6f505.e08cb1.ef9c63.a8d3fd.c1031d.c5868a.cf408e.9b24c1.2f1784.66fa79.fde295.1bb2bb.d6e657.6e4068.13879b.9b3b8e.4a7f8b
+ARCH clase=C n=16 estr=Z seed=5 paso=143314 spread=5 h=9 nopt=88 g=ed5e.d7e5.af73.8651.830d.6506.bd8f.5542.c6f7.c91e.99ef.3645.8cc2.8865.3a3.375f
+ARCH clase=C n=16 estr=Z seed=6 paso=145600 spread=5 h=9 nopt=28 g=1892.7ccd.7042.7af2.df89.d48.dd2e.41b.4870.9418.daf2.357b.4e5f.480e.b55e.4650
+ARCH clase=C n=24 estr=Z seed=5 paso=1176 spread=7 h=18 nopt=2 g=29fbcc.4da720.1d8e31.f5f301.cd4964.d16216.9d2491.d0ec41.a1701b.5f2c2f.2c42c6.5f4295.8ea109.7a93eb.dc0db9.9b308f.ec8b7f.ccba00.4b5e5e.87fe57.e0eaec.d12509.b76aba.7bd1f8
+ARCH clase=C n=24 estr=Z seed=5 paso=1219 spread=7 h=17 nopt=60 g=3dfbcc.49e7a0.1d8e81.f5fd01.cd4960.d16212.f82691.d47e47.a1701b.5f24e7.2c42ce.5f409d.8ea189.7a93eb.ec0dbb.9b300f.ec8b3f.ccba00.5b5e9d.87fe57.a4aaed.d16549.a76afa.7bd1f8
+ARCH clase=C n=24 estr=Z seed=5 paso=1242 spread=7 h=16 nopt=74 g=3dfbcc.49e7e8.1d8e81.f5fd83.c54960.d16212.f82693.d47e4f.a1721b.4f25e7.2c42ce.56409d.ea189.7e93eb.ec0dbb.5b300f.ec833f.ccba00.5b7e9d.a7f647.a4a8ed.d96549.a7eafa.7b41f8
+ARCH clase=C n=24 estr=Z seed=5 paso=1465 spread=6 h=19 nopt=3 g=9deacc.4fbf40.5c0c61.e675a1.8d4960.d0f39c.120697.247769.8252ba.ee05e3.7ceace.471417.ae9aa.fa94ab.ed15b9.de3423.6c4813.dcbb4a.4bce9f.a7f617.82a465.896688.87ee2e.7ae339
+ARCH clase=C n=24 estr=Z seed=5 paso=1469 spread=6 h=18 nopt=6 g=9feacc.4fbf40.5c0c61.e675e1.8d4960.d0f39c.12069f.247769.8252ba.ae05e3.7ceace.471417.ae9aa.fa94ab.ed15b9.de3423.6c4813.dcbb4b.4bce9f.a7f617.82a465.896688.87ec2e.7ae339
+ARCH clase=C n=24 estr=Z seed=1 paso=14356 spread=5 h=18 nopt=3 g=de9582.9863a9.af8b00.3481f2.6b9d88.ec30a.f8c688.87d25b.234a3f.b1e9e6.a6e851.a24714.fcc091.5f0602.3a9fe2.c156fd.faa394.356db5.1234ad.917077.2f724b.535f5c.a1b051.499ec7
+ARCH clase=C n=24 estr=Z seed=1 paso=14362 spread=5 h=17 nopt=19 g=de9582.9863a1.af8b00.3481f0.6b9d88.ec30a.f9c688.c7d25b.234a3f.b1e9e6.a6e851.a24714.fcc091.5f0602.3a9fe2.c156fd.f2a3d4.356db5.1234ad.807077.27724b.535f5c.a1b0d1.499ec7
+ARCH clase=C n=24 estr=Z seed=4 paso=14355 spread=6 h=17 nopt=18 g=c68890.779f90.db5978.ac7be4.b4ed07.20fe8c.28a18c.10606b.639c5e.1ba82a.544132.2ec33f.48412e.5fc2f8.acbcbc.26b73.ca2306.d9ab07.206c1b.e37a4c.22696.c497a.b3507.b401d
+FIN clase=C n=16 estr=Z seed=5 tope=16 pasos=180000 prepasos=0 spread=5 h=9 nopt=46 acept=47003 rechF=0 corte=113864 eval=54989 seg=11.0 g=d67e.ff61.8561.8781.dfc1.4507.bd97.c158.c6fe.211b.a97f.3452.8853.8e42.1b3.35df
+ARCH clase=C n=24 estr=Z seed=6 paso=0 spread=11 h=20 nopt=4 g=723404.9558a0.24a349.922c94.af31a8.ad4492.c8f084.906c7a.a6ee14.b70104.9089a9.b2258a.5c0053.d349dd.bb21e2.100544.bc6232.386b19.891336.575070.cbfe8b.834b35.183041.356ffa
+ARCH clase=C n=24 estr=Z seed=6 paso=7 spread=12 h=21 nopt=41 g=723404.9558a0.a4a349.922c94.af31a8.ad4492.c8f084.907c7a.a6ee14.b70104.90c9a9.b2258a.5c00d3.d349dd.ab25e2.100544.bc6232.386b19.891336.475070.c3be8b.834b35.183041.356ffe
+ARCH clase=C n=24 estr=Z seed=6 paso=24 spread=10 h=21 nopt=10 g=723444.9458e0.24a349.122c94.af33a8.ad4492.eaf087.947e7a.a6ee14.b70194.90c9a9.f2258a.5c00d3.d909dd.a305e2.100544.bc6230.384b59.8913b6.473070.c3be8b.834b75.183841.356ff2
+ARCH clase=C n=24 estr=Z seed=6 paso=25 spread=9 h=21 nopt=1 g=723444.1458e0.24a349.122c94.af33a8.ad4492.eaf087.947e7a.a6ee14.b70194.90c9a9.f2258a.5c00d3.d909dd.a305e2.100544.bc6230.384b59.8913b6.473070.c3be8b.834b75.183841.356ff0
+ARCH clase=C n=24 estr=Z seed=6 paso=26 spread=9 h=20 nopt=17 g=723444.1458e0.24a349.322c94.af33a8.ad4492.eaf087.947e7a.a6ee14.b70194.90c9a9.f2258a.5c00d3.d909dd.a305e2.100544.bc6230.384b59.8913b6.473070.c3be8b.834b7d.183841.356ff0
+ARCH clase=C n=24 estr=Z seed=6 paso=27 spread=8 h=20 nopt=22 g=723444.1458e0.24a349.322c94.af33a8.ad4492.eaf087.947e7a.a6ee14.b70194.90c9a9.f2258a.5c80d3.d909dd.a305e2.101544.bc6230.384b59.8913b6.473070.c3be8b.834b7d.183841.356ff0
+ARCH clase=C n=24 estr=Z seed=6 paso=34 spread=7 h=20 nopt=2 g=723444.1458e0.24a349.322c84.af33a0.adc492.eaf087.947e7a.a6ee14.b70194.9049a9.d2358a.5c88d3.d909dd.a305e2.501164.bc6230.384b59.8913b6.473070.c3be8b.83437d.18b841.356ff0
+ARCH clase=C n=24 estr=Z seed=6 paso=57 spread=7 h=19 nopt=50 g=7a3444.1458a0.24a349.3a2c84.af33a0.edc412.eea085.94fe5a.a2c614.b70194.9049a9.d2348a.5c8893.d908dd.8305a2.5011e4.bc6230.304b59.8112f6.413079.c3be8b.83037d.18b861.356ff0
+FIN clase=C n=16 estr=Z seed=2 tope=16 pasos=180000 prepasos=0 spread=5 h=9 nopt=109 acept=47863 rechF=0 corte=112716 eval=56082 seg=11.1 g=dcae.7485.f783.f751.3428.7411.3a08.8307.68c.bdcc.2b3f.1641.2a7f.567e.202f.28d
+ARCH clase=C n=24 estr=Z seed=6 paso=147 spread=9 h=19 nopt=26 g=e21c6c.1458a0.242359.282dd5.2f3bac.ad8d13.ede48d.96fe5a.a0463c.932194.8041e9.d220bb.5c2093.d91adc.8b05c2.5800e0.946270.204a91.c910f6.54f078.69ba82.92017d.1cb841.256fe1
+ARCH clase=C n=24 estr=Z seed=6 paso=189 spread=10 h=20 nopt=14 g=e43c6c.558e0.242b59.a82dd5.6613ac.c98913.ecf48f.b6fe5a.d0463c.832994.41c9.d222af.7c20d3.d81acd.ab05c2.5c00e0.944222.204a90.c990d7.54f068.69b980.9250dd.1cb971.256be9
+ARCH clase=C n=24 estr=Z seed=6 paso=236 spread=8 h=19 nopt=37 g=e47c78.55c64.246bda.e90cd5.7c13ad.698813.ccf48f.b6ba5c.d64614.938994.20014b.d222af.7c60d3.5858c5.fa3147.1c02e0.94022a.204b80.c991d7.54f078.69fb90.9254bd.1c7979.254bc9
+ARCH clase=C n=24 estr=Z seed=6 paso=242 spread=9 h=18 nopt=47 g=e47c78.55c64.246bda.ed0cd5.7c13ad.688813.ecf48f.b6be5c.d64614.938994.2001cb.f222af.7d60d3.5858c5.fa3147.1c02e0.94120a.204b80.c991df.54f078.69fb90.925cfd.1c7979.254bc9
+ARCH clase=C n=16 estr=Z seed=1 paso=166666 spread=5 h=9 nopt=96 g=a08a.b759.8c18.75a7.b7c6.1d08.a312.6019.ae7a.8152.e93e.1524.e83a.55db.3488.1757
+ARCH clase=C n=24 estr=Z seed=6 paso=300 spread=10 h=19 nopt=149 g=2c7e78.5c60.a42bf8.8d4e95.5c118d.6e8907.e4d487.b6be5c.fe4634.93898d.2081cb.f222af.6560d3.485885.fab14b.846e0.901208.204ba0.c811fd.54e139.694b90.925de5.1c7970.254bcc
+ARCH clase=C n=24 estr=Z seed=6 paso=368 spread=10 h=18 nopt=271 g=2c777a.45c61.855338.8d4e95.5e138d.628b07.34dc83.b69a58.de4635.d3d9bd.20814b.fe22ea.6562d7.485801.7ab34f.46e0.90120c.204bb0.c819df.146919.694bd0.925ce1.947b30.650b8c
+ARCH clase=C n=24 estr=Z seed=6 paso=388 spread=7 h=18 nopt=6 g=2c677a.44c61.855338.8d4e95.5e13ad.628b17.34dc83.b29a58.de0635.d199bd.3a14b.fe22ea.6562d4.485c01.7ab04f.446e0.90160c.604db0.c8995f.146919.694bd0.9258e1.967b30.650b8c
+ARCH clase=C n=24 estr=Z seed=6 paso=389 spread=7 h=17 nopt=98 g=2c677e.44c61.855339.8d4e95.5e13ad.628b17.34dc83.b29a58.de0635.d199bd.3a14b.fe22ea.6562d4.485c01.7ab04f.446e0.90160c.604db0.c8995f.146919.694bd0.9258e1.967b30.650b8c
+ARCH clase=C n=20 estr=Z seed=4 paso=49550 spread=4 h=14 nopt=33 g=4e69e.17e85.46c4b.44925.e3f81.39a08.ba084.8a853.25a18.b5933.6a017.623be.18332.e0cd7.f830f.54e1.65262.96f70.16c1d.262d0
+ARCH clase=C n=24 estr=Z seed=5 paso=2980 spread=12 h=20 nopt=42 g=b48fa2.ab0159.1580b0.2f3a42.d45a66.f9fd55.6063a.989905.3198a3.bb5059.15861.c5b9.7f47b8.320028.5d1e30.4d09a5.8ad72e.91324a.30d05d.51d2aa.ae73b5.d4332b.28d030.3302b3
+ARCH clase=C n=24 estr=Z seed=6 paso=738 spread=6 h=19 nopt=4 g=8962e.204571.d15021.543ee1.193582.67864f.7293aa.1a3e58.709c52.97a4e9.8d53bb.d52188.c125dd.9da98.a62406.ec2361.143e34.3442e0.fbce28.54a491.6f0bdc.96c162.9c996c.64de04
+FIN clase=C n=16 estr=Z seed=6 tope=16 pasos=180000 prepasos=0 spread=5 h=9 nopt=80 acept=48516 rechF=0 corte=111876 eval=57043 seg=11.4 g=5842.787d.1a0a.7f46.f662.2512.799b.e440.2468.c1c.dbb8.b64f.6c5f.59fa.b4db.4c90
+ARCH clase=C n=24 estr=Z seed=6 paso=1231 spread=11 h=19 nopt=5 g=88b604.151530.50f949.7fe484.303d82.caf802.d90504.f9fd18.fa78d6.94b001.adc8db.d4e5b4.9cc3b7.398bbd.771dac.fe3ead.5664ca.ddc128.b3de0a.52b5e9.4ffbde.84e598.9bc9ec.669fe1
+ARCH clase=C n=24 estr=Z seed=6 paso=1249 spread=11 h=18 nopt=190 g=883604.151570.50f949.7fe484.303d82.ca7402.d90506.d9fd18.fa78d6.94b001.add8fb.d4f594.9ccfb7.3dcbbd.773dac.fe3e8c.f664ca.ddc128.b3fe0a.52b5e9.4ffbde.85e518.9bc9ec.679fe1
+ARCH clase=C n=24 estr=Z seed=6 paso=1288 spread=9 h=17 nopt=18 g=89b604.1111d0.50ff49.73f484.203c82.ca6400.990506.d9f51a.fa78c6.94b405.8ddafd.94e514.98c79f.39cbbd.7f3dac.7c3e8d.b664cb.8d4128.bbce00.56f5e1.4dfbce.85e118.98c1ac.671fe1
+ARCH clase=C n=24 estr=Z seed=6 paso=1331 spread=8 h=18 nopt=16 g=89f604.5101f0.40ffc9.759484.283c82.ca6402.991d06.daf51e.f368c6.94b405.8ddafd.94e554.9cc6dd.39cbb5.7f3da5.f43e8d.b6654b.8d41a0.bbde08.5674f1.dfbca.85e118.88c1ae.679fe1
+FIN clase=C n=16 estr=Z seed=1 tope=16 pasos=180000 prepasos=0 spread=5 h=9 nopt=80 acept=50166 rechF=0 corte=107286 eval=61447 seg=11.8 g=a188.f378.bdb0.6513.fe0e.9806.9602.3405.be0f.1152.e9dc.534.a3f6.559f.241a.1577
+ARCH clase=C n=24 estr=Z seed=6 paso=1609 spread=6 h=18 nopt=7 g=dcdd20.798638.c1f448.b24606.aa7a82.737f43.d43124.5e7510.e80ee1.d6013a.cd99af.57531.d6ccf5.c48f4.7c38bd.331407.fe8c26.9992b8.a97ec1.c76593.c3d2eb.5c13a.9957e7.5f175d
+ARCH clase=C n=24 estr=Z seed=6 paso=1743 spread=5 h=18 nopt=12 g=5c6f36.78821d.8ee64b.e26616.7b788b.13f701.f6a504.667710.2caee1.d221af.5599ed.5d511.3ccb0.c43fd.3d38bd.7b1d66.f6dc30.9992fc.d96dc5.e6e117.c7c673.49c1da.3d86db.1f024c
+ARCH clase=C n=24 estr=Z seed=6 paso=1760 spread=5 h=17 nopt=16 g=5c6b36.78a21d.cee64b.e06616.5b788b.13f701.b68504.667f10.2dace1.d220af.5599ec.dd591.3ccb0.c43bf.3538bd.7b1d66.f6dd30.9992f4.d96dc5.e6a917.c7c673.49c1ca.3d869f.1f024c
+ARCH clase=C n=24 estr=Z seed=5 paso=4384 spread=10 h=18 nopt=68 g=c95b32.fc6e75.a2d4aa.a39834.cbfdeb.a3811f.555c12.21a914.28deb1.7b4503.895356.81d1db.41cd5d.f1c092.afbf57.f979bc.acfef9.14423c.eb4042.95c713.8aa242.5e3ae.84b253.5dec3f
+ARCH clase=C n=24 estr=Z seed=3 paso=12636 spread=10 h=17 nopt=257 g=e2f5ac.415678.636049.b1d667.687162.70cc1b.e39e1e.63001.2211.13254a.a5d26b.6e6060.7864db.ca9b95.c69c3f.eb6469.c0864e.d0eac5.4c80.40b810.21228.9c7d.bf877.3e449
+ARCH clase=C n=24 estr=Z seed=3 paso=12704 spread=12 h=18 nopt=168 g=66a7aa.146fd.62604a.e0d6f7.60716a.6cce9b.c38a9e.86306b.82011.7a46b.a6d22b.6a6060.7aa498.eadb95.d6ac3e.e97669.808242.507ec5.46a1.40b920.25000.80bc3d.8af87d.61e4c8
+ARCH clase=C n=24 estr=Z seed=6 paso=2138 spread=4 h=18 nopt=12 g=e2ca10.630878.f6c4d8.ec9036.117b2f.1e039a.9b2f06.446724.2b74f0.9480f1.999c4.81c453.c5c518.2dc1d0.193995.603e0d.e47d52.980167.8132ac.a26568.c24274.9a10f.91908f.5f1a4d
+FIN clase=C n=16 estr=Z seed=4 tope=16 pasos=180000 prepasos=0 spread=7 h=9 nopt=131 acept=52377 rechF=0 corte=106278 eval=62565 seg=12.5 g=6f76.3fe5.823.4b00.4341.fb47.7bb3.8242.7a7b.49fb.4803.676f.162.c963.af79.60a0
+ARCH clase=C n=20 estr=Z seed=6 paso=51657 spread=12 h=15 nopt=127 g=8c85c.88acc.de4fb.fa8f7.400cd.fefcc.239bf.b6a7e.92460.80ca2.86b24.fd6eb.10840.a05ec.b0ca5.6082f.259ac.1e8e8.883c.6faf
+ARCH clase=C n=20 estr=Z seed=6 paso=51658 spread=11 h=14 nopt=104 g=8c85c.88acc.de4fb.fa8f7.400cd.fefcc.339bf.b6a7e.92460.80ca2.86b24.fd6eb.18840.a05ec.b0ca5.6182f.259ec.1e8e8.883c.6faf
+ARCH clase=C n=20 estr=Z seed=6 paso=51669 spread=10 h=14 nopt=167 g=8485c.888cc.df4fb.fa8d7.400cd.fefc4.339bf.b6a7e.82460.88ca0.84b24.fd6eb.18844.a01ec.b0ca5.61a2e.258ec.1e8e8.883c.6faf
+ARCH clase=C n=24 estr=Z seed=5 paso=5182 spread=12 h=19 nopt=72 g=7cf5bc.a6b094.4af473.79d841.1595a7.162015.5ec50c.a00013.f49451.745800.5d0955.ccd608.558b1f.c1c027.4f2a4d.97395f.def418.d1c066.c9df73.754c4d.ab9779.58038b.af7f4d.57a982
+PROG clase=C n=20 estr=Z seed=3 paso=57000 T=0.238 spread=5 h=14 nopt=10 acept=33035 rechF=0 corte=17749 eval=36399 seg=12.8
+PROG clase=C n=20 estr=Z seed=4 paso=57000 T=0.238 spread=7 h=15 nopt=10 acept=33297 rechF=0 corte=17458 eval=36703 seg=13.0
+ARCH clase=C n=24 estr=Z seed=4 paso=16839 spread=5 h=16 nopt=32 g=b23946.aa4125.777c3.672c80.5196a0.25e712.e56585.1deb5c.7d12e7.cb1db4.b8ea7c.47c689.258315.8584ed.208ce6.c7cb0.623bfc.d50a0f.b2b9ec.b08782.4e0591.8d556b.130b58.2e2643
+ARCH clase=C n=24 estr=Z seed=5 paso=6431 spread=14 h=20 nopt=64 g=2e2a1c.eb5c58.ae8b99.d13fd7.434e4f.91fec0.814d3a.e35d2c.370acc.eb193d.47c8fa.77f7ff.1b6aaa.901829.1e1cf2.b30c24.3e9ffa.7ddf97.534d05.b35207.eff928.1b8b87.960e9a.58a2ee
+ARCH clase=C n=20 estr=Z seed=2 paso=44899 spread=3 h=12 nopt=74 g=46b28.5821c.94982.259e3.54522.97119.afd08.a520c.a227d.72d83.43a50.ca64d.484e8.b0f61.580fd.95842.4e236.823c8.95e13.6a9e4
+ARCH clase=C n=24 estr=Z seed=6 paso=3055 spread=5 h=16 nopt=32 g=2f9bd0.5fc370.651ba0.3a09d0.742b.56ad16.7e438b.1e8d4d.a492ef.937547.4a22b0.c0a0ad.310315.d4ce30.88a252.3b69a3.a9207.c986eb.3821e7.87c4cb.e4b2ea.54914d.322c66.1a6b00
+ARCH clase=C n=20 estr=Z seed=1 paso=55488 spread=4 h=14 nopt=21 g=7f44c.4baf8.d65a9.1647.988a2.d456.4062b.90916.3c484.fac4a.4e36d.38292.9802b.b4607.2a525.25f33.a3b95.1eb01.80647.53294
+PROG clase=C n=20 estr=Z seed=6 paso=57000 T=0.238 spread=5 h=14 nopt=23 acept=33388 rechF=0 corte=17385 eval=36753 seg=12.7
+ARCH clase=C n=20 estr=Z seed=4 paso=62267 spread=6 h=13 nopt=83 g=994a8.95420.79be8.5bab5.fdd28.a84df.d22a4.3386d.31c14.8c04c.933.bb59c.8e99f.118c8.91212.21a3d.869df.c89b4.a005c.75a73
+PROG clase=C n=20 estr=Z seed=5 paso=57000 T=0.238 spread=7 h=14 nopt=7 acept=33050 rechF=0 corte=17901 eval=36356 seg=13.5
+ARCH clase=C n=24 estr=Z seed=5 paso=9178 spread=6 h=17 nopt=107 g=9b9f2e.fa530d.a02b73.c633a3.bfd664.5f265d.5393b4.bc4448.e6584f.26bc7f.8832b1.5aa305.b6675b.a89e2c.a91192.4a2a51.1e4071.1d9b7b.313b8.73ecb3.ab18f3.587396.28896a.10759f
+ARCH clase=C n=24 estr=Z seed=6 paso=5081 spread=8 h=17 nopt=139 g=127052.cbe329.ef5fb0.a12fc2.2d66e5.292a96.226219.fea53c.a7b08e.aa747e.b05a9c.62642c.a6705.5c5bfb.2fbe57.874182.cec13e.b5dbc7.bbe194.d572b6.2e2481.164ffc.892886.4f878e
+ARCH clase=C n=20 estr=Z seed=3 paso=65210 spread=5 h=12 nopt=105 g=6f3a6.a4af1.ec401.9a610.4d18a.78dc3.9dd22.e0033.f7871.9480b.3806c.c362.86151.59109.d1b57.b2c7d.ee768.185a7.961b5.5d3ce
+ARCH clase=C n=24 estr=Z seed=6 paso=5724 spread=12 h=20 nopt=2 g=367324.6dc3d0.7e7bd1.d733f0.803bce.9d3409.a6079e.74b15e.1052df.76115f.c60060.424014.3d23bd.4510bd.c50907.960082.be702a.f58e4d.93f6ef.a11026.c793ad.cb12c7.326e8e.3fc478
+ARCH clase=C n=24 estr=Z seed=6 paso=5727 spread=12 h=19 nopt=156 g=367324.6dc3d0.7e7bd1.d733f0.801bce.9d3409.a6079e.74b15e.1052df.76115f.c60060.424014.3d23bd.4510ad.c50907.970082.bef02a.f58e4d.93f6ef.a11026.c793ad.cb12c7.b26e8e.7fc478
+ARCH clase=C n=20 estr=Z seed=5 paso=60889 spread=9 h=13 nopt=190 g=21638.6f6f4.48622.976e1.914e3.cb6df.ff33a.e3f3a.a32c0.badef.5dabf.43680.badfb.81bea.a044a.a1666.a1658.1d3c3.ce6.1f3f8
+ARCH clase=C n=20 estr=Z seed=5 paso=60935 spread=10 h=14 nopt=99 g=1678.cd6e4.8622.977e1.914e1.cb6df.ef3bb.e3f7a.a3ac8.3a5ef.5dabf.43580.badfb.89be8.a044a.23666.81618.d3c0.ce2.171fa
+ARCH clase=C n=24 estr=Z seed=6 paso=7103 spread=7 h=16 nopt=66 g=f9f212.89a881.f61120.5de870.77b3a9.ef4e9c.416a88.7a5a72.e12214.1e79f1.6ae820.3e56ea.312a95.34175b.1c0ee9.19041b.6c917b.380eb4.e96a3c.47ceab.62fa9d.973db5.9d05fd.640127
+ARCH clase=C n=24 estr=Z seed=2 paso=19816 spread=13 h=21 nopt=1 g=9c315c.b3977c.860213.97ef83.3b3b27.316612.c5a03.56f08.dbd69b.fdf9fe.fd69aa.3f96d8.73cb53.70c6b9.4cb7e8.a47b0a.261fba.c1191e.71cecd.104f51.4c3f3b.5be32.167700.2870f
+ARCH clase=C n=24 estr=Z seed=2 paso=19819 spread=13 h=20 nopt=48 g=9c315c.b3977c.860013.97ef83.333b27.316612.c5a03.56f08.dbd69b.fdf9fa.fd69aa.3f96d8.73cb53.70c6b9.4cb7e8.a47b0a.261fba.c1191e.61cecd.104f41.483f3b.5be32.167700.2870f
+ARCH clase=C n=24 estr=Z seed=2 paso=20192 spread=8 h=17 nopt=47 g=748902.562dfd.c66712.30ea2.b1cd66.718f1a.145a92.5a574a.e6d6b7.fb69ec.341be.b3927b.8989c0.674206.ff27d4.441931.d07e38.ec6f8e.62e147.d25280.894af3.466b31.afe3a7.5b5b14
+ARCH clase=C n=24 estr=Z seed=5 paso=16387 spread=5 h=18 nopt=1 g=604ff2.518e1.ea00c8.175c4.3630a1.29b213.821c8f.58595f.aa7089.95f021.427049.40b0c3.4c0ffa.210f38.d78789.334a20.36e22a.b1c554.915212.b011a4.4fc290.4ba135.b05c85.4e4344
+ARCH clase=C n=24 estr=Z seed=5 paso=16402 spread=5 h=17 nopt=37 g=604ff2.d18e1.ea00c8.175c4.3612a1.2db013.c21e8f.58595f.ae7089.95f051.427049.40b0c3.480ffa.210f28.d78789.334a20.36e22a.b1c554.914332.b011a6.4fc290.4ba135.305cc5.e4344
+ARCH clase=C n=24 estr=Z seed=2 paso=21489 spread=11 h=17 nopt=91 g=1a7b06.db0479.ebfdd9.4951f6.eeef2e.492f1a.41c10e.8d600c.1f7c7d.4af031.8be936.2b6535.22430d.de4fb5.b3bfdd.34654.d0cdee.48ff17.382190.662fbf.856103.cc5814.2b227e.316496
+ARCH clase=C n=20 estr=Z seed=2 paso=67328 spread=4 h=14 nopt=26 g=731ce.a21a5.fc83b.39225.cbfc4.3940e.e6411.f3313.1fe93.d9998.75170.5c314.667b9.811d3.b9d44.4b3c.64fad.154ef.91ed5.462d6
+PROG clase=C n=20 estr=Z seed=4 paso=85500 T=0.184 spread=5 h=14 nopt=8 acept=46127 rechF=0 corte=29846 eval=51323 seg=20.8
+ARCH clase=C n=24 estr=Z seed=2 paso=24748 spread=13 h=19 nopt=203 g=1e0eaa.77a569.1fdcc8.861097.100a88.ff13c3.a5a5a6.be7b7d.e212e2.ffcdb1.a0247.e4a295.d101ac.24c8c2.7c2284.b92a46.6e9266.3907af.816aef.b3c6a5.2ad2b7.dbebe2.a15b22.6c9be8
+ARCH clase=C n=24 estr=Z seed=6 paso=12104 spread=6 h=17 nopt=23 g=ab0f32.f567d.4bac82.9e2e42.265883.17e203.41e30a.37a714.9d7ec1.5c99eb.71e98f.ea371d.c8b12.ca0dec.600572.516e4.ce85e7.cd28bf.7393ba.33b0f.8407a8.844c91.76e44.332909
+PROG clase=C n=20 estr=Z seed=3 paso=85500 T=0.184 spread=5 h=14 nopt=3 acept=43913 rechF=0 corte=32422 eval=48786 seg=21.8
+ARCH clase=C n=24 estr=Z seed=3 paso=27668 spread=13 h=19 nopt=74 g=2dc042.2bd995.cbb19a.bfffc4.61886.472400.327689.b7c05e.24000e.26f848.7d868.a4361a.17ee5e.f51a6c.8c96cb.90568f.8434af.e016fe.d17fb9.b0400f.cb0c8.8a2bcb.62024.2fe88c
+ARCH clase=C n=24 estr=Z seed=3 paso=27691 spread=13 h=18 nopt=84 g=2d40c2.237b95.cfb192.bfbfc0.61886.462400.367689.f7c05f.24000e.26f84a.75868.a4361a.17ee5e.f51a6e.8c96c3.d0528c.84348f.e016fe.d17ffd.90400d.cb0c8.822bcb.6a0a4.2fe88c
+ARCH clase=C n=24 estr=Z seed=3 paso=27693 spread=14 h=19 nopt=174 g=2d40c2.237b95.cfb192.bfbfc0.61886.462400.367689.f7c05f.24000e.26f84a.75868.a4361a.15ee5e.f51a6e.8c96c3.d4528c.84348f.e006fe.d1fffd.90400d.cb0c8.822bcb.6a0a4.2fe88c
+ARCH clase=C n=24 estr=Z seed=5 paso=21852 spread=9 h=16 nopt=224 g=9c0f7e.8ead41.509831.6a9f71.95adad.8c88dd.5c5cab.a4c370.cc829b.3ad89.3aca5b.8e767f.b9884c.a20a12.148cc0.da57be.8e1210.9dae0a.fb49f3.579d6b.8ed455.843488.8c814c.77b9b3
+ARCH clase=C n=24 estr=Z seed=5 paso=22257 spread=11 h=17 nopt=185 g=bf1f56.f58f49.2b0809.4c9206.bb97a1.bdff50.eecda3.a81750.fccef3.308dbb.7ac3f3.933367.ad88b9.d88820.4a0560.88377a.5c1837.104c55.d1116b.f1f5fd.8f2f33.8817f7.8d654a.7cb9f3
+ARCH clase=C n=24 estr=Z seed=5 paso=25220 spread=13 h=19 nopt=177 g=e287e8.f683f8.723ce8.921977.fb5bea.8f9adf.7b38bf.e46477.9f781b.582433.41285.5c417c.5257c.e813c4.990.9c0023.2c1170.cc017f.1b9da2.e7ab70.48b5e.8920d7.a2ad7.2aa1bb
+ARCH clase=C n=20 estr=Z seed=4 paso=96325 spread=5 h=12 nopt=81 g=f7516.3f475.7c6b3.d990.85caf.22616.7c802.7ab1c.f3089.170a4.9037.b60d8.3e71b.5ba3.2ba5f.54ce.e1bc7.959e7.901c5.70911
+ARCH clase=C n=24 estr=Z seed=2 paso=31334 spread=6 h=17 nopt=45 g=edcb9c.c01c6c.762023.bade53.f98109.f7cac6.8eafaa.f63661.d0ce51.6f11e9.2389ca.5bd56b.aa0a8a.8f80c4.5c8929.b66d79.242e31.18beec.61e2e5.327a59.2ac9bc.5d96bd.244bb7.b1fb
+ARCH clase=C n=24 estr=Z seed=6 paso=21473 spread=12 h=18 nopt=661 g=c2032c.afe8ec.b6f88b.d7e567.460060.a2fe9b.b6931a.ce7c26.df449.f6ac61.76aba8.1f26a6.8061e4.ad5fae.90b1ae.14476e.44290a.940eff.9bafde.42982.6ce4c.402666.210699.672ef
+ARCH clase=C n=20 estr=Z seed=1 paso=103970 spread=10 h=14 nopt=47 g=a100c.41444.f9d7b.8f955.87dec.bdfd4.9afbe.8bd70.1dafc.80d60.91af6.107fc.ba5bf.510d8.10138.d11ec.2fd64.91025.8a006.696fd
+ARCH clase=C n=24 estr=Z seed=6 paso=22254 spread=13 h=19 nopt=10 g=f3e3fe.a10089.80d2a1.7057a3.4220a1.e95bdd.90a7a1.f9ce7f.4f3469.cac8ed.2c59c8.bb16a0.db4d2c.c88151.4196ad.1b62c5.74d9a3.549b11.130500.30bfa0.f98c9.890cab.373b9.203ae7
+ARCH clase=C n=24 estr=Z seed=6 paso=22524 spread=14 h=20 nopt=10 g=3592de.860929.bbf661.173.37ba29.baf7de.9073ad.7dde61.bfe6a.bbe9f5.f41a4.aaf392.8349f5.6f0b74.2f9fe4.8d4bb5.5af795.e17f36.10e493.a1efa4.502f5.a6ab5.32080.a9a66
+ARCH clase=C n=24 estr=Z seed=1 paso=39548 spread=5 h=16 nopt=36 g=3a8b36.12365d.c0f0a3.16e602.6188e3.635415.d9912.ea3914.8b4cc1.62e00b.7fd12a.d9f1d1.27cce6.7f4a8e.c93f2c.b51e5d.28fd70.c837ab.b0b448.e36dc1.24ac0b.5db6b1.aa6eb4.4ec984
+PROG clase=C n=20 estr=Z seed=4 paso=114000 T=0.142 spread=7 h=14 nopt=43 acept=56025 rechF=0 corte=45226 eval=63018 seg=29.3
+PROG clase=C n=20 estr=Z seed=1 paso=114000 T=0.142 spread=7 h=14 nopt=140 acept=54254 rechF=0 corte=47498 eval=60887 seg=31.1
+PROG clase=C n=24 estr=Z seed=1 paso=41400 T=0.309 spread=7 h=17 nopt=21 acept=27117 rechF=0 corte=10236 eval=29440 seg=30.2
+PROG clase=C n=20 estr=Z seed=5 paso=114000 T=0.142 spread=5 h=14 nopt=1 acept=56960 rechF=0 corte=44688 eval=63816 seg=30.5
+PROG clase=C n=24 estr=Z seed=3 paso=41400 T=0.309 spread=7 h=17 nopt=34 acept=26855 rechF=0 corte=10541 eval=29163 seg=30.6
+ARCH clase=C n=24 estr=Z seed=5 paso=38756 spread=10 h=17 nopt=34 g=5792e4.1e8860.41ccf1.230c30.622c.439fdf.4ead27.843125.bd6ee0.129531.bebb6c.e7b56e.dfeea1.67ddd0.7b114.437e67.eef92d.d1fe6b.217dc3.811542.21703.52d08.83b865.4b1d80
+ARCH clase=C n=24 estr=Z seed=4 paso=39633 spread=8 h=17 nopt=179 g=a9a3d6.716985.ac8293.748880.ea1ac5.e4dcc0.8a3cb1.bc167f.a4de03.48d595.f0b3e0.ade17a.7827f0.f19c43.280b22.c82f2d.4a2803.d90050.c009ac.73dad5.8a348a.487dbf.afb63a.56adf5
+ARCH clase=C n=20 estr=Z seed=6 paso=119566 spread=5 h=12 nopt=93 g=5e51c.856d0.40ae9.af2d5.fc0eb.9a454.1bbbe.e2f5e.cd0c1.eecce.5c2a3.672c4.1c94a.6cae9.5bf1b.67779.45471.8aa98.1ef95.203ba
+PROG clase=C n=24 estr=Z seed=2 paso=41400 T=0.309 spread=7 h=17 nopt=86 acept=26123 rechF=0 corte=11272 eval=28434 seg=33.3
+PROG clase=C n=24 estr=Z seed=4 paso=41400 T=0.309 spread=7 h=17 nopt=33 acept=26230 rechF=0 corte=11175 eval=28500 seg=33.4
+ARCH clase=C n=20 estr=Z seed=1 paso=125973 spread=6 h=13 nopt=45 g=34fec.103a4.9a03.f9b51.54de8.f0313.80619.bdd13.c72bb.8cd6f.902d1.be29d.1218c.d1900.d8b91.b4a8c.fcbb.88a9.6138.efe8
+PROG clase=C n=24 estr=Z seed=5 paso=41400 T=0.309 spread=9 h=18 nopt=17 acept=28091 rechF=0 corte=9196 eval=30532 seg=25.2
+ARCH clase=C n=20 estr=Z seed=1 paso=126190 spread=7 h=12 nopt=182 g=7cbac.1704.8a03.f9b51.5dde8.34211.90218.bfd11.4f29b.8cd6f.96292.3e29d.1819a.94d80.5afb1.95b9d.fcf9.8a9.4119.a6c8
+ARCH clase=C n=20 estr=Z seed=4 paso=136154 spread=7 h=12 nopt=81 g=10770.70d48.be7b8.a1046.fe365.18115.7c51b.3a504.896f7.8515.d9bc7.e1402.a0d08.8c094.ea054.b67f4.e84f7.dd8de.b4c52.7fd1c
+ARCH clase=C n=24 estr=Z seed=3 paso=47905 spread=11 h=17 nopt=477 g=c32d70.5e8630.27220.8a3040.847463.f92857.d77439.326200.11201.f7f186.66a053.308021.45a35c.9696fd.be02d4.963e02.2a1361.a5e6cf.baf652.95402a.6ceae2.174ea0.901663.4ee279
+ARCH clase=C n=24 estr=Z seed=5 paso=45164 spread=5 h=16 nopt=40 g=324966.c19559.27b861.a3dba2.1d06a2.643c9d.551c07.f41838.11d80b.117418.9ada72.d245ed.a427ee.a91224.a0f09.29050e.56a35e.d14c0d.5910f4.54e410.2f0fd1.90b0ad.f08e2.223c8a
+ARCH clase=C n=24 estr=Z seed=5 paso=45373 spread=4 h=18 nopt=3 g=52197a.859dc9.27f860.a359b3.9d2769.6e249d.f12a97.d0886a.31c01b.19f450.9eda32.d254cf.272e0f.a81274.520f0c.b0786.56935e.a9dc2d.891436.46a630.614fd1.52316c.3948e1.62cda
+ARCH clase=C n=24 estr=Z seed=4 paso=45749 spread=10 h=17 nopt=254 g=41d090.dbf2fc.12d382.4358e2.427f23.90025a.affeaa.495a4f.1ec014.bb70f6.7ee050.cd40d8.bf62df.da1652.749fdf.574547.229acb.7db75e.2dd40.e23fc2.62f726.5b5640.baec9b.483a62
+ARCH clase=C n=24 estr=Z seed=5 paso=46780 spread=4 h=17 nopt=15 g=71e58c.44d2cc.555e6b.235427.179960.b2bd9c.dc0916.306f23.3cc6f1.e38186.5f49ad.cc54f4.38a83e.ecd0a1.b22d8f.af3333.b2861d.dc638.7aad56.16bd40.2d55f5.95f3a9.842e47.61ea60
+PROG clase=C n=20 estr=Z seed=1 paso=142500 T=0.11 spread=7 h=13 nopt=20 acept=63745 rechF=0 corte=62919 eval=72527 seg=40.1
+ARCH clase=C n=24 estr=Z seed=2 paso=50128 spread=9 h=16 nopt=72 g=60852.2920d.7f38d2.a57bf2.6b1d6d.25dbd8.bd683d.1cbe2c.fdd238.bd95aa.340290.1c00fd.5003be.540cc.b82168.3803a2.18237c.300017.182fed.f5cbd4.2fdfc4.1ac77c.881114.484348
+ARCH clase=C n=20 estr=Z seed=5 paso=138097 spread=5 h=12 nopt=82 g=b9306.c9fcd.219c3.64e62.e9a20.da58.95fae.16946.3bec7.cf17b.ab94a.9c5fe.d4777.5c780.7bae8.b6f33.f9c1.c51d.8721a.49e53
+ARCH clase=C n=20 estr=Z seed=2 paso=130118 spread=5 h=12 nopt=69 g=c3946.fa5f1.d5eb9.1da44.7c7e6.33116.5771b.3cd16.cf8f3.c505c.dd8d6.9058d.b476d.70163.d97dc.2459a.47cfe.4b0b2.b6757.45f07
+PROG clase=C n=24 estr=Z seed=6 paso=41400 T=0.309 spread=9 h=18 nopt=14 acept=26267 rechF=0 corte=11138 eval=28516 seg=30.8
+ARCH clase=C n=24 estr=Z seed=6 paso=43127 spread=9 h=16 nopt=201 g=b7c7ec.542248.b00541.c7263.d7d60.88e759.c1e73f.e0c101.d936f5.59e16b.3e4175.69a010.d8e118.fa1b7a.7c96f9.5a5ae1.b00b51.78a401.10441b.f2ff38.4ff707.4b6c85.3afbc2.931e5
+ARCH clase=C n=24 estr=Z seed=2 paso=55049 spread=12 h=18 nopt=17 g=1cf26c.4ca8e0.efa929.151835.98008.f4bd8f.190403.19122.30a4.463401.40ba60.7e542e.ef2fa9.891727.658801.dd44b7.fcf0dc.601a04.d9da2f.65b857.858869.4b5824.afde26.55b024
+ARCH clase=C n=24 estr=Z seed=4 paso=54266 spread=12 h=18 nopt=202 g=e0cdda.824a1.3e7b70.cb8d51.e28d2d.631dd6.34052d.623323.70afd.cf0d84.ef4a7b.6bb73d.f208a4.4e0886.410405.260819.e64f28.69bfbc.c1a744.222e0e.801044.cb9cf5.a77eb9.751619
+ARCH clase=C n=24 estr=Z seed=1 paso=58307 spread=4 h=19 nopt=1 g=79d280.5c8330.2731d0.627e00.202be6.a7f092.1d3894.a8e175.424896.5a3c1b.a63208.875358.550e6d.9446fc.4ea9a9.fd40a3.ba9865.114f2c.18fc66.95c2c3.2fb243.1184bd.d30b.9aca0
+ARCH clase=C n=24 estr=Z seed=1 paso=59166 spread=4 h=18 nopt=6 g=2bff12.c98255.b3b1da.63e1f4.5905cf.a77088.f6e09e.dd0d7c.3b949d.8f8c03.2d2b91.1f9681.26a925.3d146d.df8069.4a5b4f.206fbf.88db6d.107ee0.62ef93.6469d4.d9356d.b8c0da.6242e6
+ARCH clase=C n=24 estr=Z seed=6 paso=54318 spread=10 h=17 nopt=348 g=fe0742.286ee9.ae0600.4a2962.b12ba0.f2ca5a.de9bab.4e3252.f91259.ba15f7.e04207.fe007a.4b83c0.aa409a.aaa422.c45060.b21110.dd7aed.a88c5.b67bcf.cb0b71.896f37.129de9.3bef75
+ARCH clase=C n=24 estr=Z seed=6 paso=54324 spread=11 h=17 nopt=102 g=fe0742.286ee9.ae0600.4a2d62.b12380.f24a4a.de9bab.4e3252.f91259.fa15f7.e0420f.fe006a.4b83c0.aa409a.aaa422.c45040.b21110.dd7aed.a88c5.b67bcf.cb0b71.896f37.129fe9.3bef75
+ARCH clase=C n=24 estr=Z seed=2 paso=64878 spread=10 h=17 nopt=380 g=9f14c6.1fcf2d.7f9be3.192c22.d3720.264b5e.ffeaa5.221245.7c1236.78fdf6.d53a1b.dd466e.fa4795.440658.241a62.d80246.ac0c5f.3c10e7.f36d77.f39b5f.ae9f4f.9f53e4.8cbf44.7d9c41
+PROG clase=C n=20 estr=Z seed=2 paso=171000 T=0.085 spread=5 h=12 nopt=135 acept=62359 rechF=0 corte=91396 eval=71148 seg=57.8
+ARCH clase=C n=24 estr=Z seed=3 paso=76422 spread=9 h=16 nopt=133 g=1f05f2.af7b49.190e8.9857f6.9cc929.8267dd.fbc22f.5cd32d.b17abb.86f5ea.840229.a09112.114b8e.638322.dd13fa.892ad4.3cf147.2263.c14693.91c0db.8951d9.12942.8460c0.5ccf7a
+ARCH clase=C n=24 estr=Z seed=1 paso=75672 spread=9 h=16 nopt=96 g=7c0828.a6d0dc.abcbe2.dec6f3.2e41aa.f3bb1d.feaf0e.84221e.c09074.ae90ec.f6b048.f4065.828722.a884e0.2d081e.ae376e.924824.999e7e.f8cedb.56ea5d.2f0469.d4e677.2c0569.27b7ee
+ARCH clase=C n=24 estr=Z seed=3 paso=81529 spread=5 h=16 nopt=67 g=a25512.489d4d.c16fca.ba53b6.c6ad89.7bc248.761fa6.c55a5c.5a785f.dee0ec.eca857.6f85d6.701cb.da0714.e703ad.3b0e32.82d8a4.81fb79.b85ed0.e4af2a.44a368.ccc69.186ff6.f669d
+PROG clase=C n=24 estr=Z seed=2 paso=82800 T=0.238 spread=7 h=17 nopt=55 acept=51201 rechF=0 corte=23124 eval=56272 seg=65.7
+PROG clase=C n=24 estr=Z seed=6 paso=82800 T=0.238 spread=9 h=18 nopt=1 acept=51865 rechF=0 corte=22411 eval=56892 seg=60.3
+PROG clase=C n=20 estr=Z seed=6 paso=228000 T=0.05 spread=5 h=12 nopt=45 acept=73844 rechF=0 corte=131555 eval=85036 seg=74.2
+PROG clase=C n=24 estr=Z seed=4 paso=82800 T=0.238 spread=7 h=18 nopt=2 acept=48912 rechF=0 corte=25774 eval=53637 seg=78.8
+ARCH clase=C n=24 estr=Z seed=3 paso=89679 spread=5 h=15 nopt=93 g=b7b76.c428d5.2a6fdb.b92614.a2bccf.2593c1.5d1bb7.9b8576.d57ae5.e9756d.618a9c.a0c557.fec371.d831f.f41b05.a13cb0.9aa7e9.7d1095.a27162.3332cd.8b51c8.cede3c.a25742.75db9a
+ARCH clase=C n=20 estr=Z seed=6 paso=246565 spread=5 h=11 nopt=212 g=7a462.6e7cd.d3bba.e7ad6.ebd6c.fe4d5.79e3b.722e.4e416.a08ce.48173.2325c.a08dc.389bf.581aa.f6573.4e065.cba7b.3c57f.2923c
+PROG clase=C n=20 estr=Z seed=5 paso=256500 T=0.039 spread=5 h=12 nopt=28 acept=75406 rechF=0 corte=156675 eval=87251 seg=84.5
+FIN clase=C n=20 estr=Z seed=6 tope=20 pasos=285000 prepasos=0 spread=5 h=11 nopt=149 acept=75473 rechF=0 corte=183035 eval=87747 seg=89.3 g=7a442.6e7cd.d3bba.e7ad6.ebd6c.fe6d4.79e3b.722e.4e416.a08ee.42173.2325c.a08dc.38dbf.581aa.f6173.4e065.cba7b.3c57f.2923c
+FIN clase=C n=20 estr=Z seed=4 tope=20 pasos=285000 prepasos=0 spread=7 h=12 nopt=72 acept=90476 rechF=0 corte=160900 eval=109840 seg=92.7 g=7d55e.1d029.7ec09.5be87.45141.bd482.c4411.23428.70411.7e008.7d1ed.4e00c.be4bb.71a8c.69e77.b5e2f.ab72f.5f7a5.a6f5d.59060
+ARCH clase=C n=24 estr=Z seed=6 paso=100046 spread=5 h=15 nopt=40 g=13e49a.dcac75.d48522.7c0911.52728b.38b146.873222.15f811.69b02c.f28450.ab0a07.59448a.f6e1f0.d851f3.ab891.6d53a7.fa8dc1.fd5651.a90ce.c7ed2a.833abf.39728.8bbb1e.5b3646
+ARCH clase=C n=24 estr=Z seed=5 paso=103884 spread=7 h=15 nopt=192 g=dcbd3c.4321ac.f7e173.e29833.8aab0d.beee0f.dae004.cf4402.14e017.366830.5918a1.f76639.ab2409.d35b77.12abe4.72417d.c23c86.5fafe.420ba5.c014f1.e0ef65.509a2c.bdaccf.5938fd
+FIN clase=C n=20 estr=Z seed=5 tope=20 pasos=285000 prepasos=0 spread=5 h=12 nopt=44 acept=77219 rechF=0 corte=180694 eval=90244 seg=94.7 g=d57f4.b6afc.2fecb.1a2a6.869e3.b3adb.a1f37.c973f.a0ed1.5e1ef.a9c5.e9576.c08e5.8063e.98217.14e8c.4c22b.c0966.b1a81.679f3
+PROG clase=C n=20 estr=Z seed=1 paso=285000 T=0.03 spread=7 h=12 nopt=90 acept=84833 rechF=0 corte=168898 eval=101935 seg=96.1
+FIN clase=C n=20 estr=Z seed=1 tope=20 pasos=285000 prepasos=0 spread=7 h=12 nopt=90 acept=84833 rechF=0 corte=168898 eval=101935 seg=96.1 g=ef1ea.71be9.11170.140c3.c33a4.477d7.d3e2f.5dd3b.7f0b7.8872.5b0e0.52c2.94df7.571.f19a9.10781.6d5ce.54103.b45f3.45051
+ARCH clase=C n=24 estr=Z seed=6 paso=102288 spread=4 h=17 nopt=36 g=66c344.a95bb8.d61f61.869dc2.fb52c2.65cf86.363d1d.41703a.1ae46f.8cec37.7cc36c.23b26e.b848de.a84bc0.7037b3.d0f29.d088b2.e0095d.30866d.50b712.d5554.867c73.b44b5.23321e
+FIN clase=C n=20 estr=Z seed=2 tope=20 pasos=285000 prepasos=0 spread=5 h=12 nopt=36 acept=72163 rechF=0 corte=185830 eval=85001 seg=101.7 g=ba7ce.d7441.b3821.35551.c32c8.256c4.d96bb.ebe71.f1a09.1fdf1.3f2eb.3a384.a47fe.f8e97.a162a.42ec1.a2f4f.97dad.8a1d2.771d7
+ARCH clase=C n=24 estr=Z seed=2 paso=116749 spread=7 h=15 nopt=110 g=e9f6dc.2f6024.7ffab.19b185.5eac21.cff8d6.e258a1.b046d.18bc0c.a59405.fd395.cf5174.47ef6d.e7d13f.793c67.6a373d.c27eaf.9dbcf6.9a3e36.76cdbb.6e4118.18e243.19f871.72a61
+FIN clase=C n=20 estr=Z seed=3 tope=20 pasos=285000 prepasos=0 spread=5 h=12 nopt=74 acept=73852 rechF=0 corte=184014 eval=86952 seg=103.0 g=2387a.fe33d.9d11a.f3b97.df06f.ff693.d3891.6d668.bac0e.4ccaa.3b3a0.2b349.7acfd.75d7b.322b6.71fb6.6f57e.9fdab.9b2fa.6017e
+ARCH clase=C n=24 estr=Z seed=6 paso=111392 spread=7 h=15 nopt=115 g=226fa8.409a78.ff5e98.dbd2e7.4247a6.ef1b5b.626faa.bc5f5d.8442f1.26e9ff.8e0d5.6302e7.7940ae.cec641.5cb7dd.56660a.d8182c.ecaa7d.4ae3a4.5774ac.29d08c.d21ae5.2ff87e.2321ac
+PROG clase=C n=24 estr=Z seed=2 paso=124200 T=0.184 spread=7 h=16 nopt=24 acept=72312 rechF=0 corte=38660 eval=80316 seg=109.9
+ARCH clase=C n=24 estr=Z seed=4 paso=109552 spread=4 h=17 nopt=31 g=812dd4.ce9cd4.61545b.5e8ab4.f4630f.8aec8.a8d8a7.12a76b.384a91.e101b8.b3c0a7.9b616b.fcc046.96c8b1.a03d54.2234ea.b60e05.55ac8a.c3301a.30196a.6b3d98.99d754.16121e.257e53
+ARCH clase=C n=24 estr=Z seed=5 paso=116834 spread=5 h=15 nopt=38 g=ad5ef0.1ac590.1e2c90.b46c20.8682c7.2b2849.6134b1.a96d57.349a82.ffc511.46bacf.ca95ad.6acd41.6fc4ec.46328b.283f12.8a22e1.a57e36.b2671d.31baa7.cc030e.4eb3e9.307e40.170a99
+ARCH clase=C n=24 estr=Z seed=1 paso=127167 spread=7 h=15 nopt=136 g=35c95e.6221d1.5c641.ee9451.dc772b.d85110.47418f.654442.d2873.d30814.ea009c.686301.386038.77d912.2f38f5.6d200d.fce3c5.7c664a.3be1dd.d7dd38.f3231.c7fc8b.2baefa.290638
+ARCH clase=C n=24 estr=Z seed=3 paso=118714 spread=4 h=17 nopt=67 g=86e782.3bb1a1.c75d58.d9bf64.a4b7c4.9d264a.7a223c.5de13.4bee1f.f991f9.4c99bd.f1858c.61669e.b5117b.7e1185.a50f9b.d2bbae.ad4147.fae4b5.66476a.c56a6a.cefa52.bd5f4c.77aa3d
+PROG clase=C n=24 estr=Z seed=4 paso=124200 T=0.184 spread=7 h=17 nopt=9 acept=67298 rechF=0 corte=44555 eval=74493 seg=135.8
+PROG clase=C n=24 estr=Z seed=3 paso=124200 T=0.184 spread=5 h=17 nopt=7 acept=66643 rechF=0 corte=45375 eval=73702 seg=137.9
+PROG clase=C n=24 estr=Z seed=2 paso=165600 T=0.142 spread=7 h=17 nopt=27 acept=89699 rechF=0 corte=57838 eval=100883 seg=164.0
+ARCH clase=C n=24 estr=Z seed=6 paso=153710 spread=8 h=16 nopt=113 g=81430e.ebcd75.600ba3.6fd3f1.fc52ca.ca670e.262f1a.aa8a1c.1f626f.b559fd.1b4862.886c6.e18218.d24160.eea73b.a588a.22170b.e9e5ea.884358.f6cdba.682710.db52de.ba703e.6e72b3
+ARCH clase=C n=24 estr=Z seed=4 paso=151981 spread=8 h=16 nopt=96 g=cc8c84.1e0c68.ddbd71.11cd62.64cfa4.3d5ade.2b7fae.150471.29925c.fc7d70.c5cadf.cf467f.3c0364.694244.4eae78.7451d.beadec.dc842.bdeb7.477b67.8112ae.13370.886e15.510e05
+ARCH clase=C n=24 estr=Z seed=4 paso=158003 spread=9 h=15 nopt=164 g=d8b7f6.d02111.be97b9.d665b4.dda5af.aea69d.993081.df627d.a0201f.6008a5.fcb03d.f62200.d60445.974dfb.85a088.64435.660d0.81b8ac.71fcbc.1004f5.6c3cdf.940f24.141e9b.227dff
+PROG clase=C n=24 estr=Z seed=6 paso=165600 T=0.142 spread=9 h=16 nopt=47 acept=88785 rechF=0 corte=59085 eval=99574 seg=167.4
+ARCH clase=C n=24 estr=Z seed=6 paso=181838 spread=9 h=15 nopt=96 g=138406.a06a15.e66d9b.4a2814.fb2c6e.627450.b0c430.a16104.564484.b86002.7ba975.71441e.61e020.4b56be.bb3be6.7d1441.fefc91.dd653d.1b8104.57e618.efcf51.d1def6.bbbd3c.7342d6
+ARCH clase=C n=24 estr=Z seed=4 paso=178520 spread=7 h=15 nopt=52 g=881e88.b50190.fe0da0.a24c91.df8eaa.391414.8a2e80.3f445f.3ca06.f2d51.96b2fd.5d335d.dc0c21.81ce40.87a188.c26510.ee6bb2.d9c7dc.f15e96.131af5.ee1cb6.1500ae.179814.17f45f
+PROG clase=C n=24 estr=Z seed=3 paso=165600 T=0.142 spread=5 h=16 nopt=9 acept=79583 rechF=0 corte=69988 eval=88732 seg=212.1
+PROG clase=C n=24 estr=Z seed=1 paso=207000 T=0.11 spread=7 h=16 nopt=6 acept=103109 rechF=0 corte=80973 eval=117209 seg=228.7
+ARCH clase=C n=24 estr=Z seed=6 paso=240299 spread=6 h=16 nopt=41 g=32827e.fc3b89.47cdd9.566277.196d.120599.167c9d.47d566.5f32b6.4c510b.1910e4.f28056.1707d2.e4014a.3782cc.c24885.445584.a8d9ed.c973ce.960702.e85d6b.526803.35ab8e.1ea802
+ARCH clase=C n=24 estr=Z seed=1 paso=255306 spread=7 h=14 nopt=233 g=230288.13284.31df4a.1a3f95.403868.92150.3b69b4.94b74b.ad4aec.21d8f.340a8c.67175c.6a2a9e.7350fa.902144.f30084.56a967.b9ba49.110d80.21168.a7e4cc.92bd45.1b810.32c180
+PROG clase=C n=24 estr=Z seed=1 paso=289800 T=0.065 spread=7 h=15 nopt=41 acept=121215 rechF=0 corte=137044 eval=140498 seg=351.8
+ARCH clase=C n=24 estr=Z seed=2 paso=286296 spread=7 h=14 nopt=531 g=5f4ed8.1cf7b8.6e0120.eca643.58823.429016.126c09.edbd03.cfea86.1a890b.c778cb.6e97d1.820ca2.485ca.808543.d86bba.120591.551f65.aa2d9f.648b8f.38243.4c088c.aa8dad.44d588
+PROG clase=C n=24 estr=Z seed=6 paso=289800 T=0.065 spread=7 h=15 nopt=41 acept=125227 rechF=0 corte=132339 eval=145331 seg=371.4
+ARCH clase=C n=24 estr=Z seed=6 paso=293555 spread=7 h=14 nopt=111 g=937f1e.5f1bb5.912813.f5ce71.35d4ef.d6bcda.7f3cb8.309872.125c03.41380b.beb179.15c3ef.dc47f3.60665.249919.44cb8.140a5f.1c2563.63fc7a.e21442.831dff.c44d8.c126a.18142d
+ARCH clase=C n=24 estr=Z seed=5 paso=286548 spread=5 h=14 nopt=106 g=15de8e.17e699.7b09.854087.30ca22.9b0c10.11b380.d3334b.5facc4.d8cd7.eaab23.32c735.3a00c5.7b05c6.dd881f.3a4f53.8a63eb.a9bda2.48430b.c7f720.20f9f3.12bc10.8c6580.4b44a8
+ARCH clase=C n=24 estr=Z seed=4 paso=324561 spread=7 h=14 nopt=240 g=814a68.26e4a8.71a900.eef703.83ac20.e5cf13.69c901.473402.39fe6c.16fd29.a79bba.2bb775.48f88.d74b9e.bda36b.195f7e.64edf5.102e9a.f976aa.24c948.6e304.d4d6e.520ec.46439
+PROG clase=C n=24 estr=Z seed=5 paso=331200 T=0.05 spread=5 h=15 nopt=58 acept=111598 rechF=0 corte=189394 eval=128094 seg=468.5
+ARCH clase=C n=24 estr=Z seed=3 paso=336551 spread=5 h=14 nopt=129 g=7fd4c2.46a125.481d6a.c68164.b79de0.4df31e.eea51d.1b9411.d9587e.2c7c20.4882d5.9e314.9ba3b5.fcda62.7bab21.c07cfb.1059b1.4050db.28227b.847fe5.217191.d46251.a2e56f.68b158
+FIN clase=C n=24 estr=Z seed=1 tope=24 pasos=414000 prepasos=0 spread=7 h=14 nopt=143 acept=132086 rechF=0 corte=239909 eval=156560 seg=568.0 g=12a540.d2b74c.bd2cd2.921402.a464.3ee750.810037.772f04.5b66a3.1111a2.a461bf.226084.22220a.819db7.2e0d20.112033.f2a3c4.a559ab.1244a4.a04124.a583af.db5ca4.a10182.7b244e
+FIN clase=C n=24 estr=Z seed=5 tope=24 pasos=414000 prepasos=0 spread=5 h=14 nopt=88 acept=115377 rechF=0 corte=263059 eval=133746 seg=586.9 g=dab694.8294e0.f5f209.9c2214.e566a9.feb092.184e82.bc0773.744a80.9551dd.19d0d3.b94140.7a6627.40903d.8e9f54.86427.340e14.645023.6b43bc.a4dce9.211fed.9f19b4.863135.684abf
+FIN clase=C n=24 estr=Z seed=2 tope=24 pasos=414000 prepasos=0 spread=7 h=14 nopt=102 acept=136452 rechF=0 corte=234554 eval=162430 seg=595.3 g=3400ac.500e8c.c0120b.7152f7.8a01c8.d18789.bbb398.e5547b.d67e70.35356e.53a2.cc1102.768fcc.84c340.442588.343060.be02e8.511150.e9fb81.e50850.e3936b.9d92c9.9e59ae.7d29f4
+FIN clase=C n=24 estr=Z seed=6 tope=24 pasos=414000 prepasos=0 spread=7 h=14 nopt=193 acept=135618 rechF=0 corte=236724 eval=160063 seg=620.9 g=dc02a.628c9.319830.cf74b3.a7fd4c.6fdc8d.6dfa12.efb92a.d4690.139940.234138.9de2f6.b3e2fc.56d8da.45bd79.877af5.8dffd.a4b6ba.92e9fb.4109e9.c43a04.214f4.1860e8.169898
+FIN clase=C n=24 estr=Z seed=4 tope=24 pasos=414000 prepasos=0 spread=7 h=14 nopt=110 acept=131632 rechF=0 corte=241158 eval=155584 seg=655.6 g=ac00a6.fe23b9.b775c9.cf67c6.d028a2.f8ead3.c8262c.9d4e3f.4360e.9ed1ea.18c1cc.2ca0b0.386304.4f597e.beb6ac.984e20.96208c.c1620e.96b8f.14feeb.e9d6b6.105827.12207a.13c2ff
+FIN clase=C n=24 estr=Z seed=3 tope=24 pasos=414000 prepasos=0 spread=5 h=14 nopt=41 acept=109063 rechF=0 corte=270669 eval=126146 seg=677.4 g=772d56.69439.f08ef9.a19c6.a80547.e5f8c6.d3353d.43342c.229459.f61404.ca33d7.45602d.26e7ea.6edce1.78b820.7f7126.d088e1.2cb7cb.faba23.26e418.25c245.1ef335.85eee5.450674
+TERMINADO

@@ -1,0 +1,5 @@
+21160 poder_sinchi_K6
+10160 poder_sinrho_K6
+25316 fr_K4_c10_rand
+24500 fr_K6_c10_seed
+16872 lote lote1

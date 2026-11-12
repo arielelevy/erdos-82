@@ -1,0 +1,7 @@
+n12_i 12 2 7 SAT 7 + UNSAT 8 6 SAT 6 + UNSAT 7 None no pedido (True, True) 0.0s
+n12_Fmin 12 2 8 SAT 8 + UNSAT 9 5 SAT 5 + UNSAT 6 None no pedido (True, True) 0.1s
+n16_i 16 2 10 SAT 10 + UNSAT 11 6 SAT 6 + UNSAT 7 None no pedido (True, True) 0.2s
+n20_i 20 2 12 SAT 12 + UNSAT 13 8 SAT 8 + UNSAT 9 None no pedido (True, True) 0.6s
+n24_i 24 2 15 SAT 15 + UNSAT 16 10 SAT 10 + UNSAT 11 None no pedido (True, True) 0.7s
+n24_Fmin 24 2 19 SAT 19 + UNSAT 20 9 SAT 9 + UNSAT 10 None no pedido (True, True) 0.7s
+n28_i 28 2 20 SAT 20 + UNSAT 21 11 SAT 11 + UNSAT 12 None no pedido (True, True) 2.1s

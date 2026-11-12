@@ -1,0 +1,88 @@
+INICIO pid=134732 hilos=8 clase=F pasos_por_arista=300.0 semillas=1:8 n=[12, 16, 20] topes=[0] p=0.3 trabajos=24
+FPROG n=12 seed=4 p=0.3 pasos=2 F=7
+FPROG n=12 seed=1 p=0.3 pasos=3 F=6
+FPROG n=12 seed=8 p=0.3 pasos=3 F=6
+FPROG n=12 seed=6 p=0.3 pasos=10 F=7
+FPROG n=12 seed=4 p=0.3 pasos=8 F=6
+FPROG n=12 seed=3 p=0.3 pasos=22 F=6
+FPROG n=12 seed=2 p=0.3 pasos=88 F=6
+FPROG n=12 seed=6 p=0.3 pasos=116 F=6
+FPROG n=12 seed=7 p=0.3 pasos=179 F=5
+FPROG n=12 seed=1 p=0.3 pasos=178 F=5
+FPROG n=12 seed=8 p=0.3 pasos=158 F=5
+FPROG n=12 seed=2 p=0.3 pasos=248 F=5
+FPROG n=12 seed=6 p=0.3 pasos=1259 F=5
+FPROG n=12 seed=5 p=0.3 pasos=1046 F=5
+FPROG n=12 seed=4 p=0.3 pasos=1923 F=5
+FPROG n=12 seed=3 p=0.3 pasos=2928 F=5
+FONLY n=12 seed=3 p=0.3 pasos=19800 Fmin=5 h1=10 spread=2 grados=2:3/2/7 g=922.19.108.26.2c2.c9.c30.a30.5.c90.240.2c1
+FONLY n=12 seed=4 p=0.3 pasos=19800 Fmin=5 h1=10 spread=2 grados=2:2/2/8 g=e40.c60.110.8b0.20c.30a.883.348.a4.b1.3.4b
+FONLY n=12 seed=5 p=0.3 pasos=19800 Fmin=5 h1=10 spread=2 grados=3:4/4/4 g=94.e00.e41.b80.e1.650.1b4.459.448.2e.1a6.e
+FONLY n=12 seed=1 p=0.3 pasos=19800 Fmin=5 h1=9 spread=2 grados=4:6/2/4 g=e58.258.928.4a7.ac3.f0c.113.518.e4.33.8a9.435
+FONLY n=12 seed=6 p=0.3 pasos=19800 Fmin=5 h1=10 spread=2 grados=2:4/4/4 g=90a.431.c30.91.4e.46.30.a08.201.180.6.85
+FONLY n=12 seed=7 p=0.3 pasos=19800 Fmin=5 h1=9 spread=2 grados=3:4/2/6 g=188.534.e02.841.3c2.6c2.938.831.853.34.26.1cc
+FPROG n=16 seed=4 p=0.3 pasos=4 F=9
+FPROG n=16 seed=5 p=0.3 pasos=9 F=8
+FPROG n=16 seed=6 p=0.3 pasos=9 F=8
+FPROG n=16 seed=1 p=0.3 pasos=19 F=8
+FPROG n=16 seed=4 p=0.3 pasos=25 F=8
+FPROG n=16 seed=6 p=0.3 pasos=21 F=7
+FONLY n=12 seed=8 p=0.3 pasos=19800 Fmin=5 h1=11 spread=2 grados=4:2/4/6 g=6c6.cc9.829.746.ea0.194.90b.233.e68.599.31b.156
+FPROG n=16 seed=3 p=0.3 pasos=126 F=7
+FPROG n=16 seed=5 p=0.3 pasos=201 F=7
+FONLY n=12 seed=2 p=0.3 pasos=19800 Fmin=5 h1=10 spread=2 grados=5:9/2/1 g=e60.d14.2aa.e14.32a.1d5.e21.b24.2b2.1dd.84b.4cb
+FPROG n=16 seed=2 p=0.3 pasos=247 F=7
+FPROG n=16 seed=8 p=0.3 pasos=12 F=8
+FPROG n=16 seed=1 p=0.3 pasos=284 F=7
+FPROG n=16 seed=7 p=0.3 pasos=232 F=7
+FPROG n=16 seed=8 p=0.3 pasos=229 F=7
+FPROG n=16 seed=4 p=0.3 pasos=582 F=7
+FPROG n=16 seed=8 p=0.3 pasos=988 F=6
+FPROG n=16 seed=6 p=0.3 pasos=1526 F=6
+FPROG n=16 seed=1 p=0.3 pasos=1599 F=6
+FPROG n=16 seed=3 p=0.3 pasos=3038 F=6
+FPROG n=16 seed=2 p=0.3 pasos=3615 F=6
+FPROG n=16 seed=7 p=0.3 pasos=4687 F=6
+FPROG n=16 seed=5 p=0.3 pasos=9200 F=6
+FPROG n=16 seed=4 p=0.3 pasos=13725 F=6
+FONLY n=16 seed=4 p=0.3 pasos=36000 Fmin=6 h1=12 spread=2 grados=4:7/0/9 g=1570.8244.1a4a.61a4.6401.a09.6087.3c48.a09.a126.4091.61a4.8085.ad8.8c58.5202
+FPROG n=20 seed=1 p=0.3 pasos=57 F=11
+FPROG n=20 seed=1 p=0.3 pasos=62 F=10
+FPROG n=20 seed=1 p=0.3 pasos=145 F=9
+FONLY n=16 seed=5 p=0.3 pasos=36000 Fmin=6 h1=13 spread=2 grados=4:3/4/9 g=1634.80f4.680b.e4.2c03.204b.802a.1b0a.4c80.f081.6911.8594.e281.1634.1704.1a42
+FONLY n=16 seed=1 p=0.3 pasos=36000 Fmin=6 h1=13 spread=2 grados=5:6/4/6 g=8e02.909d.4522.8172.686a.161c.1f18.2d02.a4cc.4861.41e5.92d1.6862.9190.1614.290b
+FPROG n=20 seed=2 p=0.3 pasos=57 F=9
+FPROG n=20 seed=3 p=0.3 pasos=207 F=9
+FONLY n=16 seed=7 p=0.3 pasos=36000 Fmin=6 h1=13 spread=2 grados=5:6/4/6 g=2518.98d8.3318.4427.c427.9118.4682.c142.8ca5.dc44.2359.7302.a26.8c05.ad8.23b2
+FPROG n=20 seed=4 p=0.3 pasos=11 F=10
+FPROG n=20 seed=4 p=0.3 pasos=381 F=9
+FPROG n=20 seed=1 p=0.3 pasos=1401 F=8
+FONLY n=16 seed=6 p=0.3 pasos=36000 Fmin=6 h1=13 spread=2 grados=5:5/4/7 g=9686.6171.1191.4f60.4e26.b09a.898a.8c65.204e.c019.1899.24d8.a425.1922.821a.52e1
+FPROG n=20 seed=5 p=0.3 pasos=70 F=9
+FONLY n=16 seed=2 p=0.3 pasos=36000 Fmin=6 h1=13 spread=2 grados=5:7/2/7 g=750c.8234.aa43.8261.6182.1d8a.490c.ba30.c271.498e.f021.2e4.84a1.495.751.158e
+FPROG n=20 seed=6 p=0.3 pasos=5 F=10
+FPROG n=20 seed=4 p=0.3 pasos=1196 F=8
+FPROG n=20 seed=5 p=0.3 pasos=588 F=8
+FONLY n=16 seed=3 p=0.3 pasos=36000 Fmin=6 h1=14 spread=2 grados=5:3/4/9 g=c81e.7021.54c9.8d5.14a9.ca52.812c.aa1c.b640.3da0.ab14.6a9.a316.5782.2027.15e1
+FPROG n=20 seed=7 p=0.3 pasos=4 F=12
+FPROG n=20 seed=7 p=0.3 pasos=25 F=11
+FPROG n=20 seed=6 p=0.3 pasos=202 F=9
+FPROG n=20 seed=7 p=0.3 pasos=36 F=10
+FPROG n=20 seed=2 p=0.3 pasos=891 F=8
+FPROG n=20 seed=7 p=0.3 pasos=358 F=9
+FPROG n=20 seed=3 p=0.3 pasos=1427 F=8
+FPROG n=20 seed=6 p=0.3 pasos=1440 F=8
+FONLY n=16 seed=8 p=0.3 pasos=36000 Fmin=6 h1=13 spread=2 grados=6:6/4/6 g=a35c.8e94.cd23.1dd1.c02b.5a14.2c89.544a.aa0d.5d23.92ce.36e.26a8.d141.a2b4.6517
+FPROG n=20 seed=8 p=0.3 pasos=14 F=10
+FPROG n=20 seed=7 p=0.3 pasos=1895 F=8
+FPROG n=20 seed=8 p=0.3 pasos=145 F=9
+FPROG n=20 seed=8 p=0.3 pasos=2185 F=8
+FONLY n=20 seed=6 p=0.3 pasos=57000 Fmin=8 h1=16 spread=2 grados=5:7/4/9 g=6206c.a3880.1cc81.81c01.4a600.46941.93221.6106.38aa0.81150.ac01c.12e.5824a.f3.104a4.81514.45144.40503.b1031.4864a
+FONLY n=20 seed=4 p=0.3 pasos=57000 Fmin=8 h1=16 spread=2 grados=5:4/4/12 g=18142.3691.4b310.d980.30426.a5310.62201.8880a.602d.30466.ea12.b0488.1002e.c0546.58528.8448d.45a11.c0a70.b6044.6a8a0
+FONLY n=20 seed=8 p=0.3 pasos=57000 Fmin=8 h1=17 spread=2 grados=5:4/6/10 g=6801c.218b0.43081.11b21.82c03.c0e0a.b300.70606.46c48.70e8.181b0.1413a.2424e.48354.a9b00.86441.80c88.45083.221a5.1c030
+FONLY n=20 seed=1 p=0.3 pasos=57000 Fmin=8 h1=15 spread=2 grados=5:5/4/11 g=201ae.e5101.42211.1381.8b504.90cc1.23420.4b29.89b.3048c.c270.c01a0.5405a.c8054.e1482.32410.e9220.1c243.17806.16832
+FONLY n=20 seed=7 p=0.3 pasos=57000 Fmin=8 h1=16 spread=2 grados=5:4/4/12 g=2063a.c6101.c0a50.82061.60205.59109.48d0c.f400.85862.64415.942c1.1a144.241a0.1c88a.3782.328e0.2ac20.99211.80276.6050e
+FONLY n=20 seed=5 p=0.3 pasos=57000 Fmin=8 h1=16 spread=2 grados=5:4/4/12 g=360c.e2840.801b9.302c5.1f804.5c444.582a.4050c.3c884.92c09.832a1.80352.94451.44613.23170.a0130.41338.c10a.120a2.9e06
+FONLY n=20 seed=3 p=0.3 pasos=57000 Fmin=8 h1=19 spread=2 grados=6:5/10/5 g=e0708.83468.e0458.9867.141c4.6888a.9801e.2b230.57811.e4c81.34a07.6728.4218a.85982.8af10.140e8.48550.6a5.11325.6247
+FONLY n=20 seed=2 p=0.3 pasos=57000 Fmin=8 h1=16 spread=2 grados=8:9/8/3 g=c0fa6.37189.b731.86e62.f2124.8c89d.8f688.e4063.64817.31c4d.5d24d.4a329.38646.9085e.405ea.d1c64.ab612.91392.cd91.3a0f9
+TERMINADO pid=134732

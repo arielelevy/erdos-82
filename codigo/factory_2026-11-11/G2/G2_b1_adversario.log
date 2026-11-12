@@ -1,0 +1,139 @@
+G2 blanco 1 -- adversario escalar propio.  logN = 10 ln 2.  Unidades: nats, c0 = 1/(2 ln 2).
+
+=== A. Los casos donde C y A2 discrepan (C predice 'gana'; A2 predice 'pierde') ===
+## caso1: eps=0.5 lam0=4 p=2 K=1 L=1.8 | lam0*a=2.3399 L*a=1.0529 D_B=1 L*a^(D_B+1)=0.6159 | hipotesis B+=True hipotesis B(C)=False | u*=66.6
+   exhaustivo u=     300  winX=False winN=False winC(diag)=False dmax=0 xmin/u=0.584779 estados=434 firstX=None  [u>=u*]
+   exhaustivo u=     700  winX=False winN=False winC(diag)=False dmax=0 xmin/u=0.584916 estados=1011 firstX=None  [u>=u*]
+   exhaustivo u=    1400  winX=False winN=False winC(diag)=False dmax=0 xmin/u=0.584916 estados=2021 firstX=None  [u>=u*]
+   exhaustivo u=    3000  winX=False winN=False winC(diag)=False dmax=0 xmin/u=0.584875 estados=4330 firstX=None  [u>=u*]
+   tardia     u=   1e+04  res=T d=0 x/u=0.5849611 winC(diag)=False  [u>=u*]
+   tardia     u=   1e+06  res=T d=0 x/u=0.5849622 winC(diag)=False  [u>=u*]
+   tardia     u=   1e+08  res=T d=0 x/u=0.5849625 winC(diag)=False  [u>=u*]
+   tardia     u=   1e+10  res=T d=0 x/u=0.5849625 winC(diag)=False  [u>=u*]
+   tardia     u=   1e+13  res=T d=0 x/u=0.5849625 winC(diag)=False  [u>=u*]
+## caso2: eps=0.5 lam0=3 p=2 K=1 L=1.75 | lam0*a=1.7549 L*a=1.0237 D_B=1 L*a^(D_B+1)=0.5988 | hipotesis B+=True hipotesis B(C)=False | u*=144.7
+   exhaustivo u=     300  winX=False winN=False winC(diag)=False dmax=0 xmin/u=0.584779 estados=434 firstX=None  [u>=u*]
+   exhaustivo u=     700  winX=False winN=False winC(diag)=False dmax=0 xmin/u=0.584916 estados=1011 firstX=None  [u>=u*]
+   exhaustivo u=    1400  winX=False winN=False winC(diag)=False dmax=0 xmin/u=0.584916 estados=2021 firstX=None  [u>=u*]
+   exhaustivo u=    3000  winX=False winN=False winC(diag)=False dmax=0 xmin/u=0.584875 estados=4330 firstX=None  [u>=u*]
+   tardia     u=   1e+04  res=T d=0 x/u=0.5849611 winC(diag)=False  [u>=u*]
+   tardia     u=   1e+06  res=T d=0 x/u=0.5849622 winC(diag)=False  [u>=u*]
+   tardia     u=   1e+08  res=T d=0 x/u=0.5849625 winC(diag)=False  [u>=u*]
+   tardia     u=   1e+10  res=T d=0 x/u=0.5849625 winC(diag)=False  [u>=u*]
+   tardia     u=   1e+13  res=T d=0 x/u=0.5849625 winC(diag)=False  [u>=u*]
+## caso3: eps=0.5 lam0=4 p=2 K=2 L=3.5 | lam0*a=2.3399 L*a=2.0474 D_B=2 L*a^(D_B+1)=0.7006 | hipotesis B+=True hipotesis B(C)=False | u*=144.7
+   exhaustivo u=     300  winX=False winN=False winC(diag)=True dmax=1 xmin/u=0.340815 estados=32365 firstX=None  [u>=u*]
+   exhaustivo u=     700  winX=False winN=False winC(diag)=True dmax=1 xmin/u=0.341451 estados=172306 firstX=None  [u>=u*]
+   exhaustivo u=    1400  winX=False winN=False winC(diag)=True dmax=1 xmin/u=0.341946 estados=685426 firstX=None  [u>=u*]
+   exhaustivo u=    3000  winX=False winN=False winC(diag)=True dmax=1 xmin/u=0.342032 estados=3133579 firstX=None  [u>=u*]
+   tardia     u=   1e+04  res=T d=1 x/u=0.3421456 winC(diag)=True  [u>=u*]
+   tardia     u=   1e+06  res=T d=1 x/u=0.3421806 winC(diag)=True  [u>=u*]
+   tardia     u=   1e+08  res=T d=1 x/u=0.3421811 winC(diag)=True  [u>=u*]
+   tardia     u=   1e+10  res=T d=1 x/u=0.3421811 winC(diag)=True  [u>=u*]
+   tardia     u=   1e+13  res=T d=1 x/u=0.3421811 winC(diag)=True  [u>=u*]
+## caso4: eps=0.5 lam0=6 p=2 K=2 L=3.45 | lam0*a=3.5098 L*a=2.0181 D_B=1 L*a^(D_B+1)=1.1805 | hipotesis B+=True hipotesis B(C)=False | u*=372.7
+   exhaustivo u=     300  winX=False winN=False winC(diag)=False dmax=0 xmin/u=0.584779 estados=434 firstX=None  [u<u*]
+   exhaustivo u=     700  winX=False winN=False winC(diag)=False dmax=0 xmin/u=0.584916 estados=1011 firstX=None  [u>=u*]
+   exhaustivo u=    1400  winX=False winN=False winC(diag)=False dmax=0 xmin/u=0.584916 estados=2021 firstX=None  [u>=u*]
+   exhaustivo u=    3000  winX=False winN=False winC(diag)=False dmax=0 xmin/u=0.584875 estados=4330 firstX=None  [u>=u*]
+   tardia     u=   1e+04  res=T d=0 x/u=0.5849611 winC(diag)=False  [u>=u*]
+   tardia     u=   1e+06  res=T d=0 x/u=0.5849622 winC(diag)=False  [u>=u*]
+   tardia     u=   1e+08  res=T d=0 x/u=0.5849625 winC(diag)=False  [u>=u*]
+   tardia     u=   1e+10  res=T d=0 x/u=0.5849625 winC(diag)=False  [u>=u*]
+   tardia     u=   1e+13  res=T d=0 x/u=0.5849625 winC(diag)=False  [u>=u*]
+## caso5: eps=0.5 lam0=8 p=3 K=3 L=5.2 | lam0*a=4.6797 L*a=3.0418 D_B=1 L*a^(D_B+1)=1.7793 | hipotesis B+=True hipotesis B(C)=False | u*=365.0
+   exhaustivo u=     300  winX=False winN=False winC(diag)=False dmax=0 xmin/u=0.584779 estados=434 firstX=None  [u<u*]
+   exhaustivo u=     700  winX=False winN=False winC(diag)=False dmax=0 xmin/u=0.584916 estados=1011 firstX=None  [u>=u*]
+   exhaustivo u=    1400  winX=False winN=False winC(diag)=False dmax=0 xmin/u=0.584916 estados=2021 firstX=None  [u>=u*]
+   exhaustivo u=    3000  winX=False winN=False winC(diag)=False dmax=0 xmin/u=0.584875 estados=4330 firstX=None  [u>=u*]
+   tardia     u=   1e+04  res=T d=0 x/u=0.5849611 winC(diag)=False  [u>=u*]
+   tardia     u=   1e+06  res=T d=0 x/u=0.5849622 winC(diag)=False  [u>=u*]
+   tardia     u=   1e+08  res=T d=0 x/u=0.5849625 winC(diag)=False  [u>=u*]
+   tardia     u=   1e+10  res=T d=0 x/u=0.5849625 winC(diag)=False  [u>=u*]
+   tardia     u=   1e+13  res=T d=0 x/u=0.5849625 winC(diag)=False  [u>=u*]
+## caso6: eps=0.25 lam0=4 p=2 K=2 L=7 | lam0*a=1.2877 L*a=2.2535 D_B=6 L*a^(D_B+1)=0.0025 | hipotesis B+=True hipotesis B(C)=False | u*=23506.7
+   exhaustivo u=     300  winX=False winN=True winC(diag)=True dmax=3 xmin/u=0.021728 estados=55862 firstX=None  [u<u*]
+   exhaustivo u=     700  winX=False winN=True winC(diag)=True dmax=4 xmin/u=0.009703 estados=301055 firstX=None  [u<u*]
+   exhaustivo u=    1400  winX=False winN=True winC(diag)=True dmax=4 xmin/u=0.004633 estados=1199175 firstX=None  [u<u*]
+   exhaustivo u=    3000  winX=False winN=False winC(diag)=True dmax=4 xmin/u=0.003295 estados=5493839 firstX=None  [u<u*]
+   tardia     u=   1e+04  res=T d=4 x/u=0.0034090 winC(diag)=True  [u<u*]
+   tardia     u=   1e+06  res=T d=4 x/u=0.0034575 winC(diag)=True  [u>=u*]
+   tardia     u=   1e+08  res=T d=4 x/u=0.0034578 winC(diag)=True  [u>=u*]
+   tardia     u=   1e+10  res=T d=4 x/u=0.0034578 winC(diag)=True  [u>=u*]
+   tardia     u=   1e+13  res=T d=4 x/u=0.0034578 winC(diag)=True  [u>=u*]
+## caso7(C,log2->nats): eps=0.25 lam0=4 p=2 K=2.88539 L=1442.7 | lam0*a=1.2877 L*a=464.4441 D_B=8 L*a^(D_B+1)=0.0536 | hipotesis B+=True hipotesis B(C)=False | u*=226815.8
+   exhaustivo u=     300  winX=False winN=True winC(diag)=False dmax=3 xmin/u=0.021728 estados=132375 firstX=None  [u<u*]
+   exhaustivo u=     700  winX=False winN=True winC(diag)=False dmax=4 xmin/u=0.009703 estados=717599 firstX=None  [u<u*]
+   exhaustivo u=    1400  winX=False winN=True winC(diag)=False dmax=4 xmin/u=0.004633 estados=2865700 firstX=None  [u<u*]
+   exhaustivo u=    3000  winX=False winN=True winC(diag)=False dmax=5 xmin/u=0.002280 estados=13148732 firstX=None  [u<u*]
+   tardia     u=   1e+04  res=T d=5 x/u=0.0010837 winC(diag)=True  [u<u*]
+   tardia     u=   1e+06  res=T d=5 x/u=0.0011129 winC(diag)=True  [u>=u*]
+   tardia     u=   1e+08  res=T d=5 x/u=0.0011131 winC(diag)=True  [u>=u*]
+   tardia     u=   1e+10  res=T d=5 x/u=0.0011131 winC(diag)=True  [u>=u*]
+   tardia     u=   1e+13  res=T d=5 x/u=0.0011131 winC(diag)=True  [u>=u*]
+
+=== B. Controles del otro lado (falta una hipotesis de B+): el adversario debe ganar a u grande ===
+## lam0*a<1: eps=0.25 lam0=2 p=2 K=2 L=1000 | lam0*a=0.6439 L*a=321.9281 D_B=None L*a^(D_B+1)=nan | hipotesis B+=False hipotesis B(C)=False | u*=None
+   exhaustivo u=     700  winX=False winN=True dmax=8 xmin/u=0.009065 firstX=None
+   exhaustivo u=    1400  winX=False winN=True dmax=9 xmin/u=0.004474 firstX=None
+   tardia     u=   1e+04  res=N d=6 x/u=0.0006854
+   tardia     u=   1e+06  res=N d=10 x/u=0.0000068
+   tardia     u=   1e+08  res=X d=12 x/u=0.0000005
+   tardia     u=   1e+10  res=X d=12 x/u=0.0000005
+   tardia     u=   1e+13  res=X d=12 x/u=0.0000005
+## lam0*a<1: eps=0.25 lam0=3 p=2 K=2 L=1e+09 | lam0*a=0.9658 L*a=321928094.8874 D_B=None L*a^(D_B+1)=nan | hipotesis B+=False hipotesis B(C)=False | u*=None
+   exhaustivo u=     700  winX=False winN=True dmax=5 xmin/u=0.009384 firstX=None
+   exhaustivo u=    1400  winX=False winN=True dmax=5 xmin/u=0.004474 firstX=None
+   tardia     u=   1e+04  res=N d=6 x/u=0.0006854
+   tardia     u=   1e+06  res=N d=10 x/u=0.0000068
+   tardia     u=   1e+08  res=N d=14 x/u=0.0000001
+   tardia     u=   1e+10  res=N d=18 x/u=0.0000000
+   tardia     u=   1e+13  res=N d=24 x/u=0.0000000
+## lam0*a<1: eps=0.5 lam0=1.6 p=2 K=1 L=1e+06 | lam0*a=0.9359 L*a=584962.5007 D_B=None L*a^(D_B+1)=nan | hipotesis B+=False hipotesis B(C)=False | u*=None
+   exhaustivo u=     700  winX=False winN=True dmax=10 xmin/u=0.009102 firstX=None
+   exhaustivo u=    1400  winX=False winN=True dmax=12 xmin/u=0.004517 firstX=None
+   tardia     u=   1e+04  res=N d=13 x/u=0.0006695
+   tardia     u=   1e+06  res=N d=21 x/u=0.0000069
+   tardia     u=   1e+08  res=N d=30 x/u=0.0000001
+   tardia     u=   1e+10  res=N d=39 x/u=0.0000000
+   tardia     u=   1e+13  res=N d=52 x/u=0.0000000
+## lam0*a<1: eps=0.1 lam0=7 p=3 K=2 L=1e+12 | lam0*a=0.9625 L*a=137503523749.9350 D_B=None L*a^(D_B+1)=nan | hipotesis B+=False hipotesis B(C)=False | u*=None
+   exhaustivo u=     700  winX=False winN=True dmax=2 xmin/u=0.009576 firstX=None
+   exhaustivo u=    1400  winX=False winN=True dmax=3 xmin/u=0.004382 firstX=None
+   tardia     u=   1e+04  res=N d=3 x/u=0.0006848
+   tardia     u=   1e+06  res=N d=5 x/u=0.0000069
+   tardia     u=   1e+08  res=N d=8 x/u=0.0000001
+   tardia     u=   1e+10  res=N d=10 x/u=0.0000000
+   tardia     u=   1e+13  res=N d=14 x/u=0.0000000
+## L*a<K, lam0*a>1: eps=0.5 lam0=4 p=2 K=2 L=3.3 | lam0*a=2.3399 L*a=1.9304 D_B=2 L*a^(D_B+1)=0.6605 | hipotesis B+=False hipotesis B(C)=False | u*=None
+   exhaustivo u=     700  winX=True winN=False dmax=1 xmin/u=0.353780 firstX=(0, 0, 959, 424.11289251874217)
+   exhaustivo u=    1400  winX=True winN=False dmax=1 xmin/u=0.354070 firstX=(0, 0, 1918, 848.2257850374843)
+   tardia     u=   1e+04  res=X d=0 x/u=0.6060482
+   tardia     u=   1e+06  res=X d=0 x/u=0.6060605
+   tardia     u=   1e+08  res=X d=0 x/u=0.6060606
+   tardia     u=   1e+10  res=X d=0 x/u=0.6060606
+   tardia     u=   1e+13  res=X d=0 x/u=0.6060606
+## L*a<K, lam0*a>1: eps=0.25 lam0=4 p=2 K=2 L=6 | lam0*a=1.2877 L*a=1.9316 D_B=6 L*a^(D_B+1)=0.0022 | hipotesis B+=False hipotesis B(C)=False | u*=None
+   exhaustivo u=     700  winX=True winN=True dmax=4 xmin/u=0.009703 firstX=(0, 0, 993, 233.28639615898453)
+   exhaustivo u=    1400  winX=True winN=True dmax=4 xmin/u=0.004633 firstX=(0, 0, 1986, 466.57279231796906)
+   tardia     u=   1e+04  res=X d=0 x/u=0.3332999
+   tardia     u=   1e+06  res=X d=0 x/u=0.3333332
+   tardia     u=   1e+08  res=X d=0 x/u=0.3333333
+   tardia     u=   1e+10  res=X d=0 x/u=0.3333333
+   tardia     u=   1e+13  res=X d=0 x/u=0.3333333
+## L*a<K, lam0*a>1: eps=0.5 lam0=8 p=3 K=3 L=5 | lam0*a=4.6797 L*a=2.9248 D_B=1 L*a^(D_B+1)=1.7109 | hipotesis B+=False hipotesis B(C)=False | u*=None
+   exhaustivo u=     700  winX=True winN=False dmax=0 xmin/u=0.599711 firstX=(0, 0, 974, 419.7976614319655)
+   exhaustivo u=    1400  winX=True winN=False dmax=0 xmin/u=0.599916 firstX=(0, 0, 1947, 839.8830049363827)
+   tardia     u=   1e+04  res=X d=0 x/u=0.5999781
+   tardia     u=   1e+06  res=X d=0 x/u=0.5999999
+   tardia     u=   1e+08  res=X d=0 x/u=0.6000000
+   tardia     u=   1e+10  res=X d=0 x/u=0.6000000
+   tardia     u=   1e+13  res=X d=0 x/u=0.6000000
+
+=== C. Barrido: hipotesis de B+ verdadera y u >= u* (explicito de la prueba): debe haber 0 victorias ===
+   corridas=400 (de ellas separan B+ de B: 252)  victorias del adversario=0
+   #descensos alcanzados (dmax -> corridas): todas=[(0, 248), (1, 112), (2, 22), (3, 6), (4, 6), (5, 2), (6, 4)] separan=[(0, 108), (1, 104), (2, 22), (3, 6), (4, 6), (5, 2), (6, 4)]; separan y el criterio de C se dispara: 136
+
+=== D. Barrido: hipotesis falsa (L a < K con lam0 a > 1; o lam0 a < 1): tardia a u = 1e9 ===
+   corridas=400  gana=400
+FIN

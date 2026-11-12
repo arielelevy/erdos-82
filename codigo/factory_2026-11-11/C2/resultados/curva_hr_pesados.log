@@ -1,0 +1,71 @@
+== (n,r)=(5,1)  |H|=20  grafos=1024 modo=todos  hilos=4
+pares (G,D): 7120
+violaciones spr(H)=2N-n+s_G: 0
+violaciones UB: 0   violaciones UBnu: 0
+pares con h_D == UB: 1102   [control] pares con h_D > UB-1: 1102
+G vacio: formula EX exacta en 5/5 valores de D;  s=5  A(H)=0.6826 en D=1
+   h_D, D=0..s-1: [10, 12, 14, 16, 18]
+G completo: formula EX exacta en 5/5 valores de D;  s=5  A(H)=0.6826 en D=1
+   h_D, D=0..s-1: [10, 12, 14, 16, 18]
+G regulares: 14, con EX exacta en todo D: 2.   [control] G no regulares: 1010, EX falla en 1010
+A(H) sobre G: min=0.5693 max=0.848
+[control objeto] G=code 0 variante c4: spread=0, violaciones de UB = 0
+[control objeto] G=code 0 variante sinBC: spread=0, violaciones de UB = 0
+[control objeto] G=code 511 variante c4: spread=1, violaciones de UB = 1
+[control objeto] G=code 511 variante sinBC: spread=1, violaciones de UB = 1
+== (n,r)=(2,3)  |H|=24  grafos=2 modo=todos  hilos=4
+pares (G,D): 20
+violaciones spr(H)=2N-n+s_G: 0
+violaciones UB: 0   violaciones UBnu: 0
+pares con h_D == UB: 20   [control] pares con h_D > UB-1: 20
+G vacio: formula EX exacta en 10/10 valores de D;  s=10  A(H)=0.699 en D=1
+   h_D, D=0..s-1: [12, 12, 12, 12, 12, 14, 16, 18, 20, 22]
+G completo: formula EX exacta en 10/10 valores de D;  s=10  A(H)=0.699 en D=1
+   h_D, D=0..s-1: [12, 12, 12, 12, 12, 14, 16, 18, 20, 22]
+G regulares: 2, con EX exacta en todo D: 2.   [control] G no regulares: 0, EX falla en 0
+A(H) sobre G: min=0.699 max=0.699
+[control objeto] G=code 0 variante c4: spread=4, violaciones de UB = 4
+[control objeto] G=code 0 variante sinBC: spread=4, violaciones de UB = 4
+== (n,r)=(3,2)  |H|=24  grafos=8 modo=todos  hilos=4
+pares (G,D): 78
+violaciones spr(H)=2N-n+s_G: 0
+violaciones UB: 0   violaciones UBnu: 0
+pares con h_D == UB: 60   [control] pares con h_D > UB-1: 60
+G vacio: formula EX exacta en 9/9 valores de D;  s=9  A(H)=0.6845 en D=1
+   h_D, D=0..s-1: [12, 12, 12, 12, 14, 16, 18, 20, 22]
+G completo: formula EX exacta en 9/9 valores de D;  s=9  A(H)=0.6845 en D=1
+   h_D, D=0..s-1: [12, 12, 12, 12, 14, 16, 18, 20, 22]
+G regulares: 2, con EX exacta en todo D: 2.   [control] G no regulares: 6, EX falla en 6
+A(H) sobre G: min=0.6845 max=0.699
+[control objeto] G=code 0 variante c4: spread=3, violaciones de UB = 3
+[control objeto] G=code 0 variante sinBC: spread=3, violaciones de UB = 3
+[control objeto] G=code 3 variante c4: spread=4, violaciones de UB = 3
+[control objeto] G=code 3 variante sinBC: spread=4, violaciones de UB = 3
+== (n,r)=(1,6)  |H|=24  grafos=1 modo=todos  hilos=4
+pares (G,D): 11
+violaciones spr(H)=2N-n+s_G: 0
+violaciones UB: 0   violaciones UBnu: 0
+pares con h_D == UB: 11   [control] pares con h_D > UB-1: 11
+G vacio: formula EX exacta en 11/11 valores de D;  s=11  A(H)=0.7109 en D=1
+   h_D, D=0..s-1: [12, 12, 12, 12, 12, 12, 14, 16, 18, 20, 22]
+G completo: formula EX exacta en 11/11 valores de D;  s=11  A(H)=0.7109 en D=1
+   h_D, D=0..s-1: [12, 12, 12, 12, 12, 12, 14, 16, 18, 20, 22]
+G regulares: 1, con EX exacta en todo D: 1.   [control] G no regulares: 0, EX falla en 0
+A(H) sobre G: min=0.7109 max=0.7109
+[control objeto] G=code 0 variante c4: spread=5, violaciones de UB = 5
+[control objeto] G=code 0 variante sinBC: spread=5, violaciones de UB = 5
+== (n,r)=(6,1)  |H|=24  grafos=156 modo=iso  hilos=4
+pares (G,D): 1300
+violaciones spr(H)=2N-n+s_G: 0
+violaciones UB: 0   violaciones UBnu: 0
+pares con h_D == UB: 166   [control] pares con h_D > UB-1: 166
+G vacio: formula EX exacta en 6/6 valores de D;  s=6  A(H)=0.6992 en D=1
+   h_D, D=0..s-1: [12, 14, 16, 18, 20, 22]
+G completo: formula EX exacta en 6/6 valores de D;  s=6  A(H)=0.6992 en D=1
+   h_D, D=0..s-1: [12, 14, 16, 18, 20, 22]
+G regulares: 8, con EX exacta en todo D: 2.   [control] G no regulares: 148, EX falla en 148
+A(H) sobre G: min=0.6121 max=0.8745
+[control objeto] G=code 0 variante c4: spread=0, violaciones de UB = 0
+[control objeto] G=code 0 variante sinBC: spread=0, violaciones de UB = 0
+[control objeto] G=code 926 variante c4: spread=2, violaciones de UB = 2
+[control objeto] G=code 926 variante sinBC: spread=2, violaciones de UB = 2

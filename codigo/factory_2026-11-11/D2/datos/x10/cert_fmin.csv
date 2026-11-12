@@ -1,0 +1,18 @@
+id,n,spread,D,h_julia,F_julia,h_cert,h_estado,F_cert,F_estado,F1_cert,F1_estado,coincide,seg
+F_n20_libre_1,20,12,6,-1,6,None,no pedido,6,SAT 6 + UNSAT 7,10,SAT 10 + UNSAT 11,NA/True,0.6
+F_n20_libre_2,20,9,4,-1,6,None,no pedido,6,SAT 6 + UNSAT 7,9,SAT 9 + UNSAT 10,NA/True,0.6
+F_n20_libre_3,20,14,7,-1,6,None,no pedido,6,SAT 6 + UNSAT 7,10,SAT 10 + UNSAT 11,NA/True,0.4
+F_n20_libre_4,20,12,6,-1,6,None,no pedido,6,SAT 6 + UNSAT 7,12,SAT 12 + UNSAT 13,NA/True,0.6
+F_n20_libre_5,20,11,5,-1,6,None,no pedido,6,SAT 6 + UNSAT 7,10,SAT 10 + UNSAT 11,NA/True,0.4
+F_n20_libre_6,20,10,5,-1,6,None,no pedido,6,SAT 6 + UNSAT 7,10,SAT 10 + UNSAT 11,NA/True,0.7
+F_n20_A_1,20,3,1,-1,7,None,no pedido,7,SAT 7 + UNSAT 8,12,SAT 12 + UNSAT 13,NA/True,0.7
+F_n20_A_2,20,3,1,-1,7,None,no pedido,7,SAT 7 + UNSAT 8,12,SAT 12 + UNSAT 13,NA/True,0.7
+F_n20_A_3,20,3,1,-1,7,None,no pedido,7,SAT 7 + UNSAT 8,14,SAT 14 + UNSAT 15,NA/True,1.1
+F_n20_A_4,20,3,1,-1,7,None,no pedido,7,SAT 7 + UNSAT 8,13,SAT 13 + UNSAT 14,NA/True,1.0
+F_n20_B_1,20,7,3,-1,6,None,no pedido,6,SAT 6 + UNSAT 7,10,SAT 10 + UNSAT 11,NA/True,0.4
+F_n20_B_2,20,7,3,-1,6,None,no pedido,6,SAT 6 + UNSAT 7,10,SAT 10 + UNSAT 11,NA/True,0.7
+F_n20_B_3,20,7,3,-1,6,None,no pedido,6,SAT 6 + UNSAT 7,11,SAT 11 + UNSAT 12,NA/True,0.4
+F_n20_B_4,20,7,3,-1,6,None,no pedido,6,SAT 6 + UNSAT 7,11,SAT 11 + UNSAT 12,NA/True,0.8
+F_n20_B_5,20,7,3,-1,6,None,no pedido,6,SAT 6 + UNSAT 7,11,SAT 11 + UNSAT 12,NA/True,0.7
+F_n20_B_6,20,7,3,-1,6,None,no pedido,6,SAT 6 + UNSAT 7,11,SAT 11 + UNSAT 12,NA/True,0.6
+F_n20_C_1,20,13,6,-1,5,None,no pedido,5,SAT 5 + UNSAT 6,11,SAT 11 + UNSAT 12,NA/True,0.6

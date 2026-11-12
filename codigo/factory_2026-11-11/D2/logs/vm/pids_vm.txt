@@ -1,0 +1,38 @@
+J1 n=16,20 -t2 PID 3730
+J2 n=24 -t3 PID 3733
+J3 RG -> RG_extremales -> bent t=32 (B&B), 1 hilo, PID 3737
+poder 0.4 0.03 PID 5732
+poder 1.0 0.05 PID 5735
+poder 0.6 0.15 PID 5739
+poder 0.25 0.08 PID 5743
+JF solo-F n=16,20,24 PID 5748
+cadena_main (recocido_main -t4 -> ctrlZ -> plantado) PID 7193
+cert_RG (CP-SAT, 1 worker) PID 9620
+--- tras reinicio de la VM (01:18 UTC, ajeno a D2) ---
+cadena_main2 (n=24 -t4 -> ctrlZ -> plantado) PID 2105
+bent t=32 B&B PID 2109
+cert_RG PID 2113
+--- tras redimension a 80 cores ---
+cadena_main3 (n=24 -t16 -> ctrlZ -> plantado) PID 2466
+x10 (15000 pasos/arista, n=12,16,20, -t12) PID 2471
+solo-F x10 n=20 (200000 pasos, -t6) PID 2475
+cert_RG (4 workers, 600 s) PID 2479
+bent CP-SAT k=33 (8 workers, 1800 s por c) PID 2483
+cert_RG_chicas (4 workers, 300 s) PID 4409
+cert_RG_extremales (8 workers, 900 s) PID 4412
+bent CP-SAT k=33: 15 procesos (c=2..16, 1 worker, 3600 s) PIDs 10730 10757 10758 10759 10760 10761 10762 10763 10764 10765 10766 10767 10768 10769 10770 
+(cert_RG_chicas detenido para respetar el tope de hilos; se relanza luego)
+cert_RG_chicas (4 workers, 300 s) PID 19980
+solo-F n=28 (2 semillas, 20000 pasos, -t2) PID 19983
+n=28 clase H estratos BCQ (-t9, 1500 pasos/arista, 6 semillas) PID 42328
+n=28 clase C estrato Q (-t3) PID 42331
+D2_post.sh (tablas + certificacion CP-SAT, 6 workers) PID 43703
+plantado k=2 (-t5) PID 96773
+plantado k=4 (-t5) PID 96774
+plantado k=8 (-t5) PID 96775
+(cadena_main3 cortada tras ctrlZ; plantado k=1 sigue en su julia; k=2,4,8 en paralelo)
+fmin_estricto (clase H con tope-1 = mejor F conocido; n=12,16,24,20; BCQ; -t16) PID 104607
+cert_RG_chicas (reanudado, 8 workers) PID 114155
+cert_RG_extremales (reanudado, 16 workers) PID 114158
+(n=28 clase C PID 42331 detenido a ~60% del primer lote de 3 semillas: se usa solo su archivo ARCH como cota)
+(certificaciones de R[G] detenidas al cierre)

@@ -1,0 +1,105 @@
+CAN M=10 tareas=60 hilos=2
+tarea 1/60 (0, 2, 0, 1) grafos=0 acum=0 univ_fail=0 t=0.3s
+tarea 3/60 (0, 4, 0, 1) grafos=0 acum=0 univ_fail=0 t=0.3s
+tarea 2/60 (0, 2, 1, 0) grafos=1 acum=1 univ_fail=0 t=0.3s
+tarea 4/60 (0, 4, 1, 0) grafos=1 acum=2 univ_fail=0 t=0.3s
+tarea 5/60 (0, 6, 0, 1) grafos=0 acum=2 univ_fail=0 t=0.3s
+tarea 7/60 (0, 8, 0, 1) grafos=0 acum=2 univ_fail=0 t=0.3s
+tarea 6/60 (0, 6, 1, 0) grafos=3 acum=5 univ_fail=0 t=0.3s
+tarea 8/60 (0, 8, 1, 0) grafos=15 acum=20 univ_fail=0 t=0.3s
+tarea 9/60 (1, 2, 0, 2) grafos=45 acum=65 univ_fail=0 t=0.3s
+tarea 10/60 (1, 2, 1, 1) grafos=105 acum=170 univ_fail=0 t=0.3s
+tarea 11/60 (1, 4, 0, 2) grafos=75 acum=245 univ_fail=0 t=0.3s
+tarea 12/60 (1, 4, 1, 1) grafos=180 acum=425 univ_fail=0 t=0.3s
+tarea 13/60 (1, 4, 2, 0) grafos=420 acum=845 univ_fail=0 t=0.3s
+tarea 14/60 (1, 6, 0, 2) grafos=167 acum=1012 univ_fail=0 t=0.3s
+tarea 15/60 (1, 6, 1, 1) grafos=393 acum=1405 univ_fail=0 t=0.3s
+tarea 17/60 (1, 8, 0, 2) grafos=465 acum=1870 univ_fail=0 t=0.3s
+tarea 16/60 (1, 6, 2, 0) grafos=915 acum=2785 univ_fail=0 t=0.3s
+tarea 18/60 (1, 8, 1, 1) grafos=1072 acum=3857 univ_fail=0 t=0.3s
+tarea 19/60 (1, 8, 2, 0) grafos=2466 acum=6323 univ_fail=0 t=0.3s
+tarea 20/60 (2, 2, 0, 3) grafos=4527 acum=10850 univ_fail=0 t=0.3s
+tarea 22/60 (2, 4, 0, 3) grafos=5418 acum=16268 univ_fail=0 t=0.3s
+tarea 21/60 (2, 2, 1, 2) grafos=7969 acum=24237 univ_fail=0 t=0.3s
+tarea 23/60 (2, 4, 1, 2) grafos=9760 acum=33997 univ_fail=0 t=0.4s
+tarea 24/60 (2, 4, 2, 1) grafos=17262 acum=51259 univ_fail=0 t=0.4s
+tarea 26/60 (2, 6, 0, 3) grafos=7695 acum=58954 univ_fail=0 t=0.4s
+tarea 27/60 (2, 6, 1, 2) grafos=13801 acum=72755 univ_fail=0 t=0.5s
+tarea 25/60 (2, 4, 3, 0) grafos=30016 acum=102771 univ_fail=0 t=0.5s
+tarea 28/60 (2, 6, 2, 1) grafos=24555 acum=127326 univ_fail=0 t=0.5s
+tarea 30/60 (2, 8, 1, 2) grafos=22870 acum=150196 univ_fail=0 t=0.6s
+tarea 29/60 (2, 6, 3, 0) grafos=43197 acum=193393 univ_fail=0 t=0.6s
+tarea 31/60 (2, 8, 2, 1) grafos=40380 acum=233773 univ_fail=0 t=0.7s
+tarea 32/60 (2, 8, 3, 0) grafos=70902 acum=304675 univ_fail=0 t=0.8s
+tarea 33/60 (3, 2, 0, 4) grafos=83022 acum=387697 univ_fail=0 t=1.2s
+tarea 35/60 (3, 4, 0, 4) grafos=66921 acum=454618 univ_fail=0 t=1.5s
+tarea 34/60 (3, 2, 1, 3) grafos=133105 acum=587723 univ_fail=0 t=1.6s
+tarea 36/60 (3, 4, 1, 3) grafos=109774 acum=697497 univ_fail=0 t=2.1s
+tarea 37/60 (3, 4, 2, 2) grafos=177255 acum=874752 univ_fail=0 t=2.5s
+tarea 39/60 (3, 6, 0, 4) grafos=60853 acum=935605 univ_fail=0 t=2.7s
+tarea 40/60 (3, 6, 1, 3) grafos=100860 acum=1036465 univ_fail=0 t=3.1s
+tarea 38/60 (3, 4, 3, 1) grafos=282660 acum=1319125 univ_fail=0 t=3.6s
+tarea 41/60 (3, 6, 2, 2) grafos=164712 acum=1483837 univ_fail=0 t=3.8s
+tarea 42/60 (3, 6, 3, 1) grafos=265655 acum=1749492 univ_fail=0 t=4.7s
+tarea 44/60 (3, 8, 2, 2) grafos=172751 acum=1922243 univ_fail=0 t=5.4s
+tarea 43/60 (3, 6, 4, 0) grafos=423990 acum=2346233 univ_fail=0 t=5.7s
+tarea 45/60 (3, 8, 3, 1) grafos=278964 acum=2625197 univ_fail=0 t=6.5s
+tarea 46/60 (3, 8, 4, 0) grafos=446895 acum=3072092 univ_fail=0 t=7.5s
+tarea 47/60 (4, 2, 0, 5) grafos=337860 acum=3409952 univ_fail=0 t=12.6s
+tarea 49/60 (4, 4, 0, 5) grafos=177300 acum=3587252 univ_fail=0 t=15.7s
+tarea 48/60 (4, 2, 1, 4) grafos=527481 acum=4114733 univ_fail=0 t=17.4s
+tarea 50/60 (4, 4, 1, 4) grafos=283302 acum=4398035 univ_fail=0 t=20.9s
+tarea 51/60 (4, 4, 2, 3) grafos=446895 acum=4844930 univ_fail=0 t=26.1s
+tarea 53/60 (4, 6, 1, 4) grafos=165948 acum=5010878 univ_fail=0 t=29.4s
+tarea 52/60 (4, 4, 3, 2) grafos=697410 acum=5708288 univ_fail=0 t=33.8s
+tarea 54/60 (4, 6, 2, 3) grafos=266688 acum=5974976 univ_fail=0 t=34.6s
+tarea 55/60 (4, 6, 3, 2) grafos=422400 acum=6397376 univ_fail=0 t=41.5s
+tarea 56/60 (4, 6, 4, 1) grafos=661080 acum=7058456 univ_fail=0 t=46.9s
+tarea 58/60 (4, 8, 3, 2) grafos=283302 acum=7341758 univ_fail=0 t=52.1s
+tarea 57/60 (4, 6, 5, 0) grafos=1024380 acum=8366138 univ_fail=0 t=59.7s
+tarea 59/60 (4, 8, 4, 1) grafos=446895 acum=8813033 univ_fail=0 t=60.4s
+tarea 60/60 (4, 8, 5, 0) grafos=697410 acum=9510443 univ_fail=0 t=70.9s
+== RESUMEN modo=can M=10 grafos=9510443
+univ_fail=0
+prueba: corridas=1615884508 salto>1=0 primer_spr>=2_no_exacto=0 host<M/2+1=0 testigo_bad=0
+rama_regular: corridas=266 final_malo=0 indep<M/4=0 max(a+b,2b)<(M+2)/3=0
+exceso_min 2|host|-(M+2) = 4
+control1 (sin complemento, d>(M-2)/2): corridas=0 fallas=0
+control2 (u de grado maximo): corridas=53005674 fallas=0
+HIST (d,F,h2,cls) -> cuenta ; cls 1: Delta<=1, 2: coDelta<=1, 0: resto
+H M=10 d=0 F=7 h2=0 cls=1 n=3 ej=2,1,8,4,20,10,0,0,0,0
+H M=10 d=0 F=8 h2=0 cls=1 n=16 ej=2,1,8,4,0,0,0,0,0,0
+H M=10 d=0 F=9 h2=0 cls=1 n=1 ej=2,1,0,0,0,0,0,0,0,0
+H M=10 d=1 F=6 h2=9 cls=0 n=4232 ej=30,44,82,300,1,1,2,4,8,8
+H M=10 d=1 F=7 h2=9 cls=0 n=620 ej=300,c,a,6,60,90,90,60,1,1
+H M=10 d=1 F=8 h2=9 cls=0 n=1451 ej=c,30,1,1,2,2,80,40,200,100
+H M=10 d=2 F=5 h2=9 cls=0 n=432 ej=46,19,29,46,a2,114,9,210,220,180
+H M=10 d=2 F=6 h2=9 cls=0 n=23581 ej=1c,e0,9,5,101,42,22,202,210,180
+H M=10 d=2 F=7 h2=9 cls=0 n=122510 ej=1c,e0,9,5,101,102,202,202,30,c0
+H M=10 d=2 F=8 h2=9 cls=0 n=113963 ej=1c,e0,9,5,21,12,102,202,240,180
+H M=10 d=2 F=9 h2=9 cls=0 n=37866 ej=1c,1c,3,3,3,c0,120,220,240,180
+H M=10 d=3 F=5 h2=9 cls=0 n=16182 ej=72,95,30a,e4,83,109,209,1a,224,144
+H M=10 d=3 F=6 h2=9 cls=0 n=1130355 ej=3c,3c,43,83,103,203,184,248,250,1a0
+H M=10 d=3 F=7 h2=9 cls=0 n=927674 ej=3c,3c,b,7,23,13,380,340,2c0,1c0
+H M=10 d=3 F=8 h2=9 cls=0 n=693206 ej=3c,3c0,19,15,d,c1,122,222,242,182
+H M=10 d=4 F=5 h2=9 cls=0 n=328965 ej=7c,7c,1b,87,87,303,303,318,2e0,1e0
+H M=10 d=4 F=6 h2=9 cls=0 n=4202611 ej=7c,7c,8b,87,123,213,303,30c,2d0,1e0
+H M=10 d=4 F=7 h2=9 cls=0 n=46500 ej=7c,19c,1b,17,f,2c1,321,322,2c2,1e0
+H M=10 d=4 F=8 h2=9 cls=0 n=499777 ej=3e,5d,1b,17,f,381,382,360,2e0,1e0
+H M=10 d=4 F=9 h2=9 cls=0 n=1360498 ej=1f0,7c,7a,196,f,207,207,309,289,1e0
+CONST (al, be, c): grafos que violan 'F >= al*M  o  h2 >= be*M + c'
+C M=10 al=1//4 be=1//2 c=1 viol=0
+C M=10 al=1//3 be=1//2 c=1 viol=0
+C M=10 al=1//2 be=1//2 c=1 viol=0
+C M=10 al=2//3 be=1//2 c=1 viol=0
+C M=10 al=3//4 be=1//2 c=1 viol=3
+C M=10 al=1//1 be=1//2 c=1 viol=20
+C M=10 al=1//4 be=3//4 c=0 viol=0
+C M=10 al=1//4 be=1//1 c=-2 viol=0
+C M=10 al=1//4 be=1//1 c=-1 viol=0
+C M=10 al=1//4 be=1//1 c=0 viol=0
+C M=10 al=2//3 be=1//1 c=-2 viol=0
+C M=10 al=2//3 be=1//1 c=-1 viol=0
+C M=10 al=1//2 be=1//1 c=-1 viol=0
+C M=10 al=3//4 be=1//1 c=-2 viol=3
+FIN modo=can M=10 t=70.9s

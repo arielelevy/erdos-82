@@ -1,0 +1,6 @@
+kapmix8t_K6_mu0.30 B2_adv_kappa.jl 6 0.30 150 2 mix
+kapmix8t_K6_mu0.20 B2_adv_kappa.jl 6 0.20 150 2 mix
+kapmix8t_K6_mu0.17 B2_adv_kappa.jl 6 0.17 150 2 mix
+kapmix8t_K7_mu0.25 B2_adv_kappa.jl 7 0.25 250 2 mix
+kapmix8t_K7_mu0.20 B2_adv_kappa.jl 7 0.20 250 2 mix
+kapmix8t_K7_mu0.16 B2_adv_kappa.jl 7 0.16 250 2 mix

@@ -1,0 +1,8 @@
+RG_Paley9_g4_1-2_1-3_1-4_2-3 36 2 27 SAT 27 + UNSAT 28 27 SAT 27 + UNSAT 28 None no pedido (True, True) 1.3s
+RG_Petersen_g4_1-2_1-3_1-4 40 2 30 SAT 30 + UNSAT 31 30 SAT 30 + UNSAT 31 None no pedido (True, True) 1.4s
+RG_Petersen_g4_1-2_1-3_2-3 40 2 30 SAT 30 + UNSAT 31 30 SAT 30 + UNSAT 31 None no pedido (True, True) 1.2s
+RG_Petersen_g4_1-2_1-3_1-4_2-3 40 2 30 SAT 30 + UNSAT 31 30 SAT 30 + UNSAT 31 None no pedido (True, True) 1.5s
+RG_Paley9_g5_1-2_1-3 45 2 36 SAT 36 + UNSAT 37 36 SAT 36 + UNSAT 37 None no pedido (True, True) 2.0s
+RG_Paley9_g5_1-2_1-3_1-4 45 3 36 SAT 36 + UNSAT 37 36 SAT 36 + UNSAT 37 None no pedido (True, True) 1.9s
+RG_Paley9_g5_1-2_1-3_1-4_1-5 45 3 36 SAT 36 + UNSAT 37 36 SAT 36 + UNSAT 37 None no pedido (True, True) 2.3s
+RG_Paley9_g5_1-2_1-3_2-3 45 2 36 SAT 36 + UNSAT 37 27 SAT 27 + UNSAT 28 None no pedido (True, 'NA') 178.5s

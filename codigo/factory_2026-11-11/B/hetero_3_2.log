@@ -1,0 +1,18 @@
+r=3 n=2 |H|=24 cota 2N+4n-4=16  asignaciones posibles=4096  muestras=12
+  mods=[1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0] spread=11 D=5 max|S|=14  retencion=0.5833
+  mods=[1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0] spread=11 D=5 max|S|=14  retencion=0.5833
+  mods=[0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0] spread=11 D=5 max|S|=14  retencion=0.5833
+  mods=[0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1] spread=11 D=5 max|S|=13  retencion=0.5417
+  mods=[1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1] spread=10 D=5 max|S|=14  retencion=0.5833
+  mods=[1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0] spread=11 D=5 max|S|=14  retencion=0.5833
+  mods=[1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1] spread=11 D=5 max|S|=14  retencion=0.5833
+  mods=[0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0] spread=11 D=5 max|S|=14  retencion=0.5833
+  mods=[1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 1, 1] spread=11 D=5 max|S|=14  retencion=0.5833
+  mods=[0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0] spread=11 D=5 max|S|=14  retencion=0.5833
+  mods=[1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0] spread=11 D=5 max|S|=14  retencion=0.5833
+  mods=[1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1] spread=11 D=5 max|S|=14  retencion=0.5833
+RESUMEN r=3 n=2: asignaciones=12  max|S| admisible global=14  cota=16  violaciones=0
+
+real	0m1.043s
+user	0m0.031s
+sys	0m0.000s

@@ -1,0 +1,35 @@
+INICIO pid=134841 hilos=8 clase=F pasos_por_arista=60.0 semillas=1:8 n=[28] topes=[0] p=0.5 trabajos=8
+FPROG n=28 seed=1 p=0.5 pasos=4 F=14
+FPROG n=28 seed=6 p=0.5 pasos=3 F=14
+FPROG n=28 seed=5 p=0.5 pasos=3 F=14
+FPROG n=28 seed=1 p=0.5 pasos=17 F=13
+FPROG n=28 seed=7 p=0.5 pasos=18 F=13
+FPROG n=28 seed=2 p=0.5 pasos=23 F=13
+FPROG n=28 seed=8 p=0.5 pasos=31 F=12
+FPROG n=28 seed=4 p=0.5 pasos=14 F=13
+FPROG n=28 seed=6 p=0.5 pasos=16 F=13
+FPROG n=28 seed=5 p=0.5 pasos=25 F=13
+FPROG n=28 seed=1 p=0.5 pasos=68 F=12
+FPROG n=28 seed=2 p=0.5 pasos=71 F=12
+FPROG n=28 seed=3 p=0.5 pasos=83 F=12
+FPROG n=28 seed=4 p=0.5 pasos=117 F=12
+FPROG n=28 seed=6 p=0.5 pasos=177 F=12
+FPROG n=28 seed=5 p=0.5 pasos=210 F=12
+FPROG n=28 seed=7 p=0.5 pasos=362 F=12
+FPROG n=28 seed=4 p=0.5 pasos=1248 F=11
+FPROG n=28 seed=7 p=0.5 pasos=3282 F=11
+FPROG n=28 seed=3 p=0.5 pasos=3050 F=11
+FPROG n=28 seed=8 p=0.5 pasos=5866 F=11
+FPROG n=28 seed=5 p=0.5 pasos=4744 F=11
+FPROG n=28 seed=1 p=0.5 pasos=8225 F=11
+FPROG n=28 seed=2 p=0.5 pasos=7117 F=11
+FPROG n=28 seed=6 p=0.5 pasos=8833 F=11
+FONLY n=28 seed=8 p=0.5 pasos=22680 Fmin=11 h1=21 spread=2 grados=11:11/6/11 g=8527c16.b240b9d.824b0d3.f414e62.eb02227.13b2cd8.2d0e4ac.14a8b66.65d2282.4a2d59a.3922269.c0530ab.9788a05.4684d75.e86a249.45952c4.5c68928.5b946a1.d614906.6d2b1a0.20a9571.6c63236.12db1c9.32b4650.ac714aa.9b8455a.2feb18.304581f
+FONLY n=28 seed=1 p=0.5 pasos=22680 Fmin=11 h1=23 spread=2 grados=11:12/6/10 g=11c2e38.372b4c4.424f072.81217b1.b5ca04d.529508d.ec13c16.8ec812a.c335c88.5c5a809.251c14b.b0a6341.548816e.81d0a57.f0e8d24.7055696.192a760.bd9490a.688e295.e678b1.c03251b.ec801a6.caa16d2.b6f02c0.283da33.1a6cc52.74d364.f269d8
+FONLY n=28 seed=7 p=0.5 pasos=22680 Fmin=11 h1=21 spread=2 grados=12:11/6/11 g=d111d32.dbb4a09.a67f580.1f434f2.4455f29.b51759.8e6c1a8.b0bd04c.d531275.6cfa132.2f383d.166b413.d408dbd.bd08e0c.7ca00d6.43f3ac4.98887b7.220cfc6.6b08e7c.f51c682.c2ca12b.2568c6e.3287b5c.b05626a.2c9798b.1ee6284.81cd313.49931c7
+FONLY n=28 seed=3 p=0.5 pasos=22680 Fmin=11 h1=21 spread=2 grados=13:11/6/11 g=123a3b6.b4a62a5.4a57b63.4bf91d0.5c332e9.cdc3617.c564f9c.301ee5b.7a81e4d.24885f7.95a53e0.9f8a1c4.798253c.c9b18b7.fcb84c6.3974a89.2eee09d.c39e45b.ee9806c.477f2a.be2bc68.b57090d.c3d4e72.a15f93c.a30dd93.1b5d382.846717c.5f66c62
+FONLY n=28 seed=2 p=0.5 pasos=22680 Fmin=11 h1=23 spread=2 grados=13:13/4/11 g=e174e36.8b2a9f5.b6332d3.b47b70.659c58f.e94438b.55ca18e.38f8a76.d832e7a.be0b1ad.babd111.1d1718b.b964e0c.4f4b4e.30ebc39.4ec46d2.9722d95.e057587.e32f0e9.d70e4d0.4ed187b.4dd860e.a39aa54.4309faa.c095fc4.44656b5.bbe8171.54f1727
+FONLY n=28 seed=4 p=0.5 pasos=22680 Fmin=11 h1=21 spread=2 grados=13:10/6/12 g=b17218e.4afe0e9.8a1beb9.64d3b17.ad7958c.ee4dc06.33ef182.b244f57.a78c2d9.1b9a98c.fd0e8b4.f8b16ac.9c3887c.2c7c64f.47c25e2.5133776.80cba1f.5c8b853.71960fb.8b74b4a.2acc751.c9843e6.7827538.17a3e36.6c69ec1.9542df9.966cc2a.6291db5
+FONLY n=28 seed=6 p=0.5 pasos=22680 Fmin=11 h1=22 spread=2 grados=13:11/8/9 g=9d3b3c4.142eeb4.68fc843.7bf6680.3f2b4a2.ff6a412.37b7405.a3dc01b.ed38e01.3a3990b.d66017a.c747306.fb86a51.e0a187b.e2e98ce.9b043b7.2fc03cd.e0677f.f814cac.e5170cc.c4999f9.183def8.61b0d73.127933d.8a4967b.4d73fc.5c7d2c.11cfda1
+FONLY n=28 seed=5 p=0.5 pasos=22680 Fmin=11 h1=20 spread=2 grados=13:11/6/11 g=9f64fa.8597c31.96ed218.ed58b85.bc4c727.ed48853.c8d7f21.5abb109.e262ed8.13e755c.22afb53.b91156a.2730ec6.d2a87c3.7a18657.5bc64bc.4f058cb.5643785.6c2837d.b70a6c7.4c99a2b.64bf784.e3f103e.315c8f9.c8aea94.8ec5d38.177e1e8.348297e
+TERMINADO pid=134841

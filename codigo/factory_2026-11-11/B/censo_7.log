@@ -1,0 +1,16 @@
+n=7  f(n)=4  grafos etiquetados por F: [4 => 1620990, 5 => 404950, 6 => 70280, 7 => 932]
+  retencion minima (halving optimo exacto, hosts spread>1), por valor de F:
+    F=4: h_min=4/7 = 0.5714
+    F=5: h_min=5/7 = 0.7143
+    F=6: h_min=6/7 = 0.8571
+  perfiles distintos: 58
+  [todos, 58 perfiles] k=2: min F(union)/min_i F = 1.1429  testigo perfiles=[[1, 2, 3, 4, 5, 6, 7], [7, 0, 0, 0, 0, 0, 0]]
+  [todos, 58 perfiles] k=3: min F(union)/min_i F = 1.5  testigo perfiles=[[2, 4, 6, 4, 0, 0, 0], [1, 2, 3, 4, 5, 6, 7], [6, 2, 0, 0, 0, 0, 0]]
+  [todos, 58 perfiles] k=4: min F(union)/min_i F = 2.0  testigo perfiles=[[3, 4, 5, 6, 0, 0, 0], [2, 2, 4, 0, 7, 0, 0], [1, 2, 3, 4, 5, 6, 7], [6, 2, 0, 0, 0, 0, 0]]
+  [F<=f+1, 36 perfiles] k=2: min F(union)/min_i F = 1.4  testigo perfiles=[[2, 2, 3, 4, 5, 0, 0], [5, 2, 4, 0, 0, 0, 0]]
+  [F<=f+1, 36 perfiles] k=3: min F(union)/min_i F = 1.8  testigo perfiles=[[2, 2, 3, 4, 5, 0, 0], [2, 2, 5, 0, 0, 0, 0], [5, 2, 0, 0, 0, 0, 0]]
+  [F<=f+1, 36 perfiles] k=4: min F(union)/min_i F = 2.2  testigo perfiles=[[2, 2, 3, 4, 5, 0, 0], [2, 2, 3, 4, 5, 0, 0], [2, 2, 5, 0, 0, 0, 0], [5, 2, 0, 0, 0, 0, 0]]
+
+real	0m4.602s
+user	0m0.015s
+sys	0m0.031s

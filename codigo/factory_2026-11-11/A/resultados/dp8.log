@@ -1,0 +1,17 @@
+hr_gate.jl modo=dp8 hilos=1
+control conteo de clases de isomorfismo n=1: 1 (esperado 1)
+control conteo de clases de isomorfismo n=2: 2 (esperado 2)
+control conteo de clases de isomorfismo n=3: 4 (esperado 4)
+control conteo de clases de isomorfismo n=4: 11 (esperado 11)
+control conteo de clases de isomorfismo n=5: 34 (esperado 34)
+control conteo de clases de isomorfismo n=6: 156 (esperado 156)
+clases n=7: 1044 (esperado 1044)
+clases n=8: 12346 (esperado 12346)
+I2 n=8 r=1 |H|=32 grafos=12346 maxAdm=[18,30] cota=44 retMax=0.9375 cotaRet=1.375 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.6 casosF>2rF=6963 | CTRL |S|<=2N falla en 12346/12346; CTRL F<=2rF-1 falla en 12346/12346 argmax=0x1fffff || AFINADA: cota=30 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 2/12346
+   (t=11.4s)
+I2 n=8 r=2 |H|=64 grafos=12346 maxAdm=[36,46] cota=60 retMax=0.7188 cotaRet=0.9375 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 12346/12346; CTRL F<=2rF-1 falla en 12346/12346 argmax=0x844b || AFINADA: cota=46 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 20/12346
+   (t=95.3s)
+I2 n=8 r=3 |H|=96 grafos=12346 maxAdm=[52,62] cota=76 retMax=0.6458 cotaRet=0.7917 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 12346/12346; CTRL F<=2rF-1 falla en 12346/12346 argmax=0x844b || AFINADA: cota=62 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 64/12346
+   (t=419.3s)
+DP TOTAL: instancias (clase de G, r)=37038 ; violaciones totales (lema+patron+F+Finf+fina+Ffina)=0
+FIN modo=dp8

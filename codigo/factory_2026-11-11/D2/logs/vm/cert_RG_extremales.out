@@ -1,0 +1,9 @@
+RG_C5_g6_1-6_2-5_3-4_4-5_4-6_5-6 30 2 20 SAT 20 + UNSAT 21 15 SAT 15 + UNSAT 16 None no pedido (True, True) 0.9s
+RG_C5_g6_1-5_1-6_2-4_2-6_3-4_3-5_4-5_4-6_5-6 30 2 20 SAT 20 + UNSAT 21 15 SAT 15 + UNSAT 16 None no pedido (True, True) 0.9s
+RG_C5_g7_1-7_2-6_3-5_4-5_4-6_4-7_5-6_5-7_6-7 35 3 20 SAT 20 + UNSAT 21 20 SAT 20 + UNSAT 21 None no pedido (True, True) 3.5s
+RG_C5_g7_1-5_1-7_2-4_2-6_3-6_3-7_4-5_4-6_4-7_5-6_5-7_6-7 35 3 20 SAT 20 + UNSAT 21 20 SAT 20 + UNSAT 21 None no pedido (True, True) 16.5s
+RG_K33_g6_1-6_2-5_3-4_4-5_4-6_5-6 36 2 24 SAT 24 + UNSAT 25 18 SAT 18 + UNSAT 19 None no pedido (True, 'NA') 9.3s
+RG_K33_g6_1-5_1-6_2-4_2-6_3-4_3-5_4-5_4-6_5-6 36 2 24 SAT 24 + UNSAT 25 18 SAT 18 + UNSAT 19 None no pedido (True, 'NA') 9.6s
+RG_C5_g8_1-7_1-8_2-6_2-8_3-5_3-7_4-5_4-6_5-6_5-7_5-8_6-7_6-8_7-8 40 3 20 SAT 20 + UNSAT 21 20 SAT 20 + UNSAT 21 None no pedido ('NA', 'NA') 34.0s
+RG_C5_g8_1-7_1-8_2-7_2-8_3-5_3-6_4-5_4-6_5-6_5-7_5-8_6-7_6-8_7-8 40 3 20 SAT 20 + UNSAT 21 20 SAT 20 + UNSAT 21 None no pedido ('NA', 'NA') 29.7s
+RG_K33_g7_1-7_2-6_3-5_4-5_4-6_4-7_5-6_5-7_6-7 42 3 24 SAT 24 + UNSAT 25 24 SAT 24 + UNSAT 25 None no pedido ('NA', 'NA') 330.9s

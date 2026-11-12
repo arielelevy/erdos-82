@@ -1,0 +1,18 @@
+hilos = 4
+n=2 grafos=2 A000088=2 OK t_gen=0.3s
+n=3 grafos=4 A000088=4 OK t_gen=0.0s
+n=4 grafos=11 A000088=11 OK t_gen=0.0s
+n=4 estadisticas escritas, t_stats=0.2s
+n=5 grafos=34 A000088=34 OK t_gen=0.0s
+n=5 estadisticas escritas, t_stats=0.0s
+n=6 grafos=156 A000088=156 OK t_gen=0.0s
+n=6 estadisticas escritas, t_stats=0.0s
+n=7 grafos=1044 A000088=1044 OK t_gen=0.0s
+n=7 estadisticas escritas, t_stats=0.0s
+n=8 grafos=12346 A000088=12346 OK t_gen=0.0s
+n=8 estadisticas escritas, t_stats=0.0s
+n=9 grafos=274668 A000088=274668 OK t_gen=0.3s
+n=9 estadisticas escritas, t_stats=1.1s
+n=10 grafos=12005168 A000088=12005168 OK t_gen=12.0s
+n=10 estadisticas escritas, t_stats=42.8s
+FIN

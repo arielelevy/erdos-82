@@ -1,0 +1,53 @@
+CAN M=6 tareas=20 hilos=1
+tarea 1/20 (0, 2, 0, 1) grafos=0 acum=0 univ_fail=0 t=0.3s
+tarea 2/20 (0, 2, 1, 0) grafos=1 acum=1 univ_fail=0 t=0.4s
+tarea 3/20 (0, 4, 0, 1) grafos=0 acum=1 univ_fail=0 t=0.4s
+tarea 4/20 (0, 4, 1, 0) grafos=1 acum=2 univ_fail=0 t=0.4s
+tarea 5/20 (1, 2, 0, 2) grafos=1 acum=3 univ_fail=0 t=0.4s
+tarea 6/20 (1, 2, 1, 1) grafos=3 acum=6 univ_fail=0 t=0.4s
+tarea 7/20 (1, 4, 0, 2) grafos=1 acum=7 univ_fail=0 t=0.4s
+tarea 8/20 (1, 4, 1, 1) grafos=2 acum=9 univ_fail=0 t=0.4s
+tarea 9/20 (1, 4, 2, 0) grafos=6 acum=15 univ_fail=0 t=0.4s
+tarea 10/20 (2, 2, 0, 3) grafos=3 acum=18 univ_fail=0 t=0.4s
+tarea 11/20 (2, 2, 1, 2) grafos=7 acum=25 univ_fail=0 t=0.4s
+tarea 12/20 (2, 4, 1, 2) grafos=2 acum=27 univ_fail=0 t=0.4s
+tarea 13/20 (2, 4, 2, 1) grafos=6 acum=33 univ_fail=0 t=0.4s
+tarea 14/20 (2, 4, 3, 0) grafos=12 acum=45 univ_fail=0 t=0.4s
+tarea 15/20 (3, 2, 0, 4) grafos=3 acum=48 univ_fail=0 t=0.4s
+tarea 16/20 (3, 2, 1, 3) grafos=7 acum=55 univ_fail=0 t=0.4s
+tarea 17/20 (3, 4, 2, 2) grafos=2 acum=57 univ_fail=0 t=0.4s
+tarea 18/20 (3, 4, 3, 1) grafos=6 acum=63 univ_fail=0 t=0.4s
+tarea 19/20 (4, 2, 1, 4) grafos=3 acum=66 univ_fail=0 t=0.4s
+tarea 20/20 (4, 4, 3, 2) grafos=1 acum=67 univ_fail=0 t=0.4s
+== RESUMEN modo=can M=6 grafos=67
+univ_fail=0
+prueba: corridas=462 salto>1=0 primer_spr>=2_no_exacto=0 host<M/2+1=0 testigo_bad=0
+rama_regular: corridas=32 final_malo=0 indep<M/4=0 max(a+b,2b)<(M+2)/3=0
+exceso_min 2|host|-(M+2) = 0
+control1 (sin complemento, d>(M-2)/2): corridas=70 fallas=0
+control2 (u de grado maximo): corridas=150 fallas=0
+HIST (d,F,h2,cls) -> cuenta ; cls 1: Delta<=1, 2: coDelta<=1, 0: resto
+H M=6 d=0 F=4 h2=0 cls=1 n=1 ej=2,1,8,4,0,0
+H M=6 d=0 F=5 h2=0 cls=1 n=1 ej=2,1,0,0,0,0
+H M=6 d=1 F=4 h2=5 cls=0 n=13 ej=c,30,1,1,2,2
+H M=6 d=2 F=4 h2=5 cls=0 n=6 ej=e,31,9,5,22,12
+H M=6 d=2 F=5 h2=5 cls=0 n=24 ej=1c,2c,3,3,21,12
+H M=6 d=3 F=4 h2=5 cls=0 n=18 ej=3c,3c,b,7,23,13
+H M=6 d=4 F=4 h2=0 cls=2 n=3 ej=3e,3d,1b,27,27,1b
+H M=6 d=4 F=5 h2=0 cls=2 n=1 ej=3e,3d,3b,37,f,f
+CONST (al, be, c): grafos que violan 'F >= al*M  o  h2 >= be*M + c'
+C M=6 al=1//4 be=1//2 c=1 viol=0
+C M=6 al=1//3 be=1//2 c=1 viol=0
+C M=6 al=1//2 be=1//2 c=1 viol=0
+C M=6 al=2//3 be=1//2 c=1 viol=0
+C M=6 al=3//4 be=1//2 c=1 viol=4
+C M=6 al=1//1 be=1//2 c=1 viol=6
+C M=6 al=1//4 be=3//4 c=0 viol=0
+C M=6 al=1//4 be=1//1 c=-2 viol=0
+C M=6 al=1//4 be=1//1 c=-1 viol=0
+C M=6 al=1//4 be=1//1 c=0 viol=0
+C M=6 al=2//3 be=1//1 c=-2 viol=0
+C M=6 al=2//3 be=1//1 c=-1 viol=0
+C M=6 al=1//2 be=1//1 c=-1 viol=0
+C M=6 al=3//4 be=1//1 c=-2 viol=4
+FIN modo=can M=6 t=0.4s

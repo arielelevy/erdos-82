@@ -1,0 +1,5 @@
+poder8t_sinchi_K8 B2_adv.jl 8 0 0.05 300 2 sinchi rand
+fr8t_K8_eta05_c0.30 B2_adv.jl 8 0.30 0.05 300 2 frontera seed
+fr8t_K8_eta05_c0.40 B2_adv.jl 8 0.40 0.05 300 2 frontera seed
+fr_K4_eta02_c0.30 B2_adv.jl 4 0.30 0.02 30 1 frontera rand
+fr_K4_eta02_c0.45 B2_adv.jl 4 0.45 0.02 30 1 frontera rand

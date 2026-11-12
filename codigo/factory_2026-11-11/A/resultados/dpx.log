@@ -1,0 +1,59 @@
+hr_gate.jl modo=dpx hilos=1
+control conteo de clases de isomorfismo n=1: 1 (esperado 1)
+control conteo de clases de isomorfismo n=2: 2 (esperado 2)
+control conteo de clases de isomorfismo n=3: 4 (esperado 4)
+control conteo de clases de isomorfismo n=4: 11 (esperado 11)
+control conteo de clases de isomorfismo n=5: 34 (esperado 34)
+control conteo de clases de isomorfismo n=6: 156 (esperado 156)
+I2 n=1 r=13 |H|=52 grafos=1 maxAdm=[26,26] cota=26 retMax=0.5 cotaRet=0.5 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 0/1; CTRL F<=2rF-1 falla en 1/1 argmax=0x0 || AFINADA: cota=26 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 1/1
+   (t=0.3s)
+I2 n=1 r=14 |H|=56 grafos=1 maxAdm=[28,28] cota=28 retMax=0.5 cotaRet=0.5 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 0/1; CTRL F<=2rF-1 falla en 1/1 argmax=0x0 || AFINADA: cota=28 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 1/1
+   (t=0.0s)
+I2 n=1 r=15 |H|=60 grafos=1 maxAdm=[30,30] cota=30 retMax=0.5 cotaRet=0.5 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 0/1; CTRL F<=2rF-1 falla en 1/1 argmax=0x0 || AFINADA: cota=30 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 1/1
+   (t=0.0s)
+I2 n=1 r=16 |H|=64 grafos=1 maxAdm=[32,32] cota=32 retMax=0.5 cotaRet=0.5 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 0/1; CTRL F<=2rF-1 falla en 1/1 argmax=0x0 || AFINADA: cota=32 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 1/1
+   (t=0.0s)
+I2 n=1 r=17 |H|=68 grafos=1 maxAdm=[34,34] cota=34 retMax=0.5 cotaRet=0.5 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 0/1; CTRL F<=2rF-1 falla en 1/1 argmax=0x0 || AFINADA: cota=34 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 1/1
+   (t=0.0s)
+I2 n=1 r=18 |H|=72 grafos=1 maxAdm=[36,36] cota=36 retMax=0.5 cotaRet=0.5 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 0/1; CTRL F<=2rF-1 falla en 1/1 argmax=0x0 || AFINADA: cota=36 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 1/1
+   (t=0.0s)
+I2 n=1 r=19 |H|=76 grafos=1 maxAdm=[38,38] cota=38 retMax=0.5 cotaRet=0.5 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 0/1; CTRL F<=2rF-1 falla en 1/1 argmax=0x0 || AFINADA: cota=38 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 1/1
+   (t=0.0s)
+I2 n=1 r=20 |H|=80 grafos=1 maxAdm=[40,40] cota=40 retMax=0.5 cotaRet=0.5 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 0/1; CTRL F<=2rF-1 falla en 1/1 argmax=0x0 || AFINADA: cota=40 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 1/1
+   (t=0.0s)
+I2 n=2 r=11 |H|=88 grafos=2 maxAdm=[46,46] cota=48 retMax=0.5227 cotaRet=0.5455 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 2/2; CTRL F<=2rF-1 falla en 2/2 argmax=0x0 || AFINADA: cota=46 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 2/2
+   (t=0.0s)
+I2 n=2 r=12 |H|=96 grafos=2 maxAdm=[50,50] cota=52 retMax=0.5208 cotaRet=0.5417 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 2/2; CTRL F<=2rF-1 falla en 2/2 argmax=0x0 || AFINADA: cota=50 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 2/2
+   (t=0.0s)
+I2 n=2 r=13 |H|=104 grafos=2 maxAdm=[54,54] cota=56 retMax=0.5192 cotaRet=0.5385 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 2/2; CTRL F<=2rF-1 falla en 2/2 argmax=0x0 || AFINADA: cota=54 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 2/2
+   (t=0.0s)
+I2 n=2 r=14 |H|=112 grafos=2 maxAdm=[58,58] cota=60 retMax=0.5179 cotaRet=0.5357 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 2/2; CTRL F<=2rF-1 falla en 2/2 argmax=0x0 || AFINADA: cota=58 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 2/2
+   (t=0.0s)
+I2 n=2 r=15 |H|=120 grafos=2 maxAdm=[62,62] cota=64 retMax=0.5167 cotaRet=0.5333 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 2/2; CTRL F<=2rF-1 falla en 2/2 argmax=0x0 || AFINADA: cota=62 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 2/2
+   (t=0.0s)
+I2 n=2 r=16 |H|=128 grafos=2 maxAdm=[66,66] cota=68 retMax=0.5156 cotaRet=0.5312 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 2/2; CTRL F<=2rF-1 falla en 2/2 argmax=0x0 || AFINADA: cota=66 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 2/2
+   (t=0.0s)
+I2 n=3 r=9 |H|=108 grafos=4 maxAdm=[56,58] cota=62 retMax=0.537 cotaRet=0.5741 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 4/4; CTRL F<=2rF-1 falla en 4/4 argmax=0x1 || AFINADA: cota=58 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 2/4
+   (t=0.2s)
+I2 n=3 r=10 |H|=120 grafos=4 maxAdm=[62,64] cota=68 retMax=0.5333 cotaRet=0.5667 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 4/4; CTRL F<=2rF-1 falla en 4/4 argmax=0x1 || AFINADA: cota=64 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 2/4
+   (t=0.3s)
+I2 n=3 r=11 |H|=132 grafos=4 maxAdm=[68,70] cota=74 retMax=0.5303 cotaRet=0.5606 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 4/4; CTRL F<=2rF-1 falla en 4/4 argmax=0x1 || AFINADA: cota=70 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 2/4
+   (t=0.4s)
+I2 n=3 r=12 |H|=144 grafos=4 maxAdm=[74,76] cota=80 retMax=0.5278 cotaRet=0.5556 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 4/4; CTRL F<=2rF-1 falla en 4/4 argmax=0x1 || AFINADA: cota=76 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 2/4
+   (t=0.6s)
+I2 n=4 r=9 |H|=144 grafos=11 maxAdm=[74,78] cota=84 retMax=0.5417 cotaRet=0.5833 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 11/11; CTRL F<=2rF-1 falla en 11/11 argmax=0x3 || AFINADA: cota=78 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 4/11
+   (t=1.8s)
+I2 n=4 r=10 |H|=160 grafos=11 maxAdm=[82,86] cota=92 retMax=0.5375 cotaRet=0.575 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 11/11; CTRL F<=2rF-1 falla en 11/11 argmax=0x3 || AFINADA: cota=86 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 4/11
+   (t=2.9s)
+I2 n=5 r=7 |H|=140 grafos=34 maxAdm=[72,78] cota=86 retMax=0.5571 cotaRet=0.6143 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 34/34; CTRL F<=2rF-1 falla en 34/34 argmax=0xb || AFINADA: cota=78 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 8/34
+   (t=7.0s)
+I2 n=5 r=8 |H|=160 grafos=34 maxAdm=[82,88] cota=96 retMax=0.55 cotaRet=0.6 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 34/34; CTRL F<=2rF-1 falla en 34/34 argmax=0xb || AFINADA: cota=88 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 8/34
+   (t=11.5s)
+I2 n=6 r=5 |H|=120 grafos=156 maxAdm=[64,70] cota=80 retMax=0.5833 cotaRet=0.6667 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 156/156; CTRL F<=2rF-1 falla en 156/156 argmax=0x4b || AFINADA: cota=70 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 20/156
+   (t=21.6s)
+I2 n=6 r=6 |H|=144 grafos=156 maxAdm=[76,82] cota=92 retMax=0.5694 cotaRet=0.6389 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 156/156; CTRL F<=2rF-1 falla en 156/156 argmax=0x4b || AFINADA: cota=82 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 20/156
+   (t=31.6s)
+I2 n=7 r=4 |H|=112 grafos=1044 maxAdm=[60,68] cota=80 retMax=0.6071 cotaRet=0.7143 violLema=0 violPatron=0 violF=0 violFinf=0 maxF/(rF(G))=2.0 casosF>2rF=0 | CTRL |S|<=2N falla en 1044/1044; CTRL F<=2rF-1 falla en 1044/1044 argmax=0x44b || AFINADA: cota=68 violFina=0 violFfina=0 CTRL |S|<=2N+2n-3 falla en 44/1044
+   (t=82.8s)
+DP TOTAL: instancias (clase de G, r)=1482 ; violaciones totales (lema+patron+F+Finf+fina+Ffina)=0
+FIN modo=dpx

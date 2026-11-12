@@ -1,0 +1,12 @@
+U(J(U(1,1,1,1),U(1,1,1,1)),J(U(1,1,1),1,1),J(U(1,1,1),1))
+  n=17 grados=[1, 1, 1, 2, 2, 2, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] s=3 D=1 P4_inducido=False h=10 techo(3n/5)=11 h/n=0.5882  VIOLA E3f
+  h_D (D=0..s): [np.int64(10), np.int64(10), np.int64(14), np.int64(17)]  pisos E3d: [4, 8, 12, 17]
+U(J(U(1,1,1,1),U(1,1,1,1)),J(U(J(U(1,1),1),1),1),J(U(1,1,1),1))
+  n=17 grados=[1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4] s=3 D=1 P4_inducido=False h=10 techo(3n/5)=11 h/n=0.5882  VIOLA E3f
+  h_D (D=0..s): [np.int64(10), np.int64(10), np.int64(14), np.int64(17)]  pisos E3d: [4, 8, 12, 17]
+U(J(U(1,1,1,1),U(1,1,1,1)),J(U(1,1,1,1),1),J(U(1,1),1,1))
+  n=17 grados=[1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4] s=3 D=1 P4_inducido=False h=10 techo(3n/5)=11 h/n=0.5882  VIOLA E3f
+  h_D (D=0..s): [np.int64(10), np.int64(10), np.int64(14), np.int64(17)]  pisos E3d: [4, 8, 12, 17]
+U(K5,J(I4,1))
+  n=10 grados=[1, 1, 1, 1, 4, 4, 4, 4, 4, 4] s=3 D=1 P4_inducido=False h=6 techo(3n/5)=6 h/n=0.6000  no viola
+  h_D (D=0..s): [np.int64(5), np.int64(6), np.int64(8), np.int64(10)]  pisos E3d: [2, 5, 7, 10]

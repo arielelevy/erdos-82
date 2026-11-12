@@ -1,0 +1,45 @@
+hilos=2
+enumerador por perfiles == literal en 10 casos (I_n)
+n=1 r=1 N=1 ok acumulado: 1/1
+n=1 r=2 N=2 ok acumulado: 4/4
+n=1 r=3 N=3 ok acumulado: 9/9
+n=1 r=4 N=4 ok acumulado: 16/16
+n=1 r=5 N=5 ok acumulado: 25/25
+n=1 r=6 N=6 ok acumulado: 36/36
+n=1 r=7 N=7 ok acumulado: 49/49
+n=1 r=8 N=8 ok acumulado: 64/64
+n=2 r=1 N=2 ok acumulado: 66/66
+n=2 r=2 N=4 ok acumulado: 72/72
+n=2 r=3 N=6 ok acumulado: 82/82
+n=2 r=4 N=8 ok acumulado: 96/96
+n=2 r=5 N=10 ok acumulado: 114/114
+n=2 r=6 N=12 ok acumulado: 136/136
+n=2 r=7 N=14 ok acumulado: 162/162
+n=2 r=8 N=16 ok acumulado: 192/192
+n=3 r=1 N=3 ok acumulado: 195/195
+n=3 r=2 N=6 ok acumulado: 204/204
+n=3 r=3 N=9 ok acumulado: 219/219
+n=3 r=4 N=12 ok acumulado: 240/240
+n=3 r=5 N=15 ok acumulado: 267/267
+n=3 r=6 N=18 ok acumulado: 300/300
+n=3 r=7 N=21 ok acumulado: 339/339
+n=3 r=8 N=24 ok acumulado: 384/384
+n=4 r=1 N=4 ok acumulado: 388/388
+n=4 r=2 N=8 ok acumulado: 400/400
+n=4 r=3 N=12 ok acumulado: 420/420
+n=4 r=4 N=16 ok acumulado: 448/448
+n=4 r=5 N=20 ok acumulado: 484/484
+n=4 r=6 N=24 ok acumulado: 528/528
+n=4 r=7 N=28 ok acumulado: 580/580
+n=5 r=1 N=5 ok acumulado: 585/585
+n=5 r=2 N=10 ok acumulado: 600/600
+n=5 r=3 N=15 ok acumulado: 625/625
+n=5 r=4 N=20 ok acumulado: 660/660
+n=5 r=5 N=25 ok acumulado: 705/705
+n=5 r=6 N=30 ok acumulado: 760/760
+n=6 r=1 N=6 ok acumulado: 766/766
+n=6 r=2 N=12 ok acumulado: 784/784
+n=6 r=3 N=18 ok acumulado: 814/814
+n=6 r=4 N=24 ok acumulado: 856/856
+n=6 r=5 N=30 ok acumulado: 910/910
+TOTAL (n,r,D)=910 diferencias con (2)=0 coincidencias con (2)+-1=0 ; max a en theta>=1/2 > log2(1+1/(2r)): 0/41

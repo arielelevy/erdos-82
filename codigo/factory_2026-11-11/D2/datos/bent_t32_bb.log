@@ -1,0 +1,3 @@
+Q_t bent r=2 t=32 m=64 grados [16,47] spread=31 D=15 primo=true mindist=16 pid=2109
+k=32: SI  (testigo |S|=32: 0 altos + 32 bajos; nodos 97, 0.0 s) mask=ffffffff00000000
+k=33: SIN DECIDIR (nodecap 20000000000, 1853.9 s)

@@ -1,0 +1,107 @@
+== hex:6ea.89d.da.8b7.12e.799.e05.92f.eb0.961.961.7ca  n=12 m=36 grados 5..7 clases [5, 2, 5]  F=5 h1=8 (nopt=26)  h1-n/2=2.0  (h1/n-1/2)*F=0.833
+   primo=false (menor clausura 2) mindist=0 comps G=[12] comps co-G=[12] omega,alpha=(4, 4)
+   A(d): |.|=5 grados internos [1, 1, 1, 2, 3] comps [5]  hacia M(d+1) [0, 1, 1, 1, 2]  hacia B(d+2) [2, 2, 2, 3, 3]
+   M(d+1): |.|=2 grados internos [0, 0] comps [1, 1]  hacia A(d) [2, 3]  hacia B(d+2) [3, 4]
+   B(d+2): |.|=5 grados internos [2, 3, 3, 4, 4] comps [5]  hacia A(d) [1, 2, 3, 3, 3]  hacia M(d+1) [1, 1, 1, 2, 2]
+   un S optimo: toma [4, 2, 2] de las clases; grados en S 3..4; un regular maximo toma [2, 1, 2]
+   particion en dos partes de spread <= 1: existe
+== hex:32b2.d59.aa8.b826.9403.a84d.34a2.4d45.f282.4905.30d2.12ae.d59.4569.a380.4138  n=16 m=50 grados 5..7 clases [5, 2, 9]  F=6 h1=10 (nopt=39)  h1-n/2=2.0  (h1/n-1/2)*F=0.75
+   primo=false (menor clausura 2) mindist=0 comps G=[16] comps co-G=[16] omega,alpha=(4, 6)
+   A(d): |.|=5 grados internos [1, 1, 2, 2, 2] comps [5]  hacia M(d+1) [0, 0, 0, 0, 1]  hacia B(d+2) [3, 3, 3, 3, 4]
+   M(d+1): |.|=2 grados internos [1, 1] comps [2]  hacia A(d) [0, 1]  hacia B(d+2) [4, 5]
+   B(d+2): |.|=9 grados internos [3, 4, 4, 4, 4, 4, 5, 5, 5] comps [9]  hacia A(d) [1, 1, 1, 2, 2, 2, 2, 2, 3]  hacia M(d+1) [0, 0, 0, 0, 1, 2, 2, 2, 2]
+   un S optimo: toma [4, 1, 5] de las clases; grados en S 3..4; un regular maximo toma [3, 0, 3]
+   particion en dos partes de spread <= 1: existe
+== hex:34c3e.e1541.e3169.788e5.e15e1.83b1d.a0c1e.af618.17036.de0a0.8b8d3.1c469.705b6.5c7a4.1ab81.16e88.8fb09.10df.8321e.506f6  n=20 m=91 grados 8..10 clases [9, 0, 11]  F=8 h1=12 (nopt=55)  h1-n/2=2.0  (h1/n-1/2)*F=0.8
+   primo=true (menor clausura 0) mindist=2 comps G=[20] comps co-G=[20] omega,alpha=(5, 5)
+   A(d): |.|=9 grados internos [2, 2, 2, 3, 3, 3, 3, 4, 4] comps [9]  hacia B(d+2) [4, 4, 5, 5, 5, 5, 6, 6, 6]
+   B(d+2): |.|=11 grados internos [5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 7] comps [11]  hacia A(d) [3, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5]
+   un S optimo: toma [8, 0, 4] de las clases; grados en S 4..5; un regular maximo toma [5, 0, 3]
+   particion en dos partes de spread <= 1: existe
+== hex:c189cc.4bad90.543651.87bb21.b26c06.f07b48.db4625.b1e403.5ca2b.4a0d6c.26aad6.2c473b.7e202c.2994be.a309f0.57258b.a4e1cb.54d65a.ab9d0c.d43a42.8a90f4.457cb0.aa9267.5d40f9  n=24 m=133 grados 10..12 clases [10, 2, 12]  F=10 h1=15 (nopt=63)  h1-n/2=3.0  (h1/n-1/2)*F=1.25
+   primo=true (menor clausura 0) mindist=6 comps G=[24] comps co-G=[24] omega,alpha=(5, 6)
+   A(d): |.|=10 grados internos [3, 3, 3, 3, 3, 3, 3, 3, 5, 5] comps [10]  hacia M(d+1) [0, 0, 0, 0, 1, 1, 1, 1, 2, 2]  hacia B(d+2) [5, 5, 5, 5, 6, 6, 6, 6, 7, 7]
+   M(d+1): |.|=2 grados internos [0, 0] comps [1, 1]  hacia A(d) [4, 4]  hacia B(d+2) [7, 7]
+   B(d+2): |.|=12 grados internos [4, 5, 5, 6, 6, 6, 6, 6, 6, 7, 7, 8] comps [12]  hacia A(d) [4, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6]  hacia M(d+1) [0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 2]
+   un S optimo: toma [2, 2, 11] de las clases; grados en S 7..8; un regular maximo toma [3, 2, 5]
+== hex:d8f68.f8d1c4.d4ae42.791f01.4fbce0.8fa2d1.435b37.366f32.a87ccb.605ced.d0339d.2443dd.97075a.e685b4.730bc2.7a2037.9a5079.85f0f0.5238b5.f1813b.8dd48e.88eb8a.ce65e.3b3526  n=24 m=141 grados 11..13 clases [10, 10, 4]  F=9 h1=19 (nopt=1)  h1-n/2=7.0  (h1/n-1/2)*F=2.625
+   primo=true (menor clausura 0) mindist=5 comps G=[24] comps co-G=[24] omega,alpha=(6, 5)
+   A(d): |.|=10 grados internos [3, 4, 4, 4, 4, 4, 4, 4, 5, 6] comps [10]  hacia M(d+1) [1, 4, 4, 4, 5, 5, 5, 6, 6, 7]  hacia B(d+2) [1, 1, 1, 2, 2, 2, 2, 3, 3, 4]
+   M(d+1): |.|=10 grados internos [4, 4, 4, 5, 5, 5, 5, 5, 6, 7] comps [10]  hacia A(d) [3, 4, 4, 4, 5, 5, 5, 5, 6, 6]  hacia B(d+2) [1, 1, 2, 2, 2, 3, 3, 3, 3, 3]
+   B(d+2): |.|=4 grados internos [2, 2, 2, 2] comps [4]  hacia A(d) [5, 5, 5, 6]  hacia M(d+1) [5, 6, 6, 6]
+   un S optimo: toma [9, 8, 2] de las clases; grados en S 8..9; un regular maximo toma [2, 6, 1]
+== hex:a3590e.e715c1.f4c859.8734e5.4ab9e4.5a758.98ca3e.f8e41a.13e633.15d960.d421aa.2b4255.78421b.c845b8.73bc5.4e03f4.64b2b.39c91b.39c62e.16b8d0.6e17c4.961887.90b496.6024cf  n=24 m=132 grados 10..12 clases [11, 2, 11]  F=12 h1=15 (nopt=15)  h1-n/2=3.0  (h1/n-1/2)*F=1.5
+   primo=true (menor clausura 0) mindist=5 comps G=[24] comps co-G=[24] omega,alpha=(5, 5)
+   A(d): |.|=11 grados internos [3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 5] comps [11]  hacia M(d+1) [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1]  hacia B(d+2) [5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6]
+   M(d+1): |.|=2 grados internos [0, 0] comps [1, 1]  hacia A(d) [4, 5]  hacia B(d+2) [6, 7]
+   B(d+2): |.|=11 grados internos [5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6] comps [11]  hacia A(d) [4, 4, 5, 5, 5, 6, 6, 6, 6, 6, 6]  hacia M(d+1) [0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2]
+   un S optimo: toma [7, 1, 7] de las clases; grados en S 6..7; un regular maximo toma [3, 2, 7]
+== hex:ac6594.163bf0.4b3289.a089f4.e4112b.c6511a.dc178a.e3904f.a06a7b.5f8546.1de241.57910a.25c8f6.6f4507.f2b521.525e88.383e84.8eaa6.a03e73.332645.69ce42.1d7199.90eaf4.4441f9  n=24 m=132 grados 10..12 clases [11, 2, 11]  F=11 h1=15 (nopt=10)  h1-n/2=3.0  (h1/n-1/2)*F=1.375
+   primo=true (menor clausura 0) mindist=4 comps G=[24] comps co-G=[24] omega,alpha=(5, 5)
+   A(d): |.|=11 grados internos [3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 6] comps [11]  hacia M(d+1) [0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2]  hacia B(d+2) [4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6]
+   M(d+1): |.|=2 grados internos [0, 0] comps [1, 1]  hacia A(d) [5, 5]  hacia B(d+2) [6, 6]
+   B(d+2): |.|=11 grados internos [5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7] comps [11]  hacia A(d) [4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6]  hacia M(d+1) [0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2]
+   un S optimo: toma [6, 1, 8] de las clases; grados en S 6..7; un regular maximo toma [6, 2, 3]
+== hex:32b2.d59.aa8.b826.9403.a84d.34a2.4d45.f282.4905.30d2.12ae.d59.4569.a380.4138  n=16 m=50 grados 5..7 clases [5, 2, 9]  F=6 h1=10 (nopt=39)  h1-n/2=2.0  (h1/n-1/2)*F=0.75
+   primo=false (menor clausura 2) mindist=0 comps G=[16] comps co-G=[16] omega,alpha=(4, 6)
+   A(d): |.|=5 grados internos [1, 1, 2, 2, 2] comps [5]  hacia M(d+1) [0, 0, 0, 0, 1]  hacia B(d+2) [3, 3, 3, 3, 4]
+   M(d+1): |.|=2 grados internos [1, 1] comps [2]  hacia A(d) [0, 1]  hacia B(d+2) [4, 5]
+   B(d+2): |.|=9 grados internos [3, 4, 4, 4, 4, 4, 5, 5, 5] comps [9]  hacia A(d) [1, 1, 1, 2, 2, 2, 2, 2, 3]  hacia M(d+1) [0, 0, 0, 0, 1, 2, 2, 2, 2]
+   un S optimo: toma [4, 1, 5] de las clases; grados en S 3..4; un regular maximo toma [3, 0, 3]
+   particion en dos partes de spread <= 1: existe
+== hex:99a2.7441.26a0.c150.ce88.6e05.910a.a015.6c49.c34.336.3331.4843.89a6.913a.60d9  n=16 m=49 grados 5..7 clases [6, 2, 8]  F=7 h1=10 (nopt=13)  h1-n/2=2.0  (h1/n-1/2)*F=0.875
+   primo=true (menor clausura 0) mindist=2 comps G=[16] comps co-G=[16] omega,alpha=(4, 5)
+   A(d): |.|=6 grados internos [1, 1, 1, 1, 2, 2] comps [3, 3]  hacia M(d+1) [0, 0, 1, 1, 1, 1]  hacia B(d+2) [2, 2, 3, 3, 4, 4]
+   M(d+1): |.|=2 grados internos [1, 1] comps [2]  hacia A(d) [2, 2]  hacia B(d+2) [3, 3]
+   B(d+2): |.|=8 grados internos [3, 4, 4, 4, 4, 4, 4, 5] comps [8]  hacia A(d) [2, 2, 2, 2, 2, 2, 3, 3]  hacia M(d+1) [0, 0, 1, 1, 1, 1, 1, 1]
+   un S optimo: toma [3, 2, 5] de las clases; grados en S 3..4; un regular maximo toma [4, 1, 2]
+   particion en dos partes de spread <= 1: existe
+== hex:5756.d38d.bca3.d0e2.5e41.7e4c.7039.d70e.8e83.a9b3.9b5.2734.20ff.5a64.a0fb.438e  n=16 m=64 grados 7..9 clases [8, 0, 8]  F=7 h1=10 (nopt=9)  h1-n/2=2.0  (h1/n-1/2)*F=0.875
+   primo=true (menor clausura 0) mindist=2 comps G=[16] comps co-G=[16] omega,alpha=(5, 4)
+   A(d): |.|=8 grados internos [2, 2, 2, 3, 3, 3, 3, 4] comps [8]  hacia B(d+2) [3, 4, 4, 4, 4, 5, 5, 5]
+   B(d+2): |.|=8 grados internos [4, 4, 4, 5, 5, 5, 5, 6] comps [8]  hacia A(d) [3, 4, 4, 4, 4, 5, 5, 5]
+   un S optimo: toma [6, 0, 4] de las clases; grados en S 4..5; un regular maximo toma [2, 0, 5]
+   particion en dos partes de spread <= 1: existe
+== hex:5e3a.3b1d.217a.e1a7.e4c7.71cd.43b4.9e78.306e.1cc3.9a91.c683.c7a3.413e.b879.5c98  n=16 m=64 grados 7..9 clases [8, 0, 8]  F=8 h1=10 (nopt=12)  h1-n/2=2.0  (h1/n-1/2)*F=1.0
+   primo=true (menor clausura 0) mindist=2 comps G=[16] comps co-G=[16] omega,alpha=(5, 4)
+   A(d): |.|=8 grados internos [2, 2, 3, 3, 3, 3, 3, 3] comps [8]  hacia B(d+2) [4, 4, 4, 4, 4, 4, 5, 5]
+   B(d+2): |.|=8 grados internos [4, 4, 4, 5, 5, 5, 5, 6] comps [8]  hacia A(d) [3, 4, 4, 4, 4, 5, 5, 5]
+   un S optimo: toma [7, 0, 3] de las clases; grados en S 3..4; un regular maximo toma [6, 0, 2]
+   particion en dos partes de spread <= 1: existe
+== hex:8e34.4ad8.ad11.5bd2.a16f.7f11.6f1a.7a0a.67c.61eb.a165.90ef.e8a8.96f4.12ea.3c15  n=16 m=63 grados 7..9 clases [9, 0, 7]  F=8 h1=10 (nopt=14)  h1-n/2=2.0  (h1/n-1/2)*F=1.0
+   primo=true (menor clausura 0) mindist=2 comps G=[16] comps co-G=[16] omega,alpha=(5, 4)
+   A(d): |.|=9 grados internos [2, 2, 3, 3, 3, 3, 4, 4, 4] comps [9]  hacia B(d+2) [3, 3, 3, 4, 4, 4, 4, 5, 5]
+   B(d+2): |.|=7 grados internos [3, 4, 4, 4, 4, 4, 5] comps [7]  hacia A(d) [4, 5, 5, 5, 5, 5, 6]
+   un S optimo: toma [4, 0, 6] de las clases; grados en S 5..6; un regular maximo toma [7, 0, 1]
+   particion en dos partes de spread <= 1: existe
+== hex:9a0.e04.21a.6b4.6ac.959.3a0.959.e1.85e.81a.6a3  n=12 m=30 grados 4..6 clases [6, 0, 6]  F=6 h1=7 (nopt=51)  h1-n/2=1.0  (h1/n-1/2)*F=0.5
+   primo=false (menor clausura 2) mindist=0 comps G=[12] comps co-G=[12] omega,alpha=(4, 4)
+   A(d): |.|=6 grados internos [1, 1, 1, 1, 2, 2] comps [3, 3]  hacia B(d+2) [2, 2, 3, 3, 3, 3]
+   B(d+2): |.|=6 grados internos [3, 3, 3, 3, 4, 4] comps [6]  hacia A(d) [2, 2, 3, 3, 3, 3]
+   un S optimo: toma [2, 0, 5] de las clases; grados en S 3..4; un regular maximo toma [1, 0, 5]
+   particion en dos partes de spread <= 1: existe
+== hex:a78.b9c.392.763.567.c19.e99.346.29e.1cf.878.463  n=12 m=36 grados 5..7 clases [5, 2, 5]  F=7 h1=7 (nopt=56)  h1-n/2=1.0  (h1/n-1/2)*F=0.583
+   primo=true (menor clausura 0) mindist=1 comps G=[12] comps co-G=[12] omega,alpha=(5, 4)
+   A(d): |.|=5 grados internos [1, 1, 2, 2, 2] comps [3, 2]  hacia M(d+1) [0, 1, 1, 1, 1]  hacia B(d+2) [2, 2, 3, 3, 3]
+   M(d+1): |.|=2 grados internos [0, 0] comps [1, 1]  hacia A(d) [2, 2]  hacia B(d+2) [4, 4]
+   B(d+2): |.|=5 grados internos [2, 3, 3, 3, 3] comps [5]  hacia A(d) [2, 2, 3, 3, 3]  hacia M(d+1) [1, 1, 2, 2, 2]
+   un S optimo: toma [4, 1, 2] de las clases; grados en S 2..3; un regular maximo toma [3, 2, 2]
+   particion en dos partes de spread <= 1: existe
+== hex:4f6.319.cc1.2b2.b8b.f49.925.b1d.cf2.ba.925.5f4  n=12 m=36 grados 5..7 clases [6, 0, 6]  F=6 h1=7 (nopt=51)  h1-n/2=1.0  (h1/n-1/2)*F=0.5
+   primo=false (menor clausura 2) mindist=0 comps G=[12] comps co-G=[12] omega,alpha=(4, 4)
+   A(d): |.|=6 grados internos [1, 1, 2, 2, 2, 2] comps [3, 3]  hacia B(d+2) [3, 3, 3, 3, 4, 4]
+   B(d+2): |.|=6 grados internos [3, 3, 4, 4, 4, 4] comps [6]  hacia A(d) [3, 3, 3, 3, 4, 4]
+   un S optimo: toma [2, 0, 5] de las clases; grados en S 4..5; un regular maximo toma [5, 0, 1]
+   particion en dos partes de spread <= 1: existe
+== hex:e9ce.56731.2ce21.3f081.51c62.218d6.f14b1.bb69.f8683.35d86.82356.f02b5.122f8.b548b.9220f.e018d.7b5a.4ab6c.a8952.4ed40  n=20 m=90 grados 8..10 clases [10, 0, 10]  F=10 h1=12 (nopt=32)  h1-n/2=2.0  (h1/n-1/2)*F=1.0
+   primo=true (menor clausura 0) mindist=4 comps G=[20] comps co-G=[20] omega,alpha=(4, 5)
+   A(d): |.|=10 grados internos [3, 3, 3, 3, 3, 3, 4, 4, 4, 4] comps [10]  hacia B(d+2) [4, 4, 4, 4, 5, 5, 5, 5, 5, 5]
+   B(d+2): |.|=10 grados internos [4, 5, 5, 5, 5, 6, 6, 6, 6, 6] comps [10]  hacia A(d) [4, 4, 4, 4, 4, 5, 5, 5, 5, 6]
+   un S optimo: toma [4, 0, 8] de las clases; grados en S 6..7; un regular maximo toma [3, 0, 7]
+   particion en dos partes de spread <= 1: existe
+== hex:34c3e.e1541.e3169.788e5.e15e1.83b1d.a0c1e.af618.17036.de0a0.8b8d3.1c469.705b6.5c7a4.1ab81.16e88.8fb09.10df.8321e.506f6  n=20 m=91 grados 8..10 clases [9, 0, 11]  F=8 h1=12 (nopt=55)  h1-n/2=2.0  (h1/n-1/2)*F=0.8
+   primo=true (menor clausura 0) mindist=2 comps G=[20] comps co-G=[20] omega,alpha=(5, 5)
+   A(d): |.|=9 grados internos [2, 2, 2, 3, 3, 3, 3, 4, 4] comps [9]  hacia B(d+2) [4, 4, 5, 5, 5, 5, 6, 6, 6]
+   B(d+2): |.|=11 grados internos [5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 7] comps [11]  hacia A(d) [3, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5]
+   un S optimo: toma [8, 0, 4] de las clases; grados en S 4..5; un regular maximo toma [5, 0, 3]
+   particion en dos partes de spread <= 1: existe

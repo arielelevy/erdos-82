@@ -1,0 +1,8 @@
+PARTICION n=4 grafos=4 sin_particion=0 min_sobre_grafos del mejor balance min(|S1|,|S2|)=2  (n/2=2.0)
+PARTICION n=5 grafos=13 sin_particion=0 min_sobre_grafos del mejor balance min(|S1|,|S2|)=2  (n/2=2.5)
+PARTICION n=6 grafos=58 sin_particion=0 min_sobre_grafos del mejor balance min(|S1|,|S2|)=3  (n/2=3.0)
+PARTICION n=7 grafos=260 sin_particion=0 min_sobre_grafos del mejor balance min(|S1|,|S2|)=3  (n/2=3.5)
+PARTICION n=8 grafos=1868 sin_particion=0 min_sobre_grafos del mejor balance min(|S1|,|S2|)=3  (n/2=4.0)
+PARTICION n=9 grafos=20978 sin_particion=0 min_sobre_grafos del mejor balance min(|S1|,|S2|)=3  (n/2=4.5)
+PARTICION n=10 grafos=440376 sin_particion=0 min_sobre_grafos del mejor balance min(|S1|,|S2|)=4  (n/2=5.0)
+PARTICION n=11 grafos=16903598 sin_particion=0 min_sobre_grafos del mejor balance min(|S1|,|S2|)=4  (n/2=5.5)

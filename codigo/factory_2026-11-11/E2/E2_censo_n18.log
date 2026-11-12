@@ -1,0 +1,125 @@
+n=2 disconexos=1 (cografos=2) viol_E3f=0 viol_E3d=0  min_h(s>=2)=2  techo(3n/5)=2  ajustados=0  t=0.9s
+   min h por s: 
+n=3 disconexos=2 (cografos=4) viol_E3f=0 viol_E3d=0  min_h(s>=2)=3  techo(3n/5)=2  ajustados=0  t=0.0s
+   min h por s: 
+n=4 disconexos=5 (cografos=10) viol_E3f=0 viol_E3d=0  min_h(s>=2)=3  techo(3n/5)=3  ajustados=2  t=0.0s
+   min h por s: 2:3
+   ajustado: s=2 U(J(1,1,1),1)
+   ajustado: s=2 U(J(U(1,1),1),1)
+n=5 disconexos=12 (cografos=24) viol_E3f=0 viol_E3d=0  min_h(s>=2)=4  techo(3n/5)=3  ajustados=0  t=0.0s
+   min h por s: 2:4 3:4
+n=6 disconexos=33 (cografos=66) viol_E3f=0 viol_E3d=0  min_h(s>=2)=4  techo(3n/5)=4  ajustados=3  t=0.0s
+   min h por s: 2:4 3:4 4:5
+   ajustado: s=3 U(J(1,1,1,1),1,1)
+   ajustado: s=3 U(J(U(1,1),1,1),1,1)
+   ajustado: s=2 U(J(U(1,1),U(1,1)),1,1)
+n=7 disconexos=90 (cografos=180) viol_E3f=0 viol_E3d=0  min_h(s>=2)=5  techo(3n/5)=5  ajustados=25  t=0.0s
+   min h por s: 2:5 3:5 4:5 5:5
+   ajustado: s=5 U(J(U(J(1,1,1),1),1,1),1)
+   ajustado: s=5 U(J(U(J(U(1,1),1),1),1,1),1)
+   ajustado: s=5 U(J(U(J(1,1),1,1),1,1),1)
+   ajustado: s=5 U(J(U(1,1,1,1),1,1),1)
+   ajustado: s=5 U(J(U(J(1,1,1,1),1),1),1)
+   ajustado: s=5 U(J(U(J(U(1,1),1,1),1),1),1)
+   ajustado: s=5 U(J(U(J(U(J(1,1),1),1),1),1),1)
+   ajustado: s=5 U(J(U(J(U(1,1,1),1),1),1),1)
+n=8 disconexos=261 (cografos=522) viol_E3f=0 viol_E3d=0  min_h(s>=2)=6  techo(3n/5)=5  ajustados=0  t=0.0s
+   min h por s: 2:6 3:6 4:6 5:6 6:6
+n=9 disconexos=766 (cografos=1532) viol_E3f=0 viol_E3d=0  min_h(s>=2)=6  techo(3n/5)=6  ajustados=38  t=0.0s
+   min h por s: 2:7 3:6 4:7 5:6 6:7 7:7
+   ajustado: s=5 U(J(U(J(1,1,1),1),1,1,1),J(1,1))
+   ajustado: s=5 U(J(U(J(U(1,1),1),1),1,1,1),J(1,1))
+   ajustado: s=5 U(J(U(J(1,1),1,1),1,1,1),J(1,1))
+   ajustado: s=5 U(J(U(1,1,1,1),1,1,1),J(1,1))
+   ajustado: s=5 U(J(U(J(1,1,1,1),1),1,1),J(1,1))
+   ajustado: s=5 U(J(U(J(1,1,1,1),1),U(1,1)),1,1)
+   ajustado: s=5 U(J(U(J(U(1,1),1,1),1),1,1),J(1,1))
+   ajustado: s=5 U(J(U(J(U(1,1),1,1),1),U(1,1)),1,1)
+n=10 disconexos=2312 (cografos=4624) viol_E3f=0 viol_E3d=0  min_h(s>=2)=6  techo(3n/5)=6  ajustados=2  t=0.0s
+   min h por s: 2:7 3:6 4:7 5:7 6:7 7:7 8:8
+   ajustado: s=3 U(J(1,1,1,1,1),J(U(1,1,1,1),1))
+   ajustado: s=3 U(J(U(1,1),1,1,1),J(U(1,1,1,1),1))
+n=11 disconexos=7068 (cografos=14136) viol_E3f=0 viol_E3d=0  min_h(s>=2)=7  techo(3n/5)=7  ajustados=18  t=0.0s
+   min h por s: 2:8 3:7 4:8 5:8 6:8 7:8 8:8 9:8
+   ajustado: s=3 U(J(U(J(1,1),J(1,1)),U(1,1,1)),J(U(1,1,1),1))
+   ajustado: s=3 U(J(U(J(1,1),1,1),U(1,1,1)),J(U(1,1,1),1))
+   ajustado: s=3 U(J(U(1,1,1,1),U(1,1,1)),J(U(1,1,1),1))
+   ajustado: s=3 U(J(1,1,1,1,1,1),J(U(J(1,1),J(1,1)),1))
+   ajustado: s=3 U(J(U(1,1),1,1,1,1),J(U(J(1,1),J(1,1)),1))
+   ajustado: s=3 U(J(U(1,1),U(1,1),U(1,1)),J(U(J(1,1),1,1),1))
+   ajustado: s=3 U(J(U(1,1),U(1,1),U(1,1)),J(U(1,1,1,1),1))
+   ajustado: s=3 U(J(U(J(1,1),1),1,1,1),J(U(J(1,1),J(1,1)),1))
+n=12 disconexos=21965 (cografos=43930) viol_E3f=0 viol_E3d=0  min_h(s>=2)=8  techo(3n/5)=8  ajustados=322  t=0.0s
+   min h por s: 2:8 3:8 4:8 5:8 6:8 7:8 8:9 9:9 10:9
+   ajustado: s=7 U(J(U(J(U(J(1,1,1,1),1),1),1),U(J(1,1),1)),J(1,1))
+   ajustado: s=7 U(J(U(J(U(J(U(1,1),1,1),1),1),1),U(J(1,1),1)),J(1,1))
+   ajustado: s=7 U(J(U(J(U(J(U(1,1),U(1,1)),1),1),1),U(J(1,1),1)),J(1,1))
+   ajustado: s=7 U(J(U(J(U(J(U(J(1,1),1),1),1),1),1),U(J(1,1),1)),J(1,1))
+   ajustado: s=7 U(J(U(J(U(J(U(1,1,1),1),1),1),1),U(J(1,1),1)),J(1,1))
+   ajustado: s=7 U(J(U(J(U(J(1,1,1),1,1),1),1),U(J(1,1),1)),J(1,1))
+   ajustado: s=7 U(J(U(J(U(J(U(1,1),1),1,1),1),1),U(J(1,1),1)),J(1,1))
+   ajustado: s=7 U(J(U(J(U(J(1,1),J(1,1),1),1),1),U(J(1,1),1)),J(1,1))
+n=13 disconexos=68954 (cografos=137908) viol_E3f=0 viol_E3d=0  min_h(s>=2)=8  techo(3n/5)=8  ajustados=13  t=0.3s
+   min h por s: 2:9 3:8 4:9 5:8 6:9 7:9 8:9 9:9 10:10 11:10
+   ajustado: s=5 U(J(U(1,1),U(1,1),U(1,1),U(1,1)),J(U(1,1,1,1),1))
+   ajustado: s=3 U(J(U(J(1,1),J(1,1)),U(J(1,1),J(1,1))),J(U(J(1,1),J(1,1)),1))
+   ajustado: s=3 U(J(U(J(1,1),1,1),U(J(1,1),J(1,1))),J(U(J(1,1),J(1,1)),1))
+   ajustado: s=3 U(J(U(1,1,1,1),U(J(1,1),J(1,1))),J(U(J(1,1),J(1,1)),1))
+   ajustado: s=3 U(J(U(1,1,1,1),U(1,1,1,1)),J(U(1,1,1,1),1))
+   ajustado: s=5 U(J(1,1,1,1,1,1,1),J(U(J(1,1),1,1,1),1))
+   ajustado: s=5 U(J(1,1,1,1,1,1,1),J(U(1,1,1,1,1),1))
+   ajustado: s=5 U(J(U(1,1),1,1,1,1,1),J(U(J(1,1),1,1,1),1))
+n=14 disconexos=218751 (cografos=437502) viol_E3f=0 viol_E3d=0  min_h(s>=2)=9  techo(3n/5)=9  ajustados=136  t=0.9s
+   min h por s: 2:10 3:9 4:9 5:9 6:10 7:10 8:10 9:10 10:10 11:10 12:11
+   ajustado: s=5 U(J(U(J(U(1,1),U(1,1)),1),U(J(1,1),J(1,1))),J(U(1,1,1,1),1))
+   ajustado: s=5 U(J(U(J(1,1,1),J(1,1)),U(J(1,1),J(1,1))),J(U(J(1,1),1,1),1))
+   ajustado: s=5 U(J(U(J(1,1,1),J(1,1)),U(J(1,1),J(1,1))),J(U(1,1,1,1),1))
+   ajustado: s=5 U(J(U(J(1,1,1),J(1,1)),U(J(1,1),1,1)),J(U(1,1,1,1),1))
+   ajustado: s=5 U(J(U(J(1,1,1),J(1,1)),U(1,1,1,1)),J(U(1,1,1,1),1))
+   ajustado: s=5 U(J(U(J(1,1,1),1,1),U(J(1,1),J(1,1))),J(U(1,1,1,1),1))
+   ajustado: s=5 U(J(U(J(U(1,1),1),J(1,1)),U(J(1,1),J(1,1))),J(U(1,1,1,1),1))
+   ajustado: s=5 U(J(U(J(U(1,1),1),1,1),U(J(1,1),J(1,1))),J(U(1,1,1,1),1))
+n=15 disconexos=699534 (cografos=1399068) viol_E3f=0 viol_E3d=0  min_h(s>=2)=9  techo(3n/5)=9  ajustados=8  t=4.1s
+   min h por s: 2:11 3:9 4:10 5:10 6:10 7:10 8:11 9:10 10:11 11:11 12:11 13:11
+   ajustado: s=3 U(J(1,1,1,1,1),J(U(J(1,1),1),1,1),J(U(1,1,1,1),1))
+   ajustado: s=3 U(J(1,1,1,1,1),J(U(1,1,1),1,1),J(U(1,1,1,1),1))
+   ajustado: s=3 U(J(1,1,1,1,1),J(U(J(1,1,1),1),1),J(U(1,1,1,1),1))
+   ajustado: s=3 U(J(1,1,1,1,1),J(U(J(U(1,1),1),1),1),J(U(1,1,1,1),1))
+   ajustado: s=3 U(J(U(1,1),1,1,1),J(U(J(1,1),1),1,1),J(U(1,1,1,1),1))
+   ajustado: s=3 U(J(U(1,1),1,1,1),J(U(1,1,1),1,1),J(U(1,1,1,1),1))
+   ajustado: s=3 U(J(U(1,1),1,1,1),J(U(J(1,1,1),1),1),J(U(1,1,1,1),1))
+   ajustado: s=3 U(J(U(1,1),1,1,1),J(U(J(U(1,1),1),1),1),J(U(1,1,1,1),1))
+n=16 disconexos=2253676 (cografos=4507352) viol_E3f=0 viol_E3d=0  min_h(s>=2)=10  techo(3n/5)=10  ajustados=202  t=15.0s
+   min h por s: 2:11 3:10 4:10 5:10 6:11 7:10 8:11 9:11 10:11 11:11 12:12 13:12 14:12
+   ajustado: s=5 U(J(U(J(1,1),J(1,1),1),U(J(1,1),J(1,1),1)),J(U(J(1,1),1,1,1),1))
+   ajustado: s=5 U(J(U(J(1,1),J(1,1),1),U(J(1,1),J(1,1),1)),J(U(1,1,1,1,1),1))
+   ajustado: s=5 U(J(U(J(1,1),1,1,1),U(J(1,1),J(1,1),1)),J(U(J(1,1),1,1,1),1))
+   ajustado: s=5 U(J(U(J(1,1),1,1,1),U(J(1,1),J(1,1),1)),J(U(1,1,1,1,1),1))
+   ajustado: s=5 U(J(U(J(1,1),1,1,1),U(J(1,1),1,1,1)),J(U(1,1,1,1,1),1))
+   ajustado: s=5 U(J(U(1,1,1,1,1),U(J(1,1),J(1,1),1)),J(U(J(1,1),1,1,1),1))
+   ajustado: s=5 U(J(U(1,1,1,1,1),U(J(1,1),J(1,1),1)),J(U(1,1,1,1,1),1))
+   ajustado: s=5 U(J(U(1,1,1,1,1),U(J(1,1),1,1,1)),J(U(1,1,1,1,1),1))
+VIOLACION E3f n=17 s=3 h=10 U(J(U(1,1,1,1),U(1,1,1,1)),J(U(1,1,1),1,1),J(U(1,1,1),1))
+VIOLACION E3f n=17 s=3 h=10 U(J(U(1,1,1,1),U(1,1,1,1)),J(U(J(U(1,1),1),1),1),J(U(1,1,1),1))
+VIOLACION E3f n=17 s=3 h=10 U(J(U(1,1,1,1),U(1,1,1,1)),J(U(1,1,1,1),1),J(U(1,1),1,1))
+n=17 disconexos=7305788 (cografos=14611576) viol_E3f=3 viol_E3d=0  min_h(s>=2)=10  techo(3n/5)=11  ajustados=1371  t=90.3s
+   min h por s: 2:12 3:10 4:12 5:11 6:11 7:11 8:12 9:12 10:12 11:12 12:12 13:12 14:13 15:13
+   ajustado: s=7 U(J(U(J(U(1,1),U(1,1)),1),U(1,1,1),U(1,1,1)),J(U(J(1,1),1,1,1),1))
+   ajustado: s=7 U(J(U(J(U(1,1),U(1,1)),1),U(1,1,1),U(1,1,1)),J(U(1,1,1,1,1),1))
+   ajustado: s=7 U(J(U(J(1,1,1,1),J(1,1)),U(J(1,1,1),J(1,1))),J(U(J(1,1),1,1,1),1))
+   ajustado: s=7 U(J(U(J(1,1,1,1),J(1,1)),U(J(1,1,1),J(1,1))),J(U(1,1,1,1,1),1))
+   ajustado: s=7 U(J(U(J(1,1,1),J(1,1,1)),U(J(1,1,1),J(1,1))),J(U(J(1,1),1,1,1),1))
+   ajustado: s=7 U(J(U(J(1,1,1),J(1,1,1)),U(J(1,1,1),J(1,1))),J(U(1,1,1,1,1),1))
+   ajustado: s=3 U(J(U(J(1,1),J(1,1),J(1,1)),U(1,1,1,1,1)),J(U(J(1,1),J(1,1)),1,1))
+   ajustado: s=5 U(J(U(J(1,1),J(1,1),J(1,1)),U(1,1,1,1,1)),J(U(J(U(1,1),1),1,1),1))
+n=18 disconexos=23816743 (cografos=47633486) viol_E3f=0 viol_E3d=0  min_h(s>=2)=11  techo(3n/5)=11  ajustados=16  t=123.7s
+   min h por s: 2:12 3:11 4:12 5:11 6:12 7:11 8:12 9:12 10:12 11:12 12:13 13:13 14:13 15:13 16:14
+   ajustado: s=7 U(J(U(1,1),U(1,1),U(1,1),U(1,1),U(1,1)),J(U(J(U(1,1,1),1),1,1,1),1))
+   ajustado: s=7 U(J(U(1,1),U(1,1),U(1,1),U(1,1),U(1,1)),J(U(J(U(1,1),1),1,1,1,1),1))
+   ajustado: s=7 U(J(U(1,1),U(1,1),U(1,1),U(1,1),U(1,1)),J(U(J(1,1),J(1,1),1,1,1),1))
+   ajustado: s=7 U(J(U(1,1),U(1,1),U(1,1),U(1,1),U(1,1)),J(U(J(1,1),1,1,1,1,1),1))
+   ajustado: s=7 U(J(U(1,1),U(1,1),U(1,1),U(1,1),U(1,1)),J(U(1,1,1,1,1,1,1),1))
+   ajustado: s=5 U(J(U(J(U(1,1),U(1,1)),1),U(J(U(1,1),U(1,1)),1)),J(U(1,1,1,1,1,1),1,1))
+   ajustado: s=5 U(J(U(J(1,1,1),J(1,1)),U(J(1,1,1),J(1,1))),J(U(1,1,1,1,1,1),1,1))
+   ajustado: s=5 U(J(U(J(1,1,1),J(1,1)),U(J(1,1,1),J(1,1))),J(U(J(U(1,1,1,1),1),J(1,1)),1))
+FIN N=18  total=235.2s

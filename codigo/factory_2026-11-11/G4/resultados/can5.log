@@ -1,0 +1,43 @@
+CAN M=5 tareas=14 hilos=1
+tarea 1/14 (0, 2, 0, 1) grafos=0 acum=0 univ_fail=0 t=0.3s
+tarea 2/14 (0, 2, 1, 0) grafos=1 acum=1 univ_fail=0 t=0.3s
+tarea 3/14 (0, 4, 0, 1) grafos=0 acum=1 univ_fail=0 t=0.3s
+tarea 4/14 (0, 4, 1, 0) grafos=1 acum=2 univ_fail=0 t=0.3s
+tarea 5/14 (1, 1, 0, 2) grafos=1 acum=3 univ_fail=0 t=0.3s
+tarea 6/14 (1, 3, 0, 2) grafos=0 acum=3 univ_fail=0 t=0.3s
+tarea 7/14 (1, 3, 1, 1) grafos=1 acum=4 univ_fail=0 t=0.3s
+tarea 8/14 (1, 3, 2, 0) grafos=3 acum=7 univ_fail=0 t=0.3s
+tarea 9/14 (2, 2, 0, 3) grafos=1 acum=8 univ_fail=0 t=0.3s
+tarea 10/14 (2, 2, 1, 2) grafos=2 acum=10 univ_fail=0 t=0.3s
+tarea 11/14 (2, 4, 2, 1) grafos=1 acum=11 univ_fail=0 t=0.3s
+tarea 12/14 (2, 4, 3, 0) grafos=3 acum=14 univ_fail=0 t=0.3s
+tarea 13/14 (3, 1, 0, 4) grafos=3 acum=17 univ_fail=0 t=0.3s
+tarea 14/14 (3, 3, 2, 2) grafos=1 acum=18 univ_fail=0 t=0.3s
+== RESUMEN modo=can M=5 grafos=18
+univ_fail=0
+prueba: corridas=44 salto>1=0 primer_spr>=2_no_exacto=0 host<M/2+1=0 testigo_bad=0
+rama_regular: corridas=20 final_malo=0 indep<M/4=0 max(a+b,2b)<(M+2)/3=0
+exceso_min 2|host|-(M+2) = 1
+control1 (sin complemento, d>(M-2)/2): corridas=27 fallas=0
+control2 (u de grado maximo): corridas=19 fallas=0
+HIST (d,F,h2,cls) -> cuenta ; cls 1: Delta<=1, 2: coDelta<=1, 0: resto
+H M=5 d=0 F=4 h2=0 cls=1 n=2 ej=2,1,0,0,0
+H M=5 d=1 F=4 h2=4 cls=0 n=5 ej=6,1,1,10,8
+H M=5 d=2 F=4 h2=4 cls=0 n=7 ej=1c,1c,3,3,3
+H M=5 d=3 F=4 h2=0 cls=2 n=4 ej=1e,d,13,13,d
+CONST (al, be, c): grafos que violan 'F >= al*M  o  h2 >= be*M + c'
+C M=5 al=1//4 be=1//2 c=1 viol=0
+C M=5 al=1//3 be=1//2 c=1 viol=0
+C M=5 al=1//2 be=1//2 c=1 viol=0
+C M=5 al=2//3 be=1//2 c=1 viol=0
+C M=5 al=3//4 be=1//2 c=1 viol=0
+C M=5 al=1//1 be=1//2 c=1 viol=6
+C M=5 al=1//4 be=3//4 c=0 viol=0
+C M=5 al=1//4 be=1//1 c=-2 viol=0
+C M=5 al=1//4 be=1//1 c=-1 viol=0
+C M=5 al=1//4 be=1//1 c=0 viol=0
+C M=5 al=2//3 be=1//1 c=-2 viol=0
+C M=5 al=2//3 be=1//1 c=-1 viol=0
+C M=5 al=1//2 be=1//1 c=-1 viol=0
+C M=5 al=3//4 be=1//1 c=-2 viol=0
+FIN modo=can M=5 t=0.3s

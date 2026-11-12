@@ -1,0 +1,589 @@
+== par pedido (1,7) sobre grafos_D8 ==
+grafos leidos=3047 seleccionados (grados en [1,8])=3047 D=3 ventanas a=-2..8 hilos=6
+  hechos 2000 / 3047  t=0.0 s
+FIN grafos=3047 filas_distintas=1482 t=0.1 s
+par (delta,s)=(1,7) D=3: grafos=3047 filas_distintas(clave a=-2..8)=1482 filas_distintas(a=0..8)=958 orden_max=16
+   LP flotante: t=0.563629494
+   t_inf=8951/15881 (0.563629494)  t_sup=8951/15881 (0.563629494)  EXACTO
+   mu: a=0:6048/15881, a=1:6435/15881, a=2:1008/15881, a=3:864/15881, a=4:756/15881, a=5:770/15881
+   mezcla: orden=31762 tipos=6 totales por ventana a=0..8: [17902, 17902, 17902, 17902, 17902, 17902, 17902, 17902, 17902] max=17902 max/orden=8951/15881
+      397 x fila (n=9; g=(5, 5, 6, 7, 8, 0, 0, 0, 0))
+      153 x fila (n=9; g=(6, 5, 6, 7, 0, 0, 0, 0, 0))
+      621 x fila (n=9; g=(7, 5, 6, 0, 0, 0, 0, 0, 0))
+      369 x fila (n=9; g=(8, 5, 0, 0, 0, 0, 0, 0, 0))
+      1251 x fila (n=10; g=(4, 6, 6, 8, 8, 10, 10, 10, 10))
+      337 x fila (n=16; g=(8, 8, 10, 12, 14, 16, 16, 16, 16))
+   AUTOR: filas=1482  mias=1482  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=1482 t=8951/15881  coincide_valor=True coincide_filas=True
+RESUMEN 1 7 3047 1482 8951/15881 8951/15881 EXACTO
+== generador Delta <= 9 ==
+control1 n=1 conexos=1 disconexos=0 total=1 A000084=1 ok=True
+control1 n=2 conexos=1 disconexos=1 total=2 A000084=2 ok=True
+control1 n=3 conexos=2 disconexos=2 total=4 A000084=4 ok=True
+control1 n=4 conexos=5 disconexos=5 total=10 A000084=10 ok=True
+control1 n=5 conexos=12 disconexos=12 total=24 A000084=24 ok=True
+control1 n=6 conexos=33 disconexos=33 total=66 A000084=66 ok=True
+control1 n=7 conexos=90 disconexos=90 total=180 A000084=180 ok=True
+control1 n=8 conexos=261 disconexos=261 total=522 A000084=522 ok=True
+control1 n=9 conexos=766 disconexos=766 total=1532 A000084=1532 ok=True
+control1 n=10 conexos=2312 disconexos=2312 total=4624 A000084=4624 ok=True
+control1 n=11 conexos=7068 disconexos=7068 total=14136 A000084=14136 ok=True
+control1 n=12 conexos=21965 disconexos=21965 total=43930 A000084=43930 ok=True
+control1 n=13 conexos=68954 disconexos=68954 total=137908 A000084=137908 ok=True
+control2 n=2 podado=1 filtrado=1 iguales=True
+control2 n=3 podado=2 filtrado=2 iguales=True
+control2 n=4 podado=5 filtrado=5 iguales=True
+control2 n=5 podado=12 filtrado=12 iguales=True
+control2 n=6 podado=33 filtrado=33 iguales=True
+control2 n=7 podado=90 filtrado=90 iguales=True
+control2 n=8 podado=261 filtrado=261 iguales=True
+control2 n=9 podado=766 filtrado=766 iguales=True
+control2 n=10 podado=2312 filtrado=2312 iguales=True
+control2 n=11 podado=2444 filtrado=2444 iguales=True
+control2 n=12 podado=2033 filtrado=2033 iguales=True
+control2 n=13 podado=1262 filtrado=1262 iguales=True
+orden 2: 1 conexos con Delta <= 9 (acumulado 1)
+orden 3: 2 conexos con Delta <= 9 (acumulado 3)
+orden 4: 5 conexos con Delta <= 9 (acumulado 8)
+orden 5: 12 conexos con Delta <= 9 (acumulado 20)
+orden 6: 33 conexos con Delta <= 9 (acumulado 53)
+orden 7: 90 conexos con Delta <= 9 (acumulado 143)
+orden 8: 261 conexos con Delta <= 9 (acumulado 404)
+orden 9: 766 conexos con Delta <= 9 (acumulado 1170)
+orden 10: 2312 conexos con Delta <= 9 (acumulado 3482)
+orden 11: 2444 conexos con Delta <= 9 (acumulado 5926)
+orden 12: 2033 conexos con Delta <= 9 (acumulado 7959)
+orden 13: 1262 conexos con Delta <= 9 (acumulado 9221)
+orden 14: 657 conexos con Delta <= 9 (acumulado 9878)
+orden 15: 189 conexos con Delta <= 9 (acumulado 10067)
+orden 16: 46 conexos con Delta <= 9 (acumulado 10113)
+orden 17: 5 conexos con Delta <= 9 (acumulado 10118)
+orden 18: 1 conexos con Delta <= 9 (acumulado 10119)
+FIN total=10119
+== los 36 pares, sobre grafos_D9 ==
+grafos leidos=10120 seleccionados (grados en [0,2])=5 D=1 ventanas a=-1..2 hilos=6
+FIN grafos=5 filas_distintas=5 t=0.0 s
+par (delta,s)=(0,2) D=1: grafos=5 filas_distintas(clave a=-1..2)=5 filas_distintas(a=0..2)=5 orden_max=4
+   LP flotante: t=0.666666667
+   t_inf=2/3 (0.666666667)  t_sup=2/3 (0.666666667)  EXACTO
+   mu: a=0:2/3, a=1:1/3
+   mezcla: orden=6 tipos=2 totales por ventana a=0..2: [4, 4, 4] max=4 max/orden=2/3
+      2 x fila (n=1; g=(1, 0, 0))
+      1 x fila (n=4; g=(2, 4, 4))
+   AUTOR: filas=5  mias=5  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=5 t=2/3  coincide_valor=True coincide_filas=True
+RESUMEN 0 2 5 5 2/3 2/3 EXACTO
+grafos leidos=10120 seleccionados (grados en [1,3])=11 D=1 ventanas a=0..3 hilos=6
+FIN grafos=11 filas_distintas=10 t=0.0 s
+par (delta,s)=(1,2) D=1: grafos=11 filas_distintas(clave a=0..3)=10 filas_distintas(a=0..3)=10 orden_max=6
+   LP flotante: t=0.692307692
+   t_inf=9/13 (0.692307692)  t_sup=9/13 (0.692307692)  EXACTO
+   mu: a=1:12/13, a=3:1/13
+   mezcla: orden=26 tipos=2 totales por ventana a=0..3: [15, 18, 18, 18] max=18 max/orden=9/13
+      2 x fila (n=4; g=(3, 3, 0, 0))
+      3 x fila (n=6; g=(3, 4, 6, 6))
+   AUTOR: filas=10  mias=10  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=10 t=9/13  coincide_valor=True coincide_filas=True
+RESUMEN 1 2 11 10 9/13 9/13 EXACTO
+grafos leidos=10120 seleccionados (grados en [2,4])=25 D=1 ventanas a=0..4 hilos=6
+FIN grafos=25 filas_distintas=20 t=0.0 s
+par (delta,s)=(2,2) D=1: grafos=25 filas_distintas(clave a=0..4)=20 filas_distintas(a=0..4)=20 orden_max=8
+   LP flotante: t=0.666666667
+   t_inf=2/3 (0.666666667)  t_sup=2/3 (0.666666667)  EXACTO
+   mu: a=1:1/3, a=2:2/3
+   mezcla: orden=18 tipos=2 totales por ventana a=0..4: [12, 12, 12, 8, 8] max=12 max/orden=2/3
+      2 x fila (n=5; g=(4, 4, 3, 0, 0))
+      1 x fila (n=8; g=(4, 4, 6, 8, 8))
+   AUTOR: filas=20  mias=20  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=20 t=2/3  coincide_valor=True coincide_filas=True
+RESUMEN 2 2 25 20 2/3 2/3 EXACTO
+grafos leidos=10120 seleccionados (grados en [3,5])=49 D=1 ventanas a=0..5 hilos=6
+FIN grafos=49 filas_distintas=37 t=0.0 s
+par (delta,s)=(3,2) D=1: grafos=49 filas_distintas(clave a=0..5)=37 filas_distintas(a=0..5)=37 orden_max=10
+   LP flotante: t=0.666666667
+   t_inf=2/3 (0.666666667)  t_sup=2/3 (0.666666667)  EXACTO
+   mu: a=1:1/3, a=3:2/3
+   mezcla: orden=6 tipos=1 totales por ventana a=0..5: [4, 4, 4, 4, 0, 0] max=4 max/orden=2/3
+      1 x fila (n=6; g=(4, 4, 4, 4, 0, 0))
+   AUTOR: filas=37  mias=37  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=37 t=2/3  coincide_valor=True coincide_filas=True
+RESUMEN 3 2 49 37 2/3 2/3 EXACTO
+grafos leidos=10120 seleccionados (grados en [4,6])=109 D=1 ventanas a=0..6 hilos=6
+FIN grafos=109 filas_distintas=78 t=0.0 s
+par (delta,s)=(4,2) D=1: grafos=109 filas_distintas(clave a=0..6)=78 filas_distintas(a=0..6)=78 orden_max=12
+   LP flotante: t=0.668016194
+   t_inf=165/247 (0.668016194)  t_sup=165/247 (0.668016194)  EXACTO
+   mu: a=3:220/247, a=4:11/247, a=5:16/247
+   mezcla: orden=247 tipos=3 totales por ventana a=0..6: [134, 134, 139, 165, 165, 165, 165] max=165 max/orden=165/247
+      6 x fila (n=7; g=(4, 4, 4, 5, 5, 0, 0))
+      5 x fila (n=8; g=(4, 4, 5, 6, 0, 0, 0))
+      15 x fila (n=11; g=(6, 6, 6, 7, 9, 11, 11))
+   AUTOR: filas=78  mias=78  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=78 t=165/247  coincide_valor=True coincide_filas=True
+RESUMEN 4 2 109 78 165/247 165/247 EXACTO
+grafos leidos=10120 seleccionados (grados en [5,7])=212 D=1 ventanas a=0..7 hilos=6
+FIN grafos=212 filas_distintas=137 t=0.0 s
+par (delta,s)=(5,2) D=1: grafos=212 filas_distintas(clave a=0..7)=137 filas_distintas(a=0..7)=137 orden_max=14
+   LP flotante: t=0.677419355
+   t_inf=21/31 (0.677419355)  t_sup=21/31 (0.677419355)  EXACTO
+   mu: a=4:30/31, a=6:3/403, a=7:10/403
+   mezcla: orden=496 tipos=3 totales por ventana a=0..7: [220, 260, 292, 308, 336, 336, 336, 336] max=336 max/orden=21/31
+      9 x fila (n=10; g=(5, 4, 6, 7, 7, 0, 0, 0))
+      7 x fila (n=10; g=(5, 4, 6, 7, 7, 8, 0, 0))
+      28 x fila (n=12; g=(5, 7, 7, 7, 8, 10, 12, 12))
+   AUTOR: filas=137  mias=137  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=137 t=21/31  coincide_valor=True coincide_filas=True
+RESUMEN 5 2 212 137 21/31 21/31 EXACTO
+grafos leidos=10120 seleccionados (grados en [6,8])=469 D=1 ventanas a=0..8 hilos=6
+FIN grafos=469 filas_distintas=285 t=0.0 s
+par (delta,s)=(6,2) D=1: grafos=469 filas_distintas(clave a=0..8)=285 filas_distintas(a=0..8)=285 orden_max=16
+   LP flotante: t=0.626631854
+   t_inf=240/383 (0.626631854)  t_sup=240/383 (0.626631854)  EXACTO
+   mu: a=4:330/383, a=5:165/1532, a=7:45/3064, a=8:49/3064
+   mezcla: orden=383 tipos=3 totales por ventana a=0..8: [206, 206, 174, 219, 240, 240, 208, 240, 240] max=240 max/orden=240/383
+      8 x fila (n=11; g=(6, 6, 6, 7, 7, 8, 0, 0, 0))
+      5 x fila (n=11; g=(6, 6, 6, 7, 8, 0, 0, 0, 0))
+      16 x fila (n=15; g=(8, 8, 6, 8, 9, 11, 13, 15, 15))
+   AUTOR: filas=285  mias=285  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=285 t=240/383  coincide_valor=True coincide_filas=True
+RESUMEN 6 2 469 285 240/383 240/383 EXACTO
+grafos leidos=10120 seleccionados (grados en [7,9])=937 D=1 ventanas a=0..9 hilos=6
+FIN grafos=937 filas_distintas=527 t=0.1 s
+par (delta,s)=(7,2) D=1: grafos=937 filas_distintas(clave a=0..9)=527 filas_distintas(a=0..9)=527 orden_max=18
+   LP flotante: t=0.643678161
+   t_inf=56/87 (0.643678161)  t_sup=56/87 (0.643678161)  EXACTO
+   mu: a=5:80/87, a=6:4/87, a=8:20/1131, a=9:19/1131
+   mezcla: orden=348 tipos=3 totales por ventana a=0..9: [156, 177, 153, 189, 210, 224, 224, 196, 224, 224] max=224 max/orden=56/87
+      4 x fila (n=10; g=(4, 4, 5, 7, 7, 7, 0, 0, 0, 0))
+      7 x fila (n=12; g=(4, 7, 7, 7, 8, 8, 8, 0, 0, 0))
+      14 x fila (n=16; g=(8, 8, 6, 8, 9, 10, 12, 14, 16, 16))
+   AUTOR: filas=527  mias=527  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=527 t=56/87  coincide_valor=True coincide_filas=True
+RESUMEN 7 2 937 527 56/87 56/87 EXACTO
+grafos leidos=10120 seleccionados (grados en [0,3])=12 D=1 ventanas a=-1..3 hilos=6
+FIN grafos=12 filas_distintas=12 t=0.0 s
+par (delta,s)=(0,3) D=1: grafos=12 filas_distintas(clave a=-1..3)=12 filas_distintas(a=0..3)=11 orden_max=6
+   LP flotante: t=0.620689655
+   t_inf=18/29 (0.620689655)  t_sup=18/29 (0.620689655)  EXACTO
+   mu: a=0:18/29, a=1:6/29, a=2:5/29
+   mezcla: orden=29 tipos=3 totales por ventana a=0..3: [18, 18, 18, 18] max=18 max/orden=18/29
+      5 x fila (n=1; g=(1, 0, 0, 0))
+      2 x fila (n=3; g=(2, 3, 0, 0))
+      3 x fila (n=6; g=(3, 4, 6, 6))
+   AUTOR: filas=12  mias=12  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=12 t=18/29  coincide_valor=True coincide_filas=True
+RESUMEN 0 3 12 12 18/29 18/29 EXACTO
+grafos leidos=10120 seleccionados (grados en [1,4])=33 D=1 ventanas a=0..4 hilos=6
+FIN grafos=33 filas_distintas=26 t=0.0 s
+par (delta,s)=(1,3) D=1: grafos=33 filas_distintas(clave a=0..4)=26 filas_distintas(a=0..4)=26 orden_max=8
+   LP flotante: t=0.567307692
+   t_inf=59/104 (0.567307692)  t_sup=59/104 (0.567307692)  EXACTO
+   mu: a=0:5/13, a=1:45/104, a=2:5/52, a=3:1/13, a=4:1/104
+   mezcla: orden=208 tipos=4 totales por ventana a=0..4: [118, 118, 118, 118, 118] max=118 max/orden=59/104
+      8 x fila (n=5; g=(3, 3, 4, 0, 0))
+      10 x fila (n=5; g=(4, 3, 0, 0, 0))
+      5 x fila (n=6; g=(2, 4, 4, 6, 6))
+      11 x fila (n=8; g=(4, 4, 6, 8, 8))
+   AUTOR: filas=26  mias=26  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=26 t=59/104  coincide_valor=True coincide_filas=True
+RESUMEN 1 3 33 26 59/104 59/104 EXACTO
+grafos leidos=10120 seleccionados (grados en [2,5])=77 D=1 ventanas a=0..5 hilos=6
+FIN grafos=77 filas_distintas=54 t=0.0 s
+par (delta,s)=(2,3) D=1: grafos=77 filas_distintas(clave a=0..5)=54 filas_distintas(a=0..5)=54 orden_max=10
+   LP flotante: t=0.603448276
+   t_inf=35/58 (0.603448276)  t_sup=35/58 (0.603448276)  EXACTO
+   mu: a=0:5/29, a=2:45/58, a=4:3/58
+   mezcla: orden=116 tipos=3 totales por ventana a=0..5: [70, 63, 70, 61, 70, 70] max=70 max/orden=35/58
+      8 x fila (n=5; g=(4, 4, 3, 0, 0, 0))
+      1 x fila (n=6; g=(3, 3, 4, 5, 0, 0))
+      7 x fila (n=10; g=(5, 4, 6, 8, 10, 10))
+   AUTOR: filas=54  mias=54  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=54 t=35/58  coincide_valor=True coincide_filas=True
+RESUMEN 2 3 77 54 35/58 35/58 EXACTO
+grafos leidos=10120 seleccionados (grados en [3,6])=184 D=1 ventanas a=0..6 hilos=6
+FIN grafos=184 filas_distintas=112 t=0.0 s
+par (delta,s)=(3,3) D=1: grafos=184 filas_distintas(clave a=0..6)=112 filas_distintas(a=0..6)=112 orden_max=12
+   LP flotante: t=0.628571429
+   t_inf=22/35 (0.628571429)  t_sup=22/35 (0.628571429)  EXACTO
+   mu: a=2:11/35, a=3:22/35, a=5:11/315, a=6:1/45
+   mezcla: orden=245 tipos=3 totales por ventana a=0..6: [132, 150, 154, 154, 150, 154, 154] max=154 max/orden=22/35
+      4 x fila (n=7; g=(3, 3, 4, 5, 6, 0, 0))
+      9 x fila (n=7; g=(4, 6, 6, 4, 0, 0, 0))
+      14 x fila (n=11; g=(6, 6, 6, 7, 9, 11, 11))
+   AUTOR: filas=112  mias=112  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=112 t=22/35  coincide_valor=True coincide_filas=True
+RESUMEN 3 3 184 112 22/35 22/35 EXACTO
+grafos leidos=10120 seleccionados (grados en [4,7])=439 D=1 ventanas a=0..7 hilos=6
+FIN grafos=439 filas_distintas=236 t=0.0 s
+par (delta,s)=(4,3) D=1: grafos=439 filas_distintas(clave a=0..7)=236 filas_distintas(a=0..7)=236 orden_max=14
+   LP flotante: t=0.597156398
+   t_inf=126/211 (0.597156398)  t_sup=126/211 (0.597156398)  EXACTO
+   mu: a=3:189/211, a=4:63/1055, a=5:14/1055, a=6:238/11605, a=7:25/2321
+   mezcla: orden=633 tipos=4 totales por ventana a=0..7: [316, 254, 319, 378, 378, 378, 378, 378] max=378 max/orden=126/211
+      12 x fila (n=8; g=(4, 6, 6, 5, 5, 0, 0, 0))
+      11 x fila (n=9; g=(5, 4, 5, 6, 0, 0, 0, 0))
+      6 x fila (n=10; g=(4, 5, 5, 6, 8, 9, 0, 0))
+      27 x fila (n=14; g=(7, 4, 6, 8, 10, 12, 14, 14))
+   AUTOR: filas=236  mias=236  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=236 t=126/211  coincide_valor=True coincide_filas=True
+RESUMEN 4 3 439 236 126/211 126/211 EXACTO
+grafos leidos=10120 seleccionados (grados en [5,8])=1048 D=1 ventanas a=0..8 hilos=6
+FIN grafos=1048 filas_distintas=494 t=0.1 s
+par (delta,s)=(5,3) D=1: grafos=1048 filas_distintas(clave a=0..8)=494 filas_distintas(a=0..8)=494 orden_max=16
+   LP flotante: t=0.600000000
+   t_inf=3/5 (0.600000000)  t_sup=3/5 (0.600000000)  EXACTO
+   mu: a=4:1
+   mezcla: orden=700 tipos=4 totales por ventana a=0..8: [329, 360, 344, 416, 420, 420, 420, 420, 420] max=420 max/orden=3/5
+      7 x fila (n=10; g=(3, 4, 5, 6, 6, 7, 8, 0, 0))
+      9 x fila (n=10; g=(4, 4, 5, 6, 6, 7, 0, 0, 0))
+      12 x fila (n=10; g=(4, 6, 8, 8, 6, 0, 0, 0, 0))
+      28 x fila (n=15; g=(8, 8, 6, 8, 9, 11, 13, 15, 15))
+   AUTOR: filas=494  mias=494  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=494 t=3/5  coincide_valor=True coincide_filas=True
+RESUMEN 5 3 1048 494 3/5 3/5 EXACTO
+grafos leidos=10120 seleccionados (grados en [6,9])=2544 D=1 ventanas a=0..9 hilos=6
+  hechos 2000 / 2544  t=0.1 s
+FIN grafos=2544 filas_distintas=1014 t=0.1 s
+par (delta,s)=(6,3) D=1: grafos=2544 filas_distintas(clave a=0..9)=1014 filas_distintas(a=0..9)=1014 orden_max=18
+   LP flotante: t=0.576539673
+   t_inf=52920/91789 (0.576539673)  t_sup=52920/91789 (0.576539673)  EXACTO
+   mu: a=4:83160/91789, a=5:4320/91789, a=6:1404/91789, a=7:1413/91789, a=8:7065/734312, a=9:4871/734312
+   mezcla: orden=91789 tipos=5 totales por ventana a=0..9: [43782, 29572, 37237, 46550, 52920, 52920, 52920, 52920, 52920, 52920] max=52920 max/orden=52920/91789
+      1001 x fila (n=10; g=(4, 4, 5, 6, 6, 7, 0, 0, 0, 0))
+      1305 x fila (n=11; g=(6, 6, 6, 7, 7, 0, 0, 0, 0, 0))
+      637 x fila (n=12; g=(4, 4, 6, 7, 7, 9, 10, 0, 0, 0))
+      490 x fila (n=14; g=(6, 7, 6, 7, 8, 10, 11, 12, 0, 0))
+      2940 x fila (n=18; g=(9, 4, 6, 8, 10, 12, 14, 16, 18, 18))
+   AUTOR: filas=1014  mias=1014  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=1014 t=52920/91789  coincide_valor=True coincide_filas=True
+RESUMEN 6 3 2544 1014 52920/91789 52920/91789 EXACTO
+grafos leidos=10120 seleccionados (grados en [0,4])=34 D=2 ventanas a=-2..4 hilos=6
+FIN grafos=34 filas_distintas=34 t=0.0 s
+par (delta,s)=(0,4) D=2: grafos=34 filas_distintas(clave a=-2..4)=34 filas_distintas(a=0..4)=28 orden_max=8
+   LP flotante: t=0.640000000
+   t_inf=16/25 (0.640000000)  t_sup=16/25 (0.640000000)  EXACTO
+   mu: a=0:16/25, a=1:4/25, a=2:24/175, a=4:11/175
+   mezcla: orden=25 tipos=3 totales por ventana a=0..4: [16, 16, 16, 16, 16] max=16 max/orden=16/25
+      5 x fila (n=1; g=(1, 0, 0, 0, 0))
+      1 x fila (n=4; g=(3, 4, 0, 0, 0))
+      2 x fila (n=8; g=(4, 6, 8, 8, 8))
+   AUTOR: filas=34  mias=34  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=34 t=16/25  coincide_valor=True coincide_filas=True
+RESUMEN 0 4 34 34 16/25 16/25 EXACTO
+grafos leidos=10120 seleccionados (grados en [1,5])=95 D=2 ventanas a=-1..5 hilos=6
+FIN grafos=95 filas_distintas=72 t=0.0 s
+par (delta,s)=(1,4) D=2: grafos=95 filas_distintas(clave a=-1..5)=72 filas_distintas(a=0..5)=68 orden_max=10
+   LP flotante: t=0.625000000
+   t_inf=5/8 (0.625000000)  t_sup=5/8 (0.625000000)  EXACTO
+   mu: a=1:15/16, a=3:1/16
+   mezcla: orden=80 tipos=3 totales por ventana a=0..5: [48, 50, 50, 50, 50, 50] max=50 max/orden=5/8
+      2 x fila (n=6; g=(4, 4, 5, 0, 0, 0))
+      3 x fila (n=6; g=(5, 4, 0, 0, 0, 0))
+      5 x fila (n=10; g=(5, 6, 8, 10, 10, 10))
+   AUTOR: filas=72  mias=72  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=72 t=5/8  coincide_valor=True coincide_filas=True
+RESUMEN 1 4 95 72 5/8 5/8 EXACTO
+grafos leidos=10120 seleccionados (grados en [2,6])=254 D=2 ventanas a=0..6 hilos=6
+FIN grafos=254 filas_distintas=149 t=0.0 s
+par (delta,s)=(2,4) D=2: grafos=254 filas_distintas(clave a=0..6)=149 filas_distintas(a=0..6)=149 orden_max=12
+   LP flotante: t=0.662650602
+   t_inf=55/83 (0.662650602)  t_sup=55/83 (0.662650602)  EXACTO
+   mu: a=2:77/83, a=5:6/83
+   mezcla: orden=249 tipos=3 totales por ventana a=0..6: [150, 138, 165, 165, 165, 165, 165] max=165 max/orden=55/83
+      7 x fila (n=7; g=(5, 4, 5, 0, 0, 0, 0))
+      5 x fila (n=7; g=(5, 4, 5, 6, 0, 0, 0))
+      15 x fila (n=11; g=(6, 6, 7, 9, 11, 11, 11))
+   AUTOR: filas=149  mias=149  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=149 t=55/83  coincide_valor=True coincide_filas=True
+RESUMEN 2 4 254 149 55/83 55/83 EXACTO
+grafos leidos=10120 seleccionados (grados en [3,7])=642 D=2 ventanas a=0..7 hilos=6
+FIN grafos=642 filas_distintas=305 t=0.0 s
+par (delta,s)=(3,4) D=2: grafos=642 filas_distintas(clave a=0..7)=305 filas_distintas(a=0..7)=305 orden_max=14
+   LP flotante: t=0.653061224
+   t_inf=32/49 (0.653061224)  t_sup=32/49 (0.653061224)  EXACTO
+   mu: a=2:20/49, a=3:26/49, a=5:22/637, a=7:17/637
+   mezcla: orden=147 tipos=3 totales por ventana a=0..7: [86, 86, 96, 96, 94, 96, 96, 96] max=96 max/orden=32/49
+      5 x fila (n=7; g=(6, 6, 6, 4, 0, 0, 0, 0))
+      2 x fila (n=8; g=(4, 4, 5, 6, 7, 0, 0, 0))
+      8 x fila (n=12; g=(6, 6, 7, 8, 10, 12, 12, 12))
+   AUTOR: filas=305  mias=305  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=305 t=32/49  coincide_valor=True coincide_filas=True
+RESUMEN 3 4 642 305 32/49 32/49 EXACTO
+grafos leidos=10120 seleccionados (grados en [4,8])=1709 D=2 ventanas a=0..8 hilos=6
+FIN grafos=1709 filas_distintas=653 t=0.1 s
+par (delta,s)=(4,4) D=2: grafos=1709 filas_distintas(clave a=0..8)=653 filas_distintas(a=0..8)=653 orden_max=16
+   LP flotante: t=0.652173913
+   t_inf=15/23 (0.652173913)  t_sup=15/23 (0.652173913)  EXACTO
+   mu: a=2:16/69, a=3:4/69, a=4:49/69
+   mezcla: orden=23 tipos=2 totales por ventana a=0..8: [14, 15, 15, 15, 15, 11, 13, 13, 13] max=15 max/orden=15/23
+      1 x fila (n=10; g=(7, 8, 8, 7, 6, 0, 0, 0, 0))
+      1 x fila (n=13; g=(7, 7, 7, 8, 9, 11, 13, 13, 13))
+   AUTOR: filas=653  mias=653  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=653 t=15/23  coincide_valor=True coincide_filas=True
+RESUMEN 4 4 1709 653 15/23 15/23 EXACTO
+grafos leidos=10120 seleccionados (grados en [5,9])=4458 D=2 ventanas a=0..9 hilos=6
+  hechos 2000 / 4458  t=0.0 s
+  hechos 4000 / 4458  t=0.1 s
+FIN grafos=4458 filas_distintas=1410 t=0.2 s
+par (delta,s)=(5,4) D=2: grafos=4458 filas_distintas(clave a=0..9)=1410 filas_distintas(a=0..9)=1410 orden_max=18
+   LP flotante: t=0.630541872
+   t_inf=128/203 (0.630541872)  t_sup=128/203 (0.630541872)  EXACTO
+   mu: a=3:64/203, a=4:120/203, a=5:8/203, a=7:16/1015, a=8:39/1015
+   mezcla: orden=2030 tipos=4 totales por ventana a=0..9: [1078, 1162, 1182, 1280, 1280, 1280, 1120, 1280, 1280, 1280] max=1280 max/orden=128/203
+      2 x fila (n=10; g=(6, 7, 7, 6, 7, 7, 0, 0, 0, 0))
+      51 x fila (n=10; g=(6, 8, 8, 8, 6, 6, 0, 0, 0, 0))
+      20 x fila (n=11; g=(6, 5, 6, 7, 8, 0, 0, 0, 0, 0))
+      80 x fila (n=16; g=(8, 8, 8, 9, 10, 12, 14, 16, 16, 16))
+   AUTOR: filas=1410  mias=1410  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=1410 t=128/203  coincide_valor=True coincide_filas=True
+RESUMEN 5 4 4458 1410 128/203 128/203 EXACTO
+grafos leidos=10120 seleccionados (grados en [0,5])=96 D=2 ventanas a=-2..5 hilos=6
+FIN grafos=96 filas_distintas=91 t=0.0 s
+par (delta,s)=(0,5) D=2: grafos=96 filas_distintas(clave a=-2..5)=91 filas_distintas(a=0..5)=69 orden_max=10
+   LP flotante: t=0.608365019
+   t_inf=160/263 (0.608365019)  t_sup=160/263 (0.608365019)  EXACTO
+   mu: a=0:160/263, a=1:40/263, a=2:32/263, a=3:31/263
+   mezcla: orden=263 tipos=4 totales por ventana a=0..5: [160, 160, 160, 160, 160, 160] max=160 max/orden=160/263
+      35 x fila (n=1; g=(1, 0, 0, 0, 0, 0))
+      7 x fila (n=4; g=(3, 4, 0, 0, 0, 0))
+      8 x fila (n=5; g=(3, 4, 5, 0, 0, 0))
+      20 x fila (n=8; g=(4, 5, 6, 8, 8, 8))
+   AUTOR: filas=91  mias=91  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=91 t=160/263  coincide_valor=True coincide_filas=True
+RESUMEN 0 5 96 91 160/263 160/263 EXACTO
+grafos leidos=10120 seleccionados (grados en [1,6])=296 D=2 ventanas a=-1..6 hilos=6
+FIN grafos=296 filas_distintas=190 t=0.0 s
+par (delta,s)=(1,5) D=2: grafos=296 filas_distintas(clave a=-1..6)=190 filas_distintas(a=0..6)=171 orden_max=12
+   LP flotante: t=0.569083447
+   t_inf=416/731 (0.569083447)  t_sup=416/731 (0.569083447)  EXACTO
+   mu: a=0:315/731, a=1:511/1462, a=2:63/731, a=3:105/1462, a=4:45/731
+   mezcla: orden=731 tipos=5 totales por ventana a=0..6: [416, 416, 416, 416, 416, 24, 24] max=416 max/orden=416/731
+      56 x fila (n=7; g=(3, 4, 5, 6, 7, 0, 0))
+      10 x fila (n=7; g=(4, 4, 5, 6, 0, 0, 0))
+      14 x fila (n=7; g=(5, 4, 5, 0, 0, 0, 0))
+      21 x fila (n=7; g=(6, 4, 0, 0, 0, 0, 0))
+      2 x fila (n=12; g=(6, 6, 8, 10, 12, 12, 12))
+   AUTOR: filas=190  mias=190  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=190 t=416/731  coincide_valor=True coincide_filas=True
+RESUMEN 1 5 296 190 416/731 416/731 EXACTO
+grafos leidos=10120 seleccionados (grados en [2,7])=823 D=2 ventanas a=0..7 hilos=6
+FIN grafos=823 filas_distintas=384 t=0.0 s
+par (delta,s)=(2,5) D=2: grafos=823 filas_distintas(clave a=0..7)=384 filas_distintas(a=0..7)=384 orden_max=14
+   LP flotante: t=0.593220339
+   t_inf=35/59 (0.593220339)  t_sup=35/59 (0.593220339)  EXACTO
+   mu: a=2:56/59, a=5:3/59
+   mezcla: orden=2478 tipos=4 totales por ventana a=0..7: [1447, 1302, 1470, 1470, 1470, 1470, 1470, 1470] max=1470 max/orden=35/59
+      30 x fila (n=8; g=(4, 4, 5, 6, 7, 0, 0, 0))
+      40 x fila (n=8; g=(5, 4, 5, 6, 0, 0, 0, 0))
+      56 x fila (n=8; g=(7, 7, 5, 0, 0, 0, 0, 0))
+      105 x fila (n=14; g=(7, 6, 8, 10, 12, 14, 14, 14))
+   AUTOR: filas=384  mias=384  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=384 t=35/59  coincide_valor=True coincide_filas=True
+RESUMEN 2 5 823 384 35/59 35/59 EXACTO
+grafos leidos=10120 seleccionados (grados en [3,8])=2265 D=2 ventanas a=0..8 hilos=6
+  hechos 2000 / 2265  t=0.0 s
+FIN grafos=2265 filas_distintas=841 t=0.1 s
+par (delta,s)=(3,5) D=2: grafos=2265 filas_distintas(clave a=0..8)=841 filas_distintas(a=0..8)=841 orden_max=16
+   LP flotante: t=0.597826087
+   t_inf=55/92 (0.597826087)  t_sup=55/92 (0.597826087)  EXACTO
+   mu: a=1:5/92, a=2:5/46, a=3:75/92, a=6:15/1196, a=8:11/1196
+   mezcla: orden=368 tipos=4 totales por ventana a=0..8: [216, 220, 220, 220, 180, 182, 220, 220, 220] max=220 max/orden=55/92
+      2 x fila (n=9; g=(6, 8, 8, 5, 5, 0, 0, 0, 0))
+      13 x fila (n=10; g=(4, 4, 6, 6, 8, 8, 10, 10, 10))
+      13 x fila (n=10; g=(8, 8, 6, 6, 0, 0, 0, 0, 0))
+      6 x fila (n=15; g=(8, 8, 8, 9, 11, 13, 15, 15, 15))
+   AUTOR: filas=841  mias=841  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=841 t=55/92  coincide_valor=True coincide_filas=True
+RESUMEN 3 5 2265 841 55/92 55/92 EXACTO
+grafos leidos=10120 seleccionados (grados en [4,9])=6333 D=2 ventanas a=0..9 hilos=6
+  hechos 2000 / 6333  t=0.0 s
+  hechos 4000 / 6333  t=0.1 s
+  hechos 6000 / 6333  t=0.2 s
+FIN grafos=6333 filas_distintas=1834 t=0.2 s
+par (delta,s)=(4,5) D=2: grafos=6333 filas_distintas(clave a=0..9)=1834 filas_distintas(a=0..9)=1834 orden_max=18
+   LP flotante: t=0.613496933
+   t_inf=100/163 (0.613496933)  t_sup=100/163 (0.613496933)  EXACTO
+   mu: a=1:20/163, a=2:12/163, a=3:8/163, a=4:116/163, a=7:52/2445, a=8:53/2445
+   mezcla: orden=652 tipos=5 totales por ventana a=0..9: [356, 400, 400, 400, 400, 400, 364, 400, 400, 400] max=400 max/orden=100/163
+      9 x fila (n=9; g=(6, 8, 8, 8, 5, 0, 0, 0, 0, 0))
+      2 x fila (n=10; g=(5, 4, 5, 6, 7, 8, 7, 0, 0, 0))
+      14 x fila (n=10; g=(6, 8, 8, 6, 6, 6, 0, 0, 0, 0))
+      1 x fila (n=11; g=(8, 8, 6, 7, 7, 0, 0, 0, 0, 0))
+      25 x fila (n=16; g=(8, 8, 8, 9, 10, 12, 14, 16, 16, 16))
+   AUTOR: filas=1834  mias=1834  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=1834 t=100/163  coincide_valor=True coincide_filas=True
+RESUMEN 4 5 6333 1834 100/163 100/163 EXACTO
+grafos leidos=10120 seleccionados (grados en [0,6])=297 D=3 ventanas a=-3..6 hilos=6
+FIN grafos=297 filas_distintas=273 t=0.0 s
+par (delta,s)=(0,6) D=3: grafos=297 filas_distintas(clave a=-3..6)=273 filas_distintas(a=0..6)=155 orden_max=12
+   LP flotante: t=0.627177700
+   t_inf=180/287 (0.627177700)  t_sup=180/287 (0.627177700)  EXACTO
+   mu: a=0:180/287, a=1:36/287, a=2:30/287, a=3:1/7
+   mezcla: orden=287 tipos=4 totales por ventana a=0..6: [180, 180, 180, 180, 180, 180, 180] max=180 max/orden=180/287
+      42 x fila (n=1; g=(1, 0, 0, 0, 0, 0, 0))
+      7 x fila (n=5; g=(4, 5, 0, 0, 0, 0, 0))
+      5 x fila (n=6; g=(4, 5, 6, 0, 0, 0, 0))
+      15 x fila (n=12; g=(6, 8, 10, 12, 12, 12, 12))
+   AUTOR: filas=273  mias=273  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=273 t=180/287  coincide_valor=True coincide_filas=True
+RESUMEN 0 6 297 273 180/287 180/287 EXACTO
+grafos leidos=10120 seleccionados (grados en [1,7])=931 D=3 ventanas a=-2..7 hilos=6
+FIN grafos=931 filas_distintas=551 t=0.0 s
+par (delta,s)=(1,6) D=3: grafos=931 filas_distintas(clave a=-2..7)=551 filas_distintas(a=0..7)=386 orden_max=14
+   LP flotante: t=0.601431981
+   t_inf=252/419 (0.601431981)  t_sup=252/419 (0.601431981)  EXACTO
+   mu: a=0:252/419, a=1:252/2095, a=2:42/419, a=3:36/419, a=4:63/838, a=5:71/4190
+   mezcla: orden=1257 tipos=5 totales por ventana a=0..7: [756, 756, 756, 756, 756, 756, 756, 756] max=756 max/orden=252/419
+      1 x fila (n=5; g=(4, 5, 0, 0, 0, 0, 0, 0))
+      18 x fila (n=8; g=(5, 5, 6, 7, 0, 0, 0, 0))
+      24 x fila (n=8; g=(6, 5, 6, 0, 0, 0, 0, 0))
+      20 x fila (n=8; g=(7, 5, 0, 0, 0, 0, 0, 0))
+      63 x fila (n=12; g=(6, 7, 8, 10, 12, 12, 12, 12))
+   AUTOR: filas=551  mias=551  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=551 t=252/419  coincide_valor=True coincide_filas=True
+RESUMEN 1 6 931 551 252/419 252/419 EXACTO
+grafos leidos=10120 seleccionados (grados en [2,8])=2759 D=3 ventanas a=-1..8 hilos=6
+  hechos 2000 / 2759  t=0.0 s
+FIN grafos=2759 filas_distintas=1155 t=0.1 s
+par (delta,s)=(2,6) D=3: grafos=2759 filas_distintas(clave a=-1..8)=1155 filas_distintas(a=0..8)=879 orden_max=16
+   LP flotante: t=0.606424664
+   t_inf=16405/27052 (0.606424664)  t_sup=16405/27052 (0.606424664)  EXACTO
+   mu: a=0:630/6763, a=1:4995/27052, a=2:17505/27052, a=3:90/6763, a=4:315/27052, a=5:70/6763, a=6:1077/27052
+   mezcla: orden=27052 tipos=6 totales por ventana a=0..8: [16405, 16405, 16405, 16405, 16405, 16405, 16405, 16405, 16405] max=16405 max/orden=16405/27052
+      290 x fila (n=9; g=(5, 5, 6, 7, 8, 0, 0, 0, 0))
+      316 x fila (n=9; g=(6, 5, 6, 7, 0, 0, 0, 0, 0))
+      41 x fila (n=9; g=(7, 5, 6, 0, 0, 0, 0, 0, 0))
+      536 x fila (n=9; g=(8, 8, 5, 0, 0, 0, 0, 0, 0))
+      199 x fila (n=10; g=(4, 6, 6, 8, 8, 10, 10, 10, 10))
+      961 x fila (n=15; g=(8, 8, 9, 11, 13, 15, 15, 15, 15))
+   AUTOR: filas=1155  mias=1155  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=1155 t=16405/27052  coincide_valor=True coincide_filas=True
+RESUMEN 2 6 2759 1155 16405/27052 16405/27052 EXACTO
+grafos leidos=10120 seleccionados (grados en [3,9])=7917 D=3 ventanas a=0..9 hilos=6
+  hechos 2000 / 7917  t=0.0 s
+  hechos 4000 / 7917  t=0.0 s
+  hechos 6000 / 7917  t=0.1 s
+FIN grafos=7917 filas_distintas=1936 t=0.2 s
+par (delta,s)=(3,6) D=3: grafos=7917 filas_distintas(clave a=0..9)=1936 filas_distintas(a=0..9)=1936 orden_max=18
+   LP flotante: t=0.614035088
+   t_inf=35/57 (0.614035088)  t_sup=35/57 (0.614035088)  EXACTO
+   mu: a=1:13/57, a=2:2/57, a=3:13/19, a=7:1/19
+   mezcla: orden=1824 tipos=4 totales por ventana a=0..9: [1120, 1120, 1120, 1120, 1034, 1052, 1120, 1120, 1120, 1120] max=1120 max/orden=35/57
+      26 x fila (n=9; g=(8, 8, 8, 5, 5, 0, 0, 0, 0, 0))
+      8 x fila (n=10; g=(5, 5, 6, 7, 8, 9, 0, 0, 0, 0))
+      39 x fila (n=10; g=(8, 8, 6, 6, 0, 0, 0, 0, 0, 0))
+      70 x fila (n=16; g=(8, 8, 9, 10, 12, 14, 16, 16, 16, 16))
+   AUTOR: filas=1936  mias=1936  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=1936 t=35/57  coincide_valor=True coincide_filas=True
+RESUMEN 3 6 7917 1936 35/57 35/57 EXACTO
+grafos leidos=10120 seleccionados (grados en [0,7])=932 D=3 ventanas a=-3..7 hilos=6
+FIN grafos=932 filas_distintas=757 t=0.0 s
+par (delta,s)=(0,7) D=3: grafos=932 filas_distintas(clave a=-3..7)=757 filas_distintas(a=0..7)=387 orden_max=14
+   LP flotante: t=0.601431981
+   t_inf=252/419 (0.601431981)  t_sup=252/419 (0.601431981)  EXACTO
+   mu: a=0:252/419, a=1:252/2095, a=2:42/419, a=3:36/419, a=4:63/838, a=6:71/4190
+   mezcla: orden=419 tipos=5 totales por ventana a=0..7: [252, 252, 252, 252, 252, 252, 252, 252] max=252 max/orden=252/419
+      42 x fila (n=1; g=(1, 0, 0, 0, 0, 0, 0, 0))
+      7 x fila (n=5; g=(4, 5, 0, 0, 0, 0, 0, 0))
+      8 x fila (n=6; g=(4, 5, 6, 0, 0, 0, 0, 0))
+      6 x fila (n=7; g=(4, 5, 6, 7, 0, 0, 0, 0))
+      21 x fila (n=12; g=(6, 7, 8, 10, 12, 12, 12, 12))
+   AUTOR: filas=757  mias=757  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=757 t=252/419  coincide_valor=True coincide_filas=True
+RESUMEN 0 7 932 757 252/419 252/419 EXACTO
+grafos leidos=10120 seleccionados (grados en [1,8])=3047 D=3 ventanas a=-2..8 hilos=6
+  hechos 2000 / 3047  t=0.0 s
+FIN grafos=3047 filas_distintas=1482 t=0.1 s
+par (delta,s)=(1,7) D=3: grafos=3047 filas_distintas(clave a=-2..8)=1482 filas_distintas(a=0..8)=958 orden_max=16
+   LP flotante: t=0.563629494
+   t_inf=8951/15881 (0.563629494)  t_sup=8951/15881 (0.563629494)  EXACTO
+   mu: a=0:6048/15881, a=1:6435/15881, a=2:1008/15881, a=3:864/15881, a=4:756/15881, a=5:770/15881
+   mezcla: orden=31762 tipos=6 totales por ventana a=0..8: [17902, 17902, 17902, 17902, 17902, 17902, 17902, 17902, 17902] max=17902 max/orden=8951/15881
+      397 x fila (n=9; g=(5, 5, 6, 7, 8, 0, 0, 0, 0))
+      153 x fila (n=9; g=(6, 5, 6, 7, 0, 0, 0, 0, 0))
+      621 x fila (n=9; g=(7, 5, 6, 0, 0, 0, 0, 0, 0))
+      369 x fila (n=9; g=(8, 5, 0, 0, 0, 0, 0, 0, 0))
+      1251 x fila (n=10; g=(4, 6, 6, 8, 8, 10, 10, 10, 10))
+      337 x fila (n=16; g=(8, 8, 10, 12, 14, 16, 16, 16, 16))
+   AUTOR: filas=1482  mias=1482  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=1482 t=8951/15881  coincide_valor=True coincide_filas=True
+RESUMEN 1 7 3047 1482 8951/15881 8951/15881 EXACTO
+grafos leidos=10120 seleccionados (grados en [2,9])=9309 D=3 ventanas a=-1..9 hilos=6
+  hechos 2000 / 9309  t=0.0 s
+  hechos 4000 / 9309  t=0.1 s
+  hechos 6000 / 9309  t=0.1 s
+  hechos 8000 / 9309  t=0.1 s
+FIN grafos=9309 filas_distintas=3032 t=0.2 s
+par (delta,s)=(2,7) D=3: grafos=9309 filas_distintas(clave a=-1..9)=3032 filas_distintas(a=0..9)=2239 orden_max=18
+   LP flotante: t=0.575151614
+   t_inf=3509/6101 (0.575151614)  t_sup=3509/6101 (0.575151614)  EXACTO
+   mu: a=0:1728/6101, a=2:17757/30505, a=3:1204/30505, a=4:216/6101, a=5:192/6101, a=6:864/30505
+   mezcla: orden=12202 tipos=6 totales por ventana a=0..9: [7018, 7010, 7018, 7018, 7018, 7018, 7018, 7018, 7018, 4878] max=7018 max/orden=3509/6101
+      216 x fila (n=9; g=(8, 8, 5, 0, 0, 0, 0, 0, 0, 0))
+      214 x fila (n=10; g=(4, 6, 6, 7, 8, 9, 10, 10, 10, 0))
+      84 x fila (n=10; g=(5, 5, 6, 7, 8, 9, 0, 0, 0, 0))
+      105 x fila (n=10; g=(6, 7, 6, 7, 8, 0, 0, 0, 0, 0))
+      135 x fila (n=10; g=(7, 5, 6, 7, 0, 0, 0, 0, 0, 0))
+      271 x fila (n=18; g=(9, 8, 10, 12, 14, 16, 18, 18, 18, 18))
+   AUTOR: filas=3032  mias=3032  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=3032 t=3509/6101  coincide_valor=True coincide_filas=True
+RESUMEN 2 7 9309 3032 3509/6101 3509/6101 EXACTO
+grafos leidos=10120 seleccionados (grados en [0,8])=3048 D=4 ventanas a=-4..8 hilos=6
+  hechos 2000 / 3048  t=0.0 s
+FIN grafos=3048 filas_distintas=2361 t=0.1 s
+par (delta,s)=(0,8) D=4: grafos=3048 filas_distintas(clave a=-4..8)=2361 filas_distintas(a=0..8)=849 orden_max=16
+   LP flotante: t=0.619640387
+   t_inf=448/723 (0.619640387)  t_sup=448/723 (0.619640387)  EXACTO
+   mu: a=0:448/723, a=1:224/2169, a=2:64/723, a=3:56/723, a=4:448/6507, a=5:275/6507
+   mezcla: orden=723 tipos=5 totales por ventana a=0..8: [448, 448, 448, 448, 448, 448, 448, 448, 448] max=448 max/orden=448/723
+      48 x fila (n=1; g=(1, 0, 0, 0, 0, 0, 0, 0, 0))
+      9 x fila (n=7; g=(5, 6, 7, 0, 0, 0, 0, 0, 0))
+      7 x fila (n=8; g=(5, 6, 7, 8, 0, 0, 0, 0, 0))
+      12 x fila (n=9; g=(8, 6, 0, 0, 0, 0, 0, 0, 0))
+      28 x fila (n=16; g=(8, 10, 12, 14, 16, 16, 16, 16, 16))
+   AUTOR: filas=2361  mias=2361  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=2361 t=448/723  coincide_valor=True coincide_filas=True
+RESUMEN 0 8 3048 2361 448/723 448/723 EXACTO
+grafos leidos=10120 seleccionados (grados en [1,9])=10119 D=4 ventanas a=-3..9 hilos=6
+  hechos 2000 / 10119  t=0.0 s
+  hechos 4000 / 10119  t=0.1 s
+  hechos 6000 / 10119  t=0.1 s
+  hechos 8000 / 10119  t=0.1 s
+  hechos 10000 / 10119  t=0.2 s
+FIN grafos=10119 filas_distintas=4567 t=0.3 s
+par (delta,s)=(1,8) D=4: grafos=10119 filas_distintas(clave a=-3..9)=4567 filas_distintas(a=0..9)=2121 orden_max=18
+   LP flotante: t=0.597358618
+   t_inf=1764/2953 (0.597358618)  t_sup=1764/2953 (0.597358618)  EXACTO
+   mu: a=0:1764/2953, a=1:294/2953, a=2:252/2953, a=3:441/5906, a=4:196/2953, a=5:843/11812, a=9:63/11812
+   mezcla: orden=11812 tipos=6 totales por ventana a=0..9: [7056, 7056, 7056, 7056, 7056, 7056, 7056, 7056, 7056, 7056] max=7056 max/orden=1764/2953
+      71 x fila (n=6; g=(5, 6, 0, 0, 0, 0, 0, 0, 0, 0))
+      112 x fila (n=10; g=(6, 6, 7, 8, 9, 0, 0, 0, 0, 0))
+      140 x fila (n=10; g=(7, 6, 7, 8, 0, 0, 0, 0, 0, 0))
+      108 x fila (n=10; g=(8, 6, 7, 0, 0, 0, 0, 0, 0, 0))
+      73 x fila (n=10; g=(9, 6, 0, 0, 0, 0, 0, 0, 0, 0))
+      504 x fila (n=14; g=(7, 8, 9, 10, 12, 14, 14, 14, 14, 14))
+   AUTOR: filas=4567  mias=4567  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=4567 t=1764/2953  coincide_valor=True coincide_filas=True
+RESUMEN 1 8 10119 4567 1764/2953 1764/2953 EXACTO
+grafos leidos=10120 seleccionados (grados en [0,9])=10120 D=4 ventanas a=-4..9 hilos=6
+  hechos 2000 / 10120  t=0.0 s
+  hechos 4000 / 10120  t=0.1 s
+  hechos 6000 / 10120  t=0.1 s
+  hechos 8000 / 10120  t=0.1 s
+  hechos 10000 / 10120  t=0.2 s
+FIN grafos=10120 filas_distintas=6685 t=0.3 s
+par (delta,s)=(0,9) D=4: grafos=10120 filas_distintas(clave a=-4..9)=6685 filas_distintas(a=0..9)=2122 orden_max=18
+   LP flotante: t=0.597358618
+   t_inf=1764/2953 (0.597358618)  t_sup=1764/2953 (0.597358618)  EXACTO
+   mu: a=0:1764/2953, a=1:294/2953, a=2:252/2953, a=3:441/5906, a=4:196/2953, a=5:882/14765, a=6:687/59060, a=9:63/11812
+   mezcla: orden=2953 tipos=6 totales por ventana a=0..9: [1764, 1764, 1764, 1764, 1764, 1764, 1764, 1764, 1764, 1764] max=1764 max/orden=1764/2953
+      252 x fila (n=1; g=(1, 0, 0, 0, 0, 0, 0, 0, 0, 0))
+      36 x fila (n=6; g=(5, 6, 0, 0, 0, 0, 0, 0, 0, 0))
+      27 x fila (n=7; g=(5, 6, 7, 0, 0, 0, 0, 0, 0, 0))
+      35 x fila (n=8; g=(5, 6, 7, 8, 0, 0, 0, 0, 0, 0))
+      28 x fila (n=9; g=(5, 6, 7, 8, 9, 0, 0, 0, 0, 0))
+      126 x fila (n=14; g=(7, 8, 9, 10, 12, 14, 14, 14, 14, 14))
+   AUTOR: filas=6685  mias=6685  iguales_como_conjunto=True  solo_autor=0 solo_mias=0
+   AUTOR log: filas=6685 t=1764/2953  coincide_valor=True coincide_filas=True
+RESUMEN 0 9 10120 6685 1764/2953 1764/2953 EXACTO
+G2_FIN

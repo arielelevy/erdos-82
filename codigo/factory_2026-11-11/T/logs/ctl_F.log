@@ -1,0 +1,48 @@
+INICIO pid=134186 hilos=8 clase=F pasos_por_arista=300.0 semillas=1:8 n=[10, 11] topes=[0] p=0.5 trabajos=16
+FPROG n=10 seed=1 p=0.5 pasos=7 F=6
+FPROG n=10 seed=5 p=0.5 pasos=3 F=5
+FPROG n=10 seed=8 p=0.5 pasos=8 F=6
+FPROG n=10 seed=3 p=0.5 pasos=8 F=6
+FPROG n=10 seed=2 p=0.5 pasos=19 F=5
+FPROG n=10 seed=6 p=0.5 pasos=4 F=5
+FPROG n=10 seed=7 p=0.5 pasos=2 F=6
+FPROG n=10 seed=4 p=0.5 pasos=457 F=4
+FPROG n=10 seed=1 p=0.5 pasos=22 F=5
+FPROG n=10 seed=3 p=0.5 pasos=14 F=5
+FPROG n=10 seed=8 p=0.5 pasos=47 F=5
+FPROG n=10 seed=7 p=0.5 pasos=21 F=5
+FPROG n=10 seed=6 p=0.5 pasos=60 F=4
+FPROG n=10 seed=1 p=0.5 pasos=147 F=4
+FPROG n=10 seed=8 p=0.5 pasos=203 F=4
+FPROG n=10 seed=7 p=0.5 pasos=264 F=4
+FPROG n=10 seed=2 p=0.5 pasos=401 F=4
+FPROG n=10 seed=3 p=0.5 pasos=405 F=4
+FPROG n=10 seed=5 p=0.5 pasos=926 F=4
+FONLY n=10 seed=7 p=0.5 pasos=13500 Fmin=4 h1=7 spread=2 grados=4:2/2/6 g=33a.1c5.2ea.1d5.229.315.8e.34e.2ab.1b5
+FONLY n=10 seed=2 p=0.5 pasos=13500 Fmin=4 h1=7 spread=2 grados=4:5/2/3 g=146.c5.11b.274.2ec.318.19b.152.2e5.138
+FONLY n=10 seed=6 p=0.5 pasos=13500 Fmin=4 h1=8 spread=2 grados=4:5/2/3 g=3a.b9.1e0.53.2ab.157.2ac.356.2a4.1d0
+FONLY n=10 seed=8 p=0.5 pasos=13500 Fmin=4 h1=8 spread=2 grados=2:4/2/4 g=1d0.304.a.204.261.190.11.21.223.11a
+FONLY n=10 seed=1 p=0.5 pasos=13500 Fmin=4 h1=7 spread=2 grados=3:6/0/4 g=38c.d0.139.85.2c6.c4.32.3b.205.111
+FONLY n=10 seed=5 p=0.5 pasos=13500 Fmin=4 h1=8 spread=2 grados=2:4/0/6 g=e2.119.208.116.ca.81.11.131.28a.104
+FONLY n=10 seed=3 p=0.5 pasos=13500 Fmin=4 h1=7 spread=2 grados=4:6/0/4 g=312.2e5.35a.264.3a5.5a.2e.312.95.9f
+FONLY n=10 seed=4 p=0.5 pasos=13500 Fmin=4 h1=7 spread=2 grados=3:6/0/4 g=a8.ec.1a.97.16c.313.212.b.230.160
+FPROG n=11 seed=1 p=0.5 pasos=1 F=6
+FPROG n=11 seed=2 p=0.5 pasos=4 F=6
+FPROG n=11 seed=7 p=0.5 pasos=1 F=6
+FPROG n=11 seed=3 p=0.5 pasos=57 F=5
+FPROG n=11 seed=8 p=0.5 pasos=40 F=5
+FPROG n=11 seed=4 p=0.5 pasos=59 F=5
+FPROG n=11 seed=7 p=0.5 pasos=41 F=5
+FPROG n=11 seed=2 p=0.5 pasos=67 F=5
+FPROG n=11 seed=1 p=0.5 pasos=76 F=5
+FPROG n=11 seed=6 p=0.5 pasos=103 F=5
+FPROG n=11 seed=5 p=0.5 pasos=143 F=5
+FONLY n=11 seed=2 p=0.5 pasos=16500 Fmin=5 h1=9 spread=2 grados=3:2/3/6 g=19c.634.d3.441.127.312.48c.645.431.a2.1ca
+FONLY n=11 seed=3 p=0.5 pasos=16500 Fmin=5 h1=9 spread=2 grados=3:2/5/4 g=292.65.5c2.270.449.58a.21e.25.224.549.234
+FONLY n=11 seed=6 p=0.5 pasos=16500 Fmin=5 h1=8 spread=2 grados=4:5/2/4 g=29e.271.489.75.70b.44a.72a.505.4d0.53.1f4
+FONLY n=11 seed=5 p=0.5 pasos=16500 Fmin=5 h1=9 spread=2 grados=4:4/4/3 g=618.2bc.192.263.187.5ca.6a8.76.234.54b.261
+FONLY n=11 seed=1 p=0.5 pasos=16500 Fmin=5 h1=10 spread=2 grados=4:8/2/1 g=3a2.125.24a.4c4.6a0.4d3.12c.39.443.415.338
+FONLY n=11 seed=4 p=0.5 pasos=16500 Fmin=5 h1=9 spread=2 grados=4:5/2/4 g=536.5d1.381.710.4b.541.3b2.646.6f.cc.ab
+FONLY n=11 seed=8 p=0.5 pasos=16500 Fmin=5 h1=10 spread=2 grados=4:2/2/7 g=5b8.754.44a.245.3a3.3d1.ae.371.4b3.4ba.307
+FONLY n=11 seed=7 p=0.5 pasos=16500 Fmin=5 h1=8 spread=2 grados=5:4/3/4 g=748.3ec.da.1b7.5cc.3ca.4b7.7e.63b.523.351
+TERMINADO pid=134186

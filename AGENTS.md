@@ -1,5 +1,18 @@
 # AGENTS.md — Erdős #82 (operativo)
 
+> **FACTORY 11/11 — PAUSADA por Ariel el 12/11.** Leer primero
+> `documentos/factory_2026-11-11/CIERRE.md` (qué queda en pie, retractaciones, próxima ronda).
+> `P_L` de pareja fija equivale a #82 en todas sus formas (autor + gate de un agente; sin gate
+> multiagente). Vivo: pareja variable/descenso con control de spread + Q; caso mínimo TC-2.
+> ⛔ Enterrados: EST sin spread, COLAPSO A1, cota 3/5 en cografos, «toda obstrucción es sustitución».
+> **Cómputo: PROHIBIDO en la PC local** (orden de Ariel); va a la VM `erdos3`
+> (F80als_v7, `ERDOS_WUS2`/westus2, IP <IP-RETIRADA>, `azureuser`, `secretos/erdos_key.pem`,
+> suscripción Visual Studio Enterprise del tenant innerBI; `az login --tenant e4644ccc-…` si no
+> se ve). `erdos`/`erdos2` ya no existen: la sección de infraestructura de abajo es histórica en
+> eso. Python local con ortools: `pythoncore-3.14-64\python.exe` (la ruta 3.13 ya no existe).
+> «Factory» = objetivos y olas de Lienzo (objetivo `ab6c5cbfba82a725448b33f3`).
+> Próxima ronda pedida por Ariel: todo el esfuerzo sobre #82, blanco TC-2/endgame.
+
 > **CIERRE 08/10, pedido de Ariel:** ronda cerrada; sin frentes de esta ronda trabajando.
 > Balance y próximos pendientes: `documentos/equipo_2026-10-08/CIERRE.md`.
 > Resultado 7/12 en Q4[R_r[G]] con revisión independiente de Sol; #82 y endgame abiertos.

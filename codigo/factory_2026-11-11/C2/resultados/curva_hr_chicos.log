@@ -1,0 +1,121 @@
+== (n,r)=(1,1)  |H|=4  grafos=1 modo=todos  hilos=4
+pares (G,D): 1
+violaciones spr(H)=2N-n+s_G: 0
+violaciones UB: 0   violaciones UBnu: 0
+pares con h_D == UB: 1   [control] pares con h_D > UB-1: 1
+G vacio: formula EX exacta en 1/1 valores de D;  s=1  A(H)=-Inf en D=0
+   h_D, D=0..s-1: [2]
+G completo: formula EX exacta en 1/1 valores de D;  s=1  A(H)=-Inf en D=0
+   h_D, D=0..s-1: [2]
+G regulares: 1, con EX exacta en todo D: 1.   [control] G no regulares: 0, EX falla en 0
+A(H) sobre G: min=-Inf max=-Inf
+[control objeto] G=code 0 variante c4: spread=0, violaciones de UB = 0
+[control objeto] G=code 0 variante sinBC: spread=0, violaciones de UB = 0
+== (n,r)=(1,2)  |H|=8  grafos=1 modo=todos  hilos=4
+pares (G,D): 3
+violaciones spr(H)=2N-n+s_G: 0
+violaciones UB: 0   violaciones UBnu: 0
+pares con h_D == UB: 3   [control] pares con h_D > UB-1: 3
+G vacio: formula EX exacta en 3/3 valores de D;  s=3  A(H)=0.3691 en D=1
+   h_D, D=0..s-1: [4, 4, 6]
+G completo: formula EX exacta en 3/3 valores de D;  s=3  A(H)=0.3691 en D=1
+   h_D, D=0..s-1: [4, 4, 6]
+G regulares: 1, con EX exacta en todo D: 1.   [control] G no regulares: 0, EX falla en 0
+A(H) sobre G: min=0.3691 max=0.3691
+[control objeto] G=code 0 variante c4: spread=1, violaciones de UB = 1
+[control objeto] G=code 0 variante sinBC: spread=1, violaciones de UB = 1
+== (n,r)=(1,3)  |H|=12  grafos=1 modo=todos  hilos=4
+pares (G,D): 5
+violaciones spr(H)=2N-n+s_G: 0
+violaciones UB: 0   violaciones UBnu: 0
+pares con h_D == UB: 5   [control] pares con h_D > UB-1: 5
+G vacio: formula EX exacta en 5/5 valores de D;  s=5  A(H)=0.5693 en D=1
+   h_D, D=0..s-1: [6, 6, 6, 8, 10]
+G completo: formula EX exacta en 5/5 valores de D;  s=5  A(H)=0.5693 en D=1
+   h_D, D=0..s-1: [6, 6, 6, 8, 10]
+G regulares: 1, con EX exacta en todo D: 1.   [control] G no regulares: 0, EX falla en 0
+A(H) sobre G: min=0.5693 max=0.5693
+[control objeto] G=code 0 variante c4: spread=2, violaciones de UB = 2
+[control objeto] G=code 0 variante sinBC: spread=2, violaciones de UB = 2
+== (n,r)=(1,4)  |H|=16  grafos=1 modo=todos  hilos=4
+pares (G,D): 7
+violaciones spr(H)=2N-n+s_G: 0
+violaciones UB: 0   violaciones UBnu: 0
+pares con h_D == UB: 7   [control] pares con h_D > UB-1: 7
+G vacio: formula EX exacta en 7/7 valores de D;  s=7  A(H)=0.6438 en D=1
+   h_D, D=0..s-1: [8, 8, 8, 8, 10, 12, 14]
+G completo: formula EX exacta en 7/7 valores de D;  s=7  A(H)=0.6438 en D=1
+   h_D, D=0..s-1: [8, 8, 8, 8, 10, 12, 14]
+G regulares: 1, con EX exacta en todo D: 1.   [control] G no regulares: 0, EX falla en 0
+A(H) sobre G: min=0.6438 max=0.6438
+[control objeto] G=code 0 variante c4: spread=3, violaciones de UB = 3
+[control objeto] G=code 0 variante sinBC: spread=3, violaciones de UB = 3
+== (n,r)=(1,5)  |H|=20  grafos=1 modo=todos  hilos=4
+pares (G,D): 9
+violaciones spr(H)=2N-n+s_G: 0
+violaciones UB: 0   violaciones UBnu: 0
+pares con h_D == UB: 9   [control] pares con h_D > UB-1: 9
+G vacio: formula EX exacta en 9/9 valores de D;  s=9  A(H)=0.6845 en D=1
+   h_D, D=0..s-1: [10, 10, 10, 10, 10, 12, 14, 16, 18]
+G completo: formula EX exacta en 9/9 valores de D;  s=9  A(H)=0.6845 en D=1
+   h_D, D=0..s-1: [10, 10, 10, 10, 10, 12, 14, 16, 18]
+G regulares: 1, con EX exacta en todo D: 1.   [control] G no regulares: 0, EX falla en 0
+A(H) sobre G: min=0.6845 max=0.6845
+[control objeto] G=code 0 variante c4: spread=4, violaciones de UB = 4
+[control objeto] G=code 0 variante sinBC: spread=4, violaciones de UB = 4
+== (n,r)=(2,1)  |H|=8  grafos=2 modo=todos  hilos=4
+pares (G,D): 4
+violaciones spr(H)=2N-n+s_G: 0
+violaciones UB: 0   violaciones UBnu: 0
+pares con h_D == UB: 4   [control] pares con h_D > UB-1: 4
+G vacio: formula EX exacta en 2/2 valores de D;  s=2  A(H)=0.585 en D=1
+   h_D, D=0..s-1: [4, 6]
+G completo: formula EX exacta en 2/2 valores de D;  s=2  A(H)=0.585 en D=1
+   h_D, D=0..s-1: [4, 6]
+G regulares: 2, con EX exacta en todo D: 2.   [control] G no regulares: 0, EX falla en 0
+A(H) sobre G: min=0.585 max=0.585
+[control objeto] G=code 0 variante c4: spread=0, violaciones de UB = 0
+[control objeto] G=code 0 variante sinBC: spread=0, violaciones de UB = 0
+== (n,r)=(2,2)  |H|=16  grafos=2 modo=todos  hilos=4
+pares (G,D): 12
+violaciones spr(H)=2N-n+s_G: 0
+violaciones UB: 0   violaciones UBnu: 0
+pares con h_D == UB: 12   [control] pares con h_D > UB-1: 12
+G vacio: formula EX exacta en 6/6 valores de D;  s=6  A(H)=0.6131 en D=1
+   h_D, D=0..s-1: [8, 8, 8, 10, 12, 14]
+G completo: formula EX exacta en 6/6 valores de D;  s=6  A(H)=0.6131 en D=1
+   h_D, D=0..s-1: [8, 8, 8, 10, 12, 14]
+G regulares: 2, con EX exacta en todo D: 2.   [control] G no regulares: 0, EX falla en 0
+A(H) sobre G: min=0.6131 max=0.6131
+[control objeto] G=code 0 variante c4: spread=2, violaciones de UB = 2
+[control objeto] G=code 0 variante sinBC: spread=2, violaciones de UB = 2
+== (n,r)=(3,1)  |H|=12  grafos=8 modo=todos  hilos=4
+pares (G,D): 30
+violaciones spr(H)=2N-n+s_G: 0
+violaciones UB: 0   violaciones UBnu: 0
+pares con h_D == UB: 18   [control] pares con h_D > UB-1: 18
+G vacio: formula EX exacta en 3/3 valores de D;  s=3  A(H)=0.6309 en D=1
+   h_D, D=0..s-1: [6, 8, 10]
+G completo: formula EX exacta en 3/3 valores de D;  s=3  A(H)=0.6309 en D=1
+   h_D, D=0..s-1: [6, 8, 10]
+G regulares: 2, con EX exacta en todo D: 2.   [control] G no regulares: 6, EX falla en 6
+A(H) sobre G: min=0.6309 max=0.737
+[control objeto] G=code 0 variante c4: spread=0, violaciones de UB = 0
+[control objeto] G=code 0 variante sinBC: spread=0, violaciones de UB = 0
+[control objeto] G=code 3 variante c4: spread=1, violaciones de UB = 1
+[control objeto] G=code 3 variante sinBC: spread=1, violaciones de UB = 1
+== (n,r)=(4,1)  |H|=16  grafos=64 modo=todos  hilos=4
+pares (G,D): 344
+violaciones spr(H)=2N-n+s_G: 0
+violaciones UB: 0   violaciones UBnu: 0
+pares con h_D == UB: 116   [control] pares con h_D > UB-1: 116
+G vacio: formula EX exacta en 4/4 valores de D;  s=4  A(H)=0.661 en D=1
+   h_D, D=0..s-1: [8, 10, 12, 14]
+G completo: formula EX exacta en 4/4 valores de D;  s=4  A(H)=0.661 en D=1
+   h_D, D=0..s-1: [8, 10, 12, 14]
+G regulares: 8, con EX exacta en todo D: 2.   [control] G no regulares: 56, EX falla en 56
+A(H) sobre G: min=0.5693 max=0.8074
+[control objeto] G=code 0 variante c4: spread=0, violaciones de UB = 0
+[control objeto] G=code 0 variante sinBC: spread=0, violaciones de UB = 0
+[control objeto] G=code 31 variante c4: spread=1, violaciones de UB = 1
+[control objeto] G=code 31 variante sinBC: spread=1, violaciones de UB = 1

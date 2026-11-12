@@ -1,0 +1,19 @@
+hilos=4
+etiquetados n=1 r=1 |H|=4 grafos=1 pares(G,D)=1 viol=Dict("lowA" => 0, "UBnu" => 0, "exacta" => 0, "UB" => 0, "lowB" => 0, "spr" => 0, "full" => 0, "F" => 0) ajustada_en=1 exacta_pares=1 ctl_(2)_en_no_regular: falla 0/0
+etiquetados n=1 r=2 |H|=8 grafos=1 pares(G,D)=3 viol=Dict("lowA" => 0, "UBnu" => 0, "exacta" => 0, "UB" => 0, "lowB" => 0, "spr" => 0, "full" => 0, "F" => 0) ajustada_en=3 exacta_pares=3 ctl_(2)_en_no_regular: falla 0/0
+etiquetados n=1 r=3 |H|=12 grafos=1 pares(G,D)=5 viol=Dict("lowA" => 0, "UBnu" => 0, "exacta" => 0, "UB" => 0, "lowB" => 0, "spr" => 0, "full" => 0, "F" => 0) ajustada_en=5 exacta_pares=5 ctl_(2)_en_no_regular: falla 0/0
+etiquetados n=1 r=4 |H|=16 grafos=1 pares(G,D)=7 viol=Dict("lowA" => 0, "UBnu" => 0, "exacta" => 0, "UB" => 0, "lowB" => 0, "spr" => 0, "full" => 0, "F" => 0) ajustada_en=7 exacta_pares=7 ctl_(2)_en_no_regular: falla 0/0
+etiquetados n=1 r=5 |H|=20 grafos=1 pares(G,D)=9 viol=Dict("lowA" => 0, "UBnu" => 0, "exacta" => 0, "UB" => 0, "lowB" => 0, "spr" => 0, "full" => 0, "F" => 0) ajustada_en=9 exacta_pares=9 ctl_(2)_en_no_regular: falla 0/0
+etiquetados n=2 r=1 |H|=8 grafos=2 pares(G,D)=4 viol=Dict("lowA" => 0, "UBnu" => 0, "exacta" => 0, "UB" => 0, "lowB" => 0, "spr" => 0, "full" => 0, "F" => 0) ajustada_en=4 exacta_pares=4 ctl_(2)_en_no_regular: falla 0/0
+etiquetados n=2 r=2 |H|=16 grafos=2 pares(G,D)=12 viol=Dict("lowA" => 0, "UBnu" => 0, "exacta" => 0, "UB" => 0, "lowB" => 0, "spr" => 0, "full" => 0, "F" => 0) ajustada_en=12 exacta_pares=12 ctl_(2)_en_no_regular: falla 0/0
+etiquetados n=3 r=1 |H|=12 grafos=8 pares(G,D)=30 viol=Dict("lowA" => 0, "UBnu" => 0, "exacta" => 0, "UB" => 0, "lowB" => 0, "spr" => 0, "full" => 0, "F" => 0) ajustada_en=18 exacta_pares=6 ctl_(2)_en_no_regular: falla 12/24
+etiquetados n=4 r=1 |H|=16 grafos=64 pares(G,D)=344 viol=Dict("lowA" => 0, "UBnu" => 0, "exacta" => 0, "UB" => 0, "lowB" => 0, "spr" => 0, "full" => 0, "F" => 0) ajustada_en=116 exacta_pares=8 ctl_(2)_en_no_regular: falla 216/312
+etiquetados n=1 r=6 |H|=24 grafos=1 pares(G,D)=11 viol=Dict("lowA" => 0, "UBnu" => 0, "exacta" => 0, "UB" => 0, "lowB" => 0, "spr" => 0, "full" => 0, "F" => 0) ajustada_en=11 exacta_pares=11 ctl_(2)_en_no_regular: falla 0/0
+etiquetados n=2 r=3 |H|=24 grafos=2 pares(G,D)=20 viol=Dict("lowA" => 0, "UBnu" => 0, "exacta" => 0, "UB" => 0, "lowB" => 0, "spr" => 0, "full" => 0, "F" => 0) ajustada_en=20 exacta_pares=20 ctl_(2)_en_no_regular: falla 0/0
+etiquetados n=3 r=2 |H|=24 grafos=8 pares(G,D)=78 viol=Dict("lowA" => 0, "UBnu" => 0, "exacta" => 0, "UB" => 0, "lowB" => 0, "spr" => 0, "full" => 0, "F" => 0) ajustada_en=60 exacta_pares=18 ctl_(2)_en_no_regular: falla 18/60
+etiquetados n=5 r=1 |H|=20 grafos=1024 pares(G,D)=7120 viol=Dict("lowA" => 0, "UBnu" => 0, "exacta" => 0, "UB" => 0, "lowB" => 0, "spr" => 0, "full" => 0, "F" => 0) ajustada_en=1102 exacta_pares=10 ctl_(2)_en_no_regular: falla 5970/7050
+palanca (3,2) K2+K1: spr(H)=10 h_7=20 a=0.48882992794337476  log2(5/4)=0.32192809488736235
+  curva completa h_D, D=0..10: [8, 12, 12, 12, 14, 16, 18, 20, 20, 22, 24]
+clases n=6: 156
+clases n=6 r=1 |H|=24 grafos=156 pares(G,D)=1300 viol=Dict("lowA" => 0, "UBnu" => 0, "exacta" => 0, "UB" => 0, "lowB" => 0, "spr" => 0, "full" => 0, "F" => 0) ajustada_en=166 exacta_pares=12 ctl_(2)_en_no_regular: falla 1110/1252
+TOTAL instancias(G,r)=1272 pares(G,D)=8944 violaciones=0

@@ -1,0 +1,18 @@
+(1) Q_4 ciclo -> graph6 canonico G?L\][
+(1) Q_4 bloques -> graph6 canonico G?K}][
+(2) Q_4 ciclo orden=8 spread=3 h=4 ret=0.5 F=4 primo=true mindist=2 dhalf=2 dquart=2 #S_opt=30
+(2) Q_4 bloques orden=8 spread=3 h=4 ret=0.5 F=4 primo=false mindist=0 dhalf=2 dquart=2 #S_opt=38
+(2) Q_6 ciclo orden=12 spread=5 h=6 ret=0.5 F=6 primo=true mindist=2 dhalf=3 dquart=2 #S_opt=120
+(2) Q_6 bloques orden=12 spread=5 h=6 ret=0.5 F=6 primo=false mindist=0 dhalf=3 dquart=2 #S_opt=240
+(2) Q_8 ciclo orden=16 spread=7 h=8 ret=0.5 F=8 primo=true mindist=2 dhalf=4 dquart=2 #S_opt=518
+(2) Q_8 bloques orden=16 spread=7 h=8 ret=0.5 F=8 primo=false mindist=0 dhalf=4 dquart=2 #S_opt=2086
+(2) Q_10 ciclo orden=20 spread=9 h=10 ret=0.5 F=10 primo=true mindist=2
+(2) Q_10 bloques orden=20 spread=9 h=10 ret=0.5 F=10 primo=false mindist=0
+(2) Q_12 ciclo orden=24 spread=11 h=12 ret=0.5 F=12 primo=true mindist=2
+(2) Q_12 bloques orden=24 spread=11 h=12 ret=0.5 F=12 primo=false mindist=0
+(3) Q_8 ciclo +1 toggle: spread=7 D=3 h=9 : 48 perturbaciones
+(3) Q_8 ciclo +1 toggle: spread=7 D=3 h=10 : 8 perturbaciones
+(3) Q_8 ciclo +1 toggle: spread=8 D=4 h=10 : 64 perturbaciones
+(3) Q_8 bloques +1 toggle: spread=7 D=3 h=9 : 24 perturbaciones
+(3) Q_8 bloques +1 toggle: spread=7 D=3 h=10 : 32 perturbaciones
+(3) Q_8 bloques +1 toggle: spread=8 D=4 h=10 : 64 perturbaciones

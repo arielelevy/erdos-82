@@ -13,6 +13,14 @@
 > **No medir más `F`/`h₁` a `m ≤ 64`.** Gates del 13/11: de un agente, subagentes nuevos.
 > VM: SSH sólo desde las IPs de la regla `ssh-coordinadora`; sin SSH, `az vm run-command`.
 >
+> **OBJETIVO 13/11, ola 1 (Camino A) — entregada, SIN GATE.** `documentos/objetivo_2026-11-13/A/INFORME.md`:
+> el uniforme con grados de spread ≤ 2, no constante y densidad constante tiene `F < m^{2/3+δ}` w.h.p.
+> (**prueba candidata sin gate**; cubre todo `k ∈ [m^{2/3+δ}, m]`). La ruta de tres factores tenía un hueco
+> de literatura (factor bipartito denso y desbalanceado: ninguna enumeración lo cubre); se reemplazó por dos
+> lemas elementales a precisión `e^{O(k)}`. No cubre: `rm1` tal como se generó, `q → 0`, `k < m^{2/3}`,
+> primalidad. Es techo de Q, no acerca la cota inferior de #82. Las correcciones de P9/P10/G1/OBJETIVO §2
+> (INFORME A §5.1, 5.2, 5.4, 5.6) esperan el gate; 5.3, 5.5 y 5.7 ya están aplicadas.
+>
 > **FACTORY 11/11 — PAUSADA por Ariel el 12/11.** Leer después
 > `documentos/factory_2026-11-11/CIERRE.md` (qué queda en pie, retractaciones, próxima ronda).
 > `P_L` de pareja fija equivale a #82 en todas sus formas (autor + gate de un agente; sin gate

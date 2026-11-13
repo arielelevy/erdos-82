@@ -296,7 +296,9 @@ sólo si de terminales F-chicos se puede construir un host F-chico Ψ-minimal.
 que todo host grande con `F ≤ L ln m` y **spread exactamente 2** tiene un inducido de spread ≤ 1 con
 `≥ (1+ε_L)m/2` vértices.* Es el caso `s = 2` de `P^var` (y de toda forma `P⁺`). Una refutación sería
 un «gadget de spread 2»: de `T` con `spr ≤ 1` construir `H` con `spr = 2`, `F(H) ≤ c_F·F(T)` y
-`h₁(H) ≤ (½ + c/c_F)|H|`. Por N1 no puede ser una sustitución.
+`h₁(H) ≤ (½ + c/c_F)|H|`. Por N1 no puede ser una sustitución con cociente `Q` regular. Con `Q` irregular N1 no dice nada:
+los blow-ups por gemelos `T[K₂]`, `T[2K₁]` de un terminal de spread 1 siguen siendo candidatos a
+gadget (corregido el 13/11 por el gate GB, G-N1b).
 
 **6.3 Teorema de curva para pareja fija (TC-Q).** Para un grafo `Q` de `q` vértices sea
 `φ(Q) := sup_G F(Q[G])/F(G) ≤ q` y `ρ*_Q(θ)` la curva fraccional con soporte (E §1) normalizada.

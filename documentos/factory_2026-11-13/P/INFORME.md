@@ -309,7 +309,7 @@ La ficha dice: «bajo Q, la clase de hipótesis de TC-2 es vacía para `m` grand
 Lo que la cuenta necesita en realidad es menos:
 
 **Enunciado (Probado).** Si vale Q con exponente `γ`, entonces todo host `H` de spread 2 cumple
-`F(H) ≥ h₁(H)^γ`. Luego la clase de TC-2 (`F ≤ L ln m`) es vacía en el orden `m` en cuanto
+`F(H) ≥ c·h₁(H)^γ` (constante `c > 0` de Q; corregido el 13/11 por el gate GA, M3). Luego la clase de TC-2 (`F ≤ L ln m`) es vacía en el orden `m` en cuanto
 `h₁ > (L ln m)^{1/γ}` para todos los hosts de spread 2 de ese orden.
 *Prueba.* El `S` óptimo de `h₁` induce un host de spread ≤ 1 de orden `h₁`, y `F(H) ≥ F(H[S]) ≥ h₁^γ`. ∎
 

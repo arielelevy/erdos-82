@@ -210,6 +210,11 @@ entierro con certificado, apuntando a `TD_cierre` §4, y no se reabre.
 ## 4. Lo que este objetivo no hace
 
 - No mide `F`, `h₁` ni retenciones en hosts de spread chico a `m ≤ 64`.
+  **Excepción expresa (aclarada el 13/11 por la coordinadora):** el censo exacto de §3.2, tarea 3
+  (`min_v F(R−v)` en regulares de orden `≤ 14` y circulantes de orden primo `≤ 31`) y el de §3.3
+  sí se hacen: son exhaustivos, con pregunta fijada antes de medir, y M2 los exige. Lo prohibido
+  es el muestreo de `F`/`h₁` en familias aleatorias o recocidas de spread chico, que ya se midió
+  y no decide nada (§2).
 - No reabre `P_L` de pareja fija, EST sin spread, COLAPSO A1, la cota 3/5 en cografos ni la
   torre 2-ádica (salvo que un camino traiga una hipótesis nueva; `MAPA.md`, «Reabrir una ruta
   exige identificar qué hipótesis o cantidad cambia»).

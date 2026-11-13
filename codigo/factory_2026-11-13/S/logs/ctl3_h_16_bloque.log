@@ -1,0 +1,10 @@
+INICIO bloque=0.05 pid=12349 hilos=8 modo=h n=16 pasos_por_arista=2000 semillas=8 familias=gnp,sbm,circ,rc base=1000
+FIN modo=h n=16 fam=gnp seed=40611 val=9 nopt=67 val0=13 spread=5 grados=6..11 F=6 F1=8 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=112589 acept=47522 seg=5.7 g=ded6.7bf1.e91.8ad0.1def.f4d2.abbb.9c7f.5252.194f.10b5.72df.6fb3.9862.1923.20e9
+FIN modo=h n=16 fam=rc seed=32692 val=9 nopt=47 val0=14 spread=7 grados=4..11 F=7 F1=8 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=156400 acept=48979 seg=5.7 g=addc.5dfc.9ef3.c03.eec7.446.acb7.7d57.4083.c14.4aff.56df.886.d1.d92.55
+FIN modo=h n=16 fam=sbm seed=16854 val=10 nopt=2 val0=11 spread=9 grados=3..12 F=8 F1=10 primo=false mindist=0 pasos=240000 primer_paso_del_mejor=16339 acept=47658 seg=5.9 g=a090.81d8.2048.b7d6.fdcb.a040.e7be.fd5b.a0da.8048.b0d8.2090.a498.9dfd.d0.37fb
+FIN modo=h n=16 fam=sbm seed=48530 val=10 nopt=1 val0=13 spread=9 grados=3..12 F=8 F1=8 primo=true mindist=1 pasos=240000 primer_paso_del_mejor=9965 acept=47540 seg=6.0 g=7bb6.4211.ea31.4a20.6ee7.6fdd.4230.ca31.4021.78ff.830.76bd.2a01.da35.2bff.2084
+FIN modo=h n=16 fam=gnp seed=8935 val=9 nopt=52 val0=14 spread=7 grados=5..12 F=8 F1=8 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=208251 acept=46859 seg=7.0 g=520c.ffc4.deeb.4c05.4e80.1a84.e06.ff36.d882.7cf7.5ade.57fe.efa7.5282.3f9f.1186
+FIN modo=h n=16 fam=rc seed=64368 val=9 nopt=58 val0=12 spread=7 grados=5..12 F=8 F1=9 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=192560 acept=45998 seg=7.1 g=89c.fbbc.9b.ebd7.cfaf.4312.c908.7f1f.fcfa.40ba.4990.f5db.2982.598a.affa.495a
+FIN modo=h n=16 fam=circ seed=56449 val=9 nopt=49 val0=15 spread=7 grados=4..11 F=7 F1=8 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=149364 acept=48628 seg=7.2 g=e3be.f3f1.90b1.2a1.e5e7.ba9f.8212.ae3f.2013.a0eb.2890.a4a0.2026.9fb3.8013.6af7
+FIN modo=h n=16 fam=circ seed=24773 val=9 nopt=17 val0=14 spread=5 grados=7..12 F=7 F1=9 primo=false mindist=0 pasos=240000 primer_paso_del_mejor=171321 acept=40799 seg=8.8 g=7bee.3331.15a9.bdf5.f80a.7bcf.46a9.fe6d.282f.38e3.a8cc.f7b9.eabf.9fbb.18f1.3c98
+TERMINADO

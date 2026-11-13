@@ -1,0 +1,1 @@
+INICIO pid=26205 hilos=8 modo=h1s2 n=32 pasos_por_arista=2000 semillas=8 familias=gnp,sbm,circ,rc base=1000

@@ -1,0 +1,2 @@
+PID 11441 Fri Nov 13 16:04:12 UTC 2026
+TANDA1 DETENIDA Fri Nov 13 16:30:07 UTC 2026 (m>=48 no termina por B&B)

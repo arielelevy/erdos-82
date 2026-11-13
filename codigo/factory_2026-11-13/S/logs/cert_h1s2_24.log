@@ -1,0 +1,2 @@
+med_h1s2_24_seed40619_gnp 24 2 15 SAT 15 + UNSAT 16 12 SAT 12 + UNSAT 13 None no pedido (True, True) 0.7s
+CERT h1s2_24 TERMINADA Fri Nov 13 16:25:37 UTC 2026

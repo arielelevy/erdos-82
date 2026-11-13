@@ -1,0 +1,2 @@
+id,n,spread,D,h_julia,F_julia,h_cert,h_estado,F_cert,F_estado,F1_cert,F1_estado,coincide,seg
+gnp_m48_s1,48,12,6,-1,-1,None,no pedido,18,SAT 18 + UNSAT 19,None,no pedido,NA/NA,3960.9

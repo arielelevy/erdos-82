@@ -1,0 +1,2 @@
+med_h1s2_28_seed40623_gnp 28 2 17 SAT 17 + UNSAT 18 13 SAT 13 + UNSAT 14 None no pedido (True, True) 3.2s
+CERT h1s2_28 TERMINADA Fri Nov 13 18:32:29 UTC 2026

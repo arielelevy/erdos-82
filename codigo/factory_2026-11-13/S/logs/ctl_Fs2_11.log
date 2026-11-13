@@ -1,0 +1,10 @@
+INICIO pid=10574 hilos=8 modo=Fs2 n=11 pasos_por_arista=2000 semillas=8 familias=gnp,sbm,circ,rc base=1000
+FIN modo=Fs2 n=11 fam=circ seed=24768 val=5 nopt=4 val0=10 spread=2 grados=3..5 F=5 F1=9 primo=true mindist=1 pasos=110000 primer_paso_del_mejor=562 acept=11861 seg=0.4 g=230.2c4.482.430.109.1c9.722.626.70.4c3.2cc
+FIN modo=Fs2 n=11 fam=sbm seed=16849 val=5 nopt=3 val0=8 spread=2 grados=4..6 F=5 F1=8 primo=true mindist=2 pasos=110000 primer_paso_del_mejor=921 acept=11746 seg=0.4 g=13e.231.6d1.131.28f.20b.704.514.6c9.176.1c4
+FIN modo=Fs2 n=11 fam=sbm seed=48525 val=5 nopt=3 val0=6 spread=2 grados=3..5 F=5 F1=9 primo=true mindist=1 pasos=110000 primer_paso_del_mejor=428 acept=11696 seg=0.4 g=386.265.413.2a0.504.4ca.a2.269.411.48b.334
+FIN modo=Fs2 n=11 fam=gnp seed=8930 val=5 nopt=4 val0=6 spread=2 grados=4..6 F=5 F1=9 primo=true mindist=1 pasos=110000 primer_paso_del_mejor=154 acept=11199 seg=0.4 g=58e.8d.2b3.223.744.3cc.530.27.271.53c.251
+FIN modo=Fs2 n=11 fam=rc seed=32687 val=5 nopt=2 val0=8 spread=2 grados=3..5 F=5 F1=8 primo=false mindist=0 pasos=110000 primer_paso_del_mejor=340 acept=11485 seg=0.4 g=168.634.51a.2c5.206.103.89.148.2a5.51a.206
+FIN modo=Fs2 n=11 fam=rc seed=64363 val=5 nopt=4 val0=7 spread=2 grados=5..7 F=5 F1=8 primo=true mindist=1 pasos=110000 primer_paso_del_mejor=176 acept=11917 seg=0.4 g=696.7e1.331.5e0.705.ce.3aa.36b.4de.4d7.31b
+FIN modo=Fs2 n=11 fam=circ seed=56444 val=5 nopt=2 val0=6 spread=2 grados=3..5 F=5 F1=8 primo=true mindist=1 pasos=110000 primer_paso_del_mejor=870 acept=11080 seg=0.4 g=2c.38.391.293.e.83.680.16c.684.54c.340
+FIN modo=Fs2 n=11 fam=gnp seed=40606 val=5 nopt=2 val0=6 spread=2 grados=3..5 F=5 F1=8 primo=true mindist=1 pasos=110000 primer_paso_del_mejor=270 acept=11798 seg=0.4 g=338.228.540.163.1c1.b.61c.610.21d.1c3.c4
+TERMINADO

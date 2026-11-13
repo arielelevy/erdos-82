@@ -1,0 +1,6 @@
+  decision n=48 D=0 k=16: SAT (33s)
+  decision n=48 D=0 k=17: SAT (1933s)
+  decision n=48 D=0 k=18: SAT (940s)
+  decision n=48 D=0 k=19: SAT (140s)
+  decision n=48 D=0 k=20: SAT (1283s)
+  decision n=48 D=0 k=21: SAT (2175s)

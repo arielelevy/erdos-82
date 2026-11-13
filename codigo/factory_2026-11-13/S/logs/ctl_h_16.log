@@ -1,0 +1,10 @@
+INICIO pid=10283 hilos=8 modo=h n=16 pasos_por_arista=2000 semillas=8 familias=gnp,sbm,circ,rc base=1000
+FIN modo=h n=16 fam=gnp seed=8935 val=9 nopt=39 val0=14 spread=7 grados=3..10 F=8 F1=8 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=172759 acept=42515 seg=8.1 g=35ee.69ed.8fcb.4be7.1a0.8bdb.82f.993f.38bf.2c.805.65ee.181.903.80a.a4
+FIN modo=h n=16 fam=rc seed=32692 val=9 nopt=37 val0=14 spread=5 grados=5..10 F=7 F1=8 primo=true mindist=3 pasos=240000 primer_paso_del_mejor=213802 acept=42705 seg=8.8 g=c064.e9ac.b87b.e276.882c.699f.7d8d.c62.4262.6908.38c0.66f6.6444.5e6e.3b6b.1f
+FIN modo=h n=16 fam=circ seed=24773 val=9 nopt=28 val0=14 spread=5 grados=4..9 F=6 F1=8 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=184911 acept=42014 seg=8.8 g=8dec.2038.9d39.3f7.8d6e.a31f.f299.4049.783d.8068.8015.115.8144.162.81c0.5675
+FIN modo=h n=16 fam=sbm seed=16854 val=9 nopt=36 val0=11 spread=5 grados=5..10 F=6 F1=9 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=210857 acept=42806 seg=8.9 g=9d76.cfa5.f2cb.9824.aa01.320b.9085.5046.e03.dd36.1303.f31b.8eed.8834.a86.3a5f
+FIN modo=h n=16 fam=circ seed=56449 val=9 nopt=34 val0=15 spread=5 grados=4..9 F=9 F1=9 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=187935 acept=41362 seg=9.1 g=a6bc.f658.ee61.413.a4cb.2045.36b6.451.2e00.e947.81df.8304.a042.1377.8206.5e17
+FIN modo=h n=16 fam=rc seed=64368 val=9 nopt=27 val0=12 spread=5 grados=5..10 F=8 F1=8 primo=true mindist=4 pasos=240000 primer_paso_del_mejor=198733 acept=40946 seg=9.1 g=8650.8924.2912.6a10.8fad.b7d2.2621.1530.bab6.e579.eaf1.f51e.29a0.9f6c.8e08.6f33
+FIN modo=h n=16 fam=gnp seed=40611 val=9 nopt=37 val0=13 spread=5 grados=6..11 F=9 F1=9 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=161394 acept=38764 seg=9.5 g=ffa2.4961.4760.3b80.f280.fb87.4386.7779.66ef.2dfd.c385.222b.20b9.dbb9.a5f7.6431
+FIN modo=h n=16 fam=sbm seed=48530 val=9 nopt=22 val0=13 spread=5 grados=7..12 F=7 F1=9 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=196641 acept=39701 seg=9.6 g=ef9e.2d19.e7f9.bf57.c40f.b644.e12c.d605.a04f.fcad.babf.960b.2ea8.d76f.22d5.2ffd
+TERMINADO

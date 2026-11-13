@@ -1,0 +1,10 @@
+INICIO pid=10286 hilos=8 modo=h n=16 pasos_por_arista=2000 semillas=8 familias=gnp base=5000
+FIN modo=h n=16 fam=gnp seed=20854 val=9 nopt=87 val0=14 spread=5 grados=5..10 F=6 F1=9 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=225764 acept=41127 seg=9.0 g=c890.7314.c0c2.3310.fa4b.2cc0.f6b4.fa65.320a.6dda.1a60.e6b1.e5da.1bfa.9ad7.58d5
+FIN modo=h n=16 fam=gnp seed=44611 val=9 nopt=44 val0=13 spread=5 grados=5..10 F=6 F1=8 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=171197 acept=40514 seg=9.0 g=142a.69ed.baea.5e97.60a8.53d7.4226.d93e.30a2.406c.d009.208e.e5ad.1916.96fa.5484
+FIN modo=h n=16 fam=gnp seed=68368 val=9 nopt=30 val0=14 spread=5 grados=6..11 F=6 F1=8 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=202131 acept=42145 seg=9.0 g=1346.57ed.9fcb.c0c6.ec40.5702.cf1f.a20e.f667.cde7.eb76.4654.8127.c590.af7a.77dc
+FIN modo=h n=16 fam=gnp seed=52530 val=9 nopt=40 val0=14 spread=5 grados=4..9 F=8 F1=9 primo=true mindist=4 pasos=240000 primer_paso_del_mejor=200617 acept=41381 seg=9.2 g=942.daa5.69ba.ec4.4904.246.cba9.b34e.5ad5.65ea.4a08.455f.2182.1284.8f56.40c2
+FIN modo=h n=16 fam=gnp seed=12935 val=9 nopt=32 val0=12 spread=5 grados=5..10 F=8 F1=8 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=199063 acept=39255 seg=9.3 g=8066.96bd.d733.7772.d9ce.b1cf.8039.5032.fc3c.140e.30e.b110.8bbe.8928.19c.3977
+FIN modo=h n=16 fam=gnp seed=28773 val=9 nopt=23 val0=14 spread=5 grados=4..9 F=6 F1=8 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=195280 acept=40927 seg=9.3 g=3e66.da71.1221.470.108a.46cf.47ab.b770.30c0.98e7.f0e9.1203.f97.581.462.682
+FIN modo=h n=16 fam=gnp seed=60449 val=9 nopt=24 val0=14 spread=5 grados=4..9 F=6 F1=8 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=134606 acept=38846 seg=9.3 g=8d0.8df4.c3ea.3af4.200b.63ce.3c2f.ac2f.2026.82c.40c2.72cb.2848.99f8.c24.2086
+FIN modo=h n=16 fam=gnp seed=36692 val=9 nopt=40 val0=14 spread=5 grados=6..11 F=6 F1=8 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=193897 acept=37826 seg=9.6 g=a324.4274.ecdb.3c44.48a6.ebd3.fd2e.ed34.c0e1.e023.28cc.f4fc.e848.9eed.9bf6.7be5
+TERMINADO

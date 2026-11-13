@@ -1,0 +1,10 @@
+INICIO pid=11868 hilos=8 modo=h n=16 pasos_por_arista=2000 semillas=8 familias=sbm3 base=7000
+FIN modo=h n=16 fam=sbm3 seed=46611 val=9 nopt=8 val0=12 spread=7 grados=4..11 F=8 F1=8 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=166780 acept=44646 seg=8.7 g=f3da.2109.c210.f753.fb4d.6140.7f39.6201.6e7b.e9dd.2148.350.59.47fb.a3fd.421d
+FIN modo=h n=16 fam=sbm3 seed=30773 val=9 nopt=37 val0=15 spread=5 grados=5..10 F=8 F1=8 primo=true mindist=1 pasos=240000 primer_paso_del_mejor=217844 acept=43502 seg=8.8 g=ec9e.93f9.79d9.447.1b67.1d2.5cbe.9e67.836.8892.10c9.73d5.ecd6.5805.3845.1283
+FIN modo=h n=16 fam=sbm3 seed=62449 val=9 nopt=28 val0=15 spread=5 grados=5..10 F=8 F1=8 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=200953 acept=42309 seg=9.0 g=79f8.30d0.20e8.bd95.e3cb.80c5.8bb7.a27f.f659.41d0.a908.8449.210b.959f.8311.6df8
+FIN modo=h n=16 fam=sbm3 seed=38692 val=9 nopt=34 val0=11 spread=5 grados=6..11 F=8 F1=8 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=211813 acept=40544 seg=9.3 g=443c.a2c4.eeb3.5c11.d6ed.4b15.4392.ef56.ee0.5df6.eb9d.f7ac.6a18.1c86.1efd.c96
+FIN modo=h n=16 fam=sbm3 seed=54530 val=9 nopt=40 val0=15 spread=5 grados=5..10 F=8 F1=8 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=221684 acept=41428 seg=9.4 g=e63e.dd69.a051.abe3.8425.6adb.e5ae.5068.704a.8829.2053.822a.6182.d56d.b1e3.6a5f
+FIN modo=h n=16 fam=sbm3 seed=70368 val=9 nopt=21 val0=12 spread=3 grados=6..9 F=8 F1=9 primo=true mindist=2 pasos=240000 primer_paso_del_mejor=142734 acept=36202 seg=10.0 g=9b40.a464.e28a.3a24.c4e0.ea9a.7e13.4c34.7a01.b16d.60d2.d1e9.b49.876e.8df4.6a37
+FIN modo=h n=16 fam=sbm3 seed=14935 val=9 nopt=12 val0=14 spread=3 grados=6..9 F=7 F1=9 primo=true mindist=1 pasos=240000 primer_paso_del_mejor=146056 acept=35291 seg=10.1 g=2e84.92fc.6f83.5942.6ee2.5152.6d3a.5d17.10ec.8817.80d5.a2dd.41aa.8855.90fc.6e02
+FIN modo=h n=16 fam=sbm3 seed=22854 val=9 nopt=14 val0=11 spread=3 grados=6..9 F=8 F1=9 primo=true mindist=3 pasos=240000 primer_paso_del_mejor=200241 acept=35062 seg=10.4 g=af38.2e30.df60.5be1.1983.820f.9c0c.4718.669d.91af.39c7.945f.6e5c.5503.318c.a65
+TERMINADO

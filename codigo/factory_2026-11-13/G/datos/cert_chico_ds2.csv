@@ -1,0 +1,17 @@
+id,n,spread,D,h_julia,F_julia,h_cert,h_estado,F_cert,F_estado,F1_cert,F1_estado,coincide,seg
+ds2_m24_s1,24,2,1,18,12,18,SAT 18 + UNSAT 19,12,SAT 12 + UNSAT 13,None,no pedido,True/True,1.2
+ds2_m16_s1,16,2,1,12,9,12,SAT 12 + UNSAT 13,9,SAT 9 + UNSAT 10,None,no pedido,True/True,0.7
+ds2_m16_s2,16,2,1,13,8,13,SAT 13 + UNSAT 14,8,SAT 8 + UNSAT 9,None,no pedido,True/True,0.7
+ds2_m16_s3,16,2,1,13,9,13,SAT 13 + UNSAT 14,9,SAT 9 + UNSAT 10,None,no pedido,True/True,0.6
+ds2_m16_s4,16,2,1,13,9,13,SAT 13 + UNSAT 14,9,SAT 9 + UNSAT 10,None,no pedido,True/True,0.6
+ds2_m24_s2,24,2,1,18,12,18,SAT 18 + UNSAT 19,12,SAT 12 + UNSAT 13,None,no pedido,True/True,1.2
+ds2_m24_s3,24,2,1,18,13,18,SAT 18 + UNSAT 19,13,SAT 13 + UNSAT 14,None,no pedido,True/True,1.2
+ds2_m24_s4,24,2,1,17,12,17,SAT 17 + UNSAT 18,12,SAT 12 + UNSAT 13,None,no pedido,True/True,1.3
+ds2_m32_s1,32,2,1,27,15,27,SAT 27 + UNSAT 28,15,SAT 15 + UNSAT 16,None,no pedido,True/True,15.8
+ds2_m32_s2,32,2,1,25,15,25,SAT 25 + UNSAT 26,15,SAT 15 + UNSAT 16,None,no pedido,True/True,16.4
+ds2_m32_s3,32,2,1,26,17,26,SAT 26 + UNSAT 27,17,SAT 17 + UNSAT 18,None,no pedido,True/True,5.7
+ds2_m32_s4,32,2,1,24,16,24,SAT 24 + UNSAT 25,16,SAT 16 + UNSAT 17,None,no pedido,True/True,12.7
+ds2_m40_s1,40,2,1,28,17,28,SAT 28 + UNSAT 29,17,SAT 17 + UNSAT 18,None,no pedido,True/True,1188.9
+ds2_m40_s2,40,2,1,29,18,29,SAT 29 + UNSAT 30,18,SAT 18 + UNSAT 19,None,no pedido,True/True,1055.5
+ds2_m40_s3,40,2,1,28,20,28,SAT 28 + UNSAT 29,20,SAT 20 + UNSAT 21,None,no pedido,True/True,311.6
+ds2_m40_s4,40,2,1,28,18,28,SAT 28 + UNSAT 29,18,SAT 18 + UNSAT 19,None,no pedido,True/True,785.1

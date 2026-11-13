@@ -1,0 +1,1804 @@
+
+[11449] signal 15: Terminated
+in expression starting at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:133
+
+[11447] signal 15: Terminated
+in expression starting at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:133
+
+[11448] signal 15: Terminated
+in expression starting at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:133
+unknown function (ip: 0x72c4bc498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7a73a1498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x7b04a5298e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x72c4bc49cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7b04a529cb83) at /lib/x86_64-linux-gnu/libc.so.6
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x72c4bc529ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7b04a5329ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7a73a149cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x72c4bc498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x7b04a5298e4f) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7a73a1529ecb) at /lib/x86_64-linux-gnu/libc.so.6
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7a73a1498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x72c4bc49cb83) at /lib/x86_64-linux-gnu/libc.so.6
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+unknown function (ip: 0x72c4bc529ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7b04a529cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x72c4bc498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x7b04a5329ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7a73a149cb83) at /lib/x86_64-linux-gnu/libc.so.6
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+unknown function (ip: 0x7b04a5298e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x7a73a1529ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x72c4bc49cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+unknown function (ip: 0x7a73a1498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x72c4bc529ecb) at /lib/x86_64-linux-gnu/libc.so.6
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7b04a529cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x72c4bc498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x7b04a5329ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x7b04a5298e4f) at /lib/x86_64-linux-gnu/libc.so.6
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x7a73a149cb83) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x72c4bc49cb83) at /lib/x86_64-linux-gnu/libc.so.6
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+unknown function (ip: 0x7a73a1529ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x72c4bc529ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x7a73a1498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x72c4bc498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7b04a529cb83) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x7b04a5329ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+unknown function (ip: 0x7b04a5298e4f) at /lib/x86_64-linux-gnu/libc.so.6
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x72c4bc49cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7a73a149cb83) at /lib/x86_64-linux-gnu/libc.so.6
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+unknown function (ip: 0x72c4bc529ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7a73a1529ecb) at /lib/x86_64-linux-gnu/libc.so.6
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x72c4bc498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7b04a529cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7a73a1498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x7b04a5329ecb) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+unknown function (ip: 0x7b04a5298e4f) at /lib/x86_64-linux-gnu/libc.so.6
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x72c4bc49cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7a73a149cb83) at /lib/x86_64-linux-gnu/libc.so.6
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+unknown function (ip: 0x72c4bc529ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7a73a1529ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x72c4bc498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7a73a1498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7b04a529cb83) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x7b04a5329ecb) at /lib/x86_64-linux-gnu/libc.so.6
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+unknown function (ip: (nil)) at (unknown file)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x7b04a5298e4f) at /lib/x86_64-linux-gnu/libc.so.6
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x72c4bc49cb83) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x7a73a149cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x72c4bc529ecb) at /lib/x86_64-linux-gnu/libc.so.6
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7a73a1529ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x7a73a1498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7b04a529cb83) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x7b04a5329ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x7a73a149cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7a73a1529ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+== at ./promotion.jl:637 [inlined]
+== at ./int.jl:524 [inlined]
+iterate at ./range.jl:921 [inlined]
+!= at ./operators.jl:321 [inlined]
+_fill! at ./array.jl:334 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:83
+fill! at ./array.jl:329 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:116
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+count_ones at ./int.jl:421 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:85
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:114 [inlined]
+#main##6 at ./threadingconstructs.jl:279
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:118 [inlined]
+#main##6 at ./threadingconstructs.jl:279
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+unknown function (ip: 0x7a733cb0c07d) at (unknown file)
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+unknown function (ip: 0x72c46cd0bc9d) at (unknown file)
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:114 [inlined]
+#main##6 at ./threadingconstructs.jl:279
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+unknown function (ip: 0x7b043850c74d) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7a73a1498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x72c4bc498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+unknown function (ip: (nil)) at (unknown file)
+== at ./promotion.jl:637 [inlined]
+== at ./int.jl:524 [inlined]
+!= at ./operators.jl:321 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:83
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:114 [inlined]
+#main##6 at ./threadingconstructs.jl:279
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+unknown function (ip: 0x7b043850c74d) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7b04a5298e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+poptask at ./task.jl:1216
+task_done_hook at ./task.jl:868
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+wait at ./task.jl:1228
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7a73a1498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+task_done_hook at ./task.jl:868
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+poptask at ./task.jl:1216
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+wait at ./task.jl:1228
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+unknown function (ip: (nil)) at (unknown file)
+task_done_hook at ./task.jl:868
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+unknown function (ip: 0x7b04a5298e4f) at /lib/x86_64-linux-gnu/libc.so.6
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7a73a1498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+poptask at ./task.jl:1216
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+wait at ./task.jl:1228
+task_done_hook at ./task.jl:868
+task_done_hook at ./task.jl:868
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+unknown function (ip: (nil)) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+- at ./int.jl:86 [inlined]
+unknown function (ip: (nil)) at (unknown file)
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:89
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+unknown function (ip: 0x7b04a5298e4f) at /lib/x86_64-linux-gnu/libc.so.6
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+poptask at ./task.jl:1216
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+wait at ./task.jl:1228
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+task_done_hook at ./task.jl:868
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+unknown function (ip: (nil)) at (unknown file)
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:123
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:114 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#main##6 at ./threadingconstructs.jl:279
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#threading_run##0 at ./threadingconstructs.jl:178
+unknown function (ip: 0x7a733cb0c07d) at (unknown file)
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+unknown function (ip: (nil)) at (unknown file)
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:119
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:114 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#main##6 at ./threadingconstructs.jl:279
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+unknown function (ip: 0x7b043850c74d) at (unknown file)
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+unknown function (ip: (nil)) at (unknown file)
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+getproperty at ./Base_compiler.jl:54 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:109
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:114 [inlined]
+#main##6 at ./threadingconstructs.jl:279
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+unknown function (ip: 0x7a733cb0c07d) at (unknown file)
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+unknown function (ip: (nil)) at (unknown file)
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+count_ones at ./int.jl:421 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:85
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:114 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#main##6 at ./threadingconstructs.jl:279
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#threading_run##0 at ./threadingconstructs.jl:178
+unknown function (ip: 0x7b043850c74d) at (unknown file)
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+unknown function (ip: (nil)) at (unknown file)
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+unknown function (ip: 0x7b04a5298e4f) at /lib/x86_64-linux-gnu/libc.so.6
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:114 [inlined]
+#main##6 at ./threadingconstructs.jl:279
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+unknown function (ip: 0x7a733cb0c07d) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+unknown function (ip: (nil)) at (unknown file)
+poptask at ./task.jl:1216
+unknown function (ip: 0x7a73a1498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+wait at ./task.jl:1228
+poptask at ./task.jl:1216
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+task_done_hook at ./task.jl:868
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+poptask at ./task.jl:1216
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7b04a5298e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+wait at ./task.jl:1228
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+task_done_hook at ./task.jl:868
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+poptask at ./task.jl:1216
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+wait at ./task.jl:1228
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+unknown function (ip: (nil)) at (unknown file)
+wait at ./task.jl:1228
+unknown function (ip: 0x7a73a1498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+task_done_hook at ./task.jl:868
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+#wait#398 at ./condition.jl:141
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+unknown function (ip: (nil)) at (unknown file)
+#wait#398 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+getproperty at ./Base_compiler.jl:54 [inlined]
+_wait at ./task.jl:312
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:69
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+wait at ./condition.jl:136 [inlined]
+_wait at ./task.jl:312
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:118 [inlined]
+#main##6 at ./threadingconstructs.jl:279
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+unknown function (ip: 0x72c46cd0bc9d) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x72c4bc498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+threading_run at ./threadingconstructs.jl:192
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+threading_run at ./threadingconstructs.jl:192
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+task_done_hook at ./task.jl:868
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x72c4bc498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+macro expansion at ./threadingconstructs.jl:216 [inlined]
+main at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:99
+unknown function (ip: 0x7b0438505a3f) at (unknown file)
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+task_done_hook at ./task.jl:868
+macro expansion at ./threadingconstructs.jl:216 [inlined]
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+main at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:99
+unknown function (ip: 0x7a733cb04a3f) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+unknown function (ip: (nil)) at (unknown file)
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:123
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:118 [inlined]
+#main##6 at ./threadingconstructs.jl:279
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+do_call at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:123
+unknown function (ip: 0x72c46cd0bc9d) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+eval_value at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:243
+unknown function (ip: (nil)) at (unknown file)
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:92
+eval_stmt_value at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:194 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+eval_body at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:707
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+jl_interpret_toplevel_thunk at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:898
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+do_call at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:123
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+eval_value at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:243
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+eval_stmt_value at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:194 [inlined]
+eval_body at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:707
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+jl_interpret_toplevel_thunk at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:898
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:118 [inlined]
+#main##6 at ./threadingconstructs.jl:279
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+unknown function (ip: 0x72c46cd0bc9d) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x72c4bc498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+task_done_hook at ./task.jl:868
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x72c4bc498e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+jl_toplevel_eval_flex at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1035
+jl_toplevel_eval_flex at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:975
+ijl_toplevel_eval at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1047
+ijl_toplevel_eval_in at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1092
+eval at ./boot.jl:489
+jl_toplevel_eval_flex at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1035
+jl_toplevel_eval_flex at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:975
+ijl_toplevel_eval at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1047
+ijl_toplevel_eval_in at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1092
+#wait#398 at ./condition.jl:141
+eval at ./boot.jl:489
+include_string at ./loading.jl:2874
+wait at ./condition.jl:136 [inlined]
+_wait at ./task.jl:312
+include_string at ./loading.jl:2874
+_include at ./loading.jl:2934
+include at ./Base.jl:306
+_include at ./loading.jl:2934
+threading_run at ./threadingconstructs.jl:192
+include at ./Base.jl:306
+macro expansion at ./threadingconstructs.jl:216 [inlined]
+main at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:99
+unknown function (ip: 0x72c46cd04a3f) at (unknown file)
+exec_options at ./client.jl:317
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+do_call at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:123
+eval_value at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:243
+eval_stmt_value at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:194 [inlined]
+eval_body at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:707
+jl_interpret_toplevel_thunk at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:898
+exec_options at ./client.jl:317
+_start at ./client.jl:550
+jfptr__start_63319.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+_start at ./client.jl:550
+jfptr__start_63319.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+jl_toplevel_eval_flex at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1035
+jl_toplevel_eval_flex at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:975
+ijl_toplevel_eval at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1047
+ijl_toplevel_eval_in at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1092
+eval at ./boot.jl:489
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+true_main at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/jlapi.c:971
+jl_repl_entrypoint at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/jlapi.c:1139
+include_string at ./loading.jl:2874
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+true_main at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/jlapi.c:971
+jl_repl_entrypoint at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/jlapi.c:1139
+main at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/cli/loader_exe.c:58
+unknown function (ip: 0x7b04a522a1c9) at /lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x4010b8) at /workspace/srcdir/glibc-2.17/csu/../sysdeps/x86_64/start.S
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 2149500 (Pool: 2149477; Big: 23); GC: 3
+main at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/cli/loader_exe.c:58
+unknown function (ip: 0x7a73a142a1c9) at /lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x4010b8) at /workspace/srcdir/glibc-2.17/csu/../sysdeps/x86_64/start.S
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 2149434 (Pool: 2149411; Big: 23); GC: 3
+_include at ./loading.jl:2934
+include at ./Base.jl:306
+exec_options at ./client.jl:317
+_start at ./client.jl:550
+jfptr__start_63319.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+true_main at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/jlapi.c:971
+jl_repl_entrypoint at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/jlapi.c:1139
+main at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/cli/loader_exe.c:58
+unknown function (ip: 0x72c4bc42a1c9) at /lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x4010b8) at /workspace/srcdir/glibc-2.17/csu/../sysdeps/x86_64/start.S
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 2143986 (Pool: 2143963; Big: 23); GC: 3
+Terminated
+Terminated
+
+[11445] signal 15: Terminated
+in expression starting at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:133
+unknown function (ip: 0x739e46098e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x739e4609cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x739e46129ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x739e46098e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x739e4609cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x739e46129ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x739e46098e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x739e4609cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x739e46129ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x739e46098e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x739e4609cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x739e46129ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x739e46098e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x739e4609cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x739e46129ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x739e46098e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x739e4609cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x739e46129ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x739e46098e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x739e4609cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x739e46129ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x739e46098e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+
+[11446] signal 15: Terminated
+in expression starting at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:133
+unknown function (ip: 0x75038c898e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x75038c89cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x75038c929ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x75038c898e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x75038c89cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x75038c929ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x75038c898e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x75038c89cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x75038c929ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x75038c898e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x75038c89cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x75038c929ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x75038c898e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x75038c89cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x75038c929ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x75038c898e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x75038c89cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x75038c929ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x75038c898e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/gc-stock.c:3640
+unknown function (ip: 0x75038c89cb83) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x75038c929ecb) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+< at ./int.jl:83 [inlined]
+> at ./operators.jl:425 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:95
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:114 [inlined]
+#main##6 at ./threadingconstructs.jl:279
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+unknown function (ip: 0x75032cf0b8fd) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+unknown function (ip: (nil)) at (unknown file)
+== at ./promotion.jl:637 [inlined]
+== at ./int.jl:524 [inlined]
+!= at ./operators.jl:321 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:83
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:114 [inlined]
+#main##6 at ./threadingconstructs.jl:279
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+unknown function (ip: 0x75032cf0b8fd) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+unknown function (ip: (nil)) at (unknown file)
+== at ./promotion.jl:637 [inlined]
+== at ./int.jl:524 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:125
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:114 [inlined]
+#main##6 at ./threadingconstructs.jl:279
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+unknown function (ip: 0x75032cf0b8fd) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+unknown function (ip: (nil)) at (unknown file)
+count_ones at ./int.jl:421 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:85
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:114 [inlined]
+#main##6 at ./threadingconstructs.jl:279
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+unknown function (ip: 0x75032cf0b8fd) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x75038c898e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+task_done_hook at ./task.jl:868
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+unknown function (ip: (nil)) at (unknown file)
+getproperty at ./Base_compiler.jl:54 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:70
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:114 [inlined]
+#main##6 at ./threadingconstructs.jl:279
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+unknown function (ip: 0x739df01086cd) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x739e46098e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+task_done_hook at ./task.jl:868
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+unknown function (ip: (nil)) at (unknown file)
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:92
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:114 [inlined]
+#main##6 at ./threadingconstructs.jl:279
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+unknown function (ip: 0x739df01086cd) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x739e46098e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+task_done_hook at ./task.jl:868
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x739e46098e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+task_done_hook at ./task.jl:868
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+unknown function (ip: (nil)) at (unknown file)
+getindex at ./essentials.jl:920 [inlined]
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:94
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:114 [inlined]
+#main##6 at ./threadingconstructs.jl:279
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+unknown function (ip: 0x739df01086cd) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x739e46098e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+task_done_hook at ./task.jl:868
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x739e46098e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+#wait#398 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_wait at ./task.jl:312
+threading_run at ./threadingconstructs.jl:192
+macro expansion at ./threadingconstructs.jl:216 [inlined]
+main at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:99
+unknown function (ip: 0x739df0101a3f) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+do_call at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:123
+eval_value at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:243
+eval_stmt_value at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:194 [inlined]
+eval_body at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:707
+jl_interpret_toplevel_thunk at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:898
+jl_toplevel_eval_flex at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1035
+jl_toplevel_eval_flex at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:975
+ijl_toplevel_eval at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1047
+ijl_toplevel_eval_in at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1092
+eval at ./boot.jl:489
+include_string at ./loading.jl:2874
+_include at ./loading.jl:2934
+include at ./Base.jl:306
+exec_options at ./client.jl:317
+_start at ./client.jl:550
+jfptr__start_63319.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+true_main at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/jlapi.c:971
+jl_repl_entrypoint at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/jlapi.c:1139
+main at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/cli/loader_exe.c:58
+unknown function (ip: 0x739e4602a1c9) at /lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x4010b8) at /workspace/srcdir/glibc-2.17/csu/../sysdeps/x86_64/start.S
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 2141499 (Pool: 2141476; Big: 23); GC: 3
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+task_done_hook at ./task.jl:868
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x75038c898e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+task_done_hook at ./task.jl:868
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+unknown function (ip: (nil)) at (unknown file)
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:123
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:185
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+rec! at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:184
+#win_max#3 at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:240 [inlined]
+win_max at /home/azureuser/factory/codigo/factory_2026-11-13/G/D2_lib.jl:238 [inlined]
+macro expansion at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:114 [inlined]
+#main##6 at ./threadingconstructs.jl:279
+#main##4 at ./threadingconstructs.jl:246 [inlined]
+#threading_run##0 at ./threadingconstructs.jl:178
+unknown function (ip: 0x75032cf0b8fd) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1252
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x75038c898e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+task_done_hook at ./task.jl:868
+jfptr_task_done_hook_59905.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+jl_finish_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:341
+start_task at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/task.c:1263
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x75038c898e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/scheduler.c:523
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+#wait#398 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_wait at ./task.jl:312
+threading_run at ./threadingconstructs.jl:192
+macro expansion at ./threadingconstructs.jl:216 [inlined]
+main at /home/azureuser/factory/codigo/factory_2026-11-13/G/G_familias.jl:99
+unknown function (ip: 0x75032cf04a3f) at (unknown file)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+do_call at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:123
+eval_value at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:243
+eval_stmt_value at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:194 [inlined]
+eval_body at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:707
+jl_interpret_toplevel_thunk at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/interpreter.c:898
+jl_toplevel_eval_flex at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1035
+jl_toplevel_eval_flex at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:975
+ijl_toplevel_eval at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1047
+ijl_toplevel_eval_in at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/toplevel.c:1092
+eval at ./boot.jl:489
+include_string at ./loading.jl:2874
+_include at ./loading.jl:2934
+include at ./Base.jl:306
+exec_options at ./client.jl:317
+_start at ./client.jl:550
+jfptr__start_63319.1 at /home/azureuser/julia-1.12.6/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/julia.h:2391 [inlined]
+true_main at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/jlapi.c:971
+jl_repl_entrypoint at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/src/jlapi.c:1139
+main at /cache/build/builder-amdci5-4/julialang/julia-release-1-dot-12/cli/loader_exe.c:58
+unknown function (ip: 0x75038c82a1c9) at /lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x4010b8) at /workspace/srcdir/glibc-2.17/csu/../sysdeps/x86_64/start.S
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 2137881 (Pool: 2137858; Big: 23); GC: 3

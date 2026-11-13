@@ -1,0 +1,10 @@
+  decision n=48 D=0 k=16: SAT (18s)
+  decision n=48 D=0 k=17: SAT (472s)
+  decision n=48 D=0 k=18: SAT (141s)
+  decision n=48 D=0 k=19: UNSAT (3330s)
+gnp_m48_s1 48 12 None no pedido 18 SAT 18 + UNSAT 19 None no pedido ('NA', 'NA') 3960.9s
+  decision n=48 D=0 k=16: SAT (143s)
+  decision n=48 D=0 k=17: SAT (426s)
+  decision n=48 D=0 k=18: SAT (130s)
+  decision n=48 D=0 k=19: SAT (1186s)
+  decision n=48 D=0 k=20: SAT (1143s)

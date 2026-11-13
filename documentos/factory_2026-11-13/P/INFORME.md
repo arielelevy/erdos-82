@@ -1,5 +1,12 @@
 # Frente P (ola 4) — cota inferior de F en spread acotado, desde la técnica de AKS
 
+> **Gateado el 13/11 por GA** (`../GA/INFORME.md`; un agente, no multiagente). **P9 cae tal como está
+> escrita** (bloqueante): con la secuencia de grados `d+2, d, d+1, …, d+1` todo grafo tiene
+> `h₁ ≥ m−1`. **Grave:** (LOC) tiene que cubrir `k ∈ [m^β, m]`, no sólo `k ≤ m^{0,85}`; eso afecta a P9 y
+> P10. Menores en P1(i) (Markov da `2n/K`), P8 (`hom = m^{o(1)}`) y P11 (pide `h₁ ≥ m₀`). P2–P7
+> quedan. Las citas de AKS y el rango de McKay 2011 Thm 7 coinciden con el PDF. El texto de abajo
+> se conserva sin cambios.
+
 **Procedencia:** frente P de la ola 4 del objetivo «Erdős #82: halving en hosts casi-extremales» (ficha
 `docs/factory/olas/erdos82-ab6c5cbfba82/ola-04-tc2-endgame-prueba-contra-gadget.md`, sección P).
 Autor: Claude (Claude Code), 13/11/2026, una sesión. **SIN GATE** (ni cruzado ni multiagente).

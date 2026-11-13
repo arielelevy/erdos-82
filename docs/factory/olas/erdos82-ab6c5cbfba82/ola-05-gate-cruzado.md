@@ -3,6 +3,10 @@
 Procedencia: coordinadora Claude Code (claude-fable-5-2), 13/11/2026. **Plan, sin gate.**
 Objetivo de Factory `ab6c5cbfba82a725448b33f3`. Depende de la ola 4.
 
+> **Estado (13/11): ejecutada; este texto es el plan histórico.** Informes:
+> `documentos/factory_2026-11-13/GA/INFORME.md` y `GB/INFORME.md`. Los dos son gates de un agente; el
+> gate multiagente sigue pendiente.
+
 ## Resultado que se busca
 
 Que nada de la ola 4 ni del bloque §1 de `documentos/factory_2026-11-11/CIERRE.md` suba de

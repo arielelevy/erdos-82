@@ -4,6 +4,17 @@ Procedencia: coordinadora Claude Code (claude-fable-5-2), por pedido de Ariel de
 («un objetivo propuesto por vos, olas, 5 agentes Claude en paralelo, Julia»).
 **Todo lo de este archivo es propuesta y plan: nada tiene gate. #82 sigue abierto.**
 
+> **HISTÓRICO (nota del 13/11).** Este archivo es el plan del 11/11 y se conserva tal cual. No es el
+> estado vigente. En particular:
+> - **La conjetura EST de §2 ya no es el blanco.** Se reemplazó por **EST_σ**, con la cláusula de
+>   spread en el descenso `spr(G) ≤ σ(L)·spr(H)` (§4bis más abajo; enunciado en `C/INFORME.md` §8;
+>   EST\* en `B/INFORME.md` §1.4). EST sin cláusula de spread está enterrada como insuficiente para
+>   la cadena (`CIERRE.md` §2). Donde §2–§3 dicen «EST», léase el plan original.
+> - La frase de §4bis «`Q_t` con cruce cíclico o bent … retiene ½» está precisada en `CIERRE.md`
+>   §2: cíclico, ½ exacto medido en `t = 4..12`; bent, condicional.
+> - §5 (máquina Azure sin definir) quedó superado: la VM es `erdos3` (`CIERRE.md` §7).
+> - Estado vigente: `CIERRE.md` (incluida su §8 con las olas del 13/11) y `documentos/factory_2026-11-13/`.
+
 ## 1. De dónde se parte (estado al 10/10)
 
 - Cadena: ¬#82 ⟹ cociente primo `Q` polinomial con F chico (F2, gate cruzado F1) ⟹ **P_L**

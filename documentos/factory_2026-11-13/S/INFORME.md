@@ -1,5 +1,11 @@
 # Frente S (ola 4) — buscador con movimientos que preservan grados y siembra estructurada
 
+> **Gateado el 13/11 por GA** (`../GA/INFORME.md`; un agente). El control de poder está bien leído.
+> `h₁ = 15` y `17` y `F = 12` y `13` se reprodujeron. Los 16 testigos de `F = 10` (spread 2 y ≤ 1,
+> `n = 24`) quedaron exactos con el instrumento de GA. Menores: el control de `Fs1` es fácil (736 es la
+> cantidad de minimizadores, no el tamaño del censo), y «`F` lineal» se apoya en dos órdenes. El texto
+> de abajo se conserva sin cambios.
+
 **Procedencia:** frente S de la ola 4 de la factory de #82, Claude Code (claude-opus-5-5), 13/11/2026.
 **Etiqueta: Medido. Sin gate.** Nada de esto es prueba. #82, TC-2 y Q siguen abiertos.
 Criterio y control fijados antes de medir: `CRITERIO.md` (esta carpeta).
@@ -127,7 +133,8 @@ Lectura (Medido):
   `S_busca_b.jl` (idéntico al `S_busca.jl` del repo, con bloque). Con `S_BLOQUE` sin definir, los dos
   sortean los mismos números al azar.
 - `D2_lib.jl` (copia de factory_2026-11-11/T), `T_certifica.py` (copia de T/D2), `S_extrae.py`,
-  `S_control.sh`, `S_medir.sh`, `S_certificar.sh`.
+  `S_control.sh`, `S_medir.sh`, `S_certificar.sh`, `S_verifica.py` (prueba focal: recertifica los
+  testigos de `n = 24, 28` en memoria).
 - `logs/ctl_*`, `ctl2_*`, `ctl3_*`: los controles; `logs/med_*`, `med2_*`: la medición (cada `FIN` lleva
   el grafo en filas hexadecimales); `logs/medir_pid.txt`: PIDs, corte y detenciones.
 - `datos/inst_h1s2_{24,28}.txt` y `datos/cert_h1s2_{24,28}.csv`: testigos y certificados.

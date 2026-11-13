@@ -1,6 +1,19 @@
 # AGENTS.md — Erdős #82 (operativo)
 
-> **FACTORY 11/11 — PAUSADA por Ariel el 12/11.** Leer primero
+> **RONDA 13/11 (olas 4–5 en Factory) — CERRADA. #82 igual de abierto.** Leer primero
+> `documentos/objetivo_2026-11-13/OBJETIVO.md` (diagnóstico de la pared `k`-local y el
+> **siguiente objetivo**: A = lado superior de Q por enumeración de tres factores; B = **Q₀**,
+> «regular menos un vértice», caso mínimo que reemplaza a TC-2; C = Ramsey con bloques y suma
+> cero). Informes: `documentos/factory_2026-11-13/{P,G,S,GA,GB}/`. Lo que cambia:
+> ⛔ «bajo Q, TC-2 es vacío porque `h₁ ≥ m/2`» (cuenta de la coordinadora): `h₁ ≥ m/2` está sólo
+> medido a `n ≤ 11`; ⛔ P9 como estaba escrito (testigo GA: `h₁ ≥ m−1`); ⛔ «el gadget no puede
+> ser sustitución»: N1 sólo vale con cociente regular (GB). (LOC) estaba mal planteada: hace
+> falta en todo `k ∈ [m^β, m]` y secuencia balanceada. Medido y reproducido: las familias de
+> spread 1–2 no se separan de `G(m,½)`; el buscador no reencuentra `Q_t` (dos instrumentos).
+> **No medir más `F`/`h₁` a `m ≤ 64`.** Gates del 13/11: de un agente, subagentes nuevos.
+> VM: SSH sólo desde las IPs de la regla `ssh-coordinadora`; sin SSH, `az vm run-command`.
+>
+> **FACTORY 11/11 — PAUSADA por Ariel el 12/11.** Leer después
 > `documentos/factory_2026-11-11/CIERRE.md` (qué queda en pie, retractaciones, próxima ronda).
 > `P_L` de pareja fija equivale a #82 en todas sus formas (autor + gate de un agente; sin gate
 > multiagente). Vivo: pareja variable/descenso con control de spread + Q; caso mínimo TC-2.

@@ -4,6 +4,11 @@ Procedencia: coordinadora Claude Code (claude-fable-5-2), 13/11/2026, por pedido
 («con todo a #82», blanco TC-2/endgame; `documentos/factory_2026-11-11/CIERRE.md` §6).
 **Plan, sin gate. #82 sigue abierto.** Objetivo de Factory `ab6c5cbfba82a725448b33f3`.
 
+> **Estado (13/11): ejecutada; este texto es el plan histórico.** Resultados en
+> `documentos/factory_2026-11-13/{P,G,S}/INFORME.md` y su gate en `GA/`. La frase «el gadget no puede ser
+> una sustitución (Lema N1)» quedó corregida por GB: con cociente irregular, los blow-ups por
+> gemelos siguen siendo candidatos (`documentos/factory_2026-11-11/CIERRE.md` §6.1).
+
 ## Resultado que se busca
 
 Mover el núcleo duro que dejó la factory del 11/11: el **halving en hosts de spread chico**

@@ -1,5 +1,13 @@
 # Frente G (ola 4) — familias de spread chico, no sustituciones, con F sublineal
 
+> **Gateado el 13/11 por GA** (`../GA/INFORME.md`; un agente). **Todos los números se reprodujeron**
+> por fuerza bruta propia, incluidas las instancias de `m = 40` que acá figuran sin certificado CP-SAT,
+> que quedaron exactas. **Grave:** la lectura de §3 está mal. Con `c ≈ 0,7` (McKay–Wormald), el primer
+> momento muerde desde `m ≈ 20`, no en `m ≈ 30–60`, y predice los `F` de `G(m,½)`. La conclusión
+> «no se separa de la referencia» sale reforzada. G1 hereda el grave de rango de (LOC) que
+> GA marca en P. Menores: la pendiente de `ds2` por instancia es 0,81 (no decide), y `rm1` sólo
+> queda definida por el código. El texto de abajo se conserva sin cambios.
+
 **Procedencia:** frente G de la ola 4 de la factory de #82, Claude Code (claude-opus-5-5), 13/11/2026.
 **Etiquetas: Medido (sin gate) y Condicional.** Nada de esto es prueba de una cota superior de `F`
 para todo `m`. #82, TC-2 y Q siguen abiertos. Criterio fijado antes de medir: `CRITERIO.md`.

@@ -34,11 +34,12 @@ intermedios. Lectura de entrada: [`AGENTS.md`](AGENTS.md) → [`PLAN_2026-08-22.
 | **Halving `P_L` de pareja fija** | **equivale a #82 en todas sus formas, sin endgame**: `θ=½` (lema `H_r`), `θ∈[½,1)` y `θ<½` (autor + gate de un agente; falta gate multiagente) | `documentos/factory_2026-11-11/` (A, C2, G1, G4) |
 | Reducción con pareja variable / descenso | `EST_σ ∧ Q ⟹ #82` (Teoremas U, A, B⁺; autor + gate) — la única forma que aún puede ser más débil que #82 | `factory_2026-11-11/` (C, A2, G2) |
 | Cografos | retención mínima = juego finito; constante óptima `8951/15881` hasta grado 9 (autor + gate) | `factory_2026-11-11/` (E2, G2) |
-| **Núcleo abierto** | halving en hosts casi-extremales de spread chico = endgame Q; caso mínimo **TC-2** (spread 2 → spread ≤ 1 con más de la mitad) | `factory_2026-11-11/CIERRE.md` §5–6 |
+| **Núcleo abierto** | halving en hosts casi-extremales de spread chico = endgame Q; caso mínimo **TC-2** (spread 2 → spread ≤ 1 con más de la mitad). Ronda del 13/11 (prueba contra gadget y gates de un agente): sin cierre; el blow-up por gemelos de un terminal de spread 1 queda como candidato a gadget | `factory_2026-11-11/CIERRE.md` §5–6 y §8; `documentos/factory_2026-11-13/` |
 
 Enterrado con testigo en noviembre: la conjetura EST sin control de spread, «toda obstrucción al
-halving es una sustitución», COLAPSO (A1) y la cota 3/5 en cografos. Detalle y retractaciones en
-el CIERRE. Cómputo: sólo en la VM de Azure (`AGENTS.md`), nunca en la PC local.
+halving es una sustitución», COLAPSO (A1) y la cota 3/5 en cografos. El 13/11 cayó P9 tal como estaba
+escrita («h₁ ≥ m/2 en spread 2 falla para m grande»), y N1 dejó de excluir los gadgets por gemelos.
+Detalle y retractaciones en el CIERRE. Cómputo: sólo en la VM de Azure (`AGENTS.md`), nunca en la PC local.
 
 ---
 
@@ -52,9 +53,9 @@ el CIERRE. Cómputo: sólo en la VM de Azure (`AGENTS.md`), nunca en la PC local
 | **paper unificado** | **PLAN escrito**, pero su apuesta (el lema ventana) se cayó el 21/08 | re-decidir el eje |
 | **R1** — C-Ramsey como hipótesis | vivo como material, no como paper | el **balance** de clases |
 
-**Entrada de entonces** (hoy: `AGENTS.md`; `PARA_EL_QUE_SIGA.md` pasó a `historia/PARA_EL_QUE_SIGA_archivo_2026-10-08.md`): [`CLAUDE.md`](CLAUDE.md) →
+**Entrada de entonces** (hoy: `AGENTS.md`; `PARA_EL_QUE_SIGA.md` pasó a `historia/PARA_EL_QUE_SIGA_archivo_2026-10-08.md`): [`CLAUDE.md`](AGENTS.md) (hoy `AGENTS.md`) →
 [`paper/PLAN_unificado_2026-08-22.md`](paper/PLAN_unificado_2026-08-22.md) →
-[`MAPA.md`](MAPA.md) → [`PARA_EL_QUE_SIGA.md`](PARA_EL_QUE_SIGA.md) (los entierros con
+[`MAPA.md`](MAPA.md) → [`PARA_EL_QUE_SIGA.md`](historia/PARA_EL_QUE_SIGA_archivo_2026-10-08.md) (los entierros con
 certificado — el material que ahorra meses) →
 [`historia/claude_jornada_2026-08-20_21.md`](historia/claude_jornada_2026-08-20_21.md).
 
@@ -201,7 +202,7 @@ rojo   refutada         violeta  vale aparte (§9)       ══⟹  el camino cr
 | rama | la idea, en una línea | estatus | entrada propia | acá |
 |---|---|---|---|---|
 | ★ **R1** | Ramsey como **hipótesis**: `F ≥ max(ω,α)` ⟹ WLOG `hom ≤ C·log n`, y esa hipótesis es **gratis** | **VIVA** (abierta 2026-08-16). Si cierra da `n^{Ω(1)}`, no una constante | [`R1_INDICE_2026-08-17.md`](documentos/R1_INDICE_2026-08-17.md) | §0 (abajo) |
-| **(RAM)** | Ramsey como **piso**: `f ≥ g·log₂n + δ`, dos teoremas sobre la **constante** | **CERRADA** (2026-08-16), y por razón **estructural**: `2·log₂n` la capea | [`PARA_EL_QUE_SIGA.md`](PARA_EL_QUE_SIGA.md) · prosa: [`LA_LOGICA_DE_RAM.md`](LA_LOGICA_DE_RAM.md) | §1–§5 |
+| **(RAM)** | Ramsey como **piso**: `f ≥ g·log₂n + δ`, dos teoremas sobre la **constante** | **CERRADA** (2026-08-16), y por razón **estructural**: `2·log₂n` la capea | [`PARA_EL_QUE_SIGA.md`](historia/PARA_EL_QUE_SIGA_archivo_2026-10-08.md) · prosa: [`divulgacion/LA_LOGICA_DE_RAM.md`](divulgacion/LA_LOGICA_DE_RAM.md) | §1–§5 |
 | **`k`-swaps / A1–A2** | intercambio local a escala `ω(log m)`, donde `τ` es **potencialmente polinomial** | **abierta, prioridad máxima** — es la única no capeada, y R1 desembocó acá. `C4` pasó; `C3` se corrió el 11/08 y **falló** | [`kswaps_plan_2026-08-11.md`](documentos/kswaps_plan_2026-08-11.md) · [`C4_en_la_banda_2026-08-17.md`](documentos/C4_en_la_banda_2026-08-17.md) | §6 |
 | **cota superior** | `f(n) ≤ √(2e)·√n`, y la **dirección inversa** (optimalidad) | el teorema es de Dyson–McKay; lo nuestro es la inversa, **condicional** | [`correspondencia_DM_2026-08.md`](documentos/correspondencia_DM_2026-08.md) | §7 |
 | **cruce modular** | reformular #82 vía `M_q` (grados iguales mod `q`) | **cerrada con razón medida**: su techo es `ρ(n) = F_mod/f ≈ 1` donde haría falta `≫ log n` | [`reformulacion_rho_2026-08-04.md`](documentos/reformulacion_rho_2026-08-04.md) | §5 |
@@ -210,8 +211,8 @@ rojo   refutada         violeta  vale aparte (§9)       ══⟹  el camino cr
 
 | manuscrito | qué enuncia | estado de envío |
 |---|---|---|
-| **type-based** (la cota superior) · [`paper/regular_induced_typebased.tex`](paper/regular_induced_typebased.tex), [`paper/arxiv/`](paper/arxiv/) | **v1** — `f(n) ≤ (√(2e)+o(1))√n` como teorema **propio**. ⚠ **REFUTADA**: la crítica de Dyson–McKay del 12/08 desarmó las dos pruebas, se verificó punto por punto y es correcta.<br>**v2** — reposicionada: *conjetura de optimalidad* + Teorema **condicional** `F ≥ n^{1/2−ε}` bajo (LLT)+(COR) + lemas incondicionales nuevos (traza uniforme, overlap grande por anticoncentración, ponderado) | v1 anunciada 10/08 ([arXiv:2608.08169](https://arxiv.org/abs/2608.08169), endorsement de McKay) · **v2 enviada como replacement** (`submit/7951719`, 14/08), tras un gate de tres revisores que cazó un bug de paridad en (LLT) |
-| **(RAM)** · [`paper/RAM_esqueleto_2026-08-16.md`](paper/RAM_esqueleto_2026-08-16.md) | `T1 = 0,5356` condicional a (H1) + la vara · `T2 = 0,5224` condicional **sólo** a la vara | **NO enviado.** Completo en estructura y prosa; falta LaTeX y las dos pruebas centrales. Tres gates adversariales, el último cerró **32 hallazgos** ([`GATE3`](paper/GATE3_2026-08-16.md)) |
+| **type-based** (la cota superior) · [`paper/publicados/regular_induced_typebased.tex`](paper/publicados/regular_induced_typebased.tex), [`paper/publicados/arxiv/`](paper/publicados/arxiv/) | **v1** — `f(n) ≤ (√(2e)+o(1))√n` como teorema **propio**. ⚠ **REFUTADA**: la crítica de Dyson–McKay del 12/08 desarmó las dos pruebas, se verificó punto por punto y es correcta.<br>**v2** — reposicionada: *conjetura de optimalidad* + Teorema **condicional** `F ≥ n^{1/2−ε}` bajo (LLT)+(COR) + lemas incondicionales nuevos (traza uniforme, overlap grande por anticoncentración, ponderado) | v1 anunciada 10/08 ([arXiv:2608.08169](https://arxiv.org/abs/2608.08169), endorsement de McKay) · **v2 enviada como replacement** (`submit/7951719`, 14/08), tras un gate de tres revisores que cazó un bug de paridad en (LLT) |
+| **(RAM)** · [`paper/ram/RAM_esqueleto_2026-08-16.md`](paper/ram/RAM_esqueleto_2026-08-16.md) | `T1 = 0,5356` condicional a (H1) + la vara · `T2 = 0,5224` condicional **sólo** a la vara | **NO enviado.** Completo en estructura y prosa; falta LaTeX y las dos pruebas centrales. Tres gates adversariales, el último cerró **32 hallazgos** ([`GATE3`](paper/ram/GATE3_2026-08-16.md)) |
 
 ⚠ **Los dos van en direcciones opuestas** (uno acota `f` por arriba, el otro por abajo) y no
 comparten maquinaria salvo el (LLT). No mezclarlos.
@@ -601,7 +602,7 @@ se cuentan los subconjuntos que inducen subgrafos regulares clasificándolos por
 de adyacencia (**"traza"**) a un conjunto testigo — **sin invocar Ramsey en ningún paso**.
 
 Los mecanismos están escritos para leerse sueltos en
-[`paper/RAM_esqueleto_2026-08-16.md`](paper/RAM_esqueleto_2026-08-16.md) §1:
+[`paper/ram/RAM_esqueleto_2026-08-16.md`](paper/ram/RAM_esqueleto_2026-08-16.md) §1:
 
 | mecanismo | qué hace, y su límite medido |
 |---|---|
@@ -634,12 +635,12 @@ F.3c′ en banda ancha                             la nota de re-entrada
 re-etiquetar B.2 de Medido a Probado             LaTeX: los 2 lemas centrales + referencias
 ```
 
-El esqueleto (`paper/RAM_esqueleto_2026-08-16.md`) está **completo en estructura y
+El esqueleto (`paper/ram/RAM_esqueleto_2026-08-16.md`) está **completo en estructura y
 prosa**: enunciados con sus etiquetas, mecanismos (§1), la sección técnica en prosa (§3),
 los entierros con certificado (§4) y el trabajo relacionado (§5). Cuatro revisiones a
 mano y tres gates adversariales; el último cerró **32 hallazgos**
-([`paper/GATE3_2026-08-16.md`](paper/GATE3_2026-08-16.md)), incluidos dos que cambiaban
-enunciados. Validaciones con scripts y logs: [`paper/validaciones/`](paper/validaciones/)
+([`paper/ram/GATE3_2026-08-16.md`](paper/ram/GATE3_2026-08-16.md)), incluidos dos que cambiaban
+enunciados. Validaciones con scripts y logs: [`paper/ram/validaciones/`](paper/ram/validaciones/)
 ([gist público](https://gist.github.com/arielelevy/fb3bf43fa8f6afeb22c0ea5b9298a06f), 44
 archivos).
 
@@ -814,7 +815,7 @@ negativos y los instrumentos.)*
 ### (c) Negativos con certificado — esto es lo que ahorra meses
 
 Un negativo con prueba vale más que una intuición positiva, y acá hay muchos. Detalle en
-§5 y en [`PARA_EL_QUE_SIGA.md`](PARA_EL_QUE_SIGA.md) §2.
+§5 y en [`PARA_EL_QUE_SIGA.md`](historia/PARA_EL_QUE_SIGA_archivo_2026-10-08.md) §2.
 
 - **Ninguna ruta de Ramsey puede resolver #82** (`hom = max(ω,α) ≤ 2·log₂n`, Erdős 1947).
   Esto **cierra una familia entera de ataques**, no una técnica.

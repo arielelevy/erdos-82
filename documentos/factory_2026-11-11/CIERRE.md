@@ -1,7 +1,9 @@
 # Cierre de la factory del 11/11/2026
 
-Procedencia: coordinadora Claude Code (claude-fable-5-2). Frentes: 13 agentes Claude en tres olas
-(A–E; A2–E2; G1–G4 y T). Objetivo en Factory de Lienzo: `ab6c5cbfba82a725448b33f3`.
+Procedencia: coordinadora Claude Code (claude-fable-5-2). Frentes: 15 frentes Claude en tres olas
+(A–E; A2–E2; G1–G4 y T). Los cinco informes de la ola 1 (A–E) están entregados, E incluido.
+Verificación cruzada de la ola 1 contra sus informes (13/11): `VERIFICACION_ola1_2026-11-13.md`.
+Objetivo en Factory de Lienzo: `ab6c5cbfba82a725448b33f3`.
 **Pausa por pedido de Ariel al terminar la ola. #82 sigue abierto. Ningún resultado tiene gate
 multiagente: lo máximo es «autor + gate de un agente independiente con instrumento propio».**
 Informes completos: una carpeta por frente en este directorio; código y logs en
@@ -11,9 +13,9 @@ Informes completos: una carpeta por frente en este directorio; código y logs en
 
 | Resultado | Fuente | Estado |
 |---|---|---|
-| Lema `H_r`: `H_r(G)=P4[rG,K_r[G],K_r[G],rG]` retiene `≤ ½+1/(2r)−1/(2rn)` en todo halving, `|S| ≤ 2N+2n−2`, `F(H_r(G)) = 2rF(G)` (`r ≥ 2`) | A | Autor + gates A2 (CP-SAT) y G1 (literal) |
-| **Teorema de equivalencia**: #82 ⟺ `P_L[θ=½]` con `sup L·ε_L = ∞` ⟺ cada clase `F ≤ L ln m` es finita | A §5 | Autor (gate del lema); redactado |
-| Barrera para todo `θ ∈ [½,1)`: `ρ ≤ θ+(1−θ)/(2r_L)`, `L·a < 1,94·λ*`; lema REG de regularización; curva exacta `ρ_r(θ)=max(½, θ+(1−θ)/(2r))` | C2 | Autor + gate G1 |
+| Lema `H_r`: `H_r(G)=P4[rG,K_r[G],K_r[G],rG]` retiene `≤ ½+1/(2r)−1/(2rn)` en todo halving, `|S| ≤ 2N+2n−2`, `F(H_r(G)) = 2rF(G)` (`r ≥ 2`) | A | Lema del 10/10 gateado por A (0 bloqueantes, 0 graves, 6 menores); constantes afinadas de A + gates A2 (CP-SAT) y G1 (literal) |
+| **Teorema de equivalencia**: #82 ⟺ `P_L[θ=½]` con `sup L·ε_L = ∞` ⟺ cada clase `F ≤ L ln m` es finita | A §5 | Redactado y probado por A, sin gate propio; el lema que usa sí tiene gate (A2) |
+| Barrera para todo `θ ∈ [½,1)`: `ρ ≤ θ+(1−θ)/(2r_L)`, `L·a < 1,94·λ*`; lema REG de regularización; curva exacta `ρ_r(θ)=max(½, θ+(1−θ)/(2r))` | C2 (primeras versiones: A §5.4 y C7 de E, ambas sin gate) | Autor + gate G1 |
 | T3: pareja fija literal con `θ < ½` cumple `L·a ≤ λ*` | C2, prueba reparada por G1 (Lema G1-B) | Enunciado + reparación + gate G4 |
 | **Corolario**: `P_L` literal de pareja fija con `sup L·a_L = ∞` equivale a #82, sin endgame | C2 | Cuelga de lo anterior |
 | Teoremas U y A: `EST_σ ∧ Q ⟹ #82`; forma unificada con pareja variable por host; única condición `sup L·ε(L) = ∞` | C | Autor + gate A2 |
@@ -22,14 +24,23 @@ Informes completos: una carpeta por frente en este directorio; código y logs en
 | Lema N1: una sustitución no puede obstruir todas las parejas | C2 | Autor, sin gate |
 | Cografos: reducción exacta de la retención mínima a un juego finito; `t ≥ 8951/15881` óptimo para `Δ ≤ 9` | E2 | Autor + gate G2 (36/36 pares recomputados) |
 | Herramientas de spread grande (L0, L1, T2, C3, C4, T5, C6) | E | Autor, sin gate |
+| E3e: cluster graphs, multipartitos completos y grafos umbral tienen `h ≥ m/2` | E §9.1 | Autor, sin gate (elemental) |
+| Prop. 1 (casi-extremales no descienden), Lema R (repetición ⟹ descenso), Lema H-het (retención `≤ ½+1/r−1/N` con módulos distintos), Lema P (perturbación de grado `k` no borra el descenso), `F(G□K₂) ≤ 2F^{≤1}(G)` | B | Autor, sin gate |
+| Equivalencia de las dos formas de Q, (Q-h) ⟺ (Q-cl) | C §1 | Autor + gate A2 |
 | Lema G4-S (forma exacta de G1-B: un solo borrado) | G4 | Autor, sin gate |
 
 ## 2. Retractaciones y refutaciones
 
 - ⛔ **EST tal como la propuso la coordinadora** (FACTORY.md §2): insuficiente sin cláusula de
-  spread en el descenso (B y C, independientes). Sobrevive como EST_σ, que es un caso del Teorema U.
+  spread en el descenso (B y C, independientes). No es una refutación de la implicación: es que la
+  prueba por presupuesto no existe para esa forma (C §0). **EST pasa a EST_σ** (B la llama EST\*,
+  con `κ(L)`), que es un caso del Teorema U. El texto de FACTORY.md §2 queda como estaba; el
+  reemplazo es la ola 2a.
 - ⛔ **«Todas las obstrucciones conocidas son sustituciones»** (FACTORY.md §2): falso para el
-  cociente. `Q_t` con cruce cíclico o bent es primo, sin casi-gemelos, y retiene ½ (D, E).
+  cociente. `Q_t` con cruce cíclico es primo, sin casi-gemelos (distancia mínima entre filas 2),
+  con retención exactamente ½ y `F = t = |H|/2` (D, fuerza bruta `t = 4..12`). `Q_t` con cruce bent
+  es primo y sin gemelos; retención ½ exacta a `t = 8` y cota `< ½+(2+σ₂)/t → ½` condicional al lema
+  de sustitución entera del 10/10, sin gate (E §8). Las dos tienen F lineal: no tocan EST.
 - ⛔ **A1 (COLAPSO)**: refutado por B2 con el grafón T4 de 4 partes (`ρ* = ½` exacto,
   `χ_{9/20} = 17/40`), en aritmética racional. Vale en 2 partes, aditivos y rango uno positivo.
 - ⛔ **E3f (cografos con `s ≥ 2` retienen `≥ 3/5`)**: refutado por E2,
@@ -48,6 +59,8 @@ Informes completos: una carpeta por frente en este directorio; código y logs en
 
 - **Censo exacto `n ≤ 10`** (D, 12.293.427 clases): la retención mínima no separa por estructura;
   los primos igualan el mínimo global; a `n ≤ 10` resistir el halving va con F *chico*, no grande.
+  Retención mínima por orden `n = 4..10`: 3/4, 4/5, 4/6, 4/7, 4/8, 5/9, 6/10. Los dos extremales de
+  `n = 8` son `Q_4` (cruce cíclico, primo; cruce de bloques, `= H_2(K_1)`). `n = 11` no se corrió.
 - **Hosts con F chico, `n = 12..24`** (D2): exceso `h − n/2 ≤ 2` en 191 hosts certificados;
   «despegada» refutada por testigo a `n = 20`. ⚠ **Control de poder fallido desde `n = 16`**
   (no reencuentra `Q_t`): cada mínimo es cota superior, sin inferior.
@@ -86,10 +99,12 @@ chico**, pegado al endgame Q; caso mínimo nombrado: **TC-2** (de spread 2 a spr
    preserven grados, siembra desde familias estructuradas, y la bicirculante de T sin correr.
 3. **Partir de la técnica de AKS** (Prop 2.2 y §4), no redescubrirla.
 4. **Gate multiagente** del bloque §1 antes de llevarlo al paper; gates pendientes: N1, G4-S,
-   las cuentas de G3 §1.4–1.5, las herramientas de E.
+   las cuentas de G3 §1.4–1.5, las herramientas de E, el teorema de equivalencia (A §5), los
+   lemas de B y el censo de D (D §7 pide recomputar `h` y primalidad desde la definición).
 5. Pendientes que no se descartan: T1 (`H_r` heterogéneo con anti-multiplicación) y T3 (doble
    cubierta) de B; `inf t(δ,s) > ½` en cografos; A1′; `Q_32` bent; `n = 28, 32` de D2 y T;
-   que `2N+2n−2` se alcanza (medido).
+   que `2N+2n−2` se alcanza (medido); E3b restringida a `s ≥ 2` y E3d en cografos (E; E3d sin
+   violaciones hasta `n = 18` según E2, sigue abierta).
 
 ## 7. Operativo
 

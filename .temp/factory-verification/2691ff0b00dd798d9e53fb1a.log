@@ -1,0 +1,25 @@
+code=0
+stdout:
+code=0 git ls-files --error-unmatch documentos/factory_2026-11-11/FACTORY.md documentos/factory_2026-11-11/CIERRE.md documentos/factory_2026-11-11/PROPUESTA_modo_research_lienzo.md documentos/factory_2026-11-11/A/INFORME.md documentos/factory_2026-11-11/B/INFORME.md documentos/factory_2026-11-11/C/INFORME.md documentos/factory_2026-11-11/D/INFORME.md documentos/factory_2026-11-11/E/INFORME.md codigo/factory_2026-11-11/A/hr_gate.jl codigo/factory_2026-11-11/A/cuantificadores.jl codigo/factory_2026-11-11/B/B_hetero_Hr.jl codigo/factory_2026-11-11/B/B_censo_perfiles.jl codigo/factory_2026-11-11/C/C_presupuesto.jl codigo/factory_2026-11-11/C/C_familias.jl codigo/factory_2026-11-11/D/censo.jl codigo/factory_2026-11-11/D/datos/analisis_n4_10.md codigo/factory_2026-11-11/E/E_Qt_bent.py codigo/factory_2026-11-11/E/E_colapso.py
+codigo/factory_2026-11-11/A/cuantificadores.jl
+codigo/factory_2026-11-11/A/hr_gate.jl
+codigo/factory_2026-11-11/B/B_censo_perfiles.jl
+codigo/factory_2026-11-11/B/B_hetero_Hr.jl
+codigo/factory_2026-11-11/C/C_familias.jl
+codigo/factory_2026-11-11/C/C_presupuesto.jl
+codigo/factory_2026-11-11/D/censo.jl
+codigo/factory_2026-11-11/D/datos/analisis_n4_10.md
+codigo/factory_2026-11-11/E/E_Qt_bent.py
+codigo/factory_2026-11-11/E/E_colapso.py
+documentos/factory_2026-11-11/A/INFORME.md
+documentos/factory_2026-11-11/B/INFORME.md
+documentos/factory_2026-11-11/C/INFORME.md
+documentos/factory_2026-11-11/CIERRE.md
+documentos/factory_2026-11-11/D/INFORME.md
+documentos/factory_2026-11-11/E/INFORME.md
+documentos/factory_2026-11-11/FACTORY.md
+documentos/factory_2026-11-11/PROPUESTA_modo_research_lienzo.md
+
+OK: ESTADO listo para integrar y 1 prueba(s) declarada(s) en verde
+
+stderr:

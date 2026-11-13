@@ -1,0 +1,19 @@
+[dualidad] 1500 casos (n=3..25, U y W al azar): max |LP_U - (k/2+R_U/2)| = 1.78e-13 en (23, 22, 0.0)  (2.7s)
+[sandwich chico] 102 pares (G,D), n=4..7: violaciones de h_D <= OPT* o LP_V <= OPT*: 0
+[tabla E §6] estrella K_1,39: s=38 LP_V/m=0.5250 R_V/m=0.0500 (autor: 0.5250, 0.0500)
+[tabla E §6] Q_t bent t=8: m=16 s=7 cruce regular=True (4) LP_V/m=0.5625 R_V/m=0.1250 (autor 0.125) sM/m=0.875 desv L1 rel=0.1429
+     C6 (1)(2)(3): True True True
+[tabla E §6] Q_t bent t=32: m=64 s=31 cruce regular=True (16) LP_V/m=0.5156 R_V/m=0.0313 (autor 0.0312) sM/m=0.969 desv L1 rel=0.0323
+     C6 (1)(2)(3): True True True
+[C6 aleatorio] 397 grafos con R_V/m<1: violaciones 0
+[H_r(I_n)] n=10 r=25 m=1000 s=490 (fórmula 2N-n=490) Δ=740 t=55.4 tau=0.454 s>4t+1: True h=h_(s/2)=510
+    C3: (1-tau)m/2 - sqrt m = 241.2 <= h = 510: True
+    T2 con LP_V<=OPT*: (1-tau)LP_V(s/2) - sqrt m = 246.7 <= h = 510: True  (LP_V/m=0.5100)
+    L1 uniforme a=0.274: éxito conjunto 198/200 (cota probada > 0.36); max |d_S - z|/t = 0.67
+    C4 (eps=0.0220): min Psi(Y)/cota sobre Y muestreados y por copias = 1.9615 (debe ser > 1)
+[H_r(I_n)] n=10 r=50 m=2000 s=990 (fórmula 2N-n=990) Δ=1490 t=81.8 tau=0.332 s>4t+1: True h=h_(s/2)=1010
+    C3: (1-tau)m/2 - sqrt m = 623.7 <= h = 1010: True
+    T2 con LP_V<=OPT*: (1-tau)LP_V(s/2) - sqrt m = 630.3 <= h = 1010: True  (LP_V/m=0.5050)
+    L1 uniforme a=0.335: éxito conjunto 199/200 (cota probada > 0.36); max |d_S - z|/t = 0.75
+    C4 (eps=0.0110): min Psi(Y)/cota sobre Y muestreados y por copias = 1.5665 (debe ser > 1)
+FIN

@@ -1,0 +1,21 @@
+M=2 etiquetados: spread<=1: 2, no regulares: 0 | sin clase: 0 | no exclusivos: 0 | (b) con F<ceil(2M/3): 0 | (b) con h2>0: 0
+   histograma (clase, h_2): Pair{Tuple{Symbol, Int64}, Int64}[]
+  0.285084 seconds (754.78 k allocations: 36.348 MiB, 5.73% gc time, 534.34% compilation time)
+M=3 etiquetados: spread<=1: 8, no regulares: 6 | sin clase: 0 | no exclusivos: 0 | (b) con F<ceil(2M/3): 0 | (b) con h2>0: 0
+   histograma (clase, h_2): [(:b, 0) => 6]
+  0.029086 seconds (37.64 k allocations: 1.830 MiB, 98.40% compilation time)
+M=4 etiquetados: spread<=1: 32, no regulares: 24 | sin clase: 0 | no exclusivos: 0 | (b) con F<ceil(2M/3): 0 | (b) con h2>0: 0
+   histograma (clase, h_2): [(:b, 0) => 12, (:c, 0) => 12]
+  0.000092 seconds (693 allocations: 37.828 KiB)
+M=5 etiquetados: spread<=1: 264, no regulares: 250 | sin clase: 0 | no exclusivos: 0 | (b) con F<ceil(2M/3): 0 | (b) con h2>0: 0
+   histograma (clase, h_2): [(:b, 0) => 50, (:d, 4) => 200]
+  0.000134 seconds (4.83 k allocations: 233.867 KiB)
+M=6 etiquetados: spread<=1: 3382, no regulares: 3210 | sin clase: 0 | no exclusivos: 0 | (b) con F<ceil(2M/3): 0 | (b) con h2>0: 0
+   histograma (clase, h_2): [(:b, 0) => 120, (:d, 5) => 3090]
+  0.000511 seconds (12.90 k allocations: 686.836 KiB)
+M=7 etiquetados: spread<=1: 83658, no regulares: 82726 | sin clase: 0 | no exclusivos: 0 | (b) con F<ceil(2M/3): 0 | (b) con h2>0: 0
+   histograma (clase, h_2): [(:b, 0) => 462, (:d, 6) => 82264]
+  0.023611 seconds (171.84 k allocations: 9.183 MiB)
+M=8 etiquetados: spread<=1: 3730344, no regulares: 3684408 | sin clase: 0 | no exclusivos: 0 | (b) con F<ceil(2M/3): 0 | (b) con h2>0: 0
+   histograma (clase, h_2): [(:b, 0) => 1316, (:d, 7) => 3683092]
+  2.862657 seconds (7.38 M allocations: 450.127 MiB, 0.75% gc time)

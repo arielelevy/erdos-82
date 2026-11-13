@@ -1,0 +1,35 @@
+== G3 §1.3: c(eps) de AKS Thm 1.2 con p = 1/2 (log10) ==
+  eps=0.5   log10 c(eps) = -431.2
+  eps=0.25  log10 c(eps) = -2,204.5
+  eps=0.1   log10 c(eps) = -17,748.6
+  eps=0.05  log10 c(eps) = -83,012.2
+  (traducción: (1+eps)-nearly regular en H o en H̄ ⟹ spr <= eps*delta <= eps*|Y|; densidad máx(q,1-q) >= 1/2 exacto)
+
+== G3 §1.4(i): exponente c y verificación por adversario ==
+  casos: 4800; violaciones de 'orden final >= mu0 n^c / ln n': 0
+  min (ln(final/mu0)/ln n)/c sobre los casos = 1.0016 (G3: >= 1 salvo el factor ln m)
+  c(kappa=0.5, mu0=0.5) = 0.666667
+  c(kappa=0.5, mu0=0.1) = 0.375804
+  c(kappa=0.9, mu0=0.5) = 0.233132
+
+== G3 §1.4(ii): las dos ramas ==
+  C=1.0  m=1e20 : Δ/δ <= 1.072802 (1+O(m^-0.1 sqrt ln m): 1.067861); Turán m/(Δ+1) = 1e8.00 >= m^0.4 / 2: True
+  C=1.0  m=1e50 : Δ/δ <= 1.000107 (1+O(m^-0.1 sqrt ln m): 1.000107); Turán m/(Δ+1) = 1e20.00 >= m^0.4 / 2: True
+  C=1.0  m=1e100: Δ/δ <= 1.000000 (1+O(m^-0.1 sqrt ln m): 1.000000); Turán m/(Δ+1) = 1e40.00 >= m^0.4 / 2: True
+  C=1.0  m=1e200: Δ/δ <= 1.000000 (1+O(m^-0.1 sqrt ln m): 1.000000); Turán m/(Δ+1) = 1e80.00 >= m^0.4 / 2: True
+  C=10.0 m=1e20 : Δ/δ <= 3.111524 (1+O(m^-0.1 sqrt ln m): 1.678614); Turán m/(Δ+1) = 1e8.00 >= m^0.4 / 2: True
+  C=10.0 m=1e50 : Δ/δ <= 1.001074 (1+O(m^-0.1 sqrt ln m): 1.001073); Turán m/(Δ+1) = 1e20.00 >= m^0.4 / 2: True
+  C=10.0 m=1e100: Δ/δ <= 1.000000 (1+O(m^-0.1 sqrt ln m): 1.000000); Turán m/(Δ+1) = 1e40.00 >= m^0.4 / 2: True
+  C=10.0 m=1e200: Δ/δ <= 1.000000 (1+O(m^-0.1 sqrt ln m): 1.000000); Turán m/(Δ+1) = 1e80.00 >= m^0.4 / 2: True
+  primer m = 10^k con Δ/δ <= 1+0.1 en la rama densa (C=1): k = 19
+  primer m = 10^k con Δ/δ <= 1+0.01 en la rama densa (C=1): k = 30
+
+== G3 §1.5: exponente del paso en spread lineal ==
+  kappa=0.5 gamma=0.5: eps=kappa*gamma=0.25, log10 mu0 = -2,204.5, a = 1.365e-04
+  kappa=0.5 gamma=0.1: eps=kappa*gamma=0.05, log10 mu0 = -83,012.2, a = 3.626e-06
+  kappa=0.9 gamma=0.9: eps=kappa*gamma=0.81, log10 mu0 = -132.6, a = 3.449e-04
+  a(mu) creciente en mu (kappa=1/2, grilla): True
+  a(ρ=mu, θ=kappa*mu) = 0.365368 vs ln(1/k)/ln(1/(k mu)) = 0.365368
+
+== Prop 1.5 de AKS con K = 2: 7K n/log n = 14 n/log n; f(n,c) creciente en c ==
+  (c < 2 ⟹ f(n,c) <= f(n,2) <= 14 n/log n: cuenta de una línea)

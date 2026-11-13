@@ -1,0 +1,40 @@
+pares totales: 2484
+Q regular: 422 pares, Q irregular: 2062 pares
+fallas spr(H)=n spr(Q)+s_G: 0
+fallas N1(1) h_D(H) >= q h_D(G): 0 ; A(H)>=A(G): 0 ; F(H)>=F(Q)F(G): 0
+fallas N1(2) A(H) >= 1-ln(q/2)/ln(s/spr+(G)): 0
+margen mínimo de N1(2) (A(H) - cota): 0.000000
+pares con A(H) < min(A(Q),A(G)) ("crea"): 74
+  crea: q=3 n=5 sQ=1 sG=3 sH=8 A(H)=0.7935 A(Q)=NaN A(G)=0.7969 Q=[2, 1, 0] G=[14, 1, 1, 1, 0]
+  crea: q=3 n=5 sQ=1 sG=2 sH=7 A(H)=0.6770 A(Q)=NaN A(G)=0.6781 Q=[2, 1, 0] G=[10, 5, 2, 1, 0]
+  crea: q=3 n=5 sQ=1 sG=3 sH=8 A(H)=0.7543 A(Q)=NaN A(G)=0.7969 Q=[2, 1, 0] G=[14, 5, 3, 1, 0]
+  crea: q=3 n=5 sQ=1 sG=3 sH=8 A(H)=0.7935 A(Q)=NaN A(G)=0.7969 Q=[2, 1, 0] G=[30, 5, 3, 1, 1]
+  crea: q=3 n=5 sQ=1 sG=3 sH=8 A(H)=0.7935 A(Q)=NaN A(G)=0.7969 Q=[6, 1, 1] G=[14, 13, 3, 3, 0]
+  crea: q=3 n=5 sQ=1 sG=3 sH=8 A(H)=0.7543 A(Q)=NaN A(G)=0.7969 Q=[6, 1, 1] G=[30, 13, 3, 3, 1]
+  crea: q=3 n=5 sQ=1 sG=3 sH=8 A(H)=0.7935 A(Q)=NaN A(G)=0.7969 Q=[6, 1, 1] G=[30, 13, 11, 7, 1]
+  crea: q=3 n=5 sQ=1 sG=2 sH=7 A(H)=0.6770 A(Q)=NaN A(G)=0.6781 Q=[6, 1, 1] G=[30, 21, 11, 5, 3]
+  crea: q=4 n=5 sQ=1 sG=3 sH=8 A(H)=0.7758 A(Q)=NaN A(G)=0.7969 Q=[2, 1, 0, 0] G=[14, 5, 3, 1, 0]
+  crea: q=4 n=5 sQ=1 sG=3 sH=8 A(H)=0.7758 A(Q)=NaN A(G)=0.7969 Q=[10, 5, 2, 1] G=[14, 1, 1, 1, 0]
+  crea: q=4 n=5 sQ=1 sG=3 sH=8 A(H)=0.7543 A(Q)=NaN A(G)=0.7969 Q=[10, 5, 2, 1] G=[14, 5, 3, 1, 0]
+  crea: q=4 n=5 sQ=1 sG=3 sH=8 A(H)=0.7758 A(Q)=NaN A(G)=0.7969 Q=[10, 5, 2, 1] G=[30, 5, 3, 1, 1]
+  crea: q=4 n=5 sQ=1 sG=3 sH=8 A(H)=0.7758 A(Q)=NaN A(G)=0.7969 Q=[10, 5, 2, 1] G=[14, 13, 3, 3, 0]
+  crea: q=4 n=5 sQ=1 sG=3 sH=8 A(H)=0.7543 A(Q)=NaN A(G)=0.7969 Q=[10, 5, 2, 1] G=[30, 13, 3, 3, 1]
+  crea: q=4 n=5 sQ=1 sG=3 sH=8 A(H)=0.7758 A(Q)=NaN A(G)=0.7969 Q=[10, 5, 2, 1] G=[30, 13, 11, 7, 1]
+q=3 n=2: min A(H)=0.4150 (sQ=1 sG=0 A(Q)=NaN A(G)=NaN)
+q=3 n=3: min A(H)=0.6309 (sQ=1 sG=0 A(Q)=NaN A(G)=NaN)
+q=3 n=4: min A(H)=0.5850 (sQ=0 sG=2 A(Q)=NaN A(G)=0.5850)
+q=3 n=5: min A(H)=0.6770 (sQ=1 sG=2 A(Q)=NaN A(G)=0.6781)
+q=4 n=1: min A(H)=0.5850 (sQ=2 sG=0 A(Q)=0.5850 A(G)=NaN)
+q=4 n=2: min A(H)=0.5850 (sQ=1 sG=0 A(Q)=NaN A(G)=NaN)
+q=4 n=3: min A(H)=0.6309 (sQ=1 sG=0 A(Q)=NaN A(G)=NaN)
+q=4 n=4: min A(H)=0.5693 (sQ=1 sG=1 A(Q)=NaN A(G)=NaN)
+q=4 n=5: min A(H)=0.5693 (sQ=1 sG=0 A(Q)=NaN A(G)=NaN)
+q=5 n=1: min A(H)=0.6781 (sQ=2 sG=0 A(Q)=0.6781 A(G)=NaN)
+q=5 n=2: min A(H)=0.6781 (sQ=1 sG=0 A(Q)=NaN A(G)=NaN)
+q=5 n=3: min A(H)=0.7149 (sQ=2 sG=0 A(Q)=0.6781 A(G)=NaN)
+q=5 n=4: min A(H)=0.5850 (sQ=0 sG=2 A(Q)=NaN A(G)=0.5850)
+q=6 n=1: min A(H)=0.4150 (sQ=2 sG=0 A(Q)=0.4150 A(G)=NaN)
+q=6 n=2: min A(H)=0.4150 (sQ=1 sG=0 A(Q)=NaN A(G)=NaN)
+q=6 n=3: min A(H)=0.6131 (sQ=2 sG=0 A(Q)=0.4150 A(G)=NaN)
+  5.020447 seconds (4.93 M allocations: 241.624 MiB, 1.07% gc time, 42.62% compilation time)
+FIN

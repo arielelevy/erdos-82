@@ -1,0 +1,134 @@
+id	n	dmin	dmax	spread	grados	primo	modulo	origen	autor
+ds2_m24_s1	24	11	13	2	11:12,13:12	True		inst_chico_ds2.txt	h=18 F=12
+ds2_m16_s1	16	7	9	2	7:8,9:8	True		inst_chico_ds2.txt	h=12 F=9
+ds2_m16_s2	16	7	9	2	7:8,9:8	True		inst_chico_ds2.txt	h=13 F=8
+ds2_m16_s3	16	7	9	2	7:8,9:8	True		inst_chico_ds2.txt	h=13 F=9
+ds2_m16_s4	16	7	9	2	7:8,9:8	True		inst_chico_ds2.txt	h=13 F=9
+ds2_m24_s2	24	11	13	2	11:12,13:12	True		inst_chico_ds2.txt	h=18 F=12
+ds2_m24_s3	24	11	13	2	11:12,13:12	True		inst_chico_ds2.txt	h=18 F=13
+ds2_m24_s4	24	11	13	2	11:12,13:12	True		inst_chico_ds2.txt	h=17 F=12
+ds2_m32_s1	32	15	17	2	15:16,17:16	True		inst_chico_ds2.txt	h=27 F=15
+ds2_m32_s2	32	15	17	2	15:16,17:16	True		inst_chico_ds2.txt	h=25 F=15
+ds2_m32_s3	32	15	17	2	15:16,17:16	True		inst_chico_ds2.txt	h=26 F=17
+ds2_m32_s4	32	15	17	2	15:16,17:16	True		inst_chico_ds2.txt	h=24 F=16
+ds2_m40_s1	40	19	21	2	19:20,21:20	True		inst_chico_ds2.txt	h=28 F=17
+ds2_m40_s2	40	19	21	2	19:20,21:20	True		inst_chico_ds2.txt	h=29 F=18
+ds2_m40_s3	40	19	21	2	19:20,21:20	True		inst_chico_ds2.txt	h=28 F=20
+ds2_m40_s4	40	19	21	2	19:20,21:20	True		inst_chico_ds2.txt	h=28 F=18
+ds1_m16_s1	16	7	8	1	7:8,8:8	True		inst_chico_resto.txt	h=-1 F=9
+ds1_m24_s1	24	11	12	1	11:12,12:12	True		inst_chico_resto.txt	h=-1 F=12
+ds1_m16_s2	16	7	8	1	7:8,8:8	True		inst_chico_resto.txt	h=-1 F=9
+ds1_m16_s3	16	7	8	1	7:8,8:8	True		inst_chico_resto.txt	h=-1 F=13
+ds1_m16_s4	16	7	8	1	7:8,8:8	True		inst_chico_resto.txt	h=-1 F=10
+ds1_m24_s2	24	11	12	1	11:12,12:12	True		inst_chico_resto.txt	h=-1 F=13
+ds1_m24_s3	24	11	12	1	11:12,12:12	True		inst_chico_resto.txt	h=-1 F=14
+ds1_m24_s4	24	11	12	1	11:12,12:12	True		inst_chico_resto.txt	h=-1 F=14
+ds1_m32_s1	32	15	16	1	15:16,16:16	True		inst_chico_resto.txt	h=-1 F=16
+ds1_m32_s2	32	15	16	1	15:16,16:16	True		inst_chico_resto.txt	h=-1 F=14
+ds1_m32_s3	32	15	16	1	15:16,16:16	True		inst_chico_resto.txt	h=-1 F=16
+ds1_m32_s4	32	15	16	1	15:16,16:16	True		inst_chico_resto.txt	h=-1 F=16
+ds1_m40_s1	40	19	20	1	19:20,20:20	True		inst_chico_resto.txt	h=-1 F=18
+ds1_m40_s2	40	19	20	1	19:20,20:20	True		inst_chico_resto.txt	h=-1 F=18
+ds1_m40_s3	40	19	20	1	19:20,20:20	True		inst_chico_resto.txt	h=-1 F=18
+ds1_m40_s4	40	19	20	1	19:20,20:20	True		inst_chico_resto.txt	h=-1 F=18
+rm1_m16_s1	16	7	8	1	7:4,8:12	True		inst_chico_resto.txt	h=-1 F=9
+rm1_m24_s1	24	11	12	1	11:8,12:16	True		inst_chico_resto.txt	h=-1 F=13
+rm1_m16_s2	16	7	8	1	7:8,8:8	True		inst_chico_resto.txt	h=-1 F=10
+rm1_m16_s3	16	7	8	1	7:6,8:10	True		inst_chico_resto.txt	h=-1 F=9
+rm1_m16_s4	16	7	8	1	7:6,8:10	True		inst_chico_resto.txt	h=-1 F=10
+rm1_m24_s2	24	11	12	1	11:6,12:18	True		inst_chico_resto.txt	h=-1 F=13
+rm1_m24_s3	24	11	12	1	11:2,12:22	True		inst_chico_resto.txt	h=-1 F=13
+rm1_m24_s4	24	11	12	1	11:10,12:14	True		inst_chico_resto.txt	h=-1 F=14
+rm1_m32_s1	32	15	16	1	15:10,16:22	True		inst_chico_resto.txt	h=-1 F=16
+rm1_m32_s2	32	15	16	1	15:10,16:22	True		inst_chico_resto.txt	h=-1 F=16
+rm1_m32_s3	32	15	16	1	15:14,16:18	True		inst_chico_resto.txt	h=-1 F=16
+rm1_m32_s4	32	15	16	1	15:12,16:20	True		inst_chico_resto.txt	h=-1 F=17
+rm1_m40_s3	40	19	20	1	19:12,20:28	True		inst_chico_resto.txt	h=-1 F=18
+rm1_m40_s1	40	19	20	1	19:8,20:32	True		inst_chico_resto.txt	h=-1 F=18
+rm1_m40_s4	40	19	20	1	19:10,20:30	True		inst_chico_resto.txt	h=-1 F=18
+rm1_m40_s2	40	19	20	1	19:6,20:34	True		inst_chico_resto.txt	h=-1 F=17
+gnp_m16_s1	16	4	11	7	4:2,5:1,6:3,7:1,8:4,9:1,10:3,11:1	True		inst_chico_resto.txt	h=-1 F=6
+gnp_m24_s1	24	9	17	8	9:2,10:2,11:8,12:3,13:3,14:2,16:3,17:1	True		inst_chico_resto.txt	h=-1 F=12
+gnp_m16_s2	16	4	11	7	4:1,5:1,6:2,7:2,8:3,9:3,10:2,11:2	True		inst_chico_resto.txt	h=-1 F=8
+gnp_m16_s3	16	4	10	6	4:1,5:4,6:2,7:4,8:3,10:2	True		inst_chico_resto.txt	h=-1 F=8
+gnp_m16_s4	16	6	11	5	6:2,7:2,8:8,9:1,10:2,11:1	True		inst_chico_resto.txt	h=-1 F=8
+gnp_m24_s2	24	8	17	9	8:1,9:1,10:3,11:7,12:4,13:1,14:1,15:2,16:1,17:3	True		inst_chico_resto.txt	h=-1 F=11
+gnp_m24_s3	24	7	15	8	7:1,8:1,10:2,11:5,12:5,13:5,14:4,15:1	True		inst_chico_resto.txt	h=-1 F=12
+gnp_m24_s4	24	8	16	8	8:1,9:1,10:3,11:7,12:3,13:6,15:2,16:1	True		inst_chico_resto.txt	h=-1 F=11
+gnp_m32_s1	32	9	23	14	9:1,10:1,11:1,12:1,13:2,14:4,15:3,16:6,17:5,18:6,21:1,23:1	True		inst_chico_resto.txt	h=-1 F=14
+gnp_m32_s2	32	8	22	14	8:1,11:1,12:1,13:4,14:5,15:5,16:1,17:4,18:2,19:3,20:1,21:3,22:1	True		inst_chico_resto.txt	h=-1 F=14
+gnp_m32_s3	32	11	22	11	11:1,12:3,13:1,14:8,15:4,16:6,17:3,18:1,19:2,20:1,21:1,22:1	True		inst_chico_resto.txt	h=-1 F=14
+gnp_m32_s4	32	11	21	10	11:2,12:3,13:3,14:7,15:6,16:6,17:1,19:1,20:2,21:1	True		inst_chico_resto.txt	h=-1 F=13
+gnp_m40_s1	40	15	23	8	15:4,16:4,17:5,18:3,19:6,20:6,21:8,22:3,23:1	True		inst_chico_resto.txt	h=-1 F=16
+gnp_m40_s2	40	11	24	13	11:1,14:5,15:1,16:3,17:8,18:3,19:5,20:5,21:4,22:1,23:3,24:1	True		inst_chico_resto.txt	h=-1 F=16
+gnp_m40_s3	40	12	25	13	12:1,13:2,15:1,17:4,18:8,19:3,20:4,21:8,22:4,23:3,24:1,25:1	True		inst_chico_resto.txt	h=-1 F=17
+gnp_m40_s4	40	15	27	12	15:2,16:2,17:4,18:9,19:9,20:5,21:4,22:2,23:2,27:1	True		inst_chico_resto.txt	h=-1 F=16
+pal1_m13_s1	13	5	6	1	5:6,6:7	True		inst_chico_resto.txt	h=-1 F=7
+pal1_m17_s1	17	7	8	1	7:8,8:9	True		inst_chico_resto.txt	h=-1 F=11
+pal1_m29_s1	29	13	14	1	13:14,14:15	True		inst_chico_resto.txt	h=-1 F=14
+pal1_m37_s1	37	17	18	1	17:18,18:19	True		inst_chico_resto.txt	h=-1 F=19
+pal1_m41_s1	41	19	20	1	19:20,20:21	True		inst_chico_resto.txt	h=-1 F=20
+ds1_m64_s2	64	31	32	1	31:32,32:32	True		inst_ds1.txt	h=-1 F=-1
+ds1_m56_s3	56	27	28	1	27:28,28:28	True		inst_ds1.txt	h=-1 F=-1
+ds1_m48_s4	48	23	24	1	23:24,24:24	True		inst_ds1.txt	h=-1 F=-1
+ds1_m48_s1	48	23	24	1	23:24,24:24	True		inst_ds1.txt	h=-1 F=-1
+gnp_m48_s1	48	17	29	12	17:1,18:1,19:2,20:5,21:4,22:3,23:3,24:10,25:7,26:6,27:3,28:1,29:2	True		inst_gnp.txt	h=-1 F=-1
+gnp_m64_s2	64	23	40	17	23:1,24:1,26:1,27:4,28:4,29:6,30:8,31:5,32:5,33:4,34:5,35:6,36:7,37:2,38:3,40:2	True		inst_gnp.txt	h=-1 F=-1
+gnp_m48_s4	48	17	31	14	17:1,18:1,20:8,21:6,22:7,23:3,24:5,25:6,26:3,27:4,28:1,29:1,30:1,31:1	True		inst_gnp.txt	h=-1 F=-1
+gnp_m56_s3	56	17	35	18	17:2,20:1,21:3,22:3,23:2,25:11,26:4,27:7,28:6,29:6,30:5,31:3,33:1,34:1,35:1	True		inst_gnp.txt	h=-1 F=-1
+ds1_m48_s2	48	23	24	1	23:24,24:24	True		inst_grande_ds1.txt	h=-1 F=-1
+ds1_m56_s1	56	27	28	1	27:28,28:28	True		inst_grande_ds1.txt	h=-1 F=-1
+ds1_m56_s2	56	27	28	1	27:28,28:28	True		inst_grande_ds1.txt	h=-1 F=-1
+ds1_m64_s1	64	31	32	1	31:32,32:32	True		inst_grande_ds1.txt	h=-1 F=-1
+ds2_m48_s1	48	23	25	2	23:24,25:24	True		inst_grande_ds2.txt	h=-1 F=-1
+ds2_m48_s2	48	23	25	2	23:24,25:24	True		inst_grande_ds2.txt	h=-1 F=-1
+ds2_m56_s1	56	27	29	2	27:28,29:28	True		inst_grande_ds2.txt	h=-1 F=-1
+ds2_m56_s2	56	27	29	2	27:28,29:28	True		inst_grande_ds2.txt	h=-1 F=-1
+ds2_m64_s1	64	31	33	2	31:32,33:32	True		inst_grande_ds2.txt	h=-1 F=-1
+ds2_m64_s2	64	31	33	2	31:32,33:32	True		inst_grande_ds2.txt	h=-1 F=-1
+gnp_m48_s2	48	14	28	14	14:1,17:1,18:3,19:1,20:2,21:1,22:10,23:5,24:5,25:6,26:7,27:2,28:4	True		inst_grande_gnp.txt	h=-1 F=-1
+gnp_m56_s1	56	21	39	18	21:1,22:4,23:2,24:5,25:5,26:4,27:7,28:5,29:3,30:4,31:8,32:3,34:2,35:1,36:1,39:1	True		inst_grande_gnp.txt	h=-1 F=-1
+gnp_m56_s2	56	20	38	18	20:2,22:1,23:1,24:4,25:4,26:6,27:10,28:2,29:9,30:7,31:2,32:2,33:2,35:1,36:1,37:1,38:1	True		inst_grande_gnp.txt	h=-1 F=-1
+gnp_m64_s1	64	24	40	16	24:1,25:1,27:4,28:6,29:5,30:7,31:6,32:5,33:7,34:5,35:4,36:8,37:3,38:1,40:1	True		inst_grande_gnp.txt	h=-1 F=-1
+pal1_m61_s1	61	29	30	1	29:30,30:31	True		inst_grande_pal1.txt	h=-1 F=-1
+pal1_m53_s1	53	25	26	1	25:26,26:27	True		inst_grande_pal1.txt	h=-1 F=-1
+rm1_m48_s1	48	23	24	1	23:16,24:32	True		inst_grande_rm1.txt	h=-1 F=-1
+rm1_m48_s2	48	23	24	1	23:10,24:38	True		inst_grande_rm1.txt	h=-1 F=-1
+rm1_m56_s1	56	27	28	1	27:10,28:46	True		inst_grande_rm1.txt	h=-1 F=-1
+rm1_m56_s2	56	27	28	1	27:12,28:44	True		inst_grande_rm1.txt	h=-1 F=-1
+rm1_m64_s1	64	31	32	1	31:18,32:46	True		inst_grande_rm1.txt	h=-1 F=-1
+rm1_m64_s2	64	31	32	1	31:12,32:52	True		inst_grande_rm1.txt	h=-1 F=-1
+med_h1s2_24_seed40619_gnp	24	10	12	2	10:12,11:2,12:10	True		inst_h1s2_24.txt	h=15 F=12
+med_h1s2_28_seed40623_gnp	28	14	16	2	14:14,15:2,16:12	True		inst_h1s2_28.txt	h=17 F=13
+S_Fs1_n24_rc_seed64376	24	9	10	1	9:12,10:12	True		med2_Fs1_24.log	val=10 spread=1 F=10 F1=24 primo=true
+S_Fs1_n24_sbm_seed16862	24	9	10	1	9:10,10:14	True		med2_Fs1_24.log	val=10 spread=1 F=10 F1=24 primo=true
+S_Fs1_n24_rc_seed32700	24	10	11	1	10:12,11:12	True		med2_Fs1_24.log	val=10 spread=1 F=10 F1=24 primo=true
+S_Fs1_n24_gnp_seed40619	24	11	12	1	11:10,12:14	True		med2_Fs1_24.log	val=10 spread=1 F=10 F1=24 primo=true
+S_Fs1_n24_sbm_seed48538	24	11	12	1	11:16,12:8	True		med2_Fs1_24.log	val=10 spread=1 F=10 F1=24 primo=true
+S_Fs1_n24_gnp_seed8943	24	11	12	1	11:8,12:16	True		med2_Fs1_24.log	val=10 spread=1 F=10 F1=24 primo=true
+S_Fs1_n24_circ_seed56457	24	12	13	1	12:14,13:10	True		med2_Fs1_24.log	val=10 spread=1 F=10 F1=24 primo=true
+S_Fs1_n24_circ_seed24781	24	16	17	1	16:12,17:12	True		med2_Fs1_24.log	val=10 spread=1 F=10 F1=24 primo=true
+S_Fs2_n24_gnp_seed8943	24	10	12	2	10:5,11:6,12:13	True		med_Fs2_24.log	val=10 spread=2 F=10 F1=18 primo=true
+S_Fs2_n24_gnp_seed40619	24	10	12	2	10:10,11:8,12:6	True		med_Fs2_24.log	val=10 spread=2 F=10 F1=18 primo=true
+S_Fs2_n24_rc_seed64376	24	10	12	2	10:7,11:4,12:13	True		med_Fs2_24.log	val=10 spread=2 F=10 F1=19 primo=true
+S_Fs2_n24_sbm_seed16862	24	11	13	2	11:13,12:2,13:9	True		med_Fs2_24.log	val=10 spread=2 F=10 F1=18 primo=true
+S_Fs2_n24_sbm_seed48538	24	10	12	2	10:5,11:10,12:9	True		med_Fs2_24.log	val=10 spread=2 F=10 F1=20 primo=true
+S_Fs2_n24_rc_seed32700	24	11	13	2	11:8,12:8,13:8	True		med_Fs2_24.log	val=10 spread=2 F=10 F1=18 primo=true
+S_Fs2_n24_circ_seed24781	24	11	13	2	11:13,12:2,13:9	True		med_Fs2_24.log	val=10 spread=2 F=10 F1=18 primo=true
+S_Fs2_n24_circ_seed56457	24	11	13	2	11:12,12:6,13:6	True		med_Fs2_24.log	val=10 spread=2 F=10 F1=19 primo=true
+S_h1s2_n24_circ_seed24781	24	14	16	2	14:11,15:2,16:11	True		med_h1s2_24.log	val=15 spread=2 F=12 F1=15 primo=true
+S_h1s2_n24_sbm_seed16862	24	9	11	2	9:11,10:2,11:11	True		med_h1s2_24.log	val=15 spread=2 F=13 F1=15 primo=true
+S_h1s2_n24_rc_seed64376	24	10	12	2	10:9,11:4,12:11	True		med_h1s2_24.log	val=15 spread=2 F=12 F1=15 primo=true
+S_h1s2_n24_circ_seed56457	24	12	14	2	12:12,13:2,14:10	True		med_h1s2_24.log	val=15 spread=2 F=12 F1=15 primo=true
+S_h1s2_n24_sbm_seed48538	24	11	13	2	11:12,12:2,13:10	True		med_h1s2_24.log	val=15 spread=2 F=12 F1=15 primo=true
+S_h1s2_n24_gnp_seed40619	24	10	12	2	10:12,11:2,12:10	True		med_h1s2_24.log	val=15 spread=2 F=12 F1=15 primo=true
+S_h1s2_n24_gnp_seed8943	24	10	12	2	10:12,12:12	True		med_h1s2_24.log	val=15 spread=2 F=12 F1=15 primo=true
+S_h1s2_n24_rc_seed32700	24	12	14	2	12:10,13:4,14:10	True		med_h1s2_24.log	val=15 spread=2 F=12 F1=15 primo=true
+S_h1s2_n28_sbm_seed48542	28	8	10	2	8:12,9:4,10:12	True		med_h1s2_28.log	val=18 spread=2 F=14 F1=18 primo=true
+S_h1s2_n28_circ_seed56461	28	9	11	2	9:11,10:4,11:13	True		med_h1s2_28.log	val=18 spread=2 F=15 F1=18 primo=true
+S_h1s2_n28_sbm_seed16866	28	10	12	2	10:12,11:2,12:14	True		med_h1s2_28.log	val=18 spread=2 F=12 F1=18 primo=true
+S_h1s2_n28_circ_seed24785	28	12	14	2	12:13,13:4,14:11	True		med_h1s2_28.log	val=18 spread=2 F=13 F1=18 primo=true
+S_h1s2_n28_gnp_seed8947	28	13	15	2	13:12,14:4,15:12	True		med_h1s2_28.log	val=18 spread=2 F=13 F1=18 primo=true
+S_h1s2_n28_gnp_seed40623	28	14	16	2	14:14,15:2,16:12	True		med_h1s2_28.log	val=17 spread=2 F=13 F1=17 primo=true
+S_h1s2_n28_rc_seed32704	28	13	15	2	13:13,14:2,15:13	True		med_h1s2_28.log	val=17 spread=2 F=13 F1=17 primo=true
+S_h1s2_n28_rc_seed64380	28	13	15	2	13:13,14:6,15:9	True		med_h1s2_28.log	val=18 spread=2 F=15 F1=18 primo=true

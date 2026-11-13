@@ -1,0 +1,13 @@
+M=6 T[K2] (|H|=12, 40 muestras): h_1/|H| en [0.6667, 0.9167]; max F(H)/F(T) = 2.000
+M=6 T[2K1] (|H|=12, 40 muestras): h_1/|H| en [0.6667, 0.9167]; max F(H)/F(T) = 2.000
+M=7 T[K2] (|H|=14, 40 muestras): h_1/|H| en [0.6429, 0.9286]; max F(H)/F(T) = 2.000
+M=7 T[2K1] (|H|=14, 40 muestras): h_1/|H| en [0.6429, 0.9286]; max F(H)/F(T) = 2.000
+M=8 T[K2] (|H|=16, 40 muestras): h_1/|H| en [0.6875, 0.9375]; max F(H)/F(T) = 2.400
+M=8 T[2K1] (|H|=16, 40 muestras): h_1/|H| en [0.6875, 0.9375]; max F(H)/F(T) = 2.000
+M=9 T[K2] (|H|=18, 40 muestras): h_1/|H| en [0.7222, 0.9444]; max F(H)/F(T) = 2.400
+M=9 T[2K1] (|H|=18, 40 muestras): h_1/|H| en [0.7222, 0.9444]; max F(H)/F(T) = 2.000
+M=10 T[K2] (|H|=20, 16 muestras): h_1/|H| en [0.7500, 0.9500]; max F(H)/F(T) = 2.333
+M=10 T[2K1] (|H|=20, 16 muestras): h_1/|H| en [0.7000, 0.9500]; max F(H)/F(T) = 2.000
+M=11 T[K2] (|H|=22, 16 muestras): h_1/|H| en [0.7273, 0.9091]; max F(H)/F(T) = 2.333
+M=11 T[2K1] (|H|=22, 16 muestras): h_1/|H| en [0.7273, 0.9545]; max F(H)/F(T) = 2.167
+  1.260680 seconds (3.98 M allocations: 225.143 MiB, 3.95% gc time, 82.27% compilation time)

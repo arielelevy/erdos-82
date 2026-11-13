@@ -1,0 +1,10 @@
+testigo [98, 57, 56, 22, 14, 7, 1]: simétrico=true s=3 mejor banda admisible=1 h=5 fallas L0=0
+testigo [1988, 1988, 1987, 2000, 1992, 1984, 191, 127, 575, 319, 63]: simétrico=true s=2 mejor banda admisible=1 h=10 fallas L0=0
+n=4 etiquetados con s>=2: 32 | banda*<n/2: 0 | min banda*/n=0.7500 | fallas L0: 0
+  0.151326 seconds (249.19 k allocations: 12.139 MiB, 8.94% gc time, 268.00% compilation time)
+n=5 etiquetados con s>=2: 760 | banda*<n/2: 0 | min banda*/n=0.6000 | fallas L0: 0
+  0.000661 seconds (48.07 k allocations: 1.403 MiB)
+n=6 etiquetados con s>=2: 29386 | banda*<n/2: 0 | min banda*/n=0.5000 | fallas L0: 0
+  0.019114 seconds (2.11 M allocations: 60.622 MiB, 17.40% gc time)
+n=7 etiquetados con s>=2: 2013494 | banda*<n/2: 84700 | min banda*/n=0.1429 | fallas L0: 0
+  1.128567 seconds (177.66 M allocations: 4.931 GiB, 10.21% gc time)

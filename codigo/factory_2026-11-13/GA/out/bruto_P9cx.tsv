@@ -1,0 +1,21 @@
+# hilos=4
+P9cx_m12_r0	12	2	5	7	8	11	f59	7ff	0.0
+P9cx_m12_r1	12	2	5	7	8	11	e5b	bff	0.0
+P9cx_m12_r2	12	2	5	7	8	11	1bf	7ff	0.0
+P9cx_m12_r3	12	2	5	7	9	11	bee	7ff	0.0
+P9cx_m12_r4	12	2	5	7	8	11	773	7ff	0.0
+P9cx_m16_r0	16	2	7	9	10	15	a775	7fff	0.0
+P9cx_m16_r1	16	2	7	9	10	15	e93b	7fff	0.0
+P9cx_m16_r2	16	2	7	9	8	15	2e2d	bfff	0.0
+P9cx_m16_r3	16	2	7	9	9	15	5e69	bfff	0.0
+P9cx_m16_r4	16	2	7	9	9	15	372e	7fff	0.0
+P9cx_m20_r0	20	2	9	11	10	19	36fa	dffff	0.0
+P9cx_m20_r1	20	2	9	11	11	19	48f9b	7ffff	0.0
+P9cx_m20_r2	20	2	9	11	12	19	cb5ce	bffff	0.0
+P9cx_m20_r3	20	2	9	11	14	19	f1bdb	f7fff	0.0
+P9cx_m20_r4	20	2	9	11	12	19	17fd1	dffff	0.0
+P9cx_m24_r0	24	2	11	13	13	23	6ea6b4	efffff	0.0
+P9cx_m24_r1	24	2	11	13	14	23	72fba4	bfffff	0.0
+P9cx_m24_r2	24	2	11	13	12	23	36df10	dfffff	0.0
+P9cx_m24_r3	24	2	11	13	13	23	cae572	bfffff	0.0
+P9cx_m24_r4	24	2	11	13	13	23	e8959b	efffff	0.0

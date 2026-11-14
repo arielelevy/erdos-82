@@ -1,0 +1,17 @@
+{
+  "idCorrida": "2026-11-13T23-43-10.223Z-14592",
+  "estado": "568df1392583feff",
+  "resultados": [
+    {
+      "id": "q0-instrumentos-vm",
+      "codigo": 0,
+      "error": null,
+      "ms": 36529,
+      "huella": "39c7bd04d6c9b6f0",
+      "cola": "[stderr]\ntest_abelian_cosets_and_srg_neighborhoods (__main__.Instruments.test_abelian_cosets_and_srg_neighborhoods) ... ok\ntest_circulant_coverage_and_paley_control (__main__.Instruments.test_circulant_coverage_and_paley_control) ... ok\ntest_cp_against_all_unlabelled_graphs_through_five (__main__.Instruments.test_cp_against_all_unlabelled_graphs_through_five) ... ok\ntest_double_copy_gadget_failure (__main__.Instruments.test_double_copy_gadget_failure) ... ok\ntest_homogeneous_templates_on_irregular_hosts (__main__.Instruments.test_homogeneous_templates_on_irregular_hosts) ... ok\ntest_threshold_does_not_assume_exact_sizes_are_monotone (__main__.Instruments.test_threshold_does_not_assume_exact_sizes_are_monotone) ... ok\ntest_unknown_and_invalid_are_not_unsat (__main__.Instruments.test_unknown_and_invalid_are_not_unsat) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 1.750s\n\nOK\n\n",
+      "fallas": [],
+      "salida": "salidas/q0-instrumentos-vm.log",
+      "salidaIntento": "intentos/2026-11-13T23-43-10.223Z-14592/salidas/q0-instrumentos-vm.intento-1.log"
+    }
+  ]
+}

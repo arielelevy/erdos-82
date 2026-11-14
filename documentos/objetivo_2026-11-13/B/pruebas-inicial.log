@@ -1,0 +1,26 @@
+Enable succeeded: 
+[stdout]
+49a79608c2d3f80146ccd8668fb12986b00b82016c344c5e7d000e1b64a93a1b  q0_enum.cpp
+b34f7c003a506e17d0e0a1ec49cf7847066b416a343b6b79234a89b7df9b706d  census.py
+20c91d9eb26296bb4aeed742d6998ad344fa8025ae4a36f54c1b9414dd1a1aa9  test_q0.py
+{"test":"enumeration_oracle_and_complement","labelled_graphs":33867,"failures":0}
+{"paley_neighborhood_controls":[5,13,17,29]}
+{"cp_vs_independent_enumeration_graphs": 51}
+{"invalid_gadget_inputs": 1098}
+{"universal_two_type_templates": 12}
+B_Q0_EXIT=0
+
+[stderr]
+test_abelian_cosets_and_srg_neighborhoods (__main__.Instruments.test_abelian_cosets_and_srg_neighborhoods) ... ok
+test_circulant_coverage_and_paley_control (__main__.Instruments.test_circulant_coverage_and_paley_control) ... ok
+test_cp_against_all_unlabelled_graphs_through_five (__main__.Instruments.test_cp_against_all_unlabelled_graphs_through_five) ... ok
+test_double_copy_gadget_failure (__main__.Instruments.test_double_copy_gadget_failure) ... ok
+test_threshold_does_not_assume_exact_sizes_are_monotone (__main__.Instruments.test_threshold_does_not_assume_exact_sizes_are_monotone) ... ok
+test_two_type_universal_templates (__main__.Instruments.test_two_type_universal_templates) ... ok
+test_unknown_and_invalid_are_not_unsat (__main__.Instruments.test_unknown_and_invalid_are_not_unsat) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.296s
+
+OK
+

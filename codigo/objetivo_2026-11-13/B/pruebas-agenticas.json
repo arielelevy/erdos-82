@@ -1,0 +1,25 @@
+{
+  "nombre": "Q0-instrumentos-remotos",
+  "raiz": "../../..",
+  "resultados": ".temp/B/pruebas",
+  "reglas": [
+    "Todo el cómputo y las pruebas de grafos corren exclusivamente en erdos3.",
+    "El máximo exacto requiere testigo y exclusión exhaustiva o INFEASIBLE por encima; UNKNOWN nunca certifica exactitud.",
+    "El complemento conserva F y conmuta con borrar un vértice."
+  ],
+  "precondiciones": [],
+  "casos": [
+    {
+      "id": "q0-instrumentos-vm",
+      "comando": ["node", "codigo/objetivo_2026-11-13/B/verify_vm.mjs"],
+      "cwd": ".",
+      "timeoutMs": 280000,
+      "cubre": [
+        "codigo/objetivo_2026-11-13/B/q0_enum.cpp",
+        "codigo/objetivo_2026-11-13/B/census.py",
+        "codigo/objetivo_2026-11-13/B/verify_vm.mjs"
+      ]
+    }
+  ],
+  "mutaciones": []
+}

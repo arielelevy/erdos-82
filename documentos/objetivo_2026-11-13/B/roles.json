@@ -1,0 +1,44 @@
+{
+  "actor": "Codex, misma sesión del frente de ola 2",
+  "modo": "secuencial",
+  "mision": "Verificar los instrumentos propios de Q0 sin cómputo local ni gate independiente",
+  "mantenimiento_suite": {
+    "conserva": "Certificados anteriores D2/GA como referencia del contrato SAT/UNSAT/UNKNOWN; no se modifican ni se vuelven a ejecutar",
+    "extiende": "Un caso focal remoto verifica el nuevo barrido de todos los vértices, el censo de circulantes y controles algebraicos; B3 se amplió a n=3,t=3 con un delta específico antes de fijar baseline",
+    "retira": [],
+    "costo": "No se midió ahorro de suite; no se repite una global ajena"
+  },
+  "cierre": {
+    "caso_final_codigo": 0,
+    "runner_final_codigo": 0,
+    "caso_final_ms": 35243,
+    "metodos_python": 7,
+    "segundos_python_final": 1.752,
+    "baseline": "Fijado por IA después de leer casos y salidas; copia conservada en pruebas-baseline.json",
+    "compuerta": "ESCALAR",
+    "compuerta_codigo": 3,
+    "pendientes_compuerta": ["sin medición de mutación", "casos sin aceptar por una persona", "requisitos sin aceptar por una persona"],
+    "incidencia_entorno": "Node→git devuelve EPERM dentro del sandbox; compuerta repetida fuera del sandbox, sin repetir tests",
+    "evidencia": ["pruebas-final.json", "pruebas-final.log", "compuerta.md", "evidencia.json.gz", "TABLAS.md"],
+    "entrada_datos": "evidencia.json.gz está versionada; el comando exige que la auditoría de los datos persistentes de VM reproduzca su SHA-256 exacto",
+    "revision_transporte": "Se añadió summarize.py y el hash de la evidencia al comando de Factory; se comprobó el cambio sin repetir ningún censo",
+    "regresion_crlf": {
+      "motivo_medido": "core.autocrlf=true; ninguna .gitattributes versionada en la raíz",
+      "preparacion": "Copia de los diez archivos de código a .temp/B/checkout con CRLF y copia binaria del gzip versionado; sin escrituras Git",
+      "comando": ["node", ".temp/B/checkout/codigo/objetivo_2026-11-13/B/verify_vm.mjs"],
+      "codigo": 0,
+      "metodos_python": 7,
+      "segundos_python": 1.750,
+      "total_transporte": "no medido por separado",
+      "log": "pruebas-crlf.log",
+      "alcance": "Verificador actual con normalización de texto; todo el cálculo de grafos sigue en erdos3"
+    }
+  },
+  "roles": [
+    {"rol":"Explorer","actor":"Codex","modo":"secuencial","inicioUtc":null,"finUtc":null,"entradas":["OBJETIVO.md §3.2 y §4","código D2 de decisión","git ls-files"],"salidas":["CRITERIO.md",".temp/B/pruebas/blueprint.nuevo.json"],"comandos":[],"limitaciones":["Instrumento CLI, sin interfaz web; exploración inicial estática, no se afirma ejecución observada","No se registraron marcas horarias exactas del cambio de rol"]},
+    {"rol":"Analyser","actor":"Codex","modo":"secuencial","inicioUtc":null,"finUtc":null,"entradas":["Encargo y dos aclaraciones de coordinadora","blueprint.nuevo.json"],"salidas":[".temp/B/pruebas/requisitos.nuevo.json"],"comandos":[],"limitaciones":["Los puntajes se fundamentan en la cita común del requisito; sin aceptación humana --aceptar"]},
+    {"rol":"Designer","actor":"Codex","modo":"secuencial","inicioUtc":null,"finUtc":null,"entradas":["requisitos.nuevo.json","CRITERIO.md"],"salidas":["codigo/objetivo_2026-11-13/B/test_q0.py","codigo/objetivo_2026-11-13/B/pruebas-agenticas.json",".temp/B/pruebas/casos.nuevo.json"],"comandos":[{"argv":["node","<plugin>/runner/trazabilidad.mjs","codigo/objetivo_2026-11-13/B/pruebas-agenticas.json"],"codigo":1,"log":"Señales de formato por suite agrupada; no hay casos aceptados"}],"limitaciones":["La ejecución de pruebas focales está autorizada por el encargo; las propuestas no se presentan como aceptadas por --aceptar","Sin mutación: batería focal de un instrumento nuevo, sin umbral de mutación autorizado"]},
+    {"rol":"Executor","actor":"Codex","modo":"secuencial","inicioUtc":"2026-11-13T23:11:00.165Z","finUtc":null,"entradas":["pruebas-agenticas.json","fuentes desplegadas en erdos3","evidencia.json.gz versionada"],"salidas":["pruebas-inicial.log","pruebas-inicial.json","pruebas-unitarias.log","pruebas-unitarias.json","pruebas-final.log","pruebas-final.json"],"comandos":[{"argv":["node","C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.37/runner/ejecutar.mjs","codigo/objetivo_2026-11-13/B/pruebas-agenticas.json"],"codigo":1,"codigo_caso":0,"ms_caso":35102,"log":"pruebas-inicial.log"},{"argv":["/home/azureuser/venv/bin/python","test_q0.py","/usr/bin/nauty-geng","Instruments.test_homogeneous_templates_on_irregular_hosts"],"cwd":"erdos3:/home/azureuser/objetivo_2026-11-13/B","codigo":0,"segundos":1.452,"log":"erdos3:/home/azureuser/objetivo_2026-11-13/B/results/template-check.log"},{"argv":["node","C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.37/runner/ejecutar.mjs","codigo/objetivo_2026-11-13/B/pruebas-agenticas.json","--fijar"],"codigo":0,"codigo_caso":0,"ms_caso":36529,"log":"pruebas-unitarias.log"},{"argv":["node","C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.37/runner/ejecutar.mjs","codigo/objetivo_2026-11-13/B/pruebas-agenticas.json","--fijar"],"codigo":0,"codigo_caso":0,"ms_caso":35243,"log":"pruebas-final.log","alcance":"Mismo caso ampliado con auditoría de datos y vínculo al archivo versionado"}],"limitaciones":["El runner inicial no encontró baseline; se conservó el código 1","Todo el cálculo de grafos corrió en VM; el runner local sólo transportó y registró","No hay hora de fin separada del rol registrada"]},
+    {"rol":"Detective","actor":"Codex","modo":"secuencial","inicioUtc":"2026-11-13T23:12:00Z","finUtc":null,"entradas":["pruebas-inicial.json","pruebas-inicial.log","salidas de validadores"],"salidas":["CODE_REVIEW.md","INFORME.md §3"],"comandos":[],"limitaciones":["0 fallos de los siete métodos Python; 33.867 grafos del oráculo C++ y 51 del contraste CP-SAT sin diferencias","La falta de baseline no es fallo de un test ni PASS de compuerta; se puede fijar por IA tras revisar la evidencia, sin --aceptar","Las propuestas de blueprint, requisitos y casos no están aceptadas por una persona; no hay gate independiente"]}
+  ]
+}

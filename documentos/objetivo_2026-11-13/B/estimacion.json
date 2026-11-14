@@ -1,0 +1,1 @@
+{"conservative_wall_seconds": 369.2438286131544, "estimated_wall_seconds": 246.16255240876959, "limitation": "Extrapolation of generator partitions, not a runtime guarantee", "pipelines": 12, "run_optional_cell": true, "safety_factor": 1.5, "sample_graphs": 201664, "sample_shards": 24, "target_graphs": 21609301}

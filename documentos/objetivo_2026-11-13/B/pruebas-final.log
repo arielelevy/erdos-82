@@ -1,0 +1,30 @@
+Enable succeeded: 
+[stdout]
+49a79608c2d3f80146ccd8668fb12986b00b82016c344c5e7d000e1b64a93a1b  q0_enum.cpp
+b34f7c003a506e17d0e0a1ec49cf7847066b416a343b6b79234a89b7df9b706d  census.py
+421049c3a6d49c983effc9dc32c5b30fca11c775ea52b1cf89de78f48ab4ed4f  test_q0.py
+6539abb84e4731db236a63c24ae4f6430ef2bf7dcac1f9b192aa03c81e10af52  summarize.py
+{"test":"enumeration_oracle_and_complement","labelled_graphs":33867,"failures":0}
+{"paley_neighborhood_controls":[5,13,17,29]}
+{"cp_vs_independent_enumeration_graphs": 51}
+{"invalid_gadget_inputs": 1098}
+{"types": 2, "templates": 128, "universal": 12, "irregular_hosts_regularized": 72}
+{"types": 3, "templates": 32768, "universal": 68, "irregular_hosts_regularized": 408}
+{"bytes": 25712, "sha256": "8780d61a6f094e2b41085f4e7ca913d7a8170834a71326887440dcd2e8d91b66", "circulants": 1854, "all_circulants_exact": true, "regular_direct": 25546000, "regular_logical": 50724122, "regular_cells": 44}
+8780d61a6f094e2b41085f4e7ca913d7a8170834a71326887440dcd2e8d91b66  results/DELIVERABLE.json.gz
+B_Q0_EXIT=0
+
+[stderr]
+test_abelian_cosets_and_srg_neighborhoods (__main__.Instruments.test_abelian_cosets_and_srg_neighborhoods) ... ok
+test_circulant_coverage_and_paley_control (__main__.Instruments.test_circulant_coverage_and_paley_control) ... ok
+test_cp_against_all_unlabelled_graphs_through_five (__main__.Instruments.test_cp_against_all_unlabelled_graphs_through_five) ... ok
+test_double_copy_gadget_failure (__main__.Instruments.test_double_copy_gadget_failure) ... ok
+test_homogeneous_templates_on_irregular_hosts (__main__.Instruments.test_homogeneous_templates_on_irregular_hosts) ... ok
+test_threshold_does_not_assume_exact_sizes_are_monotone (__main__.Instruments.test_threshold_does_not_assume_exact_sizes_are_monotone) ... ok
+test_unknown_and_invalid_are_not_unsat (__main__.Instruments.test_unknown_and_invalid_are_not_unsat) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.752s
+
+OK
+

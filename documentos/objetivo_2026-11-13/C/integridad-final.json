@@ -1,0 +1,17 @@
+{
+  "idCorrida": "2026-11-14T01-04-16.777Z-28880",
+  "estado": "f7b609eb1d67d13c",
+  "resultados": [
+    {
+      "id": "C-integridad-local",
+      "codigo": 0,
+      "error": null,
+      "ms": 55,
+      "huella": "26cce8b7426d95b3",
+      "cola": "{\"integrity\":\"ok\",\"recordedHost\":\"erdos3\",\"evidenceSha256\":\"5db8f6c8bca897b27f39374f18d343523e89e14518b91641abe203b3894a68fd\",\"receiptSha256\":\"18c8dccdcc3c171fe53d1868c5f36807094d13c488ba3d920d5409ba2cc60e79\",\"localMathematicalExecution\":false}\n",
+      "fallas": [],
+      "salida": "salidas/C-integridad-local.log",
+      "salidaIntento": "intentos/2026-11-14T01-04-16.777Z-28880/salidas/C-integridad-local.intento-1.log"
+    }
+  ]
+}

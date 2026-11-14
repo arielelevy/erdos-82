@@ -1,0 +1,19 @@
+{
+  "nombre": "C-integridad-de-certificados-remotos",
+  "raiz": "../../..",
+  "resultados": "codigo/objetivo_2026-11-13/C/.temp/A/pruebas",
+  "reglas": [
+    "Toda construcción y prueba matemática se ejecuta en erdos3; Node local sólo transporta bytes.",
+    "El certificado ZS debe tener balance exacto, ausencia de parejas y caracteres constantes comprobados por un cálculo independiente.",
+    "La evidencia versionada debe coincidir exactamente con la reconstrucción remota; ninguna prueba cambia la referencia."
+  ],
+  "precondiciones": [],
+  "casos": [{
+    "id": "C-integridad-local",
+    "comando": ["node", "codigo/objetivo_2026-11-13/C/verify_artifact.mjs"],
+    "cwd": ".",
+    "timeoutMs": 10000,
+    "cubre": ["codigo/objetivo_2026-11-13/C/verify_artifact.mjs", "codigo/objetivo_2026-11-13/C/construct.py", "codigo/objetivo_2026-11-13/C/audit.py", "codigo/objetivo_2026-11-13/C/remote_run.py", "codigo/objetivo_2026-11-13/C/verify_vm.mjs"]
+  }],
+  "mutaciones": []
+}

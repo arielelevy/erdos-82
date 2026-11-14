@@ -1,0 +1,19 @@
+# Revisión proporcional del código de C
+
+2026-11-13. Codex, autor, sin gate independiente. Alcance fijado por el encargo: sólo los cuatro scripts nuevos de C, su config y los certificados. La ruta de este informe sigue la restricción explícita de escribir sólo en C/, que prevalece sobre la ubicación genérica del skill code-review.
+
+Revisión previa a ejecutar: fuentes simples, sin dependencias externas de Python, sin eval, sin secretos impresos, sin conexiones desde los cálculos. El transporte usa argv sin shell para Azure; el script remoto sólo recibe nombres fijos y cuerpos codificados en base64. La suscripción es explícita. No cambia NSG ni recursos compartidos, no usa SSH y no escribe Git.
+
+El constructor usa XOR y rango afín; el auditor no lo importa y trabaja con sumas enteras de coordenadas y los caracteres enumerados. Sus controles incluyen solución real y obstrucción real. Se revisó el orden de bits y la correspondencia con los índices de P. Se reforzó antes de ejecutar una aserción: verificar sólo los grados de P no acreditaba que fuera el 2K5 declarado; ahora el auditor comprueba cada entrada de ese inducido.
+
+El transporte transmite las fuentes locales en cada comprobación; compara SHA-256 normalizado LF de las tres fuentes remotas y compara la evidencia JSON byte por byte después de normalizar CRLF local. Sólo --export escribe el primer certificado; la verificación ordinaria no regenera referencias. Exige hostname erdos3 y dos sentinelas de éxito, además del código de Azure. El código remoto propaga excepciones y códigos no cero.
+
+Límites: dos algoritmos del mismo autor no son dos agentes ni M4; no se mide mutación ni se declara cobertura general. El programa de controles de orden seis recorre ocho modelos canónicos y particiones en parejas; la exhaustividad de la clasificación es la prueba de papel del informe, no un censo de todos los hosts. No hay cómputo de F/h1 ni búsqueda de umbrales Ramsey finitos.
+
+La ejecución remota dio código 0 en ambos cálculos; el runner final remoto salió 0 y fijó baseline tras revisar las salidas, con 35.718 ms incluidos Azure y transporte. Una consulta posterior de compuerta dio FAIL porque se habían copiado nuevos informes fuera de la carpeta de resultados y cambió la huella global; se conserva ese resultado y no se llama PASS.
+
+Delta pedido por la coordinadora a las 21:59: `verify_artifact.mjs` permite a Factory comprobar integridad con la VM apagada. Sólo lee texto, normaliza CRLF, calcula SHA-256 y compara valores congelados: no importa ni ejecuta Python, no genera grafos y no cuenta pares. Se revisaron todas las rutas relativas desde una copia limpia y los hashes contra los archivos reales. El recibo no es una firma criptográfica de un tercero: sirve para integridad reproducible del registro conservado, no como gate independiente ni sustitución de ejecutar matemáticas en VM. El caso vigente del plugin pasa a ser esta comprobación portátil; se conservan por separado las ejecuciones remotas anteriores.
+
+Hallazgo corregido en el delta: `.temp/` no estaba ignorada por el repo y los logs capturados fuera del directorio de resultados cambiaban la huella durante la corrida. Se midió con `git check-ignore` y se agregó sólo `codigo/objetivo_2026-11-13/C/.gitignore`, con `/.temp/`. No se modifica el ignore global ni se ocultan fuentes, evidencia versionada o informes. La comprobación local se repite por este fallo de metadatos; no se repite matemática en VM.
+
+Cierre del delta: caso local código 0 en 55 ms, igual al baseline, runner 0; compuerta ESCALAR (3), sin fallos, por falta de mutación y de aceptaciones humanas. La incidencia `spawn EPERM` dentro del sandbox se conserva como limitación de entorno; con permisos autorizados la misma prueba ejecutó correctamente. No quedaron hallazgos de código abiertos dentro de este alcance; permanecen el gate independiente y las aceptaciones del proceso.

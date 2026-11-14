@@ -1,9 +1,9 @@
-# Erdős Problem #82 — estado vigente (12/11/2026): abierto · P_L de pareja fija equivale a #82 · blanco: caso mínimo de spread 2
+# Erdős Problem #82 — estado vigente (13/11/2026): abierto · Q₀ y barrera k-local
 
 > **Este README dice el estado vigente y nada más.** El registro histórico está en
 > [`historia/`](historia/) (la versión previa de este archivo:
 > `historia/readme_archivo_2026-08-21.md`) y en las notas fechadas de
-> [`documentos/`](documentos/). Última reescritura completa: **2026-08-21**; bloque de estado vigente actualizado el **2026-11-12**
+> [`documentos/`](documentos/). Última reescritura completa: **2026-08-21**; bloque de estado vigente actualizado el **2026-11-13**
 > (lo fechado en agosto más abajo es registro de esa etapa y se lee con ese bloque).
 
 **El problema.** Sea `F(G) = max{|U| : G[U] es regular}` (mayor subgrafo *inducido* regular)
@@ -20,7 +20,7 @@ cota superior             f(n) <= C·sqrt(n)                  Dyson-McKay (arXiv
 
 ---
 
-## Estado vigente (12/11/2026)
+## Estado vigente (13/11/2026)
 
 **#82 sigue abierto.** La línea activa desde septiembre es la hipótesis fuerte *F chico*
 (suponer `F(G) ≤ K log n` y buscar contradicción); (RAM) está congelada y no se publican papers
@@ -34,12 +34,18 @@ intermedios. Lectura de entrada: [`AGENTS.md`](AGENTS.md) → [`PLAN_2026-08-22.
 | **Halving `P_L` de pareja fija** | **equivale a #82 en todas sus formas, sin endgame**: `θ=½` (lema `H_r`), `θ∈[½,1)` y `θ<½` (autor + gate de un agente; falta gate multiagente) | `documentos/factory_2026-11-11/` (A, C2, G1, G4) |
 | Reducción con pareja variable / descenso | `EST_σ ∧ Q ⟹ #82` (Teoremas U, A, B⁺; autor + gate) — la única forma que aún puede ser más débil que #82 | `factory_2026-11-11/` (C, A2, G2) |
 | Cografos | retención mínima = juego finito; constante óptima `8951/15881` hasta grado 9 (autor + gate) | `factory_2026-11-11/` (E2, G2) |
-| **Núcleo abierto** | halving en hosts casi-extremales de spread chico = endgame Q; caso mínimo **TC-2** (spread 2 → spread ≤ 1 con más de la mitad). Ronda del 13/11 (prueba contra gadget y gates de un agente): sin cierre; el blow-up por gemelos de un terminal de spread 1 queda como candidato a gadget | `factory_2026-11-11/CIERRE.md` §5–6 y §8; `documentos/factory_2026-11-13/` |
+| **Núcleo abierto** | endgame Q; caso mínimo nombrado **Q₀**, un regular menos un vértice. #82 implica Q₀; la transferencia inversa sigue abierta. Informes del autor, sin gate independiente | [Objetivo del 13/11](documentos/objetivo_2026-11-13/OBJETIVO.md), [Camino B](documentos/objetivo_2026-11-13/B/INFORME.md) |
+| **Bloques y suma cero (ola 3)** | la dicotomía exacta «solución o paridad obstructiva» tiene contraejemplos; los lifts con cruce c=1 tienen número Ramsey infinito para t≥2. Entierro de esa formulación, candidato del autor sin gate M4 | [Camino C](documentos/objetivo_2026-11-13/C/INFORME.md), [QA de ola 3](review/factory/0708e800e074-ola-3-qa.md) |
 
 Enterrado con testigo en noviembre: la conjetura EST sin control de spread, «toda obstrucción al
 halving es una sustitución», COLAPSO (A1) y la cota 3/5 en cografos. El 13/11 cayó P9 tal como estaba
 escrita («h₁ ≥ m/2 en spread 2 falla para m grande»), y N1 dejó de excluir los gadgets por gemelos.
 Detalle y retractaciones en el CIERRE. Cómputo: sólo en la VM de Azure (`AGENTS.md`), nunca en la PC local.
+
+La prueba portátil de C se corre con el runner `ejecutar.mjs` del plugin pruebas-agenticas y
+`codigo/objetivo_2026-11-13/C/pruebas-agenticas.json`. Su baseline está versionado en
+`codigo/objetivo_2026-11-13/C/qa/baseline.json`: permite verificar integridad sin encender la VM.
+La comprobación conserva la evidencia remota; no equivale al gate matemático M4.
 
 ---
 

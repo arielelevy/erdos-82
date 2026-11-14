@@ -1,0 +1,20 @@
+node:internal/child_process:486
+    throw new ErrnoException(err, 'spawn');
+          ^
+
+Error: spawn EPERM
+    at ChildProcess.spawn (node:internal/child_process:486:11)
+    at spawn (node:child_process:860:9)
+    at file:///C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.37/runner/lib.mjs:298:18
+    at new Promise (<anonymous>)
+    at correr (file:///C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.37/runner/lib.mjs:296:10)
+    at file:///C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.37/runner/ejecutar.mjs:69:19 {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'spawn'
+}
+
+Node.js v26.13.0
+
+codigoSalida=1
+El sandbox rechazó spawn antes de ejecutar el caso. El mismo comando, cwd y entradas se repitieron con require_escalated autorizado; véase runner-portabilidad.log.

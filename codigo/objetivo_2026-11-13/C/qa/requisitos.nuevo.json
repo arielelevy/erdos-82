@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requisitos": [{
+    "id":"C-integridad-portatil",
+    "fuente":"documentos/objetivo_2026-11-13/C/INFORME.md §8",
+    "cita":"No construye ni cuenta grafos, parejas ni caracteres y no sustituye una repetición matemática independiente.",
+    "coherencia":3,"completitud":3,"testabilidad":3,
+    "invest":{"I":true,"N":true,"V":true,"E":true,"S":true,"T":true},
+    "conflictos":[],"huecos":[],
+    "criterios_propuestos":[{"dado":"El baseline ya revisado del autor y los archivos congelados de C","cuando":"Se ejecuta el caso existente desde una copia con entradas versionadas","entonces":"El runner sale 0 sin fijar ni regenerar referencias y sin ejecutar matemática local"}],
+    "nodos":["certificado-conservado","integridad-portatil"],"lentes":{}
+  }]
+}

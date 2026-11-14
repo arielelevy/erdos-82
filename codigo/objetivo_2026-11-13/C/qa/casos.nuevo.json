@@ -1,0 +1,14 @@
+{
+  "version":1,
+  "casos":[{
+    "id":"C-integridad-local","archivo":"codigo/objetivo_2026-11-13/C/verify_artifact.mjs",
+    "requisitos":["C-integridad-portatil"],"nodos":["certificado-conservado","integridad-portatil"],
+    "tipo":"positivo","tecnica":"tabla-decision","clase":"Integridad de bytes congelados",
+    "datos":["evidencia.json","verificacion.json","fuentes y transporte congelados"],
+    "oraculo":{"fuente":"requisito","ref":"C-integridad-portatil","auditado":false},
+    "escenario":{"dado":"Evidencia del cálculo remoto y baseline archivado","cuando":"Se comprueba su integridad sin VM","entonces":"Los hashes coinciden y el runner compara con código 0"},
+    "justificacion":"Reutiliza el caso existente; no cambia sus aserciones ni su referencia. Propuesta sobre blueprint y requisitos no aceptados. Los hashes comprueban bytes, no cobertura matemática.",
+    "comando":["node","codigo/objetivo_2026-11-13/C/verify_artifact.mjs"],
+    "cubre":["codigo/objetivo_2026-11-13/C/verify_artifact.mjs"]
+  }]
+}

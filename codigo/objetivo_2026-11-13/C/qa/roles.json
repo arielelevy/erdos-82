@@ -1,0 +1,63 @@
+{
+  "actor": "Codex QA ola 3, sesión actual; sin ID de sesión expuesto por las herramientas",
+  "modo": "secuencial",
+  "mision": "QA del diff 65c14a1: integridad portátil y empaquetado, sin gate M4",
+  "limitacion_horaria": "No se registraron transiciones de rol con reloj; no se inventan marcas por etapa. El runner expone el inicio del intento exitoso: 2026-11-14T01:16:07.425Z.",
+  "mantenimiento_suite": {
+    "conserva": ["C-integridad-local con sus aserciones originales", "baseline revisado del autor: mismo ID y código 0"],
+    "reutiliza": ["documentos/objetivo_2026-11-13/C/verificacion.json y sus hashes de fuentes", "logs matemáticos remotos del autor, sin atribuirles independencia de agente"],
+    "cambia": "Ubicación de resultados/baseline: de carpeta ignorada a C/qa; entradas necesarias versionadas",
+    "retira": [],
+    "cantidadAntes": 1,
+    "cantidadDespues": 1,
+    "costo": "55 ms autor vs 85 ms snapshot QA; contextos diferentes, sin ahorro demostrado",
+    "pendiente": "Caso negativo, aceptaciones humanas y mutaciones aprobadas; no hay certificación de compuerta ni M4"
+  },
+  "roles": [
+    {
+      "rol":"Explorer","actor":"Codex QA","modo":"secuencial","inicioUtc":null,"finUtc":null,
+      "entradas":["diff 65c14a1", "OBJETIVO §3.3", "C/CRITERIO.md", "fuentes y certificados de C", "instrucción posterior de coordinadora"],
+      "salidas":["blueprint.nuevo.json", "hallazgo de entrada ignorada en el baseline"],
+      "comandos":[],
+      "limitaciones":["CLI sin UI; blueprint observado=false por lectura", "VM apagada; no cómputo matemático nuevo", "sin hora por rol"]
+    },
+    {
+      "rol":"Analyser","actor":"Codex QA","modo":"secuencial","inicioUtc":null,"finUtc":null,
+      "entradas":["blueprint.nuevo.json completo", "INFORME §8", "config y baseline archivado"],
+      "salidas":["requisitos.nuevo.json", "distinción integridad de bytes / ejecución matemática / M4"],
+      "comandos":[],
+      "limitaciones":["Propuestas sin aceptación humana", "Sin recertificación independiente de todas las referencias bibliográficas", "sin hora por rol"]
+    },
+    {
+      "rol":"Designer","actor":"Codex QA","modo":"secuencial","inicioUtc":null,"finUtc":null,
+      "entradas":["requisitos.nuevo.json completo", "caso existente C-integridad-local", "baseline archivado", "evidencia de costos y compuerta del autor"],
+      "salidas":["casos.nuevo.json", "baseline.json conservado", "config con resultados C/qa", "snapshot de nueve entradas explícitas"],
+      "comandos":[
+        {"argv":["node","<plugin>/runner/validar.mjs","codigo/objetivo_2026-11-13/C/pruebas-agenticas.json"],"codigo":0,"log":"validadores.log"},
+        {"argv":["node","<plugin>/runner/delta.mjs","codigo/objetivo_2026-11-13/C/pruebas-agenticas.json"],"codigo":1,"log":"validadores.log","motivo":"Válido, sin aceptación humana"},
+        {"argv":["node","<plugin>/runner/certificar.mjs","codigo/objetivo_2026-11-13/C/pruebas-agenticas.json"],"codigo":1,"log":"validadores.log","motivo":"Válido, sin aceptación humana"},
+        {"argv":["node","<plugin>/runner/trazabilidad.mjs","codigo/objetivo_2026-11-13/C/pruebas-agenticas.json"],"codigo":1,"log":"validadores.log","motivo":"Sin aceptación y señal de caso negativo ausente"}
+      ],
+      "limitaciones":["No se añade caso ni mutación no aprobados; reutilización del caso existente", "sin hora por rol"]
+    },
+    {
+      "rol":"Executor","actor":"Codex QA","modo":"secuencial","inicioUtc":null,"finUtc":null,
+      "entradas":["snapshot documentado en portabilidad-entradas.json", "config y baseline conservado"],
+      "salidas":["sandbox.log", "runner-portabilidad.log", "actual.json", "salidas/C-integridad-local.log"],
+      "comandos":[
+        {"argv":["node","<plugin>/runner/ejecutar.mjs","codigo/objetivo_2026-11-13/C/pruebas-agenticas.json"],"cwd":"D:/Apps/Teorema/.temp/ola3-qa-clean-20261114T0118","codigo":1,"log":"sandbox.log","motivo":"spawn EPERM antes de ejecutar el caso"},
+        {"argv":["node","<plugin>/runner/ejecutar.mjs","codigo/objetivo_2026-11-13/C/pruebas-agenticas.json"],"cwd":"D:/Apps/Teorema/.temp/ola3-qa-clean-20261114T0118","codigo":0,"codigoCaso":0,"msCaso":85,"log":"runner-portabilidad.log","contexto":"require_escalated autorizado; sin cambios en comando o entradas"}
+      ],
+      "limitaciones":["Única repetición por bloqueo del sandbox, según instrucción de ejecución", "Sin --fijar ni --aceptar", "Resultados preservados desde snapshot; su estado no acredita el Git posterior de toda la copia compartida", "sin hora por rol"]
+    },
+    {
+      "rol":"Detective","actor":"Codex QA","modo":"secuencial","inicioUtc":null,"finUtc":null,
+      "entradas":["actual.json", "salida íntegra C-integridad-local.log", "sandbox.log", "validadores.log", "código, informe y evidencia congelada del autor"],
+      "salidas":["review/factory/0708e800e074-ola-3-qa.md", "review/2026-11-13/code-review-ola-3.md"],
+      "comandos":[],
+      "limitaciones":["Resultado ejecutado: runner 0, un caso 0; no PASS de compuerta", "Sin ejecución remota nueva ni gate M4", "Informes y certificados commiteados del autor preservados", "sin hora por rol"]
+    }
+  ],
+  "plugin": "C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.37",
+  "cierre": {"runner":0,"casos":1,"casosConCodigoCero":1,"msCaso":85,"gateM4":"pendiente en ola posterior","compuerta":"no se vuelve a ejecutar; ESCALAR histórico conservado, sin PASS nuevo"}
+}

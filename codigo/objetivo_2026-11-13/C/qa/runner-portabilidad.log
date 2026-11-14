@@ -1,0 +1,7 @@
+OK  C-integridad-local (85 ms)
+
+Todo igual al baseline.
+
+codigoSalida=0
+cwd=D:/Apps/Teorema/.temp/ola3-qa-clean-20261114T0118
+comando=node C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.37/runner/ejecutar.mjs codigo/objetivo_2026-11-13/C/pruebas-agenticas.json

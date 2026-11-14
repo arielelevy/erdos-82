@@ -5,7 +5,15 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const azurePython = 'C:/Program Files/Microsoft SDKs/Azure/CLI2/python.exe';
-const script = readFileSync(new URL('./verify.sh', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+const sources = ['q0_enum.cpp', 'census.py', 'test_q0.py', 'summarize.py'];
+const hashes = sources.map(name => {
+  const file = fileURLToPath(new URL(name, import.meta.url));
+  const hash = createHash('sha256').update(readFileSync(file, 'utf8').replace(/\r\n/g, '\n')).digest('hex');
+  return `${hash}  ${name}`;
+});
+const sourceCheck = `printf '%s\\n' ${hashes.map(line => `'${line}'`).join(' ')} | sha256sum -c -`;
+const script = readFileSync(new URL('./verify.sh', import.meta.url), 'utf8')
+  .replace(/\r\n/g, '\n').replace('# SOURCE_CHECK', sourceCheck);
 const result = spawnSync(azurePython, ['-IBm', 'azure.cli', 'vm', 'run-command', 'invoke',
   '--subscription', '<ID-AZURE-RETIRADO>', '-g', 'ERDOS_WUS2',
   '-n', 'erdos3', '--command-id', 'RunShellScript', '--scripts', script, '-o', 'json'],
@@ -19,10 +27,8 @@ if (result.status !== 0) {
 const response = JSON.parse(result.stdout);
 const messages = response.value.map(v => v.message).join('\n');
 process.stdout.write(messages + '\n');
-for (const name of ['q0_enum.cpp', 'census.py', 'test_q0.py', 'summarize.py']) {
-  const file = fileURLToPath(new URL(name, import.meta.url));
-  const hash = createHash('sha256').update(readFileSync(file, 'utf8').replace(/\r\n/g, '\n')).digest('hex');
-  if (!messages.includes(`${hash}  ${name}`)) throw new Error(`Remote source mismatch: ${name}`);
+for (const line of hashes) {
+  if (!messages.split(/\r?\n/).includes(line)) throw new Error(`Remote source mismatch: ${line}`);
 }
 const evidence = new URL('../../../documentos/objetivo_2026-11-13/B/evidencia.json.gz', import.meta.url);
 const expectedEvidenceHash = createHash('sha256').update(readFileSync(evidence)).digest('hex');

@@ -1,0 +1,53 @@
+{
+  "actor": "Codex, sesión Lienzo 01a1d79a-aadd-75d0-a8a8-097002e9078f",
+  "modo": "secuencial",
+  "mision": "QA focal del diff 16e0dd3 de ola 2; no gate M4 ni QA final del objetivo",
+  "mantenimiento_suite": {
+    "conserva": "Un caso q0-instrumentos-vm, los oráculos, los datos y el baseline versionado del autor",
+    "reutiliza": "Blueprint/requisitos/casos propuestos leídos completos en .temp/B/pruebas y sus decisiones en documentos/objetivo_2026-11-13/B/roles.json; evidencia del censo y regresión CRLF intactas",
+    "extiende": "Comprobación previa de fuentes y recompilación C++ en VM; cubre declara script, tests, auditor y evidencia; preparador explícito de baseline",
+    "retira": [],
+    "costo": "Caso remoto previo 35243 ms, caso QA 36179 ms; son mediciones individuales, no estimación de ahorro. No se repitió el censo ni se agregó global."
+  },
+  "roles": [
+    {
+      "rol": "Explorer", "actor": "Codex", "modo": "secuencial", "inicioUtc": null, "finUtc": null,
+      "entradas": ["AGENTS.md", "documentos/objetivo_2026-11-13/OBJETIVO.md", "git show 16e0dd3", "codigo/objetivo_2026-11-13/B/", "documentos/objetivo_2026-11-13/B/", ".temp/B/pruebas/blueprint.nuevo.json"],
+      "salidas": ["0708e800e074-ola-2-qa.md: alcance e inventario"], "comandos": [],
+      "limitaciones": ["CLI sin interfaz web; lectura de fuentes, sin generación ni solver local", "No se tomaron marcas horarias independientes de inicio/fin por rol"]
+    },
+    {
+      "rol": "Analyser", "actor": "Codex", "modo": "secuencial", "inicioUtc": null, "finUtc": null,
+      "entradas": ["OBJETIVO §3.2", ".temp/B/pruebas/requisitos.nuevo.json", "pruebas-final.log y compuerta.md del autor", "aclaraciones de coordinadora 22:14 y 22:16 ART"],
+      "salidas": ["0708e800e074-ola-2-qa.md: hipótesis, alcance técnico frente a M4 y desenlaces abiertos admitidos"], "comandos": [],
+      "limitaciones": ["Reutiliza requisitos propuestos sin aceptación humana; no se inventa aceptación"]
+    },
+    {
+      "rol": "Designer", "actor": "Codex", "modo": "secuencial", "inicioUtc": null, "finUtc": null,
+      "entradas": [".temp/B/pruebas/casos.nuevo.json", "codigo/objetivo_2026-11-13/B/test_q0.py", "baseline versionado del autor"],
+      "salidas": ["Conservar el caso remoto; recompilar desde fuentes comprobadas antes de medir; preparar baseline existente; ampliar cubre"],
+      "comandos": [],
+      "limitaciones": ["Sin casos, mutantes o umbrales nuevos que requieran aprobación; preparación no equivale a aprobar baseline nuevo", "Validadores de propuestas no repetidos: no se cambió su contrato ni se usó --aceptar"]
+    },
+    {
+      "rol": "Executor", "actor": "Codex", "modo": "secuencial", "inicioUtc": "2026-11-14T01:13:52.789Z", "finUtc": "2026-11-14T01:17:32Z",
+      "entradas": ["pruebas-agenticas.json", "prepare_qa.mjs", "baseline versionado", "fuentes y datos persistentes de erdos3"],
+      "salidas": ["0708e800e074-ola-2-qa-vm-off.json", "0708e800e074-ola-2-qa-vm-off.log", "0708e800e074-ola-2-qa-final.json", "0708e800e074-ola-2-qa-final.log"],
+      "comandos": [
+        {"argv": ["node", "C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.37/runner/ejecutar.mjs", "codigo/objetivo_2026-11-13/B/pruebas-agenticas.json"], "codigo": 1, "log": "0708e800e074-ola-2-qa-vm-off.log", "nota": "Después de EPERM del sandbox, fuera del sandbox: Azure OperationNotAllowed, VM apagada. La config usaba transitoriamente resultados pruebas-agenticas/q0; esas salidas se trasladaron a .temp/B/qa-20261113-vm-off y se restauró resultados .temp/B/pruebas."},
+        {"argv": ["node", "--check", "codigo/objetivo_2026-11-13/B/verify_vm.mjs"], "codigo": 0, "log": "0708e800e074-ola-2-qa.md", "salida": "vacía"},
+        {"argv": ["node", "--check", "codigo/objetivo_2026-11-13/B/prepare_qa.mjs"], "codigo": 0, "log": "0708e800e074-ola-2-qa.md", "salida": "vacía"},
+        {"argv": ["C:/Program Files/Git/bin/bash.exe", "-n", "codigo/objetivo_2026-11-13/B/verify.sh"], "codigo": 0, "log": "0708e800e074-ola-2-qa.md", "nota": "Análisis sintáctico sin ejecutar; sandbox rechazó memoria compartida, fuera del sandbox salida vacía y código 0."},
+        {"argv": ["node", "codigo/objetivo_2026-11-13/B/prepare_qa.mjs"], "codigo": 0, "log": "0708e800e074-ola-2-qa.md", "salida": "Prepared the versioned Q0 baseline; no tests executed and no baseline approved."},
+        {"argv": ["node", "C:/Users/ArielLevy/.codex/plugins/cache/pruebas-agenticas/pruebas-agenticas/0.5.37/runner/ejecutar.mjs", "codigo/objetivo_2026-11-13/B/pruebas-agenticas.json"], "codigo": 0, "ms_caso": 36179, "log": "0708e800e074-ola-2-qa-final.log", "nota": "Después de confirmación de VM encendida por coordinadora; recompilación, tests y auditoría, sin censo nuevo"}
+      ],
+      "limitaciones": ["No se encendió ni se apagó la VM desde QA; no reinicios ni NSG", "Compuerta general no repetida: siguen pendientes mutación y aceptaciones humanas; no se afirma PASS general"]
+    },
+    {
+      "rol": "Detective", "actor": "Codex", "modo": "secuencial", "inicioUtc": "2026-11-14T01:17:32Z", "finUtc": null,
+      "entradas": ["0708e800e074-ola-2-qa-vm-off.json", "0708e800e074-ola-2-qa-final.json", "logs completos de ambos intentos", "diff corregido"],
+      "salidas": ["0708e800e074-ola-2-qa.md: veredicto focal, hipótesis resueltas y límites"], "comandos": [],
+      "limitaciones": ["La falla inicial fue de entorno; el cambio externo VM encendida justifica el intento posterior", "Siete métodos Python verdes, 44 extremos auditados y hash idéntico; no se eleva ninguna etiqueta matemática", "La coordinadora fue avisada al terminar para desalocar"]
+    }
+  ]
+}

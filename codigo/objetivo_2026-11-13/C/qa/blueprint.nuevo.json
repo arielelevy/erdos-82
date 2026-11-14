@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "estados": [{"id":"certificado-conservado","nombre":"Recibo de erdos3 y fuentes congeladas","url":"CLI","observado":false}],
+  "transiciones": [],
+  "flujos": [{"id":"integridad-portatil","nombre":"Comprobar bytes del certificado sin VM","valor":"alto","estados":["certificado-conservado"],"observado":false,"origen":"codigo/objetivo_2026-11-13/C/verify_artifact.mjs"}],
+  "elementos": []
+}

@@ -1,0 +1,11 @@
+[
+  "codigo/objetivo_2026-11-13/C/verify_artifact.mjs",
+  "codigo/objetivo_2026-11-13/C/construct.py",
+  "codigo/objetivo_2026-11-13/C/audit.py",
+  "codigo/objetivo_2026-11-13/C/remote_run.py",
+  "codigo/objetivo_2026-11-13/C/verify_vm.mjs",
+  "codigo/objetivo_2026-11-13/C/pruebas-agenticas.json",
+  "codigo/objetivo_2026-11-13/C/qa/baseline.json",
+  "documentos/objetivo_2026-11-13/C/evidencia.json",
+  "documentos/objetivo_2026-11-13/C/verificacion.json"
+]

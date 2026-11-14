@@ -17,7 +17,11 @@
       "cubre": [
         "codigo/objetivo_2026-11-13/B/q0_enum.cpp",
         "codigo/objetivo_2026-11-13/B/census.py",
-        "codigo/objetivo_2026-11-13/B/verify_vm.mjs"
+        "codigo/objetivo_2026-11-13/B/verify_vm.mjs",
+        "codigo/objetivo_2026-11-13/B/verify.sh",
+        "codigo/objetivo_2026-11-13/B/test_q0.py",
+        "codigo/objetivo_2026-11-13/B/summarize.py",
+        "documentos/objetivo_2026-11-13/B/evidencia.json.gz"
       ]
     }
   ],

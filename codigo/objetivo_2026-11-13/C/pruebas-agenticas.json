@@ -1,7 +1,7 @@
 {
   "nombre": "C-integridad-de-certificados-remotos",
   "raiz": "../../..",
-  "resultados": "codigo/objetivo_2026-11-13/C/.temp/A/pruebas",
+  "resultados": "codigo/objetivo_2026-11-13/C/qa",
   "reglas": [
     "Toda construcción y prueba matemática se ejecuta en erdos3; Node local sólo transporta bytes.",
     "El certificado ZS debe tener balance exacto, ausencia de parejas y caracteres constantes comprobados por un cálculo independiente.",

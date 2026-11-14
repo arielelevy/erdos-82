@@ -42,6 +42,16 @@
 > corregido. Falta la ola 4: gate de A, B y C por un frente que no los escribió (A: Claude Opus; B y C:
 > Codex `01a1d71b`).
 >
+> **⏸ OBJETIVO 13/11 — PAUSADO por Ariel el 13/11 a las 22:33 («paramos teorema por el momento»).**
+> Objetivo de Lienzo `0708e800e074b94cda28487c`, Factory apagada; no se reactiva sin orden de Ariel.
+> Olas 1–3 aceptadas y commiteadas (`d5af93c`, `16e0dd3`, `65c14a1`). **Nada tiene gate.**
+> Pendiente al retomar, en este orden: (1) `reverificar_qa` de los QA de las olas 2 y 3: sus informes
+> (`review/factory/0708e800e074-ola-{2,3}-qa.md`) y cambios en `B/`, `C/qa/` y `README.md` están
+> commiteados por la coordinadora **sin verificación de Factory**; la del QA de la ola 2 repite una prueba
+> remota y necesita `erdos3` encendida. (2) Ola 4: gate de A, B y C con frente que no los escribió.
+> (3) Tras el gate: correcciones de P9/P10/G1/OBJETIVO §2 (INFORME A §5) y `MAPA.md`.
+> Los QA de las olas 2 y 3 los pidió el modo auto, no Ariel. VM `erdos3` desalocada.
+>
 > **FACTORY 11/11 — PAUSADA por Ariel el 12/11.** Leer después
 > `documentos/factory_2026-11-11/CIERRE.md` (qué queda en pie, retractaciones, próxima ronda).
 > `P_L` de pareja fija equivale a #82 en todas sus formas (autor + gate de un agente; sin gate

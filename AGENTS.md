@@ -21,6 +21,18 @@
 > primalidad. Es techo de Q, no acerca la cota inferior de #82. Las correcciones de P9/P10/G1/OBJETIVO §2
 > (INFORME A §5.1, 5.2, 5.4, 5.6) esperan el gate; 5.3, 5.5 y 5.7 ya están aplicadas.
 >
+> **OBJETIVO 13/11, ola 2 (Camino B, Q₀) — entregada, SIN GATE.** `documentos/objetivo_2026-11-13/B/`
+> (`INFORME.md`, `TABLAS.md`, `FILTRO_2.md`). **Filtro NO decidido**: #82 ⇒ Q₀ es inmediato; Q₀ ⇒ #82 sigue
+> abierto y equivale a una transferencia de colas (TR). ⛔ «Q₀ es escalón genuino» no se puede probar sin
+> refutar #82: la alternativa de OBJETIVO §3.2 estaba mal planteada (corregida ahí). Excluido: doble
+> complementario, plantillas homogéneas, inmersiones Sidon/Cayley, condicionar el logístico de Dyson–McKay
+> (da el uniforme). Hueco exacto: en el cruce de dos copias de `G` con márgenes prescritos, controlar los
+> rectángulos que cancelan grados. Candidatas: SRG `F(R−v) ≥ (m−1)/2`; Cayley abeliano de orden compuesto
+> `≥ √m`; `q(m) ≤ m^{2/3+o(1)}` condicionada al Teorema A (sin brecha de exponentes probada contra `√n`).
+> Censo exacto del autor: todos los regulares de orden ≤ 14 y circulantes de orden primo ≤ 31; `q(13)=q(14)=5`;
+> primer circulante primo con `F(R−v) < (p−1)/2`: `p = 19`, `±{2,4,5}`, 8 < 9. La pregunta original de §3.2
+> (razón < ½) era trivial desde `C₅`. M2 queda cumplido en el censo, no en la decisión del filtro.
+>
 > **FACTORY 11/11 — PAUSADA por Ariel el 12/11.** Leer después
 > `documentos/factory_2026-11-11/CIERRE.md` (qué queda en pie, retractaciones, próxima ronda).
 > `P_L` de pareja fija equivale a #82 en todas sus formas (autor + gate de un agente; sin gate

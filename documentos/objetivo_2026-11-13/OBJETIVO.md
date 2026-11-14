@@ -142,6 +142,11 @@ trivial ni siquiera en el caso típico.
    de un vértice deja un regular de orden `2n − 2`. Decidir si existe otra inmersión regular que
    no cree regulares propios grandes. Si existe, Q₀ es una reformulación de #82 más limpia que
    `P_L` y se declara; si no, Q₀ es un escalón genuino.
+   **Corrección del 13/11 (`B/FILTRO_2.md` §2, cuenta candidata sin gate):** la alternativa estaba
+   mal planteada. Como #82 ⇒ Q₀, probar «Q₀ cierta y #82 falsa» es refutar #82: «escalón
+   genuino» no es demostrable hoy. Los desenlaces posibles son equivalencia (por una construcción
+   condicional ¬#82 ⇒ ¬Q₀) o «equivalencia no demostrada, con métodos excluidos». Estado tras la
+   ola 2: lo segundo.
 2. **Clases.** Probar Q₀ con cota polinomial en vértice-transitivos, Cayley abelianos
    (`S` unión de cosets; la condición es que el conjunto de conexión se reparta parejo entre
    cosets) y fuertemente regulares (`deg_T` constante afuera se escribe con los dos autovalores
@@ -150,6 +155,10 @@ trivial ni siquiera en el caso típico.
    circulantes de orden primo `p ≤ 31` salvo equivalencia, con `F` por CP-SAT en modo decisión.
    Pregunta fijada antes de medir: ¿`min_v F(R−v)/m` cae por debajo de ½ en circulantes de orden
    primo? Control: Paley debe dar `≥ (p−1)/2`.
+   **Corrección del 13/11 (coordinadora, tras la ola 2):** la pregunta estaba mal fijada, es «sí»
+   ya en `C₅` (2/5) y no decide nada. El frente B fijó a las 20:05, antes de ver `p > 5`, la
+   pregunta `F(R−v) < (p−1)/2`; primer caso `p = 19`, saltos `±{2,4,5}`, con 8 < 9
+   (`B/TABLAS.md`). Censo del autor, sin gate.
 4. **Cota inferior general.** Atacar `T` con `deg_T` constante afuera por el método de
    entropía o coloreo parcial de discrepancia: acá las restricciones son las de **todo**
    `u ∉ T`, sin el factor `x_v` cuadrático en `T` mismo, que fue lo que mató a Chevalley–Warning

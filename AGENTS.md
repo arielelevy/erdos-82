@@ -33,6 +33,15 @@
 > primer circulante primo con `F(R−v) < (p−1)/2`: `p = 19`, `±{2,4,5}`, 8 < 9. La pregunta original de §3.2
 > (razón < ½) era trivial desde `C₅`. M2 queda cumplido en el censo, no en la decisión del filtro.
 >
+> **OBJETIVO 13/11, ola 3 (Camino C, ZS) — entregada, SIN GATE: ENTIERRO de la formulación.**
+> `documentos/objetivo_2026-11-13/C/INFORME.md`. ⛔ La dicotomía exacta conteo/paridad de (ZS) es falsa
+> (testigos W5/W6, 16 trazas en dimensión 5, y host 12-regular de 26 vértices; dos cálculos en la VM).
+> ⛔ El peldaño `s = 2` con cruce `c = 1` es infinito para `t ≥ 2`. Alon–Berman no elige la cardinalidad
+> del átomo y sus cotas no son subexponenciales en `D`. NO entierra toda estrategia de bloques ni afirma
+> equivalencia con el lema abierto de (RAM): la formulación falla antes de ese puente. OBJETIVO §3.3
+> corregido. Falta la ola 4: gate de A, B y C por un frente que no los escribió (A: Claude Opus; B y C:
+> Codex `01a1d71b`).
+>
 > **FACTORY 11/11 — PAUSADA por Ariel el 12/11.** Leer después
 > `documentos/factory_2026-11-11/CIERRE.md` (qué queda en pie, retractaciones, próxima ronda).
 > `P_L` de pareja fija equivale a #82 en todas sus formas (autor + gate de un agente; sin gate

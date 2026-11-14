@@ -195,6 +195,13 @@ las obstrucciones a (ZS) son de paridad: un conjunto `Q` de coordenadas que todo
 multicolor sobre el patrón de cruce (`2^{s²}` colores) es autosimilar: devuelve `F` de un
 patrón de orden `s` por `t ≈ log n / 2^{s²}`, sin ganancia.
 
+> **Corrección del 13/11 (coordinadora, tras la ola 3; `C/INFORME.md`, del autor y sin gate).**
+> ⛔ «Las obstrucciones a (ZS) son de paridad» es **falso** como dicotomía: hay familias balanceadas,
+> de trazas distintas y envolvente afín completa sobre `F₂`, sin la suma pedida y sin paridad
+> constante (testigos W5/W6 y un host 12-regular de 26 vértices). Una paridad obstruye; no describe
+> todas las obstrucciones. Y el «≲» del conteo no da `n^{o(1)}` en la escala
+> `D = Θ(log n / log log n)`: ahí la cota sólo da `n^{Θ(1)}` (`C/INFORME.md` §5.4).
+
 **Qué es nuevo y vale la pena.**
 1. **(ZS) como problema autónomo.** Subfamilias de suma constante de vectores 0-1 son
    sub-hipergrafos regulares de un hipergrafo. Hay teoría que el repo nunca usó (`grep` vacío):
@@ -211,6 +218,10 @@ patrón de orden `s` por `t ≈ log n / 2^{s²}`, sin ganancia.
 3. **Peldaño `s = 2`.** Números chicos exactos de «Ramsey de lifts»: mínimo `n` tal que todo
    grafo de orden `n` contiene un 2-lift inducido de `K_t` (con o sin aristas de fibra), para
    `t ≤ 4`, por censo en la VM. Sirve para saber si el peldaño se separa de Ramsey en lo chico.
+   **Corrección del 13/11:** mal formulado. Con cruce `c = 1` solo, el número es 2 para `t = 1`
+   e **infinito** para `t ≥ 2` (los grafos vacíos evitan la familia). Con la familia completa
+   `c ∈ {0,1,2}` es finito, pero en orden 6 son exactamente los ocho regulares, o sea el problema
+   del regular inducido de orden exacto 6: no es un censo chico y no se abrió (`C/INFORME.md` §7).
 
 **Criterio de corte.** Si la lectura de Alon–Berman no da cotas subexponenciales en `|P|` y la
 dicotomía de la tarea 2 se reduce literalmente al lema abierto de (RAM), se escribe como

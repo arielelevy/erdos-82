@@ -51,6 +51,11 @@
 > **PENDIENTE-VM** (suscripción de `erdos3` deshabilitada por crédito el 10/12; no arranca): correr
 > `codigo/objetivo_2026-11-13/G/gate_g.py` (instrumento propio, sólo compilado) y el `reverificar_qa` del QA
 > de la ola 2, que repite una prueba remota. Hasta entonces, el censo de B y los números de C quedan sin gate.
+> El QA de la ola 4 (`review/factory/0708e800e074-ola-4-qa-2.md`) corrió en la PC local la parte liviana de
+> `gate_g.py` (segundos, biblioteca estándar): 36 OK, 0 fallas (p = 19, testigo (14,6), `q(p)` con p ≤ 13,
+> W5, W6, host de 26 vértices). Es una excepción a la regla de cómputo, sin reverificar por la coordinadora:
+> no cambia etiquetas hasta repetirla en erdos3. QA **bloqueado** por cupo: faltan pruebas agénticas,
+> /simplify de `gate_g.py`, fila del README y code review.
 >
 > **FACTORY 11/11 — PAUSADA por Ariel el 12/11.** Leer después
 > `documentos/factory_2026-11-11/CIERRE.md` (qué queda en pie, retractaciones, próxima ronda).

@@ -1,0 +1,14 @@
+F.....
+======================================================================
+FAIL: test_c5_usa_mas_y_menos_el_salto (__main__.Circulante.test_c5_usa_mas_y_menos_el_salto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Apps\Teorema\codigo\objetivo_2026-11-13\G\test_gate_g.py", line 27, in test_c5_usa_mas_y_menos_el_salto
+    self.assertEqual(adj[0], (1 << 1) | (1 << 4))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 18
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+FAILED (failures=1)

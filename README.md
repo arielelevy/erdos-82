@@ -34,8 +34,9 @@ intermedios. Lectura de entrada: [`AGENTS.md`](AGENTS.md) → [`PLAN_2026-08-22.
 | **Halving `P_L` de pareja fija** | **equivale a #82 en todas sus formas, sin endgame**: `θ=½` (lema `H_r`), `θ∈[½,1)` y `θ<½` (autor + gate de un agente; falta gate multiagente) | `documentos/factory_2026-11-11/` (A, C2, G1, G4) |
 | Reducción con pareja variable / descenso | `EST_σ ∧ Q ⟹ #82` (Teoremas U, A, B⁺; autor + gate) — la única forma que aún puede ser más débil que #82 | `factory_2026-11-11/` (C, A2, G2) |
 | Cografos | retención mínima = juego finito; constante óptima `8951/15881` hasta grado 9 (autor + gate) | `factory_2026-11-11/` (E2, G2) |
-| **Núcleo abierto** | endgame Q; caso mínimo nombrado **Q₀**, un regular menos un vértice. #82 implica Q₀; la transferencia inversa sigue abierta. Informes del autor, sin gate independiente | [Objetivo del 13/11](documentos/objetivo_2026-11-13/OBJETIVO.md), [Camino B](documentos/objetivo_2026-11-13/B/INFORME.md) |
-| **Bloques y suma cero (ola 3)** | la dicotomía exacta «solución o paridad obstructiva» tiene contraejemplos; los lifts con cruce c=1 tienen número Ramsey infinito para t≥2. Entierro de esa formulación, candidato del autor sin gate M4 | [Camino C](documentos/objetivo_2026-11-13/C/INFORME.md), [QA de ola 3](review/factory/0708e800e074-ola-3-qa.md) |
+| **Núcleo abierto** | endgame Q; caso mínimo nombrado **Q₀**, un regular menos un vértice. #82 implica Q₀; la transferencia inversa sigue abierta. B1–B7 y FILTRO_2 pasaron el gate G de un agente; el censo sigue sin gate (PENDIENTE-VM) | [Objetivo del 13/11](documentos/objetivo_2026-11-13/OBJETIVO.md), [Camino B](documentos/objetivo_2026-11-13/B/INFORME.md) |
+| **Bloques y suma cero (ola 3)** | la dicotomía exacta «solución o paridad obstructiva» tiene contraejemplos; los lifts con cruce c=1 tienen número Ramsey infinito para t≥2. El gate G de un agente confirma el entierro sólo en `s = 2`; con `s` creciente no hay testigo | [Camino C](documentos/objetivo_2026-11-13/C/INFORME.md), [QA de ola 3](review/factory/0708e800e074-ola-3-qa.md) |
+| **Techo de Q y gate (olas 1 y 4)** | uniforme con spread ≤ 2, no constante y densidad constante: `F < m^{2/3+δ}` w.h.p. (Camino A, probado módulo gate de un agente; el grave G-A1 ya está arreglado). Es techo de Q: no acerca la cota inferior de #82. El instrumento del gate (`gate_g.py`) sigue sin correr en erdos3 (PENDIENTE-VM) | [Camino A](documentos/objetivo_2026-11-13/A/INFORME.md), [Gate G](documentos/objetivo_2026-11-13/G/INFORME.md), [QA de ola 4](review/factory/0708e800e074-ola-4-qa-3.md) |
 
 Enterrado con testigo en noviembre: la conjetura EST sin control de spread, «toda obstrucción al
 halving es una sustitución», COLAPSO (A1) y la cota 3/5 en cografos. El 13/11 cayó P9 tal como estaba
@@ -46,6 +47,8 @@ La prueba portátil de C se corre con el runner `ejecutar.mjs` del plugin prueba
 `codigo/objetivo_2026-11-13/C/pruebas-agenticas.json`. Su baseline está versionado en
 `codigo/objetivo_2026-11-13/C/qa/baseline.json`: permite verificar integridad sin encender la VM.
 La comprobación conserva la evidencia remota; no equivale al gate matemático M4.
+Las funciones auxiliares de `gate_g.py` tienen pruebas de unidad con entradas de juguete
+(`codigo/objetivo_2026-11-13/G/pruebas-agenticas.json`, baseline en `G/qa/`). No corren el gate.
 
 ---
 

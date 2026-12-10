@@ -1,0 +1,17 @@
+{
+  "idCorrida": "2026-12-10T04-47-07.953Z-43072",
+  "estado": "68dd3bb1b1ada4d5",
+  "resultados": [
+    {
+      "id": "G-auxiliares-unidad",
+      "codigo": 0,
+      "error": null,
+      "ms": 119,
+      "huella": "b952dcfedeb09892",
+      "cola": "......\r\n----------------------------------------------------------------------\r\nRan 6 tests in 0.000s\r\n\r\nOK\r\n",
+      "fallas": [],
+      "salida": "salidas/G-auxiliares-unidad.log",
+      "salidaIntento": "intentos/2026-12-10T04-47-07.953Z-43072/salidas/G-auxiliares-unidad.intento-1.log"
+    }
+  ]
+}

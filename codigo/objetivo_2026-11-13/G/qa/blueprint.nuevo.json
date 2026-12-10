@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "estados": [
+    {"id": "gate-auxiliares", "nombre": "Funciones auxiliares de gate_g.py (graph6, circulante, F, rango_f2, analiza_familia)", "url": "CLI", "observado": false},
+    {"id": "gate-bloques", "nombre": "Bloques A, B y C del gate: cómputo del objetivo, sólo en erdos3", "url": "CLI", "observado": false}
+  ],
+  "transiciones": [],
+  "flujos": [
+    {"id": "auxiliares-unidad", "nombre": "Pruebas de unidad de las auxiliares con entradas de juguete", "valor": "alto", "estados": ["gate-auxiliares"], "observado": false, "origen": "codigo/objetivo_2026-11-13/G/test_gate_g.py"},
+    {"id": "gate-vm", "nombre": "Corrida del gate liviano y --pesado (PENDIENTE-VM)", "valor": "alto", "estados": ["gate-bloques"], "observado": false, "origen": "codigo/objetivo_2026-11-13/G/gate_g.py"}
+  ],
+  "elementos": []
+}

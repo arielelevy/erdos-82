@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "derivado": true,
+  "alcance": "final",
+  "casos": [
+    {
+      "id": "G-auxiliares-unidad",
+      "archivo": "codigo/objetivo_2026-11-13/G/test_gate_g.py",
+      "tipo": "positivo",
+      "requisitos": [
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "nodos": [],
+      "datos": [],
+      "escenario": {
+        "dado": "la suite del caso G-auxiliares-unidad",
+        "cuando": "se corre C:/Users/ArielLevy/AppData/Local/Python/bin/python.exe -B codigo/objetivo_2026-11-13/G/test_gate_g.py",
+        "entonces": "termina con el código del baseline, sin fallas"
+      },
+      "justificacion": "Un cambio en el orden de bits de graph6, en el −s del circulante o en la condición de pareja complementaria cambia los conteos del gate sin que nadie lo note.",
+      "tecnica": "particion",
+      "clase": "G-auxiliares-unidad",
+      "oraculo": {
+        "fuente": "regla",
+        "ref": "graph6 decodifica con el orden de bits de McKay: pares (i,j), i<j, recorridos por columna j, seis bits por byte del más significativo al menos."
+      },
+      "comando": [
+        "C:/Users/ArielLevy/AppData/Local/Python/bin/python.exe",
+        "-B",
+        "codigo/objetivo_2026-11-13/G/test_gate_g.py"
+      ],
+      "cubre": [
+        "codigo/objetivo_2026-11-13/G/gate_g.py",
+        "codigo/objetivo_2026-11-13/G/test_gate_g.py"
+      ],
+      "derivado": true
+    }
+  ]
+}

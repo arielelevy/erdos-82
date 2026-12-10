@@ -1,0 +1,14 @@
+....F.
+======================================================================
+FAIL: test_no_cuenta_disjuntas_no_complementarias (__main__.ParejasComplementarias.test_no_cuenta_disjuntas_no_complementarias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Apps\Teorema\codigo\objetivo_2026-11-13\G\test_gate_g.py", line 59, in test_no_cuenta_disjuntas_no_complementarias
+    self.assertEqual(self.obtenidos([0b00, 0b01], 2), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=1)

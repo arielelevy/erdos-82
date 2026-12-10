@@ -1,0 +1,19 @@
+== Corridas (las últimas 6) ==
+2026-12-10 04:44  completa  1/1 pasaron  estado 7548a6cc
+2026-12-10 04:44  completa  1/1 pasaron  estado 7548a6cc
+2026-12-10 04:44  completa  1/1 pasaron  estado 7548a6cc
+2026-12-10 04:44  parcial  1/1 pasaron  estado 7548a6cc
+2026-12-10 04:46  completa  1/1 pasaron  estado 71cab595
+2026-12-10 04:47  completa  1/1 pasaron  estado 68dd3bb1
+
+== Casos inestables (mismo código, resultado distinto) ==
+Ninguno.
+
+== Zonas frágiles (rutas de "cubre" con más fallas en estas corridas) ==
+Ninguna (o los casos que fallan no declaran "cubre").
+
+== Tiempos ==
+Ningún caso se enlenteció de forma notable (o hay menos de 4 corridas sanas por caso).
+
+== Mutación ==
+2026-12-10 04:44  100% (3 de 3)

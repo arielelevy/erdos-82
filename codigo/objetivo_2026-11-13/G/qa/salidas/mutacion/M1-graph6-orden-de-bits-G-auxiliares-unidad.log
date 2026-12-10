@@ -1,0 +1,30 @@
+.FF...
+======================================================================
+FAIL: test_camino_y_triangulo (__main__.FRegular.test_camino_y_triangulo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Apps\Teorema\codigo\objetivo_2026-11-13\G\test_gate_g.py", line 34, in test_camino_y_triangulo
+    self.assertEqual(gate_g.F(camino, range(3)), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 2
+
+======================================================================
+FAIL: test_camino_respeta_el_orden_de_bits (__main__.Graph6.test_camino_respeta_el_orden_de_bits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Apps\Teorema\codigo\objetivo_2026-11-13\G\test_gate_g.py", line 21, in test_camino_respeta_el_orden_de_bits
+    self.assertEqual(adj, [0b010, 0b101, 0b010])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [0, 0, 0] != [2, 5, 2]
+
+First differing element 0:
+0
+2
+
+- [0, 0, 0]
++ [2, 5, 2]
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+FAILED (failures=2)

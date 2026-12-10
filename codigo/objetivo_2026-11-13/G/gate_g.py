@@ -4,10 +4,13 @@ Procedencia: frente G (Claude Code, Sonnet 5.5), 10/12/2026. Escrito desde los
 ENUNCIADOS de los informes A, B y C, sin importar ni leer código de sus autores.
 Sólo biblioteca estándar.
 
-ESTADO: NO EJECUTADO. Cómputo sólo en la VM erdos3, que el 10/12 no está
-disponible (suscripción deshabilitada por crédito). No hay resultados de este
-script en ningún archivo: los valores ESPERADOS son los que afirman los
-informes, y el script falla (código 1) si no se reproducen.
+ESTADO: el frente G no lo ejecutó. El QA qa-2 de la ola 4 (10/12) corrió a mano
+la parte liviana en local (36 OK, 0 fallas; review/factory/0708e800e074-ola-4-qa-2.md),
+como excepción a la regla de cómputo que Ariel no ratificó: no cambia etiquetas.
+PENDIENTE-VM: correrlo entero en erdos3, con y sin --pesado (q(17), q(19)).
+test_gate_g.py prueba las funciones auxiliares con entradas de juguete. Los
+valores ESPERADOS son los que afirman los informes, y el script falla (código 1)
+si no se reproducen.
 
 Uso (en la VM):  python3 gate_g.py            # todo menos lo pesado
                  python3 gate_g.py --pesado   # agrega q(17) y q(19) completos
@@ -141,7 +144,7 @@ def analiza_familia(nombre, W, D):
     chequear(f"C {nombre}: sin repetidos", len(set(W)), len(W))
     balance = sorted({sum((w >> i) & 1 for w in W) for i in range(D)})
     chequear(f"C {nombre}: unos por coordenada", balance, [len(W) // 2])
-    parejas = sum(1 for a, b in itertools.combinations(W, 2) if a ^ b == todos and a & b == 0)
+    parejas = sum(1 for a, b in itertools.combinations(W, 2) if a ^ b == todos)
     chequear(f"C {nombre}: parejas con suma 1 (Z_2)", parejas, 0)
     w0 = W[0]
     chequear(f"C {nombre}: dimensión de la envolvente afín", rango_f2([w ^ w0 for w in W]), D)
@@ -176,10 +179,8 @@ def bloque_C():
         if i != j and a == b:
             arista(idx[(i, a)], idx[(j, b)])
     for x in range(nU):
-        for s in (1, 2, 3, 8):
-            y = (x + s) % nU
-            if not adj[10 + x] >> (10 + y) & 1:
-                arista(10 + x, 10 + y)
+        for s in (1, 2, 3, 8):  # x+8 y x−8 coinciden: arista() es idempotente
+            arista(10 + x, 10 + (x + s) % nU)
     for x, w in enumerate(W5):
         for i in range(5):
             arista(10 + x, idx[(i, 1 - ((w >> i) & 1))])  # (i,0) si x_i=1; (i,1) si x_i=0

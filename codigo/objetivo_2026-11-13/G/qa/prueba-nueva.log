@@ -1,0 +1,2 @@
+atrapa  G-auxiliares-unidad (mata M1-graph6-orden-de-bits, M2-circulante-sin-menos-s, M3-pareja-solo-disjunta) | Un cambio en el orden de bits de graph6, en el −s del circulante o en la condición de pareja complementaria cambia los conteos del gate sin que nadie lo note.
+Cada caso nuevo atrapa una falla real medida.

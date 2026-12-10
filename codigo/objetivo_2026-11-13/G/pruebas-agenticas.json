@@ -1,0 +1,22 @@
+{
+  "nombre": "G-gate-auxiliares",
+  "raiz": "../../..",
+  "resultados": "codigo/objetivo_2026-11-13/G/qa",
+  "reglas": [
+    "El cómputo del gate (bloques A, B y C de gate_g.py, con o sin --pesado) corre sólo en erdos3; en local sólo pruebas de unidad con entradas de juguete.",
+    "graph6 decodifica con el orden de bits de McKay: pares (i,j), i<j, recorridos por columna j, seis bits por byte del más significativo al menos.",
+    "Un circulante de Z/p une x con x+s y x−s para cada salto s.",
+    "Una pareja de la familia cuenta como suma 1 en Z_2 exactamente cuando sus vectores son complementarios en las D coordenadas."
+  ],
+  "precondiciones": [],
+  "casos": [{
+    "id": "G-auxiliares-unidad",
+    "comando": ["C:/Users/ArielLevy/AppData/Local/Python/bin/python.exe", "-B", "codigo/objetivo_2026-11-13/G/test_gate_g.py"],
+    "cwd": ".",
+    "timeoutMs": 30000,
+    "requisitos": ["R2", "R3", "R4"],
+    "falla": "Un cambio en el orden de bits de graph6, en el −s del circulante o en la condición de pareja complementaria cambia los conteos del gate sin que nadie lo note.",
+    "cubre": ["codigo/objetivo_2026-11-13/G/gate_g.py", "codigo/objetivo_2026-11-13/G/test_gate_g.py"]
+  }],
+  "mutaciones": []
+}

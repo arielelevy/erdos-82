@@ -1,0 +1,6 @@
+[
+  {"id": "M1-graph6-orden-de-bits", "archivo": "codigo/objetivo_2026-11-13/G/gate_g.py", "buscar": "(b >> (5 - j)) & 1", "reemplazar": "(b >> j) & 1", "requisito": "R2", "casos": ["G-auxiliares-unidad"]},
+  {"id": "M2-circulante-sin-menos-s", "archivo": "codigo/objetivo_2026-11-13/G/gate_g.py", "buscar": "1 << ((x - s) % p)", "reemplazar": "1 << ((x + s) % p)", "requisito": "R3", "casos": ["G-auxiliares-unidad"]},
+  {"id": "M3-pareja-solo-disjunta", "archivo": "codigo/objetivo_2026-11-13/G/gate_g.py", "buscar": "if a ^ b == todos)", "reemplazar": "if a & b == 0)", "requisito": "R4", "casos": ["G-auxiliares-unidad"]},
+  {"id": "M0-control-docstring", "archivo": "codigo/objetivo_2026-11-13/G/gate_g.py", "buscar": "Sólo biblioteca estándar.", "reemplazar": "Sólo biblioteca estándar (sin dependencias).", "control": true, "casos": ["G-auxiliares-unidad"]}
+]

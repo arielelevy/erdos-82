@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "derivado": true,
+  "alcance": "final",
+  "requisitos": [
+    {
+      "id": "R1",
+      "fuente": "G-gate-auxiliares#reglas",
+      "cita": "El cómputo del gate (bloques A, B y C de gate_g.py, con o sin --pesado) corre sólo en erdos3; en local sólo pruebas de unidad con entradas de juguete.",
+      "conflictos": [],
+      "huecos": [],
+      "criterios_propuestos": [
+        "El cómputo del gate (bloques A, B y C de gate_g.py, con o sin --pesado) corre sólo en erdos3; en local sólo pruebas de unidad con entradas de juguete."
+      ],
+      "nodos": [],
+      "derivado": true
+    },
+    {
+      "id": "R2",
+      "fuente": "G-gate-auxiliares#reglas",
+      "cita": "graph6 decodifica con el orden de bits de McKay: pares (i,j), i<j, recorridos por columna j, seis bits por byte del más significativo al menos.",
+      "conflictos": [],
+      "huecos": [],
+      "criterios_propuestos": [
+        "graph6 decodifica con el orden de bits de McKay: pares (i,j), i<j, recorridos por columna j, seis bits por byte del más significativo al menos."
+      ],
+      "nodos": [],
+      "derivado": true
+    },
+    {
+      "id": "R3",
+      "fuente": "G-gate-auxiliares#reglas",
+      "cita": "Un circulante de Z/p une x con x+s y x−s para cada salto s.",
+      "conflictos": [],
+      "huecos": [],
+      "criterios_propuestos": [
+        "Un circulante de Z/p une x con x+s y x−s para cada salto s."
+      ],
+      "nodos": [],
+      "derivado": true
+    },
+    {
+      "id": "R4",
+      "fuente": "G-gate-auxiliares#reglas",
+      "cita": "Una pareja de la familia cuenta como suma 1 en Z_2 exactamente cuando sus vectores son complementarios en las D coordenadas.",
+      "conflictos": [],
+      "huecos": [],
+      "criterios_propuestos": [
+        "Una pareja de la familia cuenta como suma 1 en Z_2 exactamente cuando sus vectores son complementarios en las D coordenadas."
+      ],
+      "nodos": [],
+      "derivado": true
+    }
+  ]
+}

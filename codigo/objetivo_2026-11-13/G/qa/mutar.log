@@ -1,0 +1,9 @@
+Sanidad sin mutar: 1 casos
+muerto M1-graph6-orden-de-bits (lo vio G-auxiliares-unidad)
+muerto M2-circulante-sin-menos-s (lo vio G-auxiliares-unidad)
+muerto M3-pareja-solo-disjunta (lo vio G-auxiliares-unidad)
+control vivo   M0-control-docstring  (sobrevivió, como se espera)
+
+Puntaje de mutación: 100% (3 de 3 mutantes muertos; 1 de control aparte).
+Controles que sobrevivieron, como se espera: M0-control-docstring. No hay que matarlos.
+Los mutantes los eligió una persona o el Designer; un puntaje alto con pocos mutantes dice poco. Informar siempre "N de M".

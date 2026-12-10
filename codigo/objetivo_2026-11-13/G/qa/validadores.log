@@ -1,0 +1,38 @@
+== delta
+Blueprint nuevo válido: 2 estados, 0 transiciones, 2 flujos, 0 elementos; 4 sin observar (sólo leídos del código).
+No hay blueprint.json aprobado en D:\Apps\Teorema\codigo\objetivo_2026-11-13\G\qa\blueprint.json: revisar el nuevo y correr con --aceptar
+codigo=1
+== qa final
+QA final: 4 requisitos y 1 casos derivados de la config en D:\Apps\Teorema\codigo\objetivo_2026-11-13\G\qa (requisitos.nuevo.json, casos.nuevo.json).
+La aprobación es de una persona (la config no la trae en true): revisar y correr certificar.mjs --aceptar y trazabilidad.mjs --aceptar. Hasta entonces la compuerta escala.
+codigo=1
+== certificar
+Requisitos válidos: 4; 0 con conflictos, 0 con huecos. Los puntajes son de un modelo: revisar una muestra a mano contra el texto original antes de aprobar.
+No hay requisitos.json aprobado en D:\Apps\Teorema\codigo\objetivo_2026-11-13\G\qa\requisitos.json: revisar el nuevo y correr con --aceptar
+codigo=1
+== trazabilidad
+Requisitos: NO aprobados (requisitos.nuevo.json)
+Blueprint: NO aprobado (blueprint.nuevo.json)
+Embeddings: no configurados; se omiten las señales de similitud.
+
+Matriz requisito → casos (1 casos):
+  R1: —
+  R2: G-auxiliares-unidad[positivo]
+  R3: G-auxiliares-unidad[positivo]
+  R4: G-auxiliares-unidad[positivo]
+
+Oráculos: 0 requisito, 1 regla, 0 comportamiento-actual
+
+Hallazgos (8):
+- requisito sin casos: R1
+- requisito sin caso negativo: R2
+- requisito sin caso negativo: R3
+- requisito sin caso negativo: R4
+- estado del blueprint sin casos: gate-auxiliares
+- estado del blueprint sin casos: gate-bloques
+- flujo del blueprint sin casos: auxiliares-unidad
+- flujo del blueprint sin casos: gate-vm
+Son señales y conteos: no dicen que un caso pruebe lo correcto. Leer una muestra de casos a mano contra su requisito antes de aprobar.
+
+No hay casos aprobados en D:\Apps\Teorema\codigo\objetivo_2026-11-13\G\qa\casos.json: revisar los nuevos y correr con --aceptar
+codigo=1

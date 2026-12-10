@@ -6,6 +6,10 @@
 > P10. Menores en P1(i) (Markov da `2n/K`), P8 (`hom = m^{o(1)}`) y P11 (pide `h₁ ≥ m₀`). P2–P7
 > quedan. Las citas de AKS y el rango de McKay 2011 Thm 7 coinciden con el PDF. El texto de abajo
 > se conserva sin cambios.
+>
+> **Corregido el 10/12** (INFORME A §5.1–5.2, del objetivo del 13/11, después del gate G de un agente:
+> `../../objetivo_2026-11-13/G/INFORME.md`). P9 y P10 ya no dependen de (LOC): A5–A7 cubren todo
+> `k ∈ [m^{2/3+δ}, m]`. Los enunciados vigentes están en los recuadros de §5.
 
 **Procedencia:** frente P de la ola 4 del objetivo «Erdős #82: halving en hosts casi-extremales» (ficha
 `docs/factory/olas/erdos82-ab6c5cbfba82/ola-04-tc2-endgame-prueba-contra-gadget.md`, sección P).
@@ -34,8 +38,8 @@ Lo que ya estaba en el repo se cita como tal.
 | P6 | Forma (b), clases sin hipótesis de spread: grafos `K_{1,t}`-libres `F ≥ m^{1/t} − t`; grafos de líneas `F ≥ √m − ½` | **Probado** (elemental; casos triviales de Erdős–Hajnal) |
 | P7 | Forma (b) en `R ∪ M` con `R` unión disjunta de cliques `K_{d+1}` y `M` matching: `F ≥ m/3` | **Probado** (orientación balanceada) |
 | P8 | Obstrucción para (b) no trivial: toda clase donde el lado (b) es nuevo debe admitir `hom = O(log m)`; ahí la única cota conocida es Ramsey | **Probado** (como enunciado de obstrucción) |
-| P9 | Secundario: «`h₁ ≥ m/2` en todo host de spread 2» es **falso para `m` grande**, condicional a (LOC) | **Condicional** a (LOC); hueco nombrado |
-| P10 | Si vale (LOC), hay hosts de spread 1 y 2, no sustituciones, con `F ≤ h₁ ≤ m^{4/5+o(1)}` (`m^{2/3+o(1)}` con la forma fuerte de LOC) | **Condicional** a (LOC) |
+| P9 | Corregido 10/12: con spread 2 balanceado (cada valor extremo en `≥ θm` vértices), `h₁ ≤ m^{2/3+o(1)}` w.h.p. | **Probado módulo gate de un agente** (Corolario A-h₁ con el arreglo G-A1) |
+| P10 | Corregido 10/12: spread ≤ 2, no constante, densidad constante ⟹ `F ≤ m^{2/3+o(1)}` w.h.p. | **Probado módulo gate de un agente** (Teorema A) |
 | P11 | Lo que sí vale de `h₁ ≥ m/2` en spread 2: casos `δ ≤ 1` (E2/T3) y su complemento; y la observación de la coordinadora sólo necesita `h₁ ≥ (L ln m)^{1/γ}·ω(1)`, no `m/2` | **Probado** (reformulación) / **Abierto** (la forma débil) |
 
 **Lo que no se obtuvo:** ninguna cota de forma (a) (`F ≥ c·log m·ω(1)` en spread ≤ 1) ni de forma (c)
@@ -262,6 +266,14 @@ No veo cómo hacerlo sin resolver Q en la misma clase.
 
 ### P9 — Falso asintóticamente, condicional a (LOC)
 
+> **P9 (corregido 13/11 y 10/12, Camino A).** Si `𝐝` tiene spread 2, cada valor extremo en `≥ θm`
+> vértices y `q ∈ [q₀,1−q₀]`, el grafo uniforme cumple `h₁ ≤ m^{2/3+o(1)}` w.h.p. *Probado módulo gate
+> de un agente* (gate G del 10/12, `documentos/objetivo_2026-11-13/G/INFORME.md`): Corolario A-h₁ de
+> `documentos/objetivo_2026-11-13/A/INFORME.md`, **con el arreglo G-A1** (A7 sobre ventanas de grados
+> en vez de sumar sobre los patrones σ). Ya no es condicional a (LOC): A5–A7 cubren todo
+> `k ∈ [m^{2/3+δ}, m]` (grave G1 de GA). El balance es necesario (testigo B1 de GA). El texto de abajo
+> es el original.
+
 **(LOC) — hipótesis nombrada.** Sea `𝐝` una secuencia de grados en `{d, d+1, d+2}` (o `{d, d+1}`) con
 `d ∈ [m/3, 2m/3]`, `G` uniforme con secuencia `𝐝`, y `k ≤ m^{0,85}`. Para todo `S` fijo con `|S| = k`:
 
@@ -295,6 +307,10 @@ lineal», sin prueba. A `m ≤ 28` el primer momento no muerde: con `k = m/2`,
 vez:** la medición `n ≤ 28` está por debajo del cruce estimado.
 
 ### P10 — Consecuencia para el frente G (Condicional)
+
+> **P10 (corregido 10/12).** El uniforme con secuencia en `{d, d+1}` (o de spread ≤ 2, no constante,
+> densidad constante) tiene `F ≤ m^{2/3+o(1)}` w.h.p. *Probado módulo gate de un agente* (Teorema A,
+> gate G del 10/12: 0 bloqueantes, 0 graves). El texto de abajo es el original.
 
 Bajo (LOC) (o su versión con ventana de ancho 1 para «regular»), un grafo uniforme con secuencia de
 grados en `{d, d+1}` (mitad y mitad, `d ≈ m/2`) tiene `F ≤ h₀ ≤ m^{4/5+o(1)}` con probabilidad

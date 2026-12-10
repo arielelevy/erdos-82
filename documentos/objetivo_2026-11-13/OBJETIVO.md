@@ -57,7 +57,8 @@ y reformulaciones mínimas que se sometan al filtro **antes** de invertir en ell
   `h₁ > (L ln m)^{1/γ}` (P11, corregido por GA-M3). TC-2 queda como modelo, no como blanco.
 - ⛔ **P9 como estaba escrito** («(LOC) ⟹ `h₁ ≤ m^{4/5}` para toda secuencia de spread 2»):
   cae. Testigo de GA: un vértice de grado `d+2`, uno de `d`, el resto `d+1` da `h₁ ≥ m−1`
-  siempre. Sobrevive para secuencias balanceadas y bajo (LOC\*) en **todo** `k ∈ [m^β, m]`.
+  siempre. Para secuencias balanceadas, `h₁ ≤ m^{2/3+o(1)}` está probado módulo gate de un agente
+  (A, Corolario A-h₁ con el arreglo G-A1; gate G del 10/12).
 - ⛔ **«El gadget no puede ser una sustitución»** (CIERRE 11/11 §6.1, regla de la ficha de la
   ola 4): N1 sólo lo da para cociente regular (GB). Candidato nuevo a gadget: `T[K₂]` o
   `T[2K₁]` con `spr(T) = 1`.

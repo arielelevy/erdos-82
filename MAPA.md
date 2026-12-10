@@ -1,13 +1,29 @@
-# MAPA — Erdős #82 — 2026-10-08 (actualizado 2026-11-13)
+# MAPA — Erdős #82 — 2026-10-08 (actualizado 2026-12-10)
+
+**OBJETIVO 13/11, olas 1–4 (gate G de un agente, 10/12, Sonnet; `documentos/objetivo_2026-11-13/G/INFORME.md`:
+0 bloqueantes, 2 graves con arreglo, 8 menores). #82 sigue abierto; nada acerca la cota inferior.**
+- **Teorema A** (spread ≤ 2, no constante, densidad constante ⟹ `F ≤ m^{2/3+o(1)}` w.h.p., todo
+  `k ∈ [m^{2/3+δ}, m]`): **probado módulo gate de un agente** (0 graves). Corolario A-h₁ (spread 2
+  balanceado ⟹ `h₁ ≤ m^{2/3+o(1)}`): igual, **con el arreglo G-A1** (A7 sobre ventanas de grados).
+  Reemplaza a (LOC)/(LOC\*) en P9, P10 y G1. No cubre `rm1` tal como se generó, `q → 0`, `k < m^{2/3}`.
+  Hueco de literatura H-3F (bipartito denso desbalanceado) verificado contra el PDF. Es techo de Q.
+- **Q₀:** filtro **no decidido** (#82 ⇒ Q₀ inmediato; Q₀ ⇒ #82 abierto, equivale a TR). B1–B7 y
+  `FILTRO_2` correctos (gate de un agente). El censo (`q(13)=q(14)=5`, circulantes primos ≤ 31,
+  `p = 19`, `±{2,4,5}`, 8 < 9) sigue **cómputo del autor sin gate**: PENDIENTE-VM.
+- **(ZS):** la dicotomía (DIC) está **refutada en `s = 2`**, con familia infinita en la franja de conteo
+  (W5 × {0,1}^r); **con `s` creciente, sin testigo y sin probar** (G-C1). No se afirma equivalencia con
+  RAM. El host 12-regular de 26 vértices es correcto en papel; recálculo PENDIENTE-VM.
+- PENDIENTE-VM: correr `codigo/objetivo_2026-11-13/G/gate_g.py` (instrumento propio, sólo compilado) y
+  `reverificar_qa` del QA de la ola 2. La suscripción de erdos3 está deshabilitada por crédito (10/12).
 
 **RONDA 13/11 (olas 4–5; gates de un agente). #82 sigue abierto.** Siguiente objetivo y
 diagnóstico: `documentos/objetivo_2026-11-13/OBJETIVO.md`. Cambios sobre lo de abajo:
 - ⛔ TC-2 deja de ser el caso mínimo: su clase se vacía bajo Q con `h₁ > (L ln m)^{1/γ}`, y
   `h₁ ≥ m/2` en spread 2 está sólo medido (`n ≤ 11`). Caso mínimo nuevo: **Q₀** (todo regular
   `R` tiene un inducido regular de orden `ω(log m)` que evita un vértice dado; `R − v` tiene
-  spread 1 y `R[S]` es regular sii `deg_{V∖S}` es constante en `S`). Sin filtro todavía.
+  spread 1 y `R[S]` es regular sii `deg_{V∖S}` es constante en `S`). Filtro no decidido (arriba).
 - ⛔ P9 de la ola 4 como estaba escrito (GA, testigo `h₁ ≥ m−1`); (LOC) pasa a (LOC\*): todo
-  `k ∈ [m^β, m]`, secuencia balanceada. Sin probar.
+  `k ∈ [m^β, m]`, secuencia balanceada. Superado el 10/12 por el Teorema A (arriba).
 - ⛔ «El gadget de spread 2 no puede ser sustitución»: N1 sólo con cociente regular (GB).
 - P4 (ola 4, gate GA sin hallazgos): #82 equivale al endgame en spread lineal `spr ≤ η m`.
 - La técnica de AKS es un halving unilateral de `Δ`; no cruza al spread (P1; barrera `H_r`).

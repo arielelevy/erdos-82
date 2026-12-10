@@ -13,15 +13,17 @@
 > **No medir más `F`/`h₁` a `m ≤ 64`.** Gates del 13/11: de un agente, subagentes nuevos.
 > VM: SSH sólo desde las IPs de la regla `ssh-coordinadora`; sin SSH, `az vm run-command`.
 >
-> **OBJETIVO 13/11, ola 1 (Camino A) — entregada, SIN GATE.** `documentos/objetivo_2026-11-13/A/INFORME.md`:
+> **OBJETIVO 13/11, ola 1 (Camino A) — entregada; gate G de un agente el 10/12 (0 graves en el teorema).**
+> `documentos/objetivo_2026-11-13/A/INFORME.md`:
 > el uniforme con grados de spread ≤ 2, no constante y densidad constante tiene `F < m^{2/3+δ}` w.h.p.
-> (**prueba candidata sin gate**; cubre todo `k ∈ [m^{2/3+δ}, m]`). La ruta de tres factores tenía un hueco
+> (**probado módulo gate de un agente**; Corolario A-h₁ con el arreglo G-A1; cubre todo `k ∈ [m^{2/3+δ}, m]`). La ruta de tres factores tenía un hueco
 > de literatura (factor bipartito denso y desbalanceado: ninguna enumeración lo cubre); se reemplazó por dos
 > lemas elementales a precisión `e^{O(k)}`. No cubre: `rm1` tal como se generó, `q → 0`, `k < m^{2/3}`,
-> primalidad. Es techo de Q, no acerca la cota inferior de #82. Las correcciones de P9/P10/G1/OBJETIVO §2
-> (INFORME A §5.1, 5.2, 5.4, 5.6) esperan el gate; 5.3, 5.5 y 5.7 ya están aplicadas.
+> primalidad. Es techo de Q, no acerca la cota inferior de #82. Las correcciones de INFORME A §5 están todas
+> aplicadas (§5.1, 5.2, 5.4 y 5.6 el 10/12, citando G-A1).
 >
-> **OBJETIVO 13/11, ola 2 (Camino B, Q₀) — entregada, SIN GATE.** `documentos/objetivo_2026-11-13/B/`
+> **OBJETIVO 13/11, ola 2 (Camino B, Q₀) — entregada; gate G de un agente el 10/12: B1–B7 y FILTRO_2
+> correctos; el censo sigue sin gate (PENDIENTE-VM).** `documentos/objetivo_2026-11-13/B/`
 > (`INFORME.md`, `TABLAS.md`, `FILTRO_2.md`). **Filtro NO decidido**: #82 ⇒ Q₀ es inmediato; Q₀ ⇒ #82 sigue
 > abierto y equivale a una transferencia de colas (TR). ⛔ «Q₀ es escalón genuino» no se puede probar sin
 > refutar #82: la alternativa de OBJETIVO §3.2 estaba mal planteada (corregida ahí). Excluido: doble
@@ -33,24 +35,22 @@
 > primer circulante primo con `F(R−v) < (p−1)/2`: `p = 19`, `±{2,4,5}`, 8 < 9. La pregunta original de §3.2
 > (razón < ½) era trivial desde `C₅`. M2 queda cumplido en el censo, no en la decisión del filtro.
 >
-> **OBJETIVO 13/11, ola 3 (Camino C, ZS) — entregada, SIN GATE: ENTIERRO de la formulación.**
+> **OBJETIVO 13/11, ola 3 (Camino C, ZS) — entregada; gate G de un agente el 10/12: ENTIERRO de (DIC)
+> sólo en `s = 2`, con familia infinita; con `s` creciente, sin testigo (G-C1).**
 > `documentos/objetivo_2026-11-13/C/INFORME.md`. ⛔ La dicotomía exacta conteo/paridad de (ZS) es falsa
 > (testigos W5/W6, 16 trazas en dimensión 5, y host 12-regular de 26 vértices; dos cálculos en la VM).
 > ⛔ El peldaño `s = 2` con cruce `c = 1` es infinito para `t ≥ 2`. Alon–Berman no elige la cardinalidad
 > del átomo y sus cotas no son subexponenciales en `D`. NO entierra toda estrategia de bloques ni afirma
 > equivalencia con el lema abierto de (RAM): la formulación falla antes de ese puente. OBJETIVO §3.3
-> corregido. Falta la ola 4: gate de A, B y C por un frente que no los escribió (A: Claude Opus; B y C:
-> Codex `01a1d71b`).
+> corregido.
 >
-> **⏸ OBJETIVO 13/11 — PAUSADO por Ariel el 13/11 a las 22:33 («paramos teorema por el momento»).**
-> Objetivo de Lienzo `0708e800e074b94cda28487c`, Factory apagada; no se reactiva sin orden de Ariel.
-> Olas 1–3 aceptadas y commiteadas (`d5af93c`, `16e0dd3`, `65c14a1`). **Nada tiene gate.**
-> Pendiente al retomar, en este orden: (1) `reverificar_qa` de los QA de las olas 2 y 3: sus informes
-> (`review/factory/0708e800e074-ola-{2,3}-qa.md`) y cambios en `B/`, `C/qa/` y `README.md` están
-> commiteados por la coordinadora **sin verificación de Factory**; la del QA de la ola 2 repite una prueba
-> remota y necesita `erdos3` encendida. (2) Ola 4: gate de A, B y C con frente que no los escribió.
-> (3) Tras el gate: correcciones de P9/P10/G1/OBJETIVO §2 (INFORME A §5) y `MAPA.md`.
-> Los QA de las olas 2 y 3 los pidió el modo auto, no Ariel. VM `erdos3` desalocada.
+> **OBJETIVO 13/11, ola 4 (gate) — aceptada el 10/12** (`abae755`; `documentos/objetivo_2026-11-13/G/INFORME.md`).
+> Gate de un agente (Sonnet, distinto de los autores): 0 bloqueantes, 2 graves con arreglo (G-A1, G-C1),
+> 8 menores. Objetivo de Lienzo `0708e800e074b94cda28487c`, retomado por Factory el 10/12 tras la pausa
+> del 13/11. Correcciones de INFORME A §5, `MAPA.md` y esta cabecera aplicadas el 10/12.
+> **PENDIENTE-VM** (suscripción de `erdos3` deshabilitada por crédito el 10/12; no arranca): correr
+> `codigo/objetivo_2026-11-13/G/gate_g.py` (instrumento propio, sólo compilado) y el `reverificar_qa` del QA
+> de la ola 2, que repite una prueba remota. Hasta entonces, el censo de B y los números de C quedan sin gate.
 >
 > **FACTORY 11/11 — PAUSADA por Ariel el 12/11.** Leer después
 > `documentos/factory_2026-11-11/CIERRE.md` (qué queda en pie, retractaciones, próxima ronda).

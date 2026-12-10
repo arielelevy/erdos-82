@@ -7,6 +7,9 @@
 > «no se separa de la referencia» sale reforzada. G1 hereda el grave de rango de (LOC) que
 > GA marca en P. Menores: la pendiente de `ds2` por instancia es 0,81 (no decide), y `rm1` sólo
 > queda definida por el código. El texto de abajo se conserva sin cambios.
+>
+> **Corregido el 10/12** (INFORME A §5.4 del objetivo del 13/11, después del gate G de un agente):
+> G1 ya no es condicional a (LOC). Ver el recuadro de §3.
 
 **Procedencia:** frente G de la ola 4 de la factory de #82, Claude Code (claude-opus-5-5), 13/11/2026.
 **Etiquetas: Medido (sin gate) y Condicional.** Nada de esto es prueba de una cota superior de `F`
@@ -113,6 +116,13 @@ por encima de los minimizadores de búsqueda (S: 0,61–0,63) y en descenso lent
 
 ## 3. Lo que se puede afirmar y con qué etiqueta
 
+> **G1 (corregido 10/12, Camino A; probado módulo gate de un agente).** En el modelo uniforme, `ds1` y
+> `ds2` tienen `F ≤ m^{2/3+o(1)}` w.h.p. (Teorema A de `documentos/objetivo_2026-11-13/A/INFORME.md`,
+> gate G del 10/12). `rm1` está cubierta sólo en el modelo emparejado (Corolario A-rm). `rm1` tal como se
+> generó (`M` elegido dentro de `R`, tamaño no fijado, GA M6) no está cubierta (INFORME A §4). Las
+> instancias medidas son aproximaciones por swaps del modelo uniforme: el teorema no habla de ellas a
+> `m ≤ 48`. El G1 de abajo es el original.
+
 **G1 (Condicional a (LOC) de P §5).** Con probabilidad `1 − o(1)`, `ds1` (y `ds2`, `rm1`) tiene
 `F ≤ m^{4/5+o(1)}`; con la forma fuerte de (LOC), `F ≤ m^{2/3+o(1)}`. Prueba: es P10 del frente P (primer
 momento sobre conjuntos de tamaño `k` con `spr ≤ 0`, que es más restrictivo que `spr ≤ 1`). (LOC) está
@@ -132,7 +142,7 @@ primer momento empieza a prohibir regulares de la mitad del orden alrededor de `
 **G3 (Medido, descarte).** `pal1` tiene `F ≈ (q+1)/2` en `q = 13..41`: la perturbación por un matching no
 rompe los regulares grandes de Paley. Se descarta como candidata.
 
-**Qué no se obtuvo.** Ninguna familia con cota superior de `F` **probada**. Ninguna ley medida que separe
+**Qué no se obtuvo.** La cota superior de `F` está en INFORME A (probada módulo gate de un agente, 10/12). Ninguna ley medida que separe
 una familia de spread ≤ 2 de `G(m,½)`. Ninguna familia con `F = O(log m)`: todas tienen `F` polinomial, como
 se espera (P10), así que ninguna es adversario de TC-2 ni de Q dentro de una clase `F ≤ L ln m`.
 

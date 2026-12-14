@@ -330,7 +330,7 @@ sin garantizar órbitas más allá del umbral exacto.
 Busqué también multiplicadores, órbitas, simetrías aproximadas, coclases multiplicativas
 y coberturas por trasladados en documentos e historia. Encontré el antecedente exacto
 de simetría en B7. No encontré el umbral por defectos en esas fuentes.
-La [síntesis de Charroin §§2–3](../charroin/SINTESIS_coordinadora.md) usa probabilidades
+La síntesis de Charroin §§2–3 (referencia local no versionada: `review/2026-12-14/charroin/SINTESIS_coordinadora.md`) usa probabilidades
 condicionadas de aristas. Acá la aleatoriedad sólo establece existencia de testigos
 en A y C. No se traslada ninguna ley de grafos por tipos a un grafo fijo.
 Las cuentas son autocontenidas. Sin cómputo, sin censo y sin afirmación de prioridad externa.

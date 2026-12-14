@@ -1,4 +1,19 @@
-# MAPA — Erdős #82 — 2026-10-08 (actualizado 2026-12-10)
+# MAPA — Erdős #82 — 2026-10-08 (actualizado 2026-12-14)
+
+**CAMINOS NUEVOS, olas 0–2 (14/12, objetivo `c540774b`, modo investigación). Papel, sin cómputo.
+Gates de un agente: otra sesión del mismo modelo que la autora. #82 sigue abierto.**
+Nota: `documentos/caminos_nuevos_2026-12-14.md`. Evidencia: `review/2026-12-14/caminos/`.
+- **B₂ débil, caso simétrico.** Probado con gate de un agente (`GATE_B2_E1.md`).
+  - En el modelo de dos copias con `B` simétrica, `M ≥ ln N/(16384 ρ ln(e/ρ))` según la autora; el gate da 10240.
+  - Consecuencia: `F(R_B−v) ≤ K ln n ⇒ h = Ω(n²)`.
+  - No cubre `B` asimétrica (allí `n²/log n`), TR ni #82.
+  - El revisor ya había leído la prueba antes del gate y lo declara.
+- **E₁, lejanía modular.** Probado con gate de un agente: `F(G[W]) ≥ c ln b · ln r`.
+- **(P), primos robustos.** Probado con gate de un agente: `F(G) ≥ c ln(n/p)·min{ln(n/p), ln(n²/h)}`.
+  - En particular, F chico fuerza un primo de orden `n·exp(−O(√ln n))` aun a `o(n²)` ediciones.
+  - La parte cualitativa de E₁ y de (P) sale de la diversidad de Bukh–Sudakov y NST (arXiv:1609.01705, teorema 2.2).
+    **No se atribuye novedad.**
+- Parciales con crítica, sin gate: A₁, F₀ y D₁. Refutado: el lema CL de la coordinadora.
 
 **OBJETIVO 13/11, olas 1–4 (gate G de un agente, 10/12, Sonnet; `documentos/objetivo_2026-11-13/G/INFORME.md`:
 0 bloqueantes, 2 graves con arreglo, 8 menores). #82 sigue abierto; nada acerca la cota inferior.**
@@ -74,6 +89,7 @@ Todas las notas F1–F5 están en `documentos/equipo_2026-10-07/`; registro: `TA
 | `n ≤ (αω)^(log₂ s)` | C1, gate cruzado F1 §§1–2, sin bloqueantes/graves declarados | F chico obliga a cocientes primos grandes |
 | `P(s)=max(19,2 ln s/ln ln s)` | Reducción escrita F2; gate cruzado F1 §3.4 | #82 se reduce a primos sin pérdida log log; basta `|Q|≥n^(1/5)` para n suficientemente grande |
 | Mejora `(1/2+o(1)) ln s/ln ln s`, primo `n^(1-o(1))` | Prueba candidata F1 §4, **sin gate independiente** | Falta justificar cola integral y uniformidad. No necesaria para F2 |
+| Primo `n·exp(−O_K(√ln n)) = n^(1-o(1))`, robusto a `o(n²)` ediciones | Vía nueva (P), por diversidad: `review/2026-12-14/caminos/RAMA_E.md` §3; gate de un agente `GATE_P.md` (sesión del mismo modelo que la autora) | Respalda el primo `n^(1-o(1))` por otra vía. **La vía F1 §4 sigue sin gate independiente.** No necesaria para F2 |
 | SUST-w: compatibilidad exacta de perfiles `(t_i,e_i)` | Prueba escrita C2, sin gate propio | Herramienta de ensamblaje; **no es requisito pendiente de la reducción de F2** |
 | Selector afín insuficiente | Cuenta F4 y controles finitos, sin gate propio | Continuar con mezclas de clases y selector general |
 | Banda simple debajo de 1/2 | F5, búsqueda a n=32 y F≤8: banda 0,47–0,56; óptimo reportado 0,66–0,72 | No confundir banda con halving óptimo |

@@ -1,5 +1,15 @@
 # AGENTS.md — Erdős #82 (operativo)
 
+> **CAMINOS NUEVOS (14/12, objetivo `c540774b`, modo investigación): olas 0–2 cerradas; #82 sigue abierto.**
+> Leer `documentos/caminos_nuevos_2026-12-14.md`. Todo es en papel. Cada gate es de **un agente**: otra sesión del
+> mismo modelo que la autora, que ya había leído B₂ antes de revisarla.
+> - **B₂ débil, caso simétrico:** `h = Ω(n²)`. Constante 16384 según la autora y 10240 según el gate.
+> - **E₁:** lejanía modular.
+> - **(P):** primo `n^{1−o(1)}` robusto a `o(n²)` ediciones.
+> - La parte cualitativa de E₁ y (P) sale de Bukh–Sudakov y NST, sin novedad atribuida.
+> - Parciales: A₁, F₀ y D₁. ⛔ Refutado: el lema CL.
+> - Lo que falta: F grande en grafos primos lejos de toda estructura modular.
+>
 > **RONDA 13/11 (olas 4–5 en Factory) — CERRADA. #82 igual de abierto.** Leer primero
 > `documentos/objetivo_2026-11-13/OBJETIVO.md` (diagnóstico de la pared `k`-local y el
 > **siguiente objetivo**: A = lado superior de Q por enumeración de tres factores; B = **Q₀**,

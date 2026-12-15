@@ -1,0 +1,40 @@
+OK    A4: Φ(1)−½ − 2C_BE/√400 ≥ 0,28: obtenido=True esperado=True
+OK    A4: φ(1) ≥ 0,24: obtenido=True esperado=True
+OK    A4: 0,24 − 1,12/√88 ≥ 0,12: obtenido=True esperado=True
+OK    A4: invariante ≤ 3√k en k₀ = 640.000: obtenido=True esperado=True
+OK    C A ⊆ E: obtenido=True esperado=True
+OK    C W5: tamaño: obtenido=16 esperado=16
+OK    C W5: sin repetidos: obtenido=16 esperado=16
+OK    C W5: unos por coordenada: obtenido=[8] esperado=[8]
+OK    C W5: parejas con suma 1 (Z_2): obtenido=0 esperado=0
+OK    C W5: dimensión de la envolvente afín: obtenido=5 esperado=5
+OK    C W5: caracteres no triviales constantes: obtenido=0 esperado=0
+OK    C W6: tamaño: obtenido=32 esperado=32
+OK    C W6: sin repetidos: obtenido=32 esperado=32
+OK    C W6: unos por coordenada: obtenido=[16] esperado=[16]
+OK    C W6: parejas con suma 1 (Z_2): obtenido=0 esperado=0
+OK    C W6: dimensión de la envolvente afín: obtenido=6 esperado=6
+OK    C W6: caracteres no triviales constantes: obtenido=0 esperado=0
+OK    C host: grados: obtenido=[12] esperado=[12]
+OK    C host: aristas: obtenido=156 esperado=156
+OK    C host: P induce 4-regular: obtenido=[4] esperado=[4]
+OK    C host: todo u tiene un vecino en cada S_i: obtenido=True esperado=True
+OK    C host: parejas de U que extienden P con c=1: obtenido=0 esperado=0
+OK    C host: caracteres constantes sobre las trazas: obtenido=31 esperado=31
+OK    C host: todos de cardinal par: obtenido=True esperado=True
+OK    B p=19 ±{2,4,5}: grados del testigo: obtenido=[3] esperado=[3]
+OK    B p=19 ±{2,4,5}: máscara decimal del testigo: obtenido=11114 esperado=11114
+OK    B p=19 ±{2,4,5}: F(R−0): obtenido=8 esperado=8
+OK    B (14,6): orden: obtenido=14 esperado=14
+OK    B (14,6): grados: obtenido=[6] esperado=[6]
+OK    B (14,6): S=0x153 regular y evita 11: obtenido=True esperado=True
+OK    B (14,6): F(R−i), i=0..13: obtenido=[6, 6, 8, 8, 6, 6, 8, 8, 6, 8, 8, 5, 6, 6] esperado=[6, 6, 8, 8, 6, 6, 8, 8, 6, 8, 8, 5, 6, 6]
+OK    B q(circulantes, p=5): obtenido=2 esperado=2
+OK    B q(circulantes, p=7): obtenido=4 esperado=4
+OK    B q(circulantes, p=11): obtenido=6 esperado=6
+OK    B q(circulantes, p=13): obtenido=6 esperado=6
+OK    B q(circulantes, p=17): obtenido=8 esperado=8
+OK    B q(circulantes, p=19): obtenido=8 esperado=8
+OK    B etiquetados órdenes 1..6: obtenido=33867 esperado=33867
+FALLAS: 0
+exit=0

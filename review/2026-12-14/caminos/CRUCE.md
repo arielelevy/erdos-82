@@ -249,3 +249,45 @@ Además (P) es robusto a `o(n²)` ediciones.
 **Para `MAPA.md`, cuando se cierre el objetivo (no lo toco ahora):**
 - la fila 76 podría pasar a «Probado con gate de un agente vía (P)»;
 - hay que agregar B₂ débil y E₁/(P) con su alcance y sin atribuirles novedad.
+
+## Ola 4 (14/12, noche) · caminos T y P · sin gate
+
+**T, B asimétrico con signos libres: cortado tras resolver sus dos preguntas** (Astra 01a27729-b170, `RAMA_T.md`).
+Es una prueba en papel de la autora, sin revisión independiente. La coordinadora la criticó y no encontró fallas.
+- **Pregunta 1.** Para todo σ y toda completación, `M = L`, con márgenes nulos y `h = n²/(2L) + n`. Para excluir
+  conjuntos más grandes alcanza la paridad, así que no hizo falta cómputo.
+- **Pregunta 2.** Para cada `m ≥ 5` hay una elección con `hom(G) ≤ 8 ln n`. Se prueba por primer momento sobre
+  transversales: cada signo σ se usa a lo sumo una vez y los enlaces fijos forman un emparejamiento.
+
+Qué implica. La barrera de las parejas completas con índices iguales sobrevive aunque `hom` sea logarítmico. Pero
+`F(R_B − v) ≥ F(G) ≥ 2m`, así que no refuta B₁, Q₀, TR ni #82. Tampoco acota los regulares que usan lados distintos.
+
+Lo que se usó. Dory, sólo con el cerebro `teorema`. Las consultas fueron léxicas y no trajeron antecedentes de esta
+prueba. La sincronización no corrió porque había cambios sin commit; es la guarda funcionando, no una falla. No hubo
+cómputo.
+
+**P, patrones de B₂ en pares completos: cortado al alcanzar la cota** (Astra 01a27729-fbef, `RAMA_P.md`). Es una
+prueba en papel de la autora, sin revisión independiente. La coordinadora la criticó y no encontró fallas.
+
+Lo que se probó:
+- Hipótesis (I): `α(H[U]) ≥ b` para todo `U` con `|U| ≥ N/8`.
+- En cualquier grafo, con `N ≥ 16`, bajo (I) hay una unión regular de `M ≥ ln b/(2048·ρ·ln(e/ρ))` pares completos.
+- La clave es elegir los `b` independientes de `H` sobre el residuo que queda después del filtro de patrones cortos,
+  y antes del palomar.
+- Entre bloques, cada cruce sin conflicto en `D` es un emparejamiento perfecto. Por eso cada punta tiene grado
+  `a + g(s−1) + (q−1)s`.
+- Con `H` vacío se reduce a B₂.
+- B₀ muestra que `ln b` no se puede reemplazar por `ln N`, ni siquiera dentro de un primo.
+
+Qué implica. Bajo `F ≤ K ln m` con `N ≥ m^γ` vale `ln b ≤ (1024K/γ)·ρ·ln(e/ρ)·ln N`, así que con `b ≥ N^δ` y `ρ → 0`
+no puede valer (I).
+
+Abierto: la existencia de esos pares, con (I) y `ρ` chico, en los primos difíciles. #82 sigue abierto.
+
+**Dory.** `guardar_nota` hizo dos commits automáticos en Teorema:
+- `ca42973` con la nota `memoria/learning/mem_6210a277fdc58d23.md`;
+- `94aade2` con la telemetría `feedback/ariel-levy/…jsonl`.
+
+Es el comportamiento documentado de la herramienta («Guarda y commitea una nota», `cerebro/servidor.py:313`), no una
+falla de Dory. La regla «sin commit» del encargo no lo había previsto, y la corrección va en los próximos encargos. No
+se reescribió el historial.

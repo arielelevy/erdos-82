@@ -1,0 +1,710 @@
+% ======================================================================
+% BORRADOR PARA ARIEL. No se publica ni se envia. 23/12/2026, teorema-A.
+%
+% Que es: texto de reemplazo para la v2 (arXiv:2608.08169).
+%   Parte 1: Teorema 1.4 sin hipotesis, y los parrafos que lo rodean.
+%   Parte 2: seccion 4.1 (las Hipotesis 4.1 y 4.3 pasan a Proposiciones;
+%            las Observaciones 4.2 y 4.4 quedan corregidas).
+%   Parte 3: cambios en la Prop. 4.5 y prueba completa del Teorema 1.4.
+%   Parte 4: Apendice A, con las pruebas.
+%   Parte 5: agradecimientos y bibliografia nueva.
+% Fuentes: H, I y K de review/2026-12-23/. Las pruebas van en apendice para
+% no correr la numeracion de la seccion 4.
+%
+% Estado: 4.1 y 4.3 tienen gate de UN agente, por lectura. La deduccion del
+% Teorema 1.4 (Parte 3) no tiene gate. Falta el gate multiagente.
+%
+% DECIDE ARIEL (marcado con \decide en el texto):
+%   (a) como citar a F. Charroin y si el da su acuerdo;
+%   (b) la frase sobre asistencia de IA y revision a mano.
+%
+% Al integrar: las macros \vTwo... son numeros fijos de la v2; reemplazarlas
+% por \ref a las etiquetas que se indican al lado.
+% ======================================================================
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\decide}[1]{\textbf{[#1]}}
+
+\newcommand{\vTwoDef}{Definition~1.2}      % \ref{def:model}
+\newcommand{\vTwoConj}{Conjecture~1.3}     % \ref{conj:main}
+\newcommand{\vTwoFirst}{Proposition~4.5}   % \ref{prop:first}
+\newcommand{\vTwoLarge}{Lemma~4.8}         % \ref{lem:bigoverlap}
+\newcommand{\vTwoHyp}{Lemma~4.9}           % \ref{lem:hyp}
+
+\begin{document}
+
+\title{Replacement text for version 3 (draft, not for circulation)}
+\maketitle
+
+% ======================================================================
+% PARTE 1. RESUMEN E INTRODUCCION
+% ======================================================================
+
+\section*{Part 1. Abstract and introduction}
+
+\noindent\emph{In the abstract, replace the sentence ``and we prove the corresponding
+statement at exponent level \dots\ requires no correlation hypothesis'' by:}
+
+\medskip
+and we prove the corresponding statement at exponent level: for every fixed
+$\epsilon\in(0,1/8)$, asymptotically almost surely $F(G)\ge n^{1/2-\epsilon}$. The two
+inputs that version~2 left as hypotheses, a local limit lower bound for inhomogeneous
+degree sequences and a correlation estimate at sublinear overlaps, are proved here at the
+scales where they are used.
+
+\medskip
+\noindent\emph{In the introduction, replace the paragraph beginning ``What we prove is the
+statement at exponent level'' and Theorem~1.4 by:}
+
+\medskip
+What we prove is the statement at exponent level. Version~2 of this paper did so
+conditionally on two hypotheses. Both are now proved, as
+Propositions~\ref{prop:llt} and~\ref{prop:cor}.
+
+\setcounter{section}{1}
+\setcounter{theorem}{3}
+\begin{theorem}[Lower bound at exponent level]\label{thm:main}
+Fix $\epsilon\in(0,1/8)$ and let $W$ be as in \vTwoDef{} with $L>0$. Let
+$G\sim\mathcal G(n,W)$. Then a.a.s.\ $F(G)\ge n^{1/2-\epsilon}$.
+\end{theorem}
+
+The proof is a weighted second-moment argument inside a narrow window of types. Small
+overlaps are controlled by Proposition~\ref{prop:cor}. In the complementary range,
+including full overlap, no uniform correlation estimate can hold, and an elementary
+anticoncentration bound (\vTwoLarge) is enough. Theorem~\ref{thm:main} does not reach the
+order $\sqrt n$, says nothing about the constant in \vTwoConj, and gives no lower bound
+for $f(n)$, since it concerns one random model at a time.
+
+% ======================================================================
+% PARTE 2. SECCION 4.1
+% ======================================================================
+
+\section*{Part 2. Section 4.1, retitled ``The two inputs''}
+\setcounter{section}{4}
+\setcounter{theorem}{0}
+
+\noindent\emph{The notation is that of Section~4: $B$ is the window of types of width $w$,
+$\mu_v(S)$ and $\bar\mu_S$ are the conditional mean degrees, and $A_S$ is the event that
+$G[S]$ is regular. For an integer $t$ write $A_{S,t}$ for the event that $G[S]$ is
+$t$-regular. Throughout, $p_e$ is the conditional probability of the edge $e$, so
+$p_e\in[p_0,1-p_0]$ and $\abs{p_e-p_{e'}}\le2Lw$ for edges inside $B$.}
+
+\begin{proposition}[Local limit lower bound]\label{prop:llt}
+Let $\epsilon\in(0,1/8)$, $w=n^{-1/4}$ and $y=\lceil n^{1/2-\epsilon}\rceil$. There is
+$n_0=n_0(p_0,L,\epsilon)$ such that for every $n\ge n_0$, every realization of the types
+$x$, every $S\subseteq B$ with $\abs S=y$, and every integer $t$ with $ty$ even and
+$\abs{t-\bar\mu_S}\le2$,
+\[
+  \PP(A_{S,t}\mid x)\;\ge\;(2\pi y)^{-(y-1)/2}.
+\]
+\end{proposition}
+
+The proof is in Appendix~\ref{sec:llt}.
+
+\begin{remark}[What replaces Hypothesis~4.1 of version~2]\label{rem:llt}
+Version~2 asked for the bound
+$(c/\sqrt y)^{y-1}\exp\bigl(-\frac Cy\sum_{v\in S}(t-\mu_v(S))^2\bigr)$, a.a.s.\ over the
+types, for the least admissible $t\ge\bar\mu_S$. Proposition~\ref{prop:llt} gives this at
+the present scales with $c=(2\pi)^{-1/2}$ and any $C\ge0$, for every $x$ and every
+admissible $t$ within $2$ of the mean.
+
+Version~2 also stated that no suitable theorem was available and called this the central
+open ingredient. That was too pessimistic. At these scales a \emph{lower} bound follows
+from the enumeration of regular graphs \cite{MW90,BH13} by a change of measure and
+Jensen's inequality: the regular graphs on $S$ need not be equiprobable under the
+inhomogeneous model, and convexity shows that this costs at most $e^{o(y)}$. The argument
+is one-sided. A two-sided local limit theorem is also needed below; it is
+Proposition~\ref{prop:onecopy}, which rests on the theorem of Isaev and
+McKay~\cite{IM18}.
+\end{remark}
+
+\begin{proposition}[Correlation at sublinear overlap]\label{prop:cor}
+Let $\epsilon$, $w$ and $y$ be as in Proposition~\ref{prop:llt}. There are $C=C(p_0)$ and
+a function $o(1)\to0$, depending only on $p_0,L,\epsilon$ and $n$, such that for every
+realization of the types $x$ and all $S,S'\subseteq B$ with $\abs S=\abs{S'}=y$ and
+$\kappa:=\abs{S\cap S'}\in[2,\,y/\sqrt{\log n}\,]$,
+\[
+  \PP(A_S\cap A_{S'}\mid x)\;\le\;(1+o(1))\,e^{C\kappa^2/y}\,
+  \PP(A_S\mid x)\,\PP(A_{S'}\mid x).
+\]
+\end{proposition}
+
+The proof is in Appendices~\ref{sec:onecopy}--\ref{sec:cor}.
+
+\begin{remark}[Range and method]\label{rem:cor}
+For $\kappa\le1$ the two events involve disjoint edge sets, and the inequality holds with
+equality and constant~$1$. At the other extreme no such bound can hold. At $\kappa=y$ the
+ratio of the two sides without the exponential is $1/\PP(A_S\mid x)\ge e^{cy\log y}$, by
+the argument of \vTwoLarge{} applied to a half-split of $S$. This is why the proposition
+stops at sublinear overlaps; the complementary range is handled by \vTwoLarge.
+
+Version~2 expected this estimate to follow from a two-sided local limit theorem with
+relative precision $1+o(1)$. That is what happens, with two points that version~2 did not
+identify. First, one copy suffices: conditioning on the graph $H$ induced on $S\cap S'$
+makes the two events independent, and an exact identity (Lemma~\ref{lem:common}) reduces
+the correlation to the edges of $H$. No joint local limit theorem for the pair $(S,S')$ is
+used. Second, the local limit theorem must hold for the complete graph on $S$ with the
+edges inside $S\cap S'$ removed, uniformly over all prescribed degrees $t-\deg_H$. The
+shift of the degrees on $S\cap S'$ is not treated as typically $O(\sqrt\kappa)$: it is
+bounded by $\kappa$ for every $H$ and absorbed by a second tilt, whose cost has a
+favourable sign.
+
+The two attempts discussed in version~2 remain insufficient, for the reasons given there:
+the crude conditioning bound loses the factor $1/y$ in the exponent, and the argument by
+single-edge flips and bounded differences is invalid.
+\end{remark}
+
+% ======================================================================
+% PARTE 3. PROP. 4.5 Y PRUEBA DEL TEOREMA 1.4
+% ======================================================================
+
+\section*{Part 3. Proposition 4.5 and the proof of Theorem~\ref{thm:main}}
+
+\noindent\emph{In \vTwoFirst, delete ``and assume Hypothesis~4.1 at these scales'' and
+retitle it ``Conditional first moment''. In its proof, replace the sentence on the drift
+exponent by: ``By Proposition~\ref{prop:llt}, $\log\PP(A_S\mid x)\ge-\frac y2\log y-O(y)$
+uniformly in $S$.'' The rest is unchanged. The proof of the theorem becomes:}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $w=n^{-1/4}$ and $y=\lceil n^{1/2-\epsilon}\rceil$. Fix a type profile $x$ with
+$M=\abs B=n^{3/4}(1+o(1))$; by Chernoff this holds a.a.s. Everything below is conditional
+on $x$, and all estimates are uniform over such $x$. Put
+\[
+  \tilde\mu:=\frac{y^2}{M-2y}=n^{1/4-2\epsilon}(1+o(1)),\qquad
+  \kappa_3:=\lceil\tilde\mu\log n\rceil,\qquad
+  \kappa_2:=\lfloor y/\sqrt{\log n}\rfloor ,
+\]
+so that $\kappa_3<\kappa_2$ for large $n$. By Proposition~\ref{prop:llt},
+$\PP(A_S\mid x)>0$ for every $S\subseteq B$ with $\abs S=y$, and we may define
+\[
+  \widetilde X:=\sum_{S\subseteq B,\ \abs S=y}\frac{\one_{A_S}}{\PP(A_S\mid x)},\qquad
+  \E[\widetilde X\mid x]=N:=\binom My .
+\]
+Let $\rho(S,S')$ be the ratio
+$\PP(A_S\cap A_{S'}\mid x)/\bigl(\PP(A_S\mid x)\PP(A_{S'}\mid x)\bigr)$, let
+$\bar\rho(\kappa)$ be its maximum over pairs with $\abs{S\cap S'}=\kappa$, and let
+$h(\kappa)$ be the probability that two independent uniform $y$-subsets of $B$ meet in
+$\kappa$ points. Then
+$\E[\widetilde X^2\mid x]\le N^2\sum_{\kappa=0}^yh(\kappa)\bar\rho(\kappa)$, and
+$h(\kappa)\le(e\tilde\mu/\kappa)^\kappa$ by \vTwoHyp.
+
+\emph{Range $\kappa\le\kappa_3$.} For $\kappa\le1$, $\rho=1$. For
+$2\le\kappa\le\kappa_3$ we have $\kappa^2/y\le\kappa_3^2/y=O(n^{-3\epsilon}\log^2n)$, so
+Proposition~\ref{prop:cor} gives $\bar\rho(\kappa)\le1+o(1)$ uniformly. The contribution
+is at most $1+o(1)$.
+
+\emph{Range $\kappa_3<\kappa\le\kappa_2$.} Here $\log(\kappa/\tilde\mu)\ge\log\log n$ and
+$\kappa^2/y\le\kappa/\sqrt{\log n}$. By Proposition~\ref{prop:cor},
+\[
+  h(\kappa)\bar\rho(\kappa)\le(1+o(1))\,
+  e^{-\kappa(\log\log n-1)+C\kappa/\sqrt{\log n}}\le e^{-\kappa}
+\]
+for large $n$, and the contribution is $o(1)$ because $\kappa_3\to\infty$.
+
+\emph{Range $\kappa_2<\kappa\le y$.} By \vTwoLarge{} and Proposition~\ref{prop:llt},
+\[
+  \bar\rho(\kappa)\le y\Bigl(\frac{C_1}{\sqrt\kappa}\Bigr)^{y-\kappa}(2\pi y)^{(y-1)/2}.
+\]
+On this range $\log\kappa\ge\log y-\frac12\log\log n-o(1)$, hence
+\[
+  \log\bar\rho(\kappa)\le\frac\kappa2\log y+\frac{y-\kappa}2\log\frac y\kappa+O(y)
+  \le\frac\kappa2\log y+\frac y4\log\log n+O(y).
+\]
+Also $\kappa/\tilde\mu\ge n^{1/4+\epsilon-o(1)}$, so
+$\log h(\kappa)\le-\kappa(\frac14+\epsilon)\log n\,(1-o(1))$, while
+$\frac\kappa2\log y=\kappa(\frac14-\frac\epsilon2)\log n\,(1+o(1))$. Therefore
+\[
+  \log\bigl[h(\kappa)\bar\rho(\kappa)\bigr]\le
+  -\tfrac32\epsilon\,\kappa\log n\,(1-o(1))+\tfrac y4\log\log n+O(y)
+  \le-\epsilon\,y\sqrt{\log n}
+\]
+for large $n$, since $\kappa\log n\ge(1-o(1))\,y\sqrt{\log n}$ dominates $y\log\log n$. Summing over at
+most $y$ values of $\kappa$ gives $o(1)$.
+
+Altogether $\E[\widetilde X^2\mid x]\le(1+o(1))N^2$, and by Cauchy--Schwarz
+$\PP(F(G)\ge y\mid x)\ge\PP(\widetilde X>0\mid x)\ge1-o(1)$. Since the condition on $x$
+holds a.a.s., the theorem follows.
+\end{proof}
+
+% ======================================================================
+% PARTE 4. APENDICE
+% ======================================================================
+
+\appendix
+\section{Proofs of Propositions~\ref{prop:llt} and~\ref{prop:cor}}\label{sec:app}
+
+Constants $C,c>0$ depend only on $p_0$ and may change from line to line. We write
+$z_e=\one_u+\one_v\in\R^S$ for an edge $e=uv$, $\norm M_\infty$ for the maximal absolute row
+sum of a matrix, and $\norm M_{\max}$ for its largest absolute entry. The conditioning on $x$
+is dropped from the notation.
+
+\subsection{Proof of Proposition~\ref{prop:llt}}\label{sec:llt}
+
+Let $N=\binom y2$, $v_0=p_0(1-p_0)$ and $q=t/(y-1)$. Since $\bar\mu_S/(y-1)$ is the average of
+the $p_e$ over the edges inside $S$, for each such edge
+\begin{equation}\label{eq:qdev}
+  \abs{q-p_e}\le2Lw+\frac2{y-1}.
+\end{equation}
+For $y\ge1+4/p_0$ this average is moved by at most $p_0/2$, so $q\in[p_0/2,1-p_0/2]$.
+
+\emph{Homogeneous case.} Let $\PP_q$ be the model in which every edge inside $S$ has
+probability $q$. The maximum entropy matrix of the constant sequence $(t,\dots,t)$ is constant,
+by symmetry, and equal to $q$. The quadratic form of \cite[Theorem~1.4]{BH13} is then given by
+$q(1-q)[(y-2)I+J]$, of determinant $(q(1-q))^y(y-2)^{y-1}(2y-2)$. Under $\PP_q$ each
+$t$-regular graph has probability $e^{-H}$, where $H$ is the entropy appearing in that theorem.
+Since $ty$ is even and $q(1-q)\le\frac14$, the theorem, used with relative error $\frac12$, gives
+$\gamma_1=\gamma_1(p_0)>0$ and $y_1(p_0)$ such that for $y\ge y_1$
+\begin{equation}\label{eq:homog}
+  \PP_q(A_{S,t})\ge(2\pi y)^{-(y-1)/2}\cdot\frac{\gamma_1\,2^y}{2\sqrt{\pi y}} .
+\end{equation}
+
+\emph{Change of measure.} Every graph in $A_{S,t}$ has exactly $qN$ edges, so $\PP_q$ is
+constant on $A_{S,t}$, and $\PP_q(\,\cdot\mid A_{S,t})$ is uniform on the $t$-regular graphs. By
+symmetry each edge has probability $q$ under this law. Let $\ell=d\PP/d\PP_q$. By Jensen's
+inequality,
+\[
+  \log\frac{\PP(A_{S,t})}{\PP_q(A_{S,t})}=\log\E_q[\ell\mid A_{S,t}]
+  \ge\E_q[\log\ell\mid A_{S,t}]=-\sum_e\mathrm{KL}(q\,\|\,p_e)
+  \ge-\sum_e\frac{(q-p_e)^2}{p_e(1-p_e)} .
+\]
+By \eqref{eq:qdev} the last sum is at most
+$K:=(4L^2w^2y^2+8)/v_0$ for $y\ge2$.
+
+\emph{Conclusion.} By \eqref{eq:homog},
+\[
+  \PP(A_{S,t})\ge(2\pi y)^{-(y-1)/2}
+  \exp\bigl(y\log2-\tfrac12\log(4\pi y)+\log\gamma_1-K\bigr).
+\]
+Since $yw^2=O(n^{-\epsilon})\to0$, we have $w^2y^2=o(y)$ and $K=o(y)+O(1)$. The exponent is
+positive for $n\ge n_0(p_0,L,\epsilon)$. \qed
+
+\subsection{A local limit theorem for one copy}\label{sec:onecopy}
+
+Let $\abs S=y$, let $I\subseteq S$ with $\abs I=\kappa$, and let $O$ be the set of pairs in $S$
+not contained in $I$. For $\kappa=0$ this is the edge set of the complete graph on $S$. Put
+$\delta=p_0/4$ and $v_*=\delta(1-\delta)$.
+
+\begin{proposition}\label{prop:onecopy}
+There are $C$ and $y_1$, depending only on $p_0$, such that the following holds for all $y\ge y_1$
+and $\kappa\le y/32$. Let the edges $e\in O$ be independent with arbitrary probabilities
+$p_e\in[\delta,1-\delta]$, let $v_e=p_e(1-p_e)$, and let $d\in\mathbb Z^S$ have even sum and
+$d_u=\sum_{v:\,uv\in O}p_{uv}$ for every $u$. Then
+\[
+  \PP(\text{the degree vector is }d)=2(2\pi)^{-y/2}\det(Q)^{-1/2}e^{\Xi}(1+K),\qquad
+  \abs K\le\frac{C(\log y)^9}{\sqrt y},
+\]
+where $Q=\sum_{e\in O}v_ez_ez_e^{\mathsf T}$, $X\sim N(0,Q^{-1})$, $Z_e=z_e^{\mathsf T}X$ and
+\[
+  \Xi=\E\sum_{e\in O}\tfrac1{24}v_e(1-6v_e)Z_e^4
+  -\tfrac12\E\Bigl[\sum_{e\in O}\tfrac16v_e(1-2p_e)Z_e^3\Bigr]^2,\qquad\abs\Xi\le C .
+\]
+\end{proposition}
+
+\begin{proof}
+Write $s_e=\theta_u+\theta_v$ for $e=uv$. By Fourier inversion the probability equals
+$(2\pi)^{-y}\int_{[-\pi,\pi]^S}G$, with
+$G(\theta)=e^{-i\,d\cdot\theta}\prod_{e\in O}(1+p_e(e^{is_e}-1))$, and
+\begin{equation}\label{eq:modG}
+  \abs{G(\theta)}\le\exp\Bigl(-\sum_{e\in O}v_e(1-\cos s_e)\Bigr).
+\end{equation}
+
+\emph{Step 1: the matrix.} For $\kappa\ge1$ and $\theta\in\R^S$,
+\begin{equation}\label{eq:floor}
+  \sum_{e\in O}s_e^2=(y-2)\abs\theta^2+\Bigl(\sum_S\theta_u\Bigr)^2-(\kappa-2)\abs{\theta_I}^2
+  -\Bigl(\sum_I\theta_u\Bigr)^2\ge(y-2\kappa)\abs\theta^2 ,
+\end{equation}
+because $(\sum_I\theta_u)^2\le\kappa\abs{\theta_I}^2$. For $\kappa=0$ the lower bound is
+$(y-2)\abs\theta^2$, and what follows is unchanged. We apply \cite[Lemma~4.9]{IM18} to
+$A=\frac12Q$ and $D=\diag(A)$. Each vertex has at least $y-\kappa$ neighbours in $O$ for
+$\kappa\ge1$ (and $y-1$ for $\kappa=0$), so for large $y$ the entries of $D$ lie between
+$\frac7{16}v_*y$ and $\frac18y$, while $\norm{A-D}_{\max}\le\frac18$. By \eqref{eq:floor},
+$\theta^{\mathsf T}A\theta\ge\frac38v_*y\abs\theta^2$. The hypotheses of the lemma hold with
+$r=2/(7v_*)$ and $\gamma=3v_*\le1$, and $A$ is nonsingular. Hence
+\begin{equation}\label{eq:inv}
+  \norm{Q^{-1}}_\infty\le\frac Cy,\qquad (Q^{-1})_{uu}\le\frac Cy,\qquad
+  \abs{(Q^{-1})_{uv}}\le\frac C{y^2}\quad(u\ne v),
+\end{equation}
+and there is $T$ with $T^{\mathsf T}AT=I$, $\norm T_1,\norm T_\infty\le Cy^{-1/2}$ and
+$\norm{T^{-1}}_\infty\le Cy^{1/2}$.
+
+\emph{Step 2: two peaks.} Replacing $\theta$ by $\theta+\pi\one$ changes each $s_e$ by $2\pi$ and
+multiplies $G$ by $e^{-i\pi\sum d_u}=1$. Let $A_0=S\setminus I$, $a=\abs{A_0}\ge\frac{31}{32}y$,
+$C_0=\sum_{A_0}\cos\theta_u$ and $D_0=\sum_{A_0}\sin\theta_u$. The translation changes the sign of
+$C_0$, and $\{C_0=0\}$ is a null set, so
+$\int_{[-\pi,\pi]^S}G=2\int_{\{C_0>0\}}G$. Let $\rho=\log y/\sqrt y$ and
+$\Omega=\{\abs{\theta_u}\le\rho\text{ for all }u\}\subset\{C_0>0\}$.
+
+\emph{Step 3: the tail.} We claim that
+\begin{equation}\label{eq:tail}
+  \int_{\{C_0>0\}\setminus\Omega}\abs G\le e^{-c\log^2y}\,(2\pi)^{y/2}\det(Q)^{-1/2}.
+\end{equation}
+Let $c_1=v_*/50$, $K_0^2=1/c_1$, $\rho_s=\rho/K_0$, $c_2=1/(110K_0^2)$,
+$\Phi(\theta)=\sum_{e\in O}(1-\cos s_e)$, $M=\{u:\abs{\theta_u}>\rho_s\}$, $m=\abs M$ and
+$R=S\setminus M$.
+
+(i) On $\{\Phi>c_2y\log^2y\}$, \eqref{eq:modG} bounds the integral by
+$(2\pi)^ye^{-v_*c_2y\log^2y}$. By Hadamard's inequality $\det Q\le(y/4)^y$, so this is
+$e^{-\Omega(y\log^2y)}$ times the right-hand side of \eqref{eq:tail} without its first factor.
+
+(ii) Suppose $\Phi\le c_2y\log^2y$. All pairs inside $A_0$ belong to $O$, and
+$\sum_{u,v\in A_0}\cos(\theta_u+\theta_v)=C_0^2-D_0^2$, so $2\Phi\ge a^2-2a-C_0^2$. As $C_0>0$,
+\[
+  \sum_{u\in A_0}(1-\cos\theta_u)=a-C_0\le\frac{2\Phi+2a}a .
+\]
+If $\abs{\theta_u}>\rho_s$ then $1-\cos\theta_u\ge\rho_s^2/3=\log^2y/(3K_0^2y)$. Therefore
+\[
+  m\le\kappa+\frac{3K_0^2y\,(2\Phi+2a)}{a\log^2y}
+  \le\frac y{32}+\frac{192}{31}K_0^2c_2\,y+O\Bigl(\frac y{\log^2y}\Bigr)\le\frac y8
+\]
+for large $y$.
+
+(iii) Fix $M$ with $1\le m\le y/8$, and discard the edges inside $M$. For an edge inside $R$,
+$\abs{s_e}\le2\rho_s$ and $1-\cos s_e\ge\frac12s_e^2(1-\rho_s^2/3)$. For an edge between $M$ and
+$R$, $\abs{s_e}\le\pi+\rho_s\le\frac{3\pi}2$ and $1-\cos s_e\ge s_e^2/25$, since
+$(1-\cos s)/s^2$ is decreasing on $(0,\frac{3\pi}2]$ and exceeds $0.045$ at the endpoint. Thus
+$\abs G\le e^{-g(\theta)}$, where $g$ is a quadratic form whose Hessian in $\theta_R$ is at least
+$(1-\rho_s^2/3)Q_R$, with $Q_R=\sum_{e\in O,\,e\subseteq R}v_ez_ez_e^{\mathsf T}$. By
+\eqref{eq:floor} and $\sum_{e\subseteq M}s_e^2\le2(m-1)\abs{\theta_M}^2$,
+\[
+  g(\theta)\ge\frac{v_*}{25}(y-2\kappa-2m)\abs\theta^2\ge c_1y\abs\theta^2 .
+\]
+For fixed $\theta_M$ the minimum of $g$ over $\theta_R$ is therefore at least
+$c_1y\abs{\theta_M}^2$, and
+\[
+  \int e^{-g}\,d\theta_R\le(2\pi)^{(y-m)/2}\Bigl(1-\frac{\rho_s^2}3\Bigr)^{-y/2}
+  \det(Q_R)^{-1/2}e^{-c_1y\abs{\theta_M}^2}.
+\]
+
+(iv) Let $Q_{RR}$ be the principal block of $Q$ on $R$. By Fischer's inequality
+$\det Q\le\det(Q_{RR})(y/4)^m$. The matrix $Q_{RR}-Q_R$ is diagonal with entries at most $m/4$,
+and $Q_R\ge\frac12v_*y\,I$ by \eqref{eq:floor} on $R$. Hence
+$\det Q_{RR}\le\det(Q_R)\exp(\frac m4\Tr Q_R^{-1})\le\det(Q_R)e^{m/(2v_*)}$, and
+\[
+  \det(Q_R)^{-1/2}\le\det(Q)^{-1/2}(y/4)^{m/2}e^{m/(4v_*)} .
+\]
+
+(v) Outside $\Omega$ some coordinate in $M$ exceeds $\rho$, and the other $m-1$ exceed $\rho_s$.
+Since $y\rho^2=\log^2y$, $y\rho_s^2=c_1\log^2y$ and
+$(1-\rho_s^2/3)^{-y/2}\le e^{c_1\log^2y/5}$ for large $y$, summing over $M$ gives a relative
+contribution of at most
+\[
+  e^{c_1\log^2y/5}\sum_{m\ge1}m\,(Cy^{3/2})^m\,
+  e^{-c_1\log^2y-(m-1)c_1^2\log^2y}\le e^{-c_1\log^2y/2}.
+\]
+This proves \eqref{eq:tail}.
+
+\emph{Step 4: the box.} On $\Omega$ the linear terms cancel, because $d$ is the mean degree
+vector, and $G=e^{-\theta^{\mathsf T}A\theta+f(\theta)+h(\theta)}$ with
+\[
+  f=-i\Psi_3+Q_4,\quad \Psi_3=\sum_{e\in O}\tfrac16v_e(1-2p_e)s_e^3,\quad
+  Q_4=\sum_{e\in O}\tfrac1{24}v_e(1-6v_e)s_e^4,\quad
+  \sup_\Omega\abs h\le\frac{C\log^5y}{\sqrt y} .
+\]
+We apply \cite[Theorem~4.4]{IM18} with $g=\operatorname{Re}f=Q_4$ and check its hypotheses. Let
+$U(r)=\{\norm x_\infty\le r\}$.
+\begin{itemize}
+\item By \cite[Remark~4.5]{IM18}, $U(\rho_1)\subseteq T^{-1}(\Omega)\subseteq U(\rho_2)$ with
+$\rho_1=\rho/\norm T_\infty\ge c\log y$ and $\rho_2=\rho\norm{T^{-1}}_\infty\le C\log y$. This
+gives (a), with exponent $\frac12+\frac12$.
+\item On $T(U(\rho_1))\subseteq\Omega$, $\abs{\partial_jf}\le Cy\rho^2$, and the Hessian of $f$ has
+diagonal entries $O(y\rho)$ and off-diagonal entries $O(\rho)$, so its $\infty$-norm is
+$O(\sqrt y\log y)$. Both quantities in (b) are $O(\log^3y/\sqrt y)$, and (b) holds with
+$\phi_1=C\log^3y\cdot y^{-1/6}$.
+\item On $T(U(\rho_2))\subseteq U(C\rho)$, $\abs{\partial_jg}\le Cy\rho^3$, so
+$2\rho_2\norm T_1\abs{\partial_jg}\le C\log^4y/y$, and (c)(i) holds with
+$\phi_2=C(\log y)^{8/3}y^{-1/3}$.
+\item On $\R^S$, $\abs f,\abs g\le Cy^2(\abs\theta^3+\abs\theta^4)$ and
+$\theta^{\mathsf T}A\theta/y\ge\frac38v_*\abs\theta^2$, which gives (d) with constants depending
+only on $p_0$.
+\end{itemize}
+
+By \eqref{eq:inv}, $\Var Z_e\le C/y$, while $\abs{\Cov(Z_e,Z_f)}$ is at most $C/y$ if $e$ and $f$
+share a vertex and at most $C/y^2$ otherwise. By Wick's formula $\abs{\E Q_4(X)}\le C$,
+$\Var\Psi_3(X)\le C$ and $\Var Q_4(X)\le C/y$; by parity $\E\Psi_3(X)=0$ and
+$\Cov(\Psi_3(X),Q_4(X))=0$. The exponent $\E f+\frac12\E(f-\E f)^2$ of the theorem is thus
+$\Xi+O(1/y)$, and its relative error is at most
+\[
+  C\bigl(\phi_1^3+\phi_2^3+e^{-\rho_1^2/2}+\log^5y/\sqrt y\bigr)\le C(\log y)^9/\sqrt y .
+\]
+Since $(2\pi)^{-y}\cdot2\cdot\pi^{y/2}\det(\tfrac12Q)^{-1/2}=2(2\pi)^{-y/2}\det(Q)^{-1/2}$, Steps
+2--4 give the proposition.
+\end{proof}
+
+\begin{lemma}[Comparison of the corrections]\label{lem:xi}
+Let $2\le\kappa\le y/32$. Let $p$ and $p'$ be edge probabilities in $[\delta,1-\delta]$ on the complete
+graph on $S$ and on $O$ respectively, with
+$\abs{p'_{uv}-p_{uv}}\le C(\delta_u+\delta_v)$ on $O$, where $\delta_u=\kappa/y$ for $u\in I$ and
+$\delta_u=\kappa^2/y^2$ otherwise. Let $Q,\Xi$ and $Q',\Xi'$ be the corresponding quantities in
+Proposition~\ref{prop:onecopy}. Then
+\[
+  \sum_{e\in O}\abs{p'_e-p_e}\le C\kappa^2,\qquad
+  \log\frac{\det Q}{\det Q'}\le\frac{C\kappa^2}y,\qquad
+  \abs{\Xi-\Xi'}\le\frac{C\kappa}y .
+\]
+\end{lemma}
+
+\begin{proof}
+The first bound follows from $\sum_u\delta_u\le2\kappa^2/y$. For the second, $\log\det$ is concave,
+so
+\[
+  \log\det Q-\log\det Q'\le\Tr\bigl(Q'^{-1}(Q-Q')\bigr)
+  \le\frac Cy\Bigl(\binom\kappa2+\sum_{e\in O}\abs{p_e-p'_e}\Bigr)\le\frac{C\kappa^2}y,
+\]
+because $z_e^{\mathsf T}Q'^{-1}z_e\le C/y$ by \eqref{eq:inv}.
+
+For the third, consider the row sums of $Q-Q'$. In a row of $I$, the removed edges contribute
+$O(\kappa)$ and the changed ones $O(y\cdot\kappa/y)$. In any other row the total is
+$O(\kappa\cdot\kappa/y+y\cdot\kappa^2/y^2)$. Hence $\norm{Q-Q'}_\infty\le C\kappa$. Let
+$\Sigma=Q^{-1}$ and $\Sigma'=Q'^{-1}$. From $\Sigma-\Sigma'=\Sigma'(Q'-Q)\Sigma$ and
+\eqref{eq:inv}, $\norm{\Sigma-\Sigma'}_\infty\le C\kappa/y^2$. Put $C_{ef}=z_e^{\mathsf T}\Sigma z_f$ and
+$V_e=C_{ee}$, and let $\Delta$ denote the difference between the two settings. Each vertex lies in at
+most $y$ edges, so for every $e$
+\[
+  V_e,\ \abs{C_{ef}}\le\frac Cy,\qquad\sum_f\abs{C_{ef}}\le C,\qquad
+  \abs{\Delta V_e}\le\frac{C\kappa}{y^2},\qquad\sum_f\abs{\Delta C_{ef}}\le\frac{C\kappa}y .
+\]
+By Wick's formula, with $a_e=\frac1{24}v_e(1-6v_e)$ and $b_e=\frac16v_e(1-2p_e)$,
+\[
+  \Xi=3\sum_ea_eV_e^2-\tfrac12\sum_{e,f}b_eb_f\bigl(9V_eV_fC_{ef}+6C_{ef}^3\bigr).
+\]
+Changing $V_e$ in the first sum costs $O(y^2\cdot y^{-1}\cdot\kappa y^{-2})$. Changing $V_e$ in the
+second costs $O(y^2\cdot\kappa y^{-2}\cdot y^{-1})$. Changing $C_{ef}$, linearly or in the cube,
+costs $O(y^2\cdot y^{-2}\cdot\kappa y^{-1})$. Each of these is $O(\kappa/y)$. The changes of
+coefficients, together with the removed edges, have total weight $O(\kappa^2)$ and cost
+$O(\kappa^2/y^2)$.
+\end{proof}
+
+\subsection{Exponential tilts}\label{sec:tilt}
+
+For edge probabilities $p$ and $\eta\in\R^S$ define $\tilde p(\eta)$ by
+\[
+  \frac{\tilde p_{uv}}{1-\tilde p_{uv}}=e^{-\eta_u-\eta_v}\frac{p_{uv}}{1-p_{uv}} .
+\]
+
+\begin{lemma}\label{lem:tilt}
+Let $\Gamma$ be the complete graph on $S$ or the graph $O$, with $\kappa\le y/32$ and $y\ge y_1(p_0)$, and let
+$p_e\in[2\delta,1-2\delta]$ for $e\in\Gamma$. There are $c_3,C_3>0$, depending only on $p_0$, such that for
+every $g\in\R^S$ with $\norm g_\infty\le c_3y$ there is a unique $\eta$ with
+$\sum_{v:\,uv\in\Gamma}(p_{uv}-\tilde p_{uv}(\eta))=g_u$ for all $u$. Moreover
+$\tilde p(\eta)\in[\delta,1-\delta]$ and $\norm\eta_\infty\le C_3\norm g_\infty/y$. If $g$ is supported
+on $I$ and $\norm g_\infty\le\kappa$, then $\abs{\eta_u}\le C_3\kappa/y$ for $u\in I$ and
+$\abs{\eta_u}\le C_3\kappa^2/y^2$ for $u\notin I$.
+\end{lemma}
+
+\begin{proof}
+The map $\eta\mapsto\bigl(\sum_v(p_{uv}-\tilde p_{uv}(\eta))\bigr)_u$ has Jacobian
+$Q(\eta)=\sum_{e\in\Gamma}\tilde v_ez_ez_e^{\mathsf T}$, with $\tilde v_e=\tilde p_e(1-\tilde p_e)$. It is
+positive definite by \eqref{eq:floor}, so the map is the gradient of a strictly convex function, and
+$\eta$ is unique. For existence solve $\dot\eta=Q(\eta)^{-1}g$ with $\eta(0)=0$. While
+$\tilde p\in[\delta,1-\delta]$, \eqref{eq:inv} gives $\norm{\dot\eta}_\infty\le C_3\norm g_\infty/y$, hence
+$\abs{\tilde p_e-p_e}\le\frac14\abs{\eta_u+\eta_v}\le\frac12C_3c_3\le\frac\delta2$ if $c_3$ is small. The solution therefore
+reaches time $1$, where the degrees have dropped by $g$. When $g$ is supported on $I$, the entrywise
+bounds in \eqref{eq:inv} give the last assertion.
+\end{proof}
+
+\subsection{The common-edge identity}\label{sec:common}
+
+Let $S_1=S$, $S_2=S'$, $I=S\cap S'$ and $\kappa=\abs I$, and let $E_I$ be the set of pairs inside $I$. For
+$j=1,2$ let $t_j$ be an integer with $yt_j$ even, $\Delta_j=t_j-\bar\mu_{S_j}$, and
+\[
+  \Lambda_j(\eta)=\sum_{e=uv\subseteq S_j}\log\bigl(1-p_e+p_ee^{-\eta_u-\eta_v}\bigr)
+  +t_j\sum_{u\in S_j}\eta_u .
+\]
+Let $\delta_1=\delta_1(p_0)>0$ be small and suppose $\abs{\Delta_j}\le\delta_1y$. By the drift bound of
+Section~4, $\abs{\mu_u(S_j)-t_j}\le\abs{\Delta_j}+yLw$. Lemma~\ref{lem:tilt} gives, for $n$ large, a
+unique critical point $\eta_j$ of the convex function $\Lambda_j$, with
+\begin{equation}\label{eq:Rj}
+  \norm{\eta_j}_\infty\le CR_j,\qquad R_j:=Lw+\frac{1+\abs{\Delta_j}}y .
+\end{equation}
+Let $p^j$ be the tilted probabilities. For $\delta_1$ small and $n$ large they lie in
+$[p_0/2,1-p_0/2]=[2\delta,1-2\delta]$. Let $\PP^j$ be the corresponding law on graphs on $S_j$. All its mean
+degrees equal $t_j$, and
+\begin{equation}\label{eq:tiltid}
+  \PP(A_{S_j,t_j})=e^{\Lambda_j(\eta_j)}\,\PP^j(A_{S_j,t_j}).
+\end{equation}
+For a graph $H$ on $I$ let $p(H)$ and $p^j(H)$ be its probabilities under the two laws, and let
+$G_j(d)$ be the $\PP^j$-probability that the edges of $S_j$ outside $E_I$ have degree vector $d$. Extend
+$\deg_H$ by $0$ outside $I$.
+
+\begin{lemma}\label{lem:common}
+With this notation,
+\[
+  \frac{\PP(A_{S,t_1}\cap A_{S',t_2})}{\PP(A_{S,t_1})\PP(A_{S',t_2})}
+  =\sum_H\frac{p^1(H)p^2(H)}{p(H)}\prod_{j=1,2}\frac{G_j(t_j\one-\deg_H)}{\PP^j(A_{S_j,t_j})},
+\]
+and
+\[
+  \sum_H\frac{p^1(H)p^2(H)}{p(H)}
+  =\prod_{e\in E_I}\Bigl(1+\frac{(p^1_e-p_e)(p^2_e-p_e)}{p_e(1-p_e)}\Bigr)
+  \le\exp(C\kappa^2R_1R_2).
+\]
+\end{lemma}
+
+\begin{proof}
+Condition on the graph $H$ induced on $I$. The remaining edges of the two copies are disjoint, hence
+independent. On $t_j$-regular graphs the density of $\PP$ with respect to $\PP^j$ is the constant
+$e^{\Lambda_j(\eta_j)}$. So the conditional probability that the edges of $S_j$ outside $E_I$ complete
+$H$ to a $t_j$-regular graph is $e^{\Lambda_j(\eta_j)}\,p^j(H)\,G_j(t_j\one-\deg_H)/p(H)$. Multiply over $j$,
+average over $H$ and use \eqref{eq:tiltid}. The second display factorizes over the edges; the bound
+follows from $\abs{p^j_e-p_e}\le\frac12\norm{\eta_j}_\infty\le CR_j$.
+\end{proof}
+
+\subsection{Fixed degrees}\label{sec:fixed}
+
+We claim that for $n$ large, uniformly over $H$, over $2\le\kappa\le y/\sqrt{\log n}$ and over
+$\abs{\Delta_j}\le\delta_1y$,
+\begin{equation}\label{eq:Gj}
+  \frac{G_j(t_j\one-\deg_H)}{\PP^j(A_{S_j,t_j})}\le(1+o(1))\,e^{C\kappa^2/y}.
+\end{equation}
+Fix $j$ and $H$. Under $\PP^j$ the mean degree at $u\in I$ coming from edges outside $E_I$ is
+$t_j-\sum_{v\in I\setminus\{u\}}p^j_{uv}$. To centre these edges at $t_j\one-\deg_H$ the mean must drop by
+$g_u=\deg_H(u)-\sum_{v\in I\setminus\{u\}}p^j_{uv}$ for $u\in I$ and by $g_u=0$ elsewhere. Thus $g$ is supported
+on $I$ and $\norm g_\infty\le\kappa$, whatever $H$ is. Lemma~\ref{lem:tilt}, applied on $O$ to $p^j$, gives a
+second tilt $\zeta$ with the size required by Lemma~\ref{lem:xi}. Its cost factor is $e^{\Lambda(\zeta)}$,
+where $\Lambda$ is convex, $\Lambda(0)=0$ and $\zeta$ is its minimizer; so the factor is at most $1$. The sum of
+$t_j\one-\deg_H$ is $yt_j-2e(H)$, which is even. Proposition~\ref{prop:onecopy} applies to $O$ with the doubly
+tilted probabilities and to the complete graph on $S_j$ with $p^j$. Taking the quotient and using
+Lemma~\ref{lem:xi}, together with $\kappa/y\le\kappa^2/(2y)$, gives \eqref{eq:Gj}.
+
+Combining \eqref{eq:Gj} with Lemma~\ref{lem:common}, for $\abs{\Delta_1},\abs{\Delta_2}\le\delta_1y$,
+\begin{equation}\label{eq:fixed}
+  \PP(A_{S,t_1}\cap A_{S',t_2})\le(1+o(1))\,e^{C\kappa^2/y+C\kappa^2R_1R_2}\,
+  \PP(A_{S,t_1})\,\PP(A_{S',t_2}).
+\end{equation}
+
+\subsection{Summation over degrees and proof of Proposition~\ref{prop:cor}}\label{sec:cor}
+
+We have $R_1R_2\le\frac12(R_1^2+R_2^2)$ and $R_j^2\le C(L^2w^2+y^{-2}+\Delta_j^2y^{-2})$. Moreover
+$\kappa^2L^2w^2=\frac{\kappa^2}y\cdot L^2yw^2$ and $yw^2\to0$. With
+$\xi:=\kappa/y\le1/\sqrt{\log n}$, the right-hand side of \eqref{eq:fixed} is therefore at most
+\[
+  (1+o(1))\,e^{C\kappa^2/y}u_1(t_1)u_2(t_2),\qquad
+  u_j(t):=\PP(A_{S_j,t})\,e^{C\xi^2(t-\bar\mu_{S_j})^2},
+\]
+and the double sum over $\abs{\Delta_1},\abs{\Delta_2}\le\delta_1y$ factorizes. Fix $j$ and write
+$\Delta=t-\bar\mu_{S_j}$.
+
+\emph{Central degrees, $\abs\Delta\le\log y$.} Here
+$\xi^2\Delta^2\le\frac{\kappa^2}y\cdot\frac{\log^2y}y$, so these degrees contribute at most
+$e^{o(1)\kappa^2/y}\PP(A_{S_j})$ to $\sum_tu_j(t)$.
+
+\emph{Intermediate degrees, $\log y<\abs\Delta\le\delta_1y$.} Let $t^0$ be the admissible degree closest to
+$\bar\mu_{S_j}$, so $\abs{t^0-\bar\mu_{S_j}}\le1$. Let $\eta^0$ be its tilt, $\widetilde\Delta=t-t^0$, and let
+$\Lambda_t$ and $\eta_t$ be the function and the minimizer of Section~\ref{sec:common} for the degree $t$. Then
+$\Lambda_t(\eta)=\Lambda_{t^0}(\eta)+\widetilde\Delta\sum_u\eta_u$ and $\nabla\Lambda_{t^0}(\eta^0)=0$. Each edge
+term has second derivative at most $\frac14$ in $\eta_u+\eta_v$. Evaluating at $\eta^0+\alpha\one$ with
+$\alpha=-2\widetilde\Delta/y$,
+\[
+  \Lambda_t(\eta_t)\le\Lambda_{t^0}(\eta^0)+\widetilde\Delta\sum_u\eta^0_u+\alpha y\widetilde\Delta
+  +\tfrac14\alpha^2y^2
+  =\Lambda_{t^0}(\eta^0)+\widetilde\Delta\sum_u\eta^0_u-\widetilde\Delta^2 .
+\]
+Next, $\abs{\sum_u\eta^0_u}\le C$. Indeed, let $R=Lw+1/y$, so that $\norm{\eta^0}_\infty\le CR$. Adding the
+degree equations gives $\abs{\sum_e(p_e-\tilde p_e)}\le y/2$. By the mean value theorem
+$p_e-\tilde p_e=\hat v_e(\eta^0_u+\eta^0_v)$, where $\abs{\hat v_e-\bar v}\le CR$ for some constant $\bar v\ge c$,
+since all the $p_e$ lie within $2Lw$ of each other. As $\sum_e(\eta^0_u+\eta^0_v)=(y-1)\sum_u\eta^0_u$,
+\[
+  (y-1)\,\bar v\,\Bigl|\sum_u\eta^0_u\Bigr|\le\frac y2+Cy^2R^2,\qquad\text{so}\qquad
+  \Bigl|\sum_u\eta^0_u\Bigr|\le C(1+L^2yw^2)\le C
+\]
+for $n$ large. Finally we compare the prefactors in Proposition~\ref{prop:onecopy} for $t$ and $t^0$. By the
+proof of Lemma~\ref{lem:tilt}, applied along the segment from $t^0$ to $t$,
+$\norm{\eta_t-\eta^0}_\infty\le C\abs{\widetilde\Delta}/y$. The edge variances therefore change by at most
+$Cy\abs{\widetilde\Delta}$ in total, and by \eqref{eq:inv} the logarithm of the determinant changes by at most
+$C\abs{\widetilde\Delta}$, while $\abs\Xi\le C$. Altogether
+\[
+  \PP(A_{S_j,t})\le e^{-\widetilde\Delta^2+C\abs{\widetilde\Delta}+C}\,\PP(A_{S_j,t^0}).
+\]
+Since $\Delta^2\le2\widetilde\Delta^2+2$ and $C\xi^2\le C/\log n\le\frac18$ for $n$ large, these degrees contribute
+at most
+\[
+  \sum_{\abs{\widetilde\Delta}\ge\log y-1}e^{-\frac34\widetilde\Delta^2+C\abs{\widetilde\Delta}+C}\,
+  \PP(A_{S_j})\le e^{-\frac12\log^2y}\,\PP(A_{S_j}).
+\]
+
+\emph{Extreme degrees.} Suppose $\abs{\Delta_j}>\delta_1y$ for some $j$. On $A_{S_j,t_j}$ the number of edges
+of $G[S_j]$ differs from its mean by at least $\delta_1y^2/2$. By Hoeffding's inequality this has probability at
+most $2e^{-\delta_1^2y^2}$. There are at most $y^2$ pairs $(t_1,t_2)$, and
+$\PP(A_S)\PP(A_{S'})\ge(2\pi y)^{-(y-1)}$ by Proposition~\ref{prop:llt}. The total contribution of these pairs is
+$o(1)\,\PP(A_S)\PP(A_{S'})$.
+
+Adding the three ranges gives Proposition~\ref{prop:cor}. The constants $C$ depend only on $p_0$; the quantities
+that involve $L$, namely $L^2yw^2$ and $Lw$, tend to $0$ and affect only $n_0$ and the $o(1)$ term. No property
+of $x$ was used, so the estimate holds for every realization of the types. \qed
+
+% ======================================================================
+% PARTE 5. AGRADECIMIENTOS Y BIBLIOGRAFIA
+% ======================================================================
+
+\section*{Part 5. Acknowledgements and references}
+
+\noindent\emph{Proposed addition to the note on versions and to the acknowledgements:}
+
+\medskip
+After version~2 appeared, Fran\c cois Charroin shared a draft \cite{Cha26} announcing proofs of both
+hypotheses of version~2 and a lower bound of order $\sqrt n$. The combination of an exponential tilt with
+\cite[Theorem~4.4]{IM18} for a single copy already appears there, and the proofs given here were written after
+reading that draft. They differ from it in deducing Proposition~\ref{prop:llt} from the enumeration of regular
+graphs, and in reducing the correlation estimate to one copy through Lemma~\ref{lem:common} instead of a joint
+local limit theorem for two copies. \decide{Ariel: agree this wording, and permission to cite the draft, with
+F.~Charroin before any circulation.}
+
+\medskip
+\decide{Ariel: the sentence of version~2 stating that all derivations were checked by hand must not be extended
+to this appendix until that has been done. The appendix was drafted with Claude (Anthropic).}
+
+\begin{thebibliography}{99}
+\bibitem{BH13} A.~Barvinok and J.~A.~Hartigan, \emph{The number of graphs and a random graph with a given
+degree sequence}, Random Structures Algorithms \textbf{42} (2013), 301--348.
+\bibitem{Cha26} F.~Charroin, \emph{Sharp $\Omega(\sqrt n)$ regular induced subgraphs in type-based random
+graphs: unconditional resolution of Levy's local limit and correlation hypotheses}, draft (2026).
+\bibitem{IM18} M.~Isaev and B.~D.~McKay, \emph{Complex martingales and asymptotic enumeration}, Random
+Structures Algorithms \textbf{52} (2018), 617--661.
+\bibitem{MW90} B.~D.~McKay and N.~C.~Wormald, \emph{Asymptotic enumeration by degree sequence of graphs of
+high degree}, European J.\ Combin.\ \textbf{11} (1990), 565--580.
+\end{thebibliography}
+
+\end{document}
+
+% ======================================================================
+% OTROS LUGARES DE LA v2 QUE HAY QUE TOCAR AL INTEGRAR
+% (texto actual -> cambio)
+%  1. Intro, parrafo "The point of Theorem 1.4 is the exact division of
+%     labour": se borra; lo reemplaza el parrafo posterior al Teorema 1.4.
+%  2. "What this paper contains", punto 3: "the two hypotheses" -> "the two
+%     inputs, proved in Appendix A"; "Conditional first moment" se conserva
+%     porque es condicional a los tipos.
+%  3. "Note on version 1": agregar que la v2 dejaba dos hipotesis y que la v3
+%     las prueba. "the unproved local limit input (Hypothesis 4.1)" -> citar
+%     la Proposicion 4.1.
+%  4. Obs. 4.6 (rem:constant): "beyond Hypotheses 4.1--4.3" -> "beyond
+%     Propositions 4.1 and 4.3". La constante sigue abierta.
+%  5. Obs. 4.10: las cotas siguen siendo solo asintoticas; ahora tambien por
+%     el error (log y)^9/sqrt(y) de la Prop. A.1.
+%  6. Seccion 5: "cannot validate Hypotheses 4.1--4.3" -> sacar esa mencion.
+%  7. Seccion 6.2: las dos menciones a la Hipotesis 4.1 -> "a local limit
+%     theorem (Appendix A)". El uso de independencia de aristas no cambia.
+%  8. Seccion 6.2 y la intro: mencionar o no la prueba formal de #82 (Howe,
+%     Huffman, Kohlmeyer, Kruer) es otra decision; ver J_que_cambia.md.
+%  9. Titulo y resumen de arXiv: ya no "conditionally".
+% ======================================================================

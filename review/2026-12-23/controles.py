@@ -103,7 +103,7 @@ def G():
         def suma(z,v):
             for i in z:
                 for j in z: A[i][j]+=v
-        ed=lambda u,v:v if False else random.choice((vm,vM))
+        ed=lambda u,v:random.choice((vm,vM))
         for u,v in it.combinations(range(y),2):
             if u<k and v<k: suma((u,v,y+u,y+v),ed(u,v))
             else: suma((u,v),ed(u,v)); suma((y+u,y+v),ed(u,v))

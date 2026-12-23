@@ -1,31 +1,43 @@
-# Erdős Problem #82 — estado vigente (13/11/2026): abierto · Q₀ y barrera k-local
+# Erdős Problem #82 — estado vigente (23/12/2026): hay prueba formal ajena en Lean, cualitativa
 
 > **Este README dice el estado vigente y nada más.** El registro histórico está en
 > [`historia/`](historia/) (la versión previa de este archivo:
 > `historia/readme_archivo_2026-08-21.md`) y en las notas fechadas de
-> [`documentos/`](documentos/). Última reescritura completa: **2026-08-21**; bloque de estado vigente actualizado el **2026-11-13**
-> (lo fechado en agosto más abajo es registro de esa etapa y se lee con ese bloque).
+> [`documentos/`](documentos/). Última reescritura completa: **2026-08-21**; bloque de estado vigente actualizado el **2026-12-23**
+> (todo lo fechado antes, más abajo, es registro de esa etapa y se lee con ese bloque).
 
 **El problema.** Sea `F(G) = max{|U| : G[U] es regular}` (mayor subgrafo *inducido* regular)
 y `f(n) = min{F(G) : |V(G)| = n}`. Erdős, Fajtlowicz y Staton (~1980) conjeturaron
-`f(n)/log n → ∞`. Abierto desde ~1980.
+`f(n)/log n → ∞`. Planteado ~1980. En diciembre de 2026 apareció una prueba formal ajena (abajo).
 
 ```
-cota inferior conocida    f(n) >= (1/2 + eps)·log2 n        Ramsey diagonal (CGMS 2023)
+cota inferior cualitativa f(n)/log n -> infinito            Howe y otros (Lean, sin articulo)
+cota con constante        f(n) >= (1/2 + eps)·log2 n        Ramsey diagonal (CGMS 2023)
 techo de TODA ruta Ramsey lo mejor alcanzable es 2·log2 n    Erdos 1947 (hom = max(omega,alpha))
 cota superior             f(n) <= C·sqrt(n)                  Dyson-McKay (arXiv:2604.08215)
 ```
 
-**Toda la dificultad está en la cota inferior**, y ahí trabaja este repo.
+**La cota inferior es donde trabaja este repo.** Quedan abiertas una tasa explícita y `f(n) ≥ n^c`.
 
 ---
 
-## Estado vigente (13/11/2026)
+## Estado vigente (23/12/2026)
 
-**#82 sigue abierto.** La línea activa desde septiembre es la hipótesis fuerte *F chico*
-(suponer `F(G) ≤ K log n` y buscar contradicción); (RAM) está congelada y no se publican papers
-intermedios. Lectura de entrada: [`AGENTS.md`](AGENTS.md) → [`PLAN_2026-08-22.md`](PLAN_2026-08-22.md)
-→ [`MAPA.md`](MAPA.md) → [`documentos/factory_2026-11-11/CIERRE.md`](documentos/factory_2026-11-11/CIERRE.md).
+Lectura de entrada: [`AGENTS.md`](AGENTS.md) → [`MAPA.md`](MAPA.md).
+
+| línea | estado | fuente |
+|---|---|---|
+| **#82** | Un port público de la prueba de Howe, Huffman, Kohlmeyer y Kruer compila en Lean 4.36.0 (`propext`, `Classical.choice`, `Quot.sound`). Es cualitativa. No es el original; sin artículo ni revisión por pares; gate de un agente | [Recompilación](review/2026-12-23/B_recompilacion.md), [gate](review/2026-12-23/GATE_coordinadora.md) |
+| Hipótesis 4.1 y 4.3 de arXiv:2608.08169 v2 | probadas a sus escalas, con gate de un agente. **No salen del repo sin gate multiagente** | [4.1](review/2026-12-23/H_hipotesis_4_1.md), [4.3](review/2026-12-23/I_hipotesis_4_3.md), [LLT](review/2026-12-23/K_llt_una_copia.md) |
+| `F(G) ≥ c√n` en el modelo aleatorio | `c` sin calcular, gate de un agente. No dice nada de `f(n)` | [Nota N](review/2026-12-23/N_solapamiento_lineal.md) |
+| Borrador de François Charroin | revisado en `db5beb6`; sin validar como conjunto | [Revisión del 23/12](review/factory/53b93a1e3d57-ola-1-a.md) |
+
+## Estado al 13/11/2026 (registro de esa etapa; «#82 abierto» ya no rige)
+
+La línea activa desde septiembre era la hipótesis fuerte *F chico*
+(suponer `F(G) ≤ K log n` y buscar contradicción); (RAM) estaba congelada y no se publicaban papers
+intermedios. Lectura de entonces: [`PLAN_2026-08-22.md`](PLAN_2026-08-22.md)
+y [`documentos/factory_2026-11-11/CIERRE.md`](documentos/factory_2026-11-11/CIERRE.md).
 
 | línea | estado | fuente |
 |---|---|---|
@@ -908,14 +920,16 @@ estado interno*.
 
 ```
 README.md                  este archivo — estado vigente, sin narrativa
-CLAUDE.md                  contexto operativo corto (se lee en cada sesión)
-MAPA.md                    ★ mapa de decisión, SÓLO VIGENTE (se reescribe, no se apila)
-PARA_EL_QUE_SIGA.md        ★ entrada obligatoria si se retoma #82
-LA_LOGICA_DE_RAM.md        la técnica en prosa, sin el detalle
+AGENTS.md                  contexto operativo (se lee en cada sesión)
+MAPA.md                    ★ mapa de decisión
+review/                    informes, gates y revisiones fechados
+docs/                      releases y fichas de olas de Factory
+divulgacion/               la lógica de (RAM) en prosa y otros textos
 historia/                  registro anterior completo; NO se carga en contexto
+                           (incluye PARA_EL_QUE_SIGA_archivo_2026-10-08.md: los entierros)
 
-documentos/
-  estado_2026-08-09.md              ★ EL ESTADO (manda sobre todo lo demás)
+documentos/   (notas de agosto; lo posterior está en carpetas fechadas)
+  estado_2026-08-09.md              estado de (RAM) al 09/08
   ESTATUS_teoremas_2026-08-16.md    ★ la tabla canónica de los dos teoremas
   SUBIR_la_cota_2026-08-16.md       por qué la constante está capeada y qué no lo está
   kswaps_plan_2026-08-11.md         la puerta abierta, con C3/C4 prefijados
@@ -930,14 +944,15 @@ documentos/
   demostraciones_paso_a_paso.md     cada demostración línea por línea (ES)
 
 paper/
-  RAM_esqueleto_2026-08-16.md   ★ el manuscrito (§1 mecanismos · §4 límites · §5 relacionado)
-  GATE3_2026-08-16.md           los 32 hallazgos del último gate y su disposición
-  validaciones/                 scripts y logs de TODAS las mediciones citadas
-  arxiv/                        paquete de envío del paper type-based + checklist
-  regular_induced_typebased.tex el paper de la cota superior (v2)
+  ram/RAM_esqueleto_2026-08-16.md   ★ manuscrito de (RAM) (§1 mecanismos · §4 límites · §5 relacionado)
+  ram/GATE3_2026-08-16.md           los 32 hallazgos del último gate y su disposición
+  ram/validaciones/                 scripts y logs de TODAS las mediciones citadas
+  publicados/arxiv/                 paquetes enviados del paper type-based (la v2 es erdos82_arxiv_v2.tar.gz)
+  publicados/regular_induced_typebased.tex   copia editada después de la v2: no es la v2
+  unificado/ · retencion/ · r1b/    borradores de la etapa de agosto
 
 codigo/
-  ── R1: la línea viva (2026-08-16/17) ──
+  ── R1 (2026-08-16/17) ──
   R1_codigo.jl               ★ la identidad de códigos (BitMatrix: SIN el límite de m ≤ 64)
   val_krawtchouk_estabilidad.jl ★ la fórmula cerrada ES un Krawtchouk — exacta por enumeración
   val_kraw_puntual.jl        la refutación de la cota multiplicativa |K̂| ≤ |ρ|^t
@@ -959,7 +974,6 @@ codigo/
   validar_cpsat.py, validar_gurobi.py, validate_solver.py, verify_result.py
   repesca_concentrada.py     ★ certificar F CONCENTRADO: un punto, todos los workers
   spread1_certified.py       mínimos certificados de F en la familia de spread 1
-  un_punto.py                un solo (m,d,semilla): la unidad de paralelización en la VM
 
   ── medición de la cadena (RAM) ──
   sigma_core.jl, sigma_celda.jl   ★ el medidor de Σ^{1/k} (modos rapido/normal/vm/bestia/titan)
@@ -989,6 +1003,8 @@ codigo/
 ```
 
 ## Uso rápido
+
+⚠ El cómputo (CP-SAT, Julia, barridos) va en la VM, no en la PC local (`AGENTS.md`).
 
 ```bash
 pip install numpy pulp ortools

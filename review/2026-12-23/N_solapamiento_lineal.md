@@ -23,7 +23,7 @@ para todo `y ≥ y₀`, todo perfil de tipos `x`, toda ventana `B` de ancho `w =
 tales que `P(F(G) ≥ c√n) ≥ 1 − e^{−c' n^{1/4}}` para todo `n` grande.
 
 **Qué gana el Teorema 1.4.** Pasa de `n^{1/2−ε}`, para cada `ε` fijo, a `c√n`. Es el orden de la Conjetura 1.3.
-**Qué no gana.** La constante `√(2e)`: la `c` que sale es del orden de `e^{−O(1/c₀)}`. Tampoco da nada sobre `f(n)`,
+**Qué no gana.** La constante `√(2e)`: la `c` que sale es del orden de `e^{−O(ln(1/c₀)/c₀)}`. Tampoco da nada sobre `f(n)`,
 porque vale para un modelo aleatorio por vez.
 
 ## 2. Paso por paso, con `κ = Θ(y)` y `yw² = ω²`
@@ -121,6 +121,9 @@ distintas usan aristas distintas y son independientes. Por lo tanto
 ## 8. Límites
 - **Atribución.** El borrador de Charroin ya reclama `Ω(√n)`, con 4.3 hasta `κ ≤ 0,25y` por dos copias. Lo leímos antes
   de escribir esto. El orden `√n` no puede presentarse como novedad nuestra sin acordarlo; lo distinto acá es el camino
-  por una copia y las ventanas disjuntas. No comparé los dos argumentos línea por línea.
-- **Efecto sobre M.** Si N pasa el gate, el Teorema 1.4 de `v3_propuesta.tex` se puede cambiar por N2. No lo toqué.
+  por una copia. No comparé los dos argumentos línea por línea.
+- **Corrección (23/12).** Esta nota daba las ventanas disjuntas como diferencia nuestra: era falso. Ese borrador (commit
+  78491047, `main.tex`, Teorema 2B y § «Disjoint-Slice Amplification») ya usa `Θ(n^{1/4})` ventanas disjuntas de
+  ancho `γy^{−1/2}` y da fallo `≤ e^{−Ω(n^{1/4})}`.
+- **Efecto sobre M.** N pasó el gate de un agente (`GATE_N.md`) y N2 ya es el Teorema 1.4 de `v3_propuesta.tex`.
 - No corrí la suite global ni hice escrituras Git.

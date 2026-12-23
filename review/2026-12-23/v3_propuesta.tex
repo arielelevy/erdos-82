@@ -1,22 +1,21 @@
 % ======================================================================
 % BORRADOR PARA ARIEL. No se publica ni se envia. 23/12/2026, teorema-A.
+% Segunda redaccion: integra N (solapamiento lineal, orden sqrt(n)).
 %
 % Que es: texto de reemplazo para la v2 (arXiv:2608.08169).
-%   Parte 1: Teorema 1.4 sin hipotesis, y los parrafos que lo rodean.
+%   Parte 1: Teorema 1.4 de orden sqrt(n), prioridad y parrafos vecinos.
 %   Parte 2: seccion 4.1 (las Hipotesis 4.1 y 4.3 pasan a Proposiciones;
 %            las Observaciones 4.2 y 4.4 quedan corregidas).
-%   Parte 3: cambios en la Prop. 4.5 y prueba completa del Teorema 1.4.
+%   Parte 3: Prop. 4.5, Obs. 4.6 y prueba completa del Teorema 1.4.
 %   Parte 4: Apendice A, con las pruebas.
 %   Parte 5: agradecimientos y bibliografia nueva.
-% Fuentes: H, I y K de review/2026-12-23/. Las pruebas van en apendice para
-% no correr la numeracion de la seccion 4.
+% Fuentes: H, I, K y N de review/2026-12-23/.
 %
-% Estado: 4.1 y 4.3 tienen gate de UN agente, por lectura. La deduccion del
-% Teorema 1.4 (Parte 3) no tiene gate. Falta el gate multiagente.
+% Estado: H, I, K, N y este texto (GATE_v3.md) tienen gate de UN agente, por
+% lectura. Falta el gate multiagente. No esta compilado.
 %
-% DECIDE ARIEL (marcado con \decide en el texto):
-%   (a) como citar a F. Charroin y si el da su acuerdo;
-%   (b) la frase sobre asistencia de IA y revision a mano.
+% Decidido por Ariel (23/12): la redaccion sobre F. Charroin (80eccdb1) y que
+% la frase "checked by hand" no cubre lo nuevo (71e1953e).
 %
 % Al integrar: las macros \vTwo... son numeros fijos de la v2; reemplazarlas
 % por \ref a las etiquetas que se indican al lado.
@@ -32,6 +31,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \theoremstyle{definition}
 \newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}               % sin numero: no corre los de la v2
 
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\PP}{\mathbb{P}}
@@ -43,11 +43,9 @@
 \newcommand{\diag}{\operatorname{diag}}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\abs}[1]{\lvert #1\rvert}
-\newcommand{\decide}[1]{\textbf{[#1]}}
 
 \newcommand{\vTwoDef}{Definition~1.2}      % \ref{def:model}
 \newcommand{\vTwoConj}{Conjecture~1.3}     % \ref{conj:main}
-\newcommand{\vTwoFirst}{Proposition~4.5}   % \ref{prop:first}
 \newcommand{\vTwoLarge}{Lemma~4.8}         % \ref{lem:bigoverlap}
 \newcommand{\vTwoHyp}{Lemma~4.9}           % \ref{lem:hyp}
 
@@ -62,38 +60,57 @@
 
 \section*{Part 1. Abstract and introduction}
 
-\noindent\emph{In the abstract, replace the sentence ``and we prove the corresponding
-statement at exponent level \dots\ requires no correlation hypothesis'' by:}
+\noindent\emph{In the abstract, replace the passage from ``and we prove the corresponding
+statement at exponent level'' to ``requires no correlation hypothesis'' by:}
 
 \medskip
-and we prove the corresponding statement at exponent level: for every fixed
-$\epsilon\in(0,1/8)$, asymptotically almost surely $F(G)\ge n^{1/2-\epsilon}$. The two
-inputs that version~2 left as hypotheses, a local limit lower bound for inhomogeneous
-degree sequences and a correlation estimate at sublinear overlaps, are proved here at the
-scales where they are used.
+and we prove a lower bound of the conjectured order: $F(G)\ge c\sqrt n$ asymptotically
+almost surely, for a constant $c>0$ depending on the model that we do not compute. A lower
+bound of this order was announced earlier by Charroin \cite{Cha26}. The two inputs that
+version~2 left as hypotheses, a local limit lower bound for inhomogeneous degree sequences
+and a correlation estimate for overlapping sets, are proved here.
 
 \medskip
-\noindent\emph{In the introduction, replace the paragraph beginning ``What we prove is the
-statement at exponent level'' and Theorem~1.4 by:}
+\noindent\emph{In the introduction, replace the text from ``What we prove is the statement
+at exponent level'' up to ``What this paper contains'' by:}
 
 \medskip
-What we prove is the statement at exponent level. Version~2 of this paper did so
-conditionally on two hypotheses. Both are now proved, as
-Propositions~\ref{prop:llt} and~\ref{prop:cor}.
+What we prove is a lower bound of the right order, without the constant. Version~2 of this
+paper proved $F(G)\ge n^{1/2-\epsilon}$ conditionally on two hypotheses. Both inputs are
+now proved, in the form in which they are needed, as Propositions~\ref{prop:llt}
+and~\ref{prop:cor}.
 
 \setcounter{section}{1}
 \setcounter{theorem}{3}
-\begin{theorem}[Lower bound at exponent level]\label{thm:main}
-Fix $\epsilon\in(0,1/8)$ and let $W$ be as in \vTwoDef{} with $L>0$. Let
-$G\sim\mathcal G(n,W)$. Then a.a.s.\ $F(G)\ge n^{1/2-\epsilon}$.
+\begin{theorem}[Lower bound of order $\sqrt n$]\label{thm:main}
+Let $W$ be as in \vTwoDef{} with $L>0$, and let $G\sim\mathcal G(n,W)$. There are
+$c,c'>0$, depending only on $p_0$ and $L$, such that for all sufficiently large $n$
+\[
+  \PP\bigl(F(G)\ge c\sqrt n\bigr)\;\ge\;1-e^{-c'n^{1/4}} .
+\]
 \end{theorem}
 
-The proof is a weighted second-moment argument inside a narrow window of types. Small
-overlaps are controlled by Proposition~\ref{prop:cor}. In the complementary range,
-including full overlap, no uniform correlation estimate can hold, and an elementary
-anticoncentration bound (\vTwoLarge) is enough. Theorem~\ref{thm:main} does not reach the
-order $\sqrt n$, says nothing about the constant in \vTwoConj, and gives no lower bound
-for $f(n)$, since it concerns one random model at a time.
+\subsection*{Priority}
+The order $\sqrt n$ in Theorem~\ref{thm:main} is not claimed as new here. After version~2
+appeared, Fran\c cois Charroin made public a draft \cite{Cha26} that announces proofs of
+both hypotheses of version~2, an extension of the second one to overlaps
+$\kappa\le0.25\,y$, and a lower bound $F(G)\ge c^*\sqrt n$ with an explicit constant $c^*$
+and failure probability at most $e^{-\Omega(n^{1/4})}$. We read that draft before writing
+the present proof. It already combines an exponential tilt with the theorem of Isaev and
+McKay \cite[Theorem~4.4]{IM18}, and it already uses $\Theta(n^{1/4})$ disjoint windows of
+width of order $y^{-1/2}$. The comparison at the end of Section~4.1 says where the two
+arguments differ.
+
+\subsection*{Scope}
+The proof is a weighted second-moment argument inside a narrow window of types. It bounds
+the second moment by a constant multiple of the square of the first, which gives a regular
+induced subgraph with probability bounded below; independent repetition in disjoint
+windows gives Theorem~\ref{thm:main}. Overlaps up to a small multiple of $y$ are
+controlled by Proposition~\ref{prop:cor}. In the complementary range, including full
+overlap, an elementary anticoncentration bound (\vTwoLarge) is enough. We have not
+computed $c$, and the choice made in the proof is very small. The theorem therefore says
+nothing about the constant $\sqrt{2e}$ of \vTwoConj. It also gives no lower bound for
+$f(n)$, since it concerns one random model at a time.
 
 % ======================================================================
 % PARTE 2. SECCION 4.1
@@ -103,99 +120,175 @@ for $f(n)$, since it concerns one random model at a time.
 \setcounter{section}{4}
 \setcounter{theorem}{0}
 
-\noindent\emph{The notation is that of Section~4: $B$ is the window of types of width $w$,
+\noindent\emph{The notation is that of Section~4: $B$ is a window of types of width $w$,
 $\mu_v(S)$ and $\bar\mu_S$ are the conditional mean degrees, and $A_S$ is the event that
 $G[S]$ is regular. For an integer $t$ write $A_{S,t}$ for the event that $G[S]$ is
 $t$-regular. Throughout, $p_e$ is the conditional probability of the edge $e$, so
-$p_e\in[p_0,1-p_0]$ and $\abs{p_e-p_{e'}}\le2Lw$ for edges inside $B$.}
+$p_e\in[p_0,1-p_0]$ and $\abs{p_e-p_{e'}}\le2Lw$ for edges inside $B$. Put
+$v_0=p_0(1-p_0)$ and fix, for the rest of the section,}
+\begin{equation}\label{eq:scales}
+  \omega=\omega(p_0,L)\in(0,\tfrac12]\quad\text{with}\quad\omega^2\le\frac{v_0}{8L^2},
+  \qquad w=\omega\,y^{-1/2}.
+\end{equation}
+\emph{Thus $L^2yw^2=L^2\omega^2\le v_0/8$: inside a window the mean degrees vary by at most
+$L\omega\sqrt y$, the same order as the standard deviation of a degree.}
 
 \begin{proposition}[Local limit lower bound]\label{prop:llt}
-Let $\epsilon\in(0,1/8)$, $w=n^{-1/4}$ and $y=\lceil n^{1/2-\epsilon}\rceil$. There is
-$n_0=n_0(p_0,L,\epsilon)$ such that for every $n\ge n_0$, every realization of the types
-$x$, every $S\subseteq B$ with $\abs S=y$, and every integer $t$ with $ty$ even and
-$\abs{t-\bar\mu_S}\le2$,
+There is $y_0=y_0(p_0,L)$ such that for every $y\ge y_0$, every realization of the types
+$x$, every window $B$ of width $w=\omega y^{-1/2}$, every $S\subseteq B$ with $\abs S=y$,
+and every integer $t$ with $ty$ even and $\abs{t-\bar\mu_S}\le2$,
 \[
   \PP(A_{S,t}\mid x)\;\ge\;(2\pi y)^{-(y-1)/2}.
 \]
 \end{proposition}
 
-The proof is in Appendix~\ref{sec:llt}.
+The proof is in Appendix~\ref{sec:app}.
 
 \begin{remark}[What replaces Hypothesis~4.1 of version~2]\label{rem:llt}
 Version~2 asked for the bound
 $(c/\sqrt y)^{y-1}\exp\bigl(-\frac Cy\sum_{v\in S}(t-\mu_v(S))^2\bigr)$, a.a.s.\ over the
-types, for the least admissible $t\ge\bar\mu_S$. Proposition~\ref{prop:llt} gives this at
-the present scales with $c=(2\pi)^{-1/2}$ and any $C\ge0$, for every $x$ and every
-admissible $t$ within $2$ of the mean.
+types, for the least admissible $t\ge\bar\mu_S$, at the scales $w=n^{-1/4}$ and
+$y=\lceil n^{1/2-\epsilon}\rceil$. For large $n$ those windows are narrower than
+$\omega y^{-1/2}$, so Proposition~\ref{prop:llt} covers them, with $c=(2\pi)^{-1/2}$ and
+any $C\ge0$, for every $x$ and every admissible $t$ within $2$ of the mean.
 
 Version~2 also stated that no suitable theorem was available and called this the central
-open ingredient. That was too pessimistic. At these scales a \emph{lower} bound follows
+open ingredient. That was too pessimistic. For such windows a \emph{lower} bound follows
 from the enumeration of regular graphs \cite{MW90,BH13} by a change of measure and
 Jensen's inequality: the regular graphs on $S$ need not be equiprobable under the
-inhomogeneous model, and convexity shows that this costs at most $e^{o(y)}$. The argument
-is one-sided. A two-sided local limit theorem is also needed below; it is
+inhomogeneous model, and convexity shows that this costs at most a factor $e^{y/2+O(1)}$,
+less than the factor $2^y$ to spare in the homogeneous count. The argument is one-sided.
+A two-sided local limit theorem is also needed below; it is
 Proposition~\ref{prop:onecopy}, which rests on the theorem of Isaev and
 McKay~\cite{IM18}.
 \end{remark}
 
-\begin{proposition}[Correlation at sublinear overlap]\label{prop:cor}
-Let $\epsilon$, $w$ and $y$ be as in Proposition~\ref{prop:llt}. There are $C=C(p_0)$ and
-a function $o(1)\to0$, depending only on $p_0,L,\epsilon$ and $n$, such that for every
-realization of the types $x$ and all $S,S'\subseteq B$ with $\abs S=\abs{S'}=y$ and
-$\kappa:=\abs{S\cap S'}\in[2,\,y/\sqrt{\log n}\,]$,
+\begin{proposition}[Correlation up to linear overlap]\label{prop:cor}
+There are $c_0\in(0,1/32]$, $C_0>0$ and $K_0\ge1$, depending only on $p_0$, and
+$y_0=y_0(p_0,L)$, such that for every $y\ge y_0$, every realization of the types $x$,
+every window $B$ of width $w=\omega y^{-1/2}$, and all $S,S'\subseteq B$ with
+$\abs S=\abs{S'}=y$ and $\kappa:=\abs{S\cap S'}\in[2,c_0y]$,
 \[
-  \PP(A_S\cap A_{S'}\mid x)\;\le\;(1+o(1))\,e^{C\kappa^2/y}\,
+  \PP(A_S\cap A_{S'}\mid x)\;\le\;K_0\,e^{C_0\kappa^2/y}\,
   \PP(A_S\mid x)\,\PP(A_{S'}\mid x).
 \]
 \end{proposition}
 
-The proof is in Appendices~\ref{sec:onecopy}--\ref{sec:cor}.
+The proof is also in Appendix~\ref{sec:app}.
 
 \begin{remark}[Range and method]\label{rem:cor}
+Hypothesis~4.3 of version~2 asked for this estimate with $1+o(1)$ in place of $K_0$, on
+the shorter range $\kappa\le y/\sqrt{\log n}$. A constant is enough for
+Theorem~\ref{thm:main}, because the disjoint windows turn a probability bounded below into
+one close to $1$.
+
 For $\kappa\le1$ the two events involve disjoint edge sets, and the inequality holds with
 equality and constant~$1$. At the other extreme no such bound can hold. At $\kappa=y$ the
-ratio of the two sides without the exponential is $1/\PP(A_S\mid x)\ge e^{cy\log y}$, by
-the argument of \vTwoLarge{} applied to a half-split of $S$. This is why the proposition
-stops at sublinear overlaps; the complementary range is handled by \vTwoLarge.
+ratio of $\PP(A_S\cap A_{S'}\mid x)$ to the product of the probabilities is
+$1/\PP(A_S\mid x)\ge e^{by\log y}$ for some $b=b(p_0)>0$ and large $y$, by the argument of
+\vTwoLarge{} applied to a half-split of $S$. The complementary range is handled by \vTwoLarge. The constant $c_0$ is
+not computed.
 
-Version~2 expected this estimate to follow from a two-sided local limit theorem with
-relative precision $1+o(1)$. That is what happens, with two points that version~2 did not
-identify. First, one copy suffices: conditioning on the graph $H$ induced on $S\cap S'$
-makes the two events independent, and an exact identity (Lemma~\ref{lem:common}) reduces
-the correlation to the edges of $H$. No joint local limit theorem for the pair $(S,S')$ is
-used. Second, the local limit theorem must hold for the complete graph on $S$ with the
-edges inside $S\cap S'$ removed, uniformly over all prescribed degrees $t-\deg_H$. The
-shift of the degrees on $S\cap S'$ is not treated as typically $O(\sqrt\kappa)$: it is
-bounded by $\kappa$ for every $H$ and absorbed by a second tilt, whose cost has a
-favourable sign.
+Version~2 expected the estimate to follow from a two-sided local limit theorem. That is
+what happens, with two points that version~2 did not identify. First, one copy suffices:
+conditioning on the graph $H$ induced on $S\cap S'$ makes the two events independent, and
+an exact identity (Lemma~\ref{lem:common}) reduces the correlation to the edges of $H$.
+Second, the local limit theorem must hold for the complete graph on $S$ with the edges
+inside $S\cap S'$ removed, uniformly over all prescribed degrees $t-\deg_H$. The shift of
+the degrees on $S\cap S'$ is not treated as typically $O(\sqrt\kappa)$: it is bounded by
+$\kappa$ for every $H$ and absorbed by a second tilt, whose cost has a favourable sign.
 
 The two attempts discussed in version~2 remain insufficient, for the reasons given there:
 the crude conditioning bound loses the factor $1/y$ in the exponent, and the argument by
 single-edge flips and bounded differences is invalid.
 \end{remark}
 
+\begin{remark*}[Comparison with Charroin's draft]
+The draft \cite{Cha26} and the present proof share the inverse-probability weights of
+version~2, the exponential tilt, the use of \cite[Theorem~4.4]{IM18}, windows of width of
+order $y^{-1/2}$, and the repetition over disjoint windows. They differ in three steps.
+\begin{itemize}
+\item For the lower bound on $\PP(A_{S,t}\mid x)$, the draft applies the tilt and
+\cite{IM18} to the inhomogeneous model; Proposition~\ref{prop:llt} is deduced from the
+enumeration of regular graphs.
+\item For the correlation estimate, the draft tilts both copies jointly and evaluates a
+coupled integral in $2y$ variables; here Lemma~\ref{lem:common} reduces the estimate to
+one copy.
+\item For large overlaps, the draft replaces \vTwoLarge{} by a sharper two-step bound.
+This serves the explicit constant $c^*$ announced there. We use \vTwoLarge{} as it stands
+and obtain no explicit constant.
+\end{itemize}
+The proof below does not rely on the draft, and we make no statement here about the
+correctness of its details.
+\end{remark*}
+
 % ======================================================================
-% PARTE 3. PROP. 4.5 Y PRUEBA DEL TEOREMA 1.4
+% PARTE 3. PROP. 4.5, OBS. 4.6 Y PRUEBA DEL TEOREMA 1.4
 % ======================================================================
 
-\section*{Part 3. Proposition 4.5 and the proof of Theorem~\ref{thm:main}}
+\section*{Part 3. Proposition 4.5, Remark 4.6 and the proof of Theorem~\ref{thm:main}}
 
-\noindent\emph{In \vTwoFirst, delete ``and assume Hypothesis~4.1 at these scales'' and
-retitle it ``Conditional first moment''. In its proof, replace the sentence on the drift
-exponent by: ``By Proposition~\ref{prop:llt}, $\log\PP(A_S\mid x)\ge-\frac y2\log y-O(y)$
-uniformly in $S$.'' The rest is unchanged. The proof of the theorem becomes:}
+\noindent\emph{Insert before Proposition~4.5:}
+
+\medskip
+Let $C_1=C_1(p_0)\ge1$ be the constant of \vTwoLarge{}, let $c_0,C_0,K_0$ be those of
+Proposition~\ref{prop:cor}, and put
+\begin{equation}\label{eq:c}
+  C_2=\log C_1+\tfrac12\log\tfrac1{c_0}+\tfrac12\log(2\pi)+\tfrac1{10},\qquad
+  c^2=\min\Bigl(\frac{c_0\,\omega}{4e}\,e^{-(C_2+1)/c_0},\ \frac\omega4\Bigr),\qquad
+  y=\lceil c\sqrt n\,\rceil .
+\end{equation}
+The constants are chosen in the order $c_0$, $C_2$, $c$. The first two depend only on
+$p_0$, and $c$ depends also on $L$, through $\omega$. For fixed $\omega$ and $C_1$, $c$ is
+of order $e^{-O(\log(1/c_0)/c_0)}$. A window $B$ of width $w=\omega y^{-1/2}$ is called
+\emph{good} if $M=\abs B\ge wn/2$.
+
+\medskip
+\noindent\emph{Replace Proposition~4.5 and its proof by:}
+
+\setcounter{theorem}{4}
+\begin{proposition}[Conditional first moment]\label{prop:first}
+With the choice \eqref{eq:c}, for all sufficiently large $n$, every realization $x$ and
+every good window $B$,
+\[
+  \E[X\mid x]\ge e^{y},\qquad X:=\sum_{S\subseteq B,\ \abs S=y}\one_{A_S}.
+\]
+\end{proposition}
+
+\begin{proof}
+For large $n$ we have $n\ge y^2/(1.2\,c^2)$, so
+$M/y\ge\omega n/(2y^{3/2})\ge\omega\sqrt y/(2.4\,c^2)$. By Proposition~\ref{prop:llt},
+\[
+  \log\E[X\mid x]\ge y\log\frac My-\frac y2\log(2\pi y)
+  \ge y\log\frac{\omega}{2.4\sqrt{2\pi}\,c^2}\ge y .
+\]
+The last step holds because $c^2\le\omega e^{-1/c_0}\le\omega e^{-32}$.
+\end{proof}
+
+\noindent\emph{In Remark~4.6, delete the sentence ``Making the order-$y$ terms match is
+the second open ingredient of the program, beyond Hypotheses 4.1--4.3'' and replace the
+last claim about Proposition~4.5 by:}
+
+\medskip
+The proof of Theorem~\ref{thm:main} works exactly at this critical point. The terms of
+order $y\log y$ cancel, and a small $c$ makes the terms of order $y$ favourable. The
+constant $\sqrt{2e}$ would require those terms to be matched exactly, which is not done
+here.
+
+\medskip
+\noindent\emph{The proof of the theorem becomes:}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Let $w=n^{-1/4}$ and $y=\lceil n^{1/2-\epsilon}\rceil$. Fix a type profile $x$ with
-$M=\abs B=n^{3/4}(1+o(1))$; by Chernoff this holds a.a.s. Everything below is conditional
-on $x$, and all estimates are uniform over such $x$. Put
-\[
-  \tilde\mu:=\frac{y^2}{M-2y}=n^{1/4-2\epsilon}(1+o(1)),\qquad
-  \kappa_3:=\lceil\tilde\mu\log n\rceil,\qquad
-  \kappa_2:=\lfloor y/\sqrt{\log n}\rfloor ,
-\]
-so that $\kappa_3<\kappa_2$ for large $n$. By Proposition~\ref{prop:llt},
-$\PP(A_S\mid x)>0$ for every $S\subseteq B$ with $\abs S=y$, and we may define
+Let $c$ and $y$ be as in \eqref{eq:c} and $w=\omega y^{-1/2}$. All estimates below hold
+for $n$ large in terms of $p_0$ and $L$.
+
+\emph{One window.} Fix $x$ and a good window $B$. Since $M$ is of order $y^{3/2}$, we have
+$M\ge3y$ and $M-2y\ge wn/3$. Put
+\begin{equation}\label{eq:mu}
+  \tilde\mu:=\frac{y^2}{M-2y}\le\frac{3y^2}{wn}\le\frac{4c^2}\omega\sqrt y .
+\end{equation}
+By Proposition~\ref{prop:llt}, $\PP(A_S\mid x)>0$ for every $S\subseteq B$ with
+$\abs S=y$, and we may define
 \[
   \widetilde X:=\sum_{S\subseteq B,\ \abs S=y}\frac{\one_{A_S}}{\PP(A_S\mid x)},\qquad
   \E[\widetilde X\mid x]=N:=\binom My .
@@ -205,45 +298,61 @@ $\PP(A_S\cap A_{S'}\mid x)/\bigl(\PP(A_S\mid x)\PP(A_{S'}\mid x)\bigr)$, let
 $\bar\rho(\kappa)$ be its maximum over pairs with $\abs{S\cap S'}=\kappa$, and let
 $h(\kappa)$ be the probability that two independent uniform $y$-subsets of $B$ meet in
 $\kappa$ points. Then
-$\E[\widetilde X^2\mid x]\le N^2\sum_{\kappa=0}^yh(\kappa)\bar\rho(\kappa)$, and
-$h(\kappa)\le(e\tilde\mu/\kappa)^\kappa$ by \vTwoHyp.
-
-\emph{Range $\kappa\le\kappa_3$.} For $\kappa\le1$, $\rho=1$. For
-$2\le\kappa\le\kappa_3$ we have $\kappa^2/y\le\kappa_3^2/y=O(n^{-3\epsilon}\log^2n)$, so
-Proposition~\ref{prop:cor} gives $\bar\rho(\kappa)\le1+o(1)$ uniformly. The contribution
-is at most $1+o(1)$.
-
-\emph{Range $\kappa_3<\kappa\le\kappa_2$.} Here $\log(\kappa/\tilde\mu)\ge\log\log n$ and
-$\kappa^2/y\le\kappa/\sqrt{\log n}$. By Proposition~\ref{prop:cor},
 \[
-  h(\kappa)\bar\rho(\kappa)\le(1+o(1))\,
-  e^{-\kappa(\log\log n-1)+C\kappa/\sqrt{\log n}}\le e^{-\kappa}
+  \E[\widetilde X^2\mid x]\le N^2\sum_{\kappa=0}^yh(\kappa)\bar\rho(\kappa),
 \]
-for large $n$, and the contribution is $o(1)$ because $\kappa_3\to\infty$.
+with $\sum_\kappa h(\kappa)=1$ and $h(\kappa)\le(e\tilde\mu/\kappa)^\kappa$ for
+$\kappa\ge1$, by \vTwoHyp. Let $A=e^{2+C_0c_0}$. By \eqref{eq:mu}, $A\tilde\mu<c_0y$.
 
-\emph{Range $\kappa_2<\kappa\le y$.} By \vTwoLarge{} and Proposition~\ref{prop:llt},
+\emph{Range $\kappa\le1$.} Here $\rho=1$, and the contribution is at most $1$.
+
+\emph{Range $2\le\kappa\le A\tilde\mu$.} By \eqref{eq:mu} and $c^2\le\omega/4$,
+$\tilde\mu^2/y\le1$. By Proposition~\ref{prop:cor}, $\bar\rho(\kappa)\le K_0e^{C_0A^2}$,
+and this bounds the contribution.
+
+\emph{Range $A\tilde\mu<\kappa\le c_0y$.} Since $\kappa^2/y\le c_0\kappa$,
+Proposition~\ref{prop:cor} gives
+\[
+  h(\kappa)\bar\rho(\kappa)\le K_0\Bigl(\frac{e\tilde\mu}\kappa\,e^{C_0c_0}\Bigr)^\kappa
+  \le K_0e^{-\kappa}.
+\]
+The contribution is at most $K_0$.
+
+\emph{Range $c_0y<\kappa\le y$.} By \vTwoLarge{} and Proposition~\ref{prop:llt},
 \[
   \bar\rho(\kappa)\le y\Bigl(\frac{C_1}{\sqrt\kappa}\Bigr)^{y-\kappa}(2\pi y)^{(y-1)/2}.
 \]
-On this range $\log\kappa\ge\log y-\frac12\log\log n-o(1)$, hence
+As $\log\kappa\ge\log y-\log(1/c_0)$, this gives
+$\log\bar\rho(\kappa)\le\frac\kappa2\log y+C_2y$. By \eqref{eq:mu},
 \[
-  \log\bar\rho(\kappa)\le\frac\kappa2\log y+\frac{y-\kappa}2\log\frac y\kappa+O(y)
-  \le\frac\kappa2\log y+\frac y4\log\log n+O(y).
+  \log h(\kappa)\le\kappa\Bigl(1+\log\frac{\tilde\mu}{c_0y}\Bigr)
+  \le\kappa\Bigl(\log\frac{4ec^2}{c_0\omega}-\frac12\log y\Bigr)
+  \le-\kappa\,\frac{C_2+1}{c_0}-\frac\kappa2\log y .
 \]
-Also $\kappa/\tilde\mu\ge n^{1/4+\epsilon-o(1)}$, so
-$\log h(\kappa)\le-\kappa(\frac14+\epsilon)\log n\,(1-o(1))$, while
-$\frac\kappa2\log y=\kappa(\frac14-\frac\epsilon2)\log n\,(1+o(1))$. Therefore
+The terms $\frac\kappa2\log y$ cancel, and
 \[
-  \log\bigl[h(\kappa)\bar\rho(\kappa)\bigr]\le
-  -\tfrac32\epsilon\,\kappa\log n\,(1-o(1))+\tfrac y4\log\log n+O(y)
-  \le-\epsilon\,y\sqrt{\log n}
+  \log\bigl[h(\kappa)\bar\rho(\kappa)\bigr]\le-\kappa\,\frac{C_2+1}{c_0}+C_2y\le-y .
 \]
-for large $n$, since $\kappa\log n\ge(1-o(1))\,y\sqrt{\log n}$ dominates $y\log\log n$. Summing over at
-most $y$ values of $\kappa$ gives $o(1)$.
+Summing over at most $y$ values of $\kappa$, the contribution is at most $ye^{-y}\le1$.
 
-Altogether $\E[\widetilde X^2\mid x]\le(1+o(1))N^2$, and by Cauchy--Schwarz
-$\PP(F(G)\ge y\mid x)\ge\PP(\widetilde X>0\mid x)\ge1-o(1)$. Since the condition on $x$
-holds a.a.s., the theorem follows.
+Altogether $\E[\widetilde X^2\mid x]\le K'N^2$ with $K'=K_0e^{C_0A^2}+K_0+2$, which
+depends only on $p_0$. By the Cauchy--Schwarz inequality,
+\begin{equation}\label{eq:onewindow}
+  \PP\bigl(G[B]\text{ has a regular induced subgraph of order }y\mid x\bigr)
+  \ge\PP(\widetilde X>0\mid x)\ge\frac1{K'} .
+\end{equation}
+
+\emph{Disjoint windows.} Let $m=\lfloor1/w\rfloor$, which is of order $n^{1/4}$, and let
+$B_1,\dots,B_m$ be the windows given by $m$ disjoint half-open intervals of length $w$ in
+$[0,1]$. Each $\abs{B_i}$ is binomial with mean $wn$, of order $n^{3/4}$. By Chernoff's
+bound and a union bound, all $m$ windows are good with probability at least
+$1-e^{-c''n^{3/4}}$ for some $c''=c''(p_0,L)>0$. Given $x$, the graphs $G[B_i]$ depend on
+disjoint sets of edges and are independent. By \eqref{eq:onewindow}, if all windows are
+good,
+\[
+  \PP(F(G)<y\mid x)\le\Bigl(1-\frac1{K'}\Bigr)^m\le e^{-m/K'} .
+\]
+Since $y\ge c\sqrt n$, the theorem follows, for a suitable $c'>0$.
 \end{proof}
 
 % ======================================================================
@@ -253,15 +362,17 @@ holds a.a.s., the theorem follows.
 \appendix
 \section{Proofs of Propositions~\ref{prop:llt} and~\ref{prop:cor}}\label{sec:app}
 
-Constants $C,c>0$ depend only on $p_0$ and may change from line to line. We write
+Constants $C,c>0$ depend only on $p_0$ and may change from line to line; in this appendix
+$c$ is not the constant of \eqref{eq:c}. The Lipschitz constant $L$ enters only through
+$L\omega\le\sqrt{v_0/8}$ and through the threshold $y_0(p_0,L)$. We write
 $z_e=\one_u+\one_v\in\R^S$ for an edge $e=uv$, $\norm M_\infty$ for the maximal absolute row
 sum of a matrix, and $\norm M_{\max}$ for its largest absolute entry. The conditioning on $x$
 is dropped from the notation.
 
 \subsection{Proof of Proposition~\ref{prop:llt}}\label{sec:llt}
 
-Let $N=\binom y2$, $v_0=p_0(1-p_0)$ and $q=t/(y-1)$. Since $\bar\mu_S/(y-1)$ is the average of
-the $p_e$ over the edges inside $S$, for each such edge
+Let $N=\binom y2$ and $q=t/(y-1)$. Since $\bar\mu_S/(y-1)$ is the average of the $p_e$ over
+the edges inside $S$, for each such edge
 \begin{equation}\label{eq:qdev}
   \abs{q-p_e}\le2Lw+\frac2{y-1}.
 \end{equation}
@@ -287,16 +398,17 @@ inequality,
   \ge\E_q[\log\ell\mid A_{S,t}]=-\sum_e\mathrm{KL}(q\,\|\,p_e)
   \ge-\sum_e\frac{(q-p_e)^2}{p_e(1-p_e)} .
 \]
-By \eqref{eq:qdev} the last sum is at most
-$K:=(4L^2w^2y^2+8)/v_0$ for $y\ge2$.
+By \eqref{eq:qdev} and \eqref{eq:scales} the last sum is, for $y\ge2$, at most
+\[
+  K:=\frac{4L^2w^2y^2+8}{v_0}=\frac{4L^2\omega^2y+8}{v_0}\le\frac y2+\frac8{v_0} .
+\]
 
 \emph{Conclusion.} By \eqref{eq:homog},
 \[
   \PP(A_{S,t})\ge(2\pi y)^{-(y-1)/2}
   \exp\bigl(y\log2-\tfrac12\log(4\pi y)+\log\gamma_1-K\bigr).
 \]
-Since $yw^2=O(n^{-\epsilon})\to0$, we have $w^2y^2=o(y)$ and $K=o(y)+O(1)$. The exponent is
-positive for $n\ge n_0(p_0,L,\epsilon)$. \qed
+As $\log2>\frac12$, the exponent is positive for $y\ge y_0$. \qed
 
 \subsection{A local limit theorem for one copy}\label{sec:onecopy}
 
@@ -349,16 +461,16 @@ $\norm{T^{-1}}_\infty\le Cy^{1/2}$.
 
 \emph{Step 2: two peaks.} Replacing $\theta$ by $\theta+\pi\one$ changes each $s_e$ by $2\pi$ and
 multiplies $G$ by $e^{-i\pi\sum d_u}=1$. Let $A_0=S\setminus I$, $a=\abs{A_0}\ge\frac{31}{32}y$,
-$C_0=\sum_{A_0}\cos\theta_u$ and $D_0=\sum_{A_0}\sin\theta_u$. The translation changes the sign of
-$C_0$, and $\{C_0=0\}$ is a null set, so
-$\int_{[-\pi,\pi]^S}G=2\int_{\{C_0>0\}}G$. Let $\rho=\log y/\sqrt y$ and
-$\Omega=\{\abs{\theta_u}\le\rho\text{ for all }u\}\subset\{C_0>0\}$.
+$\Gamma_0=\sum_{A_0}\cos\theta_u$ and $D_0=\sum_{A_0}\sin\theta_u$. The translation changes the
+sign of $\Gamma_0$, and $\{\Gamma_0=0\}$ is a null set, so
+$\int_{[-\pi,\pi]^S}G=2\int_{\{\Gamma_0>0\}}G$. Let $\rho=\log y/\sqrt y$ and
+$\Omega=\{\abs{\theta_u}\le\rho\text{ for all }u\}\subset\{\Gamma_0>0\}$.
 
 \emph{Step 3: the tail.} We claim that
 \begin{equation}\label{eq:tail}
-  \int_{\{C_0>0\}\setminus\Omega}\abs G\le e^{-c\log^2y}\,(2\pi)^{y/2}\det(Q)^{-1/2}.
+  \int_{\{\Gamma_0>0\}\setminus\Omega}\abs G\le e^{-c\log^2y}\,(2\pi)^{y/2}\det(Q)^{-1/2}.
 \end{equation}
-Let $c_1=v_*/50$, $K_0^2=1/c_1$, $\rho_s=\rho/K_0$, $c_2=1/(110K_0^2)$,
+Let $c_1=v_*/50$, $\lambda^2=1/c_1$, $\rho_s=\rho/\lambda$, $c_2=1/(110\lambda^2)$,
 $\Phi(\theta)=\sum_{e\in O}(1-\cos s_e)$, $M=\{u:\abs{\theta_u}>\rho_s\}$, $m=\abs M$ and
 $R=S\setminus M$.
 
@@ -367,14 +479,15 @@ $(2\pi)^ye^{-v_*c_2y\log^2y}$. By Hadamard's inequality $\det Q\le(y/4)^y$, so t
 $e^{-\Omega(y\log^2y)}$ times the right-hand side of \eqref{eq:tail} without its first factor.
 
 (ii) Suppose $\Phi\le c_2y\log^2y$. All pairs inside $A_0$ belong to $O$, and
-$\sum_{u,v\in A_0}\cos(\theta_u+\theta_v)=C_0^2-D_0^2$, so $2\Phi\ge a^2-2a-C_0^2$. As $C_0>0$,
+$\sum_{u,v\in A_0}\cos(\theta_u+\theta_v)=\Gamma_0^2-D_0^2$, so
+$2\Phi\ge a^2-2a-\Gamma_0^2$. As $\Gamma_0>0$,
 \[
-  \sum_{u\in A_0}(1-\cos\theta_u)=a-C_0\le\frac{2\Phi+2a}a .
+  \sum_{u\in A_0}(1-\cos\theta_u)=a-\Gamma_0\le\frac{2\Phi+2a}a .
 \]
-If $\abs{\theta_u}>\rho_s$ then $1-\cos\theta_u\ge\rho_s^2/3=\log^2y/(3K_0^2y)$. Therefore
+If $\abs{\theta_u}>\rho_s$ then $1-\cos\theta_u\ge\rho_s^2/3=\log^2y/(3\lambda^2y)$. Therefore
 \[
-  m\le\kappa+\frac{3K_0^2y\,(2\Phi+2a)}{a\log^2y}
-  \le\frac y{32}+\frac{192}{31}K_0^2c_2\,y+O\Bigl(\frac y{\log^2y}\Bigr)\le\frac y8
+  m\le\kappa+\frac{3\lambda^2y\,(2\Phi+2a)}{a\log^2y}
+  \le\frac y{32}+\frac{192}{31}\lambda^2c_2\,y+O\Bigl(\frac y{\log^2y}\Bigr)\le\frac y8
 \]
 for large $y$.
 
@@ -531,12 +644,13 @@ $j=1,2$ let $t_j$ be an integer with $yt_j$ even, $\Delta_j=t_j-\bar\mu_{S_j}$, 
   +t_j\sum_{u\in S_j}\eta_u .
 \]
 Let $\delta_1=\delta_1(p_0)>0$ be small and suppose $\abs{\Delta_j}\le\delta_1y$. By the drift bound of
-Section~4, $\abs{\mu_u(S_j)-t_j}\le\abs{\Delta_j}+yLw$. Lemma~\ref{lem:tilt} gives, for $n$ large, a
-unique critical point $\eta_j$ of the convex function $\Lambda_j$, with
+Section~4 and \eqref{eq:scales}, $\abs{\mu_u(S_j)-t_j}\le\abs{\Delta_j}+yLw=\abs{\Delta_j}+L\omega\sqrt y$.
+For $y\ge y_0$, Lemma~\ref{lem:tilt} gives a unique critical point $\eta_j$ of the convex function
+$\Lambda_j$, with
 \begin{equation}\label{eq:Rj}
   \norm{\eta_j}_\infty\le CR_j,\qquad R_j:=Lw+\frac{1+\abs{\Delta_j}}y .
 \end{equation}
-Let $p^j$ be the tilted probabilities. For $\delta_1$ small and $n$ large they lie in
+Let $p^j$ be the tilted probabilities. For $\delta_1$ small and $y\ge y_0$ they lie in
 $[p_0/2,1-p_0/2]=[2\delta,1-2\delta]$. Let $\PP^j$ be the corresponding law on graphs on $S_j$. All its mean
 degrees equal $t_j$, and
 \begin{equation}\label{eq:tiltid}
@@ -571,42 +685,48 @@ follows from $\abs{p^j_e-p_e}\le\frac12\norm{\eta_j}_\infty\le CR_j$.
 
 \subsection{Fixed degrees}\label{sec:fixed}
 
-We claim that for $n$ large, uniformly over $H$, over $2\le\kappa\le y/\sqrt{\log n}$ and over
+We claim that for $y\ge y_0$, uniformly over $H$, over $2\le\kappa\le\min(\frac1{32},c_3)\,y$ and over
 $\abs{\Delta_j}\le\delta_1y$,
 \begin{equation}\label{eq:Gj}
-  \frac{G_j(t_j\one-\deg_H)}{\PP^j(A_{S_j,t_j})}\le(1+o(1))\,e^{C\kappa^2/y}.
+  \frac{G_j(t_j\one-\deg_H)}{\PP^j(A_{S_j,t_j})}\le2\,e^{C\kappa^2/y}.
 \end{equation}
 Fix $j$ and $H$. Under $\PP^j$ the mean degree at $u\in I$ coming from edges outside $E_I$ is
 $t_j-\sum_{v\in I\setminus\{u\}}p^j_{uv}$. To centre these edges at $t_j\one-\deg_H$ the mean must drop by
 $g_u=\deg_H(u)-\sum_{v\in I\setminus\{u\}}p^j_{uv}$ for $u\in I$ and by $g_u=0$ elsewhere. Thus $g$ is supported
-on $I$ and $\norm g_\infty\le\kappa$, whatever $H$ is. Lemma~\ref{lem:tilt}, applied on $O$ to $p^j$, gives a
-second tilt $\zeta$ with the size required by Lemma~\ref{lem:xi}. Its cost factor is $e^{\Lambda(\zeta)}$,
-where $\Lambda$ is convex, $\Lambda(0)=0$ and $\zeta$ is its minimizer; so the factor is at most $1$. The sum of
-$t_j\one-\deg_H$ is $yt_j-2e(H)$, which is even. Proposition~\ref{prop:onecopy} applies to $O$ with the doubly
-tilted probabilities and to the complete graph on $S_j$ with $p^j$. Taking the quotient and using
-Lemma~\ref{lem:xi}, together with $\kappa/y\le\kappa^2/(2y)$, gives \eqref{eq:Gj}.
+on $I$ and $\norm g_\infty\le\kappa\le c_3y$, whatever $H$ is. Lemma~\ref{lem:tilt}, applied on $O$ to $p^j$,
+gives a second tilt $\zeta$ with the size required by Lemma~\ref{lem:xi}. Its cost factor is
+$e^{\Lambda(\zeta)}$, where $\Lambda$ is convex, $\Lambda(0)=0$ and $\zeta$ is its minimizer; so the factor is
+at most $1$. The sum of $t_j\one-\deg_H$ is $yt_j-2e(H)$, which is even. Proposition~\ref{prop:onecopy}
+applies to $O$ with the doubly tilted probabilities and to the complete graph on $S_j$ with $p^j$. In the
+quotient, the two error factors $1+K$ contribute at most $2$ for $y\ge y_0$, the determinants contribute
+at most $e^{C\kappa^2/y}$, and the corrections contribute at most $e^{C\kappa/y}\le e^{C\kappa^2/(2y)}$, by
+Lemma~\ref{lem:xi} and $\kappa\ge2$. This gives \eqref{eq:Gj}.
 
 Combining \eqref{eq:Gj} with Lemma~\ref{lem:common}, for $\abs{\Delta_1},\abs{\Delta_2}\le\delta_1y$,
 \begin{equation}\label{eq:fixed}
-  \PP(A_{S,t_1}\cap A_{S',t_2})\le(1+o(1))\,e^{C\kappa^2/y+C\kappa^2R_1R_2}\,
+  \PP(A_{S,t_1}\cap A_{S',t_2})\le4\,e^{C\kappa^2/y+C\kappa^2R_1R_2}\,
   \PP(A_{S,t_1})\,\PP(A_{S',t_2}).
 \end{equation}
 
 \subsection{Summation over degrees and proof of Proposition~\ref{prop:cor}}\label{sec:cor}
 
-We have $R_1R_2\le\frac12(R_1^2+R_2^2)$ and $R_j^2\le C(L^2w^2+y^{-2}+\Delta_j^2y^{-2})$. Moreover
-$\kappa^2L^2w^2=\frac{\kappa^2}y\cdot L^2yw^2$ and $yw^2\to0$. With
-$\xi:=\kappa/y\le1/\sqrt{\log n}$, the right-hand side of \eqref{eq:fixed} is therefore at most
+We have $R_1R_2\le\frac12(R_1^2+R_2^2)$ and $R_j^2\le C(L^2w^2+y^{-2}+\Delta_j^2y^{-2})$. By
+\eqref{eq:scales}, $\kappa^2L^2w^2=L^2\omega^2\,\kappa^2/y\le\kappa^2/y$. With $\xi:=\kappa/y$, the
+right-hand side of \eqref{eq:fixed} is therefore at most
 \[
-  (1+o(1))\,e^{C\kappa^2/y}u_1(t_1)u_2(t_2),\qquad
-  u_j(t):=\PP(A_{S_j,t})\,e^{C\xi^2(t-\bar\mu_{S_j})^2},
+  4\,e^{C\kappa^2/y}u_1(t_1)u_2(t_2),\qquad
+  u_j(t):=\PP(A_{S_j,t})\,e^{C_4\xi^2(t-\bar\mu_{S_j})^2},
 \]
-and the double sum over $\abs{\Delta_1},\abs{\Delta_2}\le\delta_1y$ factorizes. Fix $j$ and write
-$\Delta=t-\bar\mu_{S_j}$.
+with $C_4=C_4(p_0)$, and the double sum over $\abs{\Delta_1},\abs{\Delta_2}\le\delta_1y$ factorizes. We now
+fix
+\[
+  c_0:=\min\bigl(\tfrac1{32},\,c_3,\,(8C_4)^{-1/2}\bigr)
+\]
+and suppose $\kappa\le c_0y$, so that $C_4\xi^2\le\frac18$. Fix $j$ and write $\Delta=t-\bar\mu_{S_j}$.
 
 \emph{Central degrees, $\abs\Delta\le\log y$.} Here
-$\xi^2\Delta^2\le\frac{\kappa^2}y\cdot\frac{\log^2y}y$, so these degrees contribute at most
-$e^{o(1)\kappa^2/y}\PP(A_{S_j})$ to $\sum_tu_j(t)$.
+$\xi^2\Delta^2\le\frac{\kappa^2}y\cdot\frac{\log^2y}y\le\frac{\kappa^2}y$, so these degrees contribute at
+most $e^{C\kappa^2/y}\PP(A_{S_j})$ to $\sum_tu_j(t)$.
 
 \emph{Intermediate degrees, $\log y<\abs\Delta\le\delta_1y$.} Let $t^0$ be the admissible degree closest to
 $\bar\mu_{S_j}$, so $\abs{t^0-\bar\mu_{S_j}}\le1$. Let $\eta^0$ be its tilt, $\widetilde\Delta=t-t^0$, and let
@@ -627,30 +747,30 @@ since all the $p_e$ lie within $2Lw$ of each other. As $\sum_e(\eta^0_u+\eta^0_v
   (y-1)\,\bar v\,\Bigl|\sum_u\eta^0_u\Bigr|\le\frac y2+Cy^2R^2,\qquad\text{so}\qquad
   \Bigl|\sum_u\eta^0_u\Bigr|\le C(1+L^2yw^2)\le C
 \]
-for $n$ large. Finally we compare the prefactors in Proposition~\ref{prop:onecopy} for $t$ and $t^0$. By the
-proof of Lemma~\ref{lem:tilt}, applied along the segment from $t^0$ to $t$,
+by \eqref{eq:scales}. Finally we compare the prefactors in Proposition~\ref{prop:onecopy} for $t$ and $t^0$.
+By the proof of Lemma~\ref{lem:tilt}, applied along the segment from $t^0$ to $t$,
 $\norm{\eta_t-\eta^0}_\infty\le C\abs{\widetilde\Delta}/y$. The edge variances therefore change by at most
 $Cy\abs{\widetilde\Delta}$ in total, and by \eqref{eq:inv} the logarithm of the determinant changes by at most
 $C\abs{\widetilde\Delta}$, while $\abs\Xi\le C$. Altogether
 \[
   \PP(A_{S_j,t})\le e^{-\widetilde\Delta^2+C\abs{\widetilde\Delta}+C}\,\PP(A_{S_j,t^0}).
 \]
-Since $\Delta^2\le2\widetilde\Delta^2+2$ and $C\xi^2\le C/\log n\le\frac18$ for $n$ large, these degrees contribute
-at most
+Since $\Delta^2\le2\widetilde\Delta^2+2$ and $C_4\xi^2\le\frac18$, these degrees contribute at most
 \[
   \sum_{\abs{\widetilde\Delta}\ge\log y-1}e^{-\frac34\widetilde\Delta^2+C\abs{\widetilde\Delta}+C}\,
-  \PP(A_{S_j})\le e^{-\frac12\log^2y}\,\PP(A_{S_j}).
+  \PP(A_{S_j})\le e^{-\frac12\log^2y}\,\PP(A_{S_j})
 \]
+for $y\ge y_0$.
 
 \emph{Extreme degrees.} Suppose $\abs{\Delta_j}>\delta_1y$ for some $j$. On $A_{S_j,t_j}$ the number of edges
 of $G[S_j]$ differs from its mean by at least $\delta_1y^2/2$. By Hoeffding's inequality this has probability at
 most $2e^{-\delta_1^2y^2}$. There are at most $y^2$ pairs $(t_1,t_2)$, and
-$\PP(A_S)\PP(A_{S'})\ge(2\pi y)^{-(y-1)}$ by Proposition~\ref{prop:llt}. The total contribution of these pairs is
-$o(1)\,\PP(A_S)\PP(A_{S'})$.
+$\PP(A_S)\PP(A_{S'})\ge(2\pi y)^{-(y-1)}$ by Proposition~\ref{prop:llt}. For $y\ge y_0$ the total contribution
+of these pairs is at most $\PP(A_S)\PP(A_{S'})$.
 
-Adding the three ranges gives Proposition~\ref{prop:cor}. The constants $C$ depend only on $p_0$; the quantities
-that involve $L$, namely $L^2yw^2$ and $Lw$, tend to $0$ and affect only $n_0$ and the $o(1)$ term. No property
-of $x$ was used, so the estimate holds for every realization of the types. \qed
+Adding the three ranges gives Proposition~\ref{prop:cor}. The constants $c_0$, $C_0$ and $K_0$ depend only on
+$p_0$, because $L$ enters the estimates only through $L\omega\le\sqrt{v_0/8}$; the threshold $y_0$ depends also
+on $L$. No property of $x$ was used, so the estimate holds for every realization of the types. \qed
 
 % ======================================================================
 % PARTE 5. AGRADECIMIENTOS Y BIBLIOGRAFIA
@@ -658,26 +778,34 @@ of $x$ was used, so the estimate holds for every realization of the types. \qed
 
 \section*{Part 5. Acknowledgements and references}
 
-\noindent\emph{Proposed addition to the note on versions and to the acknowledgements:}
+\noindent\emph{Addition to the note on versions and to the acknowledgements:}
 
 \medskip
-After version~2 appeared, Fran\c cois Charroin shared a draft \cite{Cha26} announcing proofs of both
-hypotheses of version~2 and a lower bound of order $\sqrt n$. The combination of an exponential tilt with
-\cite[Theorem~4.4]{IM18} for a single copy already appears there, and the proofs given here were written after
-reading that draft. They differ from it in deducing Proposition~\ref{prop:llt} from the enumeration of regular
-graphs, and in reducing the correlation estimate to one copy through Lemma~\ref{lem:common} instead of a joint
-local limit theorem for two copies. \decide{Ariel: agree this wording, and permission to cite the draft, with
-F.~Charroin before any circulation.}
+Fran\c cois Charroin announced a lower bound of order $\sqrt n$, together with proofs of both
+hypotheses of version~2, in a public draft \cite{Cha26} that precedes this version. That draft
+already used an exponential tilt combined with \cite[Theorem~4.4]{IM18}, and disjoint windows
+of types. I read it before the proofs of Section~4 and Appendix~A were written, and I
+acknowledge its priority for the order $\sqrt n$. The differences between the two arguments are
+listed at the end of Section~4.1.
 
 \medskip
-\decide{Ariel: the sentence of version~2 stating that all derivations were checked by hand must not be extended
-to this appendix until that has been done. The appendix was drafted with Claude (Anthropic).}
+\noindent\emph{Replace the last sentence of the acknowledgements (``The analysis and the
+numerical verifications \dots\ exact computations'') by:}
+
+\medskip
+The analysis and the numerical verifications were developed with substantial assistance from
+Claude (Anthropic). The derivations already present in version~2 were checked by hand and
+against exact computations. The material new in this version, including the proof of
+Theorem~\ref{thm:main}, Propositions~\ref{prop:llt}, \ref{prop:cor} and~\ref{prop:first}, and
+Appendix~A, has not yet been checked by hand.
 
 \begin{thebibliography}{99}
 \bibitem{BH13} A.~Barvinok and J.~A.~Hartigan, \emph{The number of graphs and a random graph with a given
 degree sequence}, Random Structures Algorithms \textbf{42} (2013), 301--348.
 \bibitem{Cha26} F.~Charroin, \emph{Sharp $\Omega(\sqrt n)$ regular induced subgraphs in type-based random
-graphs: unconditional resolution of Levy's local limit and correlation hypotheses}, draft (2026).
+graphs: unconditional resolution of Levy's local limit and correlation hypotheses}, working preprint v0.1
+(2026), \url{https://github.com/FrancoisCharroin/levy-regular-induced-subgraphs}, commit
+\texttt{78491047}.
 \bibitem{IM18} M.~Isaev and B.~D.~McKay, \emph{Complex martingales and asymptotic enumeration}, Random
 Structures Algorithms \textbf{52} (2018), 617--661.
 \bibitem{MW90} B.~D.~McKay and N.~C.~Wormald, \emph{Asymptotic enumeration by degree sequence of graphs of
@@ -688,23 +816,34 @@ high degree}, European J.\ Combin.\ \textbf{11} (1990), 565--580.
 
 % ======================================================================
 % OTROS LUGARES DE LA v2 QUE HAY QUE TOCAR AL INTEGRAR
-% (texto actual -> cambio)
-%  1. Intro, parrafo "The point of Theorem 1.4 is the exact division of
-%     labour": se borra; lo reemplaza el parrafo posterior al Teorema 1.4.
-%  2. "What this paper contains", punto 3: "the two hypotheses" -> "the two
-%     inputs, proved in Appendix A"; "Conditional first moment" se conserva
-%     porque es condicional a los tipos.
-%  3. "Note on version 1": agregar que la v2 dejaba dos hipotesis y que la v3
-%     las prueba. "the unproved local limit input (Hypothesis 4.1)" -> citar
-%     la Proposicion 4.1.
-%  4. Obs. 4.6 (rem:constant): "beyond Hypotheses 4.1--4.3" -> "beyond
-%     Propositions 4.1 and 4.3". La constante sigue abierta.
-%  5. Obs. 4.10: las cotas siguen siendo solo asintoticas; ahora tambien por
-%     el error (log y)^9/sqrt(y) de la Prop. A.1.
-%  6. Seccion 5: "cannot validate Hypotheses 4.1--4.3" -> sacar esa mencion.
-%  7. Seccion 6.2: las dos menciones a la Hipotesis 4.1 -> "a local limit
-%     theorem (Appendix A)". El uso de independencia de aristas no cambia.
-%  8. Seccion 6.2 y la intro: mencionar o no la prueba formal de #82 (Howe,
-%     Huffman, Kohlmeyer, Kruer) es otra decision; ver J_que_cambia.md.
-%  9. Titulo y resumen de arXiv: ya no "conditionally".
+%  1. Resumen: ademas del pasaje reemplazado, sacar "conditionally on two
+%     explicitly stated hypotheses" y "requires no correlation hypothesis".
+%  2. Intro: el parrafo "The point of Theorem 1.4 is the exact division of
+%     labour" se borra. Lo reemplazan "Priority" y "Scope".
+%  3. "What this paper contains", punto 3: "the two hypotheses" -> "the two
+%     inputs, proved in Appendix A"; agregar las ventanas disjuntas.
+%  4. "Note on version 1": agregar que la v2 dejaba dos hipotesis, llegaba a
+%     n^{1/2-eps} y que la v3 las prueba. "the unproved local limit input
+%     (Hypothesis 4.1)" -> citar la Proposicion 4.1.
+%  5. Seccion 4, comienzo: la ventana pasa a w = omega*y^{-1/2}, con (4.1) de
+%     este texto. "By Chernoff, a.a.s. M = wn(1+o(1))" -> definir ventana
+%     buena, M >= wn/2. La cota (eq:drift) no cambia; ahora yLw = L*omega*
+%     sqrt(y), que ya no es o(sqrt(y)).
+%  6. Prop. 4.5 y Obs. 4.6: reemplazadas en la Parte 3. En la 4.6 se conserva
+%     la cuenta de exponentes, que da a = 1/2 y b = 1/4.
+%  7. Lemas 4.7, 4.8 y 4.9: sin cambios. No piden escala ni rango de kappa.
+%  8. Obs. 4.10 ("Asymptotic character"): reescribir. Ya no hay terminos en
+%     1/sqrt(log n); lo asintotico viene de y_0(p_0,L), del error
+%     (log y)^9/sqrt(y) de la Prop. A.1 y de que c no esta calculada.
+%  9. Obs. 4.11: "w = n^{-1/4} and y ~ n^{1/2}" -> w = omega*y^{-1/2}, de orden
+%     n^{-1/4}, con y = c*sqrt(n). La coincidencia de escalas se mantiene.
+% 10. Seccion 5: "cannot validate Hypotheses 4.1--4.3" -> sacar esa mencion.
+% 11. Seccion 6.1-6.2: "If Conjecture 1.3 holds, then ... Theta(sqrt n)": la
+%     cota inferior de orden sqrt(n) ya no depende de la conjetura; la
+%     constante si. Las dos menciones a la Hipotesis 4.1 -> "a local limit
+%     theorem (Appendix A)".
+% 12. Mencionar o no la prueba formal de #82 (Howe, Huffman, Kohlmeyer,
+%     Kruer) es otra decision; ver J_que_cambia.md.
+% 13. Titulo y resumen de arXiv: ya no "conditionally" ni "exponent level".
+% 14. Bibliografia: agregar BH13, Cha26 e IM18.
 % ======================================================================

@@ -6,8 +6,9 @@
 > - **Límites:** es un port público, no el original. Sin artículo ni revisión por pares. Gate de un agente (Fable 5.2,
 >   recompilación propia desde un clon fresco): pasa. Ver `review/2026-12-23/GATE_coordinadora.md`.
 > - **Es cualitativa:** no da tasa. Siguen abiertos una tasa explícita y `F(n) ≥ n^c`. El techo `O(√n)` no cambia.
->   Lectura candidata, sin gate ni contraste (L): la escritura actual daría `F(n) ≥ log n·(log₇ n)^c`, con `log₇`
->   el logaritmo iterado siete veces; cuello en `CBS.tilt_window`. La lectura `(log₃ n)^c` de E no sale.
+>   Lectura candidata, no teorema (L, contrastada con el código): daría `F(n) ≥ c·log n·(log₇ n)^{1/5}/(log₈ n)^{6/5}`,
+>   con `log_k` el logaritmo iterado `k` veces y `c` sin calcular; cuello en `CBS.tilt_window`. Gate de un agente
+>   (`GATE_L.md`): pasan los exponentes; **no se decidió** que ningún umbral sin leer supere `exp₇`.
 > - **Q₀ probada** como corolario (`Q0.lean`). El filtro Q₀ ⇒ #82 queda sin objeto; TR no se probó.
 > - Los corolarios «si `F ≤ K log n`…» con `K` fijo son vacuos para `n` grande. E₁, (P) y B₂ valen en forma cuantitativa.
 > - **Hipótesis 4.1 de la v2:** probada (H), con gate de un agente; usa Barvinok–Hartigan, Teor. 1.4, cotejado con
@@ -16,6 +17,7 @@
 > - **Solapamiento lineal (N):** 4.3 vale hasta `κ ≤ c₀y` y da `F(G) ≥ c√n` a.a.s. en el modelo aleatorio, con
 >   `c` sin calcular. Gate de un agente (`GATE_N.md`): pasa. Charroin ya reclama ese orden en su borrador: no
 >   presentarlo como novedad. No dice nada de `f(n)`. **No sale del repo sin gate multiagente.**
+>   Las ventanas disjuntas también son suyas. N ya está en `v3_propuesta.tex` (`GATE_v3.md`, un agente: pasa; sin compilar).
 > - Ramas R y V (`c540774b`, ola 2): los dos primeros lemas están **probados, con gate de un agente**
 >   (`review/2026-12-23/ramas_RV/GATE_RV.md`). R: diversidad + Fourier. V: reducción a E₁. Bajo `F ≤ K log n` las
 >   dos son vacuas para `n` grande, y ninguna acerca una tasa.

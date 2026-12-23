@@ -1,6 +1,6 @@
 # B · Recompilación con el kernel de Lean
 
-23/12/2026. Autor: teorema-A (`claude-opus-5-6`). **Estado: PROBADO en máquina, gate de otro agente pendiente.**
+23/12/2026. Autor: teorema-A (`claude-opus-5-6`). **Estado: PROBADO en máquina, con gate de un agente (`GATE_coordinadora.md`): pasa.**
 Cuantificadores: para todo `C > 0` existe `N` tal que para todo `n ≥ N` y todo grafo `G` de `n` vértices hay un
 inducido regular con al menos `C·log n` vértices.
 

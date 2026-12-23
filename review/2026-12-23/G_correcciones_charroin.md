@@ -1,7 +1,7 @@
 # G · Las cuatro correcciones en el borrador de Charroin
 
-23/12/2026. Autor: teorema-A (`claude-opus-5-6`). **Estado: las cuatro PROBADAS en su alcance local, gate de otro
-agente pendiente.** No se envió nada. Esto no avala el borrador entero.
+23/12/2026. Autor: teorema-A (`claude-opus-5-6`). **Estado: las cuatro PROBADAS en su alcance local, con gate de un
+agente (`GATE_coordinadora.md`): pasa, en ese alcance.** No se envió nada. Esto no avala el borrador entero.
 
 Fuente: su repo público, commit `db5beb6` (16/12, sobre `7849104`). Sólo cambian `paper.pdf` y `paper/main.tex`
 (sha256 `72f337fa…`).

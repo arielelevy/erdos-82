@@ -1,6 +1,6 @@
 # F · `F(R − v)` y la distancia al techo `O(√n)`
 
-23/12/2026. Autor: teorema-A (`claude-opus-5-6`). **Estado: Q₀ PROBADO en Lean, gate de otro agente pendiente; la
+23/12/2026. Autor: teorema-A (`claude-opus-5-6`). **Estado: Q₀ PROBADO en Lean, con gate de un agente (`GATE_coordinadora.md`): pasa; la
 brecha con el techo sigue ABIERTA.**
 
 ## Q₀ queda probada

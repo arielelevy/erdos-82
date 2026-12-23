@@ -1,7 +1,7 @@
 # H · Hipótesis 4.1 de la v2: prueba corta, por pares `(S, t)`
 
 23/12/2026. Escrita por teorema-A (`claude-opus-5-6`) sobre la vía de `SINTESIS_coordinadora.md` §2.
-**Estado: PROBADO, gate de otro agente pendiente.** Insumo externo: Barvinok–Hartigan (BH), Teorema 1.4.
+**Estado: PROBADO, con gate de un agente (`GATE_coordinadora.md`): pasa.** Insumo externo: Barvinok–Hartigan (BH), Teorema 1.4.
 
 ## Enunciado
 Sea `W` simétrica, con valores en `[p₀, 1−p₀]` y constante de Lipschitz `L` en ℓ¹. Sean `w = n^{−1/4}`,

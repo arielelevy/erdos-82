@@ -1,0 +1,12 @@
+## Ola 1: Enjambre de diez frentes Opus 5.6 sobre la prueba de Howe y la colaboración
+- A: conseguir la prueba de Howe y otros (conjectures.io, `plasma-ai/erdos`, `conjectures-tasks`, autores) y comparar el enunciado con `formal-conjectures`. `claude-opus-5-6`.
+- B: recompilarla con el kernel de Lean en la VM y listar axiomas y dependencias. `claude-opus-5-6`.
+- C: explicar en castellano la primera mitad de la demostración (muestreo, Fourier y momentos). `claude-opus-5-6`.
+- D: explicar la segunda mitad (correcciones módulo potencias de dos y entropía tipo PFR). `claude-opus-5-6`.
+- E: extraer la tasa cuantitativa que da la prueba, o mostrar dónde se pierde. `claude-opus-5-6`.
+- F: F(R − v) y la distancia a la cota O(√n) con lo que aporta la prueba. `claude-opus-5-6`.
+- G: revisar las cuatro correcciones de Charroin en su borrador. `claude-opus-5-6`.
+- H: escribir la prueba corta de la hipótesis 4.1 por pares de grados a escalas v2. `claude-opus-5-6`.
+- I: dejar la hipótesis 4.3 limpia a escalas v2, con la parte de dos copias. `claude-opus-5-6`.
+- J: qué cambia en el paper arXiv:2608.08169, `MAPA.md` y `AGENTS.md`, y qué de B2, E1 y (P) sigue valiendo. `claude-opus-5-6`.
+- Coordinadora y revisor (gate de un agente distinto del autor): `claude-fable-5-2`. Cada frente entrega un solo informe en `review/`, sin subagentes; nada se envía a terceros. Los diez se lanzan en tandas según la RAM y el que queda libre toma el siguiente.

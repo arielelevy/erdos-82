@@ -1,6 +1,21 @@
 # AGENTS.md — Erdős #82 (operativo)
 
-> **CAMINOS NUEVOS (14/12, objetivo `c540774b`, modo investigación): olas 0–2 cerradas; #82 sigue abierto.**
+> **#82, 23/12 (objetivo `2f665948`): HAY PRUEBA FORMAL AJENA Y COMPILA. Manda sobre todo «#82 abierto» de más abajo.**
+> `F(n)/log n → ∞`, de Howe, Huffman, Kohlmeyer y Kruer. Recompilada en erdos4 (Lean 4.36.0): sólo `propext`,
+> `Classical.choice` y `Quot.sound`; enunciado cotejado con `formal-conjectures`. Informes: `review/2026-12-23/` (A–J).
+> - **Límites:** es un port público, no el original. Sin artículo ni revisión por pares. Gate de un agente (Fable 5.2,
+>   recompilación propia desde un clon fresco): pasa. Ver `review/2026-12-23/GATE_coordinadora.md`.
+> - **Es cualitativa:** no da tasa. Siguen abiertos una tasa explícita y `F(n) ≥ n^c`. El techo `O(√n)` no cambia.
+>   Lectura candidata, sin gate ni contraste (L): la escritura actual daría `F(n) ≥ log n·(log₇ n)^c`, con `log₇`
+>   el logaritmo iterado siete veces; cuello en `CBS.tilt_window`. La lectura `(log₃ n)^c` de E no sale.
+> - **Q₀ probada** como corolario (`Q0.lean`). El filtro Q₀ ⇒ #82 queda sin objeto; TR no se probó.
+> - Los corolarios «si `F ≤ K log n`…» con `K` fijo son vacuos para `n` grande. E₁, (P) y B₂ valen en forma cuantitativa.
+> - **Hipótesis 4.1 de la v2:** probada (H), con gate de un agente; usa Barvinok–Hartigan, Teor. 1.4, cotejado con
+>   el texto. **4.3:** probada (I + K, LLT de una copia para `K_y − E_I` sobre Isaev–McKay 4.4), con gate de un
+>   agente por lectura. El Teor. 1.4 de la v2 queda sin hipótesis. **No sale del repo sin gate multiagente.**
+> - Ramas R y V (`c540774b`): estacionadas.
+>
+> **CAMINOS NUEVOS (14/12, objetivo `c540774b`, modo investigación): olas 0–2 cerradas.**
 > Leer `documentos/caminos_nuevos_2026-12-14.md`. Todo es en papel. Cada gate es de **un agente**: otra sesión del
 > mismo modelo que la autora, que ya había leído B₂ antes de revisarla.
 > - **B₂ débil, caso simétrico:** `h = Ω(n²)`. Constante 16384 según la autora y 10240 según el gate.
@@ -112,7 +127,7 @@
 ## El problema
 
 **Erdős #82** (Erdős–Fajtlowicz–Staton, ~1980). `F(G) = max{|U| : G[U] regular}` (inducido),
-`f(n) = min{F(G) : |V|=n}`. Probar `f(n)/log n → ∞`. Abierto desde ~1980. Es **#82**, no #81.
+`f(n) = min{F(G) : |V|=n}`. Probar `f(n)/log n → ∞`. Planteado ~1980; prueba formal ajena recompilada el 23/12/2026 (cabecera). Es **#82**, no #81.
 Cotas: `f = Ω(log n)` (Ramsey; la constante mejoró a `(½+ε)log₂n` por CGMS 2023),
 `f = O(n^{1/2}·log^{3/4}n)` (AKS, Thm 1.4), refinado a `C√n` (Dyson–McKay, arXiv:2604.08215).
 

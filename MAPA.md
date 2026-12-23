@@ -1,7 +1,22 @@
-# MAPA — Erdős #82 — 2026-10-08 (actualizado 2026-12-14)
+# MAPA — Erdős #82 — 2026-10-08 (actualizado 2026-12-23)
+
+**#82, 23/12 (objetivo `2f665948`): HAY PRUEBA FORMAL AJENA Y COMPILA. Manda sobre todo «#82 abierto» de más abajo.**
+`F(n)/log n → ∞`, de Howe, Huffman, Kohlmeyer y Kruer. Recompilada en erdos4 (Lean 4.36.0): sólo `propext`,
+`Classical.choice` y `Quot.sound`; enunciado cotejado con `formal-conjectures`. Informes: `review/2026-12-23/` (A–J).
+- **Límites:** es un port público, no el original. Sin artículo ni revisión por pares. Gate de un agente (Fable 5.2,
+  recompilación propia desde un clon fresco): pasa. Ver `review/2026-12-23/GATE_coordinadora.md`.
+- **Es cualitativa:** no da tasa. Siguen abiertos una tasa explícita y `F(n) ≥ n^c`. El techo `O(√n)` no cambia.
+  Lectura candidata, sin gate ni contraste (L): la escritura actual daría `F(n) ≥ log n·(log₇ n)^c`, con `log₇`
+  el logaritmo iterado siete veces; cuello en `CBS.tilt_window`. La lectura `(log₃ n)^c` de E no sale.
+- **Q₀ probada** como corolario (`Q0.lean`). El filtro Q₀ ⇒ #82 queda sin objeto; TR no se probó.
+- Los corolarios «si `F ≤ K log n`…» con `K` fijo son vacuos para `n` grande. E₁, (P) y B₂ valen en forma cuantitativa.
+- **Hipótesis 4.1 de la v2:** probada (H), con gate de un agente; usa Barvinok–Hartigan, Teor. 1.4, cotejado con
+  el texto. **4.3:** probada (I + K, LLT de una copia para `K_y − E_I` sobre Isaev–McKay 4.4), con gate de un
+  agente por lectura. El Teor. 1.4 de la v2 queda sin hipótesis. **No sale del repo sin gate multiagente.**
+- Ramas R y V (`c540774b`): estacionadas.
 
 **CAMINOS NUEVOS, olas 0–2 (14/12, objetivo `c540774b`, modo investigación). Papel, sin cómputo.
-Gates de un agente: otra sesión del mismo modelo que la autora. #82 sigue abierto.**
+Gates de un agente: otra sesión del mismo modelo que la autora.**
 Nota: `documentos/caminos_nuevos_2026-12-14.md`. Evidencia: `review/2026-12-14/caminos/`.
 - **B₂ débil, caso simétrico.** Probado con gate de un agente (`GATE_B2_E1.md`).
   - En el modelo de dos copias con `B` simétrica, `M ≥ ln N/(16384 ρ ln(e/ρ))` según la autora; el gate da 10240.
@@ -22,7 +37,7 @@ Nota: `documentos/caminos_nuevos_2026-12-14.md`. Evidencia: `review/2026-12-14/c
   balanceado ⟹ `h₁ ≤ m^{2/3+o(1)}`): igual, **con el arreglo G-A1** (A7 sobre ventanas de grados).
   Reemplaza a (LOC)/(LOC\*) en P9, P10 y G1. No cubre `rm1` tal como se generó, `q → 0`, `k < m^{2/3}`.
   Hueco de literatura H-3F (bipartito denso desbalanceado) verificado contra el PDF. Es techo de Q.
-- **Q₀:** filtro **no decidido** (#82 ⇒ Q₀ inmediato; Q₀ ⇒ #82 abierto, equivale a TR). B1–B7 y
+- **Q₀:** probada el 23/12 vía #82 (cabecera); TR sigue sin probarse. B1–B7 y
   `FILTRO_2` correctos (gate de un agente). El censo (`q(13)=q(14)=5`, circulantes primos ≤ 31,
   `p = 19`, `±{2,4,5}`, 8 < 9) sigue **cómputo del autor sin gate**: PENDIENTE-VM.
 - **(ZS):** la dicotomía (DIC) está **refutada en `s = 2`**, con familia infinita en la franja de conteo

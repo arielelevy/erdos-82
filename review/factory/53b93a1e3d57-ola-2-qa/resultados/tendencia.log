@@ -1,0 +1,17 @@
+== Corridas (las últimas 4) ==
+2026-12-23 21:50  completa  3/3 pasaron  estado edc9b602
+2026-12-23 21:50  completa  3/3 pasaron  estado edc9b602
+2026-12-23 21:50  parcial  2/2 pasaron  estado edc9b602
+2026-12-23 21:52  completa  3/3 pasaron  estado e0074502
+
+== Casos inestables (mismo código, resultado distinto) ==
+Ninguno.
+
+== Zonas frágiles (rutas de "cubre" con más fallas en estas corridas) ==
+Ninguna (o los casos que fallan no declaran "cubre").
+
+== Tiempos ==
+Ningún caso se enlenteció de forma notable (o hay menos de 4 corridas sanas por caso).
+
+== Mutación ==
+2026-12-23 21:50  100% (4 de 4)

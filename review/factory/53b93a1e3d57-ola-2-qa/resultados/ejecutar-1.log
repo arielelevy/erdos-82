@@ -1,0 +1,4 @@
+OK  enlaces-unidad (196 ms)
+OK  enlaces-repo (137 ms)
+OK  controles-GHI (187 ms)
+No hay baseline en D:\Apps\Teorema\review\factory\53b93a1e3d57-ola-2-qa\resultados\baseline.json. Corrida y logs preservados en D:\Apps\Teorema\review\factory\53b93a1e3d57-ola-2-qa\resultados\intentos\2026-12-23T21-50-44.580Z-34112. Revisá D:\Apps\Teorema\review\factory\53b93a1e3d57-ola-2-qa\resultados\actual.json y cada log de intento; sólo después de validar los resultados a mano se puede fijar la referencia con --fijar.

@@ -1,0 +1,25 @@
+F....
+======================================================================
+FAIL: test_destino_inexistente (__main__.Enlaces.test_destino_inexistente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Apps\Teorema\review\factory\53b93a1e3d57-ola-2-qa\test_enlaces.py", line 28, in test_destino_inexistente
+    self.assertEqual(self.revisar("[a](no-existe.md)")[2], ["ROTO review/nota.md -> no-existe.md"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['SIN VERSIONAR review/nota.md -> no-existe.md'] != ['ROTO review/nota.md -> no-existe.md']
+
+First differing element 0:
+'SIN VERSIONAR review/nota.md -> no-existe.md'
+'ROTO review/nota.md -> no-existe.md'
+
+- ['SIN VERSIONAR review/nota.md -> no-existe.md']
+?   ------ -- ^^^
+
++ ['ROTO review/nota.md -> no-existe.md']
+?     ^^
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.070s
+
+FAILED (failures=1)

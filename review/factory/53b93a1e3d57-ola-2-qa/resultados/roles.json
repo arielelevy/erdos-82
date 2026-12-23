@@ -1,0 +1,23 @@
+{
+  "actor": "Claude Code (claude-opus-5-6), QA final del objetivo 53b93a1e3d57",
+  "modo": "secuencial, una sesión, sin subagentes",
+  "mision": "Integración de las olas 1 y 2: dictamen sobre 4.1 y 4.3, borrador para François, README y control de enlaces",
+  "mantenimiento_suite": {
+    "reutiliza": [
+      "k_controles.py y l_controles.py: rc 0 en la verificación de la ola 1 (.temp/factory-verification/52b0e2523591369136eb0f6f.log); sin cambios desde 812bfda",
+      "Recompilación Lean y gates de review/2026-12-23/ (GATE_coordinadora.md)"
+    ],
+    "extiende": "53b93a1e3d57-ola-2-enlaces.py: suma el control de destinos sin versionar",
+    "retira": [],
+    "cantidadAntes": 0,
+    "cantidadDespues": 3,
+    "costo": "137 a 196 ms por caso (ejecutar-1.log)"
+  },
+  "roles": [
+    {"rol": "Explorer", "salidas": ["blueprint.nuevo.json"], "comando": "delta.mjs", "codigo": 1, "log": "delta.log", "nota": "válido, sin aceptación de una persona; no hay interfaz que navegar"},
+    {"rol": "Analyser", "salidas": ["requisitos.nuevo.json"], "comando": "qa.mjs --alcance final; certificar.mjs", "codigo": 1, "log": "qa.log, certificar.log", "nota": "2 requisitos válidos, sin aceptar"},
+    {"rol": "Designer", "salidas": ["casos.nuevo.json", "mutaciones.nuevo.json", "../test_enlaces.py"], "comando": "trazabilidad.mjs", "codigo": 1, "log": "trazabilidad.log", "nota": "8 señales: los casos derivados no citan nodos ni declaran caso negativo; test_enlaces.py tiene tres negativos"},
+    {"rol": "Executor", "salidas": ["actual.json", "baseline.json", "mutacion.json"], "comando": "validar 0; ejecutar 1 (sin baseline); fijar 0; mutar 0; prueba-nueva 0; ejecutar final, compuerta y tendencia en sus logs", "log": "ejecutar-1.log, fijar.log, mutar.log, prueba-nueva.log, ejecutar-final.log, compuerta.log, tendencia.log"},
+    {"rol": "Detective", "salidas": ["../../53b93a1e3d57-ola-2-qa-2.md"], "nota": "Leí cada log de salidas/mutacion/: M1 a M4 mueren por el cambio introducido; M0 sobrevive. Las dos fuentes mutadas quedaron idénticas a la copia previa (cmp)"}
+  ]
+}

@@ -1,0 +1,12 @@
+OK    H: Jensen y KL<=chi2, y=4..6, holgura minima 3.197e-02
+OK    I: identidad por aristas comunes y producto chi, y=4 kappa=2 (racionales)
+OK    I: identidad por aristas comunes y producto chi, y=4 kappa=3 (racionales)
+OK    I: identidad por aristas comunes y producto chi, y=5 kappa=3 (racionales)
+OK    I: piso (y-2k), cociente minimo 1.0000
+OK    I: log det K_y - log det(K_y-K_I) <= C k^2/y, C medido 1.140
+OK    G: y0(p0) alcanza, p0 en (0,1/2)
+OK    G: umbrales nitidos [29, 6, 5, 4] = [29, 6, 5, 4]
+OK    G: (1/4)/(1-1/64)=16/63<1/3
+OK    G: el cociente theta con delta=1/160 explota sin techo de v: 1.01 1.03 1.04 1.85 477
+OK    G: lambda_min(M) >= (2/5) vmin/vmax en dos copias, y=8..32
+fallas 0

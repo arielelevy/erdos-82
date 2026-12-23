@@ -30,7 +30,11 @@ Lectura de entrada: [`AGENTS.md`](AGENTS.md) → [`MAPA.md`](MAPA.md).
 | **#82** | Un port público de la prueba de Howe, Huffman, Kohlmeyer y Kruer compila en Lean 4.36.0 (`propext`, `Classical.choice`, `Quot.sound`). Es cualitativa. No es el original; sin artículo ni revisión por pares; gate de un agente | [Recompilación](review/2026-12-23/B_recompilacion.md), [gate](review/2026-12-23/GATE_coordinadora.md) |
 | Hipótesis 4.1 y 4.3 de arXiv:2608.08169 v2 | probadas a sus escalas, con gate de un agente. **No salen del repo sin gate multiagente** | [4.1](review/2026-12-23/H_hipotesis_4_1.md), [4.3](review/2026-12-23/I_hipotesis_4_3.md), [LLT](review/2026-12-23/K_llt_una_copia.md) |
 | `F(G) ≥ c√n` en el modelo aleatorio | `c` sin calcular, gate de un agente. No dice nada de `f(n)` | [Nota N](review/2026-12-23/N_solapamiento_lineal.md) |
-| Borrador de François Charroin | revisado en `db5beb6`; sin validar como conjunto | [Revisión del 23/12](review/factory/53b93a1e3d57-ola-1-a.md) |
+| Borrador de François Charroin | revisado en `db5beb6`; sin validar como conjunto | [Revisión del 23/12](review/factory/53b93a1e3d57-ola-1-a.md), [detalle del 14/12, sobre `7849104`](review/2026-12-14/charroin/INFORME.md) |
+
+Los enlaces de estos documentos y las cuentas chicas de 4.1, 4.3 y las correcciones de Charroin se controlan con el
+runner del plugin pruebas-agenticas y `review/factory/53b93a1e3d57-ola-2-qa/pruebas-agenticas.json`. Tarda segundos y
+no prueba órdenes asintóticos.
 
 ## Estado al 13/11/2026 (registro de esa etapa; «#82 abierto» ya no rige)
 

@@ -1,0 +1,7 @@
+[
+  {"id": "M1-ignora-sin-versionar", "archivo": "review/factory/53b93a1e3d57-ola-2-enlaces.py", "buscar": "elif origen in en_git and destino not in en_git:", "reemplazar": "elif False:", "requisito": "R1", "casos": ["enlaces-unidad"]},
+  {"id": "M2-ignora-rotos", "archivo": "review/factory/53b93a1e3d57-ola-2-enlaces.py", "buscar": "if not (f.parent / target).exists():", "reemplazar": "if False:", "requisito": "R1", "casos": ["enlaces-unidad"]},
+  {"id": "M3-exige-a-origen-suelto", "archivo": "review/factory/53b93a1e3d57-ola-2-enlaces.py", "buscar": "origen in en_git and destino not in en_git", "reemplazar": "destino not in en_git", "requisito": "R1", "casos": ["enlaces-unidad"]},
+  {"id": "M4-identidad-aristas-comunes", "archivo": "review/2026-12-23/controles.py", "buscar": "F1.get(c1,0)*F2.get(c2,0)", "reemplazar": "F1.get(c1,0)*F2.get(c1,0)", "requisito": "R2", "casos": ["controles-GHI"]},
+  {"id": "M0-control-docstring", "archivo": "review/factory/53b93a1e3d57-ola-2-enlaces.py", "buscar": "Devuelve (archivos leídos, enlaces relativos, problemas).", "reemplazar": "Devuelve archivos leídos, enlaces relativos y problemas.", "control": true, "casos": ["enlaces-unidad"]}
+]

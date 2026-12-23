@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "derivado": true,
+  "alcance": "final",
+  "requisitos": [
+    {
+      "id": "R1",
+      "fuente": "charroin-qa-final#reglas",
+      "cita": "Todo enlace relativo de README, MAPA, AGENTS, docs/ y review/ apunta a algo que existe y que, si el origen está versionado, también está versionado.",
+      "conflictos": [],
+      "huecos": [],
+      "criterios_propuestos": [
+        "Todo enlace relativo de README, MAPA, AGENTS, docs/ y review/ apunta a algo que existe y que, si el origen está versionado, también está versionado."
+      ],
+      "nodos": [],
+      "derivado": true
+    },
+    {
+      "id": "R2",
+      "fuente": "charroin-qa-final#reglas",
+      "cita": "Las cuentas exactas de las correcciones de Charroin (G) y de los pasos de 4.1 (H) y 4.3 (I) se cumplen en los casos chicos enumerados; no prueban órdenes asintóticos.",
+      "conflictos": [],
+      "huecos": [],
+      "criterios_propuestos": [
+        "Las cuentas exactas de las correcciones de Charroin (G) y de los pasos de 4.1 (H) y 4.3 (I) se cumplen en los casos chicos enumerados; no prueban órdenes asintóticos."
+      ],
+      "nodos": [],
+      "derivado": true
+    }
+  ]
+}

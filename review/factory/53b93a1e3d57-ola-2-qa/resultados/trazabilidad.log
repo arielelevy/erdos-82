@@ -1,0 +1,22 @@
+Requisitos: NO aprobados (requisitos.nuevo.json)
+Blueprint: NO aprobado (blueprint.nuevo.json)
+Embeddings: no configurados; se omiten las señales de similitud.
+
+Matriz requisito → casos (3 casos):
+  R1: enlaces-unidad[positivo], enlaces-repo[positivo]
+  R2: controles-GHI[positivo]
+
+Oráculos: 0 requisito, 3 regla, 0 comportamiento-actual
+
+Hallazgos (8):
+- requisito sin caso negativo: R1
+- requisito sin caso negativo: R2
+- estado del blueprint sin casos: docs-entrada
+- estado del blueprint sin casos: control-enlaces
+- estado del blueprint sin casos: controles-matematicos
+- flujo del blueprint sin casos: leer-revision
+- flujo del blueprint sin casos: rehacer-cuentas
+- casos duplicados (mismo requisito, nodo, tipo y datos): enlaces-unidad y enlaces-repo
+Son señales y conteos: no dicen que un caso pruebe lo correcto. Leer una muestra de casos a mano contra su requisito antes de aprobar.
+
+No hay casos aprobados en D:\Apps\Teorema\review\factory\53b93a1e3d57-ola-2-qa\resultados\casos.json: revisar los nuevos y correr con --aceptar

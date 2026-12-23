@@ -1,0 +1,39 @@
+{
+  "idCorrida": "2026-12-23T21-52-29.640Z-30860",
+  "estado": "1c9b92a4278854c5",
+  "resultados": [
+    {
+      "id": "enlaces-unidad",
+      "codigo": 0,
+      "error": null,
+      "ms": 199,
+      "huella": "c35ea4531d338a1c",
+      "cola": ".....\r\n----------------------------------------------------------------------\r\nRan 5 tests in 0.088s\r\n\r\nOK\r\n",
+      "fallas": [],
+      "salida": "salidas/enlaces-unidad.log",
+      "salidaIntento": "intentos/2026-12-23T21-52-29.640Z-30860/salidas/enlaces-unidad.intento-1.log"
+    },
+    {
+      "id": "enlaces-repo",
+      "codigo": 0,
+      "error": null,
+      "ms": 186,
+      "huella": "cae1577a0c6c4397",
+      "cola": "archivos=112 enlaces=189 problemas=0\r\n",
+      "fallas": [],
+      "salida": "salidas/enlaces-repo.log",
+      "salidaIntento": "intentos/2026-12-23T21-52-29.640Z-30860/salidas/enlaces-repo.intento-1.log"
+    },
+    {
+      "id": "controles-GHI",
+      "codigo": 0,
+      "error": null,
+      "ms": 198,
+      "huella": "a81af637065a797a",
+      "cola": "OK    H: Jensen y KL<=chi2, y=4..6, holgura minima 3.197e-02\r\nOK    I: identidad por aristas comunes y producto chi, y=4 kappa=2 (racionales)\r\nOK    I: identidad por aristas comunes y producto chi, y=4 kappa=3 (racionales)\r\nOK    I: identidad por aristas comunes y producto chi, y=5 kappa=3 (racionales)\r\nOK    I: piso (y-2k), cociente minimo 1.0000\r\nOK    I: log det K_y - log det(K_y-K_I) <= C k^2/y, C medido 1.140\r\nOK    G: y0(p0) alcanza, p0 en (0,1/2)\r\nOK    G: umbrales nitidos [29, 6, 5, 4] = [29, 6, 5, 4]\r\nOK    G: (1/4)/(1-1/64)=16/63<1/3\r\nOK    G: el cociente theta con delta=1/160 explota sin techo de v: 1.01 1.03 1.04 1.85 477\r\nOK    G: lambda_min(M) >= (2/5) vmin/vmax en dos copias, y=8..32\r\nfallas 0\r\n",
+      "fallas": [],
+      "salida": "salidas/controles-GHI.log",
+      "salidaIntento": "intentos/2026-12-23T21-52-29.640Z-30860/salidas/controles-GHI.intento-1.log"
+    }
+  ]
+}

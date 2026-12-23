@@ -1,0 +1,10 @@
+Casos: 3 de 3 pasaron
+Mutación: 4 de 4 mutantes muertos (100%); controles: 1 de 1 sobrevivieron, como se espera
+
+Para una persona (4):
+- mutacion.json es de otro estado del código: volver a correr mutar.mjs (si ya se corrió hace un momento: los casos escriben archivos dentro del repo que cambian en cada corrida; agregarlos a .gitignore)
+- la mutación se midió con --solo o con una lista externa: el puntaje no representa la lista aprobada completa; correr mutar.mjs con todas las mutaciones de la config para decidir
+- no hay casos.json aprobado (trazabilidad.mjs --aceptar): los casos propuestos no los revisó una persona
+- no hay requisitos.json aprobado (certificar.mjs --aceptar): la verdad de las pruebas no está certificada
+
+VEREDICTO: ESCALAR

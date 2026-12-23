@@ -1,0 +1,21 @@
+.F...
+======================================================================
+FAIL: test_destino_sin_versionar (__main__.Enlaces.test_destino_sin_versionar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Apps\Teorema\review\factory\53b93a1e3d57-ola-2-qa\test_enlaces.py", line 32, in test_destino_sin_versionar
+    self.assertEqual(self.revisar("[a](suelto.md)")[2], ["SIN VERSIONAR review/nota.md -> suelto.md"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['SIN VERSIONAR review/nota.md -> suelto.md']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'SIN VERSIONAR review/nota.md -> suelto.md'
+
+- []
++ ['SIN VERSIONAR review/nota.md -> suelto.md']
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.073s
+
+FAILED (failures=1)

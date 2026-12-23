@@ -1,0 +1,10 @@
+Sanidad sin mutar: 2 casos
+muerto M1-ignora-sin-versionar (lo vio enlaces-unidad)
+muerto M2-ignora-rotos (lo vio enlaces-unidad)
+muerto M3-exige-a-origen-suelto (lo vio enlaces-unidad)
+muerto M4-identidad-aristas-comunes (lo vio controles-GHI)
+control vivo   M0-control-docstring  (sobrevivió, como se espera)
+
+Puntaje de mutación: 100% (4 de 4 mutantes muertos; 1 de control aparte).
+Controles que sobrevivieron, como se espera: M0-control-docstring. No hay que matarlos.
+Los mutantes los eligió una persona o el Designer; un puntaje alto con pocos mutantes dice poco. Informar siempre "N de M".

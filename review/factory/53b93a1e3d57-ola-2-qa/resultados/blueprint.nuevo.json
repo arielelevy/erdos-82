@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "estados": [
+    {"id": "docs-entrada", "nombre": "Documentos de entrada (README, MAPA, AGENTS), docs/ y review/", "url": "CLI", "observado": false},
+    {"id": "control-enlaces", "nombre": "Control de enlaces de la ola 2", "url": "CLI", "observado": false},
+    {"id": "controles-matematicos", "nombre": "Controles exactos de G, H e I", "url": "CLI", "observado": false}
+  ],
+  "transiciones": [],
+  "flujos": [
+    {"id": "leer-revision", "nombre": "Llegar desde el README al dictamen y a sus fuentes sin enlaces rotos", "valor": "alto", "estados": ["docs-entrada", "control-enlaces"], "observado": false, "origen": "README.md"},
+    {"id": "rehacer-cuentas", "nombre": "Repetir las cuentas chicas del dictamen sobre 4.1, 4.3 y las cuatro correcciones", "valor": "alto", "estados": ["controles-matematicos"], "observado": false, "origen": "review/2026-12-23/controles.py"}
+  ],
+  "elementos": []
+}

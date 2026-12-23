@@ -1,0 +1,21 @@
+...F.
+======================================================================
+FAIL: test_origen_sin_versionar_no_exige_destino_versionado (__main__.Enlaces.test_origen_sin_versionar_no_exige_destino_versionado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Apps\Teorema\review\factory\53b93a1e3d57-ola-2-qa\test_enlaces.py", line 35, in test_origen_sin_versionar_no_exige_destino_versionado
+    self.assertEqual(self.revisar("[a](suelto.md)", BASE - {"review/nota.md"})[2], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['SIN VERSIONAR review/nota.md -> suelto.md'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'SIN VERSIONAR review/nota.md -> suelto.md'
+
+- ['SIN VERSIONAR review/nota.md -> suelto.md']
++ []
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.079s
+
+FAILED (failures=1)

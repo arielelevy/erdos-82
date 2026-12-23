@@ -1,0 +1,40 @@
+{
+  "nombre": "charroin-qa-final",
+  "raiz": "../../..",
+  "resultados": "review/factory/53b93a1e3d57-ola-2-qa/resultados",
+  "reglas": [
+    "Todo enlace relativo de README, MAPA, AGENTS, docs/ y review/ apunta a algo que existe y que, si el origen está versionado, también está versionado.",
+    "Las cuentas exactas de las correcciones de Charroin (G) y de los pasos de 4.1 (H) y 4.3 (I) se cumplen en los casos chicos enumerados; no prueban órdenes asintóticos."
+  ],
+  "precondiciones": [],
+  "casos": [
+    {
+      "id": "enlaces-unidad",
+      "comando": ["python", "-B", "review/factory/53b93a1e3d57-ola-2-qa/test_enlaces.py"],
+      "cwd": ".",
+      "timeoutMs": 30000,
+      "requisitos": ["R1"],
+      "falla": "El control da verde en la carpeta de trabajo con un destino sin versionar y la copia del commit queda con enlaces rotos.",
+      "cubre": ["review/factory/53b93a1e3d57-ola-2-enlaces.py", "review/factory/53b93a1e3d57-ola-2-qa/test_enlaces.py"]
+    },
+    {
+      "id": "enlaces-repo",
+      "comando": ["python", "-B", "review/factory/53b93a1e3d57-ola-2-enlaces.py", "."],
+      "cwd": ".",
+      "timeoutMs": 30000,
+      "requisitos": ["R1"],
+      "falla": "Un enlace relativo de los documentos de entrada o de review/ queda roto.",
+      "cubre": ["README.md", "MAPA.md", "AGENTS.md", "docs/", "review/"]
+    },
+    {
+      "id": "controles-GHI",
+      "comando": ["python", "-B", "review/2026-12-23/controles.py"],
+      "cwd": ".",
+      "timeoutMs": 60000,
+      "requisitos": ["R2"],
+      "falla": "Un error en la identidad por aristas comunes, en Jensen o en las constantes de las correcciones de Charroin.",
+      "cubre": ["review/2026-12-23/controles.py"]
+    }
+  ],
+  "mutaciones": []
+}

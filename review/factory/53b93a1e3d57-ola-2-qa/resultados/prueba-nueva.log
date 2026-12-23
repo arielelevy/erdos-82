@@ -1,0 +1,3 @@
+atrapa  enlaces-unidad (mata M1-ignora-sin-versionar, M2-ignora-rotos, M3-exige-a-origen-suelto) | El control da verde en la carpeta de trabajo con un destino sin versionar y la copia del commit queda con enlaces rotos.
+atrapa  controles-GHI (mata M4-identidad-aristas-comunes) | Un error en la identidad por aristas comunes, en Jensen o en las constantes de las correcciones de Charroin.
+Cada caso nuevo atrapa una falla real medida.

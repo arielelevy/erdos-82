@@ -1,0 +1,2 @@
+QA final: 2 requisitos y 3 casos derivados de la config en D:\Apps\Teorema\review\factory\53b93a1e3d57-ola-2-qa\resultados (requisitos.nuevo.json, casos.nuevo.json).
+La aprobación es de una persona (la config no la trae en true): revisar y correr certificar.mjs --aceptar y trazabilidad.mjs --aceptar. Hasta entonces la compuerta escala.

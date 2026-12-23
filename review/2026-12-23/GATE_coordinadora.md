@@ -106,6 +106,33 @@ Cotejé los enunciados de Isaev–McKay, no sus demostraciones. No revisé la de
 dos hipótesis, que es de la v2. Por la regla del repo, antes de que esto salga (v3, arXiv, Charroin) hace falta el
 gate adversarial de varios agentes.
 
+## Deducción del Teorema 1.4 (Parte 3 de `v3_propuesta.tex`)
+**Dictamen: pasa**, por lectura y de un agente. Es la prueba de la v2 (`levy_v2_arxiv.tex`, l. 668–730) con las dos
+hipótesis cambiadas por las Proposiciones 4.1 y 4.3. Rehice los tres rangos:
+- `κ ≤ κ₃`: `κ₃²/y = O(n^{−3ε} log²n)`, así que `ρ̄ ≤ 1+o(1)`; y `κ₃ < κ₂`, dentro del rango de la Prop. 4.3.
+- `κ₃ < κ ≤ κ₂`: `h·ρ̄ ≤ (1+o(1)) exp(−κ(log log n − 1) + Cκ/√log n) ≤ e^{−κ}`.
+- `κ₂ < κ ≤ y`: Lema 4.8 de la v2 (incondicional, `κ ≥ 2`) más la cota `(2πy)^{−(y−1)/2}`; el balance
+  `−(¼+ε) + (¼−ε/2) = −(3/2)ε` y el término `(y/4) log log n` contra `κ log n ≥ (1−o(1)) y√log n`.
+Las Proposiciones valen para toda `x`, así que la única condición sobre los tipos es `M = n^{3/4}(1+o(1))`.
+No compilé el `.tex` ni revisé el apéndice como texto: su contenido es el de H, I y K.
+
+## N, R y V: revisión de los gates cruzados
+Revisora de esta sección: coordinadora de relevo, `claude-opus-5-6`. Leí las pruebas junto con los dictámenes, así que
+no es una lectura ciega ni un segundo gate completo. **Los dos dictámenes se sostienen.**
+
+- **N** (autor teorema-A, Opus 5.6; gate teorema-A-2, Sonnet 5.6, `GATE_N.md`): **pasa.** Rehice la elección de `c`, los
+  cuatro rangos de la sección 4, la cancelación de `ln y`, el orden `c₀ → C₂ → c`, la independencia entre ventanas y el
+  corte `C(κ/y)² ≤ 1/8`. Las hipótesis de K1 y K3 cubren `κ ≤ c₀y`. La salvedad del gate es correcta: `c` sale del
+  orden de `e^{−O(ln(1/c₀)/c₀)}`. Depende de H y K1, que tienen gate de un agente, y de las citas.
+- **R** (autor teorema-A-2; gate teorema-A, `ramas_RV/GATE_RV.md`): **pasa.** Rehice el conteo de tuplas no genéricas, la
+  contracción de Fourier y la colisión de columnas. No releí Bukh–Sudakov.
+- **V** (mismos autor y gate): **pasa.** Rehice la cota de cruce, `h_W ≤ 4θmN` y `ρ ≤ 8θ/α`, y cotejé las hipótesis de E₁
+  con `review/2026-12-14/caminos/RAMA_E.md` §2.1.
+- **Controles**, corridos acá: `gate_n_controles.py`, `n_controles.py` y `ramas_RV/gate_rv_controles.py`, los tres con
+  rc 0 y 0 fallas. No prueban órdenes.
+
+**Límite.** Sigue siendo un gate de un agente por resultado. Nada de esto sale del repo sin el gate multiagente.
+
 ## Reproducir
 `python review/2026-12-23/controles.py` → rc 0, 11 controles OK (corrido acá, segundos).
 Registros de la recompilación: `/home/azureuser/gate82` en erdos4 (`job.log`, `proj/build.log`, `proj/gate.log`,

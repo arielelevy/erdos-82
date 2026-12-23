@@ -13,7 +13,12 @@
 - **Hipótesis 4.1 de la v2:** probada (H), con gate de un agente; usa Barvinok–Hartigan, Teor. 1.4, cotejado con
   el texto. **4.3:** probada (I + K, LLT de una copia para `K_y − E_I` sobre Isaev–McKay 4.4), con gate de un
   agente por lectura. El Teor. 1.4 de la v2 queda sin hipótesis. **No sale del repo sin gate multiagente.**
-- Ramas R y V (`c540774b`): estacionadas.
+- **Solapamiento lineal (N):** 4.3 vale hasta `κ ≤ c₀y` y da `F(G) ≥ c√n` a.a.s. en el modelo aleatorio, con
+  `c` sin calcular. Gate de un agente (`GATE_N.md`): pasa. Charroin ya reclama ese orden en su borrador: no
+  presentarlo como novedad. No dice nada de `f(n)`. **No sale del repo sin gate multiagente.**
+- Ramas R y V (`c540774b`, ola 2): los dos primeros lemas están **probados, con gate de un agente**
+  (`review/2026-12-23/ramas_RV/GATE_RV.md`). R: diversidad + Fourier. V: reducción a E₁. Bajo `F ≤ K log n` las
+  dos son vacuas para `n` grande, y ninguna acerca una tasa.
 
 **CAMINOS NUEVOS, olas 0–2 (14/12, objetivo `c540774b`, modo investigación). Papel, sin cómputo.
 Gates de un agente: otra sesión del mismo modelo que la autora.**

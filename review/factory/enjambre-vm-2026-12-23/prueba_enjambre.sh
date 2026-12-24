@@ -43,18 +43,18 @@ rm "$HOME/sin_login"
 bash "$S" arrancar "$T/repo.bundle" 600 || falla "arrancar devolvió error"
 bash "$S" arrancar "$T/repo.bundle" 600 >/dev/null 2>&1 && falla "arrancó dos veces sobre la misma carpeta"
 bash "$S" estado
-[ "$(bash "$S" estado | grep -c 'terminó rc=0 · informe de 2 líneas · ESTADO: PARCIAL simulado')" = 10 ] || falla "no hay diez frentes terminados con informe"
+[ "$(bash "$S" estado | grep -c 'terminó rc=0 · informe de 2 líneas · ESTADO: PARCIAL simulado')" = 13 ] || falla "no hay trece frentes terminados con informe"
 bash "$S" juntar
-[ "$(tar -tzf "$HOME/enjambre82/resultados.tgz" | grep -c 'resultados/informes/[0-9][0-9]_.*\.md$')" = 10 ] || falla "el tgz no trae diez informes"
-[ "$(grep -c -- '--allowedTools Read,Glob,Grep,Write,Edit,Bash$' "$HOME/args.log")" = 9 ] || falla "nueve frentes deberían ir con consola y sin web"
-[ "$(grep -c -- '--allowedTools Read,Glob,Grep,Write,Edit,WebSearch,WebFetch$' "$HOME/args.log")" = 1 ] || falla "el frente 10 debería ir con web y sin consola"
-[ "$(grep -c -- '--model claude-fable-5-2' "$HOME/args.log")" = 6 ] || falla "deberían ser seis frentes en Fable"
-[ "$(grep -c -- '--model claude-opus-5-6' "$HOME/args.log")" = 4 ] || falla "deberían ser cuatro frentes en Opus"
+[ "$(tar -tzf "$HOME/enjambre82/resultados.tgz" | grep -c 'resultados/informes/[0-9][0-9]_.*\.md$')" = 13 ] || falla "el tgz no trae trece informes"
+[ "$(grep -c -- '--allowedTools Read,Glob,Grep,Write,Edit,Bash$' "$HOME/args.log")" = 11 ] || falla "once frentes deberían ir con consola y sin web"
+[ "$(grep -c -- '--allowedTools Read,Glob,Grep,Write,Edit,WebSearch,WebFetch$' "$HOME/args.log")" = 2 ] || falla "los frentes 10 y 12 deberían ir con web y sin consola"
+[ "$(grep -c -- '--model claude-fable-5-2' "$HOME/args.log")" = 7 ] || falla "deberían ser siete frentes en Fable"
+[ "$(grep -c -- '--model claude-opus-5-6' "$HOME/args.log")" = 6 ] || falla "deberían ser seis frentes en Opus"
 grep -q '?? review/enjambre/' "$HOME/enjambre82/resultados/logs/01_tasa_tilt_window.status" || falla "el estado de git no muestra el informe nuevo"
-# A mitad de la corrida: un frente sin terminar y sin informe no impide traer lo de los otros nueve.
+# A mitad de la corrida: un frente sin terminar y sin informe no impide traer lo de los otros doce.
 rm "$HOME/enjambre82/frentes/03_tasa_get_smalls/review/enjambre/03_tasa_get_smalls.md" "$HOME/enjambre82/logs/03_tasa_get_smalls.fin"
 # Sin «grep -q» sobre la tubería: corta la lectura, estado muere por SIGPIPE y pipefail lo cuenta como falla.
 [ "$(bash "$S" estado | grep -c '^03_tasa_get_smalls · corriendo · sin informe$')" = 1 ] || falla "estado no muestra al frente 03 corriendo y sin informe"
 bash "$S" juntar >/dev/null
-[ "$(tar -tzf "$HOME/enjambre82/resultados.tgz" | grep -c 'resultados/informes/[0-9][0-9]_.*\.md$')" = 9 ] || falla "a mitad de la corrida el tgz debería traer nueve informes"
+[ "$(tar -tzf "$HOME/enjambre82/resultados.tgz" | grep -c 'resultados/informes/[0-9][0-9]_.*\.md$')" = 12 ] || falla "a mitad de la corrida el tgz debería traer doce informes"
 echo "PRUEBA OK"

@@ -11,6 +11,11 @@
   (`GATE_L.md`): pasan los exponentes; **no se decidió** que ningún umbral sin leer supere `exp₇`.
   La ola 2, que iba a decidirlo, quedó **PARCIAL** (`review/factory/2f665948b081-ola-2-a.md`): hay listado de
   apariciones y falta la tabla `M_umbrales.md`. Decisión del 23/12: no completarla ni pasarla a otro modelo.
+  **Enjambre del 24/12 en `erdos4`** (`review/enjambre/`): dos recortes **candidatos, de un agente, sin gate y sin
+  recompilar** (`choose_sparse`, frente 02; extracción simultánea, frente 03). Si se confirman, la lectura bajaría
+  de `exp₇` a `exp₄`, con `prior_density` como segundo cuello. Ver `review/enjambre/REVISION_coordinadora.md`.
+- **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): paso 2 de R ← Alon–Linial–Meshulam 1991 (fuente sin
+  leer acá); caso de K1 ← Isaev–McKay 2025. Citas propuestas, sin aplicar: `review/nube/CITAS_PROPUESTAS.md`.
 - **Q₀ probada** como corolario (`Q0.lean`). El filtro Q₀ ⇒ #82 queda sin objeto; TR no se probó.
 - Los corolarios «si `F ≤ K log n`…» con `K` fijo son vacuos para `n` grande. E₁, (P) y B₂ valen en forma cuantitativa.
 - **Hipótesis 4.1 de la v2:** probada (H), con gate de un agente; usa Barvinok–Hartigan, Teor. 1.4, cotejado con

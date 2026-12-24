@@ -1,0 +1,18 @@
+Sí se puede: `e^T` pasa a ser `(1 + 4000A/δ)^{40000}`, polinomial en `A/δ`, y eso baja la lectura candidata del umbral de `exp₇` a `exp₆`. El informe está en `review/enjambre/02_tasa_choose_width.md`.
+
+**1. Qué acota `e^T`.** No acota ninguna cantidad del grafo. Es el peso libre `Q ≥ 1` de una cota de Markov sobre los monomios de grado mayor que `r = ⌊αL⌋` (`regClip_loss`, `generating_bound`, campos `regular` y `marked` de `Arc.Parameters`). Sólo se le pide `(r+1)·T ≥ 2δL` y `e^T·width ≤ δL/4`.
+
+**2. De dónde sale la exponencial.** Con `α` fijo, `T ≥ δ/(2α)` es forzoso, y el código usa `2δ/α`; ahí no hay holgura. La holgura está en `α`: `Support82.choose_sparse` toma `d = 4000A/δ` y acota `e^{−d} ≤ 1/d`, lo que da `α ≍ δ²/A`. Con `d = log(1 + 4000A/δ)` y `α = δ/(20000d)` vale el mismo enunciado y `T = 40000·log(1 + 4000A/δ)`.
+
+**3. Lemas aguas abajo.** Ninguno se rehace: el enunciado de `choose_sparse` no cambia, y `α`, `T`, `σ` y `η` sólo se propagan por existenciales. Revisé los `∀ᶠ` que los reciben (`choose_budget`, `gap_window`, `tilt_window`, `eventually_sampling`, `envelope`): todos pasan de depender de `e^T` a depender de un polinomio en `A/δ` y `g`.
+
+**Verificación.** El lema nuevo y el de necesidad (`T ≥ δ/(2α)`) elaboran en Lean 4.36.0 contra `~/howe82`, en un archivo aparte, sólo con `propext`, `Classical.choice` y `Quot.sound`. No toqué ni recompilé el proyecto, así que el parche aplicado a Part009 queda sin compilar. El control numérico dio 0 fallas. Los dos scripts están pegados en el informe.
+
+**Umbral (PARCIAL, lectura candidata).**
+- **Con este cambio solo:** `n ≥ exp₆(O(C⁵ log⁶ C))`, o sea `F(n) ≥ c·log n·(log₆ n)^{1/5}/(log₇ n)^{6/5}`. Hereda las salvedades de `GATE_L.md` y toma de `L_contraste.md` las alturas `exp₄` de `δ`, `g` y `m`.
+- **Segundo cuello en `exp₆`:** `prior_density` (Part013:235) pide `(log L)^4 ≥ 8·g·a/δ` y no pasa por `choose_width`. L lo lista pero no lo cuenta como obstáculo.
+- **Combinado con el encargo 01:** `tilt_window` quedaría en `exp₅`, pero `prior_density` sigue en `exp₆`; hay que atacar los dos juntos. Por lo mismo, el «piso `exp₃`» de L sería `exp₄` mientras `prior_density` no se toque.
+
+Es trabajo de un solo agente, sin gate.
+
+ESTADO: PROBADO — `e^T` se vuelve polinomial cambiando sólo el testigo de `choose_sparse`; el umbral `exp₆` resultante es lectura candidata.

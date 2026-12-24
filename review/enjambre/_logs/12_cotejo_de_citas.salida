@@ -1,0 +1,25 @@
+El informe quedó entregado en `review/enjambre/12_cotejo_de_citas.md`, con **ESTADO: PARCIAL**: las citas que sostienen pasos coinciden con sus fuentes, pero McKay–Wormald 1990 no se pudo leer.
+
+| Cita | Dónde se usa | Veredicto |
+|---|---|---|
+| Barvinok–Hartigan, Teor. 1.4 | H l. 19–23; v3 l. 383 | Coincide |
+| Isaev–McKay, Teor. 4.4 | K §1.4; I l. 23; v3 l. 536–561 | Coincide |
+| Isaev–McKay, Obs. 4.5 | K l. 118; v3 l. 539 | Coincide |
+| Isaev–McKay, Lema 4.9(b),(d) | K §1.1; I l. 26–27; v3 l. 449 | Coincide |
+| McKay–Wormald 1990 | sólo v3 l. 157, en una observación | Sin cotejar |
+| Liebenau–Wormald | no se cita en H, I, K, N ni en la v3 | Nada que cotejar |
+
+- **Qué se leyó:** Barvinok–Hartigan e Isaev–McKay, enteros, en los PDF de arXiv versionados en el repo. No cotejé que la numeración de las versiones de revista que cita la v3 sea la misma.
+- **McKay–Wormald 1990:** no está en el repo y no lo abrí en la web, porque el único lector de páginas era un subagente y las reglas lo excluyen. Ningún paso de prueba depende de su enunciado: el paso se hace con Barvinok–Hartigan.
+- **Hoeffding y Chernoff:** se usan sin referencia y no abrí ninguna fuente; sólo rehíce la aritmética de I l. 77, que da lo que dice la nota.
+- **Números de línea de K:** remiten a un `.txt` que no está en la copia del repo, así que no se pueden verificar; cotejé los enunciados contra el PDF.
+
+Ninguna cita falla. Encontré cuatro imprecisiones de redacción, sin efecto sobre el contenido:
+1. H l. 21 llama «forma cuadrática de BH» a lo que es la matriz `Q` del Teorema 1.4.
+2. H y la v3 atribuyen la cota `γ₁(δ)` al Teorema 1.4; está en el párrafo que lo sigue y en el Teorema 7.1(2).
+3. I l. 23 dice «Teorema 4.4, con dos picos»; el teorema es de un pico y el factor 2 es argumento propio de K.
+4. K usa en la hipótesis (b) la cota `ρ₁ ≤ C log y` sin escribirla; sale de `ρ₁ ≤ ρ₂`.
+
+Siguiente paso: abrir McKay–Wormald 1990 y cotejarlo, o quitar `MW90` de la v3 l. 157 y dejar sólo `BH13`, que es lo que la prueba usa.
+
+ESTADO: PARCIAL — Barvinok–Hartigan 1.4 e Isaev–McKay 4.4, 4.5 y 4.9 coinciden con el uso, leídos en la fuente; McKay–Wormald 1990 y las referencias de Hoeffding y Chernoff no se leyeron.

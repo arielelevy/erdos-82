@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Enjambre de diez Claude Code en erdos4 · Erdős #82 · objetivo 2f665948 · 23/12/2026
+# Enjambre de trece Claude Code en erdos4 · Erdős #82 · objetivo 2f665948 · 23/12/2026
 #
 # Corre DENTRO de la VM, como azureuser. No copia, no lee y no escribe credenciales:
 # el login de Claude lo hace Ariel a mano, y no hay credencial de GitHub en la VM.
 # El repo llega como bundle de git (sólo archivos versionados) y los resultados vuelven por ssh.
 #
 #   bash enjambre.sh instalar                    tmux y Claude Code, sin login
-#   bash enjambre.sh arrancar <bundle> [plazo]   diez sesiones en tmux; plazo en segundos (por defecto 10800)
+#   bash enjambre.sh arrancar <bundle> [plazo]   trece sesiones en tmux; plazo en segundos (por defecto 10800)
 #   bash enjambre.sh estado                      una línea por frente
 #   bash enjambre.sh juntar                      arma ~/enjambre82/resultados.tgz con lo que haya; sirve también
 #                                                a mitad de la corrida, para ir trayendo los informes
@@ -37,6 +37,9 @@ FRENTES=(
   "08_gate_ciego_H_K_43:claude-fable-5-2"
   "09_gate_ciego_N_v3:claude-fable-5-2"
   "10_antecedentes:claude-opus-5-6"
+  "11_gate_ciego_enunciados_lean:claude-opus-5-6"
+  "12_cotejo_de_citas:claude-fable-5-2"
+  "13_techo_bajo_raiz_de_n:claude-opus-5-6"
 )
 
 instalar() {
@@ -87,9 +90,9 @@ arrancar() {
 
 _frente() {
   local id="$1" modelo="$2" plazo="$3" rc=0 herramientas="Read,Glob,Grep,Write,Edit,Bash"
-  # El frente 10 lee páginas de terceros: va con web y sin consola, para que un texto ajeno no pueda
-  # hacerle ejecutar comandos en una máquina donde está el login de Claude.
-  [[ "$id" == 10_* ]] && herramientas="Read,Glob,Grep,Write,Edit,WebSearch,WebFetch"
+  # Los frentes 10 y 12 leen páginas de terceros: van con web y sin consola, para que un texto ajeno no pueda
+  # hacerles ejecutar comandos en una máquina donde está el login de Claude.
+  [[ "$id" == 10_* || "$id" == 12_* ]] && herramientas="Read,Glob,Grep,Write,Edit,WebSearch,WebFetch"
   cd "$BASE/frentes/$id"
   timeout --signal=TERM --kill-after=60 "$plazo" \
     claude -p --model "$modelo" --permission-mode acceptEdits --allowedTools "$herramientas" \

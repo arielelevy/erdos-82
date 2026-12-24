@@ -1,0 +1,27 @@
+El informe del encargo 04 está entregado con `ESTADO: PARCIAL`. **Con los tres recortes de L el umbral no baja a `exp₃`: queda en `exp₄`.** Las cuentas de tamaño están rehechas línea por línea. No tiene gate ni nada formalizado en Lean.
+
+1. **Tamaño del divisor y umbral.**
+   - `divisor = exp₂(Θ(C³ log⁴ C))`.
+   - La condición más cara de las `Tiny` es `control_sizes` (Part029:607), que pide `L ≥ H^2048`. Eso da `n ≥ exp₃(Θ(C³ log⁴ C))`.
+
+2. **Factorial: no es necesario, probado en papel.**
+   - Cambiarlo sólo por un mínimo común múltiplo no ahorra ningún nivel.
+   - Si la selección de paquetes borra siempre exactamente `p` coordenadas, alcanza un divisor `exp(O(C⁸ log⁸ C))`.
+   - Sacarlo solo no mejora la tasa, porque el cuello es otro.
+
+3. **Tasas: lectura condicional, no teorema.** La forma es `F(n) ≥ c·log n·g(n)`:
+
+| Escenario | `g(n)` |
+|---|---|
+| Sólo el factorial, como si fuera el único umbral | `(log₃ n)^{1/3}/(log₄ n)^{4/3}` |
+| Los tres recortes hechos | `(log₄ n)^{1/5}/(log₅ n)^{6/5}` |
+
+4. **Part028–030.** Ninguna aparición de `∀ᶠ` pasa de `exp₃`. De los tramos sin `∀ᶠ` leí sólo los enunciados.
+
+**Dónde falla L:** `prior_density` (Part013:235) pierde en potencias de `log L`, y ninguno de los tres recortes la toca. L la había leído, pero no la contó al sumarlos. Haría falta un cuarto recorte ahí para llegar a `exp₃`, y aun entonces el cuello sería `1/ξ`, no el factorial.
+
+**Sigue abierto:** si alguno de los cuatro recortes se puede hacer. El umbral total de cada escenario también depende de los `∀ᶠ` que nadie leyó.
+
+**Siguiente paso:** corregir esa frase en `L_tasa_umbrales.md` (no la toqué, por las reglas del encargo). Después, ver si el banco admite `K ≤ exp(L^{1−c})`.
+
+El informe, con el script de los controles, está en `review/enjambre/04_tasa_piso_del_metodo.md`.

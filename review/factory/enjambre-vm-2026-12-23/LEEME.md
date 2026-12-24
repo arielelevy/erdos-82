@@ -17,6 +17,14 @@ correrlo dentro de la VM `erdos4` (decisión `783974cde1b62a1d8eabc811`). **Nada
 | 08 | Gate a ciegas de 4.1, K1 y 4.3 | `claude-fable-5-2` | `08_gate_ciego_H_K_43.md` |
 | 09 | Gate a ciegas de N y del borrador v3 | `claude-fable-5-2` | `09_gate_ciego_N_v3.md` |
 | 10 | Antecedentes publicados (único con web, y sin consola) | `claude-opus-5-6` | `10_antecedentes.md` |
+| 11 | Gate a ciegas de los enunciados formales (P82 y Q₀) | `claude-opus-5-6` | `11_gate_ciego_enunciados_lean.md` |
+| 12 | Cotejo de citas externas contra las fuentes (con web, sin consola) | `claude-fable-5-2` | `12_cotejo_de_citas.md` |
+| 13 | El techo: qué impide bajar de `√n` | `claude-opus-5-6` | `13_techo_bajo_raiz_de_n.md` |
+
+Los frentes 11 a 13 se sumaron el 24/12 a pedido de la supervisora, tras la orden de Ariel de lanzar ya: son trece.
+La VM (80 núcleos) aguanta muchos más; el límite real es la cuota de la cuenta de Claude y que no hay más encargos
+distintos que valgan la pena. Los encargos 11 a 13 y este cambio **no están commiteados en `main`**: mientras el otro
+objetivo tenga push automático, el bundle se arma desde un clon temporal que sí los lleva.
 
 Cada frente trabaja en su propio clon, escribe un solo archivo y no usa git. Las reglas comunes están en `comun.md` y
 cada encargo en `encargos/`. Los encargos 01 a 04 no completan la tabla de umbrales: esa quedó parcial por decisión
@@ -38,6 +46,9 @@ del 23/12. Los gates van en Fable porque las notas las escribió Opus.
   19:24 a 19:49 y de 19:53 a 20:11 UTC, unos 44 min y 3,6 USD. Dos consultas al registro no devolvieron lo mismo
   (la primera omitió el encendido de las 19:24), así que se vuelve a medir justo antes de arrancar.
 - Las diez sesiones consumen la cuota de Claude de la cuenta que haga el login; ese consumo no tiene tope acá.
+- **Antes de arrancar, medir el cupo de 5 horas de esa cuenta** (pedido de la supervisora, 24/12). El enjambre del
+  24/12 salió con el cupo al 97 %: trabajó unos 20 minutos, siete de trece frentes se cortaron por el límite y se
+  pagaron 3 h 44 min de VM. Si el cupo no alcanza, no se arranca: se espera a que renueve con la VM apagada.
 - **Desvío de la autorización del objetivo:** pide frentes visibles en Lienzo y estas sesiones no se ven ahí.
   Lo cubre la decisión de Ariel de correrlo en la VM (`783974cde1b62a1d8eabc811`).
 
@@ -68,3 +79,12 @@ del 23/12. Los gates van en Fable porque las notas las escribió Opus.
   de Claude. Las reglas se lo prohíben, pero no hay una barrera técnica. La VM no tiene otras claves. El frente 10,
   que lee páginas de terceros, va sin consola. Revisión del script: `review/2026-12-23/code-review-enjambre-vm.md`.
 - Las sesiones no se ven en Lienzo.
+
+## Pasada de cierre (24/12)
+
+`cierre_vm.sh` se corre desde la PC con la VM ya prendida y sin modelo: compila en la VM el Lean de los frentes 02 y
+03 (`review/enjambre/_gate_lean/`), trae los registros, la carpeta `_lean` del frente 03 y los informes de MAPO, y
+desasigna la VM también si algo falla. No toca la sesión de Claude guardada en la VM.
+`prueba_cierre_vm.sh` lo corre con `az`, `ssh` y `scp` simulados y pasa: desasigna en los cuatro casos, sale con 3
+si la VM está apagada y con 9 si no logra desasignarla. **Sin verificar contra la VM real:** la ruta de los `.olean`
+de `~/howe82` y sus paquetes, y cuánto tarda la compilación (tope de 15 minutos por archivo).

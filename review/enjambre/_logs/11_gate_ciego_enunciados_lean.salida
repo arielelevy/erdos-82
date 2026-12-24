@@ -1,0 +1,17 @@
+Los dos enunciados en Lean son fieles: el teorema final dice lo que pide el problema 82 y `Q0.lean` implica el Q₀ de OBJETIVO §3.2. Revisé los enunciados, no las pruebas.
+
+| Punto | Veredicto | Por qué |
+|---|---|---|
+| 1. Enunciado final | Pasa | Dice `F(n)/log n → ∞`, con subgrafo inducido, logaritmo natural y todos los grafos simples de `n` vértices. |
+| 2. ¿Más débil que el problema? | Pasa | Probé en Lean que su `F n` es el mínimo, sobre todos los grafos, del mayor inducido regular. El grado 0 está admitido, como en el problema, y no lo trivializa. |
+| 3. Construcciones prohibidas | Pasa | No hay `axiom`, `sorry`, `native_decide`, `unsafe`, `opaque` ni `implemented_by` en los 38 archivos. |
+| 4. Q₀ | Pasa | No exige que `R` sea regular, así que es más fuerte, y usa `log(m−1)` en vez de `log m`, que es equivalente. La versión literal también sale del teorema final, probada en Lean. |
+
+**Límites del gate:**
+- **No fue del todo ciego.** La cabecera de `AGENTS.md` ya venía cargada en mi contexto y leí `job.log`, que trae la salida del gate anterior. Las conclusiones se apoyan en las definiciones que leí y en controles propios.
+- **Falta una verificación independiente.** Según los registros, `leanchecker` se cayó (código 139) en `Conjectures.Erdos.P82`, el módulo de la forma explícita. En `Part036`, donde está el teorema del límite, pasó. No investigué la causa; el siguiente paso es repetirlo con más pila.
+- **No recompilé.** Mis controles confían en los módulos ya compilados de `~/howe82`.
+
+El informe, con el script que corrí, está en `review/enjambre/11_gate_ciego_enunciados_lean.md`.
+
+ESTADO: PROBADO, los dos enunciados formales son fieles.

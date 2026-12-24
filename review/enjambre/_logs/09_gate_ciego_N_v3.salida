@@ -1,0 +1,25 @@
+El gate quedó entregado en `review/enjambre/09_gate_ciego_N_v3.md`: la matemática de N1 y N2 pasa en los seis puntos, y falla una frase del resumen de la v3.
+
+**No llegué ciego.** La cabecera del 23/12 de `AGENTS.md` vino cargada en el contexto de la sesión, con los «pasa» de los gates anteriores y con el mismo pendiente del resumen que encontré. Las cabeceras de N, H, I y K también dicen «pasa». No abrí `review/nube/`, ningún `GATE*.md`, ningún `gate_*.py` ni las secciones de gate de los informes. Además escribí un temporal en `/tmp` y otro en la raíz de la copia para correr el control; los borré.
+
+**Lo que pasa** (dadas 4.1 a escala v2, K1 y las citas de Barvinok–Hartigan e Isaev–McKay, que no cotejé):
+
+1. H, K2, K3 y la suma sobre grados sobreviven con `κ = Θ(y)` y `yw² = ω²`. El costo de H queda en `y/2 + 8/v₀`, bajo el `y ln 2` disponible.
+2. `c₀`, `C₀` y `K₀` dependen sólo de `p₀`, y el orden `c₀ → C₂ → c` no es circular. De mi cuenta sale `K₀ = 17`.
+3. Los `ln y` se cancelan exactamente en `c₀y < κ ≤ y`. El `½ ln y` sobrante y el factor `y` del Lema 4.8 entran en el `0,1·y` de `C₂`; no se pierde ningún factor.
+4. Los rangos medios del segundo momento dan `K' = K₀e^{C₀A²} + K₀ + 2`.
+5. Las ventanas son independientes dado `x`, y `m = Θ(n^{1/4})` da la probabilidad enunciada.
+6. La v3 enuncia y prueba lo mismo que N, sin escalas ni constantes cambiadas.
+
+**Lo que falla.** El resumen de la v3 (l. 69–71) dice que las dos hipótesis de la v2 «are proved here». La 4.3 de la v2 pide `1+o(1)` y la v3 prueba `K₀`, en un rango mayor. La Obs. 4.4 y la introducción lo dicen bien; el resumen no. Es redacción, no prueba, y se arregla en una línea.
+
+**Novedad sobre `√n`.** Ninguna frase la reclama: el resumen, «Priority» y los agradecimientos atribuyen el orden al borrador ajeno. Dejé cuatro objeciones menores de redacción, entre ellas «right order» (l. 78), que la v2 no sostiene para todo `W`, y «does not rely on the draft» (l. 221) junto a «We read that draft before» (l. 98).
+
+**No se pudo decidir:**
+- La descripción del borrador ajeno: no está en el repo, sólo coincide con un informe interno.
+- Los textos de integración de los comentarios 3, 4, 11 y 13 del final de la v3, que todavía no existen y son donde puede colarse la novedad.
+- La compilación: no hay `pdflatex`.
+
+El control propio (identidad por aristas comunes en racionales exactos y la suma con constantes inventadas) dio 18 casos, 0 fallas; no prueba órdenes. El gate multiagente sigue pendiente.
+
+ESTADO: PARCIAL — N1 y N2 pasan en los seis puntos y la v3 prueba lo mismo que N, dadas 4.1 y K1; falla una frase del resumen de la v3 (l. 69–71: la 4.3 se prueba con `K₀`, no con `1+o(1)`) y no se pudo decidir la descripción del borrador ajeno, los textos de integración sin escribir ni la compilación.

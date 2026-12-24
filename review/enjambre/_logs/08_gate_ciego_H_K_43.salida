@@ -1,0 +1,31 @@
+El gate está entregado en `review/enjambre/08_gate_ciego_H_K_43.md`: los once puntos de las dos listas «Decidir» pasan y no encontré ningún paso que falle.
+
+**Declaración de lectura ciega.** La cabecera del 23/12 de `AGENTS.md` me llegó cargada en el contexto de la sesión, y vi las líneas de estado de H, I y K («pasa»). No abrí `review/nube/`, ningún `GATE*.md`, ningún `gate_*.py` ni las secciones de gate de los informes.
+
+**Encargo 1 (4.1 y K1)**
+- **H:** prueba `P(A_{S,t} | x) ≥ (2πy)^{−(y−1)/2}` para toda `x`, a las escalas de la v2. También vale con `w = ωy^{−1/2}` y `ω² ≤ v₀/(8L²)`, con umbral que depende sólo de `p₀`.
+- **Isaev–McKay para `K_y − E_I`, `κ ≤ y/32`:** se cumplen las hipótesis del Lema 4.9 y del Teorema 4.4, con constantes que dependen sólo de `p₀`, uniformes en `I`, `p` y `d`.
+- **Cola fuera de la caja:** está completa. La separación `ρ_s = ρ√c₁` hace falta de verdad; con un solo umbral la cuenta no cerraría.
+- **Dos picos y factor 2:** bien. Un control propio contra conteos conocidos de grafos cúbicos y 4-regulares da un cociente exacta/fórmula de 0,93 a 0,976 con `y` de 6 a 12; sin el factor 2 daría cerca de 1,9. Los conteos los cité de memoria; el control no prueba órdenes.
+- **Error `C log⁹y/√y`:** sale con `C = C(p₀)`.
+
+**Encargo 2 (4.3, dando por supuestas H y K1)**
+- **Identidad por aristas comunes:** es exacta y vale para cualquier inclinación.
+- **`|Ξ − Ξ'| ≤ Cκ/y`:** las cinco filas de la tabla de K2 cierran.
+- **Rango tras cada inclinación:** `[p₀,1−p₀]`, luego `[p₀/2,1−p₀/2]`, luego `[p₀/4,1−p₀/4]`, que es justo el rango de K1. Las dos inclinaciones son uniformes en `H` y en los grados.
+- **Concavidad:** está en el sentido correcto; se necesita cota superior de `det Q_j/det Q_O^δ` y eso es lo que da.
+- **Suma sobre grados:** cierra en los tres tramos, incluido `|Σ_u η⁰_u| ≤ C`.
+- **Enunciado final:** cubre lo que pide la v2 y algo más. Vale para toda `x` en vez de a.a.s., con `C = C(p₀)`, y el prefactor es `1+o(1)` uniforme en `κ`, como necesita el tramo `κ ≤ κ₃`.
+
+**Límites**
+- Las pruebas de Barvinok–Hartigan 1.4 e Isaev–McKay 4.4 y 4.9 no las reproduje; sólo leí los enunciados.
+- En la máquina no hay `pdftotext` ni `pypdf`, así que leí los PDF con un extractor casero. Las fórmulas salieron linealizadas y las recompuse a mano; conviene que otro revisor las coteje con una herramienta fiable.
+- Es un gate de un agente que además había visto los «pasa». No cuenta como multiagente.
+
+Hay siete observaciones menores en el informe, todas de redacción. Las que conviene corregir antes de la v3:
+- **M1:** el umbral `y ≥ 1+4/p₀` de H no alcanza solo; lo absorbe `n₀`.
+- **M2:** la cota `γ₁(δ)` de BH está en el texto que sigue al Teorema 1.4, no en su enunciado.
+- **M3:** I enuncia el insumo con el rango `[p₀/2,1−p₀/2]`, pero la segunda inclinación deja `[p₀/4,1−p₀/4]`.
+- **M5:** la `C` de `|Ση⁰|` depende de una cota de `L²yw²`; importa si se reutiliza con `yw²` que no tiende a 0.
+
+ESTADO: PROBADO — 4.1 (y su variante con `ω`), K1 y 4.3 quedan probadas a las escalas de la v2, para toda `x`, módulo los enunciados citados de Barvinok–Hartigan e Isaev–McKay, leídos y no reproducidos.

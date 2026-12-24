@@ -1,0 +1,17 @@
+{
+  "carpetas": {
+    "documentos": "curado",
+    "docs": "curado",
+    "historia": "historico",
+    "paper": "curado",
+    "memoria": "memoria"
+  },
+  "repo_documentos": "D:/Apps/Teorema",
+  "repo_codigo": "D:/Apps/Teorema/codigo",
+  "idioma": "es",
+  "sinonimos": [
+    ["Hipótesis 4.1", "LLT(w,y)", "cota inferior de límite local"],
+    ["Hipótesis 4.3", "COR(w,y)", "correlación a solapamiento sublineal"]
+  ],
+  "proveedor": "apagado"
+}

@@ -3,6 +3,9 @@
 23/12/2026. Autor: teorema-A (`claude-opus-5-6`). **Estado: PARCIAL.** `MAPA.md` y `AGENTS.md` quedan al día; los
 cambios al paper son una propuesta, no se tocó el manuscrito ni arXiv.
 
+> **Después de este informe (23/12):** 4.1 y 4.3 pasaron el gate de un agente (falta el multiagente), la propuesta está
+> escrita en `v3_propuesta.tex` y las ramas R y V se retomaron y cerraron (`ramas_RV/GATE_RV.md`).
+
 ## Paper arXiv:2608.08169 (v2)
 | Lugar | Hoy | Propuesta |
 |---|---|---|

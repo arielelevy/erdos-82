@@ -1,7 +1,7 @@
 # I · Hipótesis 4.3 de la v2, con la parte de dos copias reducida a una
 
-23/12/2026. Autor: teorema-A (`claude-opus-5-6`). **Estado: PROBADO en órdenes por el autor, gate de otro agente
-pendiente.** **Gate (23/12, coordinadora, Fable 5.2): no sube a PROBADO; queda prueba candidata, condicionada a la LLT
+23/12/2026. Autor: teorema-A (`claude-opus-5-6`). **Estado: PROBADO junto con K, con gate de un
+agente.** **Primera pasada del gate (23/12, coordinadora, Fable 5.2), sin K: no subía a PROBADO; quedaba prueba candidata, condicionada a la LLT
 de una copia para `K_y − E_I`. Ver `GATE_coordinadora.md`.** **Segunda pasada: ese insumo está en
 `K_llt_una_copia.md` y pasó el gate; con él, 4.3 queda probada con gate de un agente.** Reemplaza la vía de `PRUEBA_4.3_escala_v2.md`: **ya no hace falta la LLT de dos copias**, que era su brecha
 principal.

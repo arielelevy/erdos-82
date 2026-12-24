@@ -1,7 +1,6 @@
 # K · LLT de una copia para `K_y − E_I` y cierre de la hipótesis 4.3
 
-23/12/2026. Autor: teorema-A (`claude-opus-5-6`). **Estado: PROBADO por el autor, todo escrito; gate de otro agente
-pendiente.** **Gate (23/12, coordinadora, Fable 5.2): pasa, por lectura y de un agente. Ver `GATE_coordinadora.md`.**
+23/12/2026. Autor: teorema-A (`claude-opus-5-6`). **Estado: PROBADO, con gate de un agente.** **Gate (23/12, coordinadora, Fable 5.2): pasa, por lectura y de un agente. Ver `GATE_coordinadora.md`.**
 Cubre los puntos 1 a 4 de `GATE_coordinadora.md`, sección I. Con esto y el informe I (pasos 2 y 3, ya
 verificados), la hipótesis 4.3 queda probada a las escalas de la v2.
 

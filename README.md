@@ -30,6 +30,9 @@ Lectura de entrada: [`AGENTS.md`](AGENTS.md) → [`MAPA.md`](MAPA.md).
 | **#82** | Un port público de la prueba de Howe, Huffman, Kohlmeyer y Kruer compila en Lean 4.36.0 (`propext`, `Classical.choice`, `Quot.sound`). Es cualitativa. No es el original; sin artículo ni revisión por pares; gate de un agente | [Recompilación](review/2026-12-23/B_recompilacion.md), [gate](review/2026-12-23/GATE_coordinadora.md) |
 | Hipótesis 4.1 y 4.3 de arXiv:2608.08169 v2 | probadas a sus escalas, con gate de un agente. **No salen del repo sin gate multiagente** | [4.1](review/2026-12-23/H_hipotesis_4_1.md), [4.3](review/2026-12-23/I_hipotesis_4_3.md), [LLT](review/2026-12-23/K_llt_una_copia.md) |
 | `F(G) ≥ c√n` en el modelo aleatorio | `c` sin calcular, gate de un agente. No dice nada de `f(n)` | [Nota N](review/2026-12-23/N_solapamiento_lineal.md) |
+| Tasa de la prueba de Howe | **PARCIAL.** Hay una tasa candidata, no un teorema; falta la tabla de umbrales y no se completa por decisión del 23/12 | [Lectura](review/2026-12-23/L_tasa_umbrales.md), [gate](review/2026-12-23/GATE_L.md), [ola 2](review/factory/2f665948b081-ola-2-a.md) |
+| Ramas R y V | los dos primeros lemas probados, con gate de un agente. No acercan una tasa para `F(n)` | [Gate](review/2026-12-23/ramas_RV/GATE_RV.md) |
+| Borrador v3 del paper | propuesta interna, sin compilar y sin gate multiagente. Su material nuevo no tiene revisión a mano. Nada enviado a arXiv | [Texto](review/2026-12-23/v3_propuesta.tex), [gate](review/2026-12-23/GATE_v3.md) |
 | Borrador de François Charroin | revisado en `db5beb6`; sin validar como conjunto | [Revisión del 23/12](review/factory/53b93a1e3d57-ola-1-a.md), [detalle del 14/12, sobre `7849104`](review/2026-12-14/charroin/INFORME.md) |
 
 Los enlaces de estos documentos y las cuentas chicas de 4.1, 4.3 y las correcciones de Charroin se controlan con el
@@ -52,7 +55,7 @@ y [`documentos/factory_2026-11-11/CIERRE.md`](documentos/factory_2026-11-11/CIER
 | Cografos | retención mínima = juego finito; constante óptima `8951/15881` hasta grado 9 (autor + gate) | `factory_2026-11-11/` (E2, G2) |
 | **Núcleo abierto** | endgame Q; caso mínimo nombrado **Q₀**, un regular menos un vértice. #82 implica Q₀; la transferencia inversa sigue abierta. B1–B7 y FILTRO_2 pasaron el gate G de un agente; el censo sigue sin gate (PENDIENTE-VM) | [Objetivo del 13/11](documentos/objetivo_2026-11-13/OBJETIVO.md), [Camino B](documentos/objetivo_2026-11-13/B/INFORME.md) |
 | **Bloques y suma cero (ola 3)** | la dicotomía exacta «solución o paridad obstructiva» tiene contraejemplos; los lifts con cruce c=1 tienen número Ramsey infinito para t≥2. El gate G de un agente confirma el entierro sólo en `s = 2`; con `s` creciente no hay testigo | [Camino C](documentos/objetivo_2026-11-13/C/INFORME.md), [QA de ola 3](review/factory/0708e800e074-ola-3-qa.md) |
-| **Techo de Q y gate (olas 1 y 4)** | uniforme con spread ≤ 2, no constante y densidad constante: `F < m^{2/3+δ}` w.h.p. (Camino A, probado módulo gate de un agente; el grave G-A1 ya está arreglado). Es techo de Q: no acerca la cota inferior de #82. El instrumento del gate (`gate_g.py`) sigue sin correr en erdos3 (PENDIENTE-VM) | [Camino A](documentos/objetivo_2026-11-13/A/INFORME.md), [Gate G](documentos/objetivo_2026-11-13/G/INFORME.md), [QA de ola 4](review/factory/0708e800e074-ola-4-qa-3.md) |
+| **Techo de Q y gate (olas 1 y 4)** | uniforme con spread ≤ 2, no constante y densidad constante: `F < m^{2/3+δ}` w.h.p. (Camino A, probado módulo gate de un agente; el grave G-A1 ya está arreglado). Es techo de Q: no acerca la cota inferior de #82. El instrumento del gate (`gate_g.py`) corrió en erdos4 el 14/12, con 0 fallas ([registro](codigo/objetivo_2026-11-13/G/qa/erdos4-2026-12-14/LEEME.md)) | [Camino A](documentos/objetivo_2026-11-13/A/INFORME.md), [Gate G](documentos/objetivo_2026-11-13/G/INFORME.md), [QA de ola 4](review/factory/0708e800e074-ola-4-qa-3.md) |
 
 Enterrado con testigo en noviembre: la conjetura EST sin control de spread, «toda obstrucción al
 halving es una sustitución», COLAPSO (A1) y la cota 3/5 en cografos. El 13/11 cayó P9 tal como estaba
@@ -144,11 +147,11 @@ Detalle: [`documentos/L22ventana_paso1_2026-08-21.md`](documentos/L22ventana_pas
 - **Gates adversariales multi-agente** antes de cualquier salida: los tres de agosto
   encontraron 13, 16 y 17 hallazgos bloqueantes que las revisiones a mano no vieron.
 
-## Estructura
+## Estructura en agosto (la actual está en «Estructura del repositorio», más abajo)
 
 ```
-CLAUDE.md · MAPA.md · README.md      entrada, mapa de decisión, estado
-paper/PLAN_unificado_2026-08-22.md   el plan vigente
+AGENTS.md · MAPA.md · README.md      entrada, mapa de decisión, estado
+paper/PLAN_unificado_2026-08-22.md   el plan de esa etapa
 paper/retencion/                     paper A (tex, pdf, figuras, resumen de envío)
 paper/publicados/ · paper/ram/ · paper/r1b/
 documentos/                          notas técnicas (las del 19-21/08 son las vivas)
@@ -248,14 +251,14 @@ Buena parte de lo producido **no depende de que la conjetura caiga**: identidade
 lemas sobre grafos `C`-Ramsey, negativos con certificado, instrumentos y datasets.
 Está curado en **§9**, y es lo que sobrevive a cualquier decisión sobre las ramas.
 
-### Cómo entrar, según para qué
+### Cómo entrar, según para qué (agosto; hoy se entra por `AGENTS.md`)
 
 ```
-retomar #82 por otro camino   → PARA_EL_QUE_SIGA.md   (los ENTIERROS primero: ahorran meses)
-entender la técnica en prosa  → LA_LOGICA_DE_RAM.md
+los entierros, por tema       → historia/PARA_EL_QUE_SIGA_archivo_2026-10-08.md
+entender la técnica en prosa  → divulgacion/LA_LOGICA_DE_RAM.md
 trabajar en R1 hoy            → documentos/R1_INDICE_2026-08-17.md   (índice único)
-el estado que MANDA           → documentos/estado_2026-08-09.md
-qué decidir ahora             → MAPA.md   (sólo vigente; se reescribe, no se apila)
+el estado de (RAM) al 09/08   → documentos/estado_2026-08-09.md
+qué decidir                   → MAPA.md   (sólo vigente; se reescribe, no se apila)
 estatus de los dos teoremas   → documentos/ESTATUS_teoremas_2026-08-16.md   (tabla canónica)
 lo reutilizable fuera de #82  → §9 de este README
 por qué la constante no abre  → documentos/SUBIR_la_cota_2026-08-16.md

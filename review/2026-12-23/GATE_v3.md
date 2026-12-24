@@ -2,6 +2,8 @@
 
 > 23/12/2026. Autor del gate: teorema-A-2 (Claude Sonnet 5.6). Autor del texto: teorema-A.
 > **Gate de un agente. No habilita a sacar nada del repo.** Cuentas rehechas a mano; sin compilar.
+> «A mano» es del agente del gate: **no es la revisión a mano de Ariel**. Por decisión de Ariel (23/12), el texto dice
+> ahora que el material nuevo, apéndice incluido, todavía no la tiene. La fila «checked by hand» es de la versión anterior.
 
 ## Resultado
 

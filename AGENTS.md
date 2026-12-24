@@ -2,13 +2,15 @@
 
 > **#82, 23/12 (objetivo `2f665948`): HAY PRUEBA FORMAL AJENA Y COMPILA. Manda sobre todo «#82 abierto» de más abajo.**
 > `F(n)/log n → ∞`, de Howe, Huffman, Kohlmeyer y Kruer. Recompilada en erdos4 (Lean 4.36.0): sólo `propext`,
-> `Classical.choice` y `Quot.sound`; enunciado cotejado con `formal-conjectures`. Informes: `review/2026-12-23/` (A–J).
+> `Classical.choice` y `Quot.sound`; enunciado cotejado con `formal-conjectures`. Informes: `review/2026-12-23/` (A–L y N).
 > - **Límites:** es un port público, no el original. Sin artículo ni revisión por pares. Gate de un agente (Fable 5.2,
 >   recompilación propia desde un clon fresco): pasa. Ver `review/2026-12-23/GATE_coordinadora.md`.
 > - **Es cualitativa:** no da tasa. Siguen abiertos una tasa explícita y `F(n) ≥ n^c`. El techo `O(√n)` no cambia.
 >   Lectura candidata, no teorema (L, contrastada con el código): daría `F(n) ≥ c·log n·(log₇ n)^{1/5}/(log₈ n)^{6/5}`,
 >   con `log_k` el logaritmo iterado `k` veces y `c` sin calcular; cuello en `CBS.tilt_window`. Gate de un agente
 >   (`GATE_L.md`): pasan los exponentes; **no se decidió** que ningún umbral sin leer supere `exp₇`.
+>   La ola 2, que iba a decidirlo, quedó **PARCIAL** (`review/factory/2f665948b081-ola-2-a.md`): hay listado de
+>   apariciones y falta la tabla `M_umbrales.md`. Decisión del 23/12: no completarla ni pasarla a otro modelo.
 > - **Q₀ probada** como corolario (`Q0.lean`). El filtro Q₀ ⇒ #82 queda sin objeto; TR no se probó.
 > - Los corolarios «si `F ≤ K log n`…» con `K` fijo son vacuos para `n` grande. E₁, (P) y B₂ valen en forma cuantitativa.
 > - **Hipótesis 4.1 de la v2:** probada (H), con gate de un agente; usa Barvinok–Hartigan, Teor. 1.4, cotejado con
@@ -18,6 +20,7 @@
 >   `c` sin calcular. Gate de un agente (`GATE_N.md`): pasa. Charroin ya reclama ese orden en su borrador: no
 >   presentarlo como novedad. No dice nada de `f(n)`. **No sale del repo sin gate multiagente.**
 >   Las ventanas disjuntas también son suyas. N ya está en `v3_propuesta.tex` (`GATE_v3.md`, un agente: pasa; sin compilar).
+>   Su material nuevo, apéndice incluido, **no tiene revisión a mano**, y el texto lo dice.
 > - Ramas R y V (`c540774b`, ola 2): los dos primeros lemas están **probados, con gate de un agente**
 >   (`review/2026-12-23/ramas_RV/GATE_RV.md`). R: diversidad + Fourier. V: reducción a E₁. Bajo `F ≤ K log n` las
 >   dos son vacuas para `n` grande, y ninguna acerca una tasa.
@@ -30,7 +33,9 @@
 > - **(P):** primo `n^{1−o(1)}` robusto a `o(n²)` ediciones.
 > - La parte cualitativa de E₁ y (P) sale de Bukh–Sudakov y NST, sin novedad atribuida.
 > - Parciales: A₁, F₀ y D₁. ⛔ Refutado: el lema CL.
-> - Lo que falta: F grande en grafos primos lejos de toda estructura modular.
+> - Lo que faltaba para #82 por esta vía: F grande en grafos primos lejos de toda estructura modular.
+> - Olas 3–4 (`review/2026-12-14/caminos/`): caminos T y P **CORTADOS**, con prueba de autor sin revisión
+>   independiente. Las ramas R y V están en la cabecera.
 >
 > **RONDA 13/11 (olas 4–5 en Factory) — CERRADA. #82 igual de abierto.** Leer primero
 > `documentos/objetivo_2026-11-13/OBJETIVO.md` (diagnóstico de la pared `k`-local y el
@@ -80,26 +85,29 @@
 > Gate de un agente (Sonnet, distinto de los autores): 0 bloqueantes, 2 graves con arreglo (G-A1, G-C1),
 > 8 menores. Objetivo de Lienzo `0708e800e074b94cda28487c`, retomado por Factory el 10/12 tras la pausa
 > del 13/11. Correcciones de INFORME A §5, `MAPA.md` y esta cabecera aplicadas el 10/12.
-> **PENDIENTE-VM** (suscripción de `erdos3` deshabilitada por crédito el 10/12; no arranca): correr
-> `codigo/objetivo_2026-11-13/G/gate_g.py` (instrumento propio, sólo compilado) y el `reverificar_qa` del QA
-> de la ola 2, que repite una prueba remota. Hasta entonces, el censo de B y los números de C quedan sin gate.
-> El QA de la ola 4 (`review/factory/0708e800e074-ola-4-qa-2.md`) corrió en la PC local la parte liviana de
+> **`gate_g.py` ya corrió en `erdos4` el 14/12:** 36 OK liviano y 38 OK con `--pesado`, 0 fallas; ahí se reprodujo
+> también el host de C, con el auditor del autor (no es gate de C). Detalle y alcance:
+> `codigo/objetivo_2026-11-13/G/qa/erdos4-2026-12-14/LEEME.md`. **Sigue PENDIENTE-VM** el `reverificar_qa` de la
+> ola 2: depende de trazas que están en `erdos3`, deshabilitada por crédito el 10/12. El censo de B sigue sin gate.
+> Antes, el QA de la ola 4 (`review/factory/0708e800e074-ola-4-qa-2.md`) corrió en la PC local la parte liviana de
 > `gate_g.py` (segundos, biblioteca estándar): 36 OK, 0 fallas (p = 19, testigo (14,6), `q(p)` con p ≤ 13,
-> W5, W6, host de 26 vértices). Es una excepción a la regla de cómputo, sin reverificar por la coordinadora:
-> no cambia etiquetas hasta repetirla en erdos3. El QA qa-3 (`review/factory/0708e800e074-ola-4-qa-3.md`)
+> W5, W6, host de 26 vértices). Fue una excepción a la regla de cómputo.
+> El QA qa-3 (`review/factory/0708e800e074-ola-4-qa-3.md`)
 > completó lo que no necesita VM: pruebas de unidad de las auxiliares (`G/test_gate_g.py`, runner verde, 3/3
-> mutantes), /simplify, fila del README y code review. El gate en sí sigue PENDIENTE-VM.
+> mutantes), /simplify, fila del README y code review.
 >
 > **FACTORY 11/11 — PAUSADA por Ariel el 12/11.** Leer después
 > `documentos/factory_2026-11-11/CIERRE.md` (qué queda en pie, retractaciones, próxima ronda).
 > `P_L` de pareja fija equivale a #82 en todas sus formas (autor + gate de un agente; sin gate
 > multiagente). Vivo: pareja variable/descenso con control de spread + Q; caso mínimo TC-2.
 > ⛔ Enterrados: EST sin spread, COLAPSO A1, cota 3/5 en cografos, «toda obstrucción es sustitución».
-> **Cómputo: PROHIBIDO en la PC local** (orden de Ariel); va a la VM `erdos3`
+> **Cómputo: PROHIBIDO en la PC local** (orden de Ariel); va a la VM. **Al 23/12 la que se usa es `erdos4`**
+> (F80als_v7, grupo `ERDOS_EUS2`, por `az vm run-command`). Es compartida: avisar a la supervisora antes de
+> prenderla y desasignarla al terminar. La de noviembre era `erdos3`, hoy sin arrancar
 > (F80als_v7, `ERDOS_WUS2`/westus2, IP <IP-RETIRADA>, `azureuser`, `secretos/erdos_key.pem`,
 > suscripción Visual Studio Enterprise del tenant innerBI; `az login --tenant e4644ccc-…` si no
 > se ve). `erdos`/`erdos2` ya no existen: la sección de infraestructura de abajo es histórica en
-> eso. Python local con ortools: `pythoncore-3.14-64\python.exe` (la ruta 3.13 ya no existe).
+> eso. Python local: `python` del PATH (3.15.2 el 23/12; tiene numpy y pypdf, **no** ortools ni matplotlib).
 > «Factory» = objetivos y olas de Lienzo (objetivo `ab6c5cbfba82a725448b33f3`).
 > Próxima ronda pedida por Ariel: todo el esfuerzo sobre #82, blanco TC-2/endgame.
 
@@ -143,19 +151,20 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
 ## Orden de lectura al empezar
 
 ```
-1. este archivo
-2. PLAN_2026-08-22.md                       ← ★ EL PLAN VIGENTE (objetivo: #82 o lo inédito;
-                                               el paper es el vehículo, no la meta)
-2b. paper/PLAN_unificado_2026-08-22.md      ← el CONTRATO del manuscrito (qué entra, etiqueta)
-3. MAPA.md                                  ← mapa de decisión, sólo vigente
-4. historia/PARA_EL_QUE_SIGA_archivo_2026-10-08.md ← consulta temática de entierros (lo que
+1. este archivo (la cabecera del 23/12 manda)
+2. MAPA.md                                  ← mapa de decisión; vale primero su cabecera
+3. review/2026-12-23/                       ← los informes y gates del estado actual
+--- registro de etapas anteriores, por tema ---
+   PLAN_2026-08-22.md                       ← plan anterior a la prueba de #82 (objetivo: #82 o lo inédito)
+   paper/PLAN_unificado_2026-08-22.md       ← contrato del manuscrito unificado (qué entra, etiqueta)
+   historia/PARA_EL_QUE_SIGA_archivo_2026-10-08.md ← consulta temática de entierros (lo que
                                                ahorra meses: 16 herramientas y 4
                                                obstrucciones descartadas con prueba)
-5. historia/claude_jornada_2026-08-20_21.md ← qué pasó en la última jornada
+   historia/claude_jornada_2026-08-20_21.md ← la jornada del 20–21/08
 (el estado histórico de (RAM) vive en documentos/estado_2026-08-09.md; reabierta el 02/09)
 ```
 
-## Estado en diez líneas (2026-08-21)
+## Estado del 21/08 al 07/10 (registro de esa etapa; «#82 abierto» ya no rige)
 
 - ★ **07/10: EQUIPO DE 5 CLIs coordinados por Lienzo** (C1–C3 Codex gpt-6.1-sol, O1–O2 Claude Opus;
   coordinadora: Claude Code). Síntesis: `documentos/equipo_2026-10-07/SINTESIS_2026-10-07.md`;
@@ -560,8 +569,8 @@ donde el teorema pedía el máximo sobre `J₀` condicionado).
 - **El cómputo va a la VM**; local para chequeos de segundos y para editar/commitear.
 - **No commitear en cada cambio**: al cerrar algo, y **después de cada commit, push**.
 - Si algo sale bajo mi nombre (mail, post, paper): **resumen antes**.
-- ⚠⚠ **`printf` de bash TRUNCA el mensaje de commit al primer `%`** ⟹ los mensajes de
-  commit van SIEMPRE por heredoc (`git commit -F - <<'EOF'`).
+- ⚠⚠ **`printf` de bash TRUNCA el mensaje de commit al primer `%`** ⟹ el mensaje se escribe con Write y se
+  usa `git commit -F <archivo>`. Nunca heredoc (regla de Ariel, 30/10).
 - ⚠ Bash se come los backticks en `python -c "..."`: para contenido con backticks, escribir
   un `.py` con Write y ejecutarlo por ruta. Barrido de slots vacíos antes de entregar.
 - ⚠⚠⚠ **NUNCA escribir LaTeX por bash**: los escapes se interpretan y **compila limpio con
@@ -573,7 +582,9 @@ donde el teorema pedía el máximo sobre `J₀` condicionado).
 
 ## Infraestructura — trampas ya pagadas
 
-- Python: `C:\Users\ArielLevy\AppData\Local\Microsoft\WindowsApps\python3.13.exe` (el del
+- ⚠ **Python, LaTeX y VMs de esta sección son de agosto; lo actual está en la cabecera.** Al 23/12 no hay
+  `pdflatex` ni ortools en la PC: ni el paper ni los testigos CP-SAT se hacen en local.
+- Python (agosto): `C:\Users\ArielLevy\AppData\Local\Microsoft\WindowsApps\python3.13.exe` (el del
   PATH de Git Bash no tiene numpy). **Tiene ortools (CP-SAT), pypdf y matplotlib** ⟹
   testigos chicos, lectura de PDFs y figuras se hacen en LOCAL. Con `PYTHONIOENCODING=utf-8`
   (Windows imprime en cp1252). **pdflatex está instalado**: el paper compila en local.
@@ -842,7 +853,7 @@ sólo existe a `m = 4^r − 1` (255 DENTRO, 1023 FUERA) · la ley de conteo es e
 §9 y es **heurística** · el precedente «sombra mod 2 / two-graphs de Seidel» **no existe**:
 lo real es Gallai, y por álgebra lineal sobre `F₂`, que no sobrevive a `Z/q` con `q ≥ 3`.
 
-## Qué correr cuando vuelva la VM (22/08)
+## Qué correr cuando vuelva la VM (lista del 22/08; registro, no orden vigente)
 
 ```
 0. ✅ gamma en spread 1: CERRADO Y DECLARADO (22/08). `documentos/gamma_spread1_2026-08-22.md`.
@@ -896,14 +907,16 @@ lo real es Gallai, y por álgebra lineal sobre `F₂`, que no sobrevive a `Z/q` 
 README.md                ← estado vigente completo (ES)
 AGENTS.md                ← este archivo (operativo, corto)
 MAPA.md                  ← mapa de decisión vigente
-paper/PLAN_unificado_2026-08-22.md   ← EL PLAN
+review/2026-12-23/       ← ★ estado actual: prueba de #82, hipótesis 4.1/4.3, nota N, borrador v3
+docs/                    ← releases y fichas de olas de Factory
+paper/PLAN_unificado_2026-08-22.md   ← plan del manuscrito unificado (agosto)
 paper/unificado/         ← ★ EL PAPER UNIFICADO A+B+R1 (borrador completo, 20 pp, 12 §§;
                            §10 tiene los slots [VM-1]..[VM-5] marcados en comentario)
 paper/retencion/         ← paper A (tex, pdf, figuras, resumen de envío)
 paper/publicados/        ← arXiv previos (type-based) + gist_108
 paper/ram/               ← esqueleto, gates y validaciones de (RAM)
 paper/r1b/               ← esqueleto de B (suspendido)
-documentos/              ← notas técnicas (las del 19–21/08 son las vivas)
+documentos/              ← notas técnicas, por fecha
 historia/                ← archivado, NO se carga en contexto
 codigo/                  ← solver, experimentos, figuras
 codigo/resultados_funsearch/  ← datos (JSON + logs + los gates)

@@ -3,6 +3,9 @@
 23/12/2026. Autor: teorema-A (`claude-opus-5-6`). **Estado: PARCIAL.** La cuenta es heurística, a mano y sin gate. No
 se afirma ninguna tasa como teorema.
 
+> **Reemplazado en la tasa por `L_tasa_umbrales.md`** (23/12): la «lectura tentativa» de abajo, con tres logaritmos,
+> no se sostuvo. La candidata tiene siete y tampoco está decidida (`GATE_L.md`). Esto queda como registro.
+
 ## Lo que está probado
 El enunciado es sólo cualitativo: `∀ C ∃ N(C)`. `N(C)` sale de muchos «para todo `n` suficientemente grande»
 encadenados, sin cota escrita. **De la prueba, tal como está, no se lee ninguna función explícita.**

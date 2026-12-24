@@ -2,13 +2,15 @@
 
 **#82, 23/12 (objetivo `2f665948`): HAY PRUEBA FORMAL AJENA Y COMPILA. Manda sobre todo «#82 abierto» de más abajo.**
 `F(n)/log n → ∞`, de Howe, Huffman, Kohlmeyer y Kruer. Recompilada en erdos4 (Lean 4.36.0): sólo `propext`,
-`Classical.choice` y `Quot.sound`; enunciado cotejado con `formal-conjectures`. Informes: `review/2026-12-23/` (A–J).
+`Classical.choice` y `Quot.sound`; enunciado cotejado con `formal-conjectures`. Informes: `review/2026-12-23/` (A–L y N).
 - **Límites:** es un port público, no el original. Sin artículo ni revisión por pares. Gate de un agente (Fable 5.2,
   recompilación propia desde un clon fresco): pasa. Ver `review/2026-12-23/GATE_coordinadora.md`.
 - **Es cualitativa:** no da tasa. Siguen abiertos una tasa explícita y `F(n) ≥ n^c`. El techo `O(√n)` no cambia.
   Lectura candidata, no teorema (L, contrastada con el código): daría `F(n) ≥ c·log n·(log₇ n)^{1/5}/(log₈ n)^{6/5}`,
   con `log_k` el logaritmo iterado `k` veces y `c` sin calcular; cuello en `CBS.tilt_window`. Gate de un agente
   (`GATE_L.md`): pasan los exponentes; **no se decidió** que ningún umbral sin leer supere `exp₇`.
+  La ola 2, que iba a decidirlo, quedó **PARCIAL** (`review/factory/2f665948b081-ola-2-a.md`): hay listado de
+  apariciones y falta la tabla `M_umbrales.md`. Decisión del 23/12: no completarla ni pasarla a otro modelo.
 - **Q₀ probada** como corolario (`Q0.lean`). El filtro Q₀ ⇒ #82 queda sin objeto; TR no se probó.
 - Los corolarios «si `F ≤ K log n`…» con `K` fijo son vacuos para `n` grande. E₁, (P) y B₂ valen en forma cuantitativa.
 - **Hipótesis 4.1 de la v2:** probada (H), con gate de un agente; usa Barvinok–Hartigan, Teor. 1.4, cotejado con
@@ -18,6 +20,7 @@
   `c` sin calcular. Gate de un agente (`GATE_N.md`): pasa. Charroin ya reclama ese orden en su borrador: no
   presentarlo como novedad. No dice nada de `f(n)`. **No sale del repo sin gate multiagente.**
   Las ventanas disjuntas también son suyas. N ya está en `v3_propuesta.tex` (`GATE_v3.md`, un agente: pasa; sin compilar).
+  Su material nuevo, apéndice incluido, **no tiene revisión a mano**, y el texto lo dice.
 - Ramas R y V (`c540774b`, ola 2): los dos primeros lemas están **probados, con gate de un agente**
   (`review/2026-12-23/ramas_RV/GATE_RV.md`). R: diversidad + Fourier. V: reducción a E₁. Bajo `F ≤ K log n` las
   dos son vacuas para `n` grande, y ninguna acerca una tasa.
@@ -36,6 +39,8 @@ Nota: `documentos/caminos_nuevos_2026-12-14.md`. Evidencia: `review/2026-12-14/c
   - La parte cualitativa de E₁ y de (P) sale de la diversidad de Bukh–Sudakov y NST (arXiv:1609.01705, teorema 2.2).
     **No se atribuye novedad.**
 - Parciales con crítica, sin gate: A₁, F₀ y D₁. Refutado: el lema CL de la coordinadora.
+- Olas 3–4: caminos T y P **CORTADOS**, con prueba de autor sin revisión independiente (`RAMA_T.md`, `RAMA_P.md`).
+  Ese P no es la reducción (P) de arriba. Las ramas R y V están en la cabecera.
 
 **OBJETIVO 13/11, olas 1–4 (gate G de un agente, 10/12, Sonnet; `documentos/objetivo_2026-11-13/G/INFORME.md`:
 0 bloqueantes, 2 graves con arreglo, 8 menores). #82 sigue abierto; nada acerca la cota inferior.**
@@ -49,9 +54,12 @@ Nota: `documentos/caminos_nuevos_2026-12-14.md`. Evidencia: `review/2026-12-14/c
   `p = 19`, `±{2,4,5}`, 8 < 9) sigue **cómputo del autor sin gate**: PENDIENTE-VM.
 - **(ZS):** la dicotomía (DIC) está **refutada en `s = 2`**, con familia infinita en la franja de conteo
   (W5 × {0,1}^r); **con `s` creciente, sin testigo y sin probar** (G-C1). No se afirma equivalencia con
-  RAM. El host 12-regular de 26 vértices es correcto en papel; recálculo PENDIENTE-VM.
-- PENDIENTE-VM: correr `codigo/objetivo_2026-11-13/G/gate_g.py` (instrumento propio, sólo compilado) y
-  `reverificar_qa` del QA de la ola 2. La suscripción de erdos3 está deshabilitada por crédito (10/12).
+  RAM. El host 12-regular de 26 vértices es correcto en papel y se reprodujo en erdos4 el 14/12
+  con el auditor del autor (no es gate independiente).
+- `gate_g.py` **corrió en erdos4 el 14/12**: 36 OK liviano, 38 OK con `--pesado`, 0 fallas. No cubre el Teorema A,
+  los mínimos `q(13)` y `q(14)` ni los circulantes 23, 29 y 31
+  (`codigo/objetivo_2026-11-13/G/qa/erdos4-2026-12-14/LEEME.md`).
+- PENDIENTE-VM: sólo `reverificar_qa` del QA de la ola 2; sus trazas están en erdos3, deshabilitada por crédito (10/12).
 
 **RONDA 13/11 (olas 4–5; gates de un agente). #82 sigue abierto.** Siguiente objetivo y
 diagnóstico: `documentos/objetivo_2026-11-13/OBJETIVO.md`. Cambios sobre lo de abajo:
@@ -85,7 +93,7 @@ de un agente independiente. **#82 sigue abierto.** Lo que cambia en este mapa:
   fuerza `F ≈ 0,4n`; el recocido por volteos no tiene poder desde `n = 16`.
 - Bibliografía: AKS Prop 2.2 ya itera halving de `Δ`; citarla. `erdosproblems.com/82` sin
   verificar a mano (403).
-- VM: `erdos3` (80 cores, tenant innerBI). **Cómputo nunca en la PC local.**
+- VM de esa ronda: `erdos3`; al 23/12 se usa `erdos4` (`AGENTS.md`). **Cómputo nunca en la PC local.**
 
 **RONDA CERRADA por Ariel.** Estado final: `documentos/equipo_2026-10-08/CIERRE.md`.
 El texto inferior conserva la evolución de la ronda; encargos «en curso» o «pendientes de
@@ -93,9 +101,11 @@ contraste» se leen con las actualizaciones posteriores y no activan trabajo nue
 Avance principal: 7/12 uniforme para Q4[R_r[G]], revisión independiente de Sol sin bloqueantes;
 sin gate multiagente ni cierre de #82. Disponibilidad general y endgame siguen abiertos.
 
-Estado operativo integrado por Codex desde la tanda 2 del 07–08/10. **#82 sigue abierto.** Esta actualización no recertifica los resultados heredados ni aumenta sus etiquetas.
+**Desde acá, registro del 08/10: «#82 abierto» ya no rige (cabecera).**
 
-## Lectura
+Estado operativo integrado por Codex desde la tanda 2 del 07–08/10. **#82 seguía abierto.** Esta actualización no recertifica los resultados heredados ni aumenta sus etiquetas.
+
+## Lectura (orden de esa etapa; hoy: `AGENTS.md` y la cabecera de este mapa)
 
 `AGENTS.md` → `PLAN_2026-08-22.md` → este mapa → `documentos/equipo_2026-10-08/RONDA.md`.
 El contrato del manuscrito sigue en `paper/PLAN_unificado_2026-08-22.md`, sujeto a correcciones posteriores. Objetivo: `f(n)/log n → ∞`. RAM congelada; no publicar papers intermedios.
@@ -336,7 +346,7 @@ Trabajar dentro de un Q inicial; sus inducidos no tienen por qué ser primos. El
 
 Objeto computacional: `B_H(floor(spread(H)/2))`, máximo orden de un inducido con ese spread. El mejor intervalo de grados del host es sólo un selector. Dual LP de F4 y `N_u(k)` (vecinos de u en cada clase de grado): herramientas todavía sin puente suficiente desde F chico.
 
-## Cinco frentes
+## Cinco frentes (reparto del 08/10, cerrado)
 
 | Frente | Blanco |
 |---|---|

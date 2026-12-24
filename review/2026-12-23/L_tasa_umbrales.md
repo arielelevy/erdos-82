@@ -1,5 +1,7 @@
 # L · Umbrales de la prueba: ¿qué tasa sale?
 
+> **Etiqueta aceptada: ver `review/enjambre/LEEME.md`; lo no revisado por otro agente es PARCIAL.** La frase sobre el «piso natural `exp₃`» quedó caída el 24/12 (informes 04 y 16 del enjambre).
+
 23/12/2026. Autor: teorema-A (`claude-opus-5-6`). **Estado: LECTURA CANDIDATA; gate de un agente (`GATE_L.md`);
 no decidido que nada supere `exp₇`.** Lectura a mano del Lean; nada de esto está formalizado. Rutas relativas a `Conjectures/Erdos/P82/`.
 

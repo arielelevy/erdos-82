@@ -1,5 +1,7 @@
 # 14 · Gate: el Lean de la extracción simultánea (frente 03)
 
+> **Etiqueta aceptada: ver `review/enjambre/LEEME.md`; lo no revisado por otro agente es PARCIAL.** Vale también para los lemas propios de este gate.
+
 24/12/2026. Gate de **un agente** (`claude-fable-5-2`), distinto del autor de `Flat03.lean` (`claude-opus-5-6`).
 No es gate multiagente.
 

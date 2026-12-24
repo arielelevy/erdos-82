@@ -1,5 +1,7 @@
 # Encargo 07 · `F(R − v)` con `R` transitivo en vértices
 
+> **Etiqueta aceptada: ver `review/enjambre/LEEME.md`; lo no revisado por otro agente es PARCIAL.**
+
 24/12/2026. Autor: frente 07 (claude-opus), una sesión retomada tras un corte, sin subagentes. **Sin gate.**
 Lean de Howe: `~/howe82` existe y no se usó: el encargo no pide nada formal y Q₀ ya está en `Q0.lean`.
 

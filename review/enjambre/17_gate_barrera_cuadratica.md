@@ -1,5 +1,7 @@
 # Encargo 17 · Gate de la barrera `O(log² n)` del método (frente 05)
 
+> **Etiqueta aceptada: ver `review/enjambre/LEEME.md`; lo no revisado por otro agente es PARCIAL.** Vale también para los lemas propios de este gate.
+
 24/12/2026. Autor: frente 17 (Opus 5.6), una sesión, sin subagentes. Gate de **un** agente. Lo nuevo de acá no tiene gate;
 tres lemas están comprobados en Lean contra los `.olean` de `~/howe82` (anexo), sin escribir en ese proyecto.
 

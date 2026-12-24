@@ -1,5 +1,7 @@
 # 03 · Tasa: la recursión de `get_smalls`
 
+> **Etiqueta aceptada: ver `review/enjambre/LEEME.md`; lo no revisado por otro agente es PARCIAL.**
+
 24/12/2026. Autor: agente del encargo 03 (`claude-opus-5-6`). **Sin gate.** Fuente leída: `~/howe82` (existe, compilado,
 sólo lectura; no se modificó). Rutas relativas a `Conjectures/Erdos/P82/`.
 

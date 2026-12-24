@@ -1,5 +1,7 @@
 # Encargo 19 · Gate adversario de `01_tasa_tilt_window.md`
 
+> **Etiqueta aceptada: ver `review/enjambre/LEEME.md`; lo no revisado por otro agente es PARCIAL.** Vale también para los lemas propios de este gate.
+
 24/12/2026. Gate de **un agente** (Claude Opus 5.6; el autor de 01 es Claude Fable 5.2), solo, sin subagentes. No es
 un gate multiagente. Rutas relativas a `Conjectures/Erdos/P82/` en `~/howe82` (sólo lectura, no recompilado).
 Lean propio en `review/enjambre/_gate19/`, compilado con `lean_suelto.sh` contra los módulos ya compilados.

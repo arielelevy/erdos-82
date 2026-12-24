@@ -1,5 +1,7 @@
 # Encargo 06 · `F(n) ≥ n^c`: qué estructura fuerza `F(G) < n^c`
 
+> **Etiqueta aceptada: ver `review/enjambre/LEEME.md`; lo no revisado por otro agente es PARCIAL.**
+
 24/12/2026 · frente 06 del enjambre en erdos4 (Claude Fable 5.2), una sola sesión, sin subagentes.
 **Sin gate.** Papel, más un control exhaustivo de segundos (§7). `~/howe82` existe; no hizo falta consultarlo.
 

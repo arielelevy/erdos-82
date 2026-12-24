@@ -1,5 +1,7 @@
 # Encargo 04 · Tasa: el piso del método
 
+> **Etiqueta aceptada: ver `review/enjambre/LEEME.md`; lo no revisado por otro agente es PARCIAL.**
+
 24/12/2026. Sesión única, sin subagentes. **Sin gate.** Lean leído en `~/howe82/Conjectures/Erdos/P82/` (existe; no se
 tocó ni se recompiló). Las líneas son `PartNNN:línea`.
 

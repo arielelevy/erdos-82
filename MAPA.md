@@ -19,6 +19,10 @@
   recorte de 01 compila como lema local (gate 19) y no baja nada. Techo (13; gate 18): sin construcción con
   `F = o(√n)`. **Sin gate, valen como PARCIAL:** 04, 06 y 07. **Abierto:** que ningún `∀ᶠ` supere `exp₄`; `c`.
   Etiquetas aceptadas y abiertos: `review/enjambre/LEEME.md`.
+  **Pendientes del cierre de `2f665948` (24/12): cuatro gates de otro agente que faltan.** (1) 04: tamaños de
+  `fixedUnit` y `divisor`, umbral de `Tiny`, Part028–030 y el factorial. (2) 06: régimen `F(G) < n^c`. (3) 07:
+  `F(R − v)`, con sus citas sin leer (Hall, Burnside, KSW). (4) El resto de 05: R1, R2, D1 y §4–§5. Hasta
+  entonces, nada de eso se cita como PROBADO. Tampoco los lemas en Lean propios de los gates 14, 15, 17 y 19.
 - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): paso 2 de R ← Alon–Linial–Meshulam 1991 (fuente sin
   leer acá); caso de K1 ← Isaev–McKay 2025. Citas propuestas, sin aplicar: `review/nube/CITAS_PROPUESTAS.md`.
 - **Q₀ probada** como corolario (`Q0.lean`). El filtro Q₀ ⇒ #82 queda sin objeto; TR no se probó.

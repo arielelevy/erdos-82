@@ -1,5 +1,7 @@
 # Encargo 15 · Gate: el testigo logarítmico de `choose_sparse` y su cadena
 
+> **Etiqueta aceptada: ver `review/enjambre/LEEME.md`; lo no revisado por otro agente es PARCIAL.** Vale también para los lemas propios de este gate.
+
 24/12/2026. Un agente (`claude-opus-5-6`), sin subagentes. Revisa el frente 02 (`claude-fable-5-2`). Rutas `PartNNN:línea`
 relativas a `~/howe82/Conjectures/Erdos/P82/`, que no se tocó. Lean 4.36.0. Archivos propios en `_gate15/`.
 

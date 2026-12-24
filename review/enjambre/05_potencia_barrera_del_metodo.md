@@ -1,5 +1,7 @@
 # Encargo 05 · `F(n) ≥ n^c`: qué le impide llegar a la prueba de Howe
 
+> **Etiqueta aceptada: ver `review/enjambre/LEEME.md`; lo no revisado por otro agente es PARCIAL.**
+
 24/12/2026. Autor: frente 05 del enjambre (Fable 5.2), una sesión (cortada una vez y retomada), sin subagentes.
 **Sin gate.** Nada de esto está formalizado ni revisado por otro agente.
 

@@ -1,5 +1,13 @@
 # Caminos nuevos para #82 · olas 0–2 · 2026-12-14
 
+> **Registro del 14/12 (nota agregada el 23/12).** Lo que sigue dice «#82 abierto»; ya no rige: hay prueba formal
+> ajena, cualitativa (cabecera de [`MAPA.md`](../MAPA.md)). Lo posterior a esta nota:
+> - T y P se cortaron en la ola 4, sin revisión independiente
+>   ([`RAMA_T.md`](../review/2026-12-14/caminos/RAMA_T.md), [`RAMA_P.md`](../review/2026-12-14/caminos/RAMA_P.md)).
+> - R y V: primeros lemas probados con gate de un agente
+>   ([`GATE_RV.md`](../review/2026-12-23/ramas_RV/GATE_RV.md)). Ariel aceptó esa ola con un desvío
+>   ([ficha y límites](../review/factory/c540774bdffb-ola-2-a.md)).
+
 **Procedencia.** Objetivo de Lienzo `c540774bdffb7e3a04fd420b`, en modo investigación. Lo coordinó la sesión
 2ea66f36 (Claude Opus 5.5). Las autoras de las ramas fueron dos sesiones de Astra (gpt-6.3-astra):
 - 01a276d8, autora de B₂ y E;

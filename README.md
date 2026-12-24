@@ -31,7 +31,8 @@ Lectura de entrada: [`AGENTS.md`](AGENTS.md) → [`MAPA.md`](MAPA.md).
 | Hipótesis 4.1 y 4.3 de arXiv:2608.08169 v2 | probadas a sus escalas, con gate de un agente. **No salen del repo sin gate multiagente** | [4.1](review/2026-12-23/H_hipotesis_4_1.md), [4.3](review/2026-12-23/I_hipotesis_4_3.md), [LLT](review/2026-12-23/K_llt_una_copia.md) |
 | `F(G) ≥ c√n` en el modelo aleatorio | `c` sin calcular, gate de un agente. No dice nada de `f(n)` | [Nota N](review/2026-12-23/N_solapamiento_lineal.md) |
 | Tasa de la prueba de Howe | **PARCIAL.** Hay una tasa candidata, no un teorema; falta la tabla de umbrales y no se completa por decisión del 23/12 | [Lectura](review/2026-12-23/L_tasa_umbrales.md), [gate](review/2026-12-23/GATE_L.md), [ola 2](review/factory/2f665948b081-ola-2-a.md) |
-| Ramas R y V | los dos primeros lemas probados, con gate de un agente. No acercan una tasa para `F(n)` | [Gate](review/2026-12-23/ramas_RV/GATE_RV.md) |
+| Ramas R y V | los dos primeros lemas probados, con gate de un agente. No acercan una tasa para `F(n)`. Aceptadas con un desvío: un solo frente, sin el reparto de modelos pedido | [Gate](review/2026-12-23/ramas_RV/GATE_RV.md), [ola 2](review/factory/c540774bdffb-ola-2-a.md) |
+| Caminos nuevos del 14/12 | B₂ simétrico, E₁ y (P) probados con gate de un agente; A₁, F₀ y D₁ parciales; T y P cortados sin revisión independiente | [Nota](documentos/caminos_nuevos_2026-12-14.md) |
 | Borrador v3 del paper | propuesta interna, sin compilar y sin gate multiagente. Su material nuevo no tiene revisión a mano. Nada enviado a arXiv | [Texto](review/2026-12-23/v3_propuesta.tex), [gate](review/2026-12-23/GATE_v3.md) |
 | Borrador de François Charroin | revisado en `db5beb6`; sin validar como conjunto | [Revisión del 23/12](review/factory/53b93a1e3d57-ola-1-a.md), [detalle del 14/12, sobre `7849104`](review/2026-12-14/charroin/INFORME.md) |
 

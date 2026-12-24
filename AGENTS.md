@@ -29,7 +29,8 @@
 >   4.3 se prueba `K₀` donde la v2 pedía `1+o(1)`, y falta esa salvedad (l. 71). `c` es vacua a todo `n` accesible.
 > - Ramas R y V (`c540774b`, ola 2): los dos primeros lemas están **probados, con gate de un agente**
 >   (`review/2026-12-23/ramas_RV/GATE_RV.md`). R: diversidad + Fourier. V: reducción a E₁. Bajo `F ≤ K log n` las
->   dos son vacuas para `n` grande, y ninguna acerca una tasa.
+>   dos son vacuas para `n` grande, y ninguna acerca una tasa. Ariel aceptó la ola el 23/12 con un desvío: un solo
+>   frente (Sonnet 5.6) hizo R y V, sin el reparto de modelos pedido ni adversario cruzado.
 >
 > **CAMINOS NUEVOS (14/12, objetivo `c540774b`, modo investigación): olas 0–2 cerradas.**
 > Leer `documentos/caminos_nuevos_2026-12-14.md`. Todo es en papel. Cada gate es de **un agente**: otra sesión del
@@ -108,7 +109,7 @@
 > multiagente). Vivo: pareja variable/descenso con control de spread + Q; caso mínimo TC-2.
 > ⛔ Enterrados: EST sin spread, COLAPSO A1, cota 3/5 en cografos, «toda obstrucción es sustitución».
 > **Cómputo: PROHIBIDO en la PC local** (orden de Ariel); va a la VM. **Al 23/12 la que se usa es `erdos4`**
-> (F80als_v7, grupo `ERDOS_EUS2`, por `az vm run-command`). Es compartida: avisar a la supervisora antes de
+> (F80als_v7, grupo `ERDOS_EUS2`, eastus2, suscripción MPN «Azure PC 6», con `--subscription`, por `az vm run-command`). Es compartida: avisar a la supervisora antes de
 > prenderla y desasignarla al terminar. La de noviembre era `erdos3`, hoy sin arrancar
 > (F80als_v7, `ERDOS_WUS2`/westus2, IP <IP-RETIRADA>, `azureuser`, `secretos/erdos_key.pem`,
 > suscripción Visual Studio Enterprise del tenant innerBI; `az login --tenant e4644ccc-…` si no

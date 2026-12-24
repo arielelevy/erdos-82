@@ -29,7 +29,8 @@
   4.3 se prueba `K₀` donde la v2 pedía `1+o(1)`, y falta esa salvedad (l. 71). `c` es vacua a todo `n` accesible.
 - Ramas R y V (`c540774b`, ola 2): los dos primeros lemas están **probados, con gate de un agente**
   (`review/2026-12-23/ramas_RV/GATE_RV.md`). R: diversidad + Fourier. V: reducción a E₁. Bajo `F ≤ K log n` las
-  dos son vacuas para `n` grande, y ninguna acerca una tasa.
+  dos son vacuas para `n` grande, y ninguna acerca una tasa. Ariel aceptó la ola el 23/12 con un desvío: un solo
+  frente (Sonnet 5.6) hizo R y V, sin el reparto de modelos pedido ni adversario cruzado.
 
 **CAMINOS NUEVOS, olas 0–2 (14/12, objetivo `c540774b`, modo investigación). Papel, sin cómputo.
 Gates de un agente: otra sesión del mismo modelo que la autora.**

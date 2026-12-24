@@ -1,7 +1,13 @@
-# Ola 3 · Circulantes primos con pocos tramos
+# Ola 3: Cierre documental y orden del objetivo
 
-Leer review/2026-12-12/caminos-nuevos.md, ola 3. Autor C. En un circulante de orden primo impar p, colorear los múltiplos de un generador del 1 al (p−1)/2 por pertenencia a las conexiones. Si algún generador da r≤2^(√log₂ p) tramos constantes maximales, decidir si existe un homogéneo de orden ≥p^δ con δ absoluto positivo para p suficientemente grande. Revisar la construcción binaria para r≤C log₂ p. Sólo papel, sin cómputo local ni repetir censos.
+Objetivo: Erdős #82: caminos nuevos — grupos de filas parecidas, distancia al doble complementario y circulantes primos
 
-## Aceptación
+Ficha escrita por Factory desde el registro de progreso de la ola (propuesta sin Markdown).
 
-C entrega exponente explícito probado o contraejemplo asintótico al lema. G3 verifica extremos enteros, ausencia de vuelta modular y traslado fuera de v. El fallo del método binario solo es parcial. Gate G3 obligatorio por otro agente distinto del autor, con informe propio y dictamen de alcance antes de aceptar. Declarar lo parcial sin extrapolar a #82. Al cierre, coordinación actualiza AGENTS.md y MAPA.md.
+## Alcance
+
+Cierre documental y orden del objetivo: revisar README, MD y documentación pertinentes contra lo construido; actualizar sólo lo necesario y corregir enlaces/configuración y ejemplos desactualizados. Revisar contenido obsoleto: instrucciones, capacidades y recorridos retirados o reemplazados; corregir o retirar su presentación como vigente sin borrar evidencia histórica ni romper referencias. Distinguir historia de documentación de uso actual. No reescribir por rutina lo correcto. Usar el inventario y limpieza existentes para sobrantes propios, conservar informes, capturas y evidencia citada por fichas, memoria y días de coordinación; conservar lo incierto. No duplicar una limpieza en curso. Entregar resumen breve de cambios, inventario y mediciones reales y pruebas focales por impacto. No marcar completado el objetivo, publicar ni desplegar: el release, si está habilitado, sigue después de esta ola por su circuito existente. Respetar autorización del objetivo.
+
+## Logros
+
+- Documentación y configuración coherentes; sobrantes propios inventariados y evidencia conservada

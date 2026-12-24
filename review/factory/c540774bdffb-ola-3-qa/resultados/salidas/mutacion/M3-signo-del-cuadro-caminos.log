@@ -1,0 +1,14 @@
+..F
+======================================================================
+FAIL: test_modelo_de_dos_copias (__main__.Triangulo.test_modelo_de_dos_copias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Apps\Teorema\review\factory\c540774bdffb-ola-3-qa\test_caminos.py", line 75, in test_modelo_de_dos_copias
+    self.assertTrue(all(sum(f) == 0 for f in D) and all(sum(c) == 0 for c in zip(*D)), "márgenes")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : márgenes
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.243s
+
+FAILED (failures=1)

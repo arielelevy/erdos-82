@@ -39,10 +39,13 @@
 > - **E₁:** lejanía modular.
 > - **(P):** primo `n^{1−o(1)}` robusto a `o(n²)` ediciones.
 > - La parte cualitativa de E₁ y (P) sale de Bukh–Sudakov y NST, sin novedad atribuida.
-> - Parciales: A₁, F₀ y D₁. ⛔ Refutado: el lema CL.
+> - Parciales, sin gate: A₁, F₀ y D₁.
+> - ⛔ **Refutados los tres primeros lemas del objetivo**, con gate de un agente (`GATE_A0_B0_C0_T_P.md`, 23/12): A₀
+>   (cruces constantes con `D ≤ q`), B₀ (`B` asimétrica, `h = Θ(n²/log n)`) y C₀ (circulantes primos con `r ≤ 2^√(log p)`
+>   tramos: el mínimo de `log hom` es `Θ(√log p·log log p)`, sin `p^δ`). Aparte, cayó el lema CL. Ninguno refuta #82 ni Q₀.
 > - Lo que faltaba para #82 por esta vía: F grande en grafos primos lejos de toda estructura modular.
-> - Olas 3–4 (`review/2026-12-14/caminos/`): caminos T y P **CORTADOS**, con prueba de autor sin revisión
->   independiente. Las ramas R y V están en la cabecera.
+> - Olas 3–4 (`review/2026-12-14/caminos/`): caminos T y P **CORTADOS** con sus lemas probados;
+>   gate de un agente en ese mismo informe. Las ramas R y V están en la cabecera.
 >
 > **RONDA 13/11 (olas 4–5 en Factory) — CERRADA. #82 igual de abierto.** Leer primero
 > `documentos/objetivo_2026-11-13/OBJETIVO.md` (diagnóstico de la pared `k`-local y el

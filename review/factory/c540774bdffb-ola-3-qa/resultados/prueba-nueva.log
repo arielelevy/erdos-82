@@ -1,0 +1,3 @@
+atrapa  caminos (mata M1-sin-corrimiento, M2-no-excluye-v, M3-signo-del-cuadro) | Un signo, el corrimiento final o la exclusión de v mal escritos rompen los márgenes o dejan un I mayor que L; o la nota de caminos enlaza algo que no está en el repo.
+atrapa  controles-RV (mata M4-cota-de-cruce-V) | Una cota de cruce, de h_W, de contracción o de residuos falsa en casos chicos.
+Cada caso nuevo atrapa una falla real medida.

@@ -1,0 +1,10 @@
+Sanidad sin mutar: 2 casos
+muerto M1-sin-corrimiento (lo vio caminos)
+muerto M2-no-excluye-v (lo vio caminos)
+muerto M3-signo-del-cuadro (lo vio caminos)
+muerto M4-cota-de-cruce-V (lo vio controles-RV)
+control vivo   M0-control-docstring  (sobrevivió, como se espera)
+
+Puntaje de mutación: 100% (4 de 4 mutantes muertos; 1 de control aparte).
+Controles que sobrevivieron, como se espera: M0-control-docstring. No hay que matarlos.
+Los mutantes los eligió una persona o el Designer; un puntaje alto con pocos mutantes dice poco. Informar siempre "N de M".

@@ -1,0 +1,39 @@
+{
+  "idCorrida": "2026-12-24T02-19-02.249Z-16524",
+  "estado": "c77b85d595a36fed",
+  "resultados": [
+    {
+      "id": "caminos",
+      "codigo": 0,
+      "error": null,
+      "ms": 439,
+      "huella": "fe0b42728d59e030",
+      "cola": "...\r\n----------------------------------------------------------------------\r\nRan 3 tests in 0.261s\r\n\r\nOK\r\n",
+      "fallas": [],
+      "salida": "salidas/caminos.log",
+      "salidaIntento": "intentos/2026-12-24T02-19-02.249Z-16524/salidas/caminos.intento-1.log"
+    },
+    {
+      "id": "controles-RV",
+      "codigo": 0,
+      "error": null,
+      "ms": 2511,
+      "huella": "bd4de5e7f46c75d5",
+      "cola": "OK    V2 m=200 R=7 centros=98 partes=24: h_W=69 <= 4RN=3332\r\nOK    V2 m=200 R=10 centros=119 partes=24: h_W=147 <= 4RN=5360\r\nOK    V2 m=180 R=22 centros=178 partes=59: h_W=821 <= 4RN=15752\r\nOK    R1 contraccion por residuo, p <= 199\r\nOK    R2 orden 65, p=3, corte=8: malos 260/4160, bola 5 < 32.5\r\nOK    R2 orden 102, p=3, corte=12: malos 510/10302, bola 6 < 51\r\nOK    R2 orden 78, p=5, corte=13: malos 374/6006, bola 6 < 39\r\nOK    R2 orden 85, p=5, corte=9: malos 340/7140, bola 5 < 42.5\r\nOK    R3 Paley(61), p=3, t=15: |E omega|=0.500; p^k min Pr = 0.9999 >= 2/3\r\nOK    R3 Paley(101), p=3, t=15: |E omega|=0.500; p^k min Pr = 0.9999 >= 2/3\r\nOK    R3 Paley(61), p=5, t=55: |E omega|=0.809; p^k min Pr = 1.0000 >= 2/3\r\nOK    R3 Paley(101), p=5, t=55: |E omega|=0.809; p^k min Pr = 1.0000 >= 2/3\r\n\r\nfallas: 0\r\n",
+      "fallas": [],
+      "salida": "salidas/controles-RV.log",
+      "salidaIntento": "intentos/2026-12-24T02-19-02.249Z-16524/salidas/controles-RV.intento-1.log"
+    },
+    {
+      "id": "enlaces-repo",
+      "codigo": 0,
+      "error": null,
+      "ms": 222,
+      "huella": "2e153227ea8ea8a7",
+      "cola": "archivos=140 enlaces=206 problemas=0\r\n",
+      "fallas": [],
+      "salida": "salidas/enlaces-repo.log",
+      "salidaIntento": "intentos/2026-12-24T02-19-02.249Z-16524/salidas/enlaces-repo.intento-1.log"
+    }
+  ]
+}

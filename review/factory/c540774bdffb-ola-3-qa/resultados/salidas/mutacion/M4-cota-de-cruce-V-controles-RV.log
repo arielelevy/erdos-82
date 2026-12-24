@@ -1,0 +1,22 @@
+OK    V1 2x2: exhaustivo, razon maxima 1.000
+OK    V1 2x3: exhaustivo, razon maxima 1.000
+OK    V1 3x2: exhaustivo, razon maxima 1.000
+OK    V1 3x3: exhaustivo, razon maxima 1.000
+OK    V1 2x4: exhaustivo, razon maxima 1.000
+OK    V1 4x2: exhaustivo, razon maxima 1.000
+FALLA V1 3x4: exhaustivo, razon maxima 1.200
+OK    V2 m=180 R=3 centros=121 partes=18: h_W=30 <= 4RN=1584
+OK    V2 m=200 R=7 centros=98 partes=24: h_W=69 <= 4RN=3332
+OK    V2 m=200 R=10 centros=119 partes=24: h_W=147 <= 4RN=5360
+OK    V2 m=180 R=22 centros=178 partes=59: h_W=821 <= 4RN=15752
+OK    R1 contraccion por residuo, p <= 199
+OK    R2 orden 65, p=3, corte=8: malos 260/4160, bola 5 < 32.5
+OK    R2 orden 102, p=3, corte=12: malos 510/10302, bola 6 < 51
+OK    R2 orden 78, p=5, corte=13: malos 374/6006, bola 6 < 39
+OK    R2 orden 85, p=5, corte=9: malos 340/7140, bola 5 < 42.5
+OK    R3 Paley(61), p=3, t=15: |E omega|=0.500; p^k min Pr = 0.9999 >= 2/3
+OK    R3 Paley(101), p=3, t=15: |E omega|=0.500; p^k min Pr = 0.9999 >= 2/3
+OK    R3 Paley(61), p=5, t=55: |E omega|=0.809; p^k min Pr = 1.0000 >= 2/3
+OK    R3 Paley(101), p=5, t=55: |E omega|=0.809; p^k min Pr = 1.0000 >= 2/3
+
+fallas: 1

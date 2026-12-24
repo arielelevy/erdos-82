@@ -1,0 +1,24 @@
+{
+  "actor": "Claude Code (claude-opus-5-6), QA final del objetivo c540774b",
+  "modo": "secuencial, una sesión, sin subagentes",
+  "mision": "Integración de todas las olas: veredicto y gate de cada camino, documentos de entrada y controles finitos",
+  "mantenimiento_suite": {
+    "reutiliza": [
+      "53b93a1e3d57-ola-2-enlaces.py, sin cambios; sus pruebas de unidad y mutantes están en 53b93a1e3d57-ola-2-qa/",
+      "Corridas de gate_g.py en erdos4: huellas SHA-256 cotejadas, sin repetir el cómputo",
+      "GATE_B2_E1.md, GATE_P.md y GATE_RV.md"
+    ],
+    "extiende": "gate_rv_controles.py: suma 3x4, que es donde hace falta el factor 2",
+    "retira": [],
+    "cantidadAntes": 1,
+    "cantidadDespues": 3,
+    "costo": "198 a 2409 ms por caso (fijar.log)"
+  },
+  "roles": [
+    {"rol": "Explorer", "salidas": ["blueprint.nuevo.json"], "comando": "delta.mjs", "codigo": 1, "log": "delta.log", "nota": "válido, sin aceptación de una persona; no hay interfaz que navegar"},
+    {"rol": "Analyser", "salidas": ["requisitos.nuevo.json"], "comando": "qa.mjs --alcance final; certificar.mjs", "codigo": 1, "log": "qa.log, certificar.log", "nota": "3 requisitos válidos, sin aceptar"},
+    {"rol": "Designer", "salidas": ["casos.nuevo.json", "mutaciones.nuevo.json", "../test_caminos.py"], "comando": "trazabilidad.mjs", "codigo": 1, "log": "trazabilidad.log", "nota": "8 señales: los casos derivados no citan nodos ni declaran caso negativo"},
+    {"rol": "Executor", "salidas": ["actual.json", "baseline.json", "mutacion.json"], "comando": "validar 0; ejecutar 1 (sin baseline); fijar 0; mutar 1 (M4 vivo) y, tras el arreglo, 0; prueba-nueva 0; ejecutar final, compuerta y tendencia en sus logs", "log": "ejecutar-1.log, fijar.log, mutar-1.log, mutar.log, prueba-nueva.log, ejecutar-final.log, compuerta.log, tendencia.log"},
+    {"rol": "Detective", "salidas": ["../../c540774bdffb-ola-3-qa.md"], "nota": "M4 vivo era un hueco real del control de V: se agregó 3x4. M1 a M4 mueren por el cambio introducido y M0 sobrevive. Las dos fuentes mutadas quedaron idénticas a la copia previa (cmp)"}
+  ]
+}

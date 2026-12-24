@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "derivado": true,
+  "alcance": "final",
+  "requisitos": [
+    {
+      "id": "R1",
+      "fuente": "caminos-82-qa-final#reglas",
+      "cita": "En el modelo de dos copias con el triángulo de B₀/T, los márgenes son nulos, los grados por pareja son k−1 más las sumas de Δ y el mayor I que evita v tiene exactamente L índices, en los casos chicos enumerados.",
+      "conflictos": [],
+      "huecos": [],
+      "criterios_propuestos": [
+        "En el modelo de dos copias con el triángulo de B₀/T, los márgenes son nulos, los grados por pareja son k−1 más las sumas de Δ y el mayor I que evita v tiene exactamente L índices, en los casos chicos enumerados."
+      ],
+      "nodos": [],
+      "derivado": true
+    },
+    {
+      "id": "R2",
+      "fuente": "caminos-82-qa-final#reglas",
+      "cita": "Las desigualdades finitas que usan las ramas R y V se cumplen en los casos chicos enumerados; no prueban la asintótica.",
+      "conflictos": [],
+      "huecos": [],
+      "criterios_propuestos": [
+        "Las desigualdades finitas que usan las ramas R y V se cumplen en los casos chicos enumerados; no prueban la asintótica."
+      ],
+      "nodos": [],
+      "derivado": true
+    },
+    {
+      "id": "R3",
+      "fuente": "caminos-82-qa-final#reglas",
+      "cita": "Todo enlace relativo de README, MAPA, AGENTS, docs/, review/ y la nota de caminos apunta a algo que existe y que está versionado si el origen lo está.",
+      "conflictos": [],
+      "huecos": [],
+      "criterios_propuestos": [
+        "Todo enlace relativo de README, MAPA, AGENTS, docs/, review/ y la nota de caminos apunta a algo que existe y que está versionado si el origen lo está."
+      ],
+      "nodos": [],
+      "derivado": true
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "derivado": true,
+  "alcance": "final",
+  "casos": [
+    {
+      "id": "caminos",
+      "archivo": "review/factory/c540774bdffb-ola-3-qa/test_caminos.py",
+      "tipo": "positivo",
+      "requisitos": [
+        "R1",
+        "R3"
+      ],
+      "nodos": [],
+      "datos": [],
+      "escenario": {
+        "dado": "la suite del caso caminos",
+        "cuando": "se corre python -B review/factory/c540774bdffb-ola-3-qa/test_caminos.py",
+        "entonces": "termina con el código del baseline, sin fallas"
+      },
+      "justificacion": "Un signo, el corrimiento final o la exclusión de v mal escritos rompen los márgenes o dejan un I mayor que L; o la nota de caminos enlaza algo que no está en el repo.",
+      "tecnica": "particion",
+      "clase": "caminos",
+      "oraculo": {
+        "fuente": "regla",
+        "ref": "En el modelo de dos copias con el triángulo de B₀/T, los márgenes son nulos, los grados por pareja son k−1 más las sumas de Δ y el mayor I que evita v tiene exactamente L índices, en los casos chicos enumerados."
+      },
+      "comando": [
+        "python",
+        "-B",
+        "review/factory/c540774bdffb-ola-3-qa/test_caminos.py"
+      ],
+      "cubre": [
+        "review/factory/c540774bdffb-ola-3-qa/test_caminos.py",
+        "documentos/caminos_nuevos_2026-12-14.md"
+      ],
+      "derivado": true
+    },
+    {
+      "id": "controles-RV",
+      "archivo": "review/2026-12-23/ramas_RV/gate_rv_controles.py",
+      "tipo": "positivo",
+      "requisitos": [
+        "R2"
+      ],
+      "nodos": [],
+      "datos": [],
+      "escenario": {
+        "dado": "la suite del caso controles-RV",
+        "cuando": "se corre python -B review/2026-12-23/ramas_RV/gate_rv_controles.py",
+        "entonces": "termina con el código del baseline, sin fallas"
+      },
+      "justificacion": "Una cota de cruce, de h_W, de contracción o de residuos falsa en casos chicos.",
+      "tecnica": "particion",
+      "clase": "controles-RV",
+      "oraculo": {
+        "fuente": "regla",
+        "ref": "Las desigualdades finitas que usan las ramas R y V se cumplen en los casos chicos enumerados; no prueban la asintótica."
+      },
+      "comando": [
+        "python",
+        "-B",
+        "review/2026-12-23/ramas_RV/gate_rv_controles.py"
+      ],
+      "cubre": [
+        "review/2026-12-23/ramas_RV/gate_rv_controles.py"
+      ],
+      "derivado": true
+    },
+    {
+      "id": "enlaces-repo",
+      "archivo": "review/factory/53b93a1e3d57-ola-2-enlaces.py",
+      "tipo": "positivo",
+      "requisitos": [
+        "R3"
+      ],
+      "nodos": [],
+      "datos": [],
+      "escenario": {
+        "dado": "la suite del caso enlaces-repo",
+        "cuando": "se corre python -B review/factory/53b93a1e3d57-ola-2-enlaces.py .",
+        "entonces": "termina con el código del baseline, sin fallas"
+      },
+      "justificacion": "Un enlace relativo de los documentos de entrada o de review/ queda roto.",
+      "tecnica": "particion",
+      "clase": "enlaces-repo",
+      "oraculo": {
+        "fuente": "regla",
+        "ref": "Todo enlace relativo de README, MAPA, AGENTS, docs/, review/ y la nota de caminos apunta a algo que existe y que está versionado si el origen lo está."
+      },
+      "comando": [
+        "python",
+        "-B",
+        "review/factory/53b93a1e3d57-ola-2-enlaces.py",
+        "."
+      ],
+      "cubre": [
+        "README.md",
+        "MAPA.md",
+        "AGENTS.md",
+        "docs",
+        "review"
+      ],
+      "derivado": true
+    }
+  ]
+}

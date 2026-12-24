@@ -46,7 +46,13 @@ Nota: `documentos/caminos_nuevos_2026-12-14.md`. Evidencia: `review/2026-12-14/c
   - La parte cualitativa de E₁ y de (P) sale de la diversidad de Bukh–Sudakov y NST (arXiv:1609.01705, teorema 2.2).
     **No se atribuye novedad.**
 - Parciales con crítica, sin gate: A₁, F₀ y D₁. Refutado: el lema CL de la coordinadora.
-- Olas 3–4: caminos T y P **CORTADOS**, con prueba de autor sin revisión independiente (`RAMA_T.md`, `RAMA_P.md`).
+- ⛔ **Refutados los tres primeros lemas del objetivo**, con gate de un agente (`GATE_A0_B0_C0_T_P.md`, 23/12):
+  - **A₀**, extraer grupos con cruces constantes si `D ≤ q`. La extracción con `st ≤ b/32` sí vale.
+  - **B₀**, la versión suficiente con `B` asimétrica: hay testigo con `h = Θ(n²/log n)`.
+  - **C₀**, homogéneo de orden `p^δ` en circulantes primos con `r ≤ 2^√(log p)` tramos. El mínimo de `log hom` es
+    `Θ(√log p · log log p)`, y eso todavía da Q₀ en esa clase. C₁ (regulares no homogéneos) sigue abierto.
+- Olas 3–4: caminos T y P **CORTADOS** con sus lemas probados (`RAMA_T.md`, `RAMA_P.md`), gate de un agente en ese
+  mismo informe. No acercan #82: T deja `F ≥ 2m` y a P le falta una fuente de pares en primos difíciles.
   Ese P no es la reducción (P) de arriba. Las ramas R y V están en la cabecera.
 
 **OBJETIVO 13/11, olas 1–4 (gate G de un agente, 10/12, Sonnet; `documentos/objetivo_2026-11-13/G/INFORME.md`:

@@ -1,0 +1,14 @@
+.F.
+======================================================================
+FAIL: test_maximo_exacto (__main__.Triangulo.test_maximo_exacto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Apps\Teorema\review\factory\c540774bdffb-ola-3-qa\test_caminos.py", line 101, in test_maximo_exacto
+    self.assertEqual(maximo_mod2(D, m, L, 0), L)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 24 != 3
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.090s
+
+FAILED (failures=1)

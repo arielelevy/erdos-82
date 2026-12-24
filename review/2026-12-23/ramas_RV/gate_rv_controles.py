@@ -15,7 +15,7 @@ def chequear(nombre, ok):
 
 
 # V1. Cruce: #{A != mayoria} <= 2 #{A != f} + #{A != g}, para TODA matriz A, fila f y columna g.
-for a, b in ((2, 2), (2, 3), (3, 2), (3, 3), (2, 4), (4, 2)):
+for a, b in ((2, 2), (2, 3), (3, 2), (3, 3), (2, 4), (4, 2), (3, 4)):   # el factor 2 recien hace falta en 3x4
     peor, ok = 0., True
     for bits in product((0, 1), repeat=a * b):
         A = [bits[i * b:(i + 1) * b] for i in range(a)]
@@ -105,7 +105,7 @@ for n, t, ruido, p, corte in ((13, 5, .02, 3, 8), (17, 6, .03, 3, 12), (13, 6, .
                 malos |= {y for y in range(q) if y != x and sum(r != s for r, s in zip(A[y], g)) < corte}
         ok &= len(malos) <= p ** 2 * bola
         total += len(malos)
-    chequear(f"R2 orden {q}, p={p}, corte={corte}: malos {total}/{q * (q - 1)}, bola {bola} < {q}", ok and total and bola < q / 2)
+    chequear(f"R2 orden {q}, p={p}, corte={corte}: malos {total}/{q * (q - 1)}, bola {bola} < {q / 2:g}", ok and total and bola < q / 2)
 
 # R3. Paso 2: distribucion exacta de la suma de t columnas (k = 2) contra la cota de Fourier con el epsilon real.
 for q, p, S in ((61, 3, (0, 1)), (101, 3, (0, 2)), (61, 5, (0, 1)), (101, 5, (0, 7))):

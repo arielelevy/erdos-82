@@ -1,0 +1,7 @@
+[
+  {"id": "M1-sin-corrimiento", "archivo": "review/factory/c540774bdffb-ola-3-qa/test_caminos.py", "buscar": "destino = r if j < L - 1 else (r + 1) % m", "reemplazar": "destino = r", "requisito": "R1", "casos": ["caminos"]},
+  {"id": "M2-no-excluye-v", "archivo": "review/factory/c540774bdffb-ola-3-qa/test_caminos.py", "buscar": "veto = 0 if prohibido is None else 1 << prohibido", "reemplazar": "veto = 0", "requisito": "R1", "casos": ["caminos"]},
+  {"id": "M3-signo-del-cuadro", "archivo": "review/factory/c540774bdffb-ola-3-qa/test_caminos.py", "buscar": "= sigma, -sigma, -sigma, sigma", "reemplazar": "= sigma, -sigma, sigma, -sigma", "requisito": "R1", "casos": ["caminos"]},
+  {"id": "M4-cota-de-cruce-V", "archivo": "review/2026-12-23/ramas_RV/gate_rv_controles.py", "buscar": "min(2 * x + y for x in fs for y in gs)", "reemplazar": "min(x + y for x in fs for y in gs)", "requisito": "R2", "casos": ["controles-RV"]},
+  {"id": "M0-control-docstring", "archivo": "review/factory/c540774bdffb-ola-3-qa/test_caminos.py", "buscar": "Casos chicos y exactos, desde el enunciado", "reemplazar": "Casos chicos y exactos según el enunciado", "control": true, "casos": ["caminos"]}
+]

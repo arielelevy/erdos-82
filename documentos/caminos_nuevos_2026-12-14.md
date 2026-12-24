@@ -2,8 +2,10 @@
 
 > **Registro del 14/12 (nota agregada el 23/12).** Lo que sigue dice «#82 abierto»; ya no rige: hay prueba formal
 > ajena, cualitativa (cabecera de [`MAPA.md`](../MAPA.md)). Lo posterior a esta nota:
-> - T y P se cortaron en la ola 4, sin revisión independiente
+> - T y P se cortaron en la ola 4 con sus lemas probados
 >   ([`RAMA_T.md`](../review/2026-12-14/caminos/RAMA_T.md), [`RAMA_P.md`](../review/2026-12-14/caminos/RAMA_P.md)).
+>   Gate de un agente el 23/12: `review/2026-12-14/caminos/GATE_A0_B0_C0_T_P.md`.
+> - Esta nota omitía los tres primeros lemas del objetivo. Quedaron **refutados** en la ola 0; están abajo, en «Refutado».
 > - R y V: primeros lemas probados con gate de un agente
 >   ([`GATE_RV.md`](../review/2026-12-23/ramas_RV/GATE_RV.md)). Ariel aceptó esa ola con un desvío
 >   ([ficha y límites](../review/factory/c540774bdffb-ola-2-a.md)).
@@ -91,6 +93,17 @@ El método de un solo bit exterior quedó refutado con testigo en la ronda 3. A�
 - El régimen útil, `d ≍ k ≍ ℓ ≫ log p`, sigue abierto.
 
 ## Refutado
+
+**Los tres primeros lemas del objetivo** (agregado el 23/12). Pruebas en `LLUVIA_astra.md`, gate de un agente en
+`GATE_A0_B0_C0_T_P.md`.
+- **A₀, filas parecidas.** Con `D ≤ q` no siempre quedan `q^δ` grupos de `b^δ` filas con cruces constantes. Testigo:
+  emparejamientos al azar entre `q = 2^m` grupos de `m+1` filas. Sí vale la extracción con `st ≤ b/32`.
+- **B₀, doble complementario.** La versión suficiente falla con `B` asimétrica: testigo triangular, `h = Θ(n²/log n)`.
+- **C₀, circulantes primos con `r ≤ 2^√(log₂ p)` tramos.** No hay homogéneo de orden `p^δ` para todos. El mínimo de
+  `log hom` es `Θ(√log p · log log p)`, y eso todavía da Q₀ en esa clase. C₁, con regulares no homogéneos, sigue abierto.
+
+D₀, el criterio por defectos de un multiplicador, pasó el mismo gate: si `d < 4(p−1)/(l(l−1))`, entonces
+`F(R−v) ≥ l`.
 
 **CL**, el lema de racimos de la coordinadora (`RAMA_B2_refutacion.md` §2). Testigo: `⌈ln ln m⌉` cliques de orden
 `m` con cruces Bernoulli de parámetro `1/k`, duplicados con signos opuestos. Ahí `W = O(ln N)`, pero `M = n − 2`.

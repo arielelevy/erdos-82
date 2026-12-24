@@ -1,0 +1,41 @@
+{
+  "nombre": "caminos-82-qa-final",
+  "raiz": "../../..",
+  "resultados": "review/factory/c540774bdffb-ola-3-qa/resultados",
+  "reglas": [
+    "En el modelo de dos copias con el triángulo de B₀/T, los márgenes son nulos, los grados por pareja son k−1 más las sumas de Δ y el mayor I que evita v tiene exactamente L índices, en los casos chicos enumerados.",
+    "Las desigualdades finitas que usan las ramas R y V se cumplen en los casos chicos enumerados; no prueban la asintótica.",
+    "Todo enlace relativo de README, MAPA, AGENTS, docs/, review/ y la nota de caminos apunta a algo que existe y que está versionado si el origen lo está."
+  ],
+  "precondiciones": [],
+  "casos": [
+    {
+      "id": "caminos",
+      "comando": ["python", "-B", "review/factory/c540774bdffb-ola-3-qa/test_caminos.py"],
+      "cwd": ".",
+      "timeoutMs": 30000,
+      "requisitos": ["R1", "R3"],
+      "falla": "Un signo, el corrimiento final o la exclusión de v mal escritos rompen los márgenes o dejan un I mayor que L; o la nota de caminos enlaza algo que no está en el repo.",
+      "cubre": ["review/factory/c540774bdffb-ola-3-qa/test_caminos.py", "documentos/caminos_nuevos_2026-12-14.md"]
+    },
+    {
+      "id": "controles-RV",
+      "comando": ["python", "-B", "review/2026-12-23/ramas_RV/gate_rv_controles.py"],
+      "cwd": ".",
+      "timeoutMs": 60000,
+      "requisitos": ["R2"],
+      "falla": "Una cota de cruce, de h_W, de contracción o de residuos falsa en casos chicos.",
+      "cubre": ["review/2026-12-23/ramas_RV/gate_rv_controles.py"]
+    },
+    {
+      "id": "enlaces-repo",
+      "comando": ["python", "-B", "review/factory/53b93a1e3d57-ola-2-enlaces.py", "."],
+      "cwd": ".",
+      "timeoutMs": 30000,
+      "requisitos": ["R3"],
+      "falla": "Un enlace relativo de los documentos de entrada o de review/ queda roto.",
+      "cubre": ["README.md", "MAPA.md", "AGENTS.md", "docs/", "review/"]
+    }
+  ],
+  "mutaciones": []
+}

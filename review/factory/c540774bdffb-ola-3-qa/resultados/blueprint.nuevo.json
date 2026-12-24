@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "estados": [
+    {"id": "docs-entrada", "nombre": "README, MAPA, AGENTS, nota de caminos y review/", "url": "CLI", "observado": false},
+    {"id": "pruebas-papel", "nombre": "Ramas A₀, B₀, C₀, D₀, T, P, B₂, E₁, (P), R y V con sus gates", "url": "CLI", "observado": false},
+    {"id": "controles", "nombre": "Controles exactos del triángulo y de R y V", "url": "CLI", "observado": false}
+  ],
+  "transiciones": [],
+  "flujos": [
+    {"id": "llegar-al-estado", "nombre": "Ir del README al veredicto de cada camino y a su gate", "valor": "alto", "estados": ["docs-entrada", "pruebas-papel"], "observado": false, "origen": "README.md"},
+    {"id": "rehacer-controles", "nombre": "Repetir los controles finitos que respaldan los gates", "valor": "alto", "estados": ["controles"], "observado": false, "origen": "review/2026-12-14/caminos/GATE_A0_B0_C0_T_P.md"}
+  ],
+  "elementos": []
+}

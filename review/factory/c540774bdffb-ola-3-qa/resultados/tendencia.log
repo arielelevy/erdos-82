@@ -1,0 +1,26 @@
+== Corridas (las últimas 7) ==
+2026-12-24 02:16  completa  3/3 pasaron  estado 0096f2a1
+2026-12-24 02:16  completa  3/3 pasaron  estado 0096f2a1
+2026-12-24 02:17  parcial  2/2 pasaron  estado 0096f2a1
+2026-12-24 02:17  parcial  2/2 pasaron  estado e7e4ca2a
+2026-12-24 02:18  completa  2/3 pasaron  estado 79928ea5
+2026-12-24 02:18  parcial  2/2 pasaron  estado c77b85d5
+2026-12-24 02:18  completa  3/3 pasaron  estado c77b85d5
+
+== Casos inestables (mismo código, resultado distinto) ==
+Ninguno.
+
+== Zonas frágiles (rutas de "cubre" con más fallas en estas corridas) ==
+README.md: 1 fallas en 1 casos (enlaces-repo)
+MAPA.md: 1 fallas en 1 casos (enlaces-repo)
+AGENTS.md: 1 fallas en 1 casos (enlaces-repo)
+docs: 1 fallas en 1 casos (enlaces-repo)
+review: 1 fallas en 1 casos (enlaces-repo)
+
+== Tiempos ==
+Ningún caso se enlenteció de forma notable (o hay menos de 4 corridas sanas por caso).
+
+== Mutación ==
+2026-12-24 02:17  75% (3 de 4)
+2026-12-24 02:17  100% (4 de 4)
+2026-12-24 02:18  100% (4 de 4)

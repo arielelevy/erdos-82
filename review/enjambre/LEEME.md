@@ -22,6 +22,35 @@ Segunda pasada por la VM, de 11:32 a 12:01 UTC, por pedido de Ariel. Los 19 fren
 | 18 | fable | techo de 13 | PROBADO con sus etiquetas («módulo N»): no hay construcción con `F = o(√n)`, sólo una barrera para etiquetas escalares Lipschitz |
 | 19 | opus | `tilt_window` de 01 | PROBADO: `b = b(C)` compila como lema local y `Trials` es uniforme en `(b, M)`. El umbral global sigue siendo lectura |
 
+### Estado aceptado, contra el criterio del objetivo `2f665948`
+
+El criterio pide que todo PROBADO o REFUTADO tenga gate de un agente distinto del autor. **Varios informes del
+enjambre se etiquetan PROBADO sin ese gate.** La coordinadora los acepta sólo con la etiqueta de la derecha:
+
+| Informe | Etiqueta del autor | Gate de otro agente | Etiqueta aceptada |
+|---|---|---|---|
+| 02, lema y encaje en Lean | PROBADO | 15 | PROBADO (un gate) |
+| 03, filas 1 a 3, Lean | PROBADO | 14 | PROBADO (un gate) |
+| 03, fila 4, necesidad de `β < 2ξ` | PROBADO en papel | no (sólo la cuenta de normas, rehecha por la coordinadora) | PARCIAL |
+| 03, umbral `exp₅`; 02, `exp₆`; 16, `exp₄` | lectura | 16 para la suma | PARCIAL: lectura candidata |
+| 01, obstrucción y lema local | REFUTADO / PROBADO | 19 | con gate |
+| 04, puntos 1, 2, 3 y 5 (tamaños, `Tiny`, Part028–030, factorial) | PROBADO (cuenta, papel) | **no** | PARCIAL: probado según su autor, sin gate |
+| 04, última fila de su tabla | PARCIAL | 16 la refuta | REFUTADO |
+| 05, T1 a T3 | PROBADO | 17 | PROBADO **sobre `HasSample`**, no sobre la arquitectura |
+| 05, T5 | PROBADO | 17: la aritmética pasa | PROBADO (un gate), como cota de esa construcción |
+| 05, T4 y P1 | PROBADO | 17: T4 queda superado; P1 es falso para `1/3 < c < 1` | REFUTADO en esa forma |
+| 05, R1, R2, D1 y §4–§5 | PROBADO o PARCIAL | **no**: 17 no los revisó | PARCIAL: sin gate |
+| 06, todo (§1 a §5) | PROBADO por partes | **no** | PARCIAL: sin gate |
+| 07, todo (órbitas, Toeplitz, composición) | PROBADO por partes, con citas sin leer | **no** | PARCIAL: sin gate |
+| 13, U, P, N″, B, B1 y B2 | PROBADO (B «módulo N″») | 18 | con gate, «módulo N» |
+| 14, 15, 17 y 19: lemas nuevos en Lean del propio gate | PROBADO (Lean) | **no**: compilan, nadie los cotejó | PARCIAL: compila, sin gate |
+| 08, 09, 11 | son gates | — | valen como segundo o tercer gate de H, K, 4.3, N y los enunciados |
+| 10 y 12 | PARCIAL | — | PARCIAL |
+
+**Abierto al cierre:** gate de 04, 06 y 07; decidir que ningún `∀ᶠ` supera `exp₄`; calcular `c`; leer la Prop. 4.1
+de Alon–Linial–Meshulam; cotejar lo que 10 dice del borrador ajeno; el gate multiagente de H, K, 4.3 y N; la frase
+del resumen de la v3 (l. 69–71); la revisión a mano y la compilación de la v3.
+
 **Qué no es esto.** Ningún gate es multiagente. La tasa `F(n) ≥ c·log n·(log₄ n)^{1/5}/(log₅ n)^{6/5}` es lectura
 candidata: falta decidir que ninguno de los 249 `∀ᶠ` del proyecto supera `exp₄`, y `c` no está calculada.
 La coordinadora no leyó los informes 06, 07, 10, 13 ni 17 a 19 más allá de su veredicto.

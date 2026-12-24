@@ -19,7 +19,11 @@
 >   Cuellos en `exp₄`: `tilt_window`, `prior_density` (Part013:235) y `pattern_uniform` (Part008:1339). El recorte
 >   de 01 (`b = b(C)`) compila como lema local (gate 19) y no baja nada sumado a los otros. ⛔ «piso `exp₃`» de L y
 >   la última fila de la tabla de 04. ⛔ La barrera `O(log² n)` «de la arquitectura» (05): el gate 17 la deja en
->   teoremas sobre `HasSample`; `rowbound` es un artefacto. Detalle: `review/enjambre/LEEME.md`.
+>   teoremas sobre `HasSample`; `rowbound` es un artefacto. Techo (13; gate 18): no hay construcción con
+>   `F = o(√n)`, sólo una barrera «módulo N». **Sin gate, valen como PARCIAL aunque su autor diga PROBADO:** 04
+>   (tamaños, `Tiny`, factorial), 06 (régimen `F < n^c`) y 07 (`F(R − v)`: `√m` en transitivos de orden potencia de
+>   primo y Cayley resolubles). **Abierto:** que ningún `∀ᶠ` supere `exp₄`; calcular `c`. Tabla de etiquetas
+>   aceptadas y lista de abiertos: `review/enjambre/LEEME.md`.
 > - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): el paso 2 de R se deduciría de Alon–Linial–Meshulam
 >   1991, Prop. 4.1 (**fuente sin leer acá**), y un caso de K1 lo cubriría Isaev–McKay 2025 (arXiv:2508.18731), no
 >   citado en K ni en la v3. Citas propuestas y **sin aplicar**: `review/nube/CITAS_PROPUESTAS.md`.

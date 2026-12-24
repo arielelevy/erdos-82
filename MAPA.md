@@ -15,7 +15,10 @@
   teorema final (`choose_sparse`, 02 y gate 15; extracción simultánea, 03 y gate 14), cada gate de un agente del
   otro modelo. Con los dos la lectura bajaría de `exp₇` a `exp₄` (informe 16): **candidata, no teorema**. Cuellos:
   `tilt_window`, `prior_density` y `pattern_uniform`. ⛔ «piso `exp₃`» de L. ⛔ La barrera `O(log² n)` de 05 como
-  barrera «de la arquitectura» (gate 17). Detalle: `review/enjambre/LEEME.md`.
+  barrera «de la arquitectura» (gate 17): vale sólo sobre `HasSample`. ⛔ La última fila de la tabla de 04. El
+  recorte de 01 compila como lema local (gate 19) y no baja nada. Techo (13; gate 18): sin construcción con
+  `F = o(√n)`. **Sin gate, valen como PARCIAL:** 04, 06 y 07. **Abierto:** que ningún `∀ᶠ` supere `exp₄`; `c`.
+  Etiquetas aceptadas y abiertos: `review/enjambre/LEEME.md`.
 - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): paso 2 de R ← Alon–Linial–Meshulam 1991 (fuente sin
   leer acá); caso de K1 ← Isaev–McKay 2025. Citas propuestas, sin aplicar: `review/nube/CITAS_PROPUESTAS.md`.
 - **Q₀ probada** como corolario (`Q0.lean`). El filtro Q₀ ⇒ #82 queda sin objeto; TR no se probó.

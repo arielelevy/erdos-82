@@ -79,6 +79,12 @@ TANDA4=(
   "45_conciliacion_de_umbrales:claude-fable-5-2"
 )
 TODOS=("${FRENTES[@]}" "${TANDA2[@]}" "${TANDA3[@]}" "${TANDA4[@]}")
+# Tandas 5 en adelante: una lista «encargo:modelo» por línea en tandas/tandaN.lista, junto a este script.
+DIR_TANDAS="$(dirname "$YO")/tandas"
+for _l in "$DIR_TANDAS"/tanda*.lista; do
+  [[ -f "$_l" ]] || continue
+  mapfile -t _x < "$_l"; TODOS+=("${_x[@]}")
+done
 
 instalar() {
   command -v node >/dev/null || { echo "falta Node: correr antes la instalación de erdos4 de Lienzo"; exit 2; }
@@ -131,14 +137,17 @@ _login() {
 }
 
 # Agrega la segunda tanda: clona del bundle nuevo (que ya trae los informes de la primera) y lanza sólo los
-# frentes de la tanda pedida (2, 3 o 4; por defecto 2) que todavía no tienen carpeta. Si el enjambre sigue corriendo, suma ventanas a esa sesión.
+# frentes de la tanda pedida (por defecto 2) que todavía no tienen carpeta. Si el enjambre sigue corriendo, suma ventanas a esa sesión.
 sumar() {
-  local bundle="${1:?falta el bundle del repo}" plazo="${2:-$PLAZO_DEF}" tanda="${3:-2}" par id dir enc
+  local bundle="${1:?falta el bundle del repo}" plazo="${2:-$PLAZO_DEF}" tanda="${3:-2}" par id dir enc x
   local -a pend=()
   [[ "$plazo" =~ ^[0-9]+$ ]] || { echo "el plazo tiene que ser un entero de segundos"; exit 2; }
   (( plazo >= 600 && plazo <= PLAZO_MAX )) || { echo "plazo fuera de rango: de 600 a $PLAZO_MAX s"; exit 2; }
-  [[ "$tanda" =~ ^[234]$ ]] || { echo "la tanda tiene que ser 2, 3 o 4"; exit 2; }
-  local -n lista="TANDA$tanda"
+  [[ "$tanda" =~ ^[0-9]+$ ]] || { echo "la tanda tiene que ser un número"; exit 2; }
+  local -a lista=()
+  if (( tanda >= 2 && tanda <= 4 )); then local -n _t="TANDA$tanda"; lista=("${_t[@]}")
+  elif [[ -f "$DIR_TANDAS/tanda$tanda.lista" ]]; then mapfile -t lista < "$DIR_TANDAS/tanda$tanda.lista"
+  else echo "no existe la tanda $tanda"; exit 2; fi
   [[ -f "$bundle" ]] || { echo "no existe el bundle $bundle"; exit 2; }
   bundle="$(readlink -f "$bundle")"
   [[ -d "$BASE/frentes" ]] || { echo "no hay enjambre al que sumar: primero 'arrancar'"; exit 2; }
@@ -154,6 +163,11 @@ sumar() {
     enc="$dir/$DIR_ENC/encargos/$id.md"
     [[ -f "$enc" ]] || { echo "falta el encargo $enc"; exit 2; }
     { cat "$dir/$DIR_ENC/comun.md"; echo; cat "$enc"; } > "$BASE/logs/$id.prompt"
+    # Siembra: los informes que otros frentes ya entregaron quedan a la vista del nuevo, sin pisar nada.
+    mkdir -p "$dir/review/enjambre"
+    for x in "$BASE"/frentes/*/review/enjambre; do
+      [[ "$x" == "$dir/review/enjambre" ]] || cp -rn "$x/." "$dir/review/enjambre/" 2>/dev/null || true
+    done
   done
   if ! tmux has-session -t "$SESION" 2>/dev/null; then
     date -u +%s > "$BASE/inicio"; echo "$plazo" > "$BASE/plazo"
@@ -204,9 +218,9 @@ _frente() {
   local id="$1" modelo="$2" plazo="$3" rc=0 herramientas="Read,Glob,Grep,Write,Edit,Bash"
   local entrada="$BASE/logs/$id.prompt"
   local -a extra=()
-  # Los frentes 10, 12 y 36 leen páginas de terceros: van con web y sin consola, para que un texto ajeno no pueda
+  # Los frentes 10, 12, 36 y los que terminan en _web leen páginas de terceros: van con web y sin consola, para que un texto ajeno no pueda
   # hacerles ejecutar comandos en una máquina donde está el login de Claude.
-  [[ "$id" == 10_* || "$id" == 12_* || "$id" == 36_* ]] && herramientas="Read,Glob,Grep,Write,Edit,WebSearch,WebFetch"
+  [[ "$id" == 10_* || "$id" == 12_* || "$id" == 36_* || "$id" == *_web ]] && herramientas="Read,Glob,Grep,Write,Edit,WebSearch,WebFetch"
   if [[ "${4:-}" == continuar ]]; then extra=(--continue); entrada="$BASE/logs/reanudar.prompt"; fi
   cd "$BASE/frentes/$id"
   timeout --signal=TERM --kill-after=60 "$plazo" \

@@ -78,7 +78,7 @@ bash "$S" sumar "$T/repo.bundle" 600 || falla "sumar devolvió error"
 [ "$(bash "$S" sumar "$T/repo.bundle" 600 | grep -c 'ya está lanzada')" = 1 ] || falla "sumar dos veces no debería relanzar"
 # Tanda 3: veintitrés frentes más, elegidos por el tercer argumento; el 36 va con web y sin consola.
 antes="$(wc -l < "$HOME/args.log")"
-bash "$S" sumar "$T/repo.bundle" 600 5 >/dev/null 2>&1 && falla "sumar aceptó una tanda que no existe"
+bash "$S" sumar "$T/repo.bundle" 600 99 >/dev/null 2>&1 && falla "sumar aceptó una tanda que no existe"
 bash "$S" sumar "$T/repo.bundle" 600 3 || falla "sumar la tanda 3 devolvió error"
 [ "$(( $(wc -l < "$HOME/args.log") - antes ))" = 24 ] || falla "la tanda 3 debería hacer la consulta de login y lanzar veintitrés frentes"
 [ "$(tail -n 23 "$HOME/args.log" | grep -c -- 'WebSearch,WebFetch$')" = 1 ] || falla "sólo el frente 36 debería ir con web y sin consola"

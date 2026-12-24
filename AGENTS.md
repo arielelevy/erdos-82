@@ -24,6 +24,9 @@
 >   presentarlo como novedad. No dice nada de `f(n)`. **No sale del repo sin gate multiagente.**
 >   Las ventanas disjuntas también son suyas. N ya está en `v3_propuesta.tex` (`GATE_v3.md`, un agente: pasa; sin compilar).
 >   Su material nuevo, apéndice incluido, **no tiene revisión a mano**, y el texto lo dice.
+>   Segundo gate de N, de una sesión en la nube (`review/nube/GATE2_N.md`): pasa con H y K1 supuestas, y la v3
+>   enuncia lo mismo que N. **Pendiente en la v3:** el resumen dice que las dos hipótesis «are proved here»; para la
+>   4.3 se prueba `K₀` donde la v2 pedía `1+o(1)`, y falta esa salvedad (l. 71). `c` es vacua a todo `n` accesible.
 > - Ramas R y V (`c540774b`, ola 2): los dos primeros lemas están **probados, con gate de un agente**
 >   (`review/2026-12-23/ramas_RV/GATE_RV.md`). R: diversidad + Fourier. V: reducción a E₁. Bajo `F ≤ K log n` las
 >   dos son vacuas para `n` grande, y ninguna acerca una tasa.

@@ -53,7 +53,8 @@ bash "$S" juntar
 grep -q '?? review/enjambre/' "$HOME/enjambre82/resultados/logs/01_tasa_tilt_window.status" || falla "el estado de git no muestra el informe nuevo"
 # A mitad de la corrida: un frente sin terminar y sin informe no impide traer lo de los otros nueve.
 rm "$HOME/enjambre82/frentes/03_tasa_get_smalls/review/enjambre/03_tasa_get_smalls.md" "$HOME/enjambre82/logs/03_tasa_get_smalls.fin"
-bash "$S" estado | grep -q '^03_tasa_get_smalls · corriendo · sin informe$' || falla "estado no muestra al frente 03 corriendo y sin informe"
+# Sin «grep -q» sobre la tubería: corta la lectura, estado muere por SIGPIPE y pipefail lo cuenta como falla.
+[ "$(bash "$S" estado | grep -c '^03_tasa_get_smalls · corriendo · sin informe$')" = 1 ] || falla "estado no muestra al frente 03 corriendo y sin informe"
 bash "$S" juntar >/dev/null
 [ "$(tar -tzf "$HOME/enjambre82/resultados.tgz" | grep -c 'resultados/informes/[0-9][0-9]_.*\.md$')" = 9 ] || falla "a mitad de la corrida el tgz debería traer nueve informes"
 echo "PRUEBA OK"

@@ -1,0 +1,10 @@
+copias idénticas: 27 de 27
+Bounty.target : Filter.Tendsto (fun n => ↑(Erdos82.F n) / Real.log ↑n) Filter.atTop Filter.atTop
+'Bounty.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+choose_sparse usa Real.log: true
+arbol: salida=0
+--- control: el mismo archivo contra el original
+Bounty.target : Filter.Tendsto (fun n => ↑(Erdos82.F n) / Real.log ↑n) Filter.atTop Filter.atTop
+'Bounty.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+choose_sparse usa Real.log: false
+original: salida=0

@@ -1,0 +1,28 @@
+Flat03.lean:96:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.RankLE.pad`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Flat03.lean:109:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.cost_nonneg`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Flat03.lean:117:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.cost_symm`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Flat03.lean:195:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.cost_self`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Bounty.Regular82.Pool.pool_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Pool.xi_inv_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'target_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 segundos=6

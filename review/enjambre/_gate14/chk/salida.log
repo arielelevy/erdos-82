@@ -1,0 +1,104 @@
+Flat03.lean:96:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.RankLE.pad`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Flat03.lean:109:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.cost_nonneg`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Flat03.lean:117:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.cost_symm`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Flat03.lean:195:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.cost_self`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Bounty.Regular82.Pool.pool_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Pool.xi_inv_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'target_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Bounty.Regular82.Pool.pool_lemma_flat : ∀ {H : ℝ},
+  Bounty.Regular82.Pool.SplitLemma → Bounty.Regular82.Ent.GGMT 2 H → 1 ≤ H → Bounty.Regular82.Pool.PoolLemma
+@Bounty.Regular82.Pool.pool_explicit : ∀ {H : ℝ},
+  Bounty.Regular82.Pool.SplitLemma →
+    Bounty.Regular82.Ent.GGMT 2 H →
+      1 ≤ H →
+        ∀ (C ρ σ M B : ℝ),
+          0 < C →
+            0 < ρ →
+              ρ < 1 / 4 →
+                0 < σ →
+                  σ < 1 / 4 →
+                    0 < M →
+                      0 < B →
+                        ∃ D,
+                          0 < D ∧
+                            ∀ᶠ (n : ℕ) in Filter.atTop,
+                              ∀ {V : Type} [inst : Fintype V] (G : SimpleGraph V) (R : Set V),
+                                R.ncard = n →
+                                  Bounty.Regular82.Rich.IsRich G R ρ σ →
+                                    (∀ S ⊆ R, Bounty.Regular82.Regular G S → ↑S.ncard ≤ C * Real.log ↑R.ncard) →
+                                      Bounty.Regular82.Pool.Conclusion G R σ D (Bounty.Regular82.Pool.xi H σ D) M B
+                                        (Real.exp (-(Real.log ↑n / Real.log (Real.log ↑n))))
+@Bounty.Regular82.Pool.four_at_once : ∀ {C ρ σ M H : ℝ},
+  Bounty.Regular82.Pool.SplitLemma →
+    Bounty.Regular82.Ent.GGMT 2 H →
+      1 ≤ H →
+        0 < C →
+          0 < ρ →
+            ρ < 1 / 4 →
+              0 < σ →
+                σ < 1 / 4 →
+                  0 < M →
+                    ∃ D,
+                      0 < D ∧
+                        ∀ᶠ (n : ℕ) in Filter.atTop,
+                          ∀ {V : Type} [inst : Fintype V] (G : SimpleGraph V) (R : Set V),
+                            Bounty.Regular82.Pool.Context G R n C ρ σ →
+                              Bounty.Regular82.Pool.Four G R (↑n ^ (1 - σ / 1024)) (D * Real.log ↑n)
+                                (Bounty.Regular82.Pool.power n (Bounty.Regular82.Pool.xi H σ D))
+                                (Bounty.Regular82.Pool.err n M)
+@Bounty.Regular82.Pool.const_split : ∀ {C ρ σ M : ℝ},
+  Bounty.Regular82.Pool.SplitLemma →
+    0 < C →
+      0 < ρ →
+        ρ < 1 / 4 →
+          0 < σ →
+            σ < 1 / 4 →
+              0 < M →
+                ∃ D,
+                  0 < D ∧
+                    ∀ᶠ (n : ℕ) in Filter.atTop,
+                      ∀ {V : Type} [inst : Fintype V] (G : SimpleGraph V) (R : Set V),
+                        Bounty.Regular82.Pool.Context G R n C ρ σ →
+                          ∀ W ⊆ R,
+                            Bounty.Regular82.Pool.wide n σ ≤ ↑W.ncard →
+                              Bounty.Regular82.Pool.HasSplit G W (Bounty.Regular82.Pool.power n (σ / 16384))
+                                (D * Real.log ↑n) (Bounty.Regular82.Pool.err n M ^ 3 / 2000)
+@Bounty.Regular82.Pool.xi_inv_le : ∀ {σ H : ℝ},
+  1 ≤ H →
+    0 < σ →
+      ∀ {D : ℝ},
+        0 < D →
+          (Bounty.Regular82.Pool.xi H σ D)⁻¹ ≤
+            128 * Real.exp (2 * Real.log 2 * (100 * H * Real.log 8 * (1 + 16384 * Real.log 2 * (D / σ)) + 1))
+target_flat : Filter.Tendsto (fun n => ↑(Erdos82.F n) / Real.log ↑n) Filter.atTop Filter.atTop
+Bounty.target : Filter.Tendsto (fun n => ↑(Erdos82.F n) / Real.log ↑n) Filter.atTop Filter.atTop
+def Bounty.Regular82.Pool.xi : ℝ → ℝ → ℝ → ℝ :=
+fun H σ D => 1 / (128 * 2 ^ (2 * Bounty.Regular82.Pool.depth H σ D))
+def Bounty.Regular82.Pool.depth : ℝ → ℝ → ℝ → ℕ :=
+fun H σ D => ⌈100 * H * Real.log 8 / Bounty.Regular82.Pool.capL σ D⌉₊
+def Bounty.Regular82.Pool.capL : ℝ → ℝ → ℝ :=
+fun σ D => Min.min 1 (σ / 4096 / (4 * D * Real.log 2))
+'Bounty.Regular82.Pool.four_at_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Pool.pool_lemma_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Pool.const_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 segundos=6

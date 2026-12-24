@@ -11,14 +11,19 @@
 >   (`GATE_L.md`): pasan los exponentes; **no se decidió** que ningún umbral sin leer supere `exp₇`.
 >   La ola 2, que iba a decidirlo, quedó **PARCIAL** (`review/factory/2f665948b081-ola-2-a.md`): hay listado de
 >   apariciones y falta la tabla `M_umbrales.md`. Decisión del 23/12: no completarla ni pasarla a otro modelo.
->   **Enjambre del 24/12 en `erdos4`** (`review/enjambre/`, 13 frentes, 6 completos y 7 cortados por el cupo): dos
->   recortes **candidatos, de un agente, sin gate y sin recompilar**: `choose_sparse` con testigo logarítmico (02) y
->   extracción simultánea de los cuatro bloques (03, 582 líneas de Lean). Si los dos se confirman, la lectura
->   bajaría de `exp₇` a `exp₄`, con `prior_density` (Part013:235) como segundo cuello (04); el «piso `exp₃`» de L
->   queda en duda. Revisión a mano de la coordinadora, que no es gate: `review/enjambre/REVISION_coordinadora.md`.
+>   **Enjambre del 24/12 en `erdos4`** (`review/enjambre/`, 19 frentes, todos terminados): dos recortes de la prueba
+>   de Howe **compilan** (Lean 4.36.0, tres axiomas habituales) y llegan al teorema final: `choose_sparse` con
+>   testigo logarítmico (02; gate 15) y extracción simultánea de los cuatro bloques (03, `Flat03.lean`; gate 14, con
+>   mutaciones). **Cada gate es de un agente, del otro modelo.** Con los dos, la lectura bajaría de `exp₇` a `exp₄`
+>   (informe 16, tabla línea por línea): **lectura candidata, no teorema**, con las salvedades de `GATE_L.md`.
+>   Cuellos en `exp₄`: `tilt_window`, `prior_density` (Part013:235) y `pattern_uniform` (Part008:1339). El recorte
+>   de 01 (`b = b(C)`) compila como lema local (gate 19) y no baja nada sumado a los otros. ⛔ «piso `exp₃`» de L y
+>   la última fila de la tabla de 04. ⛔ La barrera `O(log² n)` «de la arquitectura» (05): el gate 17 la deja en
+>   teoremas sobre `HasSample`; `rowbound` es un artefacto. Detalle: `review/enjambre/LEEME.md`.
 > - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): el paso 2 de R se deduciría de Alon–Linial–Meshulam
 >   1991, Prop. 4.1 (**fuente sin leer acá**), y un caso de K1 lo cubriría Isaev–McKay 2025 (arXiv:2508.18731), no
 >   citado en K ni en la v3. Citas propuestas y **sin aplicar**: `review/nube/CITAS_PROPUESTAS.md`.
+>   El frente 10 del enjambre dice además que N2 y la forma de N1 están en un borrador público ajeno (sin cotejar).
 > - **Q₀ probada** como corolario (`Q0.lean`). El filtro Q₀ ⇒ #82 queda sin objeto; TR no se probó.
 > - Los corolarios «si `F ≤ K log n`…» con `K` fijo son vacuos para `n` grande. E₁, (P) y B₂ valen en forma cuantitativa.
 > - **Hipótesis 4.1 de la v2:** probada (H), con gate de un agente; usa Barvinok–Hartigan, Teor. 1.4, cotejado con

@@ -1,0 +1,24 @@
+Gate terminado: los cinco puntos pasan. `Flat03.lean` prueba lo que el informe 03 afirma en sus filas 1, 2 y 3 (extracción simultánea, cota de `1/ξ` y encaje con Howe). Es gate de un agente, no multiagente.
+
+| Punto | Resultado |
+|---|---|
+| 1. Redefiniciones u ocultamientos | pasa |
+| 2. Tipos de `pool_lemma_flat` y `target_flat` | pasa |
+| 3. `xi H σ D` como una exponencial en `D/σ` | pasa, con salvedad |
+| 4. Hipótesis nuevas o umbrales altos | pasa, con precisión |
+| 5. Recompilación y mutaciones | pasa |
+
+- **Punto 1:** el archivo no tiene `set_option`, `instance`, `notation`, `hiding` ni `sorry`. Con nombres completos, los enunciados finales sólo mencionan definiciones del proyecto más `Pool.xi`.
+- **Punto 2:** lo decide Lean. Compilan `example : target_flat = Bounty.target := rfl` y la igualdad análoga entre `pool_lemma_flat` y `pool_of_ggmt` de Howe, que sólo tipan si los enunciados coinciden.
+- **Punto 3:** el `D` de `ξ` es el que entrega `const_split`, sin tocar. Vale `D = D₀·(1 + log(2048/σ))`, con `D₀` la constante de `SplitLemma`; es el mismo término que el `d` del primer nivel del camino viejo. No depende de `H`, `ξ` ni `n`.
+  - **Salvedad:** `D₀` y `H` son testigos existenciales, y Lean no dice nada de su tamaño en `C`. «`1/ξ` es `exp₁` en `H·D/σ`» está probado; «`exp₁` en `C`» sigue siendo lectura de `L_contraste.md`, que no revisé.
+- **Punto 4:** no hay hipótesis nuevas; el camino viejo pedía lo mismo más `Extraction`. `ξ` entra en un solo umbral, `log n ≥ log 6/ξ` (l. 406).
+  - **Precisión:** ese umbral es lineal en `1/ξ`, pero leído en `n` es `exp₂(O(H·D/σ))`, no `exp₁`. El informe 03 ya lo anota así.
+  - El umbral de `SplitLemma` es opaco y compartido con el camino viejo.
+- **Punto 5:** recompilé la copia (mismo `sha256`) con Lean 4.36.0: `rc=0` y sólo `propext`, `Classical.choice` y `Quot.sound`, también para `four_at_once`, `const_split` y `pool_lemma_flat`. Las cinco mutaciones de una línea dejan de compilar. Las cuatro que tocan `xi`, `depth` o `capL` rompen además `four_at_once` (l. 532, 402 y 399), así que la prueba no es vacía.
+
+Fuera de este gate quedan la fila 5 del informe 03 (umbral `exp₅` en `n`), su fila 4 (en papel) y los umbrales de `get_ordinary`. No leí las pruebas internas de los lemas de Howe que el archivo invoca; están en el proyecto ya recompilado.
+
+El informe está en `review/enjambre/14_gate_lean_extraccion_simultanea.md`; las copias, mutaciones y salidas, en `review/enjambre/_gate14/`.
+
+ESTADO: PROBADO, los cinco puntos pasan; el tamaño de `D` en `C` y el umbral `exp₅` quedan fuera de este gate.

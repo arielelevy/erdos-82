@@ -1,7 +1,35 @@
-# Resultados del enjambre en erdos4 · 24/12/2026 · sin commitear
+# Resultados del enjambre en erdos4 · 24/12/2026
 
 Encargos y script: `review/factory/enjambre-vm-2026-12-23/`. Trece sesiones de Claude Code dentro de la VM, cada una
 de **un agente y sin gate**. **Nada de esto es un resultado aceptado ni sale del repo.**
+
+## Estado final · 24/12, 12:01 UTC (manda sobre lo de abajo, que es la foto de la madrugada)
+
+Segunda pasada por la VM, de 11:32 a 12:01 UTC, por pedido de Ariel. Los 19 frentes terminaron con `rc=0`.
+
+- **Reanudados** (`enjambre.sh reanudar`, con `claude --continue`): los siete cortados por el cupo (01, 03, 05, 06,
+  07, 10 y 13) retomaron su conversación y entregaron. Sus informes de abajo quedaron reemplazados por los finales.
+- **Lean de 02 y 03** (`_gate_lean/`): compilan con Lean 4.36.0; `#print axioms` da `propext`, `Classical.choice`
+  y `Quot.sound` para `choose_sparse_log`, `weight_forced`, `pool_explicit`, `xi_inv_le` y `target_flat`.
+- **Segunda tanda** (`enjambre.sh sumar`): seis gates, cada uno de un agente y del modelo que no escribió lo revisado.
+
+| # | Modelo | Revisa | Veredicto del gate |
+|---|---|---|---|
+| 14 | fable | Lean de 03 | PROBADO: pasan los cinco puntos; recompiló y cinco mutaciones dejan de compilar. No cubre el umbral `exp₅` de 03 ni el tamaño de `D` en `C` |
+| 15 | opus | Lean de 02 | PROBADO: el testigo logarítmico llega compilado al teorema final por dos caminos; nada usa el valor de `α`. La altura `exp₆` es lectura |
+| 16 | fable | 02 + 03 juntos | PARCIAL: `exp₄` como lectura, con tabla línea por línea. Tercer cuello `pattern_uniform` (Part008:1339). Refuta la última fila de la tabla de 04. El recorte de 01 no baja nada |
+| 17 | opus | barrera de 05 | PARCIAL: T1–T3 valen como teoremas sobre `HasSample`; `rowbound` es un artefacto y la barrera no vale para «la arquitectura» |
+| 18 | fable | techo de 13 | PROBADO con sus etiquetas («módulo N»): no hay construcción con `F = o(√n)`, sólo una barrera para etiquetas escalares Lipschitz |
+| 19 | opus | `tilt_window` de 01 | PROBADO: `b = b(C)` compila como lema local y `Trials` es uniforme en `(b, M)`. El umbral global sigue siendo lectura |
+
+**Qué no es esto.** Ningún gate es multiagente. La tasa `F(n) ≥ c·log n·(log₄ n)^{1/5}/(log₅ n)^{6/5}` es lectura
+candidata: falta decidir que ninguno de los 249 `∀ᶠ` del proyecto supera `exp₄`, y `c` no está calculada.
+La coordinadora no leyó los informes 06, 07, 10, 13 ni 17 a 19 más allá de su veredicto.
+
+**Consumo de la segunda pasada** (medido con `tokens.py`): 346.902 tokens de salida, 3.536.555 de entrada y
+26.631.108 leídos de caché, en 13 sesiones. **VM:** 29 minutos, unos 2,4 USD; el día (UTC) suma unos 20,5 USD.
+
+**En la VM quedó:** `~/enjambre82/` completo, las transcripciones y la sesión de Claude de Ariel, sin tocar.
 
 ## Qué corrió
 - Arranque 03:08:28 UTC; el último frente terminó antes de las 03:29. Entre 6 y 13 minutos por frente.

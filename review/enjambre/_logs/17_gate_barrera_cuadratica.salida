@@ -1,0 +1,14 @@
+La barrera `O(log² n)` del frente 05 vale como teorema sobre `HasSample`, pero no para «la arquitectura», así que no cierra la vía hacia `n^c`. El gate termina en `ESTADO: PARCIAL`.
+
+- **T1, T2 y T3 pasan** contra las líneas de Lean citadas, con arreglos menores. En T2 faltaba controlar un término `2mq` para llegar a `O(log² n)` en `G(n,½)`. Escribí una versión que no lo necesita.
+- **`|X| ≤ |Y|²` es un artefacto.** Leí entera la prueba de `Moment.choose`: esa hipótesis sólo acota la media del déficit, y alcanza con acotar la suma de las demandas centradas.
+- **Aun sin ella, la cota cuadrática no cae.** El costo del segundo momento da por su cuenta `|X||Y| < (|S|+1)²`. Junto con `|X| ≤ |Y|²` queda `|X| < (|S|+1)^{4/3}`, más fuerte que lo que afirmaba el informe 05. Además refuta su lectura de que la interfaz admite `(log n)^{1+c}` para todo `c < 1`: para `c > 1/3` no puede.
+- **La versión amplia no se sigue.** Hay un banco de trazas exactas fijo, de tamaño constante, que completa regulares con `|X|` arbitrario. La barrera viene de elegir la muestra por segundo momento, no del banco. Ese ejemplo es artificial: no da ninguna tasa ni una variante que sirva en todo grafo.
+
+La cota producto, el relajamiento de `|X| ≤ |Y|²` y el contraejemplo compilan en Lean sin `sorry`, sólo con los axiomas estándar. El código está en el anexo del informe y no escribí en `~/howe82`. El resto de lo nuevo es en papel, y nada de lo nuevo tiene gate.
+
+No revisé R1, R2, D1 ni las secciones 4 y 5 del informe 05. Queda abierto si recortar los emisores según su grado hacia `X` permite esquivar la cota en un grafo cualquiera; es el siguiente paso que propongo.
+
+Creé por error un directorio vacío en `/tmp`, fuera de mi carpeta, y lo borré enseguida.
+
+El informe está en `review/enjambre/17_gate_barrera_cuadratica.md`, con el texto propuesto para corregir la etiqueta del 05.

@@ -1,0 +1,82 @@
+Flat03.lean:96:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.RankLE.pad`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Flat03.lean:109:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.cost_nonneg`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Flat03.lean:117:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.cost_symm`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Flat03.lean:195:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.cost_self`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Flat03.lean:330:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  min 1 (σ / 4096 / (4 * D * log 2))
+in the target expression
+  1 / min 1 (σ / 2048 / (4 * D * log 2)) ≤ 1 + 16384 * log 2 * (D / σ)
+
+case inl
+σ H : ℝ
+hH : 1 ≤ H
+hσ : 0 < σ
+D : ℝ
+hD : 0 < D
+h2 : 0 < log 2
+h8 : 0 < log 8
+hq : 0 < σ / 4096 / (4 * D * log 2)
+hl : 0 < capL σ D
+e : 1 / (σ / 4096 / (4 * D * log 2)) = 16384 * log 2 * (D / σ)
+hp : 0 < 16384 * log 2 * (D / σ)
+h : min 1 (σ / 4096 / (4 * D * log 2)) = 1
+⊢ 1 / min 1 (σ / 2048 / (4 * D * log 2)) ≤ 1 + 16384 * log 2 * (D / σ)
+Flat03.lean:331:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  min 1 (σ / 4096 / (4 * D * log 2))
+in the target expression
+  1 / min 1 (σ / 2048 / (4 * D * log 2)) ≤ 1 + 16384 * log 2 * (D / σ)
+
+case inr
+σ H : ℝ
+hH : 1 ≤ H
+hσ : 0 < σ
+D : ℝ
+hD : 0 < D
+h2 : 0 < log 2
+h8 : 0 < log 8
+hq : 0 < σ / 4096 / (4 * D * log 2)
+hl : 0 < capL σ D
+e : 1 / (σ / 4096 / (4 * D * log 2)) = 16384 * log 2 * (D / σ)
+hp : 0 < 16384 * log 2 * (D / σ)
+h : min 1 (σ / 4096 / (4 * D * log 2)) = σ / 4096 / (4 * D * log 2)
+⊢ 1 / min 1 (σ / 2048 / (4 * D * log 2)) ≤ 1 + 16384 * log 2 * (D / σ)
+Flat03.lean:399:37: error: Application type mismatch: The argument
+  min_le_right ?m.168 ?m.169
+has type
+  min ?m.168 ?m.169 ≤ ?m.169
+but is expected to have type
+  capL σ D ≤ σ / 4096 / (4 * D * log 2)
+in the application
+  (le_div_iff₀
+        (mul_pos
+          (mul_pos
+            (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4))
+              (Eq.refl (Nat.ble 1 4)))
+            hD)
+          (Mathlib.Meta.Positivity.log_pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+            (Eq.refl true)))).mp
+    (min_le_right ?m.168 ?m.169)
+'Bounty.Regular82.Pool.pool_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Bounty.Regular82.Pool.xi_inv_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'target_flat' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+rc=1 segundos=9

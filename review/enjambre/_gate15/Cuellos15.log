@@ -1,0 +1,3 @@
+'prior_density_forzosa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sender_log_forzosa' depends on axioms: [propext, Classical.choice, Quot.sound]
+salida=0

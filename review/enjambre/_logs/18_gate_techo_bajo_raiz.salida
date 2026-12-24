@@ -1,0 +1,24 @@
+El gate del frente 13 está entregado en `review/enjambre/18_gate_techo_bajo_raiz.md`: los enunciados del informe se sostienen con las etiquetas que el propio informe les pone, y no hay ninguna construcción con `F = o(√n)`.
+
+Es gate de un agente, por lectura, con dos controles de segundos. No abrí ningún `GATE*.md`.
+
+| Punto | Resultado |
+|---|---|
+| 1. Enunciados y etiquetas | Pasa. Rehíce las cuentas del Lema U, de U′, del Lema P y el álgebra de B2. |
+| 2. Cota `\|Σ_u η⁰_u\| ≤ C` | Pasa. N la usa como dice el informe, y con `p_e` variables la suma sí puede ser `Θ(√y)`. |
+| 3. N″ y los tipos en H, I, K | Pasa por lectura. Los tipos entran sólo por la cota de oscilación; K1, K2 y K3 están enunciados para `p_e` arbitrarias. |
+| 4. ¿Construcción o barrera? | Barrera, no construcción, y el informe lo dice bien. |
+| 5. Controles numéricos | El script corre y da lo declarado, pero la parte de B2 no controla la fórmula del texto. |
+
+- **Punto 2, control propio:** en un bloque de dos clases con grados medios desbalanceados en `1,5√y`, la suma da `0,54√y` a `y = 76800`; en el caso homogéneo queda en `−1,7`. Es un control del mecanismo, no prueba órdenes.
+- **Punto 2, precisión que el informe no trae:** con balance exacto la suma es `O(1)` aunque las `p_e` varíen. En el ejemplo del círculo que el informe propone, la obstrucción probablemente no aparece y el único hueco sería la Prop. llt. Esto es una cuenta mía linealizada, sin escribir: queda abierto.
+- **Punto 3, alcance:** no leí los pasos internos de la prueba de K1. No hace falta para decidir N″, pero sí para la corrección de N, que sigue con gate de un agente.
+- **Punto 4:** la barrera vale para modelos de aristas independientes con núcleo Lipschitz sobre una etiqueta escalar acotada, y es condicional a N. No dice nada de `f(n)` ni de dimensión `D ≥ 2`, ruido sobre un grafo fijo o aristas dependientes.
+- **Punto 5:** el script usa otra constante y otra cuenta de cubos que el texto, y con sus valores no puede fallar. La fórmula del texto la verifiqué a mano y es correcta.
+
+Tres salvedades que no bajan etiquetas:
+- La fila B1 del resumen omite la condición sobre `LR`; con `LR → 0` sería falsa. Vale con `LR` fijo.
+- «Cubre Dyson–McKay» supone aptitudes acotadas; ni el informe ni yo releímos esa fuente, así que queda sin decidir.
+- El informe llama «primer paso que falla» al de la Prop. cor, pero la Prop. llt va antes y tampoco tiene reemplazo escrito: son dos huecos.
+
+ESTADO: PROBADO — los enunciados del informe 13 se sostienen con sus etiquetas (B, B1 y B2 siguen «módulo N»); no hay construcción con `F = o(√n)`, sólo una barrera para etiquetas escalares Lipschitz.

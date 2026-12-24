@@ -1,0 +1,4 @@
+'Bounty.Regular82.Update.trials_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Update.trials_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Pool.pool_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Pool.pool_reordered' depends on axioms: [propext, Classical.choice, Quot.sound]

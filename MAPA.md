@@ -11,9 +11,11 @@
   (`GATE_L.md`): pasan los exponentes; **no se decidió** que ningún umbral sin leer supere `exp₇`.
   La ola 2, que iba a decidirlo, quedó **PARCIAL** (`review/factory/2f665948b081-ola-2-a.md`): hay listado de
   apariciones y falta la tabla `M_umbrales.md`. Decisión del 23/12: no completarla ni pasarla a otro modelo.
-  **Enjambre del 24/12 en `erdos4`** (`review/enjambre/`): dos recortes **candidatos, de un agente, sin gate y sin
-  recompilar** (`choose_sparse`, frente 02; extracción simultánea, frente 03). Si se confirman, la lectura bajaría
-  de `exp₇` a `exp₄`, con `prior_density` como segundo cuello. Ver `review/enjambre/REVISION_coordinadora.md`.
+  **Enjambre del 24/12 en `erdos4`** (`review/enjambre/`, 19 frentes): dos recortes **compilan** y llegan al
+  teorema final (`choose_sparse`, 02 y gate 15; extracción simultánea, 03 y gate 14), cada gate de un agente del
+  otro modelo. Con los dos la lectura bajaría de `exp₇` a `exp₄` (informe 16): **candidata, no teorema**. Cuellos:
+  `tilt_window`, `prior_density` y `pattern_uniform`. ⛔ «piso `exp₃`» de L. ⛔ La barrera `O(log² n)` de 05 como
+  barrera «de la arquitectura» (gate 17). Detalle: `review/enjambre/LEEME.md`.
 - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): paso 2 de R ← Alon–Linial–Meshulam 1991 (fuente sin
   leer acá); caso de K1 ← Isaev–McKay 2025. Citas propuestas, sin aplicar: `review/nube/CITAS_PROPUESTAS.md`.
 - **Q₀ probada** como corolario (`Q0.lean`). El filtro Q₀ ⇒ #82 queda sin objeto; TR no se probó.

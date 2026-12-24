@@ -1,0 +1,4 @@
+'Bounty.Regular82.Gate15.parameters_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Gate15.tilt_umbral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'target_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+salida=0

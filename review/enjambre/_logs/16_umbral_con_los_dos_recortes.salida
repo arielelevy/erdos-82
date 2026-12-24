@@ -1,0 +1,22 @@
+El informe está en `review/enjambre/16_umbral_con_los_dos_recortes.md`. La suma se sostiene como lectura: con 02 y 03 a la vez el umbral candidato baja de `exp₇` a `exp₄`, pero los cuellos no son dos sino tres. Todo es lectura de un agente, sin gate.
+
+1. **Alturas.** Con los dos recortes, `1/ξ` queda en `exp₁` y `m`, `1/δ`, `g`, `e^T`, `1/η`, `1/ρ` en `exp₂`; `T` baja a `exp₁`. Los umbrales más altos piden `log L ≥ exp₂`, o sea `n ≥ exp₄`. La tabla va fila por fila con archivo y línea leídos por mí.
+
+2. **Compatibilidad.** No se pisan. 02 cambia sólo el cuerpo de `choose_sparse` (Part009:1142), cuyo único consumidor es Part009:1192, y no supone nada sobre el tamaño de `δ`. 03 reemplaza `pool_lemma` con el mismo enunciado y no toca Part009. El proyecto con los dos aplicados juntos no lo compiló nadie; yo tampoco.
+
+3. **Recorte de 01.** Se puede sumar y no baja nada: sacaría a `tilt_window` del cuello (a `exp₃`), pero los otros dos tipos de cuello no dependen de `b` y quedan en `exp₄`.
+
+4. **Otros `∀ᶠ`.** Hay un cuello que la tabla de la coordinadora y la de 04 no cuentan: `pattern_uniform` (Part008:1339–1343), que pide `log L ≥ 400(u+1)/δ`. Eso refuta la última fila de la tabla de 04 (l. 103, «cuatro recortes → `exp₃`»): con esos cuatro sigue en `exp₄`. Los cuellos confirmados son:
+   - `tilt_window`, dos llamadas (con `η` y, por `envelope`, con `ρ`);
+   - `prior_density`, tres llamadas;
+   - `pattern_uniform`.
+
+   Descarté diez candidatos más altos, uno por uno; ninguno pasa de `exp₃`. Quedan dos sin decidir en detalle: `eventually_select` (no leí `eventually_room`) y los cuerpos de `eventually_condition`/`eventually_prepare`. Reciben sólo `ξ`, así que para superar `exp₄` necesitarían una doble exponencial de `1/ξ`, y lo que vi son potencias.
+
+5. **Tasa candidata.** `F(n) ≥ c·log n·(log₄ n)^{1/5}/(log₅ n)^{6/5}`. La constante `c` depende de la constante de `D/σ ≍ C⁵log⁶C`, de la `H` de Marton y del factor explícito de `xi_inv_le`; nadie la calculó.
+
+Di por bueno, sin releer: `D/σ ≍ C⁵log⁶C` (de `L_contraste.md`), la rama `SplitLemma` y el factorial en `exp₃` (de 03 y 04), y las 582 líneas de `Flat03` salvo la definición de `ξ` y los enunciados finales. De los 249 renglones con `∀ᶠ` del proyecto leí sólo los de las tablas.
+
+Para bajar de `exp₄` harían falta tres cambios a la vez: el de 01, la escala `K ≤ exp(aL/(log L)⁴)` del banco y la ventana de `senders`. La lista de cuellos de `REVISION_coordinadora.md` y de la cabecera de `AGENTS.md` habría que corregirla; no las edité porque el encargo lo prohíbe.
+
+ESTADO: PARCIAL — lectura candidata con tabla verificada línea por línea; 02 + 03 dan `exp₄`, con `pattern_uniform` como tercer cuello.

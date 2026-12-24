@@ -1,8 +1,13 @@
-# Revisión a mano de los frentes 02, 03 y 04 · 24/12/2026 · sin commitear
+# Revisión a mano de los frentes 02, 03 y 04 · 24/12/2026
 
 Coordinadora (`claude-fable-5-2`), una lectura, sin VM. **No es un gate.** Contrasté los informes con las fuentes
 locales de la prueba de Howe (`.temp/A/p82/P82/`, sin versionar) y rehíce las cuentas que se indican.
 **Nada se presenta como probado hasta compilarlo y pasarlo por otro agente.**
+
+> **Actualización, 24/12 12:01 UTC.** Lo que acá figura como «depende de compilar» ya compiló, y hubo gates de otro
+> modelo (14, 15, 16 y 19): ver «Estado final» en `LEEME.md`. Correcciones a esta nota que salen del informe 16:
+> los cuellos en `exp₄` son tres (`tilt_window`, `prior_density` y `pattern_uniform`, Part008:1339), no dos; y
+> «sólo 02» da `exp₆` con `prior_density` de segundo cuello, como dice la tabla.
 
 ## Resumen
 

@@ -1,0 +1,13 @@
+El gate está terminado: `ESTADO: PROBADO`. El recorte `b = b(C)` compila como lema local y `Trials` es uniforme en `(b, M)`. El umbral global `exp₆` y la tasa que daría siguen siendo lectura candidata, no teorema.
+
+1. **`Trials` uniforme: pasa, probado en Lean.** La constante y un único `N₀` se eligen antes que `b` y `M`, para todos los `b, M ≤ √(log log n)`. El Lean prueba que `N₀` existe, pero no acota su tamaño.
+2. **Umbrales: pasa en Part028–035.** Ningún lema tiene umbral exponencial en `b` o `M`. Las renumeraciones de Part003–014 (80→`b`, etc.) no se pudieron decidir, porque no las reprobé.
+3. **Dónde aparece `M`: pasa con un matiz.** Figura sólo en el error de `RefSplit` y en `cut`, pero desde `cut` se propaga a otras escalas y mueve umbrales. No mueve la constante de rango.
+4. **«No se baja de `exp₆`»: pasa la conclusión, como lectura, y falla una razón.** `moment_window` no manda, porque sólo se usa con una constante absoluta. Mandan `prior_density` y, después, `gap_window`.
+5. **Recorte en Lean: pasa como lema local.** Vale para todo `L ≥ e^e`, y todo el costo pasa a `b`.
+
+También quedó probado en Lean `PoolLemma` con `D` y `ξ` elegidos antes que `M` y `B`, el segundo paso que el informe 01 daba por faltante. Los dos archivos usan sólo los tres axiomas estándar.
+
+**Lo que falta:** rehacer la cadena Part003–014 con `b` en lugar de 80 hasta `exclude`, empezando por `eventually_power` (Part012:93), y dar una cota efectiva de `N₀`.
+
+Es un gate de un solo agente. El informe está en `review/enjambre/19_gate_tilt_window.md` y el Lean, con sus salidas, en `review/enjambre/_gate19/` (`TiltB.lean` y `PoolU.lean`).

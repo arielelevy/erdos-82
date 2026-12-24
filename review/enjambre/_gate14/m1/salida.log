@@ -1,0 +1,152 @@
+Flat03.lean:96:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.RankLE.pad`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Flat03.lean:109:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.cost_nonneg`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Flat03.lean:117:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.cost_symm`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Flat03.lean:195:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.cost_self`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Flat03.lean:345:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 ^ (2 * depth H σ D)
+in the target expression
+  128 * 2 ^ (1 * depth H σ D) ≤ 128 * rexp (2 * log 2 * (100 * H * log 8 * (1 + 16384 * log 2 * (D / σ)) + 1))
+
+σ H : ℝ
+hH : 1 ≤ H
+hσ : 0 < σ
+D : ℝ
+hD : 0 < D
+h2 : 0 < log 2
+h8 : 0 < log 8
+hq : 0 < σ / 4096 / (4 * D * log 2)
+hl : 0 < capL σ D
+hi : 1 / capL σ D ≤ 1 + 16384 * log 2 * (D / σ)
+hd : ↑(depth H σ D) ≤ 100 * H * log 8 * (1 + 16384 * log 2 * (D / σ)) + 1
+e : 2 ^ (2 * depth H σ D) = rexp (2 * log 2 * ↑(depth H σ D))
+⊢ 128 * 2 ^ (1 * depth H σ D) ≤ 128 * rexp (2 * log 2 * (100 * H * log 8 * (1 + 16384 * log 2 * (D / σ)) + 1))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Flat03.lean:532:8: error: unsolved goals
+case e_a
+C ρ σ M H : ℝ
+split : SplitLemma
+hg : Ent.GGMT 2 H
+hH : 1 ≤ H
+hC : 0 < C
+hρ : 0 < ρ
+hρ' : ρ < 1 / 4
+hσ : 0 < σ
+hσ' : σ < 1 / 4
+hM : 0 < M
+D : ℝ
+hD : 0 < D
+hsplit :
+  ∀ᶠ (n : ℕ) in atTop,
+    ∀ {V : Type} [inst : Fintype V] (G : SimpleGraph V) (R : Set V),
+      Context G R n C ρ σ →
+        ∀ W ⊆ R, wide n σ ≤ ↑W.ncard → HasSplit G W (power n (σ / 16384)) (D * log ↑n) (err n M ^ 3 / 2000)
+h2 : 0 < log 2
+hl : 0 < capL σ D
+hl' : capL σ D ≤ 1
+hlc : capL σ D * (4 * D * log 2) ≤ σ / 4096
+hj : 100 * H * log 8 ≤ capL σ D * ↑(depth H σ D)
+hr : 0 < 2 * xi H σ D
+n : ℕ
+hsp :
+  ∀ {V : Type} [inst : Fintype V] (G : SimpleGraph V) (R : Set V),
+    Context G R n C ρ σ →
+      ∀ W ⊆ R, wide n σ ≤ ↑W.ncard → HasSplit G W (power n (σ / 16384)) (D * log ↑n) (err n M ^ 3 / 2000)
+hdich :
+  ∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} {R S T : Set V} {A : V → V → ZMod 2} {d j : ℕ}
+    {f g : V → Fin d → ZMod 2} {l : ℝ},
+    R.ncard = n →
+      Rich.IsRich G R ρ σ →
+        S ⊆ R →
+          T ⊆ R →
+            ↑n ^ (1 - σ / 4) ≤ ↑S.ncard →
+              ↑n ^ (1 - σ / 4) ≤ ↑T.ncard →
+                0 < l →
+                  l ≤ 1 →
+                    100 * H * log 8 ≤ l * ↑j →
+                      (∀ x ∈ S, ∀ y ∈ T, A x y = ∑ i, f x i * g y i) →
+                        Residue.CappedPiece f l S.toFinset →
+                          Residue.CappedPiece g l T.toFinset →
+                            ρ / 4 * ↑S.ncard * ↑T.ncard ≤ ∑ x ∈ S.toFinset, ∑ y ∈ T.toFinset, error G A x y ∨
+                              NormLE S T (sign A) (Pairing.opRate (log ↑n / 4) j)
+hn : 1 < n
+hcost : 4 * power n (σ / 1024) ≤ power n (σ / 1024 / 2)
+hrate : 6 * power n (2 * xi H σ D) ≤ power n (2 * xi H σ D / 2)
+V : Type
+inst✝ : Fintype V
+G : SimpleGraph V
+R : Set V
+hR : Context G R n C ρ σ
+hn0 : 0 < ↑n
+hlog : 0 < log ↑n
+he : 0 < err n M
+he₁ : err n M < ρ
+he₂ : err n M < 1 / 1000
+hpow : power n (σ / 16384) ^ 4 = power n (σ / 4096)
+Q : Fin 4 → Set V
+hQ : ∀ (i : Fin 4), Q i ⊆ R
+hsQ : ∀ (i : Fin 4), power n (σ / 4096) * ↑n ≤ ↑(Q i).ncard
+hdQ : Pairwise (Function.onFun Disjoint Q)
+hpQ :
+  ∀ (i j : Fin 4),
+    i < j → (fun X Y => ∃ A, RankLE X Y A (D * log ↑n) ∧ MeanLE G X Y A (18 * (err n M ^ 3 / 2000))) (Q i) (Q j)
+hQ0 : ∀ (i : Fin 4), 0 < ↑(Q i).ncard
+A : Fin 4 → Fin 4 → V → V → ZMod 2
+hA :
+  ∀ (i j : Fin 4),
+    i < j → RankLE (Q i) (Q j) (A i j) (D * log ↑n) ∧ MeanLE G (Q i) (Q j) (A i j) (18 * (err n M ^ 3 / 2000))
+N : ℕ := ⌊D * log ↑n⌋₊
+f g : Fin 4 → Fin 4 → V → Fin N → ZMod 2
+hfg : ∀ (i j : Fin 4), i < j → ∀ x ∈ Q i, ∀ y ∈ Q j, A i j x y = ∑ k, f i j x k * g i j y k
+c : Fin 4 → V → Fin 4 → Fin N → ZMod 2 := fun i x j => if i < j then f i j x else g j i x
+hpair : PairLE G A Q (18 * (err n M ^ 3 / 2000))
+P : Fin 4 → Set V
+hPQ : ∀ (i : Fin 4), P i ⊆ Q i
+hcap : ∀ (i : Fin 4), Residue.CappedPiece (c i) (capL σ D) (P i).toFinset
+hP0 : ∀ (i : Fin 4), 0 < ↑(P i).ncard
+hsP : ∀ (i : Fin 4), ↑(Q i).ncard / 2 * rexp (-(capL σ D * log ↑(Nat.card (Fin 4 → Fin N → ZMod 2)))) ≤ ↑(P i).ncard
+hpP : PairLE G A P (9 ^ 4 * (18 * (err n M ^ 3 / 2000)))
+hsize : ∀ (i : Fin 4), 2 * ↑n ^ (1 - σ / 1024) ≤ ↑(P i).ncard
+hbig : ∀ (i : Fin 4), ↑n ^ (1 - σ / 4) ≤ ↑(P i).ncard
+he3 : err n M ^ 3 ≤ err n M / 1000000
+hnorm : ∀ (i j : Fin 4), i < j → NormLE (P i) (P j) (sign (A i j)) (Pairing.opRate (log ↑n / 4) (depth H σ D))
+X : Fin 4 → Set V
+hXP : ∀ (i : Fin 4), X i ⊆ P i
+hsX : ∀ (i : Fin 4), ↑(P i).ncard ≤ 2 * ↑(X i).ncard
+hX :
+  ∀ (i j : Fin 4),
+    i < j →
+      RowLE G (X i) (X j) (A i j) (16 * (9 ^ 4 * (18 * (err n M ^ 3 / 2000)))) ∧
+        ColLE G (X i) (X j) (A i j) (16 * (9 ^ 4 * (18 * (err n M ^ 3 / 2000))))
+i j : Fin 4
+hij : i < j
+hle : 16 * (9 ^ 4 * (18 * (err n M ^ 3 / 2000))) ≤ err n M
+⊢ -(2 ^ depth H σ D * 128) = -(2 ^ (depth H σ D * 2) * 128)
+'Bounty.Regular82.Pool.pool_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Bounty.Regular82.Pool.xi_inv_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'target_flat' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+rc=1 segundos=6

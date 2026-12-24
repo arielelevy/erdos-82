@@ -1,0 +1,24 @@
+1145,1146c1145,1148
+<   let d := 4000 * A / δ
+<   have hd : 0 < d := by unfold d; positivity
+---
+>   have hx : 0 < 4000 * A / δ := by positivity
+>   have hx1 : 0 < 1 + 4000 * A / δ := by linarith
+>   let d := log (1 + 4000 * A / δ)
+>   have hd : 0 < d := log_pos (by linarith)
+1150,1152c1152,1154
+<   have hdec : exp (-d) ≤ 1 / d := by
+<     rw [exp_neg, ← one_div]
+<     exact one_div_le_one_div_of_le hd ((le_add_of_nonneg_right zero_le_one).trans (add_one_le_exp d))
+---
+>   have hdec : exp (-d) ≤ δ / (4000 * A) := by
+>     rw [exp_neg, exp_log hx1, show δ / (4000 * A) = (4000 * A / δ)⁻¹ by field_simp]
+>     exact inv_anti₀ hx (by linarith)
+1154c1156
+<     _ ≤ 2 * A * L * (1 / d) + 10 * (α * L) * d := by
+---
+>     _ ≤ 2 * A * L * (δ / (4000 * A)) + 10 * (α * L) * d := by
+1159c1161
+<       have he' : A / d = δ / 4000 := by unfold d; field_simp
+---
+>       have he' : A * (δ / (4000 * A)) = δ / 4000 := by field_simp

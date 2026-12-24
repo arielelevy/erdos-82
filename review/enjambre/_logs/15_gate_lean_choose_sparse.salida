@@ -1,0 +1,21 @@
+El gate pasa: el testigo logarítmico de `choose_sparse` llega compilado hasta el teorema final, y nada aguas abajo usa el valor de `α`. Que el umbral quede en `n ≥ exp₆` sigue siendo una lectura, no un teorema: `target` continúa siendo cualitativo.
+
+| Punto | Resultado |
+|---|---|
+| 1. Mismo enunciado que `choose_sparse` | Pasa. `weight_forced` acota `T` sólo con `α` dado |
+| 2. Uso de `α` | Pasa. Cambié sólo esa prueba en una copia y recompilé Part009 a Part036, sin tocar nada más |
+| 3. Cuenta de `(1+4000A/δ)^40000` | Pasa en Lean, con `η`, `σ` y la condición de `tilt_window` explícitas. La altura en `n` es lectura |
+| 4. Segundo cuello | Pasa la altura de `prior_density`, con una omisión del informe 02 |
+| 5. Teorema final | Pasa por dos caminos, los dos con los tres axiomas habituales |
+
+**Hallazgos para los otros frentes:**
+- **Falta un cuello en el informe 02.** `sender_log_small` (Part008:945) también pide `n ≥ exp₆`, porque obliga a `(log L)^23 ≥ 200(u+1)/δ`. Esa necesidad está probada en Lean.
+- **Una fila del frente 04 no se sostiene.** Con los recortes 1, 2 y 3 y un cuarto en `prior_density` no se llega a `exp₃`: `sender_log_small` sigue pidiendo `exp₄`.
+- **Después de este recorte manda `prior_density`.** Bajar el grado 40000 ya no cambia la altura (cuenta en papel, sin gate).
+- **Precisión sobre el encargo:** quien llama a `choose_sparse` es `choose_budget`, no `choose_width`.
+
+**Sin decidir:** que `exp₆` sea el máximo de todos los umbrales. No leí `eventually_scales`, `eventually_class_count` ni los que están fuera de `Post.parameters`.
+
+El informe está en `review/enjambre/15_gate_lean_choose_sparse.md`. Los scripts, los archivos Lean y los registros están en `review/enjambre/_gate15/` y no pegados en el informe, por su largo. Borré el árbol recompilado; `rehacer.sh` lo rehace en unos 3 minutos.
+
+ESTADO: PROBADO — el recorte llega compilado hasta el teorema final; la altura `exp₆` es lectura.

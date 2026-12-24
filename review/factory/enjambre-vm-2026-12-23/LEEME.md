@@ -27,8 +27,19 @@ del 23/12. Los gates van en Fable porque las notas las escribió Opus.
 - La VM cuesta unos 4,84 USD/h; el tope diario vigente es de 30 USD y no se amplía.
 - Plazo de los frentes: 10800 s (3 h). El script no acepta más de 12600 s.
 - Con instalación, login y recolección, la VM queda prendida a lo sumo 3 h 45 min: unos 18 USD.
-- La VM no se desasigna sola. Conviene fijarle un apagado automático al prenderla, como segundo corte.
+- El script no desasigna la VM: lo hace la coordinadora desde la PC al terminar o al llegar al plazo, y verifica
+  que diga «VM deallocated». Si no se lo permiten, avisa enseguida a la supervisora.
+- **Apagado automático:** `erdos4` tiene uno diario a las 03:00 UTC (00:00 de Buenos Aires), dato de la supervisora
+  del 23/12. Prendida esa noche, cortaría el enjambre; la supervisora le propuso a Ariel pasarlo a las 06:30 UTC
+  (03:30). La coordinadora no lo cambia. Es el corte independiente: unas 4 h 10 min y unos 20 USD.
+- **El plazo se calcula al arrancar:** `juntar` y la copia de resultados tienen que terminar 15 min antes del apagado
+  automático vigente. Plazo = el menor entre 10800 s y lo que falte hasta 25 min antes de ese apagado.
+- **Gasto previo, medido el 24/12 02:15 UTC** en el registro de actividad de Azure: el 23/12 estuvo prendida de
+  19:24 a 19:49 y de 19:53 a 20:11 UTC, unos 44 min y 3,6 USD. Dos consultas al registro no devolvieron lo mismo
+  (la primera omitió el encendido de las 19:24), así que se vuelve a medir justo antes de arrancar.
 - Las diez sesiones consumen la cuota de Claude de la cuenta que haga el login; ese consumo no tiene tope acá.
+- **Desvío de la autorización del objetivo:** pide frentes visibles en Lienzo y estas sesiones no se ven ahí.
+  Lo cubre la decisión de Ariel de correrlo en la VM (`783974cde1b62a1d8eabc811`).
 
 ## Pasos
 
@@ -37,18 +48,22 @@ del 23/12. Los gates van en Fable porque las notas las escribió Opus.
    versionados. No se copia ninguna clave, token ni credencial de GitHub.
 3. En la VM: `git clone -q -b main ~/erdos82.bundle ~/enjambre82/repo`. El script se usa desde ese clon, no copiado
    desde Windows, para que llegue con fin de línea LF.
-4. En la VM: `bash ~/enjambre82/repo/review/factory/enjambre-vm-2026-12-23/enjambre.sh instalar`.
+4. En la VM, la coordinadora: `bash ~/enjambre82/repo/review/factory/enjambre-vm-2026-12-23/enjambre.sh instalar`.
 5. **Ariel** hace el login de Claude en la VM, a mano.
-6. En la VM: `bash …/enjambre.sh arrancar ~/erdos82.bundle 10800`. Sin login no lanza nada.
-7. `bash …/enjambre.sh estado` cuando haga falta; al terminar, `juntar`, y traer `~/enjambre82/resultados.tgz`.
-8. Desasignar la VM. La coordinadora lee los informes, los coteja y commitea sólo lo aceptado en `review/enjambre/`.
+6. En la VM: `bash …/enjambre.sh arrancar ~/erdos82.bundle <plazo>`, con el plazo calculado como dice «Tope».
+   Sin login no lanza nada.
+7. `bash …/enjambre.sh estado` cuando haga falta. `juntar` sirve a mitad de la corrida: se corre cada tanto y se trae
+   `~/enjambre82/resultados.tgz`, así un corte no pierde los informes ya escritos. Al terminar, `juntar` otra vez.
+8. Desasignar la VM y verificar «VM deallocated». La coordinadora lee los informes, los coteja y commitea sólo lo
+   aceptado en `review/enjambre/`.
 
 ## Qué está probado y qué no
 
 - `prueba_enjambre.sh` corre el script en local con `tmux` y `claude` simulados: valida plazos, bundle, doble
-  arranque, los diez informes, el reparto de modelos y que sólo el frente 10 tiene web. Pasa.
-- **Sin verificar:** las opciones de `claude` en la versión que se instale en la VM, que `~/howe82` siga ahí con el
-  proyecto Lean compilado, y el saldo del tope diario ya gastado hoy en `erdos4`.
+  arranque, los diez informes, el reparto de modelos, que sólo el frente 10 tiene web y que `juntar` trae lo que
+  haya a mitad de la corrida. Pasa.
+- **Sin verificar:** las opciones de `claude` en la versión que se instale en la VM y que `~/howe82` siga ahí con el
+  proyecto Lean compilado.
 - Los frentes 01 a 09 corren con consola y como `azureuser`: pueden leer lo que ese usuario lee, incluido el login
   de Claude. Las reglas se lo prohíben, pero no hay una barrera técnica. La VM no tiene otras claves. El frente 10,
   que lee páginas de terceros, va sin consola. Revisión del script: `review/2026-12-23/code-review-enjambre-vm.md`.

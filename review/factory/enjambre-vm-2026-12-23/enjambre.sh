@@ -8,7 +8,8 @@
 #   bash enjambre.sh instalar                    tmux y Claude Code, sin login
 #   bash enjambre.sh arrancar <bundle> [plazo]   diez sesiones en tmux; plazo en segundos (por defecto 10800)
 #   bash enjambre.sh estado                      una línea por frente
-#   bash enjambre.sh juntar                      arma ~/enjambre82/resultados.tgz
+#   bash enjambre.sh juntar                      arma ~/enjambre82/resultados.tgz con lo que haya; sirve también
+#                                                a mitad de la corrida, para ir trayendo los informes
 #   bash enjambre.sh parar                       corta todas las sesiones
 #
 # Tope de gasto: la VM cuesta unos 4,84 USD/h y el tope diario es de 30 USD. Con el plazo por defecto

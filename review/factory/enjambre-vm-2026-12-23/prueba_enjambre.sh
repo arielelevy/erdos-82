@@ -51,4 +51,9 @@ bash "$S" juntar
 [ "$(grep -c -- '--model claude-fable-5-2' "$HOME/args.log")" = 6 ] || falla "deberían ser seis frentes en Fable"
 [ "$(grep -c -- '--model claude-opus-5-6' "$HOME/args.log")" = 4 ] || falla "deberían ser cuatro frentes en Opus"
 grep -q '?? review/enjambre/' "$HOME/enjambre82/resultados/logs/01_tasa_tilt_window.status" || falla "el estado de git no muestra el informe nuevo"
+# A mitad de la corrida: un frente sin terminar y sin informe no impide traer lo de los otros nueve.
+rm "$HOME/enjambre82/frentes/03_tasa_get_smalls/review/enjambre/03_tasa_get_smalls.md" "$HOME/enjambre82/logs/03_tasa_get_smalls.fin"
+bash "$S" estado | grep -q '^03_tasa_get_smalls · corriendo · sin informe$' || falla "estado no muestra al frente 03 corriendo y sin informe"
+bash "$S" juntar >/dev/null
+[ "$(tar -tzf "$HOME/enjambre82/resultados.tgz" | grep -c 'resultados/informes/[0-9][0-9]_.*\.md$')" = 9 ] || falla "a mitad de la corrida el tgz debería traer nueve informes"
 echo "PRUEBA OK"

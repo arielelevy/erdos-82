@@ -7,7 +7,7 @@ sources: ["AGENTS.md", "MAPA.md", "review/2026-12-23/B_recompilacion.md", "revie
 id: "estado-erdos82"
 fecha: "2026-12-23"
 tema: "Erdős #82 y estado de la cota inferior"
-procedencia: "Coordinadora de Factory del objetivo 2f665948 (claude-fable-5-2), 23/12/2026, desde las cabeceras de AGENTS.md y MAPA.md"
+procedencia: "inferido"
 valido_desde: "2026-12-23"
 revisar_el: "2027-01-23"
 ---

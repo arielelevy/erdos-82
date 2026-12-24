@@ -1,0 +1,144 @@
+#!/usr/bin/env bash
+# Enjambre de diez Claude Code en erdos4 · Erdős #82 · objetivo 2f665948 · 23/12/2026
+#
+# Corre DENTRO de la VM, como azureuser. No copia, no lee y no escribe credenciales:
+# el login de Claude lo hace Ariel a mano, y no hay credencial de GitHub en la VM.
+# El repo llega como bundle de git (sólo archivos versionados) y los resultados vuelven por ssh.
+#
+#   bash enjambre.sh instalar                    tmux y Claude Code, sin login
+#   bash enjambre.sh arrancar <bundle> [plazo]   diez sesiones en tmux; plazo en segundos (por defecto 10800)
+#   bash enjambre.sh estado                      una línea por frente
+#   bash enjambre.sh juntar                      arma ~/enjambre82/resultados.tgz
+#   bash enjambre.sh parar                       corta todas las sesiones
+#
+# Tope de gasto: la VM cuesta unos 4,84 USD/h y el tope diario es de 30 USD. Con el plazo por defecto
+# (3 h) más instalación, login y recolección, la VM queda prendida a lo sumo 3 h 45 min: unos 18 USD.
+# El plazo máximo que acepta este script es 12600 s (3 h 30 min). La VM NO se desasigna sola:
+# eso se hace desde la PC al terminar.
+set -euo pipefail
+
+BASE="$HOME/enjambre82"
+SESION="enjambre82"
+PLAZO_DEF=10800
+PLAZO_MAX=12600
+DIR_ENC="review/factory/enjambre-vm-2026-12-23"
+YO="$(readlink -f "$0")"
+
+# encargo:modelo. Los gates van en un modelo distinto del que escribió las notas (claude-opus-5-6).
+FRENTES=(
+  "01_tasa_tilt_window:claude-fable-5-2"
+  "02_tasa_choose_width:claude-fable-5-2"
+  "03_tasa_get_smalls:claude-opus-5-6"
+  "04_tasa_piso_del_metodo:claude-opus-5-6"
+  "05_potencia_barrera_del_metodo:claude-fable-5-2"
+  "06_potencia_estructura_bajo_F_chico:claude-fable-5-2"
+  "07_potencia_regular_menos_vertice:claude-opus-5-6"
+  "08_gate_ciego_H_K_43:claude-fable-5-2"
+  "09_gate_ciego_N_v3:claude-fable-5-2"
+  "10_antecedentes:claude-opus-5-6"
+)
+
+instalar() {
+  command -v node >/dev/null || { echo "falta Node: correr antes la instalación de erdos4 de Lienzo"; exit 2; }
+  command -v tmux >/dev/null || sudo apt-get install -y -q tmux
+  if ! command -v claude >/dev/null; then
+    npm install -g @anthropic-ai/claude-code || sudo npm install -g @anthropic-ai/claude-code
+  fi
+  claude --version
+  tmux -V
+  echo "instalado; falta el login de Claude, que hace Ariel a mano"
+}
+
+arrancar() {
+  local bundle="${1:?falta el bundle del repo}" plazo="${2:-$PLAZO_DEF}" c par id modelo dir enc
+  [[ "$plazo" =~ ^[0-9]+$ ]] || { echo "el plazo tiene que ser un entero de segundos"; exit 2; }
+  (( plazo >= 600 && plazo <= PLAZO_MAX )) || { echo "plazo fuera de rango: de 600 a $PLAZO_MAX s"; exit 2; }
+  for c in git tmux claude timeout; do
+    command -v "$c" >/dev/null || { echo "falta $c: correr 'instalar'"; exit 2; }
+  done
+  [[ -f "$bundle" ]] || { echo "no existe el bundle $bundle"; exit 2; }
+  bundle="$(readlink -f "$bundle")"
+  if tmux has-session -t "$SESION" 2>/dev/null; then echo "ya hay un enjambre corriendo: 'parar' antes"; exit 2; fi
+  [[ ! -e "$BASE/frentes" ]] || { echo "ya existe $BASE/frentes: moverlo antes de arrancar de nuevo"; exit 2; }
+  mkdir -p "$BASE/logs"
+  # Sin login no se lanza nada: una consulta mínima tiene que responder.
+  if ! printf 'Respondé sólo: ok\n' | timeout 120 claude -p --model claude-haiku-5-5 >/dev/null 2>"$BASE/logs/login.err"; then
+    echo "Claude no responde: falta el login o falló la consulta de prueba (detalle en $BASE/logs/login.err)"; exit 3
+  fi
+  mkdir -p "$BASE/frentes"
+  for par in "${FRENTES[@]}"; do
+    id="${par%%:*}"; dir="$BASE/frentes/$id"
+    # El bundle se arma con «git bundle create <archivo> main»: trae la rama pero no HEAD, por eso va -b main.
+    git clone -q -b main "$bundle" "$dir"
+    enc="$dir/$DIR_ENC/encargos/$id.md"
+    [[ -f "$enc" ]] || { echo "falta el encargo $enc"; exit 2; }
+    { cat "$dir/$DIR_ENC/comun.md"; echo; cat "$enc"; } > "$BASE/logs/$id.prompt"
+  done
+  date -u +%s > "$BASE/inicio"; echo "$plazo" > "$BASE/plazo"
+  # La ventana de control corta todo cinco minutos después del plazo, aunque un frente no obedezca a timeout.
+  tmux new-session -d -s "$SESION" -n control "sleep $((plazo + 300)); tmux kill-session -t $SESION"
+  for par in "${FRENTES[@]}"; do
+    id="${par%%:*}"; modelo="${par##*:}"
+    tmux new-window -d -t "$SESION" -n "${id%%_*}" "bash '$YO' _frente '$id' '$modelo' '$plazo'"
+  done
+  echo "lanzados ${#FRENTES[@]} frentes, plazo $plazo s; seguir con 'estado'"
+}
+
+_frente() {
+  local id="$1" modelo="$2" plazo="$3" rc=0 herramientas="Read,Glob,Grep,Write,Edit,Bash"
+  # El frente 10 lee páginas de terceros: va con web y sin consola, para que un texto ajeno no pueda
+  # hacerle ejecutar comandos en una máquina donde está el login de Claude.
+  [[ "$id" == 10_* ]] && herramientas="Read,Glob,Grep,Write,Edit,WebSearch,WebFetch"
+  cd "$BASE/frentes/$id"
+  timeout --signal=TERM --kill-after=60 "$plazo" \
+    claude -p --model "$modelo" --permission-mode acceptEdits --allowedTools "$herramientas" \
+    < "$BASE/logs/$id.prompt" > "$BASE/logs/$id.salida" 2> "$BASE/logs/$id.err" || rc=$?
+  echo "$rc $(date -u +%FT%TZ)" > "$BASE/logs/$id.fin"
+}
+
+estado() {
+  local ini plazo ahora par id e f r
+  [[ -f "$BASE/inicio" ]] || { echo "no hay enjambre lanzado"; exit 2; }
+  ini="$(cat "$BASE/inicio")"; plazo="$(cat "$BASE/plazo")"; ahora="$(date -u +%s)"
+  echo "transcurrido: $(( (ahora - ini) / 60 )) min de $(( plazo / 60 ))"
+  for par in "${FRENTES[@]}"; do
+    id="${par%%:*}"
+    if [[ -f "$BASE/logs/$id.fin" ]]; then e="terminó rc=$(cut -d' ' -f1 "$BASE/logs/$id.fin")"; else e="corriendo"; fi
+    f="$BASE/frentes/$id/review/enjambre/$id.md"
+    if [[ -f "$f" ]]; then r="informe de $(wc -l < "$f") líneas · $(tail -n 1 "$f" | cut -c1-120)"; else r="sin informe"; fi
+    echo "$id · $e · $r"
+  done
+}
+
+juntar() {
+  local par id d
+  rm -rf "$BASE/resultados"; mkdir -p "$BASE/resultados/informes" "$BASE/resultados/logs"
+  for par in "${FRENTES[@]}"; do
+    id="${par%%:*}"; d="$BASE/frentes/$id"
+    [[ -d "$d" ]] || continue
+    # Sólo la carpeta de entrega; el estado de git deja a la vista si un frente tocó algo más.
+    if [[ -d "$d/review/enjambre" ]]; then cp -r "$d/review/enjambre/." "$BASE/resultados/informes/"; fi
+    if ! git -C "$d" status --porcelain > "$BASE/resultados/logs/$id.status"; then
+      echo "ERROR: git status falló en $id; el estado del clon no se pudo leer" > "$BASE/resultados/logs/$id.status"
+    fi
+    for x in salida err fin; do
+      if [[ -f "$BASE/logs/$id.$x" ]]; then cp "$BASE/logs/$id.$x" "$BASE/resultados/logs/"; fi
+    done
+  done
+  tar -C "$BASE" -czf "$BASE/resultados.tgz" resultados
+  echo "listo: $BASE/resultados.tgz ($(find "$BASE/resultados/informes" -type f | wc -l) informes)"
+}
+
+parar() {
+  if tmux has-session -t "$SESION" 2>/dev/null; then tmux kill-session -t "$SESION"; echo "enjambre cortado"; else echo "no hay enjambre corriendo"; fi
+}
+
+case "${1:-}" in
+  instalar) instalar ;;
+  arrancar) shift; arrancar "$@" ;;
+  _frente)  shift; _frente "$@" ;;
+  estado)   estado ;;
+  juntar)   juntar ;;
+  parar)    parar ;;
+  *) echo "uso: bash enjambre.sh instalar | arrancar <bundle> [plazo] | estado | juntar | parar"; exit 2 ;;
+esac

@@ -1,1 +1,30 @@
-You've hit your 5-hour limit · resets 6:40am (UTC)
+El informe está entregado en `review/enjambre/06_potencia_estructura_bajo_F_chico.md`, con **ESTADO: PARCIAL**. Es un único archivo nuevo, sin gate; no toqué nada más ni usé git.
+
+Bajo `F(G) < n^c` sobrevive muy poco de las reducciones logarítmicas, y el lema que cerraría por la vía de primos no es uno sino dos, ambos abiertos.
+
+**Qué obliga `F(G) < n^c`** (probado en el informe, con exponentes):
+- **Homogéneos y densidad:** `hom < n^c`, heredado a todo inducido de orden `n^γ` con exponente `c/γ`. La densidad queda en `[n^{−c}, 1−n^{−c}]`; ya no está acotada lejos de 0 y 1.
+- **Gemelos y cúmulos:** las clases de gemelos tienen menos de `n^c` vértices. Los inducidos que son unión de cliques tienen menos de `n^c(1+ln n)`.
+- **Ancho modular:** un inducido con cocientes primos de orden `≤ s` tiene menos de `n^{2cπ(s)}` vértices, con `π(s)` el exponente de C1/F2.
+- **Ediciones:** `G` queda a más de `(n^{2−2cπ(s)} − n)/2` ediciones de todo grafo de ancho `≤ s`. No llega a `Ω(n²)`.
+- **Host casi regular:** hay un inducido `(1+ε)`-casi regular de orden lineal que conserva el exponente. Esto ya estaba en el repo (P3/P4 del informe P del 13/11); sólo lo ubico.
+
+**B₂, E₁ y (P):**
+- **B₂ simétrico:** da `h > 2N²/Φ − N`, de orden `n^{2−c}`. Sale de Turán; la técnica de patrones sólo mejora la constante cuando `c < 1/16384`.
+- **E₁ y (P):** las desigualdades valen, pero su cota es a lo sumo `ln² n` y no fuerzan nada. El paso que no escala es el palomar «clase de patrón `≥ √b ≥ 4^t`», que exige `t = O(log b)`.
+- **Sus corolarios son falsos** por encima del exponente crítico, en particular para todo `c > 1/2`. Copias disjuntas de un extremal tienen `F < n^c` con masa modular repartida exacta y primos de orden `≤ 2n^{1−a}`.
+- **R y V:** cortados. R necesita `hom ≤ C ln m`; V hereda la cota de E₁.
+
+**Cota de ancho modular:** con `α, ω < n^c` fuerza un cociente primo de orden `exp(Θ((1/c) ln(1/c)))`, constante en `n`. Con `hom` sola es óptimo salvo la constante del exponente (potencias lexicográficas de un grafo Ramsey fijo). La reducción a primos de F2 no tiene análogo polinomial.
+
+**El lema que falta:**
+- **L1:** todo primo a más de `n^{2−η}` ediciones del ancho `≤ n^{1−δ}` tiene `F ≥ n^c`. No encontré de dónde sacarlo para ningún `c > 0`, y no hice búsqueda bibliográfica nueva.
+- **L1 no alcanza solo.** Aun suponiendo `F(Q) ≥ |Q|^{c₁}` en todos los primos, lo que se obtiene para todos los grafos es `exp(Ω(√(ln n · ln ln n)))`. El caso que traba son sustituciones iteradas con hijos no isomorfos.
+- **L2:** hace falta además un ensamblaje polinomial, es decir, que lo modular repartido no sea extremal.
+- **El lema único equivalente ya está en el repo y no usa primos:** `Q_lin(γ, η)`, P3 del informe P.
+
+La prueba formal ajena no da un atajo evidente: leída desde los informes C, D y L, su primera pieza (reservorio rico con `ρ` constante) ya es falsa con `hom < n^c` sola. No abrí `~/howe82`.
+
+El control chico (órdenes 3 y 4, exhaustivo, unos 30 s, script pegado en el informe) confirma `F(Q)F(H) ≤ F(Q[H]) ≤ |Q|F(H)` en los 209 pares; la cota inferior es estricta en 18.
+
+Siguiente paso que propongo en el informe: decidir L2 en su caso mínimo, `Q[M]` con `Q` y `M` muestras de `G(k, ½)`, que dice si la estructura modular ayuda o es neutra en el exponente.

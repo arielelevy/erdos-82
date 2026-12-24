@@ -5,7 +5,8 @@ sólo lectura; no se modificó). Rutas relativas a `Conjectures/Erdos/P82/`.
 
 **Respuesta.** Sí: los cuatro bloques de `Four` salen a la vez, con un solo `α` y un solo `ξ`. `1/ξ` baja de `exp₃` a
 `exp₁`. La extracción nueva está probada en Lean, reemplaza a `get_smalls` y `Extraction` en `pool_lemma`, y el teorema
-final compila pasando por ella. El umbral final en `n` baja de `exp₇` a `exp₅` **sólo como lectura candidata**.
+final compila pasando por ella. El umbral final en `n` baja de `exp₇` a `exp₅` **sólo como lectura**: revisé todos los umbrales `∀ᶠ` del
+proyecto y ninguno lo supera, pero esa cota no está en Lean ni tiene gate.
 
 ## Qué queda probado
 
@@ -15,7 +16,7 @@ final compila pasando por ella. El umbral final en `n` baja de `exp₇` a `exp�
 | 2 | `1/ξ ≤ 128·exp(2 log 2·(100·H·log 8·(1 + 16384·log 2·D/σ) + 1))` (`xi_inv_le`) | **PROBADO** en Lean, sin gate |
 | 3 | Encaje: `pool_lemma_flat : PoolLemma`, y `target` rehecho con ella (`target_flat`) | **PROBADO** en Lean, sin gate |
 | 4 | La dependencia `β < 2ξ` es necesaria si se usa la norma como caja negra | **PROBADO** en papel, sin gate |
-| 5 | Umbral `N(C) ≤ exp₅(O(C⁵ log⁶ C))` | **PARCIAL**: lectura, con la misma salvedad que L |
+| 5 | Umbral `N(C) ≤ exp₅(O(C⁵ log⁶ C))` | **PARCIAL**: lectura de todos los umbrales, sin formalizar |
 
 **Enunciado de 1.** Se suponen `SplitLemma` y `GGMT 2 H` con `H ≥ 1` (las dos están probadas en el proyecto). Para todo
 `C > 0`, `0 < ρ < 1/4`, `0 < σ < 1/4` y `M > 0` existe `D > 0` tal que, para todo `n` grande, todo grafo `G` y todo `R`
@@ -91,7 +92,8 @@ la cadena vieja, `l` es la mitad con el mismo `D`, así que `j` a lo sumo se dup
 | `1/η`, por `e^T` con `T ≍ A/δ` | Part009:1793 | `exp₅` | `exp₃` |
 | `(log L)^56 ≥ 6A/η`, `L = log n` | Part008:1032 | `n ≥ exp₇` | **`n ≥ exp₅`** |
 
-Todos los argumentos son `O(C⁵ log⁶ C)`. Si ningún otro umbral supera `exp₅`, entonces `N(C) ≤ exp₅(O(C⁵ log⁶ C))` y
+Todos los argumentos son `O(C⁵ log⁶ C)`. 
+Ningún otro umbral leído supera `exp₅` (tablas que siguen). Con esa lectura, `N(C) ≤ exp₅(O(C⁵ log⁶ C))` y
 
 > `F(n) ≥ c·log n·(log₅ n)^{1/5}/(log₆ n)^{6/5}` para `n` grande, con `c > 0` sin calcular.
 
@@ -108,16 +110,49 @@ Todos los argumentos son `O(C⁵ log⁶ C)`. Si ningún otro umbral supera `exp�
 | `envelope`, con `1/ρ` polinomial en `1/η` | `tilt_window` otra vez | `exp₅` |
 | `reassembly_budget` | `x ≥ O(b log b)`, `x = log log n`, `b = C^{O(1)}` | `exp₂` |
 
+**La rama `SplitLemma` (`direct_trials`), que faltaba leer: `exp₃`.** No depende de `ξ`. Con `L = log n` y las escalas
+mínimas admisibles:
+
+| Cantidad o umbral | Dónde | Tamaño |
+|---|---|---|
+| `Q = 2·radius(d₁)+1` | Part035:1753 | `C^{O(1)}` |
+| `d_q` para cada primo `q ≤ Q`: `d_q^{α_q/2}` supera un polinomio en `A, C_q, 1/σ, log d_q`, con `1/α_q ≍ q³` | `residue_scale`, `prefix_packet` (Part033:577) | `exp₁(C^{O(1)})` |
+| Prueba con `q` fijo: `L ≥ 4^j·O(1)`, `j` polinomial en `C` | `coset_scales` (Part033:1651) | `n ≥ exp₂` |
+| `b₀`, piso de la escala binaria: supera a los `d_q` y a polinomios en `Q, 1/ρ` | `large_binary` (Part035:1788), `reserve_large` (Part029:429) | `exp₁` |
+| `divisor = ∏(2d_q)!` | Part034:481 | `exp₂` |
+| `b(L) = ⌈b₀·τ^{−2/α₂}⌉`, con `α₂` absoluta | Part035:1838 | `exp₁`, por `(log L)^{O(1)}` si `τ` varía |
+| `H = (4b+2s)·divisor·b⁵` | `length` (Part029) | `exp₂`, por `(log L)^{O(1)}` |
+| `W`, `J`, `1/ε`, `Q` de etiquetas, `R`, `E`, `f`, `log` de la densidad | Part028–030 | polinomios de grado absoluto en `H, 1/τ, W, 1/ρ, A, log L` |
+| Todas las condiciones `Tiny`, `Small`, `Ready`, `Scheduled`, `Choices`, `Pretrial` y `SelectionWindow` | Part028–030, 032, 035 | `L ≥ (exp₂)^{O(1)}`, o sea **`n ≥ exp₃`** |
+
+- El último renglón usa que `Tiny f` sólo se invoca con exponentes absolutos (el menor que vi es `1/128`) y con una
+  cantidad fija de factores. Entonces `K·(log L)^p ≤ L^a`, con `K ≤ exp₂(C^{O(1)})` y `p, a` absolutos, vale desde
+  `L ≥ exp₂(C^{O(1)})`.
+- Vale para los dos usos de `τ`. En `four_at_once`, `τ = σ/2048`. En `get_ordinary`, `τ = (log log n)^{−(B+4)}` y `B = 83`,
+  `M = 1100` son números fijos (`exclude`, Part001:1380). La condición `τ ≤ σ` pide sólo `n ≥ exp₂(C^{O(1)})`.
+
+**El resto de los `∀ᶠ`:**
+
+| Umbral | En `n` |
+|---|---|
+| `Rich.scales` (Part001:1288), `local_splits` (Part014:1143) | a lo sumo `exp₁`, más el umbral de `SplitLemma` |
+| Banco y palabras: Part001:1611, Part002, Part003:751–914, Part004:1534–1717 | absolutos (`δ = 1/16`, constantes sin `C`) |
+| `budget_strict`, `finish_budget`, `ordinary_balance`, `eventually_ordinary_counts`: `log L ≥ C^{O(1)}` | `exp₂` |
+| `error_window`, `step_cost`, resto de `get_ordinary` | `exp₂` |
+| `pattern_uniform` (Part008:1339), con `C = u+1` | `exp₄` |
+| `sender_range`, `arc_loss_small`: `L` polinomial en `g`, `1/δ`, salvo logaritmos | `exp₃` |
+
+`Bank.scaled` toma `C = 3068 + 4320K`, con `K` absoluta (`universal`, Part004:1303). `strengthen` (Part000:2134), que
+esconde un máximo sobre `k < N`, no se usa en ninguna parte.
+
 El cuello sigue siendo `tilt_window`. Con las elecciones que escribe el código, el umbral también es al menos `exp₅(C^{K'})`.
 
 ## Qué no
 
-- **La tasa no queda decidida.** La salvedad de L y `GATE_L.md` ahora es más exigente: hay que descartar umbrales mayores
-  que `exp₅`, no que `exp₇`. Los que dependen de `ξ` son los de `construct_sample` (Part017:544) y los leí en
-  Part008, 009 y 011–014.
-- **No leí** la rama de `SplitLemma` (`direct_trials`, Part018–036), `Tiny` incluido. No depende de `ξ`, así que este
-  cambio no la toca. Las lecturas previas la ponen cerca de `exp₃`, sin cerrarla. Tampoco abrí `Bank.scaled` ni
-  `budget_strict`: tomo de L que quedan debajo.
+- **La tasa no es un teorema.** Leí los enunciados con `∀ᶠ` de Part000–017 y 028–035 y qué constantes entran en cada uno
+  (Part018–027 y 036 no aportan umbrales en `n`). Es una lectura a mano, de un agente. Ninguna cota explícita del
+  umbral está en Lean, y no calculé las constantes de los `O(·)`.
+- No contrasté la rama `SplitLemma` con un cálculo numérico: el orden sale de las fórmulas.
 - La lectura supone escalas mínimas admisibles donde el código usa elección clásica, como dice `L_contraste.md`.
 - **No probé que una exponencial sea lo mínimo para `1/ξ`.** Ese costo viene de `opRate`, que pierde `4^j` en `j`
   duplicaciones con `j ≍ 1/l`. No lo estudié.
@@ -126,15 +161,18 @@ El cuello sigue siendo `tilt_window`. Con las elecciones que escribe el código,
 
 ## Primer paso que falla o falta
 
-En la extracción no quedó ningún hueco. En la tasa, lo primero que falta es la cota explícita de los umbrales de la rama
-`SplitLemma`: que `direct_trials` valga desde algún `n ≤ exp₅(O(C⁵ log⁶ C))`.
+En la extracción no quedó ningún hueco. En la tasa, el primer paso que falta es **formal**: Part035:1733, 1753 y 1846
+eligen `d_q`, `d₁` y la escala binaria con `.exists` sobre un `∀ᶠ`, así que el término compilado no acota esos valores.
+Hay que reemplazar esas elecciones por cotas explícitas y propagar los umbrales.
 
 ## Siguiente paso concreto
 
 1. **Gate** de este Lean por otro agente: comparar `four_at_once` con `Pool.Four` (Part000) y recompilar.
-2. **Leer los umbrales de `direct_trials`** contra `exp₅`. Con eso la tasa pasa de lectura abierta a lectura cerrada.
+2. **Gate de la lectura de umbrales** (§3), empezando por el renglón de las condiciones `Tiny`. Después, si se quiere la
+   tasa como teorema, versiones explícitas de `choose_prime_scale`, `choose_fixed` y `choose_binary`.
 3. **Los otros dos recortes de L** (`tilt_window` y `choose_width`) son independientes de éste. Si salieran los dos,
-   quedaría `exp₃`.
+   quedaría `exp₃`, que es lo que pide
+   también `divisor`: por debajo de eso el cuello pasa a la rama `SplitLemma`.
 
 ## Verificación
 
@@ -734,4 +772,4 @@ theorem target_flat : Filter.Tendsto (fun n : ℕ => (Erdos82.F n : ℝ) / Real.
 #print axioms target_flat
 ```
 
-ESTADO: PROBADO, la extracción simultánea con un solo `ξ` está en Lean y encaja con `pool_lemma` (`1/ξ` en `exp₁`); el umbral `exp₅` en `n` es lectura candidata, sin gate.
+ESTADO: PROBADO, la extracción simultánea con un solo `ξ` está en Lean y encaja con `pool_lemma` (`1/ξ` en `exp₁`); el umbral `exp₅` en `n` es lectura completa de los `∀ᶠ`, sin formalizar y sin gate.

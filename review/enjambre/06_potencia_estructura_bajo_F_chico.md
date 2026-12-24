@@ -8,18 +8,19 @@ Notación. `H(c)` es la hipótesis `F(G) < n^c` sobre un grafo `G` de `n` vérti
 no hay). `Q[M_1,…,M_k]` es la sustitución; `Q[H]` el producto lexicográfico; `Q^{[d]}` su potencia.
 `π(s) = min{max(1, log₂ s), max(19, 2 ln s/ln ln s)}` es el exponente de la cota de ancho modular
 `n ≤ (αω)^{π(s)}` (C1 para el primer término, F2 Teorema 1 para el segundo).
-`c* = inf{e : f(u) ≤ u^e para todo u grande}`. Vale `c* ≤ 1/2`.
+`c* = inf{e : f(u) ≤ u^e para todo u grande} = limsup ln f(u)/ln u`, y `c_* = liminf ln f(u)/ln u ≤ c*`.
+Vale `c* ≤ 1/2`. No se sabe si `c_* = c*`; donde digo «nivel crítico» lo supongo.
 
 ## 0. Respuesta corta
 
 | Pregunta | Respuesta | Etiqueta |
 |---|---|---|
-| ¿Qué sobrevive bajo `H(c)`? | Sólo lo que sale de `hom < n^c`: densidad en `[n^{−c}, 1−n^{−c}]`, clases de gemelos `< n^c`, inducidos de ancho modular `≤ s` de orden `< n^{2cπ(s)}`, y lejanía `> n^{2−2cπ(s)}/2 − n/2` de ese ancho | PROBADO (§1, §3, §4) |
+| ¿Qué sobrevive bajo `H(c)`? | El host casi regular de orden lineal (AKS 1.2; P3 del repo), que conserva el exponente (§1.9). De lo estructural, casi sólo lo que sale de `hom < n^c`: densidad en `[n^{−c}, 1−n^{−c}]`, clases de gemelos `< n^c`, inducidos de ancho modular `≤ s` de orden `< n^{2cπ(s)}`, y lejanía `> n^{2−2cπ(s)}/2 − n/2` de ese ancho | PROBADO (§1, §3, §4) |
 | B₂ simétrico | `h > N²(2/Φ − 1/N)` si `F(R_B−v) < Φ`: orden `n^{2−c}`. Sale de Turán; la técnica de patrones sólo agrega un factor `≍ 1/c` | PROBADO (§2.1) |
 | E₁, (P), R, V | Las desigualdades siguen valiendo, pero su cota es `≤ ln² n`: bajo `H(c)` no dan nada. Sus corolarios («lejanía `Ω(n²)`», «primo `n^{1−o(1)}`») son **falsos** para todo `c > c*`, en particular para `c > 1/2` | REFUTADO como corolarios (§2.2–2.4) |
 | Cota de ancho modular | Fuerza un cociente primo de orden `≥ s₀(c) = exp(Θ((1/c) ln(1/c)))`: **constante en `n`**. Con sólo `hom < n^c` eso es óptimo salvo la constante del exponente | PROBADO (§3) |
 | ¿`F(n) ≥ n^c` se reduce a primos? | No con lo que hay. Un lema polinomial en primos da para todos los grafos sólo `exp(Ω(√(ln n · ln ln n)))` | PROBADO condicional (§5.2) |
-| Lema que falta | Son dos: L1 (primos lejos de lo modular) y L2 (ensamblaje con hijos distintos). Ninguno sale de algo conocido para ningún `c > 0` | ABIERTO (§5) |
+| Lema que falta | Por primos son dos: L1 (primos lejos de lo modular) y L2 (ensamblaje con hijos distintos). No encontré de dónde sacarlos para ningún `c > 0`. El lema único equivalente ya está en el repo y no usa primos: `Q_lin(γ, η)` | ABIERTO (§5) |
 
 La diferencia de fondo con el régimen `K log n`: allí la estructura modular **multiplica logaritmos** y por eso
 quedaba excluida; acá `q^c · b^c = (qb)^c`, la sustitución es **neutra en el exponente**, y la estructura modular
@@ -39,6 +40,7 @@ En todo `U` con `|U| = m`: grado medio de `G[U]` mayor que `m/n^c − 1`. La den
   `a < c`, a.a.s. `hom ≤ (3/p) ln n < n^c` y todo conjunto de `m` vértices con densidad `≥ ε` tiene
   `m ≤ 2 ln n/(ε ln(ε/(e p))) = O_{ε,a}(1)` (primer momento: `C(n,m)·C(m²/2, εm²/2)·p^{εm²/2} < 1`). PROBADO para
   `hom`; para `F` no es testigo (se espera `F(G(n,p))` grande; no lo afirmo).
+- Lo que sí hay es densidad `≥ ½` de un solo lado, pasando al complemento: ver 1.9.
 
 **1.3 Gemelos · PROBADO.** Una clase de gemelos es un módulo homogéneo, luego tiene `< n^c` vértices y hay
 `> n^{1−c}` filas distintas. **No hay más diversidad que ésa con `hom` sola**: en `Q^{[d]}` con `|Q| = k` fijo, dos
@@ -65,7 +67,7 @@ Si `c > e` y `a < (c−e)/(1−e)`, eventualmente `F(G) < n^c`, y `G` tiene:
 Con `e = 1/2 + ε` (AKS, Teor. 1.4: `f(n,1) ≤ O(n^{1/2} log^{3/4} n)`; cita textual en
 `documentos/factory_2026-11-13/P/INFORME.md` §1, **no releída hoy**) esto cubre todo `c > 1/2` con `a < 2c − 1`.
 
-**1.7 Regla de lectura · PROBADO (lógica).** Para `c < c*` la hipótesis es vacía. Para `c ≤ 1/2` cualquier
+**1.7 Regla de lectura · PROBADO (lógica).** Para `c < c_*` la hipótesis es vacía para `n` grande. Para `c ≤ 1/2` cualquier
 refutación por ejemplo de una consecuencia de `H(c)` exige un grafo con `F < n^{1/2}`, es decir, mejorar la cota
 superior conocida. Por eso la optimalidad sólo se puede contrastar (i) con `c > 1/2`, por 1.6, o (ii) contra la
 hipótesis más débil `hom < n^c`.
@@ -76,6 +78,18 @@ deja `F((G−A) ⊔ I_a) ≤ F(G) + a < 2n^c` a costo `≤ n^{1+c}` ediciones. E
 lejanía a particiones modulares con módulos sin tope de tamaño es falsa por encima de `n^{1+c}` ediciones.
 La dirección contraria no vale: `F(G)` no está acotado por `F(G−S) + |S|` (un regular pierde la regularidad al
 quitarle vértices; es el problema Q₀).
+
+**1.9 Host casi regular de orden lineal · PROBADO, dado AKS Teor. 1.2 (ya en el repo: P3 y P4 de
+`documentos/factory_2026-11-13/P/INFORME.md` §3, «paso de host»).** Sea `G′` el de densidad `≥ ½` entre `G` y su
+complemento; `F(G′) = F(G)`. Para `ε > 0` chico fijo y `n` grande hay `Y` con `|Y| ≥ c(ε)n`,
+`c(ε) = 0,5(ε/6)^{(144/ε²) ln 2}`, y `G′[Y]` `(1+ε)`-casi regular (`Δ ≤ (1+ε)δ`, luego `spr < ε|Y|`). Bajo `H(c)`:
+`F(G′[Y]) < n^c ≤ (|Y|/c(ε))^c`. Es la única localización de `H(c)` de las revisadas que **conserva el exponente**
+`c` y es **equivalente**: el repo ya tiene probado (P3, sin gate propio) que
+
+    Q_lin(γ, η): todo H grande con spr(H) ≤ η|H| cumple F(H) ≥ |H|^γ
+
+con `η > 0` fijo equivale a `f(n) ≥ c·n^γ`, y que es falso para `γ > ½`. No da densidad lejos de 1: el complemento de
+`G(n, n^{−a})` es casi regular con densidad `1 − n^{−a}`.
 
 ## 2. B₂, E₁, (P), R y V bajo `H(c)` (decisión 2)
 
@@ -194,8 +208,9 @@ cumple `F(Q) ≥ n^c`.
 Es superpolilogarítmico y subpolinomial. **El caso que traba es explícito:** sustituciones iteradas de profundidad
 `≈ √(ln n/ln ln n)` con primos de orden `≈ exp(√(ln n · ln ln n))` e hijos **no isomorfos**.
 - Con hijos isomorfos no hay traba: `F(Q_1[Q_2[…Q_D]]) ≥ Π F(Q_ℓ) ≥ n^{c₁}` (PROBADO, por `F(Q[H]) ≥ F(Q)F(H)`).
-- Con hijos distintos, el único perfil `(t, g)` común garantizado es el homogéneo, de orden `½ log₂ m`: en `G(m, ½)`
-  el mayor cografo inducido es `Θ(log m)`. Por eso (E) multiplica logaritmos y no potencias.
+- Con hijos distintos, el único perfil `(t, g)` común garantizado es el homogéneo, de orden `½ log₂ m`. Tampoco hay
+  una subestructura común más grande que heredar: en `G(m, ½)` el mayor cografo inducido es `O(log m)` a.a.s. (hay
+  `2^{O(t log t)}` cografos etiquetados de orden `t`, y `m^t · 2^{O(t log t)} · 2^{−C(t,2)} < 1` si `t > 3 log₂ m`). Por eso (E) multiplica logaritmos y no potencias.
 - La vía «extender `G` a un primo con pocos vértices nuevos» devuelve un inducido de spread `≤ k` en `G`, y pasar de
   ahí a regular es otra vez el endgame (Q). Con `k ≍ log n` el palomar por traza cuesta un factor `2^k ≈ n`.
 
@@ -217,11 +232,31 @@ de `n ≥ n₀` vértices con una partición modular de módulos de orden en `[n
 
 ### 5.4 Lectura
 
-Para una contradicción con `H(c)` hacen falta L1 **y** un ensamblaje polinomial (L2 o equivalente). En el régimen
-logarítmico el ensamblaje era gratis (potencial `αω`, F2). El enunciado único más limpio que sí cierra es el de
+Por la vía de primos, para una contradicción con `H(c)` hacen falta L1 **y** un ensamblaje polinomial (L2 o
+equivalente). En el régimen logarítmico el ensamblaje era gratis (potencial `αω`, F2).
+
+**El lema único más limpio que sí cierra ya está en el repo y no habla de primos:** `Q_lin(γ, η)` de 1.9, equivalente
+a `f(n) ≥ c·n^γ` (P3). No es un escalón más bajo: es una equivalencia. No encontré forma de cruzarlo con primalidad:
+un host casi regular de orden lineal no tiene por qué ser primo, ni contener un primo de orden polinomial (§3.2,
+para `hom`). La otra formulación de una pieza es la de
 spread: `paper/retencion/main.tex`, Teorema `thm:reduction` (paso `(ρ,θ)` uniforme con `p > 1` más endgame
 `F ≥ c·m^γ` en spread `≤ 1` dan `f(n) ≥ n^{(1−1/p)γ}`). Es intrínsecamente polinomial y no pasa por primos; sus dos
 hipótesis siguen abiertas.
+
+### 5.5 La prueba formal ajena leída a escala polinomial · PARCIAL (lectura de informes, no del Lean)
+
+Fuente: `review/2026-12-23/C_primera_mitad.md`, `D_segunda_mitad.md` y `L_tasa_umbrales.md`. No abrí `~/howe82`.
+Lo que sigue dice qué pieza tiene análogo bajo `H(c)`; no es una afirmación sobre el código.
+
+| Pieza (informe) | A escala `n^c` | Etiqueta |
+|---|---|---|
+| Reservorio rico: en todo `S` grande, cada `x` tiene `≥ ρ\|S\|` vecinos y `≥ ρ\|S\|` no vecinos, `ρ` constante (C §1) | Con `hom < n^c` sola es **falso**: `G(n, n^{−a})`, `a < c`, tiene fracción de vecinos `≈ n^{−a}` en todo `S` de orden `≫ n^a ln n`. Haría falta `ρ = n^{−Θ(c)}`, o probarlo desde `F` | REFUTADO para `hom`; ABIERTO para `F` |
+| Dicotomía regular / rango bajo sobre `F₂` vía Marton–PFR (D §§3–4) | PFR es polinomial en la constante de duplicación: la pieza aditiva no es el obstáculo de escala. Pero «rango `≤ K log n`» pasa a «rango `≤ n^{c′}`», y los tipos de residuo son módulo primos `q ≤ Q(A)`, con `A` el factor sobre `log n`: con `A = n^c/log n` la cantidad de primos crece con `n` | ABIERTO; no intentado |
+| Muestra de `A log n` vértices con grados exactos por Fourier (C §4) | La muestra tendría `n^c` vértices. Controlar su vector de grados exacto pide cuasialeatoriedad `k`-local con `k = n^c`: la barrera `k`-local del repo (`OBJETIVO.md` del 13/11), en una escala mucho mayor | ABIERTO |
+| Banco corrector de ancho `≍ L/(log L)^8` (D §2) | El ancho está atado a `L = log n`. No sé si escala | ABIERTO; no leído |
+
+Lectura: la prueba ajena no da un atajo evidente a `n^c`. Su primera pieza ya usa una normalización (riqueza con `ρ`
+constante) que `hom < n^c` no fuerza; es el mismo fenómeno de §1.2.
 
 ## 6. Informe en la forma pedida
 
@@ -233,6 +268,8 @@ hipótesis siguen abiertas.
 4. §3: primo forzado de orden `exp(Θ((1/c) ln(1/c)))`, óptimo con `hom` sola salvo la constante del exponente.
 5. §4: `hom(G) ≥ (n²/(2h+n))^{1/(2π(s))}` a `h` ediciones del ancho `≤ s`.
 6. §5.2: L1′ ⇒ `f(n) ≥ exp(Ω(√(ln n ln ln n)))`.
+7. §1.9: bajo `H(c)` hay un host `(1+ε)`-casi regular de orden `c(ε)n` con `F < (|Y|/c(ε))^c` (depende de AKS 1.2,
+   cita del repo). Ya estaba en el repo como P3/P4; acá sólo se lo ubica.
 
 **Qué no.**
 - Ninguna cota `F ≥ n^c` para ninguna clase nueva. L1 y L2 abiertos.
@@ -315,9 +352,9 @@ Las dos cotas se cumplen en los 209 pares; la inferior es estricta en 18.
 
 ## 8. Fuentes: leído y dado por bueno
 
-- **Leído hoy en el repo:** `caminos_nuevos_2026-12-14.md`; `RAMA_B2_refutacion.md`; `RAMA_E.md` entera;
+- **Leído hoy en el repo:** informes C, D y L de `review/2026-12-23/` (para §5.5); `caminos_nuevos_2026-12-14.md`; `RAMA_B2_refutacion.md`; `RAMA_E.md` entera;
   `RAMA_R.md`, `RAMA_V.md` y la tabla de `GATE_RV.md`; `C1_PRIMO_RED.md`; `F2_primo_red_completo.md` §§0–4;
-  cabeceras de `MAPA.md`; `factory_2026-11-13/P/INFORME.md` §§0–1; `paper/retencion/main.tex`, `thm:reduction`.
+  cabeceras de `MAPA.md`; `factory_2026-11-13/P/INFORME.md` §§0–1 y §3 (P3–P5); `paper/retencion/main.tex`, `thm:reduction`.
 - **Dado por bueno:** la cota de C1 y el Teorema 1 de F2 (gates cruzados de F1, según `MAPA.md`); las citas
   textuales de AKS del informe P; Erdős 1947; Turán. `GATE_B2_E1.md` y `GATE_P.md` no los releí: uso sólo los
   enunciados de las ramas.

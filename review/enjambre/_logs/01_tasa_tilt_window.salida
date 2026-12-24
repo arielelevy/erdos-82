@@ -1,1 +1,26 @@
-You've hit your 5-hour limit · resets 6:40am (UTC)
+El informe está entregado en `review/enjambre/01_tasa_tilt_window.md`, con **ESTADO: PARCIAL**. No usé git ni toqué archivos existentes. `~/howe82` existe y lo leí sin recompilar. No hay gate.
+
+## Las tres decisiones
+
+1. **Qué exige `tilt_window`.** Todo `h` con `|h − t/2| ≤ 3·tol` debe cumplir `|2h/t − 1| ≤ η`, con `t = senders ≥ L/log²⁴L` y `tol ≤ A·L/log⁸⁰L`. El `56` es `80 − 24`. Lo que se necesita de fondo, por `choose_width`, es `tol/t ≲ δ/(e^T+g)`, que es `1/exp₅`.
+
+2. **Quién fija cada escala.**
+   - **Tolerancia:** no nace en `tilt_window`. Es el `δ = (log K)^{−80}` del muestreo por bloques, y `Room` obliga a tener `m ≥ 4/δ` bloques. Los bloques salen de `Pool.Conclusion.ordinary`, con `B = 83`. El muestreo aguantaría `δ` hasta `K^{−1/6}`: lo que falta son bloques.
+   - **Emisores:** el margen llega a lo sumo a `≈ L/log⁹L`, así que por ese lado sólo se gana otra potencia de `log L`.
+
+3. **¿Hay elección con cociente `L^{−a}`?**
+   - **REFUTADO** que alcance con cambiar las escalas de `tilt_window`: con `B` constante absoluta el cociente es `≥ c(log L)^{−B}` y el umbral sigue en `exp₇`.
+   - **PARCIAL, lectura candidata:** sí hay una elección que bajaría el cuello a `exp₆`. Consiste en tomar el exponente `b` como constante dependiente de `C`, `b ≈ 24 + log(6A/η)`, con `B = b+3` y `M = 10b+300`. Es posible porque `b` no entra en `D`, `ξ`, `δ`, `η` ni `ρ`; lo leí en `pool_lemma`, `packet_rank_bound`, `extraction_of_ggmt`, `Post.parameters` y `far_global_cost`.
+   - **ABIERTO** el `L^{−a}` literal: pide `B` creciente con `n`, fuera de la forma de `SplitLemma`. No hace falta, porque da el mismo `exp₆`.
+
+## Lo que cambia y lo que no cierra
+
+- **Cuatro lemas hay que volver a probarlos.** Tal como están escritos tienen umbral exponencial en el exponente (`2^a`, `2^{(B+4)/2}`, `2^{M/2}`) y con `b` grande devolverían `exp₇`: `log_power_large`, `eventually_power`, `tau_le_step` y `error_window`. Las pruebas nuevas de los tres últimos, con umbral lineal, están escritas en el informe; la de `log_power_large` es inmediata con la elección de `b`.
+- **Unos 70 lemas de Part001–014 cambian sólo por renumerar.** Están listados; leí enunciados y filtros, no reescribí cada prueba.
+- **`reassembly_budget` tiene umbral explícito y polinomial en `b`.**
+- **Primer lema que no cierra:** `Update.Trials` (Part035:2019). No verifiqué que su umbral sea uniforme en `(M, b)`. Los indicios son favorables: `M` sólo aparece en el error de `RefSplit` y en un `cut`, y la clase `Tiny` no tiene exponencial. Pero no leí los filtros de cada `Tiny.mono`, ni `explicit_prepared`, `selection_window`, `mark_budget_eventually` y las hipótesis de `binary_test`.
+- **Con este recorte solo no se baja de `exp₆`:** `moment_window`, `gap_window` y `prior_density` ya piden eso.
+
+Si `Trials` resultara uniforme, la lectura candidata sería `N(C) ≤ exp₆(O(C⁵log⁶C))`. No es teorema ni corolario de `target`.
+
+El control numérico (segundos, script pegado en el informe y vuelto a correr) da `log K` mínimo `≈ 30–60·b·log b` para `b` entre 80 y 10⁶. No prueba nada.

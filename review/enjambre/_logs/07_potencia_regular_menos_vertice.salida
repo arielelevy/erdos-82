@@ -1,1 +1,26 @@
-You've hit your 5-hour limit · resets 6:40am (UTC)
+El informe quedó en `review/enjambre/07_potencia_regular_menos_vertice.md`, con **ESTADO: PARCIAL**. No hay cota `p^c` para todos los circulantes primos ni una familia donde `F(R − v)` crezca más lento que toda potencia: el caso primo peor sigue abierto. Nada tiene gate.
+
+**Probado:**
+- **De dónde sale cada cota conocida.** Todas salen de un conjunto de vértices que algún grupo de simetrías de `R` recorre entero; ese conjunto induce un regular y se puede trasladar para que no contenga `v`. La única excepción son los SRG, cuya cota usa una partición equitativa y no la simetría. La arco-transitividad da ese conjunto en `N(v)`; el orden compuesto lo da como coclase de un subgrupo grande.
+- **Transitivos de orden `p^a` con `a ≥ 2`:** `F(R − v) ≥ m/p ≥ √m`. Si `m` no es potencia de primo, sólo sale la mayor potencia de primo que divide a `m`, que puede ser del orden de `log m`.
+- **Cayley sobre cualquier grupo resoluble de orden compuesto, abeliano o no:** `F(R − v) ≥ √m`. Depende del teorema de Hall, que no leí en la fuente.
+- **Cayley sobre cualquier grupo de orden no primo:** `√m`, siempre que los grupos simples no abelianos que aparecen tengan un subgrupo propio de orden al menos `√|S|`. Lo verifiqué para `A_n` y `PSL(2,q)`; para los demás queda abierto.
+- **En orden primo la simetría no alcanza.** El argumento por simetrías da a lo sumo el número de multiplicadores que dejan fijo el conjunto de conexión, que es 2 para casi todo circulante. Depende del teorema de Burnside, sin leer en la fuente.
+- **Identidad exacta:** un circulante primo menos un vértice es un grafo de Toeplitz de `p − 1` vértices con símbolo casi palindrómico. Por eso alcanzaría probar `F ≥ n^c` para los grafos de Toeplitz.
+- **Lema de composición por escalas:** en circulantes con pocos tramos, regulares de cualquier grado en cada escala se multiplican. Con eso, el caso abierto de esa clase se reduce a una cota polinomial para grafos de Toeplitz chicos.
+
+**Parcial:** casi todo circulante primo cumple `F(R − v) ≥ p^{2/9−o(1)}`. Depende de la cota inferior de Krivelevich–Sudakov–Wormald para `G(n,½)`, de la que el repo leyó sólo el abstract. Dice que una familia mala, si existe, es rara; no dice nada del peor caso.
+
+**Primer paso que falta:** un circulante primo sin intervalos largos de diferencias constantes y sin multiplicador casi invariante. Ahí no funciona ninguno de los métodos anteriores.
+
+**Cómputo:** en erdos4 (C, 4 hilos, segundos a pocos minutos). Es control finito y no prueba ningún orden de crecimiento.
+- El mínimo sobre símbolos casi palindrómicos reproduce el censo de B en `p = 5, …, 23`.
+- Las corridas de `p = 29` y `p = 31` se cortaron a los 900 s, así que esos dos valores del censo no están reproducidos.
+- En Toeplitz aleatorios hasta `n = 30`, la media de `F` queda cerca de `n/2`.
+
+**Siguiente paso:**
+- Atacar `F ≥ n^c` para Toeplitz, empezando por los de las escalas del lema.
+- Leer el teorema de Krivelevich–Sudakov–Wormald (arXiv:0808.2023) para subir el resultado de casi todo circulante a probado.
+- Leer en un texto los teoremas de Burnside y Hall, y las cotas de subgrupos maximales que faltan para los grupos simples.
+
+ESTADO: PARCIAL — `√m` probado para transitivos de orden potencia de primo y para Cayley sobre grupos resolubles; en orden primo sólo hay reducciones y una cota para casi todo circulante, y el peor caso sigue abierto.

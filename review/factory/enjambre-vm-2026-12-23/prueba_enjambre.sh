@@ -57,4 +57,25 @@ rm "$HOME/enjambre82/frentes/03_tasa_get_smalls/review/enjambre/03_tasa_get_smal
 [ "$(bash "$S" estado | grep -c '^03_tasa_get_smalls · corriendo · sin informe$')" = 1 ] || falla "estado no muestra al frente 03 corriendo y sin informe"
 bash "$S" juntar >/dev/null
 [ "$(tar -tzf "$HOME/enjambre82/resultados.tgz" | grep -c 'resultados/informes/[0-9][0-9]_.*\.md$')" = 12 ] || falla "a mitad de la corrida el tgz debería traer doce informes"
+# Reanudar: sólo los frentes sin fin (03) o con rc distinto de 0 (05), con --continue y guardando lo anterior.
+echo "1 2026-12-24T03:20:00Z" > "$HOME/enjambre82/logs/05_potencia_barrera_del_metodo.fin"
+bash "$S" reanudar 99999 >/dev/null 2>&1 && falla "reanudar aceptó un plazo mayor que el máximo"
+bash "$S" reanudar 600 || falla "reanudar devolvió error"
+[ "$(grep -c -- '-p --continue --model' "$HOME/args.log")" = 2 ] || falla "deberían reanudarse exactamente dos frentes con --continue"
+[ "$(grep -c -- '--continue --model claude-opus-5-6 .*Edit,Bash$' "$HOME/args.log")" = 1 ] || falla "el frente 03 debería reanudarse en Opus y con consola"
+[ -f "$HOME/enjambre82/logs/05_potencia_barrera_del_metodo.fin.1" ] || falla "reanudar no guardó el registro anterior del frente 05"
+[ "$(bash "$S" estado | grep -c 'terminó rc=0')" = 13 ] || falla "tras reanudar deberían quedar los trece con rc=0"
+[ "$(bash "$S" reanudar 600 | grep -c 'no hay frentes cortados')" = 1 ] || falla "con todo terminado no debería reanudar nada"
+[ "$(grep -c -- '--continue' "$HOME/args.log")" = 2 ] || falla "la segunda llamada a reanudar lanzó frentes"
+# Sumar: la segunda tanda agrega seis frentes al enjambre existente, tres por modelo, sin tocar los trece.
+antes="$(wc -l < "$HOME/args.log")"
+bash "$S" sumar "$T/no-existe.bundle" 600 >/dev/null 2>&1 && falla "sumar aceptó un bundle inexistente"
+bash "$S" sumar "$T/repo.bundle" 600 || falla "sumar devolvió error"
+[ "$(( $(wc -l < "$HOME/args.log") - antes ))" = 7 ] || falla "sumar debería hacer la consulta de login y lanzar seis frentes"
+[ "$(tail -n 6 "$HOME/args.log" | grep -c -- '--model claude-fable-5-2 .*Edit,Bash$')" = 3 ] || falla "la segunda tanda debería llevar tres frentes en Fable con consola"
+[ "$(bash "$S" estado | grep -c 'terminó rc=0')" = 19 ] || falla "tras sumar deberían verse diecinueve frentes terminados"
+[ "$(bash "$S" estado | grep -c '^1[4-9]_.* · informe de 2 líneas')" = 6 ] || falla "los seis frentes nuevos deberían tener informe"
+[ "$(bash "$S" sumar "$T/repo.bundle" 600 | grep -c 'ya está lanzada')" = 1 ] || falla "sumar dos veces no debería relanzar"
+bash "$S" juntar >/dev/null
+[ "$(tar -tzf "$HOME/enjambre82/resultados.tgz" | grep -c 'resultados/informes/[0-9][0-9]_.*\.md$')" = 18 ] || falla "el tgz debería traer dieciocho informes"
 echo "PRUEBA OK"

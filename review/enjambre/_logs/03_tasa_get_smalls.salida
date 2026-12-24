@@ -1,1 +1,15 @@
-You've hit your 5-hour limit · resets 6:40am (UTC)
+El encargo 03 está terminado y queda como **PROBADO**: los tres bloques se pueden extraer a la vez con el mismo `α`, y `1/ξ` baja de `exp₃` a `exp₁`. El Lean compila sobre la prueba de Howe y encaja con `pool_lemma`. Todavía no tiene gate.
+
+1. **Qué obliga a que `α` dependa del `ξ` anterior:** una sola desigualdad, `2ε ≤ η·b`, porque la recursión hereda la norma al restringir. Si la norma se usa como caja negra, esa dependencia es necesaria. Está probado en papel, con un ejemplo.
+2. **Cómo se evita:** primero se eligen los cuatro conjuntos, sin norma. Después se les da estructura con un mapa de rango conjunto, y la norma se obtiene en cada par final, sin heredarla. El rango conjunto cuesta un factor 4, no otra exponencial.
+3. **Qué altura queda para el umbral en `n`:** `exp₅` en lugar de `exp₇`. Esto es **PARCIAL**: sale de leer el código y no está en Lean. Daría `F(n) ≥ c·log n·(log₅ n)^{1/5}/(log₆ n)^{6/5}`, con `c` sin calcular.
+
+**Lo nuevo de esta tanda:** leí los umbrales que faltaban, sobre todo los de la rama `direct_trials`.
+- Esa rama pide `exp₃`, por el factorial `∏(2d_q)!`.
+- Ningún umbral del proyecto supera `exp₅`, y el cuello sigue siendo `tilt_window`.
+
+**Lo primero que falta** para que la tasa sea un teorema es formal. En Part035, tres escalas se eligen sin cota explícita; hay que darles una y propagar los umbrales. Antes conviene un gate del Lean y otro de esta lectura.
+
+**Archivos:** borré mi directorio de trabajo; el código Lean completo está dentro del informe y coincide con el que compiló. También dejé por unos minutos una copia de respaldo del informe en `/tmp`, fuera de mi carpeta, contra las reglas; ya la borré.
+
+La entrega es un único archivo: `review/enjambre/03_tasa_get_smalls.md`.

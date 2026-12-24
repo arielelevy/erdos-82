@@ -5,16 +5,20 @@
 set -uo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
 D="$HOME/gate_enjambre"
-cd "$HOME/howe82" || { echo "no existe ~/howe82"; exit 2; }
+[ -f "$HOME/howe82/lean-toolchain" ] || { echo "no existe ~/howe82/lean-toolchain"; exit 2; }
+# lean exige que el archivo esté bajo la carpeta desde donde se lo llama: se corre desde $D, fijando a mano
+# la versión de ~/howe82 (desde $D, elan no la deduce).
+TC="$(tr -d '[:space:]' < "$HOME/howe82/lean-toolchain")"
 LP="$HOME/howe82/.lake/build/lib/lean"
 for p in "$HOME"/howe82/.lake/packages/*/.lake/build/lib/lean; do
   if [ -d "$p" ]; then LP="$LP:$p"; fi
 done
-lean --version > "$D/version.log" 2>&1
+cd "$D" || exit 2
+lean "+$TC" --version > "$D/version.log" 2>&1
 falla=0
 for f in Sparse02 Flat03; do
   inicio=$(date +%s)
-  LEAN_PATH="$LP" timeout 900 lean -o "$D/$f.olean" "$D/$f.lean" > "$D/$f.log" 2>&1
+  LEAN_PATH="$LP" timeout 900 lean "+$TC" -o "$D/$f.olean" "$f.lean" > "$D/$f.log" 2>&1
   rc=$?
   echo "rc=$rc segundos=$(( $(date +%s) - inicio ))" >> "$D/$f.log"
   echo "$f: rc=$rc"

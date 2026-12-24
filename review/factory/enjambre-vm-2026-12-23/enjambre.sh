@@ -7,6 +7,7 @@
 #
 #   bash enjambre.sh instalar                    tmux y Claude Code, sin login
 #   bash enjambre.sh arrancar <bundle> [plazo]   trece sesiones en tmux; plazo en segundos (por defecto 10800)
+#   bash enjambre.sh reanudar [plazo]            retoma, con su conversación, los frentes que no terminaron con rc=0
 #   bash enjambre.sh estado                      una línea por frente
 #   bash enjambre.sh juntar                      arma ~/enjambre82/resultados.tgz con lo que haya; sirve también
 #                                                a mitad de la corrida, para ir trayendo los informes
@@ -41,6 +42,16 @@ FRENTES=(
   "12_cotejo_de_citas:claude-fable-5-2"
   "13_techo_bajo_raiz_de_n:claude-opus-5-6"
 )
+# Segunda tanda (24/12): gates cruzados de lo que entregó la primera, cada uno en el modelo que no lo escribió.
+# No la lanza 'arrancar': se agrega con 'sumar' a un enjambre que ya existe.
+TANDA2=(
+  "14_gate_lean_extraccion_simultanea:claude-fable-5-2"
+  "15_gate_lean_choose_sparse:claude-opus-5-6"
+  "16_umbral_con_los_dos_recortes:claude-fable-5-2"
+  "17_gate_barrera_cuadratica:claude-opus-5-6"
+  "18_gate_techo_bajo_raiz:claude-fable-5-2"
+  "19_gate_tilt_window:claude-opus-5-6"
+)
 
 instalar() {
   command -v node >/dev/null || { echo "falta Node: correr antes la instalación de erdos4 de Lienzo"; exit 2; }
@@ -65,10 +76,7 @@ arrancar() {
   if tmux has-session -t "$SESION" 2>/dev/null; then echo "ya hay un enjambre corriendo: 'parar' antes"; exit 2; fi
   [[ ! -e "$BASE/frentes" ]] || { echo "ya existe $BASE/frentes: moverlo antes de arrancar de nuevo"; exit 2; }
   mkdir -p "$BASE/logs"
-  # Sin login no se lanza nada: una consulta mínima tiene que responder.
-  if ! printf 'Respondé sólo: ok\n' | timeout 120 claude -p --model claude-haiku-5-5 >/dev/null 2>"$BASE/logs/login.err"; then
-    echo "Claude no responde: falta el login o falló la consulta de prueba (detalle en $BASE/logs/login.err)"; exit 3
-  fi
+  _login
   mkdir -p "$BASE/frentes"
   for par in "${FRENTES[@]}"; do
     id="${par%%:*}"; dir="$BASE/frentes/$id"
@@ -88,15 +96,93 @@ arrancar() {
   echo "lanzados ${#FRENTES[@]} frentes, plazo $plazo s; seguir con 'estado'"
 }
 
+# Sin login no se lanza nada: una consulta mínima tiene que responder.
+_login() {
+  if ! printf 'Respondé sólo: ok\n' | timeout 120 claude -p --model claude-haiku-5-5 >/dev/null 2>"$BASE/logs/login.err"; then
+    echo "Claude no responde: falta el login o falló la consulta de prueba (detalle en $BASE/logs/login.err)"; exit 3
+  fi
+}
+
+# Agrega la segunda tanda: clona del bundle nuevo (que ya trae los informes de la primera) y lanza sólo los
+# frentes de TANDA2 que todavía no tienen carpeta. Si el enjambre sigue corriendo, suma ventanas a esa sesión.
+sumar() {
+  local bundle="${1:?falta el bundle del repo}" plazo="${2:-$PLAZO_DEF}" par id dir enc
+  local -a pend=()
+  [[ "$plazo" =~ ^[0-9]+$ ]] || { echo "el plazo tiene que ser un entero de segundos"; exit 2; }
+  (( plazo >= 600 && plazo <= PLAZO_MAX )) || { echo "plazo fuera de rango: de 600 a $PLAZO_MAX s"; exit 2; }
+  [[ -f "$bundle" ]] || { echo "no existe el bundle $bundle"; exit 2; }
+  bundle="$(readlink -f "$bundle")"
+  [[ -d "$BASE/frentes" ]] || { echo "no hay enjambre al que sumar: primero 'arrancar'"; exit 2; }
+  for par in "${TANDA2[@]}"; do
+    id="${par%%:*}"
+    [[ -e "$BASE/frentes/$id" ]] || pend+=("$par")
+  done
+  (( ${#pend[@]} > 0 )) || { echo "la segunda tanda ya está lanzada"; return 0; }
+  _login
+  for par in "${pend[@]}"; do
+    id="${par%%:*}"; dir="$BASE/frentes/$id"
+    git clone -q -b main "$bundle" "$dir"
+    enc="$dir/$DIR_ENC/encargos/$id.md"
+    [[ -f "$enc" ]] || { echo "falta el encargo $enc"; exit 2; }
+    { cat "$dir/$DIR_ENC/comun.md"; echo; cat "$enc"; } > "$BASE/logs/$id.prompt"
+  done
+  if ! tmux has-session -t "$SESION" 2>/dev/null; then
+    date -u +%s > "$BASE/inicio"; echo "$plazo" > "$BASE/plazo"
+    tmux new-session -d -s "$SESION" -n control "sleep $((plazo + 300)); tmux kill-session -t $SESION"
+  fi
+  for par in "${pend[@]}"; do
+    id="${par%%:*}"
+    tmux new-window -d -t "$SESION" -n "${id%%_*}" "bash '$YO' _frente '$id' '${par##*:}' '$plazo'"
+  done
+  echo "sumados ${#pend[@]} frentes, plazo $plazo s; seguir con 'estado'"
+}
+
+# Retoma, en su misma carpeta y con su misma conversación, los frentes que no terminaron con rc=0
+# (por ejemplo, cortados por el límite de uso). Los registros de la corrida anterior quedan con sufijo .1.
+reanudar() {
+  local plazo="${1:-$PLAZO_DEF}" par id x
+  local -a pend=()
+  [[ "$plazo" =~ ^[0-9]+$ ]] || { echo "el plazo tiene que ser un entero de segundos"; exit 2; }
+  (( plazo >= 600 && plazo <= PLAZO_MAX )) || { echo "plazo fuera de rango: de 600 a $PLAZO_MAX s"; exit 2; }
+  [[ -d "$BASE/frentes" ]] || { echo "no hay frentes que reanudar: primero 'arrancar'"; exit 2; }
+  if tmux has-session -t "$SESION" 2>/dev/null; then echo "ya hay un enjambre corriendo: 'parar' antes"; exit 2; fi
+  for par in "${FRENTES[@]}" "${TANDA2[@]}"; do
+    id="${par%%:*}"
+    [[ -d "$BASE/frentes/$id" ]] || continue
+    if [[ -f "$BASE/logs/$id.fin" && "$(cut -d' ' -f1 "$BASE/logs/$id.fin")" == 0 ]]; then continue; fi
+    pend+=("$par")
+  done
+  (( ${#pend[@]} > 0 )) || { echo "no hay frentes cortados: todos terminaron con rc=0"; return 0; }
+  _login
+  printf '%s\n' \
+    'La sesión anterior se cortó antes de terminar, por el límite de uso de la cuenta. Seguí el mismo encargo desde' \
+    'donde quedaste, sin rehacer lo que ya está hecho. Rigen las mismas reglas comunes y la misma ruta de entrega.' \
+    'Primero guardá en tu informe lo que ya tengas, con su ESTADO, y después seguí: puede volver a cortarse.' \
+    "Tenés $(( plazo / 60 )) minutos." > "$BASE/logs/reanudar.prompt"
+  date -u +%s > "$BASE/inicio"; echo "$plazo" > "$BASE/plazo"
+  tmux new-session -d -s "$SESION" -n control "sleep $((plazo + 300)); tmux kill-session -t $SESION"
+  for par in "${pend[@]}"; do
+    id="${par%%:*}"
+    for x in salida err fin; do
+      if [[ -f "$BASE/logs/$id.$x" ]]; then mv "$BASE/logs/$id.$x" "$BASE/logs/$id.$x.1"; fi
+    done
+    tmux new-window -d -t "$SESION" -n "${id%%_*}" "bash '$YO' _frente '$id' '${par##*:}' '$plazo' continuar"
+  done
+  echo "reanudados ${#pend[@]} frentes, plazo $plazo s; seguir con 'estado'"
+}
+
 _frente() {
   local id="$1" modelo="$2" plazo="$3" rc=0 herramientas="Read,Glob,Grep,Write,Edit,Bash"
+  local entrada="$BASE/logs/$id.prompt"
+  local -a extra=()
   # Los frentes 10 y 12 leen páginas de terceros: van con web y sin consola, para que un texto ajeno no pueda
   # hacerles ejecutar comandos en una máquina donde está el login de Claude.
   [[ "$id" == 10_* || "$id" == 12_* ]] && herramientas="Read,Glob,Grep,Write,Edit,WebSearch,WebFetch"
+  if [[ "${4:-}" == continuar ]]; then extra=(--continue); entrada="$BASE/logs/reanudar.prompt"; fi
   cd "$BASE/frentes/$id"
   timeout --signal=TERM --kill-after=60 "$plazo" \
-    claude -p --model "$modelo" --permission-mode acceptEdits --allowedTools "$herramientas" \
-    < "$BASE/logs/$id.prompt" > "$BASE/logs/$id.salida" 2> "$BASE/logs/$id.err" || rc=$?
+    claude -p "${extra[@]}" --model "$modelo" --permission-mode acceptEdits --allowedTools "$herramientas" \
+    < "$entrada" > "$BASE/logs/$id.salida" 2> "$BASE/logs/$id.err" || rc=$?
   echo "$rc $(date -u +%FT%TZ)" > "$BASE/logs/$id.fin"
 }
 
@@ -105,8 +191,9 @@ estado() {
   [[ -f "$BASE/inicio" ]] || { echo "no hay enjambre lanzado"; exit 2; }
   ini="$(cat "$BASE/inicio")"; plazo="$(cat "$BASE/plazo")"; ahora="$(date -u +%s)"
   echo "transcurrido: $(( (ahora - ini) / 60 )) min de $(( plazo / 60 ))"
-  for par in "${FRENTES[@]}"; do
+  for par in "${FRENTES[@]}" "${TANDA2[@]}"; do
     id="${par%%:*}"
+    [[ -d "$BASE/frentes/$id" ]] || continue
     if [[ -f "$BASE/logs/$id.fin" ]]; then e="terminó rc=$(cut -d' ' -f1 "$BASE/logs/$id.fin")"; else e="corriendo"; fi
     f="$BASE/frentes/$id/review/enjambre/$id.md"
     if [[ -f "$f" ]]; then r="informe de $(wc -l < "$f") líneas · $(tail -n 1 "$f" | cut -c1-120)"; else r="sin informe"; fi
@@ -117,7 +204,7 @@ estado() {
 juntar() {
   local par id d
   rm -rf "$BASE/resultados"; mkdir -p "$BASE/resultados/informes" "$BASE/resultados/logs"
-  for par in "${FRENTES[@]}"; do
+  for par in "${FRENTES[@]}" "${TANDA2[@]}"; do
     id="${par%%:*}"; d="$BASE/frentes/$id"
     [[ -d "$d" ]] || continue
     # Sólo la carpeta de entrega; el estado de git deja a la vista si un frente tocó algo más.
@@ -140,9 +227,11 @@ parar() {
 case "${1:-}" in
   instalar) instalar ;;
   arrancar) shift; arrancar "$@" ;;
+  reanudar) shift; reanudar "$@" ;;
+  sumar)    shift; sumar "$@" ;;
   _frente)  shift; _frente "$@" ;;
   estado)   estado ;;
   juntar)   juntar ;;
   parar)    parar ;;
-  *) echo "uso: bash enjambre.sh instalar | arrancar <bundle> [plazo] | estado | juntar | parar"; exit 2 ;;
+  *) echo "uso: bash enjambre.sh instalar | arrancar <bundle> [plazo] | reanudar [plazo] | sumar <bundle> [plazo] | estado | juntar | parar"; exit 2 ;;
 esac

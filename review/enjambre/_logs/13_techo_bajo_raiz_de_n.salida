@@ -1,1 +1,20 @@
-You've hit your 5-hour limit · resets 6:40am (UTC)
+Dejé el informe en `review/enjambre/13_techo_bajo_raiz_de_n.md`. Queda **PARCIAL**: no encontré ninguna construcción con `F = o(√n)`. Sí salió una barrera, probada **módulo N**: ninguna forma de ubicar etiquetas escalares, con núcleo Lipschitz, baja de `√n`.
+
+**Lo que queda probado**
+- **Por qué `√n` (punto 1):** el techo de Dyson–McKay y el piso de N son la misma cuenta leída en sentidos opuestos. Por vértice se paga la entropía `log(n/k)`, `½ log k` de la LLT y `½ log k` de la ventana. El costo de la LLT es universal: en todo modelo de aristas independientes con `p_e ∈ [p₀,1−p₀]` lo prueba el Lema U, y de ahí `F ≤ n^{2/3+ε}` a.a.s. Es la cuenta de Krivelevich–Sudakov–Wormald (KSW) llevada a probabilidades arbitrarias; no reclamo novedad.
+- **Lectura de N (N″):** la prueba de N sólo usa los tipos a través de una cota de oscilación dentro del bloque, `|p_uv − p_u'v| ≤ ω y^{−1/2}`. Y del tamaño de la ventana sólo usa `M ≥ A y^{3/2}`.
+- **Barrera B (punto 4):** si hay `m` bloques disjuntos con esas dos condiciones, `P(F < y) ≤ (1 − 1/K')^m`, con constantes que dependen sólo de `p₀`. Consecuencias:
+  - **Una dimensión:** `F ≥ c·√(n/(LR))` para **cualquier** configuración de etiquetas, sean deterministas, adversariales o dependientes de `n`. Cubre el modelo de Dyson–McKay con cualquier elección de aptitudes y el β-modelo acotado. La hipótesis de tipos iid uniformes de N no hace falta.
+  - **Dimensión `D`:** sólo `F ≥ c·n^{2/(D+3)}`, que para `D ≥ 2` queda por debajo de `√n`.
+- **Productos y sustituciones:** `F(G₁∗G₂) ≥ F(G₁)F(G₂)` en los productos cartesiano, tensorial y fuerte, así que ningún producto baja el exponente de sus factores. El caso lexicográfico (sustituciones) ya estaba en el repo, con gate.
+
+**Candidatos (puntos 2 y 3)** — todo esto es heurística, no cota:
+- Las hipótesis de N y el modelo que viola cada una están en una tabla. Los modelos ralos o con `p → 0,1` y los grafos algebraicos van en contra de bajar `F`.
+- **Núcleos de dimensión `D ≥ 2`:** la heurística da `√n` cuando existen «hipersuperficies de equilibrio». Un núcleo sin ellas sería el primer candidato serio a `o(√n)`; no encontré ninguno ni probé que no exista.
+- **Ruido sobre un grafo fijo `H`:** la barrera no lo cubre y es el escape mejor definido. Haría falta un `H` cuyos inducidos de spread `√k` sean más raros que en la construcción de Dyson–McKay.
+
+**Primer paso que falla** para llevar la cota de dimensión `D` a `√n`: en N, la cota `|Σ_u η⁰_u| ≤ C`. Usa que todas las `p_e` del bloque estén a `2Lw` unas de otras, y en un bloque balanceado con `p_e` variables esa suma puede ser `Θ(√y)`.
+
+**Siguiente paso:** pasar N″ por un gate, verificando que H, I y K tampoco usen los tipos fuera de esa cota de oscilación. Si pasa, la barrera queda con la misma etiqueta que N.
+
+Los controles corrieron en segundos y pasaron: 240 casos de productos sin fallas (el control negativo falla, como debe) y la aritmética del palomar con constantes inventadas. El script está pegado en el informe. Ninguna de estas afirmaciones tiene gate propio, y `~/howe82` existe pero no lo usé.

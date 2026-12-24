@@ -1,1 +1,27 @@
-You've hit your 5-hour limit · resets 6:40am (UTC)
+El informe está entregado en `review/enjambre/05_potencia_barrera_del_metodo.md`, con `ESTADO: PROBADO`: la barrera es de la arquitectura de la prueba, no de `F(n)`. Sin gate; leí enunciados y definiciones del Lean (`~/howe82` existe), no las pruebas de los lemas largos.
+
+**Qué queda probado** (conteo y primer momento, sobre enunciados leídos):
+
+- **Barrera cuadrática de la segunda mitad.** Todo regular que sale de `HasSample` cumple `|X| ≤ |Y|²` y `C(|Y|,⌊|Y|/2⌋) ≤ 108^{|S|}`. El tamaño certificado es a lo sumo cuadrático en el banco corrector, con cualquier elección de parámetros.
+- **El banco es el objeto de tipo Ramsey.** Cada vértice de la muestra lleva una traza exacta sobre todo el banco. En el Lean eso se paga con `2^u·n^{−ξ/4} ≤ ½`, o sea un banco de menos de `(ξ/4)·log₂ n` vértices. En grafos sin pares bipartitos completos grandes (por ejemplo `G(n,½)`) el tope es `O(log² n)`.
+- **Tope de la construcción directa.** Con los exponentes escritos, `k < (L/15000)^{64/63}` para todo `A` y todo `τ`. Depende del exponente `31/32` de `score`, que es una elección de la escritura; no probé que no pueda bajarse.
+- **Riqueza constante sólo a escala `log n`.** El reservorio usa la hipótesis del absurdo sólo por conjuntos homogéneos (`solid_bound`). Con «ningún homogéneo pasa de `g`» no se deriva riqueza `ρ ≥ 8L/(g−2)`; el testigo es `G(n,p)`.
+- **Clases restringidas.** Con riqueza `(ρ,σ)` fija se gana uniformidad, pero el orden sigue siendo `ω(log n)`. En la clase «sin homogéneos de tamaño `n^ε`» el esquema empeora: en `G(n, n^{−ε/2})` el banco queda de tamaño constante.
+
+**Las cuatro decisiones del encargo:**
+
+1. `L` entra como tamaño por dos vías distintas: el banco (conteo de celdas, `u ≤ log₂ n`) y la muestra `X`, que es `A·L` porque eso alcanza para contradecir la hipótesis. El techo propio de `X` es `|Y|²`.
+2. Son de tipo Ramsey el reservorio, la instalación del banco y el presupuesto de mensajes de la construcción directa. Son ajuste de grados el Fourier exacto, la paridad, el banco diádico, los residuos y PFR.
+3. Barrera: `(log n)^{64/63}` con los exponentes escritos y `O(log² n)` con cualesquiera exponentes.
+4. Para `(log n)^{1+c}` la interfaz no lo prohíbe, pero exige `ξ > 0,28·√(A/L)`; hoy `1/ξ` es una torre en `C`. Para `n^c` hay que sacar el banco de trazas exactas.
+
+**Qué no queda probado:**
+
+- La lectura de exponentes de la construcción directa (`A ≲ L^{1/600}` y la «ley de presupuesto» entre número de bloques y tamaño del objetivo) es PARCIAL: no audité todas las desigualdades ni leí la prueba de `PoolLemma`.
+- Los dos lemas que propongo quedan ABIERTOS: la extracción con pérdida polinomial y la transversal regular sin banco.
+- Que el rango `K·log n` venga de `log₂` del número de filas es conjetura de lectura.
+- No leí la prueba de `Moment.choose`, así que no sé si `|X| ≤ |Y|²` es indispensable o artefacto de esa prueba.
+
+El control numérico (script pegado en el informe, menos de un segundo) dio `OK`; sólo comprueba las desigualdades usadas en las dos primeras barreras.
+
+Siguiente paso concreto: un gate de la barrera cuadrática contra `Part000:420–445, 598–660` y `Part001:385–410`, y leer `Moment.choose` para decidir lo de `|X| ≤ |Y|²`.

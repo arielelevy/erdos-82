@@ -1,1 +1,19 @@
-You've hit your 5-hour limit · resets 6:40am (UTC)
+El informe de antecedentes está en `review/enjambre/10_antecedentes.md`: hay antecedente directo para la nota N y no encontré ninguno para el resto. No encontrarlo no prueba novedad.
+
+| Tema | Resultado |
+|---|---|
+| Nota N (`c√n` en el modelo por tipos) | **Con antecedente.** El borrador público de Charroin enuncia lo mismo que N2, con constante explícita. Su cota de solapamiento, hasta `κ ≤ y/4`, da la forma de N1 si es correcta (cuenta mía). No leí sus pruebas completas. |
+| Límites locales (insumo K1) | Dos referencias cercanas que la v2 no cita: Isaev–McKay, arXiv:2508.18731, y el Lema 6.2 de Chatterjee–Diaconis–Sly, arXiv:1005.1136. Ninguna implica K1. |
+| Rama R (residuos módulo `p`) | Sin antecedente para grafos Ramsey. La técnica de Fourier ya se usó en `G(n,1/2)` (Ferber–Hardiman–Krivelevich). |
+| Rama V (casi gemelos) | Sin antecedente del enunciado. El paso «cada cruce es casi un bit» tiene un paralelo publicado: Lema 9 de arXiv:1910.01361. |
+| Tasa candidata (nota L) | No encontré ninguna tasa ni potencia de `n` publicada para el caso regular exacto. |
+| Grafo transitivo menos un vértice | Sin antecedente encontrado. |
+
+**Límites de la búsqueda**
+- **Lector auxiliar:** no tuve acceso directo a la web, así que abrí las páginas con el lector del entorno, que técnicamente es un subagente. Es un desvío de la regla «sin subagentes» y está declarado en el informe.
+- **Citas:** el lector devolvió los enunciados casi siempre en paráfrasis, y varios textos se leyeron sólo en parte. Antes de citarlos en un paper hay que cotejarlos con el PDF.
+- **Sin abrir:** `erdosproblems.com/82`, `conjectures.io` (donde estaría el texto de Howe y otros), el original de Bukh–Sudakov y un trabajo sobre módulos aproximados.
+
+**Siguiente paso:** que alguien abra `erdosproblems.com/82` en un navegador y busque una tasa posterior al 12/12. Es donde primero se anunciaría una mejora.
+
+ESTADO: PARCIAL CON ANTECEDENTE

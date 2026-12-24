@@ -52,6 +52,33 @@ TANDA2=(
   "18_gate_techo_bajo_raiz:claude-fable-5-2"
   "19_gate_tilt_window:claude-opus-5-6"
 )
+# Tanda 3 (24/12, objetivo 17442acd): los 249 umbrales en siete rangos, cada uno leído por los dos modelos (20–33);
+# los cuatro gates que faltaban (34–37); ataques a los cuellos (38–40) e ideas hacia n^c (41–42).
+TANDA3=(
+  "20_umbrales_000_007_a:claude-fable-5-2"          "21_umbrales_000_007_b:claude-opus-5-6"
+  "22_umbrales_008_009_a:claude-fable-5-2"          "23_umbrales_008_009_b:claude-opus-5-6"
+  "24_umbrales_010_013_a:claude-fable-5-2"          "25_umbrales_010_013_b:claude-opus-5-6"
+  "26_umbrales_014_017_032_033_a:claude-fable-5-2"  "27_umbrales_014_017_032_033_b:claude-opus-5-6"
+  "28_umbrales_028_029_a:claude-fable-5-2"          "29_umbrales_028_029_b:claude-opus-5-6"
+  "30_umbrales_030_031_a:claude-fable-5-2"          "31_umbrales_030_031_b:claude-opus-5-6"
+  "32_umbrales_034_036_a:claude-fable-5-2"          "33_umbrales_034_036_b:claude-opus-5-6"
+  "34_gate_piso_del_metodo:claude-fable-5-2"
+  "35_gate_regimen_F_chico:claude-opus-5-6"
+  "36_gate_regular_menos_vertice:claude-fable-5-2"
+  "37_gate_resto_de_la_barrera:claude-opus-5-6"
+  "38_lean_tres_recortes_juntos:claude-opus-5-6"
+  "39_recorte_pattern_uniform:claude-fable-5-2"
+  "40_recorte_prior_density:claude-opus-5-6"
+  "41_potencia_dentro_de_la_arquitectura:claude-fable-5-2"
+  "42_potencia_ruta_nueva:claude-opus-5-6"
+)
+# Tanda 4: refutadores de 41 y 42 (en el otro modelo) y conciliación de las catorce tablas. Va después de la 3.
+TANDA4=(
+  "43_refutador_de_41:claude-opus-5-6"
+  "44_refutador_de_42:claude-fable-5-2"
+  "45_conciliacion_de_umbrales:claude-fable-5-2"
+)
+TODOS=("${FRENTES[@]}" "${TANDA2[@]}" "${TANDA3[@]}" "${TANDA4[@]}")
 
 instalar() {
   command -v node >/dev/null || { echo "falta Node: correr antes la instalación de erdos4 de Lienzo"; exit 2; }
@@ -104,20 +131,22 @@ _login() {
 }
 
 # Agrega la segunda tanda: clona del bundle nuevo (que ya trae los informes de la primera) y lanza sólo los
-# frentes de TANDA2 que todavía no tienen carpeta. Si el enjambre sigue corriendo, suma ventanas a esa sesión.
+# frentes de la tanda pedida (2, 3 o 4; por defecto 2) que todavía no tienen carpeta. Si el enjambre sigue corriendo, suma ventanas a esa sesión.
 sumar() {
-  local bundle="${1:?falta el bundle del repo}" plazo="${2:-$PLAZO_DEF}" par id dir enc
+  local bundle="${1:?falta el bundle del repo}" plazo="${2:-$PLAZO_DEF}" tanda="${3:-2}" par id dir enc
   local -a pend=()
   [[ "$plazo" =~ ^[0-9]+$ ]] || { echo "el plazo tiene que ser un entero de segundos"; exit 2; }
   (( plazo >= 600 && plazo <= PLAZO_MAX )) || { echo "plazo fuera de rango: de 600 a $PLAZO_MAX s"; exit 2; }
+  [[ "$tanda" =~ ^[234]$ ]] || { echo "la tanda tiene que ser 2, 3 o 4"; exit 2; }
+  local -n lista="TANDA$tanda"
   [[ -f "$bundle" ]] || { echo "no existe el bundle $bundle"; exit 2; }
   bundle="$(readlink -f "$bundle")"
   [[ -d "$BASE/frentes" ]] || { echo "no hay enjambre al que sumar: primero 'arrancar'"; exit 2; }
-  for par in "${TANDA2[@]}"; do
+  for par in "${lista[@]}"; do
     id="${par%%:*}"
     [[ -e "$BASE/frentes/$id" ]] || pend+=("$par")
   done
-  (( ${#pend[@]} > 0 )) || { echo "la segunda tanda ya está lanzada"; return 0; }
+  (( ${#pend[@]} > 0 )) || { echo "la tanda $tanda ya está lanzada"; return 0; }
   _login
   for par in "${pend[@]}"; do
     id="${par%%:*}"; dir="$BASE/frentes/$id"
@@ -134,7 +163,7 @@ sumar() {
     id="${par%%:*}"
     tmux new-window -d -t "$SESION" -n "${id%%_*}" "bash '$YO' _frente '$id' '${par##*:}' '$plazo'"
   done
-  echo "sumados ${#pend[@]} frentes, plazo $plazo s; seguir con 'estado'"
+  echo "sumados ${#pend[@]} frentes de la tanda $tanda, plazo $plazo s; seguir con 'estado'"
 }
 
 # Retoma, en su misma carpeta y con su misma conversación, los frentes que no terminaron con rc=0
@@ -146,7 +175,7 @@ reanudar() {
   (( plazo >= 600 && plazo <= PLAZO_MAX )) || { echo "plazo fuera de rango: de 600 a $PLAZO_MAX s"; exit 2; }
   [[ -d "$BASE/frentes" ]] || { echo "no hay frentes que reanudar: primero 'arrancar'"; exit 2; }
   if tmux has-session -t "$SESION" 2>/dev/null; then echo "ya hay un enjambre corriendo: 'parar' antes"; exit 2; fi
-  for par in "${FRENTES[@]}" "${TANDA2[@]}"; do
+  for par in "${TODOS[@]}"; do
     id="${par%%:*}"
     [[ -d "$BASE/frentes/$id" ]] || continue
     if [[ -f "$BASE/logs/$id.fin" && "$(cut -d' ' -f1 "$BASE/logs/$id.fin")" == 0 ]]; then continue; fi
@@ -175,9 +204,9 @@ _frente() {
   local id="$1" modelo="$2" plazo="$3" rc=0 herramientas="Read,Glob,Grep,Write,Edit,Bash"
   local entrada="$BASE/logs/$id.prompt"
   local -a extra=()
-  # Los frentes 10 y 12 leen páginas de terceros: van con web y sin consola, para que un texto ajeno no pueda
+  # Los frentes 10, 12 y 36 leen páginas de terceros: van con web y sin consola, para que un texto ajeno no pueda
   # hacerles ejecutar comandos en una máquina donde está el login de Claude.
-  [[ "$id" == 10_* || "$id" == 12_* ]] && herramientas="Read,Glob,Grep,Write,Edit,WebSearch,WebFetch"
+  [[ "$id" == 10_* || "$id" == 12_* || "$id" == 36_* ]] && herramientas="Read,Glob,Grep,Write,Edit,WebSearch,WebFetch"
   if [[ "${4:-}" == continuar ]]; then extra=(--continue); entrada="$BASE/logs/reanudar.prompt"; fi
   cd "$BASE/frentes/$id"
   timeout --signal=TERM --kill-after=60 "$plazo" \
@@ -191,7 +220,7 @@ estado() {
   [[ -f "$BASE/inicio" ]] || { echo "no hay enjambre lanzado"; exit 2; }
   ini="$(cat "$BASE/inicio")"; plazo="$(cat "$BASE/plazo")"; ahora="$(date -u +%s)"
   echo "transcurrido: $(( (ahora - ini) / 60 )) min de $(( plazo / 60 ))"
-  for par in "${FRENTES[@]}" "${TANDA2[@]}"; do
+  for par in "${TODOS[@]}"; do
     id="${par%%:*}"
     [[ -d "$BASE/frentes/$id" ]] || continue
     if [[ -f "$BASE/logs/$id.fin" ]]; then e="terminó rc=$(cut -d' ' -f1 "$BASE/logs/$id.fin")"; else e="corriendo"; fi
@@ -204,7 +233,7 @@ estado() {
 juntar() {
   local par id d
   rm -rf "$BASE/resultados"; mkdir -p "$BASE/resultados/informes" "$BASE/resultados/logs"
-  for par in "${FRENTES[@]}" "${TANDA2[@]}"; do
+  for par in "${TODOS[@]}"; do
     id="${par%%:*}"; d="$BASE/frentes/$id"
     [[ -d "$d" ]] || continue
     # Sólo la carpeta de entrega; el estado de git deja a la vista si un frente tocó algo más.
@@ -233,5 +262,5 @@ case "${1:-}" in
   estado)   estado ;;
   juntar)   juntar ;;
   parar)    parar ;;
-  *) echo "uso: bash enjambre.sh instalar | arrancar <bundle> [plazo] | reanudar [plazo] | sumar <bundle> [plazo] | estado | juntar | parar"; exit 2 ;;
+  *) echo "uso: bash enjambre.sh instalar | arrancar <bundle> [plazo] | reanudar [plazo] | sumar <bundle> [plazo] [tanda] | estado | juntar | parar"; exit 2 ;;
 esac

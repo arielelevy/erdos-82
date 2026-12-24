@@ -16,6 +16,9 @@
 - **Hipótesis 4.1 de la v2:** probada (H), con gate de un agente; usa Barvinok–Hartigan, Teor. 1.4, cotejado con
   el texto. **4.3:** probada (I + K, LLT de una copia para `K_y − E_I` sobre Isaev–McKay 4.4), con gate de un
   agente por lectura. El Teor. 1.4 de la v2 queda sin hipótesis. **No sale del repo sin gate multiagente.**
+  Segundo gate, de sesiones en la nube sobre `0def2c9`: H y K1 pasan (`review/nube/GATE2_H_K1.md`) y 4.3 pasa
+  con H y K1 supuestas (`review/nube/GATE2_4_3.md`). Cada uno es de un agente y vio los «pasa» de las cabeceras,
+  no los gates. Todo es asintótico: K1 no se puede invocar a tamaños de cómputo. El multiagente no se da por cumplido.
 - **Solapamiento lineal (N):** 4.3 vale hasta `κ ≤ c₀y` y da `F(G) ≥ c√n` a.a.s. en el modelo aleatorio, con
   `c` sin calcular. Gate de un agente (`GATE_N.md`): pasa. Charroin ya reclama ese orden en su borrador: no
   presentarlo como novedad. No dice nada de `f(n)`. **No sale del repo sin gate multiagente.**

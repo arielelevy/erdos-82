@@ -83,12 +83,12 @@ confirmado por cómputo exhaustivo hasta `p = 31` (127); el censo de regulares d
 
 - Umbrales explícitos en Lean, por cuello y por fila (49 a 53, 55 a 57, 106 a 115): compilan según sus autores. **Sin
   gate: PARCIAL.** 55 deja `D` polinomial en `C` y `1/ξ` una sola exponencial, explícitos.
-- **Tensión sin resolver:** 40 dice que `1/ξ` queda polinomial con su recorte; 65 prueba en papel `1/ξ ≥ exp(c·H·D)`
-  mientras se use `Cap` con `cap_decay`. 40 cambia ese paso, así que no se contradicen a la vista, pero nadie los
-  cotejó (116).
+- **40 contra 65, cotejados (171, un agente, no ciego, sin compilar):** `1/ξ` queda polinomial en `D/σ` (Lean de 40, gate
+  169). La cota `exp(c·H·D)` de 65 vale sólo para la cadena con `cap_decay`; no es una barrera de la arquitectura.
+  Polinomial en `C` sigue siendo lectura.
 - Si valiera la lectura de 40, el único umbral en `exp₃` sería el factorial de `divisor` en la rama `SplitLemma` (64),
   y la tasa candidata sería `F(n) ≥ c·log n·(log₃ n)^κ`, con `κ` sin calcular. **No es teorema.**
-- Techo de esta vía (69, sin gate): `F(n) ≥ (log n)^{1+c}` equivale a `N(C) ≤ exp(C^{1/c})`, y los campos de
+- Techo de esta vía (69; gate 172, un agente, no ciego: pasa como condición necesaria): `F(n) ≥ (log n)^{1+c}` equivale a `N(C) ≤ exp(C^{1/c})`, y los campos de
   `Choices` y `Scheduled` obligarían a `c ≤ 1/1279` en la rama directa.
 
 ## Línea 4 · hacia `F(n) ≥ n^c`: ninguna ruta avanzó
@@ -121,9 +121,11 @@ Techo: el modelo de Cayley aleatorio no da una construcción con `F = o(√n)` (
 
 ## Abierto
 
-1. Gate de otro agente para los umbrales explícitos en Lean (49 a 57 y 106 a 115) y para las cuentas en papel de 65,
-   68 y 69.
-2. Cotejar 40 contra 65: si `1/ξ` queda polinomial con el recorte de 40.
+1. Gate de otro agente para los umbrales explícitos en Lean (49 a 57 y 106 a 115) y para 60, 61 y 67. Las cuentas en papel
+   de 65, 68 y 69 ya tienen gate de un agente (172, no ciego): 68 pasa salvo su segundo orden; 65 pasa para la cadena con
+   `cap_decay`; 69 pasa en §1, §2 y §5. En 69 quedan sin decidir la lista de filtros de §3, la cota `exp₂` de la rama
+   directa como cota de `N(C)` y `ε ≤ 1,9·10^{−10}`.
+2. Si `1/ξ` queda polinomial en `C`: falta que el enunciado acote `D` en `C` (171).
 3. Exponer `N(C)` en Lean: sin eso ninguna tasa es teorema.
-4. Las cinco correcciones de enunciado de 06 y las dos frases de 39.
+4. (Hecho el 25/12: 06 y 39 llevan al principio una fe de erratas; el cuerpo no se reescribió.)
 5. El gate multiagente, que no se da por cumplido con nada de lo anterior.

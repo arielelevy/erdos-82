@@ -44,8 +44,9 @@ mandó al repositorio de los autores de la prueba y ningún manuscrito cambió, 
 | 46, 47 | umbrales escondidos (`.exists`, `Tiny`): ninguno sobre `exp₃` con escalas mínimas; tres `.exists` de Part035 sin cota | lectura | PARCIAL | ídem |
 | 48 | las trece alturas de parámetros | gate no ciego | PARCIAL | ídem |
 | 34, 37 | gates de 04 y del resto de 05 | 34 no decide dos puntos; 37 es del mismo modelo que 17 | PARCIAL | `AGENTS.md`, `MAPA.md` |
-| 60 a 66, 116 | los cuellos: `exp₄` hace falta para la `η` que hoy recibe `tilt_window`; `1/ξ` no se pudo hacer polinomial | papel, sin gate | PARCIAL | `TANDAS_3_A_8.md` |
-| 67, 68, 69 | `c = 10⁻⁶` candidata; inversión de umbral a tasa en papel; qué umbral daría una potencia de `log` | papel, sin gate | PARCIAL | `AGENTS.md`, como candidatas |
+| 60 a 66, 116 | los cuellos: `exp₄` hace falta para la `η` que hoy recibe `tilt_window`; `1/ξ` no se pudo hacer polinomial con `cap_decay`; con el recorte 40 es polinomial en `D/σ` (171) | papel; 65 con gate 172 | PARCIAL | `TANDAS_3_A_8.md` |
+| 67 | `c = 10⁻⁶` candidata | papel, sin gate | PARCIAL | `AGENTS.md`, como candidata |
+| 68, 69 | inversión de umbral a tasa en papel; qué umbral daría una potencia de `log` | gate 172, un agente, no ciego: 68 pasa salvo su segundo orden; 69, con tres puntos sin decidir | PARCIAL | `TANDAS_3_A_8.md` |
 
 ## Compila, sin gate cruzado: PARCIAL
 
@@ -84,7 +85,8 @@ mandó al repositorio de los autores de la prueba y ningún manuscrito cambió, 
 
 1. Que ningún `∀ᶠ` supere `exp₄`: es lectura. El Lean no expone `N(C)`, así que la tasa con `log₄` no es teorema.
 2. Los 19 informes de umbrales explícitos (49 a 57 y 106 a 115) y los 9 lemas de mejora de constantes: sin gate cruzado.
-3. La tensión entre 40 y 65 sobre si el recorte de `prior_density` baja a `exp₃`.
+3. Que el recorte de `prior_density` baje el umbral a `exp₃`: es lectura. La tensión entre 40 y 65 está cerrada (171):
+   `1/ξ` es polinomial en `D/σ`; en `C`, sin decidir.
 4. 72 y 86: revisados el 25/12 (un agente, ciego). Falta decidir el cambio en los manuscritos, leer el original de
    McKay–Wormald 1990 y buscar si el resultado negativo ya está en la literatura.
 5. Gate multiagente de cualquiera de las filas de arriba.

@@ -25,6 +25,9 @@
   enunciados falsos y cuentas que pasan (35); los lemas de 14, 15, 17 y 19 recompilan (58, 59). Línea 1: dos
   lectores por rango y ninguna fila sobre `exp₄`; lectura, no teorema (gate 170, un agente no ciego: pasa como lectura). Línea 3: `Tres.lean` y el recorte de
   `prior_density` compilan con gate (167, 169). Línea 4: ninguna ruta hacia `n^c` avanzó.
+  **Ola 2, 25/12 (171 y 172, un agente, no ciego, sin compilar):** 40 y 65 cotejados, `1/ξ` polinomial en `D/σ`; la cota
+  exponencial de 65 es sólo de la cadena con `cap_decay`. 68 pasa salvo su segundo orden; 69, con tres puntos sin decidir.
+  Abiertos de los cuellos: `tol`, las alturas en Lean (`N(C)`), la rama `SplitLemma` y el gate de 60, 61 y 67.
   **Cierre (25/12):** lectura completa de los 150 informes por la coordinadora, sin cambios de estado. Qué vale y dónde
   se aplicó: `review/enjambre/APLICADO.md`; datos: `review/enjambre/DATOS.md`; figuras y resumen: `README.md`. Mapa de
   los 37 archivos de la prueba: informes 130–166 (lectura). Mejoras de constantes que compilan sin gate (153, 155,

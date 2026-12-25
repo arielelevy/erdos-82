@@ -1,6 +1,9 @@
 % ============================================================================
-% A two-phase contraction reduction for the problem of Erdős, Fajtlowicz and Staton
-% DRAFT (2026-08-22) — tras TRES gates. Contrato: PLAN_2026-08-22.md
+% Contraction of the degree spread, and second-order obstructions (Erdős–Fajtlowicz–Staton)
+% DRAFT (2026-12-25) — la hipótesis (i) de la reducción bifase es FALSA: §2, §10 y la
+% presentación se reescribieron (review/2026-12-25/INFORME_paperA.md). SIN COMPILAR y sin
+% gate multiagente de esa parte; main.pdf es de la versión anterior.
+% Lo demás es el DRAFT del 2026-08-22, tras TRES gates. Contrato: PLAN_2026-08-22.md
 % NO ENVIAR sin: cierre de los hallazgos del gate 3 + resumen a
 % Ariel + su decisión.
 % ============================================================================
@@ -27,10 +30,10 @@
 \newcommand{\spr}{\mathrm{spr}}
 \newcommand{\eps}{\varepsilon}
 
-\title{A contraction reduction, and second-order obstructions,\\ for the problem of
+\title{Contraction of the degree spread, and second-order obstructions,\\ for the problem of
 Erd\H{o}s, Fajtlowicz and Staton}
-\author{Ariel Levy\thanks{Email: \texttt{ariel.levy@smartbi.com.ar}}}
-\date{Draft of August 22, 2026}
+\author{Ariel Levy\thanks{Email: \texttt{ariel.e.levy@gmail.com}}}
+\date{Draft of December 25, 2026}
 
 \begin{document}
 \maketitle
@@ -38,33 +41,29 @@ Erd\H{o}s, Fajtlowicz and Staton}
 \begin{abstract}
 Let $f(n)$ denote the largest integer such that every $n$-vertex graph contains an
 induced regular subgraph on at least $f(n)$ vertices. An old problem of Erd\H{o}s,
-Fajtlowicz and Staton asks whether $f(n)/\log n \to \infty$; the known bounds are
-$f(n) = \Omega(\log n)$ (Ramsey) and $f(n) = O(n^{1/2}\log^{3/4} n)$ (Alon,
-Krivelevich and Sudakov), recently refined to $C\sqrt n$ by Dyson and McKay. We
-introduce the \emph{spread} coordinate $\spr(G) = \Delta(G) - \delta(G)$ and prove a
-two-phase reduction: if (i) there exist constants $\rho,\theta \in (0,1)$ with slope
-$p = \log(1/\theta)/\log(1/\rho) > 1$ such that every graph $G$ with $\spr(G) > 1$ has
-an induced subgraph $H$ with $|H| \ge \rho|G|$ and $\spr(H) \le \theta\,\spr(G)$, and
-(ii) every graph of spread at most $1$ on $m$ vertices contains an induced regular
-subgraph on $c\,m^{\gamma}$ vertices for some $\gamma > 0$, then
-$f(n) \ge c'\, n^{(1-1/p)\gamma}$ --- far stronger than the conjecture. We show that
-uniformly random subsets and selection rules affine in the degree cannot supply the
-contraction step, whereas a second-order mechanism does supply it with slope $2$ on
-genuinely heterogeneous graphon-type hosts --- a family containing, at fixed parameters, all known extremal
-constructions; as a consequence, modulo two enumeration lemmas in a nearly-homogeneous
-window, the Erd\H{o}s--Fajtlowicz--Staton conjecture holds with high probability for all
-such hosts with a
-polynomial bound ($F \ge m^{2/5-o(1)}$, improving to the optimal $m^{1/2-o(1)}$ under
-one further extension of the same enumeration). The two hypotheses are sufficient
-conditions, but the localization is exact in the following sense: the uniform step
-combined with \emph{any} $\omega(\log m)$ bound for graphs of spread at most $1$
-already implies the conjecture. Certified adversarial search fails to push the
-one-halving retention constant below $0.70$ at orders $20 \le m \le 44$: at six of the
-seven orders the certified minima are $\tfrac34$ up to integer granularity, matching the
-arithmetic of the deletion mechanism; these are upper bounds on the adversarial minimum,
-so they bound the constant from above and do not exclude a smaller true value.
+Fajtlowicz and Staton asked whether $f(n)/\log n \to \infty$. Howe, Huffman, Kohlmeyer and
+Kruer recently gave a formal proof in Lean that it does; the proof gives no rate. An explicit
+rate and a polynomial bound $f(n) \ge n^c$ remain open, and the best known upper bound is
+$C\sqrt n$, by Dyson and McKay. With the quantitative question in mind, we
+study the \emph{spread} coordinate $\spr(G) = \Delta(G) - \delta(G)$ and the strategy of
+contracting it by a constant factor while keeping a constant fraction of the vertices. We
+prove that no such step exists uniformly: for no pair $\rho,\theta \in (0,1)$ is it true that
+every graph $G$ with $\spr(G) > 1$ has an induced subgraph $H$ with $|H| \ge \rho|G|$ and
+$\spr(H) \le \theta\,\spr(G)$. For $\rho > \tfrac12$ and $\theta < \rho$ the witnesses are
+explicit, with $8$ vertices when $\theta = \tfrac12$; in general the witness is a random graph
+of spread $2$, by way of an enumeration theorem of McKay. On a restricted family the step does
+exist: uniformly random subsets and selection rules affine in the degree do not supply it,
+whereas a second-order mechanism supplies it with slope $2$ on
+genuinely heterogeneous graphon-type hosts, which at fixed parameters contain the
+constructions of Alon, Krivelevich and Sudakov and of Dyson and McKay; as a consequence,
+modulo two enumeration lemmas in a nearly-homogeneous window that we assume, such hosts
+satisfy $F \ge m^{2/5-o(1)}$ with high probability, improving to the optimal
+$m^{1/2-o(1)}$ under one further extension of the same enumeration. A certified adversarial search at orders
+$20 \le m \le 44$ found hosts of one-halving retention $0.70$ to $0.775$ and missed the
+explicit ones, which retain exactly $\tfrac12$ at all seven orders.
 
-In the general case the Ramsey hypothesis $\hom(G) \le C\log_2 n$ is free, and we identify
+In the general case the Ramsey hypothesis $\hom(G) \le C\log_2 n$ is free when the target is
+$f(n) \ge C\log_2 n$, and we identify
 the second-order object in that frame: the pattern classes of a vertex set, the Fourier
 coefficients of its neighbourhoods and the entries of a correlation tensor are the same
 data, so joint control of $w$ induced degrees becomes a statement about a single family
@@ -81,20 +80,17 @@ supply this: for every $C > 2$ there are $C$-Ramsey graphs with $|1-2q| = 2^{1-2
 constant that \emph{grows} with $C$, on which the level-$3$ fourth moment is $\Theta(m^2)$.
 So the level-$3$ machinery is not merely obstructed but \emph{refuted} under the Ramsey
 hypothesis --- with the scope stated: the witness is an independent-edge host, whose $F$ is
-polynomial, so what fails is the derivation of the estimate from that hypothesis, not the
-conclusion of the conjecture on that host. We show moreover that no witness-based barrier
-for this problem can avoid weakening the hypothesis, since exhibiting a family with $F$
-logarithmic would refute the conjecture outright. A second consequence of the same cap
+polynomial, so what fails is the derivation of the estimate from that hypothesis, not a
+large induced regular subgraph on that host. A witness-based barrier for this problem has to
+weaken the hypothesis in this way, since by the theorem above no infinite family has $F$
+logarithmic. A second consequence of the same cap
 is that the class admits modularity up to $2^{-2/C}-\tfrac12$, which voids the
 delocalization mechanism for all $C$ above a finite threshold $C_0 < 4.82$ --- and by an
 explicit computation the two
 statements require \emph{different} witnesses, so what unifies them is the cap and its
 monotone loosening in $C$, not a single host. The second is exhibited at finite order with
 CP-SAT certificates; the first is asymptotic, its witness being $C$-Ramsey with high
-probability by a first-moment bound. The
-reduction localizes the full problem into two clean statements in the spread coordinate;
-the natural attack on both lives in the fixed-graph, random-subset probability space of
-the anticoncentration theory of Ramsey graphs of Kwan, Sah, Sauermann and Sawhney.
+probability by a first-moment bound.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -106,11 +102,17 @@ Staton (see \cite{Erdos,Bloom,KSW}) asked around 1980 whether
   f(n)/\log n \;\longrightarrow\; \infty .
 \]
 Since cliques and independent sets are regular, Ramsey's theorem gives
-$f(n) \ge (\tfrac12 - o(1))\log_2 n$; this bound has been improved only in the constant
-factor: the breakthrough of Campos, Griffiths, Morris and Sahasrabudhe \cite{CGMS} on
-diagonal Ramsey numbers gives $(\tfrac12+\eps)\log_2 n$, and the subsequent optimization of
-\cite{GNNW} brings the constant to $0.519$. No bound of order
-$\omega(\log n)$ is known. In the other direction, Bollob\'as (unpublished, see
+$f(n) \ge (\tfrac12 - o(1))\log_2 n$; the breakthrough of Campos, Griffiths, Morris and
+Sahasrabudhe \cite{CGMS} on diagonal Ramsey numbers improves the constant to
+$\tfrac12+\eps$, and the subsequent optimization of \cite{GNNW} brings it to $0.519$. In
+December 2026 Howe, Huffman, Kohlmeyer and Kruer \cite{HHKK} answered the
+question affirmatively with a formal proof in Lean. We know of no accompanying article. We
+recompiled a public port of the proof, not the original submission, and checked that the
+statement it proves is the one displayed above. The result is qualitative and gives no rate:
+an explicit function $\omega(n) \to \infty$ with $f(n) \ge \omega(n)\log n$, and a polynomial
+bound $f(n) \ge n^c$, remain open. The present paper concerns this quantitative side; most of
+it was written before that proof appeared, and the statements about $C$-Ramsey graphs in
+Sections~\ref{sec:frame}--\ref{sec:negative} do not use it. In the other direction, Bollob\'as (unpublished, see
 \cite{AKS}) showed $f(n) \le n^{1/2+\eps}$, Alon, Krivelevich and Sudakov \cite{AKS}
 improved this to $O(n^{1/2}\log^{3/4} n)$, and a recent refinement gives $C\sqrt{n}$
 \cite{DM}. For the \emph{typical} graph, Krivelevich, Sudakov and Wormald \cite{KSW}
@@ -123,22 +125,21 @@ natural progress variable is how far a graph stands from them. The multiplicativ
 $\Delta/\delta$ used in earlier work degrades gracefully but saturates: once the ratio is
 close to $1$ the remaining difficulty is invisible to it, and windows of ratios do not
 compose towards exact regularity. The additive spread, by contrast, counts exactly the
-repairs that remain, interacts linearly with vertex deletion, and --- as both our
-mechanisms indicate --- is the quantity that adversarial
-constructions must spend in order to keep $F$ small. For a graph $G$ write
+repairs that remain and interacts linearly with vertex deletion. For a graph $G$ write
 $\spr(G) = \Delta(G) - \delta(G)$ for its \emph{(degree) spread}; $\spr(G) = 0$ means
-$G$ is regular. Our contributions are:
+$G$ is regular. The most direct strategy in this coordinate would be a \emph{step} valid for
+every graph: keep a fraction $\rho$ of the vertices, multiply the spread by at most $\theta$,
+and iterate (Remark~\ref{rem:reduction}). We show that no such step exists, and study what
+remains. Our contributions are:
 
 \begin{enumerate}
-\item \textbf{A two-phase reduction (Theorem~\ref{thm:reduction}).} The conjecture
-  follows from two clean statements in the spread coordinate: a uniform contraction
-  step of slope $p > 1$, and the problem restricted to graphs of spread at most $1$
-  with a polynomial answer. The conclusion is then polynomial, $f(n) \ge n^{c}$, not
-  merely $\omega(\log n)$.
-\item \textbf{A conditional ceiling (Theorem~\ref{thm:ceiling}).} The upper bound
-  $f(n) = O(\sqrt n)$ forces the one-halving retention constant to satisfy
-  $r \le 2^{-1+1/(2\gamma)}$, where $\gamma$ is the true spread-$1$ exponent; for
-  $\gamma = 2/3$ this reads $r \le 2^{-1/4} \approx 0.841$.
+\item \textbf{There is no uniform contraction step (Theorems~\ref{thm:explicit}
+  and~\ref{thm:nostep}).} For every pair $(\rho,\theta) \in (0,1)^2$ there is a graph of
+  spread greater than $1$ without a $(\rho,\theta)$-step. When $\rho > \tfrac12$ and
+  $\theta < \rho$ the witness is explicit and the proof elementary: for
+  $\theta = \tfrac12$ one graph on $8$ vertices excludes every $\rho > \tfrac12$ at once.
+  In general the witness is a random graph of spread $2$, and the proof uses the
+  enumeration theorem of \cite{McK}.
 \item \textbf{First-order selections do not suffice
   (Proposition~\ref{prop:firstorder} and Remark~\ref{rem:rankband}).} Uniformly random
   subsets certify no slope above $1$; classical discrepancy improves only the additive
@@ -148,29 +149,27 @@ $G$ is regular. Our contributions are:
 \item \textbf{A second-order mechanism achieves slope 2 on genuinely heterogeneous
   type graphs (Theorem~\ref{thm:band} and Theorem~\ref{thm:types}).} On
   graphon-type hosts with genuinely heterogeneous degree function --- a family
-  containing, at fixed parameters, all known extremal constructions --- the type-band step has slope $2$,
-  and combining it with a second-moment count yields $F \ge m^{2/5 - o(1)}$, modulo
+  containing, at fixed parameters, the constructions of \cite{AKS} and \cite{DM} --- the
+  type-band step has slope $2$, and combining it with a second-moment count yields $F \ge m^{2/5 - o(1)}$, modulo
   two enumeration lemmas (Lemmas~\ref{lem:window} and~\ref{lem:windowlower}) whose
   homogeneous, nearly-regular case follows from the theorem of Liebenau and Wormald
   \cite{LW} combined with the bootstrapping argument of \cite[Lemma~2.2]{KSW}; a
   window analogue of \cite[Theorem~5.1]{KSW} would lift the exponent to the optimal
-  $\tfrac12$. In particular, \emph{modulo those two lemmas, the conjecture holds,
-  with a polynomial bound and with high probability, for every known extremal construction
-  at fixed parameters}.
+  $\tfrac12$. This is a statement about that family, with high probability and modulo
+  those two lemmas; by contribution 1 it cannot be the instance of a step valid for all
+  graphs.
 \item \textbf{A balanced-selection tool (Lemma~\ref{lem:sel}).} A fixed-mass version
   of vector balancing (via Banaszczyk's theorem and the Lov\'asz--Spencer--Vesztergombi
   transference) tailored to controlling all induced degrees at once.
-\item \textbf{Certified adversarial evidence (Section~\ref{sec:experiments}).}
-  Simulated annealing over the space of graphs, with every fitness evaluation
-  certified optimal by a CP-SAT solver and all acceptance criteria pre-registered,
-  fails to push the one-halving retention constant below $0.70$ at orders
-  $20 \le m \le 44$: the certified minima ($0.700$--$0.775$) are consistent with the
-  arithmetic of the atomic deletion mechanism ($\tfrac34$ up to integer granularity).
-  These are \emph{upper} bounds on the adversarial minimum --- the search reports what it
-  found --- so they do not bound the true constant from below.
+\item \textbf{A certified search, and what it missed (Section~\ref{sec:experiments}).}
+  Simulated annealing over the space of graphs, with every fitness evaluation certified
+  optimal by a CP-SAT solver, found hosts of one-halving retention $0.700$--$0.775$ at
+  orders $20 \le m \le 44$. These are \emph{upper} bounds on the minimum, and they are far
+  from it: the explicit graphs of Theorem~\ref{thm:explicit} retain exactly $\tfrac12$ at
+  each of the seven orders, and the search did not find them.
 \item \textbf{The Ramsey frame, and its quantifier (Section~\ref{sec:frame}).} The
   hypothesis $\hom \le C\log_2 n$ is free (Lemma~\ref{lem:free}) but its strength
-  decreases in $C$, and the conjecture needs every $C$
+  decreases in $C$, and a superlogarithmic bound needs every $C$
   (Remark~\ref{rem:quantifier}); we also record where each level of the resulting
   hierarchy stands, which is not uniform: $j = 2$ is settled for exact twins and open
   for the near-twin band, and $j = 3$ is open in both forms.
@@ -194,14 +193,9 @@ $G$ is regular. Our contributions are:
 \end{enumerate}
 
 Statements are labelled with their exact status; measured quantities are never used as
-theorems. The two open problems, (P) and (Q) below, are \emph{sufficient} for a
-polynomial bound --- the conjecture could in principle hold without them --- but the
-weak form of (Q) is the conjecture itself localized: by
-Corollary~\ref{cor:weak}, the uniform step plus $F = \omega(\log m)$ at spread
-$\le 1$ already implies $f(n)/\log n \to \infty$. We believe the reduction clarifies
-where the difficulty lives, and the natural attack on both problems lives in the
-probability space --- a fixed graph and a random vertex subset --- of the
-anticoncentration theory of Ramsey graphs \cite{KSSS}.
+theorems. The absence of a uniform step rules out one strategy for a polynomial bound; it says
+nothing against such a bound. The polynomial question restricted to graphs of spread at most
+$1$, Problem~\ref{prob:Q} below, remains open.
 
 \paragraph{The thesis.}
 Two claims about the problem organize everything below, and we state them here because
@@ -213,19 +207,20 @@ defect and the object that moves it is the joint fluctuation of many induced deg
 once. Section~\ref{sec:firstorder} makes this a theorem rather than a slogan: every
 selection rule that is affine in the degree cancels at first order, and its leverage is
 an assortativity functional quadratic in the graph. Section~\ref{sec:second} shows the
-second-order mechanism does deliver, with slope $2$, on every known extremal family.
+second-order mechanism does deliver, with slope $2$, on a family that contains the
+constructions of \cite{AKS} and \cite{DM}.
 
-\emph{Second: the standard first move loses the problem.} Because $F \ge \hom$, one may
-assume the host is $C$-Ramsey at no cost, and every treatment of this problem does. But
-the hypothesis actually available is $F \le K\log n$, which is strictly stronger, and the
-weakening is not free: we prove that \emph{one} level-$3$ route to the joint
-anticoncentration the contraction needs is
+\emph{Second: the standard first move loses information.} Because $F \ge \hom$, to prove
+$f(n) \ge C\log_2 n$ one may assume that the host is $C$-Ramsey at no cost. But
+the hypothesis actually available is an upper bound on $F$, which is strictly stronger than
+the same bound on $\hom$, and the weakening is not free: we prove that \emph{one} level-$3$ route to the joint control of
+induced degrees is
 \emph{false} in the $C$-Ramsey class (Theorem~\ref{thm:m4false}), while the class contains
 hosts whose $F$ is polynomial. The convenient reduction discards precisely the information
 the argument requires --- and Sections~\ref{sec:obstruction}--\ref{sec:pinning} are a
-measurement of how much. Whether the stronger hypothesis restores what the weaker one
-loses is Problem~\ref{prob:fdens}, and it is, in our view, the question this paper leaves
-behind.
+measurement of how much. Returning to the stronger hypothesis does not recover the density
+for free: to pin it from the smallness of $F$ is equivalent to a polynomial lower bound for
+$f$ (Proposition~\ref{prop:fdens}).
 
 The status of every statement in this paper is summarized in Table~\ref{tab:status}.
 
@@ -235,8 +230,9 @@ The status of every statement in this paper is summarized in Table~\ref{tab:stat
 \toprule
 statement & content & status\\
 \midrule
-Thm.~\ref{thm:reduction}, Cor.~\ref{cor:weak} & two-phase reduction; weak localization & proved\\
-Thm.~\ref{thm:ceiling} & conditional ceiling $r \le 2^{-1+1/(2\gamma)}$ & proved (given $\gamma$)\\
+Thm.~\ref{thm:explicit} & no step with $\rho > \tfrac12$, $\theta < \rho$; explicit hosts & proved\\
+Thm.~\ref{thm:nostep} & no $(\rho,\theta)$-step for any pair; spread $2$ & proved (via \cite[Thm.~3]{McK})\\
+Rem.~\ref{rem:reduction} & two-phase implication & valid; its hypothesis (i) is false\\
 Prop.~\ref{prop:firstorder}, Rem.~\ref{rem:rankband} & first-order selections fail & proved\\
 Thm.~\ref{thm:band} & type-band step has slope $2-o(1)$ & proved\\
 Lem.~\ref{lem:sel} & balanced selection with fixed mass & proved (via \cite{Ban,LSV})\\
@@ -252,11 +248,12 @@ Thm.~\ref{thm:m4false} & $(\mathrm{M4}\text{-}j3)$ is false in the class & prove
 Cor.~\ref{cor:C0} & delocalization void for $C > C_0(\tilde\eta) < 4.82$ & proved\\
 Rem.~\ref{rem:certC} & in-class hosts with $\kappa > \kappa^*$, $m = 128, 256$ & certified (\textsc{unsat})\\
 Lem.~\ref{lem:E0}--\ref{lem:E2} & delocalization free below $\sqrt m$ & proved (in class; Lem.~\ref{lem:E0})\\
-Sec.~\ref{sec:experiments} & retention $0.700$--$0.775$, certified & measured (upper bounds)\\
-Problems~\ref{prob:P}, \ref{prob:Q} & the uniform step; the endgame & open\\
+Sec.~\ref{sec:experiments} & retention $0.700$--$0.775$ found by search & measured (upper bounds)\\
+Problem~\ref{prob:Q} & graphs of spread at most $1$ & open\\
 Problems~\ref{prob:M4}, \ref{prob:window} & level $3$ under density; the density window & open\\
 Eq.~\eqref{eq:palindrome} & the regular-set count is complement-invariant & proved (exact)\\
-Problems~\ref{prob:fdens}, \ref{prob:rank} & what the free reduction loses; the rank & open\\
+Prop.~\ref{prop:fdens} & small $F$ pins the density iff $f$ is polynomial & proved\\
+Problem~\ref{prob:rank} & the $\mathbb{F}_2$-rank of a Ramsey graph & open\\
 Sec.~\ref{sec:negative} & eight closed routes & proved / witnessed / measured\\
 \S\ref{sec:discussion}, $f(n) \ge 0.5224\log_2 n$ & the Ramsey route, refined & conditional; proof not included\\
 \bottomrule
@@ -265,7 +262,7 @@ Sec.~\ref{sec:negative} & eight closed routes & proved / witnessed / measured\\
 \label{tab:status}
 \end{table}
 
-\section{The reduction and the ceiling}\label{sec:reduction}
+\section{There is no uniform contraction step}\label{sec:reduction}
 
 \begin{definition}[contraction step]\label{def:step}
 Let $\rho, \theta \in (0,1)$. A graph $G$ \emph{admits a $(\rho,\theta)$-step} if there
@@ -274,116 +271,204 @@ $\spr(H) \le \theta\,\spr(G)$. The \emph{slope} of the pair is
 $p = \log(1/\theta)/\log(1/\rho)$.
 \end{definition}
 
-\begin{theorem}[two-phase reduction]\label{thm:reduction}
-Suppose that:
+The slope exceeds $1$ exactly when $\theta < \rho$, and for the halving pair
+$\theta = \tfrac12$ exactly when $\rho > \tfrac12$.
+
+\subsection{Explicit hosts}
+
+For $r \ge 1$ let $H_r$ be the graph on $4r$ vertices whose vertex set is the disjoint union
+of four blocks $V_1, V_2, V_3, V_4$ of size $r$, where $V_1$ and $V_4$ are independent sets,
+$V_2$ and $V_3$ are cliques, consecutive blocks are completely joined, and there are no other
+edges. Vertices of $V_1 \cup V_4$ have degree $r$ and vertices of $V_2 \cup V_3$ have degree
+$3r-1$, so $\spr(H_r) = 2r-1$.
+
+\begin{theorem}[explicit hosts without a step]\label{thm:explicit}
+Let $r \ge 2$.
 \begin{itemize}
-\item[(i)] there exist \emph{constants} $\rho, \theta \in (0,1)$ with slope $p > 1$
-  such that \emph{every} graph with spread greater than $1$ admits a
-  $(\rho,\theta)$-step; and
-\item[(ii)] there exist constants $c, \gamma > 0$ such that every graph of spread at
-  most $1$ on $m$ vertices satisfies $F \ge c\, m^{\gamma}$.
+\item[(a)] For every integer $t \ge 0$, every induced subgraph of $H_r$ of spread at most
+  $t$ has at most $\max(2r,\, 2t+2)$ vertices.
+\item[(b)] The largest induced subgraph of $H_r$ of spread at most $\tfrac12\spr(H_r)$ has
+  exactly $2r$ vertices, half of the total. In particular $H_2$, with $8$ vertices and
+  spread $3$, admits no $(\rho,\tfrac12)$-step for any $\rho > \tfrac12$.
+\item[(c)] Let $\tfrac12 < \rho < 1$ and $0 < \theta < \rho$. Then $H_r$ admits no
+  $(\rho,\theta)$-step whenever $r > (1-\theta)/\bigl(2(\rho-\theta)\bigr)$.
 \end{itemize}
-Then $f(n) \ge c\,\rho^{O(1)}\, n^{(1-1/p)\gamma}$ for all $n$.
 \end{theorem}
 
-\begin{remark}\label{rem:uniform}
-The uniformity of $(\rho,\theta)$ in (i) is essential and not cosmetic: if the pair is
-allowed to depend on the graph, the hypothesis is vacuous --- a single vertex is an
-induced subgraph with $|H| = 1 \ge \rho|G|$ for $\rho = 1/|G|$ and $\spr(H) = 0 \le
-\theta\,\spr(G)$ for $\theta = \rho^{p}$, realizing any prescribed slope --- so the
-non-uniform ``hypothesis'' holds for every graph and every $p$, and (for $\gamma >
-\tfrac12$) the resulting conclusion would even contradict the upper bound
-$f(n) = O(\sqrt n)$. Likewise, hypothesis (ii) is a genuine second input: if graphs of
-spread at most $1$ only satisfied the Ramsey bound $F = \Omega(\log m)$, the two phases
-would compose to $f(n) = \Omega(\log n)$ and nothing more. Hypothesis (ii) in its weak
-form $F = \omega(\log m)$ is precisely the original problem \emph{localized to spread
-at most $1$} (Corollary~\ref{cor:weak}).
-\end{remark}
+\begin{proof}
+(a) Let $S$ meet $V_1,\dots,V_4$ in $a,b,c,d$ vertices and suppose $\spr(H_r[S]) \le t$. If
+$a,b > 0$, a vertex of $S \cap V_2$ has degree $a+b+c-1$ in $H_r[S]$ and one of
+$S \cap V_1$ has degree $b$, so $a + c \le t+1$. By symmetry, if $c,d > 0$ then
+$b + d \le t+1$. If all four blocks are met, then $|S| \le 2t+2$. If exactly one block is
+missed, there are two cases up to symmetry. If $d = 0$, then $a+c \le t+1$ and $b \le r$. If
+$b = 0$, a vertex of $S \cap V_1$ is isolated in $H_r[S]$ and one of $S \cap V_3$ has degree
+$c+d-1$, so $c+d \le t+1$, while $a \le r$. In both cases $|S| \le r+t+1$, which is the
+average of $2r$ and $2t+2$. If at most two blocks are met, $|S| \le 2r$.
 
-\begin{proof}[Proof of Theorem~\ref{thm:reduction}]
-Let $G_0 = G$ with $|V(G)| = n$. If $\spr(G_0) \le 1$, apply (ii) directly. Otherwise
-let $s_0 = \spr(G_0) \le n - 1$ and, while $\spr(G_t) > 1$, apply (i) to obtain
-$G_{t+1} \subseteq G_t$ induced with $|G_{t+1}| \ge \rho|G_t|$ and
-$\spr(G_{t+1}) \le \theta\,\spr(G_t)$; the hypothesis is universal and the constants
-are uniform, so the step applies at every level. After at most
-$k = \lceil \log s_0 / \log(1/\theta) \rceil \le \lceil \log n/\log(1/\theta)\rceil$
-steps the spread is at most $1$ and the order is at least
+(b) The spread is an integer, so the condition is $\spr \le \lfloor (2r-1)/2 \rfloor = r-1$,
+and (a) with $t = r-1$ gives at most $2r$ vertices. The clique $V_2 \cup V_3$ attains this.
+
+(c) A $(\rho,\theta)$-step would be an induced subgraph on at least $4\rho r$ vertices of
+spread at most $t = \lfloor \theta(2r-1) \rfloor$. By (a) its order divided by $4r$ is at most
 \[
-  n\,\rho^{k} \;\ge\; \rho \cdot n^{\,1 - \log(1/\rho)/\log(1/\theta)}
-  \;=\; \rho\, n^{\,1-1/p}.
+  \max\Bigl(\frac12,\ \frac{\theta(2r-1)+1}{2r}\Bigr)
+  \;=\; \max\Bigl(\frac12,\ \theta + \frac{1-\theta}{2r}\Bigr) \;<\; \rho . \qedhere
 \]
-Apply (ii) to the resulting graph and use that an induced subgraph of an induced
-subgraph is induced. The constant lost to the integer rounding of $k$ is
-$\rho^{O(1)}$.
 \end{proof}
 
-\begin{corollary}[weak localization]\label{cor:weak}
-Suppose hypothesis (i) of Theorem~\ref{thm:reduction} holds with some slope $p > 1$,
-and that every graph of spread at most $1$ on $m$ vertices satisfies $F \ge h(m)$ for
-some nondecreasing $h$ with $h(m)/\log m \to \infty$. Then $f(n)/\log n \to \infty$.
+So no pair of slope greater than $1$ with $\rho > \tfrac12$ is uniform. The spread of these
+hosts is almost half of their order and tends to infinity with $r$, so restricting the step to
+graphs of large spread does not restore it in that range.
+
+\subsection{Random hosts of spread 2}
+
+For $\rho \le \tfrac12$ we use random graphs with prescribed degrees. The input is the
+asymptotic enumeration of dense graphs by degree sequence, which we use only for degrees
+within a constant of half the order. Write $\beta_0 = \sqrt{2/\pi}$.
+
+\begin{lemma}\label{lem:degseq}
+For every $B \ge 0$ there are $C \ge 1$ and $k_0$ such that, for all $k \ge k_0$ and all
+integers $e_1,\dots,e_k$ with $|e_v - k/2| \le B$, the probability that every vertex $v$ of
+$G(k,\tfrac12)$ has degree $e_v$ is at most $C(\beta_0/\sqrt k)^k$, and at least
+$C^{-1}(\beta_0/\sqrt k)^k$ if $\sum_v e_v$ is even.
+\end{lemma}
+
+\begin{proof}
+If the sum is odd the probability is $0$. Otherwise apply \cite[Theorem~3]{McK} with $X = 0$;
+its hypotheses hold because the degrees differ from their mean $\bar e$ by $O(1)$ and
+$\bar e = k/2 + O(1)$. With $\lambda = \bar e/(k-1) = \tfrac12 + O(1/k)$, it gives the number of
+graphs with these degrees as
+\[
+  \Theta(1)\,\bigl(\lambda^{\lambda}(1-\lambda)^{1-\lambda}\bigr)^{\binom k2}
+  \prod_{v=1}^{k} \binom{k-1}{e_v},
+\]
+since the exponential factor in that theorem is $\Theta(1)$ when
+$\sum_v (e_v - \bar e)^2 = O(k)$. (The same estimate, attributed to McKay and Wormald, is
+\cite[Theorem~2.1]{KSW}.) The logarithm of $\lambda^\lambda(1-\lambda)^{1-\lambda}$ is
+$-\ln 2 + O(1/k^2)$, so the first power is $\Theta(1)\,2^{-\binom k2}$. Dividing by
+$2^{\binom k2}$, the probability is $\Theta(1)\prod_v \binom{k-1}{e_v}2^{-(k-1)}$, and by
+Stirling's formula each factor is $\beta_0 k^{-1/2}(1 + O(1/k))$, uniformly in $v$.
+\end{proof}
+
+\begin{theorem}[no step for any pair]\label{thm:nostep}
+Let $\rho \in (0,1)$ and let $0 \le w < s$ be integers. There is $m_0 = m_0(\rho,s,w)$ such
+that for every $m \ge m_0$ there is a graph $G$ on $m$ vertices with $\spr(G) = s$ in which
+every induced subgraph on at least $\rho m$ vertices has spread greater than $w$.
+
+Consequently, for every $(\rho,\theta) \in (0,1)^2$ and every sufficiently large $m$ there is a
+graph of order $m$ and spread $2$ that admits no $(\rho,\theta)$-step.
+\end{theorem}
+
+\begin{proof}
+The consequence is the case $s = 2$, $w = 1$: an induced subgraph of spread at most
+$2\theta < 2$ has spread at most $1$.
+
+For the main statement let $c = \lfloor (m-1)/2 \rfloor$, and choose degrees
+$d_v \in \{c, c+1, \dots, c+s\}$ so that each value is taken by $m/(s+1) + O(1)$ vertices and
+the sum is even. Let $X \sim G(m,\tfrac12)$ and let $\mathcal D$ be the event that every vertex
+$v$ has degree $d_v$ in $X$. By Lemma~\ref{lem:degseq},
+$\Pr[\mathcal D] \ge C^{-1}(\beta_0/\sqrt m)^m > 0$ for large $m$. Call $S \subseteq [m]$
+\emph{bad} if $|S| \ge \rho m$ and $\spr(X[S]) \le w$. We show that
+$\Pr[\text{some } S \text{ is bad} \mid \mathcal D] \to 0$, which proves the theorem. Write
+$T = [m] \setminus S$, $t = |T|$ and $k = m - t \ge \rho m$, and set
+\[
+  K = \frac{2(w+1)\sqrt{2e}}{\beta_0}, \qquad T_0 = \bigl\lceil (2K)^{2/\rho} \bigr\rceil .
+\]
+Below, $C$ denotes a constant depending only on $\rho, s, w$ that may change from line to line.
+
+\emph{Case A: $t \le T_0$.} Fix $T$ and the minimum degree $a$ of $X[S]$. For $v \in S$ let
+$b_v$ be the number of neighbours of $v$ in $T$. The $b_v$ are independent
+$\mathrm{Bin}(t,\tfrac12)$ variables, and they are independent of $X[S]$. If $\mathcal D$ holds
+and $S$ is bad with minimum degree $a$, then $v$ has degree
+$d_v - b_v \in \{a,\dots,a+w\}$ in $X[S]$ for each $v \in S$. These degrees differ from $k/2$ by
+at most a constant, so by Lemma~\ref{lem:degseq}, conditionally on $(b_v)_{v\in S}$, the graph
+$X[S]$ has them with probability at most $C(\beta_0/\sqrt k)^k$. Hence
+\[
+  \Pr[\mathcal D,\ S \text{ bad with minimum degree } a]
+  \;\le\; C\Bigl(\frac{\beta_0}{\sqrt k}\Bigr)^{k}
+  \prod_{v\in S} \Pr\bigl[b_v \in \{d_v-a-w, \dots, d_v-a\}\bigr].
+\]
+For $d_v = c+j$ the last factor is
+$q_j = \Pr[\mathrm{Bin}(t,\tfrac12) \in \{c+j-a-w,\dots,c+j-a\}]$. Each integer lies in at most
+$w+1$ of these $s+1$ windows, so $\sum_{j=0}^{s} q_j \le w+1$, and
+$\prod_j q_j \le \bigl(\frac{w+1}{s+1}\bigr)^{s+1}$ by the inequality of arithmetic and geometric
+means. Each value $c+j$ is taken by at least $m/(s+1) - C$ vertices of $S$, so the product over
+$S$ is at most $C\bigl(\frac{w+1}{s+1}\bigr)^m$. Moreover
+\[
+  \frac{(\beta_0/\sqrt k)^k}{(\beta_0/\sqrt m)^m}
+  \;=\; \beta_0^{-t}\, m^{t/2} \Bigl(\frac mk\Bigr)^{k/2}
+  \;\le\; \beta_0^{-t}\, m^{t/2} e^{t/2} \;\le\; C m^{T_0/2}.
+\]
+There are at most $m$ values of $a$ and at most $(T_0+1)m^{T_0}$ sets $T$. After division by
+$\Pr[\mathcal D]$, the total contribution of this case is at most
+$C\, m^{3T_0/2+1}\bigl(\frac{w+1}{s+1}\bigr)^m$, which tends to $0$ because $w < s$.
+
+\emph{Case B: $T_0 < t \le (1-\rho)m$.} Every point probability of $\mathrm{Bin}(j,\tfrac12)$ is
+at most $1/\sqrt{j+1}$. Fix $T$ and $a$, and expose the edges in three independent groups.
+\begin{itemize}
+\item Inside $S$, vertex by vertex: given the edges already exposed, the degree of the $i$-th
+  vertex depends on $k-i$ new edges and must take one of $w+1$ values. This has probability at
+  most $\prod_{i=1}^{k} \frac{w+1}{\sqrt{k-i+1}} = \frac{(w+1)^k}{\sqrt{k!}}
+  \le (w+1)^k (e/k)^{k/2}$.
+\item Between $S$ and $T$: the event $\mathcal D$ now determines $b_v$ for every $v \in S$. This
+  has probability at most $(t+1)^{-k/2} \le t^{-k/2}$.
+\item Inside $T$: all degrees are now determined, and as in the first group the probability is
+  at most $1/\sqrt{t!} \le (e/t)^{t/2}$.
+\end{itemize}
+Sum over at most $m$ values of $a$ and at most $2^m$ sets $T$, and divide by $\Pr[\mathcal D]$.
+Since $m^m k^{-k} t^{-t} \le 2^m$, the contribution of this case is at most
+\[
+  C\, m\, 2^m \Bigl(\frac{(w+1)\sqrt e}{\beta_0}\Bigr)^{m}
+  \max_{t > T_0}\, m^{m/2} k^{-k/2} t^{-t/2}\, t^{-k/2}
+  \;\le\; C\, m\, K^m\, T_0^{-\rho m/2} \;\le\; C\, m\, 2^{-m} \;\longrightarrow\; 0 . \qedhere
+\]
+\end{proof}
+
+The proof gives existence only: $m_0$ depends on the constants of Lemma~\ref{lem:degseq}, which
+we do not compute.
+
+\begin{corollary}\label{cor:retention}
+For $\spr(G) > 1$ let $r(G)$ be the largest $|S|/|V(G)|$ over $S$ with
+$\spr(G[S]) \le \tfrac12\spr(G)$. The infimum of $r(G)$ over all such graphs is $0$.
 \end{corollary}
 
 \begin{proof}
-Phase 1 of the proof of Theorem~\ref{thm:reduction} yields, inside any $n$-vertex
-graph, an induced subgraph of order $M \ge \rho\, n^{1-1/p}$ and spread at most $1$;
-hence $f(n) \ge h(M)$, and
-$h(M)/\log n = \bigl[h(M)/\log M\bigr]\cdot\bigl[\log M/\log n\bigr] \to \infty$
-since $\log M/\log n \to 1 - 1/p > 0$.
+Apply Theorem~\ref{thm:nostep} with $\theta = \tfrac12$ and $\rho \to 0$.
 \end{proof}
 
-\begin{theorem}[conditional ceiling]\label{thm:ceiling}
-Assume hypothesis (ii) of Theorem~\ref{thm:reduction} holds with exponent $\gamma$,
-and let $r$ be any constant such that every graph with $\spr > 1$ admits an
-$(r, \tfrac12)$-step (``one halving''). Since $f(n) = O(\sqrt n)$ \cite{DM} (the
-weaker bound $O(n^{1/2}\log^{3/4} n)$ of \cite{AKS} yields the same exponent
-constraint),
-\[
-  \Bigl(1 - \tfrac{1}{p}\Bigr)\gamma \le \tfrac12,
-  \qquad p = \frac{\log 2}{\log(1/r)},
-  \qquad\text{equivalently}\qquad r \;\le\; 2^{-1 + 1/(2\gamma)} .
-\]
-For $\gamma = 2/3$ this gives $r \le 2^{-1/4} \approx 0.8409$; for $\gamma = \tfrac12$
-the constraint is void.
-\end{theorem}
-
-\begin{proof}
-Immediate from Theorem~\ref{thm:reduction} and the upper bound.
-\end{proof}
-
-\begin{center}
-\begin{tabular}{lcccc}
-\toprule
-endgame exponent $\gamma$ & $1$ & $2/3$ & $0.6$ & $1/2$\\
-\midrule
-ceiling $r \le 2^{-1+1/(2\gamma)}$ & $0.707$ & $0.841$ & $0.891$ & (none)\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\begin{remark}
-The value of $\gamma$ is not known. For \emph{random} graphs of spread $\le 1$ the
-exponent $2/3$ is suggested by \cite{KSW} and by our certified computations at small
-orders (Section~\ref{sec:experiments}), but the certified hard-case data reach only
-$m = 28$ and do not separate $\gamma = 2/3$ from $\gamma = \tfrac12$; we therefore
-treat $\gamma$ as a parameter throughout.
+\begin{remark}[variants that fail for the same reason]\label{rem:variants}
+Asking for a step only when $\spr(G) > s_0$, for a constant $s_0$, does not help: take an
+integer $s > s_0$ with $s \ge 1$ and $w = \lfloor \theta s \rfloor < s$ in
+Theorem~\ref{thm:nostep}. Nor does relaxing the target to
+$\spr(H) \le \max(1, \theta\,\spr(G))$: the case $s = 2$, $w = 1$ excludes it. Nor does dropping
+the condition on the slope, which Theorem~\ref{thm:nostep} never uses. We do not decide the
+variant with $\theta < \rho \le \tfrac12$ in which the step is required only of graphs with
+$\spr(G) > |V(G)|^{\beta}$ for a fixed $\beta \in (0,1)$.
 \end{remark}
 
-The two hypotheses are recorded as the open problems of this paper.
+\begin{remark}[the implication that motivated the step]\label{rem:reduction}
+Suppose that (i) some pair of slope $p > 1$ were a step for every graph of spread greater than
+$1$, and (ii) every graph of spread at most $1$ on $m$ vertices satisfied $F \ge c\,m^{\gamma}$
+with $c, \gamma > 0$. Iterating (i) at most $\lceil \log n / \log(1/\theta) \rceil$ times would
+give an induced subgraph of spread at most $1$ on at least $\rho\, n^{1-1/p}$ vertices, and (ii)
+would give $f(n) \ge c\,(\rho\, n^{1-1/p})^{\gamma}$. The implication is valid, but its
+hypothesis (i) is false by Theorem~\ref{thm:nostep}, so it yields no bound.
+\end{remark}
 
-\begin{problem}[(P): the uniform step]\label{prob:P}
-Do there exist constants $\rho > \tfrac12$ such that every graph of spread $> 1$
-admits a $(\rho, \tfrac12)$-step? (For the halving pair $\theta = \tfrac12$, the
-condition $\rho > \tfrac12$ is exactly slope $p > 1$; more generally, any uniform pair
-of slope $p > 1$ suffices for Theorem~\ref{thm:reduction}.)
-\end{problem}
+Neither theorem says anything against a polynomial bound for $f(n)$. The hosts of Theorem~\ref{thm:explicit}
+contain a clique on half of their vertices, and we do not bound $F$ from below for those of
+Theorem~\ref{thm:nostep}. The other half of the strategy is untouched, and it is the open problem
+of this section.
 
-\begin{problem}[(Q): the endgame]\label{prob:Q}
+\begin{problem}[graphs of spread at most 1]\label{prob:Q}
 Is there $\gamma > 0$ such that every graph of spread at most $1$ on $m$ vertices
 contains an induced regular subgraph on $\Omega(m^{\gamma})$ vertices?
 \end{problem}
 
-By Theorem~\ref{thm:reduction}, a positive answer to both implies
-$f(n) \ge n^{\Omega(1)}$.
+By \cite{HHKK} the order of a largest induced regular subgraph of such graphs is
+$\omega(\log m)$; the question is whether it is polynomial.
+A polynomial lower bound for $f(n)$ would imply a positive answer. In the absence of a uniform
+step we know of no implication in the other direction.
 
 \section{First-order selections do not suffice}\label{sec:firstorder}
 
@@ -444,16 +529,18 @@ on a balanced two-atom profile (say $m/2$ vertices of degree $d$ and $m/2$ of de
 $d+s$), any rank band of mass $\beta > \tfrac12$ contains both atoms in linear
 proportion, so its degree width is the full $s$ and no compression beyond Proposition
 \ref{prop:firstorder}(a) occurs; a band of mass exactly $\tfrac12$ selects one atom
-and does halve the spread --- but with retention exactly $\tfrac12$, at the threshold
-of Problem~\ref{prob:P} rather than above it. This is a different object from the
+and does halve the spread --- but with retention exactly $\tfrac12$, that is, with slope
+$1$ and not above it. This is a different object from the
 \emph{type} band of Theorem~\ref{thm:band}, which selects by latent type, not by
 degree rank.
 \end{remark}
 
 Classical discrepancy does not change this picture: balancing the neighbourhoods
 (Spencer-type bounds) improves the additive term $O(\sqrt{m\log m})$ but not the
-multiplicative factor $\rho s$. The content of Problem~\ref{prob:P} is therefore
-genuinely second-order.
+multiplicative factor $\rho s$. By Theorem~\ref{thm:nostep} no selection rule of any order
+gives a step for all graphs; what this section adds is that random subsets and affine rules do
+not certify a slope above $1$ even on smooth-profile hosts. The next section gives a family
+where a slope above $1$ is attained by other means.
 
 \section{Second-order mechanisms}\label{sec:second}
 
@@ -463,8 +550,8 @@ Let $W : [0,1]^2 \to [p_0, 1-p_0]$ be symmetric and $L$-Lipschitz, let $x_1, \do
 x_m$ be i.i.d.\ uniform types, and connect $i \sim j$ independently with probability
 $W(x_i, x_j)$. Write $g_W(x) = \int_0^1 W(x,y)\,dy$ for the degree function.
 
-This family contains, \emph{at each fixed choice of its parameters}, every known extremal
-construction for $f(n)$. The model of \cite{AKS} is the \emph{multiplicative} kernel
+\emph{At each fixed choice of its parameters}, this family contains the constructions behind
+the upper bounds for $f(n)$ quoted in Section~\ref{sec:intro}. The model of \cite{AKS} is the \emph{multiplicative} kernel
 $W(x,y) = p(x)p(y)$ with $p(x) = \tfrac14 + \tfrac x2$: Lipschitz with $L = \tfrac38$,
 values strictly between $\tfrac1{16}$ and $\tfrac9{16}$, and $g_W = p/2$ of range
 $\tfrac14$, so $\eta = \tfrac23$. (Their types are the equispaced grid
@@ -534,8 +621,9 @@ as well when the atoms are types). There the correct move is \emph{deletion insi
 dense side}: in the two-community host with inner density $\tfrac34$ on half the
 vertices and $\tfrac12$ elsewhere, deleting $x$ vertices inside the dense community
 changes the mean-degree gap by $x/4$; halving the gap costs $x = m/4$, i.e.\
-\emph{retention exactly $\tfrac34$}. This is the arithmetic behind the adversarial
-plateau observed in Section~\ref{sec:experiments}. What deletion does not remove is
+\emph{retention exactly $\tfrac34$}. This is a computation for that host and not a general
+bound: the graphs $H_r$ of Theorem~\ref{thm:explicit} retain only $\tfrac12$, and by
+Corollary~\ref{cor:retention} no positive constant is general. What deletion does not remove is
 the fluctuation part of the spread; controlling it is a vector-balancing problem, for
 which we record the following tool.
 
@@ -569,7 +657,7 @@ in-band variation of the partial row sums) that the lemma does not control. Clos
 this gap is an interesting problem in itself.
 \end{remark}
 
-\subsection{The conjecture on type graphs, modulo two enumeration lemmas}
+\subsection{A polynomial bound on type graphs, modulo two enumeration lemmas}
 
 For $q \in (0,1)$ and $k \in \mathbb N$, let $d^\ast(k,q)$ denote an integer degree
 nearest to $q(k-1)$ with $k\,d^\ast$ even (there are at most two candidates; fix,
@@ -647,17 +735,17 @@ the exponent $\tfrac12$ would be tight for this family. We do not assume it here
 
 \section{The Ramsey frame, and its quantifier}\label{sec:frame}
 
-Sections~\ref{sec:reduction}--\ref{sec:second} located the problem in two statements and
-supplied the second-order mechanism that settles them on type graphs. We now turn to the
-general case.
+Section~\ref{sec:reduction} showed that no contraction step is valid for all graphs, and
+Section~\ref{sec:second} supplied one, by a second-order mechanism, on type graphs. We now turn
+to general hosts under the hypothesis that the problem gives for free.
 
 It is worth saying at the outset what the object of study is, because the vocabulary
-changes here and the object does not. Problem~\ref{prob:P} asks for a selection that
-contracts the spread by a constant factor while retaining a constant fraction of the
-vertices. The spread of the selected subgraph is a functional of the \emph{joint}
-distribution of the induced degrees, so the step exists when the induced degrees
-of a random selection fail to spread out --- that is, when many degrees can be pinned into
-a narrow window simultaneously. Sections~\ref{sec:obstruction}--\ref{sec:deloc} study that
+changes here and the object does not. The spread of a selected subgraph is a functional of the
+\emph{joint} distribution of the induced degrees, and an induced regular subgraph is the extreme
+case in which all of them coincide. What a second-order argument has to control is therefore how
+many induced degrees can be pinned into a narrow window simultaneously. This does not presuppose
+a uniform step: the results below do not use one, and Theorem~\ref{thm:nostep} excludes it.
+Sections~\ref{sec:obstruction}--\ref{sec:deloc} study that
 joint anticoncentration, in the frame in which it is tractable; the tensors, the modularity
 and the $\mathbb{F}_2$ counting below are all statistics of it. The spread coordinate has
 not been abandoned: it is what these statistics are about, and we return to it explicitly
@@ -682,9 +770,14 @@ the hypothesis is free. It is worth being explicit about what this does and does
 because the quantifier is where the danger sits.
 
 \begin{remark}[the quantifier]\label{rem:quantifier}
-The conjecture asks for $f(n) \ge K\log n$ for \emph{every} $K$. By
-Lemma~\ref{lem:free} this reduces to proving, for every $C$, that $C$-Ramsey graphs
-contain large induced regular subgraphs. The hypothesis therefore comes as a
+A bound $f(n) = \omega(\log n)$ is a bound $f(n) \ge K\log n$ for \emph{every} $K$. By
+Lemma~\ref{lem:free} it reduces to proving, for every $C$, that $C$-Ramsey graphs
+contain large induced regular subgraphs; for a bound with an explicit rate, $C$ becomes a
+function of $n$ that tends to infinity. The qualitative statement is the theorem of
+\cite{HHKK}; this remark and the sections that follow are about what can be derived from the
+Ramsey hypothesis with $C$ fixed. (For a polynomial bound $f(n) \ge n^c$ the dichotomy leaves
+only $\hom \le n^c$, and the $C$-Ramsey class with $C$ fixed is no longer what is free.) The
+hypothesis therefore comes as a
 \emph{family} whose strength decreases as $C$ grows, and a theorem valid only for
 $C \le C_0$ yields no more than $f(n) \ge C_0 \log_2 n$, since the free dichotomy caps
 the other branch there: a constant
@@ -797,7 +890,7 @@ Its proof uses the quantitative Erd\H{o}s--Szemer\'edi theorem
 and an iterated block construction. Two features of it matter here, and both are
 $C$-dependencies of the kind Remark~\ref{rem:quantifier} insists on tracking: the
 ``linear'' fraction is $8^{-\Theta(C\log C)}$, which collapses in the regime
-$C \to \infty$ that the conjecture requires; and the lemma delivers the count at the single
+$C \to \infty$ that a superlogarithmic bound requires; and the lemma delivers the count at the single
 band value $y = K = \Theta(C\log C)$ rather than throughout the band of
 \eqref{eq:loww}. And the exponent $1/5$ is a fixed constant of that proof, not an
 arbitrarily small $\eps$: even at the single band value it gives $O(m^{6/5})$ pairs, short
@@ -1179,11 +1272,11 @@ over
   C_0 = 2.54,\ 3.55,\ 4.55,\ 4.79 \qquad (\theta \to 0),
 \]
 with supremum $4.82$. What is determined, and is all the argument uses, is that $C_0$ is
-\emph{finite} for every admissible $\tilde\eta$ --- and the conjecture requires
+\emph{finite} for every admissible $\tilde\eta$ --- and a superlogarithmic bound requires
 $C \to \infty$. Where we quote $4.546$ below it is for $\tilde\eta = 0.9$, $\theta \to 0$.
 \end{remark}
 
-By Remark~\ref{rem:quantifier} the conjecture needs every $C$, so
+By Remark~\ref{rem:quantifier} a superlogarithmic bound needs every $C$, so
 Corollary~\ref{cor:C0} is not a loss of constants; it is a cap. And unlike the
 asymptotic statement, it can be certified.
 
@@ -1254,7 +1347,7 @@ restriction is open, and the best available bound falls short of it by a factor
 $\log(1/q)$ (Remark~\ref{rem:direction}, Problem~\ref{prob:window}). Both are constants, and both increase. The second-moment chain
 of Section~\ref{sec:obstruction} needs the first to tend to $0$; the delocalization argument
 needs the second to stay below $\kappa^\ast$, which fails from $C_0$ on. By
-Remark~\ref{rem:quantifier} the conjecture lives at $C \to \infty$, the right-hand edge of
+Remark~\ref{rem:quantifier} the relevant regime is $C \to \infty$, the right-hand edge of
 this picture, where the hypothesis constrains neither.}
 \label{fig:cap}
 \end{figure}
@@ -1274,8 +1367,8 @@ admits $|1-2q|$ up to $2^{1-2/C}-1$ and $\kappa$ up to $2^{-2/C}-\tfrac12$, both
 \emph{constants}, and both increasing in $C$. Setting either against its requirement gives
 the same verdict --- the second-moment chain is not merely obstructed but refuted
 (Theorem~\ref{thm:m4false}), and the delocalization chain is void for $C > C_0 < 4.82$
-(Corollary~\ref{cor:C0}) --- and by Remark~\ref{rem:quantifier} the conjecture lives in the
-regime $C \to \infty$, where the cap says nothing at all.
+(Corollary~\ref{cor:C0}) --- and by Remark~\ref{rem:quantifier} the relevant
+regime is $C \to \infty$, where the cap says nothing at all.
 
 What is \emph{not} true, and we say so because it is the natural thing to hope for, is that
 one host carries both extremes: by Remark~\ref{rem:twohosts} the density witness has small
@@ -1284,8 +1377,8 @@ the level of the cap, not of the graph.
 
 \paragraph{Back to the coordinate, and the scope of the above.}
 Read in the terms of Section~\ref{sec:frame}, what has been established is a statement
-about Problem~\ref{prob:P}: the joint anticoncentration that the contraction step requires
-cannot be obtained at level $3$ from the Ramsey hypothesis, because that hypothesis leaves
+about the joint control of induced degrees: the level-$3$ estimate for it
+cannot be obtained from the Ramsey hypothesis, because that hypothesis leaves
 a constant of freedom in the very parameter --- the density --- on which the level-$3$
 estimate depends, and the freedom grows with $C$.
 
@@ -1293,24 +1386,24 @@ Two limitations of this conclusion have to be stated, and together they say exac
 it reaches. First, the witness $G_1$ of Theorem~\ref{thm:m4false} is an independent-edge
 graph, and for such hosts $F$ is polynomial: $F(G(n,\tfrac12)) = n^{2/3+o(1)}$ by
 \cite{KSW}, and the direct second-moment count applies to $G_1$ with no contraction at all
-(Section~\ref{sec:second}). So $G_1$ is an \emph{easy} instance of the conjecture, and what
+(Section~\ref{sec:second}). So $G_1$ is an \emph{easy} instance of the problem, and what
 Theorem~\ref{thm:m4false} refutes is that $(\mathrm{M4}\text{-}j3)$ follows from the Ramsey
 hypothesis alone --- not that a proof may not use it after splitting on the density.
 Second, and this is why the first limitation is not repairable by working harder:
 
 \begin{remark}[why a barrier here must weaken the hypothesis]\label{rem:meta}
-The hypothesis genuinely available is $F(G) \le K\log n$, which implies $C$-Ramsey and is
-strictly stronger. A witness-based barrier under \emph{that} hypothesis would require
-exhibiting an infinite family with $F(G_m) \le K\log m$ --- which is precisely
-$f(m) = O(\log m)$, the negation of the conjecture. Hence no barrier for this problem that
-proceeds by exhibiting a host can be stated under the hypothesis one actually has; it must
-be stated under a weakening, and the Ramsey hypothesis is the weakening everyone already
-uses. We do not claim more than that. In particular the intermediate hypotheses are not
-excluded: a family with $F(G_m) \le \log^k m$, or with $F = m^{o(1)}$, is compatible with
-the conjecture and strictly stronger than $C$-Ramsey, and a witness in that range would be
-a sharper barrier than one built on $G_1$, whose $F$ is $m^{2/3+o(1)}$. Whether such a
-witness exists we do not know; that interval is the natural strengthening of
-Problem~\ref{prob:fdens}.
+The hypothesis genuinely available when proving $f(n) \ge K\log n$ is $F(G) \le K\log n$,
+which implies $K$-Ramsey (up to the base of the logarithm) and is strictly stronger. A
+witness-based barrier under \emph{that} hypothesis would require an infinite family with
+$F(G_m) \le K\log m$, and by \cite{HHKK} there is none: for each $K$ the hypothesis holds for
+finitely many graphs only. Hence a barrier that proceeds by exhibiting a host must be stated
+under a weakening, and the Ramsey hypothesis is the standard one. We do not claim more than
+that. In particular the intermediate hypotheses are not excluded: a family with
+$F(G_m) \le \log^k m$ for some $k > 1$, or with $F(G_m) = m^{o(1)}$, is compatible with what
+is known, and a witness in that range would be a sharper barrier than one built on $G_1$,
+whose $F$ is $m^{2/3+o(1)}$. A family with $F(G_m) = m^{o(1)}$ exists exactly when $f$ has no
+polynomial lower bound, and we do not know whether it does; Proposition~\ref{prop:fdens} says
+that its density could then be taken away from $\tfrac12$.
 \end{remark}
 
 \section{Delocalization: what is free, and what is not}\label{sec:deloc}
@@ -1536,7 +1629,8 @@ check. Code and JSON artifacts accompany this paper as ancillary files.
 %         codigo/certificar_clase.py · codigo/j3_m256_d11_clase.json
 %         ⟹ la afirmación «100% de la inflación vive en D» ahora tiene DOS órdenes
 %           certificados (m = 128 y 256), no uno.
-% [VM-3]  la serie de retención a m >= 48 (hoy 20 <= m <= 44) y el presupuesto
+% [VM-3]  ⛔ SIN OBJETO (25/12): H_{m/4} retiene 1/2 exacto (thm:explicit) y el ínfimo es 0.
+%         Decía: la serie de retención a m >= 48 (hoy 20 <= m <= 44) y el presupuesto
 %         >= 2 pasos/arista a m = 32..44, para el m=40 = 31/40 que hoy se reporta
 %         como medido y sin explicación.
 % [VM-4]  gamma en spread <= 1 a m >~ 100 certificado: separaría 1/2 de 2/3
@@ -1551,55 +1645,31 @@ check. Code and JSON artifacts accompany this paper as ancillary files.
 We ran simulated annealing over the space of graphs of order $m$ (edge flips),
 minimizing the certified retention
 $\max\{|S| : \spr(G[S]) \le \lfloor \spr(G)/2\rfloor\}/m$, with three seeds per order at
-$20 \le m \le 36$ and, at $m = 40, 44$, a single seed run at two budget levels:
+$20 \le m \le 36$ and, at $m = 40, 44$, a single seed run at two budget levels. All seven orders
+are multiples of $4$, so Theorem~\ref{thm:explicit}(b) applies to each of them, and we list the
+exact retention of $H_{m/4}$ next to the best value found:
 
 \begin{center}
 \begin{tabular}{lccccccc}
 \toprule
 $m$ & 20 & 24 & 28 & 32 & 36 & 40 & 44\\
 \midrule
-best certified retention & $0.700$ & $0.708$ & $0.714$ & $0.750$ & $0.750$ & $0.775$ & $0.750$\\
-as a fraction & $\tfrac{14}{20}$ & $\tfrac{17}{24}$ & $\tfrac{20}{28}$ & $\tfrac{24}{32}$ & $\tfrac{27}{36}$ & $\tfrac{31}{40}$ & $\tfrac{33}{44}$\\
-$(\lceil 3m/4\rceil-1)/m$ & $0.700$ & $0.708$ & $0.714$ & $0.719$ & $0.722$ & $0.725$ & $0.727$\\
+best found by the search & $\tfrac{14}{20}$ & $\tfrac{17}{24}$ & $\tfrac{20}{28}$ & $\tfrac{24}{32}$ & $\tfrac{27}{36}$ & $\tfrac{31}{40}$ & $\tfrac{33}{44}$\\
+as a decimal & $0.700$ & $0.708$ & $0.714$ & $0.750$ & $0.750$ & $0.775$ & $0.750$\\
+$H_{m/4}$ (Theorem~\ref{thm:explicit}) & $0.500$ & $0.500$ & $0.500$ & $0.500$ & $0.500$ & $0.500$ & $0.500$\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Every value is a certified witness, i.e.\ an \emph{upper bound} on the adversarial
-minimum; no lower bound on the true constant $r^*$ is claimed. See
-Figure~\ref{fig:retention}.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.62\textwidth]{fig_retention}
-\caption{Certified adversarial one-halving retention at orders $20 \le m \le 44$
-(grey points are individual runs, squares the minima; all values are upper bounds on the
-adversarial minimum). The dashed curve is $(\lceil 3m/4\rceil-1)/m$: the minima follow
-it exactly where the search has budget, sit at $\tfrac34 m$ where it does not, and
-overshoot it by one vertex at the single order ($m=40$) where neither happens.
-Reference lines: the threshold
-$\tfrac12$ of Problem~\ref{prob:P}, the deletion constant $\tfrac34$, the conditional
-ceiling $2^{-1/4}$ of Theorem~\ref{thm:ceiling} (for $\gamma = \tfrac23$), and
-$2^{-1/2}$ for comparison.}
-\label{fig:retention}
-\end{figure} The series stays far
-above the threshold $\tfrac12$ of Problem~\ref{prob:P} and within the conditional
-ceiling of Theorem~\ref{thm:ceiling}. Its shape has a clean explanation. The three
-values below $\tfrac34$ are \emph{exactly} $(\lceil 3m/4\rceil-1)/m$ --- one vertex below
-$\tfrac34 m$, as the third row of the table shows: given enough budget the search retains
-one vertex fewer than the deletion mechanism predicts, and without it it stops at
-$\tfrac34 m$ precisely (orders $32$, $36$ and $44$). The one exception is $m = 40$, where
-the best certified value is $31/40$ --- one vertex \emph{above} $\tfrac34 m$ --- at a
-budget comparable to that of $m = 44$; we report it as measured and do not have an
-explanation for it. (We verified the budget dependence directly: at $m=24$, reducing the
-budget from $1.45$ to $1.15$ accepted moves per pair raises the value from $0.708$ to
-$0.750$, while at $m=20$ the value $0.700$ is stable under the same reduction.) Since
-$(\lceil 3m/4\rceil-1)/m \to \tfrac34$ from below, passing through $0.700$--$0.714$ on
-the way, the numerical proximity of the small orders to $2^{-1/2} \approx 0.707$ is an
-artefact of integer granularity rather than evidence of an asymptote there. What the data
-support is $r^* = \tfrac34$ --- which is also the exact arithmetic of the atomic deletion
-mechanism of Section~\ref{sec:second}, an independent derivation that fits no
-parameter.
+Each value in the first two rows is the exact retention of a graph that the search found, hence
+an \emph{upper bound} on the minimum over graphs of that order. None is close to the minimum: at
+every order the explicit graph retains $\tfrac12$, and the search did not find it or anything
+comparable. The search was run without a control of its power, such as checking that it recovers
+a planted or known extremal host, and the comparison with $H_{m/4}$ shows that it would have
+failed one. Its plateau near $\tfrac34$ is therefore a property of the search and not evidence
+about the minimum, and by Corollary~\ref{cor:retention} there is no positive asymptotic
+constant for it to approximate. The values also depend on the budget: at $m = 24$, reducing it
+from $1.45$ to $1.15$ accepted moves per pair raises the result from $0.708$ to $0.750$.
 
 \subsection{The spread is what keeps \texorpdfstring{$F$}{F} small}
 
@@ -1621,44 +1691,44 @@ under deletion, and vanishes exactly on the target class.
 
 \subsection{The slope-2 separation}
 
-The slope-$2$ separation between the type-band mechanism and random selection is
-directly visible in measurement: at $m = 1024$ and $\beta = 0.71$, the band achieves
-$\theta = 0.484$ (AKS kernel) and $0.495$ (a $12$-type ladder) against $0.704$ and
-$0.725$ for random subsets of the same size --- i.e.\ $\theta \approx \beta^2$ versus
-$\theta \approx \beta$ (Figure~\ref{fig:band}).
+The separation between slope $2$ and slope $1$ is visible in measurement
+(Table~\ref{tab:band}). The selection measured is the central band of mass $\beta = 0.71$ in
+the order of the \emph{degrees}, not of the latent types. Both hosts have additive kernels
+$W = \tfrac12(p_i + p_j)$ with $p$ monotone in the type, so the two orders agree up to the
+random fluctuation of the degrees, and the measurement stands in for the type band of
+Theorem~\ref{thm:band} on these hosts only; in general the two bands differ
+(Remark~\ref{rem:rankband}).
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.45\textwidth]{fig_band}
-\caption{Measured contraction $\theta$ of the central \emph{degree-rank} band versus
-uniformly random selection of the same mass $\beta = 0.71$, on two genuinely
-heterogeneous \emph{additive-kernel} hosts at $m = 1024$, where degree rank and latent
-type coincide --- so that on these hosts the selection is the type band of
-Theorem~\ref{thm:band} in practice; on general hosts the two differ, see
-Remark~\ref{rem:rankband}. The band lands at $\beta^2$ (slope $2$), random selection at
-$\beta$ (slope $1$). The $\beta$ factor on the neighbour side is verified only for
-additive kernels.}
-\label{fig:band}
-\end{figure}
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+host, $m = 1024$ & $\spr(G)$ & $\theta$, random subset & $\theta$, degree band & slope of the band\\
+\midrule
+$p_i = \tfrac14 + \tfrac{i}{2m}$ & $314$ & $0.704$ & $0.484$ & $2.12$\\
+$12$ equispaced types in $[0.15, 0.85]$ & $418$ & $0.725$ & $0.495$ & $2.05$\\
+\midrule
+reference value & & $\beta = 0.710$ & $\beta^2 = 0.504$ & $2$\\
+\bottomrule
+\end{tabular}
+\caption{Measured contraction of the central degree band and of a uniformly random subset of
+the same mass $\beta = 0.71$. One graph per host and one random subset per graph. The first
+host uses the edge parameters $p_i$ of \cite{AKS} but the additive kernel, not their
+multiplicative one.}
+\label{tab:band}
+\end{table}
 
-\emph{Declared limitations.} Orders $m \le 44$ cannot separate asymptotics; annealing
-is a lower-bound-type search and its failure to descend is not a proof of absence;
-step budgets per order are not homogeneous when measured against the size of the
-search space, and this matters: the value attained depends on it, as explained
-above, so the series must not be read as a trend in $m$; what it supports is
-$r^* = \tfrac34$ up to integer granularity at six of the seven orders measured (the
-seventh, $m = 40$, sits one vertex above). We stress that this is evidence about the
-search and not a bound on $r^*$: each value is the retention of a graph the search
-\emph{found}, hence an upper bound $r^* \le 0.70$, and a lower bound would require
-certified infeasibility over all graphs of the order. Accordingly nothing here excludes
-$r^* < \tfrac12$; what the experiments report is that the search did not find any host
-below $0.70$. (The $650$-step total at $m=36$ also includes
+\emph{Declared limitations.} Orders $m \le 44$ cannot separate asymptotics, and the failure
+of an annealing search to descend is not a proof of absence, as the retention series above
+shows. Step budgets per order are not homogeneous when measured against the size of the
+search space, so that series must not be read as a trend in $m$ either, and it gives no lower
+bound on the retention. (The $650$-step total at $m=36$ also includes
 a $250$-step prefix from a resumed run whose per-step log was not retained; the runs at
 $m = 40$ and $m = 44$ each discarded one move to a solver timeout.)
 
-\subsection{The endgame exponent}
+\subsection{The exponent at spread at most 1}
 
-For graphs of spread $\le 1$, certified hard-case minima ($d \approx m/2$) reach only
+Let $\gamma$ denote the exponent asked for in Problem~\ref{prob:Q}. For graphs of spread $\le 1$, certified hard-case minima ($d \approx m/2$) reach only
 $m = 28$, where the exhaustive grid gives $F = \lfloor m/2\rfloor$ exactly; on such short
 series the exponents $\gamma = 2/3$ and $\gamma = \tfrac12$ are indistinguishable (both fit
 with free constants). A separate experiment --- adversarial minimization over the degree
@@ -1667,8 +1737,9 @@ smaller space than the grid and so can land below it --- yields the three-point 
 $F = 12, 13, 14$ at $m = 24, 28, 32$,
 with log-log slope $0.536$ --- closer to $\sqrt m$ than to $m^{2/3}$, though three
 points at these orders carry no asymptotic weight; larger orders exceed local
-certification budgets. We therefore present $\gamma$ agnostically throughout; any
-progress on Problem~\ref{prob:Q} feeds Theorem~\ref{thm:reduction} directly.
+certification budgets. These minima come from the same kind of search as the retention series
+and carry the same warning: they are upper bounds, and the search was not controlled for
+power. We draw no conclusion about $\gamma$.
 
 \section{Related work}\label{sec:related}
 
@@ -1676,30 +1747,28 @@ Alon, Krivelevich and Sudakov \cite{AKS} work in the multiplicative coordinate
 (``$c$-nearly regular'': $\Delta \le c\,\delta$), proving
 $f(n, 1+\eps) \ge n^{\eps^2/(250\ln(1/\eps))}$ via a one-shot passage to a ratio
 window (their argument iterates a density increment internally, but lands once in the
-$(1+\eps)$-window and does not compose windows toward exact regularity). Our reduction
-differs in the coordinate (additive spread), in the form (an iterated scheme with an
-explicit threshold and a conditional ceiling for the constant), and in the target
-(exact regularity via the two-phase composition). One should ask whether their
-Theorem~1.2 --- a \emph{constant}-retention step into a $(1+\eps)$-ratio window, with
-retention $\tfrac12(\eps/6)^{144/(\eps^2\ln(1/p))}$ at density $p$ --- already supplies
-the step of Problem~\ref{prob:P}. It does not: read in the spread coordinate, that
-step has slope
-$\log(1/\theta)/\log(1/\rho) \le \eps^2\ln(1/p)\ln(1/\eps)/\bigl(144\ln(6/\eps)\bigr)
-< 4\cdot 10^{-4}$
-for all $\eps \in (0,1)$ at $p = \tfrac12$ (maximized near $\eps \approx 0.67$), far
-below the threshold $1$; and iterating it drives the ratio window, not the spread,
-whose contraction then rides the order at slope exactly $1$. The content of
-Problem~\ref{prob:P} --- slope strictly above $1$ at constant retention --- is
-genuinely beyond it. Krivelevich, Sudakov and Wormald
+$(1+\eps)$-window and does not compose windows toward exact regularity). Two of their
+results are close to Section~\ref{sec:reduction} in form. Their Theorem~1.2 passes, at constant
+retention, from a graph of density at least $p$ to an induced $(1+\eps)$-nearly regular
+subgraph. It is compatible with Theorem~\ref{thm:nostep}: a ratio window of constant width
+allows a spread that is linear in the degree, while our hosts of spread $2$ are already nearly
+regular in that sense. In the opposite direction, their Proposition~1.5 constructs, for every
+constant $K \ge 2$, graphs on $n$ vertices in which every $K$-nearly regular induced subgraph
+has at most $7Kn/\log n$ vertices. That is the closest negative statement we have found. It
+concerns the passage to a bounded ratio, whereas a $(\rho,\theta)$-step is measured against the
+current spread, and we do not see how to deduce either statement from the other. We have not
+found Theorems~\ref{thm:explicit} or~\ref{thm:nostep} in the literature, but our search was
+limited and we make no claim of priority. The enumeration that Theorem~\ref{thm:nostep} needs is
+that of McKay \cite{McK}, who extends earlier work of McKay and Wormald.
+Krivelevich, Sudakov and Wormald
 \cite{KSW} determine $F(G(n,\tfrac12))$ up to $n^{o(1)}$; their second-moment
 machinery is the engine of Theorem~\ref{thm:types}, with \cite{LW} removing the
 density restriction of the older enumeration for the nearly-regular central case.
 Kwan, Sah, Sauermann and Sawhney \cite{KSSS} prove pointwise anticoncentration
 (including lower bounds) for edge counts of random vertex subsets of Ramsey graphs;
-the natural attack on Problems~\ref{prob:P} and \ref{prob:Q} lives in exactly that
-probability space, and we regard their averaged switchings and their
-additive-structure dichotomy on the degree sequence (implemented via degree buckets)
-as the natural toolkit for future progress on both. Quantitative density windows for
+a natural attack on Problem~\ref{prob:Q} lives in that probability space, and we regard
+their averaged switchings and their additive-structure dichotomy on the degree sequence
+(implemented via degree buckets) as relevant tools for it. Quantitative density windows for
 Ramsey-type classes go back to Erd\H{o}s and Szemer\'edi \cite{ESz}, with explicit
 dependencies in \cite{Liu}.
 
@@ -1719,8 +1788,8 @@ Two remarks on our own earlier work. The type-graph bound of Section~\ref{sec:se
 should be read against \cite{Levy26}, where a stronger exponent $n^{1/2-\eps}$ is obtained
 on the same family under a different pair of hypotheses; the present
 Theorem~\ref{thm:types} is weaker in exponent and rests on the two enumeration lemmas
-instead, and we include it because it is what the contraction scheme of
-Section~\ref{sec:reduction} delivers on that family. That paper also contains a barrier,
+instead, and we include it because it is what a single type-band step
+(Theorem~\ref{thm:band}) delivers on that family. That paper also contains a barrier,
 but of a different kind: it delimits the family for which its own argument applies. What we
 are not aware of is a previously published barrier for the \emph{lower-bound} routes to
 this problem in the Ramsey class.
@@ -1731,29 +1800,26 @@ improve the general lower bound; the small-order values originate in \cite{FMRS}
 
 \section{Discussion: what carries beyond this problem}\label{sec:discussion}
 
-Three ingredients of this work seem to us of independent use. First, the \emph{coordinate
-itself}: phrasing a regularity question as spread contraction with retention turns an
-existence problem into a dynamical one, with a threshold, a ceiling, and mechanisms that
-can be measured against both. The scheme applies verbatim to other ``find a structured
-induced substructure'' problems in which a scalar defect contracts under selection ---
-one needs only a defect that is subadditive under deletion and vanishes exactly on the
-target class. Second, the \emph{verification protocol} of
-Section~\ref{sec:experiments}: adversarial search whose every fitness value is certified
-optimal by an exact solver, with acceptance criteria pre-registered before running and
-every reported witness re-verified from stored artifacts. The discipline is not
-decorative: in the preparation of this work it repeatedly caught heuristic bounds that
-were about to be read as certificates --- the characteristic failure mode of
-optimization-assisted conjecturing, since a search that merely fails to find a
-counterexample looks identical to a search that proves there is none. Third, the
-\emph{bridge to anticoncentration in Ramsey graphs}. Both open problems live in the
-fixed-graph, random-subset probability space in which \cite{KSSS} obtained pointwise
-control (upper \emph{and} lower bounds) for the scalar edge count of a random vertex
-subset of a Ramsey graph. What Problem~\ref{prob:P} needs is the degree-\emph{vector}
-analogue of that control, in dimension growing with the subset size; what
-Problem~\ref{prob:Q} needs is its exact-value version at a single scale. Their averaged
-switchings and their additive-structure dichotomy on the degree sequence are, in our
-view, the tools whose vector analogues would settle both --- and the reduction of this
-paper is what makes that a well-posed target rather than a slogan.
+Three points seem to us of use elsewhere. First, \emph{where the obstruction to contraction
+sits}. A scheme that contracts a scalar defect at constant retention can fail at the last scale,
+where the defect is already bounded: the hosts of Theorem~\ref{thm:nostep} have spread $2$, and
+what cannot be done at any constant cost is to go from $2$ to $1$. For retention above $\tfrac12$
+it also fails at the first scale, on the hosts of Theorem~\ref{thm:explicit}. Contraction results
+in this coordinate, such as Theorem~\ref{thm:band}, need a hypothesis on the graph beyond the
+size of its spread.
+
+Second, a warning about the \emph{verification protocol} of Section~\ref{sec:experiments}. Every
+fitness value was certified by an exact solver, the acceptance criteria were fixed in advance,
+and every witness was re-verified from stored artifacts. None of this protects against a weak
+search. The certificates were correct, and the plateau they traced was far from the minimum at
+every order. Certifying the values is not a substitute for controlling the power of the search,
+for instance by planting a known extremal host.
+
+Third, the \emph{bridge to anticoncentration in Ramsey graphs}. Problem~\ref{prob:Q} can be
+phrased in the fixed-graph, random-subset probability space in which \cite{KSSS} obtained
+pointwise control (upper \emph{and} lower bounds) for the scalar edge count of a random vertex
+subset of a Ramsey graph. What it needs is an analogue of that control for the exact value of
+the degree \emph{vector}, in dimension growing with the subset size.
 
 \paragraph{We walked that route ourselves.}
 Before drawing the conclusion, we record the measurement that produced it, because the
@@ -1775,60 +1841,40 @@ on the mechanism is worth less than one sixth of one increment on $R(k,k)$, and 
 by the next one.
 
 That is the yield of the route, and it is what convinced us that the difficulty is
-not in the constant.
+not in the constant. As an asymptotic statement any such constant is now superseded by
+\cite{HHKK}.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.62\textwidth]{fig_bound}
-\caption{Every proved lower bound for $f(n)$, as the constant $c$ in
-$f(n) \ge c\log_2 n$. The three markers are improvements to the diagonal Ramsey base $B$ in
-$R(k,k) \le B^{k+o(k)}$, read through $F \ge \hom$: $B = 4$ (Erd\H{o}s--Szekeres, 1935),
-$B = 4-2^{-7}$ \cite{CGMS}, $B = 3.8$ \cite{GNNW}. The dashed line is the ceiling of the
-entire route: Erd\H{o}s' 1947 probabilistic construction gives graphs with
-$\hom \le 2\log_2 n$, so no argument concluding a bound on $\hom$ can pass it, for any $B$.
-The conjecture asks for the constant to be unbounded. The three markers are visually
-indistinguishable on this scale, which is the point: the whole history of the bound occupies
-$0.019$ of a range whose ceiling is $2$ and whose target is infinite.}
-\label{fig:bound}
-\end{figure}
-
-\paragraph{Why the bound has not moved.}
-We close by stating plainly what the arithmetic of the lower bound is, because it explains
-the shape of everything above; Figure~\ref{fig:bound} is the same statement as a picture. Every lower bound known for $f(n)$ --- from the original
-$(\tfrac12 - o(1))\log_2 n$ to the present constant, which simply tracks the best diagonal
-Ramsey estimate --- is the inequality $F \ge \hom$ combined with a bound on $R(k,k)$. To our
-knowledge, no worst-case lower bound for $f(n)$ has ever exhibited an induced regular
-subgraph that is neither a clique nor an independent set. And that route is capped, not
-temporarily but permanently: Erd\H{o}s' 1947 argument produces graphs with
+\paragraph{What the Ramsey route can and cannot give.}
+The lower bounds for $f(n)$ with an explicit constant that we know of all combine
+$F \ge \hom$ with a bound $R(k,k) \le B^{k+o(k)}$, and read $f(n) \ge c\log_2 n$ with
+$c = 1/\log_2 B - o(1)$: $c = 0.5$ from $B = 4$, $0.5007$ from
+$B = 4 - 2^{-7}$ \cite{CGMS}, and $0.5192$ from $B = 3.8$ \cite{GNNW}. That route is capped
+permanently: Erd\H{o}s' 1947 argument produces graphs with
 $\hom \le 2\log_2 n$, so no argument whose conclusion is a bound on $\hom$ can reach
-$\omega(\log n)$, whatever happens to Ramsey numbers.
+$\omega(\log n)$, whatever happens to Ramsey numbers. It follows that the theorem of
+\cite{HHKK} cannot be a statement about $\hom$: on those graphs, for large $n$, it gives
+induced regular subgraphs larger than every clique and every independent set. It does not say
+how much larger, and that is the question that remains.
 
-The four decades during which the order of $f(n)$ has not moved are therefore not evidence
-that the constant is hard to improve. The constant \emph{has} been improved, more than once;
-but that is a question about $R(k,k)$, not about this problem. They are evidence that the
-conjecture requires a mechanism which, in the worst case, has never been used.
-
-This paper is an attempt to say what that mechanism has to be, and to measure what stands in
-its way. It must be second order: Section~\ref{sec:firstorder} makes the failure of every
-first-order selection a theorem rather than an impression. It exists, with slope $2$, on the
-class containing, at fixed parameters, every extremal construction known
-(Section~\ref{sec:second}). And in the general case the standard first move --- the free
-passage to $C$-Ramsey hosts, which is exactly what yields the only bound anyone has --- is
-what destroys it: the level-$3$ estimate the mechanism needs is false in that class
-(Theorem~\ref{thm:m4false}), while the class contains hosts whose $F$ is polynomial. The
-instrument that supplies the lower bound is the instrument that prevents its improvement,
-and Problem~\ref{prob:fdens} asks whether the loss is real or an artifact of taking the free
-hypothesis instead of the true one.
+This paper contributes to that question mostly by exclusion. A step that contracts the spread
+at constant cost is not available for all graphs (Section~\ref{sec:reduction}), and
+first-order selections do not certify one even on smooth-profile hosts
+(Section~\ref{sec:firstorder}). A second-order selection does, with slope $2$, on a family
+that at fixed parameters contains the constructions of \cite{AKS} and \cite{DM}
+(Section~\ref{sec:second}). In the $C$-Ramsey class the level-$3$ estimate that this kind of
+argument would use is false (Theorem~\ref{thm:m4false}), while the class contains hosts whose
+$F$ is polynomial. Assuming that $F$ is small, and not only $\hom$, does not repair this through
+the density: that would already be a polynomial bound (Proposition~\ref{prop:fdens}).
 
 \section{Open problems}\label{sec:open}
 
-Problems~\ref{prob:P} and~\ref{prob:Q}; whether $r^* = \tfrac34$ persists
-asymptotically; the window enumeration Lemmas~\ref{lem:window}
+Problem~\ref{prob:Q}; the polynomial-spread variant left undecided in
+Remark~\ref{rem:variants}; the window enumeration Lemmas~\ref{lem:window}
 and~\ref{lem:windowlower}, and the window analogue of \cite[Theorem~5.1]{KSW}
 (Remark~\ref{rem:tight}), which would make the type-graph exponent tight; and
 separating $\gamma \in \{\tfrac12, \tfrac23\}$ for worst-case spread-$1$ graphs,
 which requires certified computation at orders $m \gtrsim 100$. The second half of the
-paper adds four.
+paper adds three.
 
 \begin{problem}[level three, given density]\label{prob:M4}
 By Theorem~\ref{thm:m4false}, the bound
@@ -1877,7 +1923,7 @@ approach & leverage & status after Section~\ref{sec:pinning}\\
 \midrule
 Direct count of regular $y$-sets via switchings & joint anticoncentration & untouched in its
 core; its non-locality lemma does pass through density. All-or-nothing: it \emph{is} the
-conjecture\\
+lower-bound problem\\
 \textbf{Stability / containers at level $j=3$} & structure from absence & \textbf{untouched, and
 the one we would pursue}; see below\\
 Regularized Motzkin--Straus & none & untouched; the instrument needs rebuilding\\
@@ -1913,28 +1959,53 @@ unsatisfiable. So the mod-$2$ case is evidence that the target is reachable in a
 degenerate characteristic, and nothing more. Unlike the first line, though, the stability
 route yields partial
 theorems on its own --- a bound of the form ``graphs with no regular structure at level
-$j=3$ have $\hom \ge \cdots$'' is a result whether or not the conjecture follows. Its first
+$j=3$ have $\hom \ge \cdots$'' is a result whether or not a rate for $f(n)$ follows. Its first
 genuinely open case is the one this paper has been about, and
 Problem~\ref{prob:rank} is that case reduced to a single scalar.
 
-\begin{problem}[how much does the free reduction lose?]\label{prob:fdens}
-Is there a constant $K$ such that every graph on $m$ vertices with $F(G) \le K\log m$ has
-edge density $q$ with $|1-2q| = o(1)$, and at what rate? The hypothesis is invariant under
-complementation, since $F(G) = F(\bar G)$ --- an induced $d$-regular subgraph on $k$
-vertices is an induced $(k-1-d)$-regular subgraph of the complement --- so $|1-2q|$ is the
-right statistic. What is free gives nothing here: $F \ge \alpha \ge m/(1+q(m-1))$ and the
-same in the complement leave $q$ anywhere in
-$[\Omega(1/\log m),\, 1-\Omega(1/\log m)]$, and the Erd\H{o}s--Szemer\'edi bound
-\cite{ESz,Liu} applied through $F \ge \hom$ gives only $q = \Omega(1/(K\log K))$. So an
-affirmative answer must use the regularity hypothesis itself and not merely its Ramsey
-consequence.
+\paragraph{Does small $F$ pin the density?}
+The Ramsey hypothesis leaves the density free (Lemma~\ref{lem:corner}), and one may hope that
+the stronger hypothesis that $F$ itself is small does not. That is not an easier question
+than the main one: it is the main one again. We include the elementary argument because it
+closes a natural way around Theorem~\ref{thm:m4false}.
 
-Two pieces of evidence suggest the answer is yes. The first is a symmetry, and it is
-sharper than $F(G) = F(\bar G)$: the entire \emph{count} is complement-invariant, degree by
+\begin{proposition}[pinning the density is equivalent to a polynomial bound]\label{prop:fdens}
+Write $q(G)$ for the edge density of $G$. The following are equivalent.
+\begin{enumerate}
+\item[(a)] There is $c > 0$ such that $f(n) \ge n^{c}$ for all large $n$.
+\item[(b)] For every $\eta > 0$ there is $\eps > 0$ such that, for all large $m$, every graph
+$G$ on $m$ vertices with $F(G) \le m^{\eps}$ satisfies $|1-2q(G)| \le \eta$.
+\item[(c)] For some $\eta \in (0, \tfrac12]$ there is an $\eps > 0$ as in (b).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If (a) holds, take $\eps = c/2$: for large $m$ no graph satisfies the hypothesis of (b), so
+(b) holds vacuously. That (b) implies (c) is clear. Suppose that (a) fails, and let
+$\eta \in (0,\tfrac12]$ and $\eps > 0$. There are infinitely many $m$ for which some graph
+$G$ on $m$ vertices has $F(G) < m^{\eps/2}$. Let $H$ be the disjoint union of $G$ and its
+complement $\bar G$. A regular induced subgraph of $H$ meets each part in a regular induced
+subgraph or in the empty set, and $F(\bar G) = F(G)$, so
+$F(H) \le 2F(G) < 2m^{\eps/2} \le (2m)^{\eps}$ for large $m$. On the other hand $H$ has $2m$
+vertices and $\binom m2$ edges, so
+\[
+  q(H) = \frac{m-1}{2(2m-1)}, \qquad |1-2q(H)| = \frac{m}{2m-1} > \tfrac12 \ge \eta .
+\]
+Hence (c) fails.
+\end{proof}
+
+The same graph $H$ shows that no rate can be expected either: if there is a family with
+$F(G) = m^{o(1)}$, then there is one with $F(H) = |V(H)|^{o(1)}$ and $q(H) \to \tfrac14$. So the
+smallness of $F$ cannot be used to restore the density pinning that
+Section~\ref{sec:obstruction} needs, except vacuously. An argument that wants a host
+of density near $\tfrac12$ has to obtain it in another way, for instance by passing to a
+subgraph.
+
+\begin{remark}[the count is complement-invariant]
+The symmetry $F(G) = F(\bar G)$ has a sharper form, degree by
 degree. Write $N_{k,d}(G)$ for the number of $k$-subsets inducing a $d$-regular subgraph.
-The same bijection that gives $F(G) = F(\bar G)$ --- a $k$-set induces a $d$-regular
-subgraph of $G$ exactly when it induces a $(k{-}1{-}d)$-regular subgraph of $\bar G$ ---
-gives the stronger identity
+A $k$-set induces a $d$-regular
+subgraph of $G$ exactly when it induces a $(k{-}1{-}d)$-regular subgraph of $\bar G$, so
 \begin{equation}\label{eq:palindrome}
   N_{k,d}(G) \;=\; N_{k,\,k-1-d}(\bar G),
   \qquad\text{hence}\qquad
@@ -1943,40 +2014,11 @@ gives the stronger identity
 the second by summing over $d$ and reindexing. So the profile of $\bar G$ is the profile of
 $G$ reversed, and the total number of regular induced $k$-sets --- the quantity every
 counting argument for this problem seeks to bound below --- is exactly invariant under
-complementation. Consequently the extremal problem is invariant under $q \mapsto 1-q$; an
-optimizer unique in distribution must be self-complementary, forcing $q = \tfrac12$; and
-$\tfrac12$ is the unique complement-fixed density, so its appearance below is not a
-coincidence of the particular constructions. Two further consequences are worth recording.
-First, \eqref{eq:palindrome} is a free consistency check: any counting bound for $N_k$ that
-is not symmetric under $q \mapsto 1-q$ is in error. Second, and less happily, it says the
-complement is a \emph{fixed point} of this problem rather than a lever: for $\alpha$ and
-$\omega$, passing to $\bar G$ exchanges two different quantities and that exchange is what
-Ramsey's theorem exploits, whereas here it returns the same quantity, so no argument can
-gain from treating $G$ and $\bar G$ together.
-The second is that the known constructions do exactly that. Computing the global density of
-the kernels of Section~\ref{sec:second}: the multiplicative kernel of \cite{AKS}, which loses
-a factor $\log^{3/4} n$, has $q = \tfrac14$; whereas the additive and truncated-logistic
-kernels of \cite{DM}, which attain the order $\sqrt n$, both have $q = \tfrac12$
-\emph{exactly}, and satisfy $W(x,y) + W(1-x,1-y) = 1$ --- a multiplicative kernel cannot.
-We stress that $q = \tfrac12$ is not near-regularity: the degree functions have ranges
-between $0.25$ and $0.87$ across these kernels, so the two $q = \tfrac12$ hosts are genuinely
-heterogeneous while their global density sits at $\tfrac12$, which is what the question asks
-for. Two constructions are of course two
-constructions, and the improvement of \cite{DM} over \cite{AKS} may be due to the shape of
-the kernel rather than to the density; the two move together here. And both sit at
-$q = 	frac12$ \emph{exactly}, so this evidence bears on the qualitative statement
-$|1-2q| = o(1)$ and says nothing about the rate --- and it is the rate that decides the
-scope below.
-
-The question decides the scope of our own results. A rate $|1-2q| = O(m^{-1/4})$ would put
-the witness of Theorem~\ref{thm:m4false} outside the true hypothesis and revive
-$(\mathrm{M4}\text{-}j3)$ restricted to $F$-small hosts as a live target; a negative answer
-promotes Theorem~\ref{thm:m4false} to the strong hypothesis. By Remark~\ref{rem:meta} it
-cannot be settled by exhibiting graphs, so it is a question about the structure of
-hypothetical counterexamples. Empirically it is also out of reach at present: every host in
-our certified grid has $F \ge m/2$, with $F/\log_2 m$ increasing in $m$, so the regime the
-hypothesis describes is not represented in any data we know of.
-\end{problem}
+complementation. It follows that a lower bound for $N_k$ valid for all graphs and depending only
+on $m$, $k$ and $q$ may be replaced by the larger of its values at $q$ and at $1-q$. The
+identity does not favour the density $\tfrac12$: by itself it says nothing about the density of
+an individual graph with small $F$.
+\end{remark}
 
 \begin{problem}[the rank of a Ramsey graph]\label{prob:rank}
 Does the hypothesis $\hom \le C\log_2 m$ force
@@ -1999,7 +2041,7 @@ at $C = 10$, so the computation that would settle the question moves with $C$ as
 Certifying $\hom$ is itself the obstruction here: the decision instance is solved in seconds
 at $m = 256$ and does not close in half an
 hour at $m = 512$, so settling this by search would need a different certificate for $\hom$
---- spectral, Lov'asz theta, or a family with $\alpha$ in closed form. We note that one
+--- spectral, Lov\'asz theta, or a family with $\alpha$ in closed form. We note that one
 construction at the
 minimum rank does not classify the extremal behaviour: the symplectic graph pays $\sqrt m$,
 and whether every minimum-rank construction must is itself open.
@@ -2047,6 +2089,10 @@ and size of graphs}, arXiv:2206.11625 (2022).
 bound on Ramsey numbers}, arXiv:2407.19026 (2024).
 \bibitem{GR} C.~Godsil, G.~Royle, \emph{Algebraic Graph Theory}, Graduate Texts in
 Mathematics 207, Springer, 2001.
+\bibitem{HHKK} W.~Howe, G.~Huffman, J.~Kohlmeyer, L.~Kruer, formal proof in Lean~4 of Erd\H{o}s
+Problem \#82, submitted to \texttt{conjectures.io} (December 2026). Public port consulted:
+\texttt{github.com/CGandGameEngineLearner/\allowbreak goldbach-proofs}, commit
+\texttt{dd81e2d}, file \texttt{lean/Conjectures/Erdos/P82.lean}.
 \bibitem{HJ} R.~A.~Horn, C.~R.~Johnson, \emph{Topics in Matrix Analysis}, Cambridge
 University Press, 1991 (\S5.5).
 \bibitem{JKLY} M.~Jenssen, P.~Keevash, E.~Long, L.~Yepremyan, \emph{Distinct degrees in
@@ -2073,6 +2119,8 @@ arXiv:2602.03865 (2026).
 systems and matrices}, European J. Combin. 7 (1986), 151--160.
 \bibitem{LW} A.~Liebenau, N.~Wormald, \emph{Asymptotic enumeration of graphs by degree
 sequence, and the degree sequence of a random graph}, arXiv:1702.08373.
+\bibitem{McK} B.~D.~McKay, \emph{Subgraphs of dense random graphs with specified degrees},
+arXiv:1002.3018 (2010).
 \bibitem{New1} M.~E.~J.~Newman, \emph{Modularity and community structure in networks},
 Proc. Natl. Acad. Sci. USA 103 (2006), 8577--8582.
 \bibitem{New2} M.~E.~J.~Newman, \emph{Finding community structure in networks using the

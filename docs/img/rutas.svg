@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1889" width="760" height="1889" role="img" aria-labelledby="t d">
+  <title id="t">Las 17 rutas probadas hacia F(n) ≥ n^c</title>
+  <desc id="d">Refutadas: Simetría y órbitas, Dos fases con Howe al final; Cortadas: repiten algo ya descartado: Congruencia más casi regular, Método polinomial, Uniformidad local o estructura; Parciales: ninguna avanzó: Adentro de la prueba de Howe, Techo de la interfaz HasSample, Primos lejos de módulos, Banco por elección aleatoria, Grados distintos o regular grande, Desigualdad funcional, De regular menos un vértice a todos, Contar grafos con F chico, Potencial para el pelado, Escalera de spread, Absorbentes por casi gemelos, Grafos F-críticos.</desc>
+  <style>
+    text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; font-size: 22px; }
+    .h1 { font-size: 29px; font-weight: 700; }
+    .h2 { font-size: 25px; font-weight: 700; }
+    .b { font-weight: 700; }
+    .g { fill: #475569; }
+    .c { text-anchor: middle; }
+    .fondo { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+    .panel { fill: #f1f5f9; }
+    .bloque { fill: #e0ecff; stroke: #2563eb; stroke-width: 2; }
+    .riel { stroke: #94a3b8; stroke-width: 4; fill: none; }
+    .guia { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 3 6; }
+    .flecha { stroke: #475569; stroke-width: 3; fill: none; }
+    .punta { fill: #475569; }
+    .ok { fill: #15803d; } .par { fill: #b45309; } .no { fill: #b91c1c; }
+    .fin { fill: #64748b; } .aj { fill: #2563eb; }
+    .hueco { fill: #ffffff; }
+    .trazo { stroke: #ffffff; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .arista { stroke: #94a3b8; stroke-width: 3; }
+    .arista-si { stroke: #2563eb; stroke-width: 7; }
+    .vert { fill: #ffffff; stroke: #475569; stroke-width: 3; }
+    .vert-si { fill: #2563eb; stroke: #2563eb; stroke-width: 3; }
+    .num-si { fill: #ffffff; font-weight: 700; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e6edf3; }
+      .g { fill: #a8b3c0; }
+      .fondo { fill: #0d1117; stroke: #3d444d; }
+      .panel { fill: #171d26; }
+      .bloque { fill: #14233d; stroke: #58a6ff; }
+      .riel { stroke: #6e7a88; }
+      .guia { stroke: #303842; }
+      .flecha { stroke: #a8b3c0; } .punta { fill: #a8b3c0; }
+      .ok { fill: #3fb950; } .par { fill: #e3a03a; } .no { fill: #ff7b72; }
+      .fin { fill: #8b98a7; } .aj { fill: #58a6ff; }
+      .hueco { fill: #0d1117; }
+      .trazo { stroke: #0d1117; }
+      .arista { stroke: #6e7a88; }
+      .arista-si { stroke: #58a6ff; }
+      .vert { fill: #0d1117; stroke: #a8b3c0; }
+      .vert-si { fill: #58a6ff; stroke: #58a6ff; }
+      .num-si { fill: #0d1117; }
+    }
+  </style>
+  <rect class="fondo" x="1" y="1" width="758" height="1887" rx="12"/>
+  <text x="30" y="48" class="h1">Las 17 rutas probadas hacia F(n) ≥ n^c</text>
+  <text x="30" y="82" class="g">Ninguna llegó. Los números son los informes de review/enjambre:</text>
+  <text x="30" y="111" class="g">autor y refutador. Estados según el 174, resumen de un agente de</text>
+  <text x="30" y="140" class="g">IA.</text>
+  <rect class="panel" x="16" y="169" width="728" height="229" rx="10"/>
+  <text x="36" y="205" class="h2">Refutadas (2)</text>
+  <circle class="no" cx="50" cy="240" r="12"/><path class="trazo" d="M45 235 l10 10 M55 235 l-10 10"/>
+  <text x="76" y="247" class="b">Simetría y órbitas · 42, 44</text>
+  <text x="76" y="276" class="g">En un G(n,½) típico, todo inducido vértice-transitivo tiene</text>
+  <text x="76" y="305" class="g">menos de 4·log₂ n + 6 vértices.</text>
+  <circle class="no" cx="50" cy="339" r="12"/><path class="trazo" d="M45 334 l10 10 M55 334 l-10 10"/>
+  <text x="76" y="346" class="b">Dos fases con Howe al final · 72, 86</text>
+  <text x="76" y="375" class="g">Su paso uniforme es falso, y no mejora a Howe directo.</text>
+  <rect class="panel" x="16" y="418" width="728" height="299" rx="10"/>
+  <text x="36" y="454" class="h2">Cortadas: repiten algo ya descartado (3)</text>
+  <rect class="fin" x="39" y="478" width="22" height="22" rx="3"/><path class="trazo" d="M45 489 h10"/>
+  <text x="76" y="496" class="b">Congruencia más casi regular · 73, 87</text>
+  <text x="76" y="525" class="g">Pide grados congruentes módulo q, descartado en agosto.</text>
+  <rect class="fin" x="39" y="548" width="22" height="22" rx="3"/><path class="trazo" d="M45 559 h10"/>
+  <text x="76" y="566" class="b">Método polinomial · 76, 90</text>
+  <text x="76" y="595" class="g">El paso de Chevalley–Warning ya se había descartado en</text>
+  <text x="76" y="624" class="g">agosto.</text>
+  <rect class="fin" x="39" y="647" width="22" height="22" rx="3"/><path class="trazo" d="M45 658 h10"/>
+  <text x="76" y="665" class="b">Uniformidad local o estructura · 78, 92</text>
+  <text x="76" y="694" class="g">Termina en la ruta por simetría, que cae.</text>
+  <rect class="panel" x="16" y="737" width="728" height="1132" rx="10"/>
+  <text x="36" y="773" class="h2">Parciales: ninguna avanzó (12)</text>
+  <circle class="par" cx="50" cy="808" r="12"/><path class="hueco" d="M50 800 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="815" class="b">Adentro de la prueba de Howe · 41, 43</text>
+  <text x="76" y="844" class="g">Su lema equivale a F(n) ≥ (log n)^(1+c): no achica el</text>
+  <text x="76" y="873" class="g">problema.</text>
+  <circle class="par" cx="50" cy="907" r="12"/><path class="hueco" d="M50 899 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="914" class="b">Techo de la interfaz HasSample · 70</text>
+  <text x="76" y="943" class="g">No se decidió el exponente 4/3. Es la única ruta sin</text>
+  <text x="76" y="972" class="g">refutador.</text>
+  <circle class="par" cx="50" cy="1006" r="12"/><path class="hueco" d="M50 998 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1013" class="b">Primos lejos de módulos · 71, 85</text>
+  <text x="76" y="1042" class="g">El enunciado literal es vacuo; la versión de distancia</text>
+  <text x="76" y="1071" class="g">relativa sigue abierta.</text>
+  <circle class="par" cx="50" cy="1105" r="12"/><path class="hueco" d="M50 1097 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1112" class="b">Banco por elección aleatoria · 74, 88</text>
+  <text x="76" y="1141" class="g">No alcanza para corregir los grados. Refutación sin</text>
+  <text x="76" y="1170" class="g">revisión cruzada.</text>
+  <circle class="par" cx="50" cy="1204" r="12"/><path class="hueco" d="M50 1196 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1211" class="b">Grados distintos o regular grande · 75, 89</text>
+  <text x="76" y="1240" class="g">El sublema que falta equivale a la meta, salvo el</text>
+  <text x="76" y="1269" class="g">exponente.</text>
+  <circle class="par" cx="50" cy="1303" r="12"/><path class="hueco" d="M50 1295 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1310" class="b">Desigualdad funcional · 77, 91</text>
+  <text x="76" y="1339" class="g">Cae su primer lema; la desigualdad sigue abierta.</text>
+  <circle class="par" cx="50" cy="1373" r="12"/><path class="hueco" d="M50 1365 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1380" class="b">De regular menos un vértice a todos · 79, 93</text>
+  <text x="76" y="1409" class="g">Falta el paso que lo transfiere a cualquier grafo.</text>
+  <circle class="par" cx="50" cy="1443" r="12"/><path class="hueco" d="M50 1435 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1450" class="b">Contar grafos con F chico · 80, 94</text>
+  <text x="76" y="1479" class="g">Falsa para c grande, sin revisión cruzada; para c ≤ ½</text>
+  <text x="76" y="1508" class="g">equivale a la meta.</text>
+  <circle class="par" cx="50" cy="1542" r="12"/><path class="hueco" d="M50 1534 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1549" class="b">Potencial para el pelado · 81, 95</text>
+  <text x="76" y="1578" class="g">Su lema equivale a la meta; caen los potenciales monótonos.</text>
+  <circle class="par" cx="50" cy="1612" r="12"/><path class="hueco" d="M50 1604 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1619" class="b">Escalera de spread · 82, 96</text>
+  <text x="76" y="1648" class="g">Cae el peldaño de spread √n, sin revisión cruzada; el de</text>
+  <text x="76" y="1677" class="g">spread 1 sigue abierto.</text>
+  <circle class="par" cx="50" cy="1711" r="12"/><path class="hueco" d="M50 1703 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1718" class="b">Absorbentes por casi gemelos · 83, 97</text>
+  <text x="76" y="1747" class="g">Cae para c &gt; ½, sin revisión cruzada; c ≤ ½ sigue abierto.</text>
+  <circle class="par" cx="50" cy="1781" r="12"/><path class="hueco" d="M50 1773 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1788" class="b">Grafos F-críticos · 84, 98</text>
+  <text x="76" y="1817" class="g">La familia intersecante no sirve para c &lt; ½. Sin revisión</text>
+  <text x="76" y="1846" class="g">cruzada.</text>
+</svg>

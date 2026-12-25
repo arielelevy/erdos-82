@@ -207,8 +207,8 @@ CAMINOS = [
         ("no", 3, "Lemas A₀, B₀ y C₀.", "Lemmas A₀, B₀ and C₀."),
         ("no", 4, "El paso uniforme del paper A: un grafo de 8 vértices ya impide el de mitades.",
          "The uniform step of paper A: an 8-vertex graph already breaks its halving case."),
-        ("fin", 4, "16 rutas hacia F(n) ≥ n^c: ocho caen y ocho quedan sin lema.",
-         "16 routes to F(n) ≥ n^c: eight fail, eight end without a lemma."),
+        ("fin", 4, "17 rutas hacia F(n) ≥ n^c: dos refutadas, tres cortadas y doce parciales. Ninguna avanzó.",
+         "17 routes to F(n) ≥ n^c: two refuted, three cut, twelve partial. None moved forward."),
     ]),
     ("5. La prueba de #82 y su tasa", "5. The proof of #82 and its rate", [
         ("aj", 3, "Prueba formal de Howe, Huffman, Kohlmeyer y Kruer. Acá se recompiló.",
@@ -263,6 +263,93 @@ def caminos(i, nombre):
         "y revisado por un agente, parcial, refutado, cerrado o de otros.",
         "Five lines of work on a five-stage time axis. Each mark says how a result ended: proved and reviewed by "
         "one agent, partial, refuted, closed, or by others.")[i])
+
+
+# ---------------------------------------------------------------- las rutas hacia n^c
+
+# Estados y motivos: review/enjambre/174_cierre_lineas_3_y_4.md, tabla de la línea 4.
+# (estado, título es, en, [(nombre es, en, informes, motivo es, en)])
+RUTAS = [
+    ("no", "Refutadas", "Refuted", [
+        ("Simetría y órbitas", "Symmetry and orbits", "42, 44",
+         "En un G(n,½) típico, todo inducido vértice-transitivo tiene menos de 4·log₂ n + 6 vértices.",
+         "In a typical G(n,½), every vertex-transitive induced subgraph has fewer than 4·log₂ n + 6 vertices."),
+        ("Dos fases con Howe al final", "Two phases, ending with Howe", "72, 86",
+         "Su paso uniforme es falso, y no mejora a Howe directo.",
+         "Its uniform step is false, and it does not improve on Howe directly."),
+    ]),
+    ("fin", "Cortadas: repiten algo ya descartado", "Cut: they repeat a discarded idea", [
+        ("Congruencia más casi regular", "Congruence plus almost regular", "73, 87",
+         "Pide grados congruentes módulo q, descartado en agosto.",
+         "Needs degrees congruent mod q, discarded in August."),
+        ("Método polinomial", "Polynomial method", "76, 90",
+         "El paso de Chevalley–Warning ya se había descartado en agosto.",
+         "Its Chevalley–Warning step had been discarded in August."),
+        ("Uniformidad local o estructura", "Local uniformity or structure", "78, 92",
+         "Termina en la ruta por simetría, que cae.", "It ends in the symmetry route, which fails."),
+    ]),
+    ("par", "Parciales: ninguna avanzó", "Partial: none moved forward", [
+        ("Adentro de la prueba de Howe", "Inside Howe's proof", "41, 43",
+         "Su lema equivale a F(n) ≥ (log n)^(1+c): no achica el problema.",
+         "Its lemma is equivalent to F(n) ≥ (log n)^(1+c): the problem gets no smaller."),
+        ("Techo de la interfaz HasSample", "Ceiling of the HasSample interface", "70",
+         "No se decidió el exponente 4/3. Es la única ruta sin refutador.",
+         "The exponent 4/3 was not decided. The only route without a refuter."),
+        ("Primos lejos de módulos", "Prime graphs far from modules", "71, 85",
+         "El enunciado literal es vacuo; la versión de distancia relativa sigue abierta.",
+         "The literal statement is vacuous; the relative-distance version is open."),
+        ("Banco por elección aleatoria", "Bank by dependent random choice", "74, 88",
+         "No alcanza para corregir los grados. Refutación sin revisión cruzada.",
+         "Not enough to correct the degrees. Refutation not cross-checked."),
+        ("Grados distintos o regular grande", "Distinct degrees or a large regular", "75, 89",
+         "El sublema que falta equivale a la meta, salvo el exponente.",
+         "The missing sublemma is equivalent to the goal, up to the exponent."),
+        ("Desigualdad funcional", "Functional inequality", "77, 91",
+         "Cae su primer lema; la desigualdad sigue abierta.",
+         "Its first lemma fails; the inequality is open."),
+        ("De regular menos un vértice a todos", "From regular minus a vertex to all", "79, 93",
+         "Falta el paso que lo transfiere a cualquier grafo.",
+         "The step that transfers it to every graph is missing."),
+        ("Contar grafos con F chico", "Counting graphs with small F", "80, 94",
+         "Falsa para c grande, sin revisión cruzada; para c ≤ ½ equivale a la meta.",
+         "False for large c, not cross-checked; for c ≤ ½ it is equivalent to the goal."),
+        ("Potencial para el pelado", "A potential for degree peeling", "81, 95",
+         "Su lema equivale a la meta; caen los potenciales monótonos.",
+         "Its lemma is equivalent to the goal; monotone potentials fail."),
+        ("Escalera de spread", "Spread ladder", "82, 96",
+         "Cae el peldaño de spread √n, sin revisión cruzada; el de spread 1 sigue abierto.",
+         "The spread √n rung fails, not cross-checked; the spread 1 rung is open."),
+        ("Absorbentes por casi gemelos", "Absorbers from near-twins", "83, 97",
+         "Cae para c > ½, sin revisión cruzada; c ≤ ½ sigue abierto.",
+         "Fails for c > ½, not cross-checked; c ≤ ½ is open."),
+        ("Grafos F-críticos", "F-critical graphs", "84, 98",
+         "La familia intersecante no sirve para c < ½. Sin revisión cruzada.",
+         "The intersecting family does not work for c < ½. Not cross-checked."),
+    ]),
+]
+
+
+def rutas(i, nombre):
+    L = Lienzo()
+    total = sum(len(r[3]) for r in RUTAS)
+    titulo = (f"Las {total} rutas probadas hacia F(n) ≥ n^c", f"The {total} routes tried towards F(n) ≥ n^c")[i]
+    L.texto(30, 48, titulo, "h1")
+    y = L.parrafo(30, 82, ("Ninguna llegó. Los números son los informes de review/enjambre: autor y refutador. "
+                           "Estados según el 174, resumen de un agente de IA.",
+                           "None got there. Numbers are the reports in review/enjambre: author and refuter. "
+                           "States follow report 174, a summary by one AI agent.")[i], 700, "g")
+    for tipo, es, en, items in RUTAS:
+        y0, arriba = y, len(L.p)
+        L.texto(36, y + 36, f"{(es, en)[i]} ({len(items)})", "h2")
+        y += 78
+        for r in items:
+            L.marca(tipo, 50, y - 7)
+            L.texto(76, y, f"{r[i]} · {r[2]}", "b")
+            y = L.parrafo(76, y + 29, r[3 + i], 645, "g") + 12
+        L.p.insert(arriba, f'  <rect class="panel" x="16" y="{y0}" width="728" height="{y - y0 - 18}" rx="10"/>')
+        y += 2
+    L.guardar(nombre, y, titulo, "; ".join(
+        f"{(es, en)[i]}: " + ", ".join(r[i] for r in items) for _, es, en, items in RUTAS) + ".")
 
 
 # ---------------------------------------------------------------- la prueba de Howe y otros
@@ -358,5 +445,6 @@ if __name__ == "__main__":
     for i, sufijo in enumerate((".svg", ".en.svg")):
         problema(i, "problema" + sufijo)
         caminos(i, "caminos" + sufijo)
+        rutas(i, "rutas" + sufijo)
         prueba(i, "prueba_howe" + sufijo)
-    print("6 figuras escritas; ejemplo verificado: F(G) = 5, único máximo")
+    print("8 figuras escritas; ejemplo verificado: F(G) = 5, único máximo")

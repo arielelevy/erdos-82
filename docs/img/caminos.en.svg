@@ -138,8 +138,8 @@
   <text x="76" y="1491">The uniform step of paper A: an 8-vertex graph already</text>
   <text x="76" y="1520">breaks its halving case.</text>
   <rect class="fin" x="39" y="1538" width="22" height="22" rx="3"/><path class="trazo" d="M45 1549 h10"/>
-  <text x="76" y="1556">16 routes to F(n) ≥ n^c: eight fail, eight end without a</text>
-  <text x="76" y="1585">lemma.</text>
+  <text x="76" y="1556">17 routes to F(n) ≥ n^c: two refuted, three cut, twelve</text>
+  <text x="76" y="1585">partial. None moved forward.</text>
   <rect class="panel" x="16" y="1631" width="728" height="304" rx="10"/>
   <text x="36" y="1667" class="h2">5. The proof of #82 and its rate</text>
   <text x="80" y="1703" class="c g">Aug</text>

@@ -63,9 +63,12 @@ Index: [`R1_INDICE`](documentos/R1_INDICE_2026-08-17.md).
 
 **4. Deterministic reductions.** Several statements turned out to be equivalent to #82 itself, such as halving with a
 fixed pair ([November](documentos/factory_2026-11-11/CIERRE.md)). Some quantitative lemmas survived
-([December](documentos/caminos_nuevos_2026-12-14.md)), and others were refuted. Sixteen routes to `F(n) ≥ n^c` were each
-given an author and a refuter: in eight both agree that the route fails, and the other eight ended without a proved
-lemma.
+([December](documentos/caminos_nuevos_2026-12-14.md)), and others were refuted. Seventeen routes to `F(n) ≥ n^c`
+were tried, sixteen of them with an author and a refuter. None moved forward: two refuted, three cut for repeating a
+discarded idea, and twelve partial ([report 174](review/enjambre/174_cierre_lineas_3_y_4.md), a summary by one AI
+agent).
+
+<img src="docs/img/rutas.en.svg" width="640" alt="The 17 routes tried towards F(n) ≥ n^c, grouped by how they ended: 2 refuted, 3 cut and 12 partial, with the reason and the report numbers of each. The same content is in the table of report 174.">
 
 **5. The proof by Howe and others.** We recompiled it, mapped its 37 files, and looked for a rate.
 

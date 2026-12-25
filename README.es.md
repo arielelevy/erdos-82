@@ -64,9 +64,12 @@ casi-gemelos y de vecindarios ricos en esos grafos, y frenamos en un teorema de 
 
 **4. Reducciones deterministas.** Varios enunciados resultaron equivalentes al propio #82, como partir en mitades con
 pareja fija ([noviembre](documentos/factory_2026-11-11/CIERRE.md)). Sobrevivieron algunos lemas cuantitativos
-([diciembre](documentos/caminos_nuevos_2026-12-14.md)) y otros se refutaron. Dieciséis rutas hacia `F(n) ≥ n^c` tuvieron
-cada una un autor y un refutador: en ocho los dos coinciden en que la ruta cae, y las otras ocho terminaron sin ningún
-lema probado.
+([diciembre](documentos/caminos_nuevos_2026-12-14.md)) y otros se refutaron. Se probaron diecisiete rutas hacia
+`F(n) ≥ n^c`, dieciséis de ellas con un autor y un refutador. Ninguna avanzó: dos refutadas, tres cortadas por repetir
+algo ya descartado y doce parciales ([informe 174](review/enjambre/174_cierre_lineas_3_y_4.md), resumen de un agente de
+IA).
+
+<img src="docs/img/rutas.svg" width="640" alt="Las 17 rutas probadas hacia F(n) ≥ n^c, agrupadas según cómo terminaron: 2 refutadas, 3 cortadas y 12 parciales, con el motivo y los informes de cada una. El mismo contenido está en la tabla del informe 174.">
 
 **5. La prueba de Howe y otros.** La recompilamos, hicimos un mapa de sus 37 archivos y le buscamos una tasa.
 

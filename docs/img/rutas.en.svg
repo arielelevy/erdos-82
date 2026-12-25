@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1918" width="760" height="1918" role="img" aria-labelledby="t d">
+  <title id="t">The 17 routes tried towards F(n) ≥ n^c</title>
+  <desc id="d">Refuted: Symmetry and orbits, Two phases, ending with Howe; Cut: they repeat a discarded idea: Congruence plus almost regular, Polynomial method, Local uniformity or structure; Partial: none moved forward: Inside Howe's proof, Ceiling of the HasSample interface, Prime graphs far from modules, Bank by dependent random choice, Distinct degrees or a large regular, Functional inequality, From regular minus a vertex to all, Counting graphs with small F, A potential for degree peeling, Spread ladder, Absorbers from near-twins, F-critical graphs.</desc>
+  <style>
+    text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; font-size: 22px; }
+    .h1 { font-size: 29px; font-weight: 700; }
+    .h2 { font-size: 25px; font-weight: 700; }
+    .b { font-weight: 700; }
+    .g { fill: #475569; }
+    .c { text-anchor: middle; }
+    .fondo { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+    .panel { fill: #f1f5f9; }
+    .bloque { fill: #e0ecff; stroke: #2563eb; stroke-width: 2; }
+    .riel { stroke: #94a3b8; stroke-width: 4; fill: none; }
+    .guia { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 3 6; }
+    .flecha { stroke: #475569; stroke-width: 3; fill: none; }
+    .punta { fill: #475569; }
+    .ok { fill: #15803d; } .par { fill: #b45309; } .no { fill: #b91c1c; }
+    .fin { fill: #64748b; } .aj { fill: #2563eb; }
+    .hueco { fill: #ffffff; }
+    .trazo { stroke: #ffffff; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .arista { stroke: #94a3b8; stroke-width: 3; }
+    .arista-si { stroke: #2563eb; stroke-width: 7; }
+    .vert { fill: #ffffff; stroke: #475569; stroke-width: 3; }
+    .vert-si { fill: #2563eb; stroke: #2563eb; stroke-width: 3; }
+    .num-si { fill: #ffffff; font-weight: 700; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e6edf3; }
+      .g { fill: #a8b3c0; }
+      .fondo { fill: #0d1117; stroke: #3d444d; }
+      .panel { fill: #171d26; }
+      .bloque { fill: #14233d; stroke: #58a6ff; }
+      .riel { stroke: #6e7a88; }
+      .guia { stroke: #303842; }
+      .flecha { stroke: #a8b3c0; } .punta { fill: #a8b3c0; }
+      .ok { fill: #3fb950; } .par { fill: #e3a03a; } .no { fill: #ff7b72; }
+      .fin { fill: #8b98a7; } .aj { fill: #58a6ff; }
+      .hueco { fill: #0d1117; }
+      .trazo { stroke: #0d1117; }
+      .arista { stroke: #6e7a88; }
+      .arista-si { stroke: #58a6ff; }
+      .vert { fill: #0d1117; stroke: #a8b3c0; }
+      .vert-si { fill: #58a6ff; stroke: #58a6ff; }
+      .num-si { fill: #0d1117; }
+    }
+  </style>
+  <rect class="fondo" x="1" y="1" width="758" height="1916" rx="12"/>
+  <text x="30" y="48" class="h1">The 17 routes tried towards F(n) ≥ n^c</text>
+  <text x="30" y="82" class="g">None got there. Numbers are the reports in review/enjambre:</text>
+  <text x="30" y="111" class="g">author and refuter. States follow report 174, a summary by one</text>
+  <text x="30" y="140" class="g">AI agent.</text>
+  <rect class="panel" x="16" y="169" width="728" height="258" rx="10"/>
+  <text x="36" y="205" class="h2">Refuted (2)</text>
+  <circle class="no" cx="50" cy="240" r="12"/><path class="trazo" d="M45 235 l10 10 M55 235 l-10 10"/>
+  <text x="76" y="247" class="b">Symmetry and orbits · 42, 44</text>
+  <text x="76" y="276" class="g">In a typical G(n,½), every vertex-transitive induced</text>
+  <text x="76" y="305" class="g">subgraph has fewer than 4·log₂ n + 6 vertices.</text>
+  <circle class="no" cx="50" cy="339" r="12"/><path class="trazo" d="M45 334 l10 10 M55 334 l-10 10"/>
+  <text x="76" y="346" class="b">Two phases, ending with Howe · 72, 86</text>
+  <text x="76" y="375" class="g">Its uniform step is false, and it does not improve on Howe</text>
+  <text x="76" y="404" class="g">directly.</text>
+  <rect class="panel" x="16" y="447" width="728" height="270" rx="10"/>
+  <text x="36" y="483" class="h2">Cut: they repeat a discarded idea (3)</text>
+  <rect class="fin" x="39" y="507" width="22" height="22" rx="3"/><path class="trazo" d="M45 518 h10"/>
+  <text x="76" y="525" class="b">Congruence plus almost regular · 73, 87</text>
+  <text x="76" y="554" class="g">Needs degrees congruent mod q, discarded in August.</text>
+  <rect class="fin" x="39" y="577" width="22" height="22" rx="3"/><path class="trazo" d="M45 588 h10"/>
+  <text x="76" y="595" class="b">Polynomial method · 76, 90</text>
+  <text x="76" y="624" class="g">Its Chevalley–Warning step had been discarded in August.</text>
+  <rect class="fin" x="39" y="647" width="22" height="22" rx="3"/><path class="trazo" d="M45 658 h10"/>
+  <text x="76" y="665" class="b">Local uniformity or structure · 78, 92</text>
+  <text x="76" y="694" class="g">It ends in the symmetry route, which fails.</text>
+  <rect class="panel" x="16" y="737" width="728" height="1161" rx="10"/>
+  <text x="36" y="773" class="h2">Partial: none moved forward (12)</text>
+  <circle class="par" cx="50" cy="808" r="12"/><path class="hueco" d="M50 800 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="815" class="b">Inside Howe's proof · 41, 43</text>
+  <text x="76" y="844" class="g">Its lemma is equivalent to F(n) ≥ (log n)^(1+c): the</text>
+  <text x="76" y="873" class="g">problem gets no smaller.</text>
+  <circle class="par" cx="50" cy="907" r="12"/><path class="hueco" d="M50 899 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="914" class="b">Ceiling of the HasSample interface · 70</text>
+  <text x="76" y="943" class="g">The exponent 4/3 was not decided. The only route without a</text>
+  <text x="76" y="972" class="g">refuter.</text>
+  <circle class="par" cx="50" cy="1006" r="12"/><path class="hueco" d="M50 998 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1013" class="b">Prime graphs far from modules · 71, 85</text>
+  <text x="76" y="1042" class="g">The literal statement is vacuous; the relative-distance</text>
+  <text x="76" y="1071" class="g">version is open.</text>
+  <circle class="par" cx="50" cy="1105" r="12"/><path class="hueco" d="M50 1097 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1112" class="b">Bank by dependent random choice · 74, 88</text>
+  <text x="76" y="1141" class="g">Not enough to correct the degrees. Refutation not</text>
+  <text x="76" y="1170" class="g">cross-checked.</text>
+  <circle class="par" cx="50" cy="1204" r="12"/><path class="hueco" d="M50 1196 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1211" class="b">Distinct degrees or a large regular · 75, 89</text>
+  <text x="76" y="1240" class="g">The missing sublemma is equivalent to the goal, up to the</text>
+  <text x="76" y="1269" class="g">exponent.</text>
+  <circle class="par" cx="50" cy="1303" r="12"/><path class="hueco" d="M50 1295 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1310" class="b">Functional inequality · 77, 91</text>
+  <text x="76" y="1339" class="g">Its first lemma fails; the inequality is open.</text>
+  <circle class="par" cx="50" cy="1373" r="12"/><path class="hueco" d="M50 1365 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1380" class="b">From regular minus a vertex to all · 79, 93</text>
+  <text x="76" y="1409" class="g">The step that transfers it to every graph is missing.</text>
+  <circle class="par" cx="50" cy="1443" r="12"/><path class="hueco" d="M50 1435 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1450" class="b">Counting graphs with small F · 80, 94</text>
+  <text x="76" y="1479" class="g">False for large c, not cross-checked; for c ≤ ½ it is</text>
+  <text x="76" y="1508" class="g">equivalent to the goal.</text>
+  <circle class="par" cx="50" cy="1542" r="12"/><path class="hueco" d="M50 1534 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1549" class="b">A potential for degree peeling · 81, 95</text>
+  <text x="76" y="1578" class="g">Its lemma is equivalent to the goal; monotone potentials</text>
+  <text x="76" y="1607" class="g">fail.</text>
+  <circle class="par" cx="50" cy="1641" r="12"/><path class="hueco" d="M50 1633 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1648" class="b">Spread ladder · 82, 96</text>
+  <text x="76" y="1677" class="g">The spread √n rung fails, not cross-checked; the spread 1</text>
+  <text x="76" y="1706" class="g">rung is open.</text>
+  <circle class="par" cx="50" cy="1740" r="12"/><path class="hueco" d="M50 1732 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1747" class="b">Absorbers from near-twins · 83, 97</text>
+  <text x="76" y="1776" class="g">Fails for c &gt; ½, not cross-checked; c ≤ ½ is open.</text>
+  <circle class="par" cx="50" cy="1810" r="12"/><path class="hueco" d="M50 1802 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1817" class="b">F-critical graphs · 84, 98</text>
+  <text x="76" y="1846" class="g">The intersecting family does not work for c &lt; ½. Not</text>
+  <text x="76" y="1875" class="g">cross-checked.</text>
+</svg>

@@ -138,8 +138,8 @@
   <text x="76" y="1491">El paso uniforme del paper A: un grafo de 8 vértices ya</text>
   <text x="76" y="1520">impide el de mitades.</text>
   <rect class="fin" x="39" y="1538" width="22" height="22" rx="3"/><path class="trazo" d="M45 1549 h10"/>
-  <text x="76" y="1556">16 rutas hacia F(n) ≥ n^c: ocho caen y ocho quedan sin</text>
-  <text x="76" y="1585">lema.</text>
+  <text x="76" y="1556">17 rutas hacia F(n) ≥ n^c: dos refutadas, tres cortadas y</text>
+  <text x="76" y="1585">doce parciales. Ninguna avanzó.</text>
   <rect class="panel" x="16" y="1631" width="728" height="333" rx="10"/>
   <text x="36" y="1667" class="h2">5. La prueba de #82 y su tasa</text>
   <text x="80" y="1703" class="c g">ago</text>

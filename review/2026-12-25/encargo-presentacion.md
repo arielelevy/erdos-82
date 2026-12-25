@@ -1,6 +1,6 @@
 # Encargo · README, figuras y orden del repo para lectores de afuera · 25/12/2026
 
-Objetivo de Lienzo `17442acd12fdf9d28e3755f5`. Coordinadora y revisora: sesión `d83dbfff-e643-42bd-bc9d-6734cc5e6575`.
+Objetivo de Lienzo `17442acd12fdf9d28e3755f5`. Coordinadora y revisora: sesión `a8e4fbfc-0e18-4237-a83e-243f95ef8917`.
 Orden de Ariel (25/12, celular): el repo se hace público. «Lo más importante [es] que quede todo ordenado, porque lo
 van a leer, y los svgs que te pedí», «un readme muy bueno», «los papers ordenados».
 

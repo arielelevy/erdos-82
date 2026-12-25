@@ -38,7 +38,7 @@
   2011 Thm 3). Revisión ciega de un agente de otro modelo y control de la coordinadora
   (`review/2026-12-25/REVISION_paperA_hipotesis_i.md`). ⛔ `r* = ¾` y `r* ≥ 0,70` de §5.1: `H_{m/4}(K_1)` retiene `½` en
   los siete órdenes. `thm:reduction`, `cor:weak` y `thm:ceiling` quedan vacíos; `thm:band`, `thm:types` y (Q) no
-  dependen. Ariel decidió el 25/12 reescribirlo (opción A de `review/2026-12-25/PROPUESTA_cambio_paperA.md`); reescrito y compilado, sin gate del texto nuevo. Censo de circulantes primos `p ≤ 31` rehecho por
+  dependen. Ariel decidió el 25/12 reescribirlo (opción A de `review/2026-12-25/PROPUESTA_cambio_paperA.md`); reescrito y compilado; el gate del texto nuevo está en curso, sin resultado. Censo de circulantes primos `p ≤ 31` rehecho por
   otro agente (127, gate no ciego); el de regulares de orden ≤ 14 sigue sin gate.
 - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): paso 2 de R ← Alon–Linial–Meshulam 1991 (fuente sin
   leer acá); caso de K1 ← Isaev–McKay 2025. Citas propuestas, sin aplicar: `review/nube/CITAS_PROPUESTAS.md`.
@@ -54,8 +54,8 @@
   `c` sin calcular. Gate de un agente (`GATE_N.md`): pasa. Charroin ya reclama ese orden en su borrador: no
   presentarlo como novedad. No dice nada de `f(n)`. **No sale del repo sin gate multiagente.**
   Las ventanas disjuntas también son suyas. N ya está en `v3_propuesta.tex` (`GATE_v3.md`, un agente: pasa).
-  **Manuscrito v3 entero y compilado el 25/12:** `paper/v3/main.tex` (`review/2026-12-25/INFORME_v3.md`); falta el gate del
-  manuscrito, de otro modelo.
+  **Manuscrito v3 entero y compilado el 25/12:** `paper/v3/main.tex` (`review/2026-12-25/INFORME_v3.md`); el gate del
+  manuscrito, de otro modelo, está en curso, sin resultado.
   Su material nuevo, apéndice incluido, **no tiene revisión a mano**, y el texto lo dice.
   Segundo gate de N, de una sesión en la nube (`review/nube/GATE2_N.md`): pasa con H y K1 supuestas, y la v3
   enuncia lo mismo que N. **Aplicado en la v3 el 25/12:** la salvedad de que la 4.3 se prueba con `K₀` donde la v2

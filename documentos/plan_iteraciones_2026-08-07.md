@@ -297,7 +297,7 @@ por arriba. *Corte*: (a) es medición, sin corte; (b) tres días de reloj sobre 
 ### Infraestructura y difusión
 
 **P25 `[núcleo]` — Difusión: arXiv + foro + carta.**
-(a) Subir el paper `√(2e)` a arXiv (el paquete está listo, commit `3d67ce8`). (b) Postear
+(a) Subir el paper `√(2e)` a arXiv (el paquete está listo, commit `0b23161`). (b) Postear
 en erdosproblems.com/82 la reducción T1 ⟸ RLCD con la fórmula del determinante y la tabla
 de sd 0.160 — es exactamente el tipo de reducción que la comunidad de KSSS puede levantar.
 (c) Considerar mail directo a Sah/Sawhney/Kwan con la reducción (ellos SON la tecnología

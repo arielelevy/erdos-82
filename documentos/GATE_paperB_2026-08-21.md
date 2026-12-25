@@ -130,7 +130,7 @@ los entierros con certificado (B13, que el gate no tumbó), y el hecho medido de
 **Orden de trabajo propuesto:**
 1. Propagar las tres correcciones del §1 a `CLAUDE.md`, `MAPA.md`, `R1_INDICE` y las
    notas fuente. ⚠⚠ **Al escribir esto puse «(hecho en este commit)» y era FALSO**: el commit
-   `55b28f8` tocó sólo `CLAUDE.md`, `MAPA.md`, `codigo/R1_deloc.py` y la nota de `B_spec` —
+   `c22818d` tocó sólo `CLAUDE.md`, `MAPA.md`, `codigo/R1_deloc.py` y la nota de `B_spec` —
    `R1_INDICE` y las otras nueve notas fuente quedaron afirmando conclusiones retiradas, y lo
    detectó la relectura del repo (no yo). **Propagado de verdad el 21/08 más tarde**: 19 notas
    con aviso al inicio. La lección es la del propio repo, cometida en el documento que la

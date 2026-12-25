@@ -11,7 +11,8 @@ def versionados(root):
 
 def revisar(root, en_git):
     """Devuelve (archivos leídos, enlaces relativos, problemas)."""
-    files = [root / n for n in ("README.md", "MAPA.md", "AGENTS.md")]
+    files = [root / n for n in ("README.md", "README.es.md", "MAPA.md", "AGENTS.md", "PLAN_2026-08-22.md", "codigo/README.md")]
+    files += sorted((root / "divulgacion").rglob("*.md"))
     files += sorted((root / "docs").rglob("*.md")) + sorted((root / "review").rglob("*.md"))
     total, problemas = 0, []
     for f in files:

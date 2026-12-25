@@ -1,8 +1,11 @@
 # La lógica de (RAM), en prosa
 
+> **Texto anterior a diciembre de 2026.** Donde dice o supone que la conjetura sigue abierta, ya no rige: Howe, Huffman, Kohlmeyer y
+> Kruer dieron una prueba formal. El estado actual está en el [README](../README.es.md).
+
 *Esta página explica **cómo funciona** la técnica, sin fórmulas más allá de lo
-indispensable. Para el estado formal y las dependencias: [`README.md`](README.md) y
-[`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md).*
+indispensable. Para el estado formal y las dependencias: [`README.md`](../README.md) y
+[`documentos/estado_2026-08-09.md`](../documentos/estado_2026-08-09.md).*
 
 ---
 
@@ -150,6 +153,6 @@ clase de cambio que suele preceder al progreso.
 ---
 
 *Estado formal, dependencias y lo que falta:
-[`documentos/estado_2026-08-09.md`](documentos/estado_2026-08-09.md). Todas las
+[`documentos/estado_2026-08-09.md`](../documentos/estado_2026-08-09.md). Todas las
 afirmaciones del proyecto están etiquetadas Probado / Reducción / Medido / Abierto, y las
 mediciones se hacen con el criterio de corte fijado antes de mirar los datos.*

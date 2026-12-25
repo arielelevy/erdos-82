@@ -9,8 +9,12 @@ F(n) = min{F(G) : |V(G)| = n}.
 
 **Conjetura Erdős–Fajtlowicz–Staton (1980)**: F(n) / log n → ∞.
 
-Esta conjetura está abierta. La mejor cota inferior general sigue siendo la de Ramsey. Dyson–McKay
-(2026) prueban `F(n) ≤ √(163n/9)` para `n` suficientemente grande.
+**Ya no está abierta:** Howe, Huffman, Kohlmeyer y Kruer dieron en diciembre de 2026 una prueba formal en Lean, sin
+artículo ni revisión por pares (ver el [README principal](../README.es.md)). La cota superior de Dyson–McKay es
+`F(n) ≤ (√(2e)+o(1))·√n`.
+
+Lo que sigue describe el código de julio de 2026: sus tiempos, tablas y próximos experimentos son de esa fecha, y
+la carpeta tiene muchos más archivos que los listados.
 
 ## Archivos
 

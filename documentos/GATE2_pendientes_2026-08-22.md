@@ -2,7 +2,7 @@
 
 > **Qué es esto.** El segundo gate (dos lentes: referee hostil sobre lo reescrito, auditor de
 > etiquetas contra el corpus) dio **RECHAZAR**. Los **5 bloqueantes están cerrados** en el
-> commit `17f3794`. Esto registra **todo lo demás**, para que no se pierda: es la lista de
+> commit `1c350e2`. Esto registra **todo lo demás**, para que no se pierda: es la lista de
 > trabajo del manuscrito, y **ninguna de estas líneas se puede dar por hecha sin tocarla**.
 >
 > ⚠ Regla que aplica acá: el gate anterior encontró 6 bloqueantes y éste 5 — sobre un texto
@@ -11,7 +11,7 @@
 
 ---
 
-## 0. Cerrado ya (commit `17f3794`) — no volver a tocarlo
+## 0. Cerrado ya (commit `1c350e2`) — no volver a tocarlo
 
 ```
 B1+B2  §8: la hipotesis |B_uw| <= 1/2 es FALSA (la viola hasta G(m,1/2), y el testigo del

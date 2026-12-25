@@ -1,5 +1,8 @@
 # Erdős Problem #82, en palabras
 
+> **Texto anterior a diciembre de 2026.** Donde dice o supone «está abierta», ya no rige: Howe, Huffman, Kohlmeyer y
+> Kruer dieron una prueba formal. El estado actual está en el [README](../README.es.md).
+
 ## El problema
 
 Imaginá una fiesta con n personas. Algunas se conocen, otras no. Esto se puede dibujar como puntos (las personas) conectados con líneas (las relaciones). Eso es un grafo.

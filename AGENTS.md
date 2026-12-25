@@ -51,7 +51,7 @@
 >   `thm:reduction`, `cor:weak` y `thm:ceiling` son implicaciones válidas y vacías; `thm:band`, `thm:types` (condicional)
 >   y (Q) no dependen de (i). `paper/unificado/` repite el enunciado. **Ariel decidió el 25/12 reescribirlo** alrededor
 >   del resultado negativo (opción A de `review/2026-12-25/PROPUESTA_cambio_paperA.md`; reescrito y compilado el 25/12,
->   `INFORME_paperA.md`; **el texto nuevo no tiene gate**). Pendiente aparte: 121 ve `n^δ` donde el repo cita `1/5` fijo en
+>   `INFORME_paperA.md`; el gate del texto nuevo está en curso, sin resultado). Pendiente aparte: 121 ve `n^δ` donde el repo cita `1/5` fijo en
 >   Bukh–Sudakov (hay que abrir el PDF).
 > - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): el paso 2 de R se deduciría de Alon–Linial–Meshulam
 >   1991, Prop. 4.1 (**fuente sin leer acá**), y un caso de K1 lo cubriría Isaev–McKay 2025 (arXiv:2508.18731): la v3
@@ -70,7 +70,7 @@
 >   presentarlo como novedad. No dice nada de `f(n)`. **No sale del repo sin gate multiagente.**
 >   Las ventanas disjuntas también son suyas. N ya está en `v3_propuesta.tex` (`GATE_v3.md`, un agente: pasa).
 >   **Manuscrito v3 entero y compilado el 25/12:** `paper/v3/main.tex` (22 pp; `review/2026-12-25/INFORME_v3.md`). Lo releyó
->   sólo quien lo integró: **falta el gate del manuscrito, de otro modelo**.
+>   sólo quien lo integró: **el gate del manuscrito, de otro modelo, está en curso, sin resultado**.
 >   Su material nuevo, apéndice incluido, **no tiene revisión a mano**, y el texto lo dice.
 >   Segundo gate de N, de una sesión en la nube (`review/nube/GATE2_N.md`): pasa con H y K1 supuestas, y la v3
 >   enuncia lo mismo que N. **Aplicado en la v3 el 25/12:** la salvedad de que la 4.3 se prueba con `K₀` donde la v2
@@ -462,7 +462,9 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
   deterministas** — las que rompían la cota son las que no aportan. Abierto: la masa `ν` de las
   celdas donde la paridad producto no cancela, y el error acumulado en el host (medido `2,66` a
   `13,58`: **vacío para la vara a estos tamaños**).
-- **PAPER A: LISTO, gateado dos veces, esperando decisión de envío.**
+- ⛔ **Superado el 25/12: la hipótesis (i) de la reducción es falsa y el paper se reescribió (cabecera). Lo que sigue es
+  la foto del 21/08: no enviar ni citar.**
+  **PAPER A: LISTO, gateado dos veces, esperando decisión de envío.**
   `paper/retencion/main.tex` (11 pp, compila limpio) + `RESUMEN_envio_2026-08-21.md`.
   Es la **reducción bifase por spread**: paso `(ρ,θ)` uniforme con `p>1` + endgame `γ>0`
   ⟹ `f ≥ n^{(1−1/p)γ}`; techo condicional; primer orden no basta; banda de tipos con
@@ -532,6 +534,9 @@ Idioma de trabajo: español, términos técnicos en inglés cuando corresponda.
    entero y §8 perdió su encuadre.
 
 ## Decisión de Ariel sobre el paper (21/08, reafirmada 22/08)
+
+> 25/12: la «parte positiva» de §2/§3 ya no es la reducción: su hipótesis (i) es falsa y el paper A se reescribió
+> alrededor del resultado negativo (cabecera). `r* = ¾` y «`r* ≥ 0,70`», abajo y en el registro, también cayeron.
 
 **NO publicar papers intermedios.** Un paper potente unificando A con **B y R1**, aunque
 lleve tiempo. ⟹ el paper A **no se envía solo**; su §2/§3 son la parte positiva del
@@ -637,7 +642,7 @@ donde el teorema pedía el máximo sobre `J₀` condicionado).
 - ⚠ Bash se come los backticks en `python -c "..."`: para contenido con backticks, escribir
   un `.py` con Write y ejecutarlo por ruta. Barrido de slots vacíos antes de entregar.
 - ⚠⚠⚠ **NUNCA escribir LaTeX por bash**: los escapes se interpretan y **compila limpio con
-  el texto roto**. El commit `bfacd63` metió `\rceil → CR+"ceil"` y `\tfrac → TAB+"frac"` en
+  el texto roto**. El commit `69b33bb` metió `\rceil → CR+"ceil"` y `\tfrac → TAB+"frac"` en
   cuatro lugares de `main.tex`; 0 errores, 0 overfulls, y el PDF decía `(⌈3m/4ceil−1)/m` y
   «sit at *frac34*». El `.tex` va **siempre** por Write/Edit. ⟹ **regla nueva: verificar el
   PDF RENDERIZADO** (extraer texto con pypdf y grepear `frac`/`ceil`/`tfrac` sueltos), nunca
@@ -970,15 +975,15 @@ lo real es Gallai, y por álgebra lineal sobre `F₂`, que no sobrevive a `Z/q` 
 ## Estructura
 
 ```
-README.md                ← estado vigente completo (ES)
+README.md, README.es.md  ← presentación pública (inglés y español)
 AGENTS.md                ← este archivo (operativo, corto)
 MAPA.md                  ← mapa de decisión vigente
 review/2026-12-23/       ← ★ estado actual: prueba de #82, hipótesis 4.1/4.3, nota N, borrador v3
-docs/                    ← releases y fichas de olas de Factory
+docs/                    ← releases, fichas de olas de Factory y figuras del README (img/)
 paper/PLAN_unificado_2026-08-22.md   ← plan del manuscrito unificado (agosto)
-paper/unificado/         ← ★ EL PAPER UNIFICADO A+B+R1 (borrador completo, 20 pp, 12 §§;
-                           §10 tiene los slots [VM-1]..[VM-5] marcados en comentario)
-paper/retencion/         ← paper A (tex, pdf, figuras, resumen de envío)
+paper/v3/                ← borrador v3 de arXiv:2608.08169 (LEEME.md)
+paper/unificado/         ← manuscrito unificado A+B+R1 (borrador en revisión)
+paper/retencion/         ← paper A, reescrito el 25/12 (RESUMEN_envio es del 21/08: no vigente)
 paper/publicados/        ← arXiv previos (type-based) + gist_108
 paper/ram/               ← esqueleto, gates y validaciones de (RAM)
 paper/r1b/               ← esqueleto de B (suspendido)

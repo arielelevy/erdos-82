@@ -88,7 +88,7 @@ orden `n^c` o un inducido de orden `m ≥ m₀(n)` con `m^{1−ε}` grados disti
 
 | Testigo | L1 (dicotomía) | L2 y la ruta |
 |---|---|---|
-| `G(n,½)` | Sobrevive: `hom ≈ 2log₂n`, y la rama de grados da `n^{2/3−o(1)}` ([10]; óptimo por Prop. B con `m = n`) | `F = Θ(n^{2/3})` (cita KSW) y `D` máximo `≍ n^{2/3}`: los dos al mismo exponente, como ya anotó GATE3 [g-5](ii). No restringe `c'` (`c' ≤ 1` es trivial) y no ayuda |
+| `G(n,½)` | Sobrevive: `hom ≈ 2log₂n`, y la rama de grados da `n^{2/3−o(1)}` ([10]; óptimo por Prop. B con `m = n`) | `F = Θ(n^{2/3})` (cita KSW) y `D` máximo `≍ n^{2/3}`: los dos al mismo exponente, como ya anotó GATE3 [g-5] (ii). No restringe `c'` (`c' ≤ 1` es trivial) y no ayuda |
 | Modelo heterogéneo de Dyson–McKay (no estaba en la lista; es el testigo que importa) | Sobrevive | **Techo de L2, PARCIAL.** Tiene `F ≤ (√(2e)+o(1))√n` (cita del informe 13, sin releer). Si sus grados esperados recorren un intervalo de largo `Θ(n)`, entonces `D(G) = Θ(n)` y L2 obliga `c' ≤ ½ + o(1)`. **No verifiqué** el rango de las aptitudes (el gate 18 §2 también lo deja sin leer) ni escribí la cuenta de `D` |
 | `G ⊔ Ḡ` | Sobrevive (L1 vale para todo grafo) | `D` de inducidos no baja; `F(G⊔Ḡ) ≤ 2F(G)`. No distingue nada |
 | `Q_t[G]` | Sobrevive; con `t ≥ n^c` cae en la rama `hom` | Los gemelos comparten grado, pero en un inducido se toman tamaños distintos por módulo. `F` crece `≤ 2t` (AGENTS, B §11). **Sin cuenta de `D` escrita: ABIERTO menor** |

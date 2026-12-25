@@ -28,6 +28,11 @@ another agent. **Each review is by one agent. None of them is peer review.**
 | [`2026-11-13/`](2026-11-13/), [`2026-12-10/`](2026-12-10/), [`2026-12-12/`](2026-12-12/) | Code reviews and one proposal |
 | [`factory/`](factory/) | Task sheets and delivery records of the agents. Internal bookkeeping |
 
+Git history was rewritten on 25 December. A commit hash written in a report before that date may not exist in this
+repository any more; hashes of other people's repositories are unaffected. The records in `factory/` are left as written.
+An independent review of the two rewritten manuscripts is under way, with no result yet
+([task](2026-12-25/encargo-gate-manuscritos.md)).
+
 A number in parentheses in the main page, such as (13), is a report in `enjambre/`.
 
 Some reports state more than was later accepted. When a report and [`APLICADO.md`](enjambre/APLICADO.md) disagree,

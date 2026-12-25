@@ -20,9 +20,8 @@
 >   de 01 (`b = b(C)`) compila como lema local (gate 19) y no baja nada sumado a los otros. ⛔ «piso `exp₃`» de L y
 >   la última fila de la tabla de 04. ⛔ La barrera `O(log² n)` «de la arquitectura» (05): el gate 17 la deja en
 >   teoremas sobre `HasSample`; `rowbound` es un artefacto. Techo (13; gate 18): no hay construcción con
->   `F = o(√n)`, sólo una barrera «módulo N». **Sin gate, valen como PARCIAL aunque su autor diga PROBADO:** 04
->   (tamaños, `Tiny`, factorial), 06 (régimen `F < n^c`) y 07 (`F(R − v)`: `√m` en transitivos de orden potencia de
->   primo y Cayley resolubles). **Abierto:** que ningún `∀ᶠ` supere `exp₄`; calcular `c`. Tabla de etiquetas
+>   `F = o(√n)`, sólo una barrera «módulo N». 04, 06 y 07 tuvieron gate el
+>   25/12 (abajo). **Abierto:** que ningún `∀ᶠ` supere `exp₄`; calcular `c`. Tabla de etiquetas
 >   aceptadas y lista de abiertos: `review/enjambre/LEEME.md`.
 >   **Tandas 3 a 8 (25/12, objetivo `17442acd`, 150 frentes más; `review/enjambre/TANDAS_3_A_8.md`):** los 249 `∀ᶠ`
 >   se leyeron dos veces por rango, con modelos distintos, y **ningún lector halló una fila sobre `exp₄`** con 02 y

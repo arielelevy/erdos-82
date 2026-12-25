@@ -45,6 +45,7 @@ Qué vale y dónde quedó aplicado: `APLICADO.md`. Dónde está cada dato: `DATO
   conciliaron (45, y por rango 99 a 105). **Con los recortes 02 y 03 ningún lector encontró una fila por encima de
   `exp₄`.** Quedan en `exp₄` 16 filas (116) o 19 (45), todas colgadas de los tres cuellos conocidos.
 - Sin decidir: Part014:1200, 1865, 1931 y 1933 y Part015:1540, que con el recorte 03 quedan fuera del camino (45).
+  102 §2.5 las decide después: propias `exp₄`, y 1931 no es umbral propio (un agente, sin gate).
 - Alturas de los trece parámetros del informe 16: pasan, rehechas desde el Lean (gate 48). Vale con elecciones mínimas
   donde el código usa elección clásica: no es un enunciado de Lean.
 - Umbrales escondidos en definiciones (46 y 47): ninguno decidido supera `exp₄`; uno sin decidir y tres `.exists` de

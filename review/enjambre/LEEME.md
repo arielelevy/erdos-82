@@ -27,6 +27,8 @@ Segunda pasada por la VM, de 11:32 a 12:01 UTC, por pedido de Ariel. Los 19 fren
 
 ### Estado aceptado, contra el criterio del objetivo `2f665948`
 
+> Foto del 24/12. Los gates de 04, 05 (resto), 06 y 07 se hicieron después (34 a 37): manda `TANDAS_3_A_8.md`.
+
 El criterio pide que todo PROBADO o REFUTADO tenga gate de un agente distinto del autor. **Varios informes del
 enjambre se etiquetan PROBADO sin ese gate.** La coordinadora los acepta sólo con la etiqueta de la derecha:
 

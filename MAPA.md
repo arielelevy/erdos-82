@@ -17,13 +17,10 @@
   `tilt_window`, `prior_density` y `pattern_uniform`. ⛔ «piso `exp₃`» de L. ⛔ La barrera `O(log² n)` de 05 como
   barrera «de la arquitectura» (gate 17): vale sólo sobre `HasSample`. ⛔ La última fila de la tabla de 04. El
   recorte de 01 compila como lema local (gate 19) y no baja nada. Techo (13; gate 18): sin construcción con
-  `F = o(√n)`. **Sin gate, valen como PARCIAL:** 04, 06 y 07. **Abierto:** que ningún `∀ᶠ` supere `exp₄`; `c`.
+  `F = o(√n)`. 04 y el resto de 05 siguen PARCIAL
+  tras su gate (34, 37); 06 tiene tres enunciados falsos (35); 07 pasa (36). **Abierto:** que ningún `∀ᶠ` supere `exp₄`; `c`.
   Etiquetas aceptadas y abiertos: `review/enjambre/LEEME.md`.
-  **Pendientes del cierre de `2f665948` (24/12): cuatro gates de otro agente que faltan.** (1) 04: tamaños de
-  `fixedUnit` y `divisor`, umbral de `Tiny`, Part028–030 y el factorial. (2) 06: régimen `F(G) < n^c`. (3) 07:
-  `F(R − v)`, con sus citas sin leer (Hall, Burnside, KSW). (4) El resto de 05: R1, R2, D1 y §4–§5. Hasta
-  entonces, nada de eso se cita como PROBADO. Tampoco los lemas en Lean propios de los gates 14, 15, 17 y 19.
-  **Hechos el 25/12 (objetivo `17442acd`, `review/enjambre/TANDAS_3_A_8.md`), cada uno por un agente:** 07 pasa en
+  **Gates que faltaban al cierre de `2f665948`, hechos el 25/12 (objetivo `17442acd`, `review/enjambre/TANDAS_3_A_8.md`), cada uno por un agente:** 07 pasa en
   sus cinco puntos (36); 04 y 05 siguen PARCIAL (34, 37; ⛔ «hace falta otra arquitectura»); 06 tiene tres
   enunciados falsos y cuentas que pasan (35); los lemas de 14, 15, 17 y 19 recompilan (58, 59). Línea 1: dos
   lectores por rango y ninguna fila sobre `exp₄`; lectura, no teorema. Línea 3: `Tres.lean` y el recorte de

@@ -1,5 +1,11 @@
 # Encargo 39 · Sacar el cuello de `pattern_uniform` (los emisores)
 
+> **Fe de erratas (25/12/2026), del gate 168 (un agente). El cuerpo no se reescribió.**
+> 1. §2, «en particular el umbral en `L` es al menos `exp(c·((u+1)/δ)^{1/39})`»: falta la hipótesis **`A ≤ L`** (sin ella
+>    es falso, con contraejemplo en Lean en el gate 168). Además el 39 usa `rowbound`; sin ese campo la raíz es 79.
+> 2. «`w` sólo tiene techos lineales en `L`» (O1'): **falso**. `gap_window` pide también `2560·w ≤ A·L/(10·ln(AL)^325)`,
+>    un techo sublineal. No cambia la conclusión.
+
 24/12/2026. Frente 39 (`claude-fable-5-2`), un agente, sin subagentes. **Sin gate.**
 Fuente: `~/howe82` (existe; sólo lectura; nada editado ni recompilado ahí). Rutas relativas a `Conjectures/Erdos/P82/`.
 Lean propio: `review/enjambre/_gate39/Obst39.lean` (compila, rc 0, tres axiomas habituales; log en `Obst39.log`).

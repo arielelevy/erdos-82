@@ -1,5 +1,15 @@
 # Encargo 06 · `F(n) ≥ n^c`: qué estructura fuerza `F(G) < n^c`
 
+> **Fe de erratas (25/12/2026), del gate 35 (un agente). El cuerpo no se reescribió: leerlo con estas cinco correcciones.**
+> 1. Tabla del resumen, fila «E₁, (P), R, V»: para R ni «la desigualdad sigue valiendo» ni «corolario falso»; R pierde la
+>    hipótesis (§2.4: CORTADO). Los corolarios originales son vacíos; lo falso es su traslado a `H(c)`.
+> 2. §1.8: la clase `{F < n^c}` tolera injertos de `n^c` vértices **al costo de un factor 2 en `F`**; y la lejanía que cae
+>    es a `q` módulos de orden `≥ b` **con `qb ≤ n^c`**, no toda lejanía sin tope (contraejemplos: gate 35 §2).
+> 3. §1.9, §5.1 y §5.4: la equivalencia con `Q_lin(γ, η)` vale **salvo `γ′ < γ`**.
+> 4. §1.9: el testigo de densidad es el complemento del de §1.6 (grados en `[n − ⌈n/m⌉, n − 1]`), no el de `G(n, n^{−a})`.
+>    §2.2: `δ < min(a, 1−a)` estricto.
+> 5. Tabla, fila «¿se reduce a primos?»: «no con lo que hay» es una observación; lo probado es la cota condicional.
+
 > **Etiqueta aceptada: ver `review/enjambre/LEEME.md`; lo no revisado por otro agente es PARCIAL.**
 
 24/12/2026 · frente 06 del enjambre en erdos4 (Claude Fable 5.2), una sola sesión, sin subagentes.

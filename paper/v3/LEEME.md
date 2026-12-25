@@ -43,7 +43,7 @@ Después hay que mirar el PDF, no sólo el log: extraer el texto y buscar `??`, 
 | 4.3 | [I](../../review/2026-12-23/I_hipotesis_4_3.md), [K](../../review/2026-12-23/K_llt_una_copia.md) | [GATE2_4_3](../../review/nube/GATE2_4_3.md); 08 |
 | `c√n` | [N](../../review/2026-12-23/N_solapamiento_lineal.md) | [GATE_N](../../review/2026-12-23/GATE_N.md); [GATE2_N](../../review/nube/GATE2_N.md); 09 |
 | el texto nuevo | | [GATE_v3](../../review/2026-12-23/GATE_v3.md); revisión línea por línea: [123](../../review/enjambre/123_revision_a_mano_de_la_v3.md) |
-| el manuscrito integrado | | relectura de quien lo integró: [INFORME_v3](../../review/2026-12-25/INFORME_v3.md). **Sin gate** |
+| el manuscrito integrado | | relectura de quien lo integró: [INFORME_v3](../../review/2026-12-25/INFORME_v3.md); gate de **un agente** de otro modelo, pasa como lectura: [GATE_manuscrito_v3](../../review/2026-12-25/GATE_manuscrito_v3.md). Sus hallazgos menores: [INFORME_menores_v3](../../review/2026-12-25/INFORME_menores_v3.md), con el diff revisado por otro agente |
 | cotejo con el borrador de Charroin | | [118](../../review/enjambre/118_borrador_ajeno_web.md) |
 | citas contra el texto | | [12](../../review/enjambre/12_cotejo_de_citas.md): Barvinok–Hartigan e Isaev–McKay coinciden |
 
@@ -52,6 +52,6 @@ McKay–Wormald 1990 no se leyó y no hace falta: ninguna prueba lo usa.
 ## Qué falta antes de que salga
 
 1. **Lectura de una persona.** Nadie leyó todavía las pruebas nuevas. El texto lo declara.
-2. **Revisión del manuscrito integrado por otro modelo**, y el gate de varios agentes que el repo exige antes de publicar.
+2. **El gate de varios agentes** que el repo exige antes de publicar. El manuscrito integrado sólo tiene el de un agente.
 3. **Decidir con François Charroin** cómo se presenta: nota conjunta, o v3 que lo cite. Lo decide Ariel.
 4. Opcional: el refuerzo a `1+o(1)` de 123 §4. No tiene gate y no está en el texto.

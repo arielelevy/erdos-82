@@ -49,7 +49,7 @@ proof in Lean that it does, without a rate. In the other direction, Dyson and Mc
 $f(n)\le(\sqrt{2e}+o(1))\sqrt n$ via a type-based random model. This paper
 concerns lower bounds for $F$ within the type-based family. We conjecture that every
 model of the family satisfies $F(G)\ge(\sqrt{2e}-o(1))\sqrt n$ asymptotically almost
-surely, so that $\sqrt{2e}$ is the optimal constant obtainable from the family,
+surely, so that $\sqrt{2e}$ is the infimum of the constants obtainable from the family,
 and we prove a lower bound of the conjectured order: $F(G)\ge c\sqrt n$ asymptotically
 almost surely, for a constant $c>0$ depending on the model that we do not compute. A lower
 bound of this order was announced earlier by Charroin. Version~2 left two
@@ -61,7 +61,8 @@ We further record the exact-curvature first-moment computation that independentl
 identifies the constant $\sqrt{2e}$, including a uniform trace bound on its determinant
 correction, and certified exact computations at orders up to $48$ consistent with the
 predicted
-crossover $F\asymp\min(n^{2/3},\sqrt{n/L})$. The new proofs were written and reviewed with
+crossover $F\asymp\min(n^{2/3},\sqrt{n/h})$ for the linear family $W(x,y)=(x+y)/2$ with types
+uniform on $[\frac12-h,\frac12+h]$. The new proofs were written and reviewed with
 AI assistance, and no human has read them yet.
 \end{abstract}
 
@@ -127,7 +128,7 @@ Then asymptotically almost surely
 
 If true, Conjecture~\ref{conj:main} means the family of Definition~\ref{def:model} cannot
 prove any upper bound better than Theorem~\ref{thm:DM}: the constant $\sqrt{2e}$ is
-optimal for it, and any further improvement on the upper bound for $f(n)$ must
+the infimum of the constants obtainable from it, and any further improvement on the upper bound for $f(n)$ must
 come from a construction outside Definition~\ref{def:model}. We emphasise that
 Definition~\ref{def:model} is narrower than the informal phrase ``type-based'' might
 suggest: it excludes discontinuous or step kernels, kernels attaining $0$ or $1$, and
@@ -188,12 +189,14 @@ trace argument (Proposition~\ref{prop:trace}), replacing a false spectral estima
 v1. We state precisely which two analytic steps are still missing for this mechanism to
 constitute a second proof of Theorem~\ref{thm:DM}, and we do not claim them.
 \item The lower bound (Section~\ref{sec:lower}): the two inputs, proved in
-Appendix~\ref{sec:app}; the conditional first moment (Proposition~\ref{prop:first}); the
+Appendix~\ref{sec:app}; an illustrative conditional first moment
+(Proposition~\ref{prop:first}), not used in the proof of the theorem; the
 large-overlap estimate via anticoncentration (Lemma~\ref{lem:bigoverlap}); and the proof of
 Theorem~\ref{thm:main} by a \emph{weighted} second moment in one window, which also removes
 the weighting gap of the v1 argument, followed by repetition over disjoint windows.
 \item Certified exact computations at orders up to $48$ consistent with the predicted
-crossover $F\asymp\min(n^{2/3},\sqrt{n/L})$ (Section~\ref{sec:num}), presented as
+crossover $F\asymp\min(n^{2/3},\sqrt{n/h})$ for the linear family of
+Section~\ref{sec:num}, presented as
 illustration, not validation.
 \end{enumerate}
 
@@ -489,7 +492,7 @@ $k$-set, $\binom nk\le(Cek)^k$ for $n\le Ck^2$; (ii) $|\HH(k,d)|\lambda^m(1-\lam
 \cite[Lemma~2.2]{DM26}, the bracket being
 $(1+O(1/k))(2\pi\lambda(1-\lambda))^{-1/2}k^{-1/2}$; (iii) the Gaussian integral over the
 $k-1$ centred coordinates, $\pi^{(k-1)/2}I^{-(k-1)/2}F_{\mathrm{spec}}$ against the
-uniform type density $(1-2\alpha)^{-(k-1)}$, with $F_{\mathrm{spec}}=e^{O(1)}$ by
+uniform type density $(1-2\alpha)^{-k}$, with $F_{\mathrm{spec}}=e^{O(1)}$ by
 Proposition~\ref{prop:trace} (valid on the bulk $\lambda\ge\lambda_0$; densities outside
 the bulk are removed by the large-deviation estimate of \cite{DM26}). The $k$-th root of the product is
 \[
@@ -583,7 +586,8 @@ Version~2 asked for the bound
 $(C'/\sqrt y)^{y-1}\exp\bigl(-\frac Cy\sum_{v\in S}(t-\mu_v(S))^2\bigr)$, a.a.s.\ over the
 types, for the least admissible $t\ge\bar\mu_S$, at the scales $w=n^{-1/4}$ and
 $y=\lceil n^{1/2-\epsilon}\rceil$. For large $n$ those windows are narrower than
-$\omega y^{-1/2}$, so Proposition~\ref{prop:llt} covers them, with $C'=(2\pi)^{-1/2}$ and
+$\omega y^{-1/2}$; a narrower window is contained in a window of width
+$\omega y^{-1/2}$ inside $[0,1]$, so Proposition~\ref{prop:llt} covers them, with $C'=(2\pi)^{-1/2}$ and
 any $C\ge0$, for every $x$ and every admissible $t$ within $2$ of the mean.
 
 Version~2 also stated that no suitable theorem was available and called this the central
@@ -665,6 +669,9 @@ correctness of its details.
 \end{remark*}
 
 \subsection{Conditional first moment}
+
+Proposition~\ref{prop:first} is illustrative: the proof of Theorem~\ref{thm:main} does not
+use it.
 
 Let $C_1=C_1(p_0)\ge1$ be the constant of Lemma~\ref{lem:bigoverlap}, let $c_0,C_0,K_0$ be
 those of Proposition~\ref{prop:cor}, and put
@@ -912,8 +919,11 @@ factor $\approx1.3$ which is \emph{fitted}, not predicted; what is parameter-fre
 shape, in particular the location of the crossover and the flatness of the ratio across
 it. Third, selection effects: averages over certified instances could in principle be
 biased by which instances time out; here the issue does not arise because the grid is
-complete --- all $108$ instances certified, none timed out --- with every witness
-verified by hand and an \textsc{infeasible} verdict counting as proof. (The v1 text cited
+complete --- all $108$ instances certified, none timed out. Here certified means that a
+witness of size at least $F$ was checked directly, outside the solver (all its induced
+degrees are equal), which gives the lower bound, and that the solver returned
+\textsc{infeasible} at size $F+1$ for every degree; the upper bound rests on that verdict,
+with no independent certificate. (The v1 text cited
 a stale count of $106$ points on a grid extending to order $56$; the numbers, table and
 figure here are regenerated directly from the certified dataset.)
 

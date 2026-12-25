@@ -1,7 +1,7 @@
 {
   "actor": "Codex, sesión Lienzo 01a1d79a-aadd-75d0-a8a8-097002e9078f",
   "modo": "secuencial",
-  "mision": "QA focal del diff 16e0dd3 de ola 2; no gate M4 ni QA final del objetivo",
+  "mision": "QA focal del diff 6fc1292 de ola 2; no gate M4 ni QA final del objetivo",
   "mantenimiento_suite": {
     "conserva": "Un caso q0-instrumentos-vm, los oráculos, los datos y el baseline versionado del autor",
     "reutiliza": "Blueprint/requisitos/casos propuestos leídos completos en .temp/B/pruebas y sus decisiones en documentos/objetivo_2026-11-13/B/roles.json; evidencia del censo y regresión CRLF intactas",
@@ -12,7 +12,7 @@
   "roles": [
     {
       "rol": "Explorer", "actor": "Codex", "modo": "secuencial", "inicioUtc": null, "finUtc": null,
-      "entradas": ["AGENTS.md", "documentos/objetivo_2026-11-13/OBJETIVO.md", "git show 16e0dd3", "codigo/objetivo_2026-11-13/B/", "documentos/objetivo_2026-11-13/B/", ".temp/B/pruebas/blueprint.nuevo.json"],
+      "entradas": ["AGENTS.md", "documentos/objetivo_2026-11-13/OBJETIVO.md", "git show 6fc1292", "codigo/objetivo_2026-11-13/B/", "documentos/objetivo_2026-11-13/B/", ".temp/B/pruebas/blueprint.nuevo.json"],
       "salidas": ["0708e800e074-ola-2-qa.md: alcance e inventario"], "comandos": [],
       "limitaciones": ["CLI sin interfaz web; lectura de fuentes, sin generación ni solver local", "No se tomaron marcas horarias independientes de inicio/fin por rol"]
     },

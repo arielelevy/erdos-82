@@ -4,7 +4,7 @@
   "mision": "Integración de las olas 1 y 2: dictamen sobre 4.1 y 4.3, borrador para François, README y control de enlaces",
   "mantenimiento_suite": {
     "reutiliza": [
-      "k_controles.py y l_controles.py: rc 0 en la verificación de la ola 1 (.temp/factory-verification/52b0e2523591369136eb0f6f.log); sin cambios desde 812bfda",
+      "k_controles.py y l_controles.py: rc 0 en la verificación de la ola 1 (.temp/factory-verification/52b0e2523591369136eb0f6f.log); sin cambios desde 6166e2e",
       "Recompilación Lean y gates de review/2026-12-23/ (GATE_coordinadora.md)"
     ],
     "extiende": "53b93a1e3d57-ola-2-enlaces.py: suma el control de destinos sin versionar",

@@ -1,7 +1,7 @@
 # Code review: QA final del objetivo c540774b (caminos nuevos)
 
 **Fecha:** 2026-12-23. **Revisor:** Claude Code (`claude-opus-5-6`), una sesión, sin subagentes. Skill `code-audit`.
-**Alcance:** commits `874d7d1`, `672aac7`, `250c609`, `cc3304b`, `887cebf` y `3a25c7d`, más las correcciones de este QA.
+**Alcance:** commits `7222e8b`, `8bce02b`, `1d71045`, `a30984f`, `113e5cf` y `fecd1fe`, más las correcciones de este QA.
 El único código que agregó el objetivo es `review/2026-12-23/ramas_RV/gate_rv_controles.py`. El resto son documentos,
 notas en papel y registros de corridas.
 

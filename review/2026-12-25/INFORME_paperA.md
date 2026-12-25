@@ -29,7 +29,7 @@ enunciados y no encontré un paso que falle. Es la relectura de quien escribió 
 
 ## 2. Tabla de cambios
 
-«Línea vieja» es la de `HEAD` (`56a2780`); «línea nueva», la del archivo en disco. Son aproximadas al párrafo.
+«Línea vieja» es la de `HEAD` (`da47f15`); «línea nueva», la del archivo en disco. Son aproximadas al párrafo.
 
 ### 2.1 `paper/retencion/main.tex`
 

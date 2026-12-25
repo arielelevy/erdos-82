@@ -1,8 +1,9 @@
 # Artículos ajenos que estuvieron en este repo
 
 25/12/2026. Referencias y licencias de los 27 artículos de otros autores que se versionaron enteros (8 PDF y 20 textos
-extraídos; uno está dos veces). Los PDF y los textos de `O1_lit/` salieron del árbol en `ba5a540`, pero siguen en el historial.
-`codigo/kssstxt.txt` sigue en el árbol.
+extraídos; uno está dos veces). Los PDF y los textos de `O1_lit/` salieron del árbol en `70fad20`.
+El 25/12/2026 se reescribió el historial y se sacaron de él los 21 artículos que no se pueden redistribuir o están sin confirmar
+(22 archivos, incluido `codigo/kssstxt.txt`). Los 6 con CC BY 4.0 siguen en el historial.
 
 **20 no tienen licencia que permita redistribuir la copia, 1 está sin confirmar y 6 sí se pueden redistribuir citando.**
 Que un artículo se lea gratis en arXiv no da permiso para volver a publicarlo: la licencia no exclusiva se la da el autor a arXiv,
@@ -47,33 +48,33 @@ puede enlazar o usar esa versión, que no es la misma copia.
 
 | N.º | Licencia de la copia | Permite redistribuir | Revista | Ruta | Dónde está, commit de alta |
 |---|---|---|---|---|---|
-| 1 | [arXiv, supuesta 1991–2003](https://arxiv.org/licenses/assumed-1991-2003/) | **no** | no figura abierta | `documentos/factory_2026-11-13/P/aks_0710.2106v2.pdf` | historial, `40df39e` |
-| 2 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | no figura abierta | `documentos/objetivo_2026-11-13/A/pdf/BarvinokHartigan2013_1003.0356.pdf` | historial, `d5af93c` |
-| 3 | [arXiv, supuesta 1991–2003](https://arxiv.org/licenses/assumed-1991-2003/) | **no** | no figura abierta | `documentos/objetivo_2026-11-13/A/pdf/CGM2008_math0606496.pdf` | historial, `d5af93c` |
-| 4 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | no figura abierta | `documentos/objetivo_2026-11-13/A/pdf/GreenhillMcKay2009_math0701600.pdf` | historial, `d5af93c` |
-| 5 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | no figura abierta | `documentos/objetivo_2026-11-13/A/pdf/IsaevMcKay2018_1604.08305.pdf` | historial, `d5af93c` |
-| 6 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | CC BY 4.0 | `documentos/objetivo_2026-11-13/A/pdf/LiebenauWormald_bipartitos_2006.15797.pdf` | historial, `d5af93c` |
-| 7 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | no figura abierta | `documentos/objetivo_2026-11-13/A/pdf/LiebenauWormald_grafos_1702.08373.pdf` | historial, `d5af93c` |
-| 8 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | no figura abierta | `paper/publicados/mckay2011_subgraphs_dense_1002.3018.pdf` | historial, `fbee477` |
-| 9 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | no figura abierta | `codigo/equipo_2026-10-07/O1_lit/1609.01705.txt` | historial, `e088962` |
-| 10 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | no figura abierta | `codigo/equipo_2026-10-07/O1_lit/1712.05656.txt` | historial, `e088962` |
-| 11 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | no figura abierta | `codigo/equipo_2026-10-07/O1_lit/1811.07221.txt` | historial, `e088962` |
-| 12 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | sí, con cita | CC BY 4.0 | `codigo/equipo_2026-10-07/O1_lit/2204.05932.txt` | historial, `e088962` |
-| 13 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | — | `codigo/equipo_2026-10-07/O1_lit/2206.11625.txt` | historial, `e088962` |
-| 14 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | CC BY 4.0 | `codigo/equipo_2026-10-07/O1_lit/2208.02874.txt`<br>`codigo/kssstxt.txt` | historial, `e088962`<br>**árbol**, `f6952e6` |
-| 15 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | sí, con cita | CC BY 4.0 | `codigo/equipo_2026-10-07/O1_lit/2308.10245.txt` | historial, `e088962` |
-| 16 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | sí, con cita | no figura abierta | `codigo/equipo_2026-10-07/O1_lit/2311.05762.txt` | historial, `e088962` |
-| 17 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | sí, con cita | — | `codigo/equipo_2026-10-07/O1_lit/2404.09639.txt` | historial, `e088962` |
-| 18 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | CC BY 4.0 | `codigo/equipo_2026-10-07/O1_lit/2405.07337.txt` | historial, `e088962` |
-| 19 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | sí, con cita | — | `codigo/equipo_2026-10-07/O1_lit/2509.01428.txt` | historial, `e088962` |
-| 20 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | — | `codigo/equipo_2026-10-07/O1_lit/2602.03865.txt` | historial, `e088962` |
-| 21 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | — | `codigo/equipo_2026-10-07/O1_lit/DM_2604.08215v3.txt` | historial, `e088962` |
-| 22 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | — | `codigo/equipo_2026-10-07/O1_lit/2604.19727.txt` | historial, `e088962` |
-| 23 | arXiv dice [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); el artículo dice [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) | **sin confirmar** | — | `codigo/equipo_2026-10-07/O1_lit/2604.23882.txt` | historial, `e088962` |
-| 24 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | sí, con cita | — | `codigo/equipo_2026-10-07/O1_lit/2607.16424.txt` | historial, `e088962` |
-| 25 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | — | `codigo/equipo_2026-10-07/O1_lit/2607.23266.txt` | historial, `e088962` |
-| 26 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | — | `codigo/equipo_2026-10-07/O1_lit/2609.01681.txt` | historial, `e088962` |
-| 27 | sin dato de la copia; la revista es de Elsevier | **no** | no figura abierta | `codigo/equipo_2026-10-07/O1_lit/scott_modk.txt` | historial, `e088962` |
+| 1 | [arXiv, supuesta 1991–2003](https://arxiv.org/licenses/assumed-1991-2003/) | **no** | no figura abierta | `documentos/factory_2026-11-13/P/aks_0710.2106v2.pdf` | retirado del historial |
+| 2 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | no figura abierta | `documentos/objetivo_2026-11-13/A/pdf/BarvinokHartigan2013_1003.0356.pdf` | retirado del historial |
+| 3 | [arXiv, supuesta 1991–2003](https://arxiv.org/licenses/assumed-1991-2003/) | **no** | no figura abierta | `documentos/objetivo_2026-11-13/A/pdf/CGM2008_math0606496.pdf` | retirado del historial |
+| 4 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | no figura abierta | `documentos/objetivo_2026-11-13/A/pdf/GreenhillMcKay2009_math0701600.pdf` | retirado del historial |
+| 5 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | no figura abierta | `documentos/objetivo_2026-11-13/A/pdf/IsaevMcKay2018_1604.08305.pdf` | retirado del historial |
+| 6 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | CC BY 4.0 | `documentos/objetivo_2026-11-13/A/pdf/LiebenauWormald_bipartitos_2006.15797.pdf` | retirado del historial |
+| 7 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | no figura abierta | `documentos/objetivo_2026-11-13/A/pdf/LiebenauWormald_grafos_1702.08373.pdf` | retirado del historial |
+| 8 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | no figura abierta | `paper/publicados/mckay2011_subgraphs_dense_1002.3018.pdf` | retirado del historial |
+| 9 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | no figura abierta | `codigo/equipo_2026-10-07/O1_lit/1609.01705.txt` | retirado del historial |
+| 10 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | no figura abierta | `codigo/equipo_2026-10-07/O1_lit/1712.05656.txt` | retirado del historial |
+| 11 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | no figura abierta | `codigo/equipo_2026-10-07/O1_lit/1811.07221.txt` | retirado del historial |
+| 12 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | sí, con cita | CC BY 4.0 | `codigo/equipo_2026-10-07/O1_lit/2204.05932.txt` | historial, `8f658a0` |
+| 13 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | — | `codigo/equipo_2026-10-07/O1_lit/2206.11625.txt` | retirado del historial |
+| 14 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | CC BY 4.0 | `codigo/equipo_2026-10-07/O1_lit/2208.02874.txt`<br>`codigo/kssstxt.txt` | retirado del historial |
+| 15 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | sí, con cita | CC BY 4.0 | `codigo/equipo_2026-10-07/O1_lit/2308.10245.txt` | historial, `8f658a0` |
+| 16 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | sí, con cita | no figura abierta | `codigo/equipo_2026-10-07/O1_lit/2311.05762.txt` | historial, `8f658a0` |
+| 17 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | sí, con cita | — | `codigo/equipo_2026-10-07/O1_lit/2404.09639.txt` | historial, `8f658a0` |
+| 18 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | CC BY 4.0 | `codigo/equipo_2026-10-07/O1_lit/2405.07337.txt` | retirado del historial |
+| 19 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | sí, con cita | — | `codigo/equipo_2026-10-07/O1_lit/2509.01428.txt` | historial, `8f658a0` |
+| 20 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | — | `codigo/equipo_2026-10-07/O1_lit/2602.03865.txt` | retirado del historial |
+| 21 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | — | `codigo/equipo_2026-10-07/O1_lit/DM_2604.08215v3.txt` | retirado del historial |
+| 22 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | — | `codigo/equipo_2026-10-07/O1_lit/2604.19727.txt` | retirado del historial |
+| 23 | arXiv dice [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); el artículo dice [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) | **sin confirmar** | — | `codigo/equipo_2026-10-07/O1_lit/2604.23882.txt` | retirado del historial |
+| 24 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | sí, con cita | — | `codigo/equipo_2026-10-07/O1_lit/2607.16424.txt` | historial, `8f658a0` |
+| 25 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | — | `codigo/equipo_2026-10-07/O1_lit/2607.23266.txt` | retirado del historial |
+| 26 | [arXiv, no exclusiva](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) | **no** | — | `codigo/equipo_2026-10-07/O1_lit/2609.01681.txt` | retirado del historial |
+| 27 | sin dato de la copia; la revista es de Elsevier | **no** | no figura abierta | `codigo/equipo_2026-10-07/O1_lit/scott_modk.txt` | retirado del historial |
 
 ## Cómo se verificó
 

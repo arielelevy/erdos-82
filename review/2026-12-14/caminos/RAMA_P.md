@@ -166,6 +166,6 @@ hipótesis de regularidad en un cociente. Queda sin revisión independiente.
 
 **Medido · fricción de entrega.** Al guardar la única nota solicitada en
 Dory (`teorema`, `mem_6210a277fdc58d23`), `guardar_nota` creó automáticamente
-el commit `ca4297334af59884398dd2e0803feecd2cb87655` en Teorema pese a la
+el commit `eaeba3df139be4ff5642945a9df9d3b113c83def` en Teorema pese a la
 consigna sin commit. Verifiqué que sólo incluye la nota. Este informe quedó
 fuera del commit. No reescribí el historial compartido.

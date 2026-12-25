@@ -1,6 +1,6 @@
 # Code review — ola 3, Camino C
 
-2026-11-13, Codex QA, sesión única; revisión del diff `65c14a14c21ef7a75c5f47983aed7465c5cdc3e7` y de las correcciones de este QA. No es el gate matemático M4. Alcance ya fijado por el encargo: seis scripts/config de C, certificados y documentación vinculada; sin auditoría global de dependencias ni navegador (no hay UI en el diff).
+2026-11-13, Codex QA, sesión única; revisión del diff `70ee936216559914ea76f73f1b7b22c7c14c7901` y de las correcciones de este QA. No es el gate matemático M4. Alcance ya fijado por el encargo: seis scripts/config de C, certificados y documentación vinculada; sin auditoría global de dependencias ni navegador (no hay UI en el diff).
 
 ## Hallazgos contrastados
 

@@ -285,8 +285,8 @@ no puede valer (I).
 Abierto: la existencia de esos pares, con (I) y `ρ` chico, en los primos difíciles. #82 sigue abierto.
 
 **Dory.** `guardar_nota` hizo dos commits automáticos en Teorema:
-- `ca42973` con la nota `memoria/learning/mem_6210a277fdc58d23.md`;
-- `94aade2` con la telemetría `feedback/ariel-levy/…jsonl`.
+- `eaeba3d` con la nota `memoria/learning/mem_6210a277fdc58d23.md`;
+- `fa90b08` con la telemetría `feedback/ariel-levy/…jsonl`.
 
 Es el comportamiento documentado de la herramienta («Guarda y commitea una nota», `cerebro/servidor.py:313`), no una
 falla de Dory. La regla «sin commit» del encargo no lo había previsto, y la corrección va en los próximos encargos. No

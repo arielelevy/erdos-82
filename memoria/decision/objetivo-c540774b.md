@@ -20,7 +20,7 @@ El plan del 12/12/2026 proponía tres encargos en papel: filas parecidas (A₀),
 
 **La decisión que registra esta nota** es la de Ariel del 23/12/2026: aceptó la ola 2 de Factory con un desvío (un solo frente hizo R y V, sin el reparto de modelos pedido ni adversario cruzado). Está escrita en `documentos/caminos_nuevos_2026-12-14.md` y en `AGENTS.md`. No consta en el repo quién aprobó el plan del 12/12 ni cuándo.
 
-**Estado al 23/12/2026**, según `review/factory/c540774bdffb-ola-3-qa.md` (QA final, commit `8adfb93`):
+**Estado al 23/12/2026**, según `review/factory/c540774bdffb-ola-3-qa.md` (QA final, commit `8fa9969`):
 
 - **Refutados** los tres lemas iniciales: A₀, B₀ (con `B` asimétrica) y C₀. Gate de un agente, no ciego: `review/2026-12-14/caminos/GATE_A0_B0_C0_T_P.md`.
 - **Probados**, con gate de un agente: B₂ débil en el caso simétrico (`h = Ω(n²)`), E₁, (P) y los primeros lemas de las ramas R y V.

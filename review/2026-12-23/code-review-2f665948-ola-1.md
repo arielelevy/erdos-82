@@ -1,7 +1,7 @@
 # Code review: ola 1 del objetivo 2f665948 (prueba de Howe y colaboración)
 
 **Fecha:** 2026-12-23. **Revisor:** Claude Code (`claude-fable-5-2`), una sesión, una pasada, sin subagentes. Skill `code-audit`.
-**Alcance:** el código del commit `812bfda`: `controles.py`, `k_controles.py`, `l_controles.py`, `Gate.lean` y `Q0.lean`,
+**Alcance:** el código del commit `6166e2e`: `controles.py`, `k_controles.py`, `l_controles.py`, `Gate.lean` y `Q0.lean`,
 todos en `review/2026-12-23/`. El resto del diff es Markdown y una lista de huellas.
 
 | Severidad | Cantidad | Estado |

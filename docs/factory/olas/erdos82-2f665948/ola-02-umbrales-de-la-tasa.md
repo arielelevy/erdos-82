@@ -8,7 +8,7 @@ Objetivo `2f665948b0816a01342dc49c`, línea 2 (parte cuantitativa). Modo investi
 - **Falta `review/2026-12-23/M_umbrales.md`. La tasa candidata sigue sin decidir.**
 - El frente (`claude-opus-5-6`) entregó PARCIAL: el filtro de seguridad del modelo cortó dos veces la respuesta que
   armaba la tabla. No se reescribió el pedido para pasarlo. Informe: `review/factory/2f665948b081-ola-2-a.md`.
-- Commiteado en `df7178f`, sin gate: `review/2026-12-23/m_inventario.py` y `m_listado.txt` (1119 líneas, 38 de 38
+- Commiteado en `7d5e05d`, sin gate: `review/2026-12-23/m_inventario.py` y `m_listado.txt` (1119 líneas, 38 de 38
   sha256). El script no tiene pruebas agénticas ni `code-audit`, y su control completo no corre sin el informe.
 - Decisión de Ariel (`f9ff7d9f`, Bandeja, 23/12): «Dejarla parcial y no pasarla a otro modelo». La tabla no se encarga a
   Fable 5.2 ni a Opus 5.5.

@@ -1,6 +1,6 @@
 # GATE2 · Nota N: `F(G) ≥ c√n` en el modelo aleatorio
 
-23/12/2026. Encargo 3 de `review/factory/nube-encargos-2026-12-23.md`, sobre el commit `0def2c9`. Un agente, sin
+23/12/2026. Encargo 3 de `review/factory/nube-encargos-2026-12-23.md`, sobre el commit `2bd65b8`. Un agente, sin
 subagentes, por lectura y rehaciendo las cuentas.
 
 **Dictamen: pasa.** N1 y N2 quedan probados **si valen** H (4.1), K1 (LLT de una copia) y los Lemas 4.8 y 4.9 de la v2;

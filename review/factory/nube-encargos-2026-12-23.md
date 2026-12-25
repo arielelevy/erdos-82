@@ -1,6 +1,6 @@
 # Encargos para sesiones en la nube · Teorema · 23/12/2026
 
-Los lanza la supervisora. Repo privado `arielelevy/erdos-82`, commit `0def2c9`. Son tres gates independientes y una
+Los lanza la supervisora. Repo privado `arielelevy/erdos-82`, commit `2bd65b8`. Son tres gates independientes y una
 búsqueda opcional. **Orden de prioridad: 1, 2, 3, 4.** No dependen entre sí: cada uno da por supuesto lo que revisa otro.
 
 Con 1, 2 y 3 más los gates locales, cada resultado queda con al menos dos revisores que no lo escribieron. Si el gate
@@ -8,7 +8,7 @@ multiagente exige más, se repite el mismo encargo en otra sesión sin mostrarle
 
 ## Reglas comunes (pegar al comienzo de los cuatro)
 
-> Trabajás solo, sin subagentes, sobre una copia de `arielelevy/erdos-82` en el commit `0def2c9`. Respondé en español.
+> Trabajás solo, sin subagentes, sobre una copia de `arielelevy/erdos-82` en el commit `2bd65b8`. Respondé en español.
 > - **Lectura ciega.** No abras `review/2026-12-23/GATE_*.md`, `review/2026-12-23/gate_*.py` ni la sección de gates de
 >   ningún informe. `AGENTS.md`, `MAPA.md` y varias cabeceras dicen «pasa» o «PROBADO»: ignoralo, es lo que vas a poner
 >   a prueba. Si leíste alguno antes de terminar, declaralo.

@@ -1,6 +1,6 @@
 # Encargo 4 · Antecedentes publicados de N, R y V
 
-23/12/2026. Una sesión, sin subagentes, sobre `0def2c9`. **Sin gate.** No revisa la corrección de las pruebas.
+23/12/2026. Una sesión, sin subagentes, sobre `2bd65b8`. **Sin gate.** No revisa la corrección de las pruebas.
 
 ## 1. Resultado
 

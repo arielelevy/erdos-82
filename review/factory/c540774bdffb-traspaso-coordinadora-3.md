@@ -7,7 +7,7 @@ Lo escribe la coordinadora de Teorema (sesión 2ea66f36).
 El objetivo está en modo research, con el alcance en la revisión 4. Factory no tiene olas registradas, PM está
 apagado y no hay olas acreditadas.
 
-Las olas 0–2 están commiteadas en local, sin push: `874d7d1` y `672aac7`. Su nota es
+Las olas 0–2 están commiteadas en local, sin push: `7222e8b` y `8bce02b`. Su nota es
 `documentos/caminos_nuevos_2026-12-14.md`.
 
 La ola 3 (análisis de caminos) quedó entregada en `review/2026-12-14/caminos/ANALISIS_CAMINOS.md`. La hizo Astra,

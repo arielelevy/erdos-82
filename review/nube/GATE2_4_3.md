@@ -1,6 +1,6 @@
 # GATE2 · Hipótesis 4.3 (encargo 2)
 
-23/12/2026. Revisor: una sesión en la nube, sin subagentes, sobre `0def2c9`. **Dictamen: PASA, dando por supuestas H y K1.**
+23/12/2026. Revisor: una sesión en la nube, sin subagentes, sobre `2bd65b8`. **Dictamen: PASA, dando por supuestas H y K1.**
 Gate de un agente, por lectura y rehaciendo las cuentas. No hay ningún paso que falle ni que quede sin decidir.
 
 ## Qué leí y qué no

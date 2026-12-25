@@ -1,7 +1,7 @@
 {
   "actor": "Codex QA ola 3, sesión actual; sin ID de sesión expuesto por las herramientas",
   "modo": "secuencial",
-  "mision": "QA del diff 65c14a1: integridad portátil y empaquetado, sin gate M4",
+  "mision": "QA del diff 70ee936: integridad portátil y empaquetado, sin gate M4",
   "limitacion_horaria": "No se registraron transiciones de rol con reloj; no se inventan marcas por etapa. El runner expone el inicio del intento exitoso: 2026-11-14T01:16:07.425Z.",
   "mantenimiento_suite": {
     "conserva": ["C-integridad-local con sus aserciones originales", "baseline revisado del autor: mismo ID y código 0"],
@@ -16,7 +16,7 @@
   "roles": [
     {
       "rol":"Explorer","actor":"Codex QA","modo":"secuencial","inicioUtc":null,"finUtc":null,
-      "entradas":["diff 65c14a1", "OBJETIVO §3.3", "C/CRITERIO.md", "fuentes y certificados de C", "instrucción posterior de coordinadora"],
+      "entradas":["diff 70ee936", "OBJETIVO §3.3", "C/CRITERIO.md", "fuentes y certificados de C", "instrucción posterior de coordinadora"],
       "salidas":["blueprint.nuevo.json", "hallazgo de entrada ignorada en el baseline"],
       "comandos":[],
       "limitaciones":["CLI sin UI; blueprint observado=false por lectura", "VM apagada; no cómputo matemático nuevo", "sin hora por rol"]

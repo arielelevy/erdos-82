@@ -1,6 +1,6 @@
 # GATE2 · Hipótesis 4.1 (H) y LLT de una copia (K1)
 
-23/12/2026. Encargo 1 de `review/factory/nube-encargos-2026-12-23.md`, sobre el commit `0def2c9`. Un solo agente, sin
+23/12/2026. Encargo 1 de `review/factory/nube-encargos-2026-12-23.md`, sobre el commit `2bd65b8`. Un solo agente, sin
 subagentes, por lectura y rehaciendo las cuentas.
 
 **Dictamen: PASA.** No encontré ningún paso que falle. Hay cinco observaciones menores (sección 5); ninguna cambia un enunciado.

@@ -2,7 +2,7 @@
 
 **Fecha**: 2026-12-10
 **Alcance**: revisión de PR (skill code-audit, proporcional, en la sesión del QA qa-3)
-**Archivos**: `codigo/objetivo_2026-11-13/G/gate_g.py` (diff sin commitear sobre `abae755`),
+**Archivos**: `codigo/objetivo_2026-11-13/G/gate_g.py` (diff sin commitear sobre `2d7dd9a`),
 `codigo/objetivo_2026-11-13/G/test_gate_g.py` y `codigo/objetivo_2026-11-13/G/pruebas-agenticas.json` (nuevos).
 **Revisión previa que se reutiliza**: el code-audit manual de `review/factory/0708e800e074-ola-4-qa-2.md`.
 Cotejó cada valor esperado del gate contra INFORME B §3, TABLAS y INFORME C §3.1–3.2. No se repite.

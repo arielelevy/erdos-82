@@ -1,7 +1,7 @@
 # Code review: QA final del objetivo 53b93a1e3d57 (borrador de Charroin)
 
 **Fecha:** 2026-12-23. **Revisor:** Claude Code (`claude-opus-5-6`), una sesión, sin subagentes. Skill `code-audit`.
-**Alcance:** commits `5a16c89`, `c7dfee2` y `e93840b`, más las correcciones de este QA. El único código que tocó el
+**Alcance:** commits `1d058ff`, `fef3272` y `888d56d`, más las correcciones de este QA. El único código que tocó el
 objetivo es `review/factory/53b93a1e3d57-ola-2-enlaces.py`. Leí además `controles.py`, `k_controles.py` y
 `l_controles.py` de `review/2026-12-23/`, que son del objetivo `2f665948` y la ola 1 usa como prueba.
 

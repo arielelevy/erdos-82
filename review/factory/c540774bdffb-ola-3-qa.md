@@ -1,7 +1,7 @@
 # QA final del objetivo c540774b (caminos nuevos para #82)
 
 23/12/2026. Claude Code (`claude-opus-5-6`), una sesión, cinco roles secuenciales, sin subagentes. Revisa integradas las
-olas 0–4 del 14/12 (`874d7d1`, `672aac7`, `250c609`) y las olas 2 y 3 de Factory (`cc3304b`, `887cebf`, `3a25c7d`).
+olas 0–4 del 14/12 (`7222e8b`, `8bce02b`, `1d71045`) y las olas 2 y 3 de Factory (`a30984f`, `113e5cf`, `fecd1fe`).
 
 ## Resultado
 **Los criterios se cumplen, con los límites de abajo.** Había dos huecos y los cerré:

@@ -58,8 +58,8 @@
 >   supuesto falso; su frase «`m^{2/3−o(1)}` unconditionally» no tiene prueba y el segundo momento del esquema no cierra.
 >   No citar `thm:types`. **Corregido el 25/12 en los dos manuscritos** (`INFORME_correccion_paperA.md`): la §4.3 ya no supone
 >   lemas y cita como ajeno al texto el Teor. 1.4 de la v3 (`c√m`, sin publicar, prioridad de Charroin); ninguna cota de `F`
->   sale ya del paso de banda. Diff leído por la coordinadora; revisión de Fable 5.2 (un agente): pasa, con seis arreglos
->   de redacción **propuestos y sin aplicar** (`REVISION_correccion_paperA.md` §9); esperan a Ariel. Pendiente aparte: 121 ve `n^δ` donde el repo cita `1/5` fijo en
+>   sale ya del paso de banda. Diff leído por la coordinadora; revisión de Fable 5.2 (un agente): pasa (`REVISION_correccion_paperA.md`).
+>   De sus seis arreglos de redacción, la coordinadora aplicó los cinco primeros con el OK de Ariel (§12). Pendiente aparte: 121 ve `n^δ` donde el repo cita `1/5` fijo en
 >   Bukh–Sudakov (hay que abrir el PDF).
 > - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): el paso 2 de R se deduciría de Alon–Linial–Meshulam
 >   1991, Prop. 4.1 (**fuente sin leer acá**), y un caso de K1 lo cubriría Isaev–McKay 2025 (arXiv:2508.18731): la v3

@@ -59,7 +59,7 @@ a second-order selection contracts the spread with $\theta = O(\rho^2)$. Uniform
 subsets and selection rules affine in the degree do not achieve this. The contraction gives no
 bound on the order $F$ of a largest induced regular subgraph. For that we quote, from an
 unpublished draft by the author whose new proofs no human has read yet, a lower bound
-$F \ge c\sqrt m$ on the same family, obtained by a different argument; a bound of that order was
+$F \ge c\sqrt m$ on the same family, with high probability, obtained by a different argument; a bound of that order was
 announced earlier by Charroin. We also report a certified adversarial search for hosts of small
 retention, and the fact that it missed the explicit witnesses at all seven orders where it
 was run.
@@ -411,12 +411,6 @@ Let $G$ have $m$ vertices and spread $s \gg \sqrt{m\log m}$.
 \end{itemize}
 \end{proposition}
 
-\begin{remark}
-The across-vertex variation of the assortativity functional in (b) is measured to be
-negligible on the hosts of Section~\ref{sec:experiments}; that measurement is evidence, not
-part of the proposition.
-\end{remark}
-
 \begin{proof}[Proof sketch]
 (a) The upper estimate is a union bound over hypergeometric tails. On a $\beta$-smooth
 profile, the lowest and the highest degree intervals of length $\beta s$ contain
@@ -455,7 +449,8 @@ where a slope above $1$ is attained by other means.
 
 \subsection{The type-band step on heterogeneous type graphs has slope 2}
 
-Let $W : [0,1]^2 \to [p_0, 1-p_0]$ be symmetric and $L$-Lipschitz, let $x_1, \dots,
+Let $W : [0,1]^2 \to [p_0, 1-p_0]$ be symmetric and $L$-Lipschitz for some $L > 0$, in the
+sense that $|W(x,y) - W(x',y')| \le L\bigl(|x-x'| + |y-y'|\bigr)$, let $x_1, \dots,
 x_m$ be i.i.d.\ uniform types, and connect $i \sim j$ independently with probability
 $W(x_i, x_j)$. Write $g_W(x) = \int_0^1 W(x,y)\,dy$ for the degree function.
 
@@ -581,7 +576,8 @@ The reader should weigh this citation with the following in mind. The draft is n
 the public version~2 of \cite{Levy26} proves only $F \ge n^{1/2-\eps}$, and under two hypotheses.
 The new proofs of the draft were written with an AI assistant and reviewed only by AI, each
 review by a single agent, and no human has read them yet. The constant $c$ is not computed, and
-the choice made there is so small that the bound is trivial for $m \le e^{32}$. The order
+the choice made there is so small that the bound is trivial for $m \le e^{32}$. The theorem gives
+no bound for $f(n)$, since it concerns one random model at a time. The order
 $\sqrt m$ is not claimed as new there either: Fran\c cois Charroin had earlier made public a draft
 \cite{Cha26} that announces a lower bound $F(G) \ge c^*\sqrt n$ with an explicit constant $c^*$
 and failure probability at most $e^{-\Omega(n^{1/4})}$. No other statement of this paper depends

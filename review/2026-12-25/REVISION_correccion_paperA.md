@@ -221,6 +221,10 @@ script, prefiero borrarla: es un número sin artefacto en un paper que dice que 
 Sobre el script de §8.2: `documentos/retencion_paso_2026-08-20.md` l. 242 dice «sesión 20/08, 15 líneas numpy». No se guardó en el
 repo, así que el número no se puede rehacer con lo que hay. Eso inclina a **borrar** la remark en los dos manuscritos.
 
+**Aplicado el 25/12, con el OK de Ariel:** los arreglos 1 a 5 de §9. En el 2 se borró la remark. El 6, opcional, no se aplicó. Los puso la
+coordinadora y nadie más los revisó. Los dos PDF están recompilados (13 y 34 páginas), sin `??` ni referencias rotas. La línea ESTADO de
+abajo es la de la revisión, anterior a estos cambios.
+
 ESTADO: PASA CON ARREGLOS MENORES. Los 11 hallazgos del gate están resueltos en los dos manuscritos (H4, H6 y H7 en
 parte, por redacción); el arreglo no introduce errores matemáticos; `thm:quoted` reproduce el Teor. 1.4 de la v3 con sus
 hipótesis, límites y la prioridad de Charroin; nada depende ya de lo que se sacó. H11: tiene razón el autor. Quedan seis

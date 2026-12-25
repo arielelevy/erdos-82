@@ -41,8 +41,8 @@
   dependen. Ariel decidió el 25/12 reescribirlo (opción A de `review/2026-12-25/PROPUESTA_cambio_paperA.md`); reescrito y compilado.
   Gate del texto nuevo, de un agente (`review/2026-12-25/GATE_paperA.md`): la parte negativa pasa como lectura; ⛔ la §4.3 no
   pasa, porque el Lema 4.5 que `thm:types` supone es falso para `q ≠ ½`. Corregido en los dos manuscritos
-  (`review/2026-12-25/INFORME_correccion_paperA.md`): cita el Teor. 1.4 de la v3. Revisión de un agente: pasa, con seis
-  arreglos de redacción sin aplicar (`REVISION_correccion_paperA.md`). Censo de circulantes primos `p ≤ 31` rehecho por
+  (`review/2026-12-25/INFORME_correccion_paperA.md`): cita el Teor. 1.4 de la v3. Revisión de un agente: pasa; aplicados
+  cinco de sus seis arreglos de redacción (`REVISION_correccion_paperA.md`). Censo de circulantes primos `p ≤ 31` rehecho por
   otro agente (127, gate no ciego); el de regulares de orden ≤ 14 sigue sin gate.
 - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): paso 2 de R ← Alon–Linial–Meshulam 1991 (fuente sin
   leer acá); caso de K1 ← Isaev–McKay 2025. Citas propuestas, sin aplicar: `review/nube/CITAS_PROPUESTAS.md`.

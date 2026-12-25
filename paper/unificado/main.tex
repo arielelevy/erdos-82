@@ -59,7 +59,7 @@ genuinely heterogeneous graphon-type hosts, which at fixed parameters contain th
 constructions of Alon, Krivelevich and Sudakov and of Dyson and McKay. The contraction gives no
 bound on the order $F$ of a largest induced regular subgraph. For that we quote, from an
 unpublished draft by the author whose new proofs no human has read yet, a lower bound
-$F \ge c\sqrt m$ on the same family, obtained by a different argument; a bound of that order was
+$F \ge c\sqrt m$ on the same family, with high probability, obtained by a different argument; a bound of that order was
 announced earlier by Charroin. A certified adversarial search at orders
 $20 \le m \le 44$ found hosts of one-halving retention $0.70$ to $0.775$ and missed the
 explicit ones, which retain exactly $\tfrac12$ at all seven orders.
@@ -218,7 +218,7 @@ the hypothesis actually available is an upper bound on $F$, which is strictly st
 the same bound on $\hom$, and the weakening is not free: we prove that \emph{one} level-$3$ route to the joint control of
 induced degrees is
 \emph{false} in the $C$-Ramsey class (Theorem~\ref{thm:m4false}), while the class contains
-hosts whose $F$ is polynomial. The convenient reduction discards precisely the information
+hosts whose $F$ is polynomial (for instance $G(m,\tfrac12)$, by \cite{KSW}). The convenient reduction discards precisely the information
 the argument requires --- and Sections~\ref{sec:obstruction}--\ref{sec:pinning} are a
 measurement of how much. Returning to the stronger hypothesis does not recover the density
 for free: to pin it from the smallness of $F$ is equivalent to a polynomial lower bound for
@@ -509,12 +509,6 @@ Let $G$ have $m$ vertices and spread $s \gg \sqrt{m\log m}$.
 \end{itemize}
 \end{proposition}
 
-\begin{remark}
-The across-vertex variation of the assortativity functional in (b) is measured to be
-negligible on independent-edge and AKS-kernel hosts at $m = 1024$; that measurement is
-evidence, not part of the proposition.
-\end{remark}
-
 \begin{proof}[Proof sketch]
 (a) The upper estimate is a union bound over hypergeometric tails. On a $\beta$-smooth
 profile, the lowest and the highest degree intervals of length $\beta s$ contain
@@ -553,7 +547,8 @@ where a slope above $1$ is attained by other means.
 
 \subsection{The type-band step on heterogeneous type graphs has slope 2}
 
-Let $W : [0,1]^2 \to [p_0, 1-p_0]$ be symmetric and $L$-Lipschitz, let $x_1, \dots,
+Let $W : [0,1]^2 \to [p_0, 1-p_0]$ be symmetric and $L$-Lipschitz for some $L > 0$, in the
+sense that $|W(x,y) - W(x',y')| \le L\bigl(|x-x'| + |y-y'|\bigr)$, let $x_1, \dots,
 x_m$ be i.i.d.\ uniform types, and connect $i \sim j$ independently with probability
 $W(x_i, x_j)$. Write $g_W(x) = \int_0^1 W(x,y)\,dy$ for the degree function.
 
@@ -689,7 +684,8 @@ The reader should weigh this citation with the following in mind. The draft is n
 the public version~2 of \cite{Levy26} proves only $F \ge n^{1/2-\eps}$, and under two hypotheses.
 The new proofs of the draft were written with an AI assistant and reviewed only by AI, each
 review by a single agent, and no human has read them yet. The constant $c$ is not computed, and
-the choice made there is so small that the bound is trivial for $m \le e^{32}$. The order
+the choice made there is so small that the bound is trivial for $m \le e^{32}$. The theorem gives
+no bound for $f(n)$, since it concerns one random model at a time. The order
 $\sqrt m$ is not claimed as new there either: Fran\c cois Charroin had earlier made public a draft
 \cite{Cha26} that announces a lower bound $F(G) \ge c^*\sqrt n$ with an explicit constant $c^*$
 and failure probability at most $e^{-\Omega(n^{1/4})}$. No other statement of this paper depends
@@ -1490,7 +1486,7 @@ information.
   statement must be signed, or one-sided. \emph{(Measured at $m \le 128$, against an exact
   prediction.)}
 \item \textbf{First-order selections fail} (Proposition~\ref{prop:firstorder}), and
-  degree-rank bands fail on two-atom profiles (Remark~\ref{rem:rankband}).
+  degree-rank bands give no guarantee on two-atom profiles (Remark~\ref{rem:rankband}).
 \item \textbf{No incremental method can leave the homogeneous sets.} Suppose $U$ induces a
   $d$-regular subgraph on $k$ vertices and $v \notin U$ is such that $U \cup \{v\}$ is again
   regular. Adding $v$ sends the degree of each $u \in U$ to $d + A_{uv}$, so $A_{uv}$ is

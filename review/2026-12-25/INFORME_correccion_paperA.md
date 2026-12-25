@@ -1,7 +1,8 @@
 # Informe · corrección del paper A y del unificado según el gate · 25/12/2026
 
 Encargo: `encargo-correccion-paperA.md`. Gate: `GATE_paperA.md`. Autor de los cambios: un agente, Claude Opus 5.6.
-**Falta la revisión de Fable 5.2, el autor del gate.** La coordinadora ya leyó el diff (§7). Los dos `.tex` compilan y los `main.pdf` son los nuevos.
+**Revisada por Fable 5.2, el autor del gate: pasa** (`REVISION_correccion_paperA.md`). Sus arreglos 1 a 5 se aplicaron después (§12 de esa revisión).
+La coordinadora leyó el diff (§7). Los dos `.tex` compilan y los `main.pdf` son los nuevos.
 
 ## 1. Cotejo del modelo: la v3 cubre el Teor. 4.1
 

@@ -1,0 +1,16 @@
+Terminé el informe del encargo 47, con `ESTADO: PARCIAL`: en Part018–036 no encontré ningún umbral por encima de `exp₄`, ni en `exp₄`. El máximo es `exp₃(O(C³ log⁴ C))`, suponiendo escalas mínimas y los recortes 02 y 03. Es lectura de un agente, sin gate y sin compilar nada.
+
+- **Conteo:** 206 líneas tienen alguno de los patrones y no tienen `∀ᶠ`.
+  - Las 61 de Part018–025 no son umbrales en `n`; las clasifiqué por el renglón y el lema, sin leer cada prueba.
+  - De las 145 restantes, 66 introducen una condición propia: 48 en `L` o `n` y 18 en una escala auxiliar.
+- **Lo que se le escapa a la cuenta de `∀ᶠ`:** hay 36 enunciados con el filtro dentro de una definición (`Tiny`, `Small`, `FixedTest`, `FixedOK`, `Trials`). El más importante es `length_tiny` (`Part029.lean:487`), por donde entra el factorial. Los que están en el camino a `target` quedan en `≤ exp₃`.
+- **Sin decidir:** tres elecciones de escala con `.exists`, en `Part035.lean:1734`, `1753` y `1847`. El código compilado no acota los valores que eligen; con la elección mínima no cambian el resultado.
+- **Tomado de otros frentes:** los tamaños de `Q`, `d_q`, `1/σ` y `1/ρ` y la potencia `H^{2048}` vienen de los informes 31 y 33. No los rehíce.
+
+**Siguiente paso:** sumar esos enunciados a la tabla de umbrales y cambiar los tres `.exists` por cotas explícitas, empezando por `packet_log` (`Part033.lean:445`).
+
+En la primera sesión guardé un listado en `/tmp`, fuera de mi carpeta; lo borré enseguida.
+
+El informe está en `review/enjambre/47_umbrales_escondidos_018_036.md`.
+
+ESTADO: PARCIAL — 206 líneas clasificadas; ningún umbral supera `exp₃` con escalas mínimas y tres `.exists` de Part035 siguen sin cota.

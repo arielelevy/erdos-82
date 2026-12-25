@@ -1,0 +1,23 @@
+Informe entregado en `review/enjambre/30_umbrales_030_031_a.md`. Ninguna fila supera `exp₄`, pero las que importan quedaron SIN DECIDIR: dependen de constantes que se eligen fuera de este rango.
+
+**Conteo.** `grep -c "∀ᶠ"` da 28 en Part030 y 0 en Part031: coincide con lo esperado.
+
+**Qué son las 28 filas.**
+
+| Tipo | Cantidad | Altura en `n` |
+|---|---|---|
+| Hipótesis de un enunciado | 14 | no son umbrales propios: el umbral lo pone el que llama |
+| `have` internos | 5 | 2 en `≤ exp₂` (l. 203 y 414); 3 SIN DECIDIR (l. 418, 423, 426) |
+| Conclusiones en el camino a `target` | 7 | SIN DECIDIR (l. 176, 188, 201, 404, 445, 582, 627) |
+| Conclusiones sin llamadores | 2 | SIN DECIDIR, fuera del camino (l. 66 y 313) |
+
+- **Rama distinta de la del informe 16.** Todo Part030 es la rama `SplitLemma`, no la de `Post.parameters`. Los parámetros de la tabla del 16 no aparecen: acá son funciones de `L` (`τ(L)`, `H(L)`, `W(L)`, `D(L)`) con hipótesis `Tiny`/`Small`.
+- **Camino al teorema final.** Hay una sola salida del archivo: `pretrial_eventually` (l. 627), que se usa en Part035:1700 y llega a `target` por `direct_trials` (Part036:253 y 262).
+- **Primitivos leídos.** `polynomial_le` (l. 176) y `probability_budget` (l. 582) sólo piden «polilogaritmo ≤ potencia fija de `L`» y `L ≥ poly(A)`. Ninguno pide `log L ≥` una cantidad de altura 2, que es lo que produce los cuellos `exp₄` del 16.
+- **Lectura condicional.** Si las constantes existenciales de Part033–035 tienen altura `≤ 2`, todo el archivo queda en `≤ exp₃`. No lo comprobé: la forma polilogarítmica de `H`, `J`, `Q` y `1/ε` la leí por la forma de las definiciones, sin abrir `blocks`, `tagCount`, `length` ni `loss`.
+
+**Primer paso que falta.** La altura de `D` en `choose_binary` (Part035:1846), que se toma como testigo de un `∀ᶠ` y entra como factor en `H(L)`. Si su umbral tiene altura `h`, la fila de l. 582 pide `n ≥ exp(poly(D))`, altura `h+1`: la lectura `exp₄` aguanta sólo si `h ≤ 3`. Lo mismo vale para `Q` y `d` de `choose_fixed`. Tampoco leí la prueba de `scheduled_eventually` (Part029:648), de la que heredan l. 404 y 445, ni la de `choices` (Part029:833), que sólo alimenta las dos conclusiones sin llamadores.
+
+No corrí ningún script; sólo lectura de código.
+
+ESTADO: PARCIAL — 28 filas, 0 por encima de `exp₄`, 0 fijadas en `exp₄`, 2 `have` en `≤ exp₂` y 10 SIN DECIDIR en el camino a `target` (7 conclusiones y 3 `have`), condicionales a constantes de Part029 y Part033–035.

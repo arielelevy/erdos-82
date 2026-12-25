@@ -1,0 +1,16 @@
+El informe está entregado en `review/enjambre/104_conciliacion_030_031.md`, con `ESTADO: PROBADO` en el sentido del criterio del encargo: ninguna fila del rango supera `exp₄` y no queda ninguna sin decidir. Es lectura de un agente, sin gate.
+
+- **Conteo:** `grep -c "∀ᶠ"` da 28 en Part030 y 0 en Part031. Las dos tablas están y traen las mismas 28 filas.
+- **Filas `> exp₄`:** ninguna. El máximo del rango es `exp₃(O(C³ log⁴ C))`.
+- **Discrepancias:** no había dos alturas firmes enfrentadas. La tabla 30-a dejaba 12 filas SIN DECIDIR, dos de ellas en lemas sin llamadores, porque no había leído las constantes de Part033–035 ni `scheduled_eventually`; la 31-b las daba decididas. Leí esas pruebas y la cuenta confirma las alturas de 31-b.
+- **Reparto final:** 8 filas en `exp₃` (66, 188, 201, 313, 404, 445, 582, 627; seis en el camino a `target`), 19 en `≤ exp₂` y 1 que no es umbral (626).
+- **De dónde sale el `exp₃`:** de `P = ∏(2d_q)!`, que tiene altura 2 y entra en `H`, `J`, `Q_tag` y `log D` con grado absoluto. Los árboles de `Tiny` tienen profundidad fija, sin inducción sobre nada que dependa de `C`.
+
+Salvedades que condicionan la etiqueta:
+
+- **Constantes mínimas:** `d_q`, `d₁` y `b₀` salen de un `.exists` y el código no las acota por arriba; las alturas valen para el testigo mínimo, como en el informe 16.
+- **`K` y `B` sin leer:** no abrí `packet_rank_bound` ni `Packet.common_cost`. Las di por buenas en altura `≤ 1` por la forma; si tuvieran altura `≥ 3`, la fila 423 subiría.
+- **Sólo cota superior:** no verifiqué la afirmación de 31-b de que `exp₃` se alcanza, ni su umbral absoluto `exp₂(2,5·10¹⁴)`.
+- **Umbral que ninguna tabla nombraba:** `tail_large`, dentro de la fila 404, pide `n ≥ exp₂(O(1/ρ²))`. No cambia la altura.
+
+No hubo cómputo, sólo `grep` y `sed` sobre el Lean.

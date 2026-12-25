@@ -1,0 +1,17 @@
+El mapa está entregado en `review/enjambre/132_mapa_part002.md`, con `ESTADO: PARCIAL`. Cubre los siete puntos del encargo, pero la lectura fue parcial: 37 de los 158 teoremas con prueba, unos 35 más sólo por enunciado y el resto sólo por nombre y línea.
+
+**Conclusión para elegir dónde atacar la tasa: `Part002.lean` no es cuello.**
+
+- **Qué es el archivo:** la biblioteca de `Part003` (redondeo) más un lema para `Part004`. Contiene la matriz de signos aleatoria «buena» (`Good`, l. 241), el redondeo por Fourier (`integral_extract`, l. 1016) y una concentración log-cóncava en la bola probada a mano (`concentration`, l. 1659).
+- **Los `∀ᶠ`:** son tres (l. 404, 428, 461), todos en `q` y con la misma condición `t ≤ q/(log q)³`. El umbral leído en la prueba es `log q ≥ 200004` y `log q ≥ 4/c`: constantes absolutas, de altura `exp₁`.
+- **Pérdidas:** no hay factoriales, torres ni exponenciales de exponenciales. Lo peor es un `e^{−Θ(t log t)}` en la masa de referencia (`mass_box`, l. 1706) y la constante `10¹⁰` de `exists_aux` (l. 345).
+- **La ventana `q/(log q)³` no aprieta aguas abajo:** `Part003` usa `t ≈ L/(log L)^24` y `q ≈ L/(log L)^8`, así que sobran 13 potencias de `log L`. Ensanchar la ventana es barato pero hoy no rinde nada.
+- **Los otros dos cambios baratos** (acotar mejor la unión sobre la red, y con eso bajar el `10¹⁰`) sólo mejoran constantes. Sirven si alguien quiere calcular `c`, no para la tasa.
+
+Dos salvedades:
+- Los valores numéricos de `momentConstant`, `opConstant`, `b` y los umbrales derivados son cuentas a mano, sin compilar.
+- No verifiqué si el `concentration` que aparece en Part006, 010, 028, 032 y 035 es este lema o un homónimo.
+
+Siguiente paso que deja el informe: en el mapa de `Part003`, rastrear qué lema obliga al exponente 24 de `senders` (y al `(log)^80` de `tol`).
+
+ESTADO: PARCIAL — mapa de lectura de `Part002.lean` (37 de 158 teoremas con prueba, unos 35 más por enunciado); el archivo no es cuello de la tasa.

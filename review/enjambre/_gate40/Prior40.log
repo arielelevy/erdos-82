@@ -1,0 +1,6 @@
+'Bounty.Regular82.Ent.cap_decay_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.CBS.fastDepth_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Ent.row_bound_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Ent.prior_bound_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'target_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0

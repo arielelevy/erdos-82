@@ -1,0 +1,15 @@
+El mapa de `Part021.lean` está terminado, en `review/enjambre/151_mapa_part021.md`. De la sesión anterior no había quedado ningún informe, así que lo hice desde cero. Leí las 143 declaraciones del archivo (4 definiciones, 137 lemas y 2 alias) y no recompilé nada.
+
+- **Qué es el archivo:** la biblioteca de entropía de Shannon que usan Part022 a Part026 para probar el teorema de Marton. No tiene ningún `∀ᶠ`, constante ni parámetro, y **no pierde nada cuantitativamente**. Para la tasa, no conviene atacar acá.
+- **Uso real:** 93 de las 143 declaraciones llegan a la prueba final, según la tabla de dependencias que dejó el gate del informe 38. Esa tabla no la verifiqué.
+- **Dónde nace la pérdida:** en Part026, que fija `η = 1/(32m³)` y da la constante `64·m³`. Según `L_contraste.md`, ese cubo pone 3 de las 5 potencias de `C` en `j₁ ≍ C⁵ log⁶ C`.
+
+Las tres mejoras posibles están en Part026, no en Part021:
+
+1. **Ajustar `η`:** se puede pasar de `64m³` a `60m³`. Es barato, pero la constante `c` de la tasa mejora sólo un 4 %. Hice la cuenta y no compilé el cambio.
+2. **Caso binario:** una prueba especial para característica 2 bajaría 512 a unos 5,5 y subiría `c` unas 6 veces, sin mover exponentes. El 5,5 lo cito de memoria, sin leer la fuente.
+3. **Primos impares:** bajar el cubo es lo único de esta lista que movería el exponente de la tasa, y no es barato.
+
+Para la tercera dejé probado un piso, sin gate: para todo primo `q ≥ 5`, la constante de Marton cumple `C > log⌊√q⌋/(2 log 2)`. Entonces no puede quedar acotada, y entre `log q` y `q³` sigue abierto. El siguiente paso es ver si, para `q` primo, bajan los dos sumandos cúbicos de Part026 (líneas 1140–1244 y 1516–1585); tienen que bajar los dos.
+
+ESTADO: PARCIAL — mapa de lectura completo, con las 143 declaraciones leídas; sin gate.

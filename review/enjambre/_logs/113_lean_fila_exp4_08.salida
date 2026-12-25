@@ -1,0 +1,18 @@
+El encargo queda en **PARCIAL**: el Lean compila con los tres axiomas habituales, pero el `N₀` explícito cubre sólo uno de los filtros de la fila.
+
+**Fila 8.** Es `ScaleCB.uniform` (Part009:1890). Conté sólo las filas donde algún lector da `exp₄` como altura decidida. Dejé fuera `SampleConstruction` (Part001:1371, «SIN DECIDIR» para los dos lectores); si se la cuenta, la octava pasa a ser `parameter_window`.
+
+**Lean** (`review/enjambre/_gate113/Fila.lean`, salida 0, sin `sorry`):
+- **Probado:** `Ready` vale para todo `n ≥ N₀ = ⌈exp(exp((6A/η)^{1/56}))⌉` (con `L = log n`), con los testigos de Howe a la vista: `W = 2δ/α`, `η₀ = y²/(8A)`, `η = y/(4A)`, `y = δ/(200(e^{2δ/α}+g))`.
+- **Lo que falta:** ese `N₀` es el del filtro de `tilt_window`. Los otros cinco filtros (`sender_range`, `demand_range`, `counts`, `gap_window`, `total_uniform`) entran como hipótesis `Resto`. Probé que `Resto` vale eventualmente, pero su umbral no tiene fórmula.
+- Dentro de `Resto` queda el otro cuello `exp₄` de la fila, `pattern_uniform`, que el frente 51 dice tener explícito; no lo recompilé ni lo pegué.
+
+**¿Es `exp₄`?** Sí, condicionado. Rehice la cuenta del filtro de `tilt`: `6A/η = 4800·A²·(e^{2δ/α}+g)/δ` (probado en Lean), y la raíz 56 no baja la altura. Que ese cociente tenga altura 2 depende de las alturas de `g`, `1/δ` y `δ/α`, que tomé de las tablas 22, 23 y del informe 16 sin rederivarlas. Queda abierto el término `e^{2δ/α}`: si `δ/α` tuviera altura 2 o más, la fila subiría a `exp₅`; las tablas no lo señalan y no lo verifiqué.
+
+**¿Baja a `exp₃`?** No cambiando una constante de esta fila: los exponentes y factores sólo mueven la raíz o un factor de `6A/η`. Bajaría sólo si `g`, `1/δ`, `e^{2δ/α}` y `v/δ` fueran de altura ≤ 1, y eso se decide más arriba (`eventually_row_bound`, Part013:399), no en `uniform`. Es un argumento de alturas, sin Lean.
+
+**Siguiente paso:** dar un umbral con fórmula para `Resto`, empezando por `pattern_uniform` (frente 51) e `integrated_uniform` (Part008:2044, que no leí por dentro), y rederivar en Part014:1526–1547 las alturas de `g`, `δ`, `α`, `u`.
+
+Informe: `review/enjambre/113_lean_fila_exp4_08.md`; la salida de la compilación está en `_gate113/Fila.log`.
+
+ESTADO: PARCIAL — `ScaleCB.uniform` compila con testigos explícitos y `N₀` explícito para el filtro de `tilt_window`, pero los demás filtros quedan como hipótesis sin umbral y la altura `exp₄` descansa en alturas tomadas de las tablas.

@@ -1,0 +1,16 @@
+El gate pasa en todos los puntos, y también en la extensión opcional hasta `p = 31`.
+
+- **Afirmación del encargo:** queda confirmada. Para todo primo `p ≤ 17` y todo circulante, `F(R − v) ≥ (p−1)/2`. El primer caso por debajo es `p = 19`, con conexión `±{2,4,5}` y `8 < 9`. No es el único circulante de orden 19 que lo cumple: hay seis clases con `F(R − v) = 8`.
+- **Tabla de circulantes del autor:** coinciden el número de clases, el mínimo `q` y la cantidad de minimizadores para todos los primos hasta 31. En particular, `q(23) = 10`, `q(29) = 11` y `q(31) = 12`.
+- **Método:**
+  - Para `p ≤ 23` recorrí todos los subconjuntos, sin poda.
+  - Para 29 y 31, cada clase tiene un conjunto regular mayor que `q`, verificado aparte, o un recorrido completo que da exactamente `q`.
+
+**Límites:**
+- Es un gate de un solo agente y no es ciego: vi los resultados del autor antes de correr el cálculo. No abrí su código.
+- En 29 y 31 no calculé el valor exacto de las clases no minimizadoras.
+- El censo de regulares de orden ≤ 14 sigue sin gate.
+
+El informe, con los dos scripts y sus salidas, está en `review/enjambre/127_gate_censo_circulantes_primos.md`.
+
+ESTADO: PROBADO, por cómputo exhaustivo para todo primo `p ≤ 31`; el primer caso es `p = 19`, `±{2,4,5}`, `8 < 9`.

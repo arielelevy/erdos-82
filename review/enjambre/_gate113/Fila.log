@@ -1,0 +1,8 @@
+'Fila113.tilt_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fila113.width_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fila113.resto_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fila113.uniform_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fila113.uniform_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fila113.uniform_again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fila113.six_over_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fila113.N0_le_exp4' depends on axioms: [propext, Classical.choice, Quot.sound]

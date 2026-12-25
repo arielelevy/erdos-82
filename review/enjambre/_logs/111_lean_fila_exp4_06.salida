@@ -1,0 +1,9 @@
+El encargo queda en **PARCIAL**: el archivo Lean compila con los tres axiomas habituales, pero el umbral explícito cubre sólo una parte de la fila.
+
+- **Fila número 6:** `ScaleCB.total_uniform` (`Part009:653`). La elección depende de una convención: dejé afuera `Part001:1371` (las tablas dicen «SIN DECIDIR»), y si se la cuenta la sexta pasa a ser `restoration_uniform`. No había informes de los frentes hermanos para cotejar.
+- **Probado en Lean** (`review/enjambre/_gate111/Fila.lean`, rc 0, sin `sorry`): para `L ≥ L1(δ,v) = max(200/δ, (100/δ)², exp(max(120, (400v/δ)^{1/23})))` y una hipótesis puntual `Resto`, vale la conclusión de `total_uniform`.
+- **Lo que falta:** `Resto` son las conclusiones de seis lemas de Howe (`integrated_uniform`, `norm_power`, `exp_senders`, `exp_linear`, `tail_uniform`, `row_uniform`) evaluadas en `L`, sin `N₀`. Un control prueba que `Resto` vale `∀ᶠ` y otro que con eso se recupera el enunciado original.
+- **Altura:** la parte explícita da `exp₄` en `n` si `v/δ` tiene altura 2; esa altura la tomo de los informes 16, 22 y 23, no la rehice. Los seis filtros de `Resto` las tablas los leen como `≤ exp₃` y no lo verifiqué. Tampoco está probado que `exp₄` sea necesario para `Total`.
+- **Bajar a `exp₃`:** cambiando una constante no, según una cuenta a mano sobre la parte explícita. El cuello es `(log L)^23 ≳ v/δ`, y tocar 24, 200 o 400 sólo cambia la raíz o el factor. Cambiando una definición hay un candidato sin verificar: `senders L = L^{1−c}` en vez de `L/(log L)^24`; no miré qué rompe en el resto del desarrollo.
+
+El informe está en `review/enjambre/111_lean_fila_exp4_06.md` y el log de compilación en `_gate111/Fila.log`.

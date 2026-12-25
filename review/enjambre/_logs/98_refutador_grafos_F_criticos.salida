@@ -1,0 +1,16 @@
+El informe está entregado en `review/enjambre/98_refutador_grafos_F_criticos.md`, con `ESTADO: REFUTADO`: el paso «familia intersecante» del núcleo es falso bajo las propias hipótesis del núcleo.
+
+- **Paso (a), todo vértice queda fuera de algún regular máximo:** probado, para todo `c ∈ (0,1)`. Sale de un lema corto: en el menor `n` con `F(n) < n^c`, borrar hasta `k ≈ (n/2)^{1−c}/c` vértices no baja `F`.
+- **Paso (b), los regulares máximos son intersecantes:** refutado para `c < ½` y `n` grande. El mismo lema da, para cada regular máximo, otro disjunto de él, y en total unos `n^{1−2c}` disjuntos dos a dos. Con umbral `εn^c` y `ε` chico el menor `n` es grande y la salvedad desaparece.
+- **Paso (c), la rigidez contradice `F < n^c`:** abierto, y es todo el contenido. Para `c > ½` la hipótesis es verdadera por el techo `O(√n)`, así que no hay contradicción posible; lo único que el núcleo extrae de la minimalidad no distingue los dos lados.
+- **Control chico:** exhaustivo en `n ≤ 6`. En `n = 4` y `n = 6` todos los extremales (12 y 3480 etiquetados) tienen dos regulares máximos disjuntos. El script está pegado en el informe; no prueba nada asintótico.
+- **Entierros:** no hay en el repo un intento previo de esta ruta ni un entierro con ese nombre. Cité lo que corta la continuación natural (fusionar los regulares disjuntos): el ensamblaje por bisecciones del 06/09, el filtro del injerto, y los informes 06 §1.6 y 35 §2.1.
+
+Salvedades:
+- El lema y sus corolarios son una cuenta de esta sesión, sin gate.
+- El techo `O(√n)` lo tomé de `AGENTS.md`, sin leer la fuente.
+- No construí un testigo asintótico con las familias del encargo: ninguna es extremal en el menor `n`, así que la refutación de (b) es por la cuenta.
+- El informe 84 no estaba en la carpeta y no lo leí.
+- La variante «menor `n ≥ N`» con umbral `n^c` quedó sin analizar.
+
+La forma más débil que todavía daría `n^c` es un lema de ensamblaje: de la robustez de `F` ante borrar `n^{1−c}` vértices, sacar un regular mayor. Queda abierta y choca con el entierro del 06/09. El siguiente paso es un gate del lema por otro modelo.

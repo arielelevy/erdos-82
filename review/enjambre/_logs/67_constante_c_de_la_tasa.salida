@@ -1,0 +1,17 @@
+El encargo 67 está entregado en `review/enjambre/67_constante_c_de_la_tasa.md`, con estado **PARCIAL**. Hay una `c` explícita, pero es una lectura candidata sin gate, no un teorema.
+
+**Constante candidata:** `c = 10⁻⁶`. En el límite sirve cualquier `c < 1,7723·10⁻⁶`, porque `K` tiende a `8,9344·10³²`. La cuenta supone los recortes 02 y 03 aplicados y las escalas mínimas.
+
+**Constantes del Lean:**
+- **`H` (entropía de Marton):** es explícita y vale 512; el Lean prueba `64·m³` con `m = 2`.
+- **`C_b` (constante del banco):** también se puede escribir. Es demasiado chica al lado de los otros términos para cambiar `c`.
+- **Escalas elegidas con `.exists`:** es lo único que el código compilado no fija. Están en `Part035`, líneas 1733, 1753 y 1846, y las reemplacé por el menor valor admisible.
+
+**Umbral `n₀`:** los cuellos leídos dan `n₀ = exp₄(2,4·10⁴¹)` para `c = 10⁻⁶`. Ahí la cota vale unos `0,8·log n`, así que a tamaños accesibles no dice nada.
+
+**Qué falta para subir la etiqueta:**
+- **Escalas:** poner cotas numéricas explícitas en lugar de esos `.exists`.
+- **Otros umbrales:** pasar a números los de altura 3 de los informes 20 a 33. Esos informes no encuentran ninguno por encima de `exp₄`, pero dan alturas, no constantes.
+- **Recortes juntos:** todavía no hay un archivo Lean entregado que compile 02 y 03 a la vez.
+
+El script y su salida están pegados en el informe. El barrido de 40 valores de `C` es un control numérico, no una prueba.

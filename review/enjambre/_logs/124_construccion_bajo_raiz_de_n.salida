@@ -1,0 +1,21 @@
+El informe está entregado en `review/enjambre/124_construccion_bajo_raiz_de_n.md`, con `ESTADO: PARCIAL`: el modelo de Cayley aleatorio no da una construcción con `F = o(√n)`, y su primer momento sale en contra.
+
+El modelo es `Cay(Z_2^d, S)[W]`: `S` aleatorio de densidad ½ y `W` arbitrario de `n` vértices. Hay que restringir a `W` porque el Cayley completo es regular y da `F = n`.
+
+- **Conjuntos Sidon (PROBADO):** si `U ⊂ W` es Sidon, `G[U]` tiene exactamente la ley de `G(k,½)`. Si `W` es Sidon, el modelo es `G(n,½)`.
+- **Cota superior para todo `U` (PROBADO):** `P(G[U] t-regular) ≤ Π_i min(1, √(2/(π f_i)))`, con `f_i` las sumas frescas de la fila `i`. En términos del doblamiento `σ = |U +̂ U|/k`, queda `P(regular) ≤ k·(4/(πσ))^{σ/4}`. Es el Lema U del informe 13 con pares frescos; no reclamo novedad.
+- **Primer momento (PROBADO por abajo):** `E X_k ≥ Sid_k(W)·p_k`, así que no baja del de `G(n,½)` sobre los Sidon. No muerde por debajo de `n^{2/3}`, que es peor que `√n`; esto se apoya en la asintótica de `p_k`, citada sin releer.
+- **Conjuntos estructurados (PROBADO en dos ejemplos):** la dependencia les sube la probabilidad de ser regulares. Una clase lateral da 1, y `H∖T` con índice 4 da `Θ(1/k)`.
+
+La razón de fondo es que en este modelo todo vértice tiene grado medio `(k−1)/2` en todo `U`, así que falta entero el costo de ventana que produce el `√n` en los modelos heterogéneos.
+
+Lo que no queda cerrado:
+- **Sublema que falta:** `F ≥ c√n` a.a.s. en el modelo, por segundo momento sobre los subconjuntos Sidon de `W`. Sin eso no lo etiqueto REFUTADO.
+- **Doblamiento intermedio:** la suma de la cota superior sobre `1 ≪ σ ≪ k` está sólo esbozada, con Freiman–Ruzsa citado sin releer.
+- **Otros modelos del encargo:** el geométrico y el de incidencia quedaron sin cuenta. Los productos estándar van CORTADOS por la fila P del informe 13; el producto torcido no lo ataqué.
+
+Los dos controles exhaustivos en `Z_2^4` pasaron (450 conjuntos sin violaciones de la cota; el ejemplo `H∖T` da `346/4096` exacto). Verifican índices, no asintótica; los scripts están pegados en el informe.
+
+Del informe 13 leí sólo §0 a §2, y no leí su gate (18) ni el informe 70.
+
+Siguiente paso que propongo en el informe: buscar la construcción en el escape O del informe 13 (ruido sobre un grafo fijo `H`), con `H` que no sea de Cayley ni vértice-transitivo.

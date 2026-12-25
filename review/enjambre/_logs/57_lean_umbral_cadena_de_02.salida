@@ -1,0 +1,17 @@
+El encargo queda **PROBADO**: el primer `∀ᶠ` que depende del testigo logarítmico es el de `choose_budget` (Part009:1189), y compila con `N₀` explícito. El archivo no usa `sorry` y depende sólo de los tres axiomas habituales. No tiene gate de otro agente.
+
+- **`budget_N`:** para `A, ξ, δ > 0` y `m ∈ ℕ` con `δ ≤ ξ/100` y `mδ ≤ ξ/100`, `Budget` vale para todo `n ≥ ⌈exp(L_B)⌉`. Acá `L_B = max{1, (40000/δ)·log(1+4000A/δ), 20000(2A+1)/ξ², e(2A+1)^u+1}`, con `u = ⌈(12A+2ξ)/ξ⌉`.
+- **`budget_forced`:** el término del testigo en `L_B`, que es `2/α`, es necesario para ese `α`.
+- **`cadena_N`:** un solo `N₀` explícito cubre toda la cadena hasta `parameter_window`, incluidos `gap_window` y `tilt_window`. El único umbral que agrega una exponencial es el de `tilt_window`: `L ≥ exp((4800A²(P+g)/δ)^(1/56))`, con `P = (1+4000A/δ)^40000`.
+- **`ready_resto`:** para llegar a `Ready` sólo faltan cuatro filtros, y ninguno recibe el testigo.
+
+**Lo que no está probado:**
+- No hay `N₀` explícito para `Post.parameters` ni para `target`, así que esto no da una tasa.
+- `exp₆` (con el recorte 02) y `exp₄` (con 02 y 03) siguen siendo lectura. El Lean no dice cuánto valen `δ` y `g` en función de `C`.
+- En la lista del resto quedaron algunas filas sin altura calculada. Son filtros que no dependen del testigo, y están marcadas.
+
+**Lo que sigue:** repetir `far_global_cost` (Part012:1068) con `ρ` explícito. Hoy lo entrega como existencial, y eso impide escribir el umbral de `envelope`.
+
+El informe está en `review/enjambre/57_lean_umbral_cadena_de_02.md`; el Lean y su registro, en `review/enjambre/_gate57/`.
+
+ESTADO: PROBADO — `choose_budget` compila con `N₀` explícito, igual que la cadena hasta `parameter_window`; lo que pasa por `ρ` queda listado sin formalizar y las alturas son lectura.

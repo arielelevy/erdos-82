@@ -1,0 +1,12 @@
+El informe está entregado en `review/enjambre/107_lean_fila_exp4_02.md` con **ESTADO: PROBADO**: `Fila.lean` compila sin errores ni `sorry`, y los tres teoremas dependen sólo de `propext`, `Classical.choice` y `Quot.sound`.
+
+- **Fila elegida:** la número 2 es `CBS.sender_log_small` (Part008:945). No conté Part001:1371, que los dos lectores dejan «SIN DECIDIR, al menos `exp₄`»; si se la cuenta, la 2 sería `log_power_large` (Part003:995), que es paramétrica.
+- **Cuenta del umbral:** la prueba pide `log L ≥ max(2C/ε, 1)`. En su única llamada (`pattern_uniform`, con `C = u+1` y `ε = δ/200`) eso es `log L ≥ 400(u+1)/δ`. Es `exp₄` en `n` sólo si `(u+1)/δ` es de altura 2; ese dato lo tomé de los informes 16, 22 y 23 y no lo rehice.
+- **`N₀` explícito (Lean):** `sender_log_small_explicit` da la misma conclusión para todo `L ≥ exp(max(2C/ε, 2))`. No usa el filtro `raw L 24 ≥ 2`, que no era explícito.
+- **Recíproca (Lean):** `necessity` prueba que, en todo `L > 1` donde vale la conclusión, `C ≤ ε·(log L)^23`.
+- **¿Baja a `exp₃`?**
+  - Cambiando una constante del lema, no: el umbral verdadero queda entre `exp((C/ε)^{1/23})` y `exp(max(2C/ε, 2))`, la misma altura. Cambiar el 24 de `senders` por otro exponente fijo tampoco la mueve.
+  - Cambiando la definición de `senders` a algo como `L/exp(√log L)`, este lema solo sí bajaría (cuenta en papel, sin Lean). Pero el informe 39 dice que, con `tol` fijo, `count_tolerance` lo impide para toda elección de `senders`; habría que cambiar también `tol`, y eso no lo estudié.
+  - Queda abierto si `(u+1)/δ` es de altura menor en la llamada: no leí `ScaleCB.choose` (Part009:1904).
+
+El compilador deja un aviso del linter sobre `unfold L0 at this`; no afecta la prueba. La salida completa está en `review/enjambre/_gate107/Fila.log` y el archivo va pegado entero en el informe.

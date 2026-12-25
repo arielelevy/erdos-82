@@ -1,0 +1,31 @@
+M6_sin_hcount.lean:35:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+M6_sin_hcount.lean:77:38: error: linarith failed to find a contradiction
+A L s k C' ε : ℝ
+hs : 0 ≤ s
+hk : 0 ≤ k
+hC' : 0 ≤ C'
+he : 0 ≤ log L
+hcount : k * (1 + tol A L) ≤ s ^ 3
+hpat : s * (C' * log L) ≤ ε * L
+h0 : 0 ≤ s * (C' * log L)
+a✝ : s ^ 2 < k * tol A L
+⊢ False
+failed
+M6_sin_hcount.lean:85:69: warning: Variable name `he` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _he
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Gate39.obst_many_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate39.obst_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate39.tilt_needs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate39.obst_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate39.obst_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Gate39.moment_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]

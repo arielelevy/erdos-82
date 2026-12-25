@@ -1,0 +1,18 @@
+El encargo 55 quedó **PROBADO**: `review/enjambre/_gate55/DenC.lean` compila sin errores y sólo usa los tres axiomas habituales. Todavía no lo revisó otro agente.
+
+**Lo que está probado en Lean** (`C` es la constante de `F ≤ C log n`):
+- **`H`:** vale 512 y no depende de `C`.
+- **`σ`:** `1/σ ≤ 16 + 1024·C·log(1+128C)` para todo `C > 0`. También hay una cota explícita de `1/ρ`.
+- **`D`:** tiene una fórmula cerrada en `C`, y `D ≤ c·C^k` para todo `C ≥ 1`.
+- **`ξ`:** `1/ξ ≤ exp(c·C^k)` para todo `C ≥ 1`. Que `1/ξ` es una sola exponencial en `C` ya no depende de una lectura.
+- **Encaje:** con esos parámetros se llega al teorema final, con el mismo enunciado que el de Howe.
+
+**Qué `D` es:** no es el que devuelve `Flat03.lean`, que sale de elecciones clásicas y no se puede acotar desde su enunciado. La dependencia se perdía en cuatro elecciones de la prueba de Howe (Part001:1216 y Part035:1733, 1753 y 1846). Las reemplacé por umbrales explícitos y rehíce la cadena con la misma conclusión.
+
+**Lo que sigue abierto:**
+- **Exponentes:** `c` y `k` son absolutas pero no tienen valor numérico. Un control numérico es compatible con la lectura `D/σ ≍ C⁵ log⁶ C`, pero no la prueba.
+- **Umbrales en `n`:** siguen sin cota, así que esto no da una tasa ni prueba la lectura `exp₄`.
+
+El paso que sigue es que otro agente recompile el archivo y revise los enunciados `sizes` y `pool_closed`. El informe está en `review/enjambre/55_lean_D_explicita_en_03.md`.
+
+ESTADO: PROBADO — `D`, `H`, `σ` y `ξ` quedan explícitos en `C`, con `D` polinomial y `1/ξ` una sola exponencial.

@@ -1,0 +1,105 @@
+# Encargo 83 · Ruta hacia `n^c`: absorbentes hechos de casi gemelos
+
+Autor: un agente (Fable 5.2), sin subagentes, **sin gate**. 24/12/2026. Sesión cortada dos veces por límite de uso;
+informe escrito en la tercera, con ~15 minutos. `~/howe82` existe; no se usó (la ruta no toca el Lean).
+
+## 0. Búsqueda previa en el repo
+
+- `grep -i absorb` en `MAPA.md`, `historia/PARA_EL_QUE_SIGA_archivo_2026-10-08.md`, `documentos/`, `review/`: las ocho
+  apariciones son «absorber un error» en notas de (RAM); **no hay intento previo de método de absorción**. No es un
+  entierro literal.
+- Entierros vecinos que la ruta tiene que esquivar (leídos en `AGENTS.md`, no en las notas originales):
+  (i) **filtro del injerto** (07/10, C1): todo enunciado *puntual* sensible a gadgets bajo `F` chico se rompe o
+  equivale a #82; sólo sirven agregados. «Hay `n^{c'}` pares de casi gemelos» es un enunciado de conteo sensible a
+  gadgets (§3, testigos T2 y T3).
+  (ii) `review/enjambre/06` §1.3 (PROBADO ahí, sin gate): bajo `F < n^c` las clases de gemelos exactos tienen
+  `< n^c` vértices. No da existencia de casi gemelos; da sólo un techo.
+  (iii) (L-corr)/twin de la vara (02/09): gemelos = control de energía máxima; es otro objeto (hosts de (RAM)).
+
+## 1. Enunciado preciso del primer lema
+
+Para `U ⊂ V(G)` y `a, b ∉ U`, sea `Δ_U(a,b) = (N(a) Δ N(b)) ∩ U`. El par es **`t`-casi gemelo útil respecto de `U`**
+si `1 ≤ |Δ_U(a,b)| ≤ t`. (Con `Δ_U = ∅` el intercambio `a ↔ b` no corrige nada: ver T2.)
+
+> **Lema L1(c, c', c'', t)** (el núcleo de la ruta). Existe `n₀` tal que todo grafo `G` de `n ≥ n₀` vértices con
+> `F(G) < n^c` contiene `U`, `|U| ≥ n^{c''}`, y `r ≥ n^{c'}` pares disjuntos `(a_i, b_i)` fuera de `U`, cada uno
+> `t`-casi gemelo útil respecto de `U`.
+
+**Exponente que daría.** Con un segundo lema de absorción (L2: «con esos pares, todo `U' ⊂ U` casi regular con
+déficit `L¹ ≤ r` se corrige a regular de orden `≥ |U'|`»), saldría `F(G) ≥ n^{c''}`; con `c'' ≥ c` es contradicción y
+`F(n) ≥ n^{c}`. El intercambio `a → b` cambia los grados sólo en `Δ_U(a,b)`, a lo sumo `t` unidades de déficit por
+par, así que hace falta `r·t ≥` déficit `L¹`; además `a_i, b_i` mismos deben tener el grado común (no tratado).
+
+## 2. Qué queda probado
+
+**2.1 · PROBADO (primer momento, elemental, escrito acá). En `G(n,½)` no hay absorbente de casi gemelos.**
+Sea `t ≥ 0`, `r = ⌈2 log₂ n⌉ + 1`, `k₀ = r(t+2) + 1 < n`. A.a.s. en `G(n,½)`: para **todo** `U` con `|U| ≥ k₀` hay
+menos de `r` pares disjuntos fuera de `U` con `|Δ_U| ≤ t`.
+*Prueba.* Basta `|U| = k₀` (ser `t`-casi gemelo respecto de `U` se hereda a subconjuntos, y pares fuera de `U`
+siguen fuera). Fijados `U` y `r` pares disjuntos fuera de `U`, las `2r` trazas sobre `U` son independientes y
+uniformes; cada par cumple `|Δ_U| ≤ t` con probabilidad `≤ (k₀+1)^t 2^{−k₀}`, independientemente. La esperanza del
+número de configuraciones es
+`≤ n^{k₀} · n^{2r} · ((k₀+1)^t 2^{−k₀})^r ≤ exp( ln n · [k₀ + 2r + rt] − r k₀ ln 2 )` (usé `k₀+1 ≤ n`),
+y `r k₀ ln 2 ≥ 2 k₀ ln n`, luego el exponente es `≤ −ln n·(k₀ − r(t+2)) = −ln n → −∞`. ∎
+Consecuencia: en `G(n,½)`, respecto de cualquier `U` de orden `≥ (t+2)(2log₂n+2)+1`, los intercambios de casi
+gemelos corrigen déficit `L¹` total `≤ 2t·log₂ n + O(t)`. No hay `n^{c'}` pares para ningún `c' > 0` mientras
+`t ≤ n^{c''}/(5 log₂ n)`.
+
+**2.2 · PROBADO (elemental, escrito acá). `F(G(n,½)) ≤ C n^{4/5}` a.a.s.**
+Partir un `k`-conjunto en mitades `X, Y`. Condicionado a `G[X]`, para `d` fijo cada `x ∈ X` necesita
+`deg_Y(x) = d − deg_X(x)`: sucesos independientes en `x`, cada uno de probabilidad `≤ C₁/√k`. Luego
+`P(G[K] regular) ≤ k (C₁/√k)^{k/2}` y la esperanza de `k`-conjuntos regulares es
+`≤ (en/k)^k · k · (C₁/√k)^{k/2} → 0` si `k ≥ C n^{4/5}`. ∎
+(Con el conteo fino de regulares, McKay–Wormald, saldría `n^{2/3+o(1)}`; **cita no leída acá**, y `MAPA.md` l.103
+dice «el primer momento explica `F(G(m,½))`». No lo uso.)
+
+**2.3 · REFUTADO: L1(c, c', c'', t) para todo `c > 4/5`, `c', c'' > 0`, `t ≤ n^{c''}/(5 log₂ n)`.** Testigo
+`G(n,½)`, por 2.1 + 2.2. **Alcance real: chico.** Como `f(n) ≤ C√n`, la meta `F(n) ≥ n^c` es falsa para `c > ½`;
+la refutación cae en el rango donde la ruta no apuntaba. Para `c ≤ ½`, `G(n,½)` **no** cumple la hipótesis
+(`F(G(n,½))` es polinomial con exponente `≥ ½` según la nota N del repo, no releída) y L1 no queda refutado.
+
+**2.4 · PROBADO (corolario de 2.1; es el corte útil). L1 no se deduce de las consecuencias estructurales
+conocidas de `F < n^c`.** `G(n,½)` cumple a.a.s. toda la lista de `06` (según su tabla, l.20: `hom < n^c`,
+densidad en `[n^{−c}, 1−n^{−c}]`, clases de gemelos `< n^c`) y además `F < n^{4/5}`, y viola la conclusión de L1.
+Luego toda prueba de L1 para `c ≤ ½` tiene que usar `F(G) < n^c` de un modo que distinga `c ≤ ½` de `c = 4/5`:
+ninguna herramienta del repo hace eso. En particular el palomar de trazas da gemelos sólo respecto de `|S| ≤ log₂ n`.
+
+**2.5 · PROBADO (elemental). Con gemelos exactos y perfectos, la absorción equivale a una relajación de pesos, no
+a un teorema.** Si `H` tiene `N = 2n` vértices partidos en `n` pares de gemelos no adyacentes, entonces
+`H = G[I₂]` (blow-up del cociente `G`): si `u, u'` y `v, v'` son gemelos, `u~v ⟺ u'~v ⟺ u'~v'`. Un inducido de `H`
+es un peso `w: V(G) → {0,1,2}`, y es `d`-regular sii `Σ_{u ∈ N_G(v)} w_u = d` para todo `v` con `w_v > 0`. Luego
+«todo `H` con apareamiento perfecto de gemelos tiene `F(H) ≥ N^{γ}`» ⟺ **(W_γ)**: «todo `G` de `n` vértices admite
+`w ∈ {0,1,2}^V` regular en ese sentido con `Σw ≥ (2n)^γ`». (W_γ) se sigue de `F(n) ≥ (2n)^γ` y no se sabe que sea
+más fácil: `G` es arbitrario, así que **tener `n` pares de gemelos disjuntos no restringe nada**. Togglear un par
+suma `1_{N_G(u)}` al vector de grados: corrección de soporte `≈ n/2`, no local. El absorbente local necesita
+`Δ_U` chico y no vacío, que es exactamente lo que 2.1 niega en el caso genérico.
+
+## 3. Testigos, uno por uno
+
+| Testigo | ¿Cumple `F < n^c`? | Veredicto para L1 / la ruta |
+|---|---|---|
+| T1 `G(n,½)` | sólo para `c > 4/5` (2.2; `> 2/3` con cita no leída) | **L1 REFUTADO ahí** (2.3). Para `c ≤ ½` es vacuo, pero mata toda prueba que use sólo `hom`/densidad/gemelos (2.4). PROBADO |
+| T2 `G ⊔ Ḡ` | sí si `G` lo cumple (`F ≤ 2F(G)`, del repo, 05/09) | Para `U ⊂ V(G)`, todos los vértices de `Ḡ` son gemelos **exactos** respecto de `U` (traza vacía): `n/2` pares «casi gemelos» sin poder de absorción. Por eso L1 exige `Δ_U ≠ ∅`; el enunciado sin esa cláusula es trivialmente cierto e inútil. PROBADO (una línea) |
+| T3 `Q_t[G]` | `F` crece `≤ 2t` (repo, B §11; no releído) | Fabrica módulos y gemelos sin subir `F`. **PARCIAL:** no verifiqué la definición de `Q_t` del repo; el análogo que sí probé es `G[I₂]` (2.5): `n` pares de gemelos exactos y la absorción se reduce a (W_γ) |
+| T4 Paley, circulantes primos | no (`F = p`, son regulares) | Hipótesis falsa: vacuos para L1. Sirven al revés: `F` máximo con **cero** casi gemelos (`|N(a)ΔN(b)| = (p±1)/2` en Paley, conteo estándar de SRG conferencia), o sea, casi gemelos no son necesarios para `F` grande. Para `R − v` ver `07` (PARCIAL, sin gate): ahí el regular grande no sale por absorción. Sin cuenta nueva |
+| T5 «código-ventana» | **ABIERTO** (no hay `F` calculado en `COLAe_sintesis`) | Por construcción las filas `u ∉ W` restringidas a `W` (`|W| = m/2`) son palabras de un código: candidatas naturales a casi gemelos respecto de `W`. Es el único testigo de la lista donde L1 podría valer con `U = W`. No medido: **falta** |
+
+## 4. Control chico
+
+Ver §6 (se agrega si alcanza el tiempo; si esta sección queda vacía, **no hay control hecho**).
+
+## 5. Qué no queda probado · primer paso que falla · siguiente paso
+
+- **Qué no:** L1 para `c ≤ ½` (ABIERTO; si `F(n) ≥ n^c` fuera cierto, L1 es vacuamente cierto y tan difícil como la
+  meta). L2 (absorción) no se escribió. Los grados de los propios `a_i, b_i` no se trataron.
+- **Primer paso que falla (sublema que falta):** «`F(G) < n^c`, `c ≤ ½` ⟹ existe `U`, `|U| ≥ n^{c''}`, tal que la
+  familia de trazas `{N(v) ∩ U}` tiene `n^{c'}` pares disjuntos a distancia de Hamming en `[1, t]`». Por 2.4 no sale
+  de nada de lo que el repo sabe deducir de `F` chico; por 2.1 es falso en el caso genérico con `F ≤ n^{4/5}`.
+- **Variante mínima que esquiva 2.1:** cambiar pares por **conjuntos**: `A` sale, `B` entra, `|A| = |B|`, con
+  `|N(x) ∩ B| − |N(x) ∩ A|` prescrito en `U`. Eso ya no es «casi gemelos»: es el sistema entero original (2.5), sin
+  localidad. No veo versión intermedia.
+- **Siguiente paso concreto:** medir T5: en el host código-ventana a `m = 64, 128`, contar pares disjuntos con
+  `1 ≤ |Δ_W| ≤ 2` y `F` (CP-SAT, en la VM). Si `F` es chico y hay muchos pares, es el primer caso no trivial de L1;
+  si `F` es grande, la ruta no tiene ningún testigo a favor.
+
+ESTADO: PARCIAL — L1 queda refutado sólo para `c > 4/5` (testigo `G(n,½)`, primer momento) y sin prueba para `c ≤ ½`; falta el sublema de §5, que no puede salir de `hom`, densidad ni gemelos exactos.

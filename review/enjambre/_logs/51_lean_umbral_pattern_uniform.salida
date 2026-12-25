@@ -1,0 +1,13 @@
+El umbral explícito de `pattern_uniform` quedó **PROBADO**: compila en Lean sin `sorry`, sólo con `propext`, `Classical.choice` y `Quot.sound`. Es trabajo de un agente y no tiene gate.
+
+- **Umbral:** para todo `δ > 0` y `C : ℕ`, la conclusión original vale para todo `N ≥ N₀` (con `L = log N`), donde `N₀ ≤ exp(exp(max(120, (400·C/δ)^{1/23}))) + 1`. No queda ningún `∀ᶠ` dentro del lema. La lectura de los informes 16, 22 y 23 pedía `log L ≥ 400C/δ`; alcanza con la raíz 23 de eso.
+- **No se puede bajar de nivel:** si `C ≥ 1`, todo umbral válido `T ≥ 4` en `L` cumple `T ≥ exp((50·C/δ)^{1/23})`. La altura en `C/δ` es exacta: 1 en `L`, 2 en `N`.
+- **Altura `exp₄`:** si `400·C/δ ≤ exp₂(X)` con `X ≥ 2`, basta `N ≥ exp₄(X)`.
+
+**Lo que no está probado:** que `δ` y `u` cumplan esa hipótesis en función de la constante de Erdős 82. Eso sigue siendo la lectura del informe 16, así que `exp₄` en esa constante es condicional. Tampoco propagué el umbral a `restoration_uniform` ni a los lemas que lo usan.
+
+**Siguiente paso:** hacer lo mismo con `restoration_uniform` y después acotar `1/δ` en Lean.
+
+El informe es `review/enjambre/51_lean_umbral_pattern_uniform.md`. El código está en `review/enjambre/_gate51/`: `Umbral.lean` tiene el umbral y la recíproca, y `Altura.lean` agrega el corolario de `exp₄`. Cada uno tiene su log.
+
+ESTADO: PROBADO — umbral explícito compilado, con recíproca; `exp₄` en la constante de Erdős 82 sigue dependiendo de la lectura de `δ` y `u`.

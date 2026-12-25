@@ -1,0 +1,20 @@
+La tabla de Part028 y Part029 está terminada, con estado PARCIAL. **Ninguna de las 39 líneas con `∀ᶠ` pide `n` por encima de `exp₄`**, así que este rango no refuta la lectura candidata. No quedó ninguna fila SIN DECIDIR. El conteo coincide con el esperado (22 y 17).
+
+| Altura en `n` | Filas |
+|---|---|
+| `exp₄` o más | 0 |
+| `exp₃` | 13 |
+| `≤ exp₂` | 23 |
+| No es un umbral en `n` | 3 |
+
+- **De dónde sale `exp₃`:** estos filtros son de la rama `SplitLemma`, que los recortes 02 y 03 no tocan. El tamaño lo fija el factorial `divisor`, y el umbral queda en `exp₃(O(C³ log⁴ C))`.
+- **La fila más cara** es `control_sizes` (Part029:610). Como condición pide `L ≥ H^{2048}`, donde `H` es la longitud que contiene ese factorial. La prueba de Lean pierde además un factor absoluto cercano a `2³²` en `log L`. No cambia la altura, pero pesaría si alguien calcula desde qué `n` vale la cota.
+- **Fuera del camino a `target`:** nueve líneas. Son `Tiny.absorb`, `Small.scale` y las siete de `DirectScale.choices`.
+
+**Lo que falta:** las alturas suponen escalas mínimas. El código elige `d_q`, `d₁` y la escala binaria con `.exists` (Part035:1733, 1753 y 1846), así que el término compilado no acota esos valores.
+
+Es la lectura de un solo agente, sin gate. Al comparar con el otro lector, las diferencias más probables están en las filas que son hipótesis: les puse la altura de la instancia que reciben.
+
+El informe está en `review/enjambre/29_umbrales_028_029_b.md`, con el script de control incluido.
+
+ESTADO: PARCIAL — 39 filas, 0 en `exp₄` o más y 0 SIN DECIDIR; este rango no refuta la lectura.

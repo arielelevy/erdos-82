@@ -1,0 +1,15 @@
+El encargo 108 está terminado: la fila `exp₄` número 3 es `CBS.tilt_window` (`Part008:1032`), y su versión con `N₀` explícito compila con los tres axiomas habituales. El informe está en `review/enjambre/108_lean_fila_exp4_03.md` y el Lean en `review/enjambre/_gate108/Fila.lean`.
+
+- **Compilación:** la única corrida completa dio rc 0, sin `sorry`, y el archivo no cambió después. En esta sesión empecé una repetición y la corté sin resultado, porque el disco estaba saturado por los otros frentes.
+- **Umbral (PROBADO):** la conclusión vale para todo `n ≥ ⌈exp(exp((6A/η)^{1/56}))⌉`. Es `exp₄` si `1/η` tiene altura 2; esa altura la tomo de los informes 16 y 48, no la rehíce.
+- **Solapamiento:** `49_…` ya tenía la misma cota para este lema, y la leí antes de escribir. Lo nuevo acá es la parte de `exp₃`.
+- **Numeración:** si se cuentan las dos definiciones que agrega `45_…`, la tercera fila sería `log_power_large`. Su versión explícita también está probada en el mismo archivo.
+
+**¿Baja a `exp₃`?** Cambiar los exponentes 80 o 24 no alcanza. Quedan dos vías:
+
+- **Cambiar la constante `η`:** si `1/η` baja a altura 1, el umbral queda en `exp₃` (PROBADO en Lean). Que `1/η` baje depende del recorte de `40_…`, cuyo gate no decidió nada en la copia que tengo (PARCIAL).
+- **Cambiar la definición de `tol`:** con `A·L·exp(−√log(AL))` este lema baja a `exp₃` aunque `1/η` siga en altura 2 (PROBADO en Lean). Para la prueba completa sigue ABIERTO: el lema del pool da un error con exponente fijo `M = 1100`, y la tolerancia nueva pediría más que cualquier exponente fijo.
+
+Bajar sólo esta fila no baja el máximo: según las tablas, `prior_density` y `pattern_uniform` siguen en `exp₄`. El siguiente paso que propongo es terminar el gate de `40_…`.
+
+ESTADO: PROBADO — `tilt_window` con `N₀` explícito compila con los tres axiomas habituales; bajarlo a `exp₃` en la prueba completa queda PARCIAL.

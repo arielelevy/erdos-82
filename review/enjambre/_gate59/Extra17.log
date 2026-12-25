@@ -1,0 +1,25 @@
+Extra17.lean:18:0: warning: automatically included section variable(s) unused in theorem `Gate17.radius_le`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Gate17.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate17.avg_deficit_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate17.no_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gate17.no_bound : ∃ S x D,
+  Bounty.Regular82.Assembly.CanCorrect D 32 2 ∧
+    ∀ (a : ℕ), ∃ G x y v o w, Bounty.Regular82.Assembly.Ready G D x y v o w (2 * a + 2) 32 1 32
+@Gate17.product_bound : ∀ {V S X Y Ω J : Type} [Fintype V] [inst : Fintype S] [inst_1 : Fintype X] [inst_2 : Fintype Y]
+  [inst_3 : Fintype Ω] [inst_4 : Fintype J] {q : ℕ} {G : SimpleGraph V} {D : Bounty.Regular82.Bank.Design q S}
+  {x : X → V} {y : Ω → Y → V} {a : Bounty.Regular82.Bank.Vertex S → V} {o : X → Bool}
+  {w : Y → Bounty.Regular82.Bank.Word q} {μ ν : Bounty.Regular82.Selection.Law Ω} {B : Ω → Y → X → ℝ} {E : J → Ω → Prop}
+  {F : X → Y → Ω → Prop} {d m : ℕ} {U : ℤ} {R p ε α β H δ : ℝ},
+  Bounty.Regular82.Assembly.Sample G D x y a o w μ ν B E F d m U R p ε α β H δ →
+    Bounty.Regular82.Assembly.CanCorrect D m (Fintype.card Y) →
+      ∀ [Nonempty X], ↑(Fintype.card X) * ↑(Fintype.card Y) < (↑(Fintype.card S) + 1) ^ 2
+'Gate59.B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate59.fixed_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate59.sum_from_rowbound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate59.choose_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

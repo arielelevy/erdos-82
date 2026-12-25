@@ -1,0 +1,18 @@
+El mapa de `Part007.lean` está terminado en `review/enjambre/137_mapa_part007.md`, con `ESTADO: PARCIAL`, como pide el encargo. Cubre los 121 teoremas del archivo, sus 42 definiciones y sus 5 estructuras.
+
+**Lo que ya estaba:** el informe había quedado completo. Volví a compilar el script tal como está pegado y compila con los tres axiomas habituales.
+
+**Lo que agregué:** cerré el pendiente sobre `atom_halving` (Part033:100). Sus constantes son mucho más flojas de lo necesario.
+
+Quedan entonces dos mejoras compiladas en Lean, **las dos sin gate**:
+
+| Dónde | Antes | Ahora | Hasta dónde compila |
+|---|---|---|---|
+| `cap_contraction` (Part008) | `13C` | `9C` | hasta el teorema final, dentro del recorte del frente 40 |
+| Exponente `2/α` de `lengthScale` (Part033) | ≈ 7,1·10⁶ | ≈ 1,07·10⁴ | hasta `atom_power` (Part033:275) |
+
+- **Alcance:** las dos bajan exponentes; **ninguna baja la altura `exp_k`** del umbral.
+- **Falta en la segunda:** no la propagué al resto de Part033 ni a Part034–035.
+- **Tolerancia `(log L)^{−80}`:** nada en `Part007.lean` la obliga a ser polilogarítmica. La traba está afuera: el pool entrega a lo sumo unas `(log L)^{83}` celdas, y achicarla más pide más que eso.
+
+**Siguiente paso:** un gate de otro agente sobre las dos mejoras. Los scripts y las instrucciones para repetirlas están en el informe. Para bajar de altura hay que mirar la cantidad de celdas en `Part000:499`, no este archivo.

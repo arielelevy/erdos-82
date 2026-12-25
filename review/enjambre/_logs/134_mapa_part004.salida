@@ -1,0 +1,15 @@
+El mapa de `Part004.lean` está entregado en `review/enjambre/134_mapa_part004.md`, con los siete puntos del encargo. Leí el archivo entero (2218 líneas), aunque las pruebas de 1838–2218 sólo por arriba; de los demás archivos vi líneas sueltas por `grep`. Sin cómputo y sin recompilar nada.
+
+- **Qué es el archivo:** construye el «banco» de slots (`Bank.universal`, l. 1303) y lo pone a escala (`Bank.scaled`, l. 1697). Además trae tres cajas de herramientas que usan Part005, Part013, Part014 y Part029: `dense_subset`, `Flat` y Walsh. No hay ninguna cota de `F(n)` acá; Part014:1438 lo usa con `L = log n`.
+- **Los `∀ᶠ`:** son cuatro (l. 1535, 1605, 1697, 1718), todos en `L`, con umbral de una exponencial de una constante. Con `L = log n` quedan en altura `exp₂` en `n`: ninguno supera `exp₄`. Es lectura mía de los `filter_upwards`, sin gate, y las constantes `K` y `C` no tienen valor numérico.
+- **Dónde se pierde:**
+  - `trialFactor = 2^648` (l. 1469), que Part014:1427 exponencia como `exp((expandedBound C+2)·log n/(log log n)^4)`.
+  - Factores `2^{|I|}` por desigualdad triangular sobre los caracteres de Walsh (l. 2045–2121).
+  - `e^{1/r}` en `dense_subset` (l. 1811).
+  - `(h+1)²` en el tamaño del banco (l. 617).
+- **Hallazgo fuera del archivo:** Part029:1682 llama a `dense_subset` con un `r` que su estructura `Scale` fuerza a `r ≤ 1/(32·l²)`, o sea una pérdida de al menos `e^{32·l²}` en el tamaño. No leí qué vale `l` en función de `n`: si crece, es candidato a cuello; si es constante, es sólo constante.
+- **Cambios baratos propuestos (tres, ninguno escrito ni compilado):** achicar el alfabeto de `trialFactor`, usar Parseval en `walsh_error`, y cambiar el potencial de `dense_subset`. Los dos primeros sólo mejorarían constantes y umbrales, no la altura de la torre. Ninguno toca `tilt_window`, `prior_density` ni `pattern_uniform`, que no están en este archivo.
+
+Queda sin verificar que el `I` de `flat_of_corr` sea `Enlarged`: lo infiero por la forma de Part014:1427. El siguiente paso es leer dónde se instancia `Part029.Scale` (Part029:1859 y 1927) y Part014:1400–1480.
+
+ESTADO: PARCIAL — mapa de lectura; cubiertos 20 ítems principales (unos 45 lemas nombrados) de los 116 teoremas y 55 definiciones del archivo.

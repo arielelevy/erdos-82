@@ -1,0 +1,45 @@
+'Bounty.Regular82.Update.trials_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Update.trials_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tres.Umbral.tilt_window_80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tres.Umbral.tilt_window_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tres.Umbral.tilt_window_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Pool.pool_flat_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Gate15.choose_budget_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tres.CBS.tilt_window_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tres.Tilt.power_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tres.ScaleCB.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tres.Post.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tres.construct_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tres.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'target_tres' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gate19.tilt_window_b: existe true, usado true
+Bounty.Regular82.Gate15.choose_sparse_log: existe true, usado true
+Bounty.Regular82.Pool.four_at_once: existe true, usado true
+Tres.Scale.tol: existe true, usado true
+Tres.Post.parameters: existe true, usado true
+Erdos82.F: existe true, usado true
+Bounty.Regular82.Scale.tol: existe true, usado false
+Bounty.Regular82.CBS.tilt_window: existe true, usado false
+Bounty.Regular82.Support82.choose_sparse: existe true, usado false
+Bounty.Regular82.Pool.get_smalls: existe true, usado false
+Bounty.Regular82.Pool.get_ordinary: existe true, usado false
+Bounty.Regular82.Tilt.eventually_power: existe true, usado false
+Bounty.Regular82.Pool.get_ordinary: existe true, usado false
+Bounty.Regular82.Tilt.eventually_power: existe true, usado false
+Bounty.Regular82.Pool.PoolLemma: existe true, usado false
+Bounty.Regular82.Post.parameters: existe true, usado false
+Bounty.Regular82.exclude: existe true, usado false
+Bounty.Regular82.construct_sample: existe true, usado false
+Bounty.target: existe true, usado false
+Tres.lean:4080:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat MessageData 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  MessageData
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Tres.lean:4083:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd MessageData ℕ MessageData
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+constantes nuevas: 389; axiomas: [Quot.sound, Classical.choice, propext]

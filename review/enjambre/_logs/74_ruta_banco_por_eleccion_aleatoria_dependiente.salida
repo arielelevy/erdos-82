@@ -1,0 +1,16 @@
+El informe del encargo 74 está terminado y cierra en `ESTADO: REFUTADO`. La primera mitad del núcleo es cierta y la segunda es falsa. No tiene gate.
+
+- **Existencia del conjunto: PROBADO.** Todo grafo de `n` vértices, o su complemento, tiene un `S` de orden `≍ √n` donde todo subconjunto de hasta `≍ ¼ log₂ n` vértices tiene al menos `√n/2` vecinos comunes fuera de `S`. No hace falta suponer `hom < n^c`. El orden `log n` de esos subconjuntos no se mejora en `G(n,½)`.
+- **«Eso alcanza para corregir grados»: REFUTADO.** En la unión completa `H ∨ H'`, con `S = V(H)`, todo subconjunto de `S` tiene a todo `H'` como vecinos comunes. Aun así, ningún vértice de afuera cambia una diferencia de grados en `S`. Si la implicación valiera, contendría al problema original.
+- **Variante con signo: REFUTADA bajo `hom < n^c`.** Pide que toda traza sobre ternas de `S` aparezca afuera. Falla en potencias lexicográficas `Q^{[d]}` para cualquier `S` mayor que una constante. Bajo la hipótesis más fuerte `F < n^c` queda ABIERTA.
+- **Límite adicional: PROBADO.** Aun con todas las trazas hasta orden `ε log n`, corregir un conjunto prefijado de orden `k` puede exigir `Ω(k log t/log n)` vértices agregados, donde `t` es ese número de agregados.
+
+**Antecedente:** el repo ya descartaba esta técnica por falta de densidad. Ese motivo no vale acá, porque se puede pasar al complemento; por eso no lo marqué `CORTADO`.
+
+**Control:** en `Q[Q]` con `Q` = Paley 29, las ternas que contienen un vértice fijo fallan exactamente donde dice la prueba: 0 completas de 34.104 con dos vértices en un bloque y uno en otro, y todas completas en los demás casos.
+
+**Sin analizar:** la corrección de grados en Paley, en circulantes primos y en parte del host código-ventana.
+
+**Siguiente paso:** no seguir con esta técnica. Falta un enunciado que controle todas las coordenadas a la vez, eligiendo el conjunto y sus correctores juntos; es el mismo hueco que señalan los informes 41 y 42.
+
+El informe está en `review/enjambre/74_ruta_banco_por_eleccion_aleatoria_dependiente.md`.

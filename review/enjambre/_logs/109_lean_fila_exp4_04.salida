@@ -1,0 +1,11 @@
+Encargo 109 terminado: `review/enjambre/_gate109/Fila.lean` compila (rc 0, sin `sorry`) con los tres axiomas habituales, y el informe está en `review/enjambre/109_lean_fila_exp4_04.md`.
+
+- **Fila elegida:** la cuarta de la lista `exp₄` de las tablas 20 a 33 es `CBS.pattern_uniform` (Part008:1339–1340). Es la misma que ya trató el frente 51; reusé de ahí dos pruebas casi literales (`raw_two` y `necessary`), así que no es una verificación independiente de 51.
+- **Umbral rehecho:** Howe pide `log L ≥ 400·C/δ`, pero lo que hace falta es `(log L)^23 ≥ 400·C/δ`. La raíz 23 no cambia la altura: sigue siendo `exp₄`, condicionado a que `(u+1)/δ` tenga altura 2, cosa que tomo del informe 16 y del gate 48 y no está en Lean.
+- **Versión con `N₀` explícito (`fila_N0`):** para todo `δ > 0` y `C : ℕ`, la conclusión del lema vale con `L = log N` para todo `N ≥ ⌈exp(exp(max(120, (400·C/δ)^{1/23})))⌉`.
+- **Recíproca (`necessary`):** si la conclusión vale en `L ≥ 4` con `C ≥ 1`, entonces `50·C/δ ≤ (log L)^23`. El umbral no admite nada mejor que esa raíz.
+- **¿Baja a `exp₃`?** Cambiando una constante, no: cualquier exponente fijo en `senders` da otra raíz y la misma altura (compilado sólo para el 24; para exponente general es la misma cuenta a mano). Cambiando la definición de `senders` a `L/exp(√(log L))`, este lema solo sí bajaría (`variante_sqrt`, compilado). La cadena no: esa definición viola los pisos de `many_regular` y `count_tolerance` que da el informe 39, que leí pero no recompilé.
+
+La lista de filas la armé con `grep` sobre las tablas y sus resúmenes, sin releer las 14 fila por fila.
+
+ESTADO: PROBADO — el archivo compila con los tres axiomas y el enunciado dice lo pedido; la altura `exp₄` depende de la lectura de `(u+1)/δ`.

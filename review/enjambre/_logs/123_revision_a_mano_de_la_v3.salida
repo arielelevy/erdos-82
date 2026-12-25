@@ -1,0 +1,14 @@
+La revisión está terminada: **ningún paso de las pruebas nuevas de la v3 falla**. Doy por supuestos los teoremas citados de Barvinok–Hartigan e Isaev–McKay, que no abrí. Los enunciados coinciden con H, I, K y N. El informe queda en `ESTADO: PARCIAL` por una frase que falla y dos puntos sin decidir.
+
+- **Lo que falla:** el resumen (l. 69–71) dice que las dos hipótesis «are proved here», pero la Prop. 4.3 enuncia una constante `K₀` donde la v2 pedía `1+o(1)`. El texto exacto de la salvedad está en la sección 3 del informe.
+- **Un resultado nuevo, sin gate:** la prueba ya escrita da `1+o(1)` en todo el rango `2 ≤ κ ≤ c₀y`, porque las constantes 2, 4 y `K₀` sólo absorben errores que tienden a 0. Si un gate lo confirma, el resumen puede quedar como está, cambiando la Prop. 4.3. No mejora el Teorema 1.4.
+- **Al integrar con la v2:** `c₀`, `C₀`, `m` y `M` ya significan otra cosa ahí, y la lista final del `.tex` no lo avisa. El informe trae otros ajustes menores de redacción y de cita.
+- **Sin decidir:**
+  - La compilación, porque acá no hay LaTeX.
+  - Lo que la v3 dice del borrador de Charroin, que no está en el repo. Es compatible con el informe interno del 14/12.
+
+**Recomendación:** aplicar ya la salvedad y pasar a la versión con `1+o(1)` sólo después de un gate.
+
+Esta lectura es de un solo agente y no fue a ciegas: vi los dictámenes de gates anteriores. **No reemplaza tu revisión a mano**, así que la frase «has not yet been checked by hand» tiene que quedar. No edité el `.tex`. Escribí un script de control en `/tmp`, fuera de la carpeta permitida, y ya lo borré; el código está en el informe.
+
+El informe es `review/enjambre/123_revision_a_mano_de_la_v3.md`.

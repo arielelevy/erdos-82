@@ -1,0 +1,17 @@
+El informe está entregado en `review/enjambre/81_ruta_potencial_para_el_pelado.md`, con **ESTADO: PARCIAL**: no hay ningún potencial no tautológico con el primer lema probado.
+
+- **El lema del potencial es equivalente al objetivo (PROBADO, elemental).** Enunciado: `Φ ≥ 1` en los no regulares, `Φ ≤ m^A`, y en todo no regular existe `v` con `Φ(G − v) ≤ (1 − 1/m)^a Φ(G)`. Vale si y sólo si `F(n) ≥ n^{1 − A/a}`, usando `Φ = (m/F)^a` para la vuelta. Sin restringir la clase de `Φ` la ruta no reduce nada, y por el techo `O(√n)` ningún potencial da `c > ½`.
+- **Identidad exacta para la varianza (PROBADO).** El promedio sobre `v` de `Φ_var(G − v)` es `Φ_var·(1 − 3/m − 4/(m(m−1))) + d̄(1 − d̄/(m−1))`. El término aditivo `Θ(m)` no depende de `Φ` y es lo que frena al pelado ingenuo.
+- **La varianza queda REFUTADA como potencial en Paley menos un vértice.** `Φ_var(P − v) = (p−1)/4` y, para todo `u`, `Φ_var(P − v − u) = (p−3)/2 − 1/(p−2)`: todo segundo borrado casi la duplica. La cuenta sobre todo `V` da `s(p−1)(p+s)/(4p) − 2e(S)` para cualquier `S`, así que esa suma no depende de qué se borra mientras `s = o(p)`. Que eso alcance a todo potencial función de los dos primeros momentos (para `s = o(√p)`) lo afirmo en el informe con una cota del término de `S` que no escribí; tomalo como PARCIAL.
+- **HG4 no es un entierro de esta ruta.** Mide otro pelado: borrar por ventana de grados, iterando, contra un presupuesto de bits. La ruta no queda CORTADA por esa cita.
+- **Testigos.**
+  - `G(n,½)` impone `a ≤ 2A`.
+  - `G ⊔ Ḡ` excluye potenciales aditivos por componentes.
+  - `Q_t[G]` no da contradicción.
+  - Paley obliga a que `Φ` baje mientras la varianza sube; el `F` verdadero ahí es `≥ (p−1)/2`, por `N(v)`.
+  - El host código-ventana queda ABIERTO: tiene grados y espectro de gnp, y no derivé nada más.
+- **Control (medido, no prueba asintótica).** La identidad y las fórmulas de Paley dan cero fallas en aritmética exacta (`p ≤ 101`). El pelado codicioso exacto por varianza en `G(n,½)` llega a regular recién en orden 4 a 9 para `n = 60, 120, 240`, sin crecer con `n`. El script está en el informe y lo volví a correr tal como quedó pegado.
+
+**Lo que falta:** el sublema es Q₀ en forma de potencia, `F(R − v) ≥ m^c` con testigo construido por borrados, que es el objeto del frente 07. Recomiendo no abrir un frente de potencial aparte.
+
+No leí los informes 06 y 13 (sólo un grep, que no muestra esta ruta) ni el resto de 07 más allá de §1–2. Queda sin decidir la clase «`Φ` función sólo de la sucesión de grados».

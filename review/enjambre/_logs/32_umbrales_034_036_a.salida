@@ -1,0 +1,23 @@
+Informe entregado en `review/enjambre/32_umbrales_034_036_a.md`: ninguna de las 34 filas supera `exp₄`, pero 3 quedaron SIN DECIDIR.
+
+**Conteo.** `grep -c "∀ᶠ"` da 15, 19 y 0: coincide con lo esperado.
+
+**Qué es el rango.** Part034–036 es la rama `Update.Trials` ⇒ `SplitLemma`, no `Post.parameters`. Los parámetros de la tabla de 16 no aparecen acá, así que los recortes 02 y 03 no lo tocan.
+
+**Resultado, como lectura (PARCIAL):**
+- **`> exp₄`:** ninguna.
+- **En `exp₄`:** ninguna.
+- **En `exp₃`:** 3 filas, Part034:774 (`type_priority_cost`) y Part035:233 y 293 (`selection_record`, `selection_window`). El motivo es el factorial de `Packet.fixedUnit` (Part034:481), `∏_q (2·d_q)!`, con `d_q` de altura 1. Ese factorial entra al largo `H` del paquete, y los umbrales sobre `L` son polinomiales en `H`.
+- **Por debajo de `exp₃`** (`exp₂` de un polinomio en `C`): 5 filas, las de la prueba no binaria (`coset_scales` pide `L ≥ 4·2^{2j}` con `j` polinomial).
+- **`≤ exp₂`:** 9 filas.
+- **Sin altura en `n`:** 5 filas son escalas `d`, `D`, `b` y no umbrales en `n`; 7 son hipótesis de un lema; 1 vale siempre; 1 (`nonbinary_obstruction`, Part034:232) no tiene usos.
+- **SIN DECIDIR:** 3 filas, Part035:1674 (`direct_for_types`), 1935 (`direct_strong`) y 1965 (`direct`). Heredan `pretrial_eventually` (Part030:622), fuera de mi rango. No leí `scheduled_eventually` (Part029:648) ni sus definiciones; lo demás de esas filas queda en `exp₃`. La 1935 está en el camino a `target`; la 1965 no tiene usos.
+
+**Salvedades:**
+- No leí `scales`/`weights` (Part001): tomo de 16 que `1/σ` es potencia de `C` y supongo lo mismo de `1/ρ`, que la tabla de 16 no trae. Si `1/ρ` fuera de altura 1, las filas `exp₃` seguirían por debajo de `exp₄`.
+- No leí los cuerpos de `Tiny.mul`, `Tiny.add` ni `Tiny.pow`: doy por bueno que reparten el exponente en fracciones fijas.
+- Los `d_q` y `D` salen de `.exists`; uso la lectura con escalas mínimas, la misma convención de 16.
+
+**Siguiente paso.** Cotejar con quien leyó Part028–030 la fila de `scheduled_eventually`: con eso se cierran las tres filas sin releer este rango. Conviene además agregar a la tabla de 16 la fila del factorial de `fixedUnit`.
+
+ESTADO: PARCIAL — 34 filas, ninguna supera `exp₄`, 0 en `exp₄`, máximo leído `exp₃`, y 3 SIN DECIDIR por depender de `scheduled_eventually` (Part029:648), fuera del rango y sin leer.

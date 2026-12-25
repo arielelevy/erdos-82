@@ -1,0 +1,32 @@
+El informe está entregado en `review/enjambre/26_umbrales_014_017_032_033_a.md`, con las 36 filas (el conteo coincide: 16, 6, 0, 1, 5 y 8).
+
+**ESTADO: PARCIAL.** Ninguna fila de mi rango pide `n > exp₄` en el camino con los dos recortes; hay 1 en `exp₄` y 5 SIN DECIDIR.
+
+- **En `exp₄` (1):** `Post.parameters` (Part014:1526), derivada; es el cuello que el informe 16 ya contaba. Sólo verifiqué la lista de su filtro, no los componentes, que están fuera de mi rango.
+- **SIN DECIDIR (5):**
+  - `local_splits` (Part014:1147), `get_ordinary` (Part015:65) y la definición `Trials` (Part017:516) heredan el umbral de `SplitLemma`, que se prueba en Part034–036.
+  - `eventually_matrix` (Part014:1634) hereda `eventually_condition` (Part013:560).
+  - `uniform_priority_cost` (Part032:1708) depende de una hipótesis `Tiny D` cuyo `D(L)` se define en Part034–035.
+- **Sólo en el camino original (5):** `Extraction`, `get_blocks`, `get_smalls` (dos apariciones) y `fixed_piece_rate`. Llevan la torre de `ξ`; `Flat03` no las usa. No calculé su altura en el camino original.
+- **El resto (25):**
+  - 5 en `exp₃`: `eventually_slack`, `tuningB`, `tuningA`, `eventually_prepare`, `bank_preparation`.
+  - 5 acotadas por `exp₃`: `Reassembly`, `reassembly_budget`, `coset_scales` y sus dos derivadas.
+  - 6 en `≤ exp₂`.
+  - 5 de Part033 que corren sobre la escala de longitud `d` o `D`, no sobre `n`.
+  - 1 hipótesis.
+  - 3 de `eventual_window_room`, que nadie llama en el proyecto.
+
+Dos precisiones respecto del informe 16, sin cambio de altura:
+- En `tuningA` la condición que manda es `log log n ≥ 1/min(ξ/8, σ/4096)` (Part014:1357), no `log n ≥ 2 log 2/ξ`.
+- `error_window` con `M = 1100` pide `log log n ≳ 2^{551}`: constante absoluta, el mayor número explícito del rango.
+
+Lo que di por bueno sin seguir está listado en el informe; lo que más pesa:
+- que `|log ρ|` de la riqueza tenga altura ≤ 1 (entra en `eventually_slack`);
+- `D/σ = O(X)`, dato del informe 16;
+- que `conditional_limit` llame con `M = 1100` y `B = 83`;
+- el módulo `m` y `rankRate` en `coset_scales`;
+- las auxiliares `dynamic_*` de `reassembly_budget`.
+
+Además, tres umbrales salen de límites de Mathlib sin cota explícita, así que ahí la altura es la del umbral mínimo y no una que el código exhiba.
+
+Siguiente paso: cruzar con el lector b y con las tablas de Part013 y Part034–036; con esas alturas se cierran las cinco SIN DECIDIR sin releer mi rango.

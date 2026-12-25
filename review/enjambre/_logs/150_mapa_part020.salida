@@ -1,0 +1,15 @@
+El informe está entregado en `review/enjambre/150_mapa_part020.md`, con las siete secciones pedidas y `ESTADO: PARCIAL`.
+
+`Part020.lean` es biblioteca de entropía de Shannon para medidas y kernels, sin nada propio de #82, y no incide en la tasa.
+
+- **Contenido:** entropía de una medida, información mutua, entropía de kernels con regla de la cadena, submodularidad y variables uniformes. Por los nombres de sección parece un port del desarrollo de entropía de la conjetura de Marton; no lo cotejé con el origen.
+- **Cobertura:** listé las 140 declaraciones (133 lemas, 7 definiciones) y detallé 20 con línea y enunciado. No leí las pruebas.
+- **Constantes y `∀ᶠ`:** no hay ninguna constante matemática ni ningún `∀ᶠ`, `atTop` o `Tendsto`. Los únicos números son opciones del compilador.
+- **Pérdidas y cambios baratos:** ninguno; todas las identidades y desigualdades son exactas.
+- **Dependencias:** importa sólo `Part019`; lo usan `Part021` a `Part026`.
+
+Agregué además dónde desemboca la rama, porque es lo que sirve para elegir dónde atacar. El bloque termina en `Part026` con `GGMT m (64·m³)` para `m ≥ 2`. Los archivos de grafos (`Part007`, `Part008`, `Part013`) toman `GGMT m C` como hipótesis, y se descarga en `Part027:8` y `Part034:238–335`. Con `m = 2` la constante es 512, así que no puede ser la causa de una torre de exponenciales.
+
+Quedó sin leer cómo entra `C` en las cotas de `Part008` y si el `m` de `Part034:238–306` es fijo; si creciera con `n`, `64·m³` dejaría de ser constante. El siguiente paso es leer `Part034:230–340` y la definición de `entropyConstant`.
+
+ESTADO: PARCIAL — mapa de lectura: 140 declaraciones listadas de 140, 20 con enunciado detallado, pruebas sin leer.

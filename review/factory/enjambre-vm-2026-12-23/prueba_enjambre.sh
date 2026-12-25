@@ -60,13 +60,18 @@ bash "$S" juntar >/dev/null
 # Reanudar: sólo los frentes sin fin (03) o con rc distinto de 0 (05), con --continue y guardando lo anterior.
 echo "1 2026-12-24T03:20:00Z" > "$HOME/enjambre82/logs/05_potencia_barrera_del_metodo.fin"
 bash "$S" reanudar 99999 >/dev/null 2>&1 && falla "reanudar aceptó un plazo mayor que el máximo"
+# El 05 dejó conversación guardada y sigue con --continue; el 03 no dejó ninguna y arranca de cero con su encargo.
+mkdir -p "$HOME/.claude/projects/$(cd "$HOME/enjambre82/frentes/05_potencia_barrera_del_metodo" && pwd | sed 's/[^A-Za-z0-9]/-/g')"
+: > "$HOME/.claude/projects/$(cd "$HOME/enjambre82/frentes/05_potencia_barrera_del_metodo" && pwd | sed 's/[^A-Za-z0-9]/-/g')/s.jsonl"
+antes="$(wc -l < "$HOME/args.log")"
 bash "$S" reanudar 600 || falla "reanudar devolvió error"
-[ "$(grep -c -- '-p --continue --model' "$HOME/args.log")" = 2 ] || falla "deberían reanudarse exactamente dos frentes con --continue"
-[ "$(grep -c -- '--continue --model claude-opus-5-6 .*Edit,Bash$' "$HOME/args.log")" = 1 ] || falla "el frente 03 debería reanudarse en Opus y con consola"
+[ "$(grep -c -- '-p --continue --model' "$HOME/args.log")" = 1 ] || falla "sólo el frente con conversación guardada debería llevar --continue"
+[ "$(tail -n +$((antes + 1)) "$HOME/args.log" | grep -c -- '--model claude-opus-5-6 .*Edit,Bash$')" = 1 ] || falla "el frente 03 debería reanudarse en Opus y con consola"
+[ "$(tail -n +$((antes + 1)) "$HOME/args.log" | grep -c -- '--model')" = 3 ] || falla "reanudar debería hacer la consulta de login y lanzar exactamente dos frentes"
 [ -f "$HOME/enjambre82/logs/05_potencia_barrera_del_metodo.fin.1" ] || falla "reanudar no guardó el registro anterior del frente 05"
 [ "$(bash "$S" estado | grep -c 'terminó rc=0')" = 13 ] || falla "tras reanudar deberían quedar los trece con rc=0"
 [ "$(bash "$S" reanudar 600 | grep -c 'no hay frentes cortados')" = 1 ] || falla "con todo terminado no debería reanudar nada"
-[ "$(grep -c -- '--continue' "$HOME/args.log")" = 2 ] || falla "la segunda llamada a reanudar lanzó frentes"
+[ "$(grep -c -- '--continue' "$HOME/args.log")" = 1 ] || falla "la segunda llamada a reanudar lanzó frentes"
 # Sumar: la segunda tanda agrega seis frentes al enjambre existente, tres por modelo, sin tocar los trece.
 antes="$(wc -l < "$HOME/args.log")"
 bash "$S" sumar "$T/no-existe.bundle" 600 >/dev/null 2>&1 && falla "sumar aceptó un bundle inexistente"
@@ -86,5 +91,13 @@ bash "$S" sumar "$T/repo.bundle" 600 3 || falla "sumar la tanda 3 devolvió erro
 [ "$(bash "$S" estado | grep -c 'terminó rc=0')" = 42 ] || falla "tras la tanda 3 deberían verse cuarenta y dos frentes terminados"
 [ ! -e "$HOME/enjambre82/frentes/45_conciliacion_de_umbrales" ] || falla "la tanda 4 no debería lanzarse con la 3"
 bash "$S" juntar >/dev/null
-[ "$(tar -tzf "$HOME/enjambre82/resultados.tgz" | grep -c 'resultados/informes/[0-9][0-9]_.*\.md$')" = 41 ] || falla "el tgz debería traer cuarenta y un informes"
+[ "$(tar -tzf "$HOME/enjambre82/resultados.tgz" | grep -c 'resultados/informes/[0-9][0-9]_.*\.md$')" = 42 ] || falla "el tgz debería traer cuarenta y dos informes (el 03 rehízo el suyo al arrancar de cero)"
+# Juntar: el informe propio de un frente manda sobre un borrador suyo sembrado en otro clon, aunque el borrador
+# tenga fecha posterior (pasó el 24/12: llegaban 10 líneas de un informe de 190).
+F="$HOME/enjambre82/frentes"
+printf '%s\n' 'informe final del frente 01' 'ESTADO: PROBADO real' > "$F/01_tasa_tilt_window/review/enjambre/01_tasa_tilt_window.md"
+touch -d '2026-12-24 12:00' "$F/01_tasa_tilt_window/review/enjambre/01_tasa_tilt_window.md"
+echo 'borrador viejo del 01' > "$F/20_umbrales_000_007_a/review/enjambre/01_tasa_tilt_window.md"
+bash "$S" juntar >/dev/null
+grep -q 'ESTADO: PROBADO real' "$HOME/enjambre82/resultados/informes/01_tasa_tilt_window.md" || falla "juntar trajo el borrador sembrado en otro clon en vez del informe propio"
 echo "PRUEBA OK"

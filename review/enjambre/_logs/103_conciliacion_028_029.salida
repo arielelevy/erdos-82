@@ -1,0 +1,15 @@
+El informe del encargo 103 está completo en `review/enjambre/103_conciliacion_028_029.md`, con `ESTADO: PROBADO` en el sentido de tu criterio. Es la lectura de un agente, sin gate, y no un teorema de Lean.
+
+- **Conteo:** las dos tablas traen 39 filas, en las mismas líneas, y coinciden con `grep` (22 + 17).
+- **Filas `> exp₄`:** ninguna; tampoco hay filas en `exp₄`.
+- **Filas SIN DECIDIR:** ninguna. El informe 28 dejaba trece, diez de ellas en el camino a `target`. Las diez dan `exp₃`: la peor constante es `divisor = ∏(2d_q)!`, de altura 2, y entra sólo por su logaritmo.
+- **Tabla única:** 13 filas en `exp₃`, 23 en `≤ exp₂` y 3 que no son umbral en `n`. Los dos lectores coinciden sin más en 5; las otras 34 las decidí yo, casi todas por diferencias de rótulo.
+- **Prueba original, sin el recorte 03:** ninguna de las dos tablas traía esta cuenta. Nueve filas del camino suben de `≤ exp₂` a `exp₃`, y ninguna pasa de ahí. Esta parte no tiene segundo lector.
+- **Corrección al informe 29:** las potencias de `log L` no llegan hasta `1102`, sino a unos `6·10⁸`. Es una constante absoluta: no cambia ninguna altura, pero pesaría en `n₀`.
+
+**Límites:**
+- Las alturas valen con elecciones mínimas en tres `.exists` de Part035; el término compilado no acota esos valores.
+- El argumento exacto `C⁵log⁶C` lo tomé del informe 48.
+- La lectura no es ciega: soy del mismo modelo que el lector del informe 29 y leí antes los informes 45 y 48.
+
+**Siguiente paso:** pasar la cuenta de la prueba original a quien cierre las cinco filas que el informe 45 dejó abiertas, con relectura de un agente del otro modelo.

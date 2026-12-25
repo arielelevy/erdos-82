@@ -1,0 +1,23 @@
+`prior_density` (`Part013:235`) quedó con umbral explícito y compila con los tres axiomas habituales, sin `sorry` ni avisos. La altura en `C` quedó sólo parcial.
+
+**Enunciado probado.** Para todo `δ > 0`, `d : ℕ`, `a : ℝ`, con `B = 8·2^(d+1)·a/δ`:
+
+`∃ N₀, N₀ ≤ exp(max 1 ((max 0 B)^(1/4))) ∧ ∀ L ≥ N₀, ∀ K, 0 < K → K ≤ exp(a·L/(log L)^4) → 2^(d+1)·log K ≤ δ·L/8`
+
+- **Conclusión:** es la misma del original; un lema aparte recupera el `∀ᶠ` de Howe con el mismo tipo.
+- **Los tres `∀ᶠ` del lema** (`B ≤ (log L)^4`, `0 < L`, `0 < log L`) quedan cubiertos por ese umbral; no queda ninguno sin explicitar.
+- **Versión simple:** también compila con `N₀ ≤ exp(max 1 B)`, que es la forma que el informe 16 había leído.
+
+**Altura.**
+- **En los parámetros del lema:** `N₀` es una exponencial de `(2^(d+1)·a/δ)^(1/4)` en `L`, o sea `n ≥ exp₂(max(1, B^(1/4)))`. La raíz cuarta no cambia la altura.
+- **En `C` (parcial):** el lema no menciona `C`; entra por `d`. Probé además que `Ent.choose_depth` (`Part008:417`) admite testigo `d ≤ (100C/l)·log(4D/ε) + 1`, lineal en `C`. Con eso `2^(d+1)` es exponencial en `C` y `N₀` doble exponencial en `C` (en `L`), si `a`, `l`, `D`, `δ` fueran de altura 0.
+- **Lo que no llegó a Lean:** no compuse ese testigo con el umbral, porque hay que reescribir `prior_depth`, que además trae `senders L ≥ 2^(d+1)+2` sin tasa. Tampoco fijé las alturas de `a`, `l`, `D`, `δ` en las tres llamadas, así que el `exp₄` del informe 16 sigue siendo lectura.
+
+La VM se reinició durante la sesión; la compilación final es posterior al reinicio y dio `exit 0`.
+
+Archivos en `review/enjambre/`:
+- `50_lean_umbral_prior_density.md`
+- `_gate50/Umbral.lean`
+- `_gate50/Umbral.log`
+
+ESTADO: PROBADO — `prior_density` con `N₀ = exp(max(1, (max(0, 8·2^(d+1)·a/δ))^{1/4}))` compila con los tres axiomas habituales; la altura de `B` en `C` queda PARCIAL, sin componer en Lean.

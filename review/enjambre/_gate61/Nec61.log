@@ -1,0 +1,8 @@
+'Nec61.tilt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nec61.tilt_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nec61.ready_forces_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nec61.ready_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nec61.threshold_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nec61.ready_forces_xi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nec61.tilt_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc 0

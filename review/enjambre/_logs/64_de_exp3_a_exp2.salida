@@ -1,0 +1,16 @@
+El informe está entregado en `review/enjambre/64_de_exp3_a_exp2.md` y queda como PARCIAL: no hay cuenta completa cotejada línea por línea, así que el criterio de PROBADO no se cumple. La sesión reanudada alcanzó para leer los informes 16 y 04, el gate 34, el resumen de 40 y las líneas del Lean que cito.
+
+- **`Tiny`, `divisor` y el factorial son un solo umbral.** Es `control_sizes` (Part029:607–611) aplicado a `H = (4b+2s)·D·b⁵`. Llega a `exp₃` sólo porque `D = divisor` es un producto de factoriales (Part034:481, Part035:1775). `Tiny` sola (Part028:1507) no agrega altura.
+- **Qué queda en `exp₃` y cuál domina depende de cómo se tapen los cuellos de `exp₄`:**
+  - Si `1/ξ` sigue exponencial (02 + 03 y los cuellos tapados sin tocar `ξ`), quedan además unos catorce filtros de la cadena de `ξ`, de los que leí nueve: `ratio_lean` (Part012:1665), `countWords_le` (Part012:1646), `tuningA` (Part014:1353), `eventually_poly` (Part009:1175), `prior_depth` (Part013:249), `sender_range` (Part008:1187), `arc_loss_small` (Part008:1964), `prior_scalar_pow` (Part013:215) y `prior_window` (Part008:1136). Domina esa cadena, con argumento `C⁵log⁶C` contra `C³log⁴C` del factorial.
+  - Si vale la lectura del informe 40 (`1/ξ` polinomial), toda esa cadena baja a `exp₂` y el factorial es el único umbral en `exp₃`.
+- **Evitables:** ninguno tiene obstrucción probada.
+  - La cadena de `ξ` se evita con el recorte de 40, que no cotejé.
+  - El factorial se evita en papel con el borrado exacto de 04 §5, cuyo encaje el gate 34 dejó sin decidir.
+  - Cambiar el factorial por el mcm de `[d, 2d]` no baja la altura (cuenta de 04, sin rehacer).
+
+Lo que decide si se llega a `exp₂` es la cota superior de la escala binaria `b` (`choose_binary`, Part035:1833–1860), que nadie leyó. Si el `b` mínimo fuera de altura 2, `control_sizes` seguiría en `exp₃` aun sin factorial.
+
+Las alturas de las constantes las tomé de 16 y 40 y los tamaños de L y 04, sin rehacerlos. No leí `gap_window`, `far_global_cost`, `choose_budget`, `eventually_slack` ni `eventually_room`; figuran en la tabla con la altura que les dan 16 y 40.
+
+ESTADO: PARCIAL — en `exp₃` quedan la cadena de `ξ` y un solo umbral de la otra rama (el factorial de `divisor`); ninguno tiene obstrucción probada y falta acotar `b`.

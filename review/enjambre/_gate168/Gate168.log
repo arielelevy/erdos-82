@@ -1,0 +1,13 @@
+Gate168.lean:23:34: warning: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Gate168.link_O1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate168.link_O3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate168.const_O1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate168.prose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate168.prose_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate168.prose_pointwise_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate168.cutoff_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]

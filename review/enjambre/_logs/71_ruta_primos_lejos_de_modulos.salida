@@ -1,0 +1,24 @@
+El informe está entregado en `review/enjambre/71_ruta_primos_lejos_de_modulos.md`, con **ESTADO: PARCIAL**. Es de un agente y sin gate.
+
+- **El núcleo literal es vacuo (PROBADO).** Hacer módulo a cualquier conjunto de tamaño `s` cuesta a lo sumo `s(n−s)/2` ediciones. Con `s = n^ε` eso es `≤ n^{1+ε} < δn²`, así que ningún grafo cumple la hipótesis para `n` grande, ni siquiera `G(n,½)`.
+- **Variante mínima no vacua:** ventana lineal, módulos de tamaño entre `εn` y `(1−ε)n`.
+- **Lema 1 (PROBADO).** Si `Q` es primo de `k ≥ 4` vértices y `ε > 1/k`, toda sustitución `Q[G_1,…,G_k]` con bloques de igual tamaño está `δ(Q,ε)n²`-lejos de todo módulo de la ventana. La prueba es por compacidad sobre una función explícita; `δ` no está calculada en general y se degrada cuando `ε ↓ 1/k`.
+- **Lema 2 (PROBADO).** `F(Q[G_1..G_k]) ≤ Σ F(G_i)`.
+- **Corolario (PROBADO).** Sin la palabra «primo», la lejanía modular lineal equivale a `f(n) ≥ n^c`: es el filtro del injerto del 07/10 otra vez. Toda la fuerza de la ruta tendría que salir de la primalidad.
+- **Falta el sublema S (ABIERTO).** Primizar `Q[G,…,G]` con `F(G′) ≤ F(G)·n^{o(1)}`. El primer paso que no cierra es acotar `F(G+v)` por `F(G)`, que es Q₀ cuantitativo (frente 07). Sin S no se sabe si «primo» agrega algo.
+
+Testigos, para la variante lineal:
+
+| Testigo | Resultado |
+|---|---|
+| `G(n,½)` | Sobrevive y fija `c ≤ 2/3`; la lejanía es un esbozo (PARCIAL) y la cota de `F` es cita sin leer acá. |
+| `G ⊔ Ḡ` | Queda excluido por la hipótesis, pero reentra como bloque de una sustitución. |
+| `Q_t[G]` | Cumple la lejanía (Lema 1); sólo lo excluye «primo». |
+| Paley y circulantes primos | Son regulares, `F = n`: no informan. La lejanía de Paley es un esbozo espectral (PARCIAL). |
+| Código-ventana | Nada indica que falle la lejanía, pero es heurístico: no hay cuenta escrita ni medición de `F`. La condición es de orden 2 y no ve los sesgos de orden alto que ese host planta. |
+
+Control chico: 9 casos (`P4` y `C5`, `n ≤ 16`), mínimo exhaustivo del costo contra la cota del Lema 1 y `F` exacto contra el Lema 2, 0 fallas. El script y la salida están pegados en el informe.
+
+No leí en detalle los informes 06, 07 y 13 ni `RAMA_E.md` §3, que es donde se decide el sublema S.
+
+ESTADO: PARCIAL — el núcleo literal es vacuo; en la variante lineal la lejanía modular sin primalidad equivale a #82-potencia, y falta el sublema S para decidir si «primo» agrega algo.

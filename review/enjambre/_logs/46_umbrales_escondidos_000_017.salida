@@ -1,0 +1,13 @@
+El informe está entregado en `review/enjambre/46_umbrales_escondidos_000_017.md`, con ESTADO: PARCIAL: ningún umbral escondido de Part000–017 que pude decidir supera `exp₄`, y queda uno SIN DECIDIR.
+
+- **Conteo:** 356 líneas casan con el patrón sin tener `∀ᶠ`, repartidas en 153 declaraciones. En 120 el enunciado ya tiene `∀ᶠ` (292 líneas, cuerpo de la prueba de un umbral declarado). En las otras 33 (64 líneas) no, y están clasificadas una por una en el informe.
+- **SIN DECIDIR (1):** `local_splits`, Part014:1150–1154, pide `n^{1−σ/16} ≥ N`, con `N` el umbral de `SplitLemma`. La condición no sube la altura de `N`, pero `N` viene de `Update.Trials`, que se prueba fuera de Part000–017 y no leí.
+- **Umbral que la cuenta de `∀ᶠ` no ve:** `exclude`, Part001:1385–1387, saca el umbral `n₀` de `PoolLemma ∧ SampleConstruction` como número y pide `N ≥ n₀²` para el orden del grafo. O sea que el `n` de las tablas es el tamaño del reservorio (`√N ≤ |R|`), no el orden del grafo. La altura no cambia; sí cambia cualquier lectura de constantes.
+- **Otros tres, por debajo de `exp₄` o fuera del camino:**
+  - `extraction_of_ggmt`, Part015:1723, pide `exp(−(log log n)^M) < ρ`. Leí `ρ(C)` en Part001 y da `1/ρ = O(C² log C)`, así que el umbral queda en altura ≤ 2 (lectura con `K` mínimo).
+  - `central_threshold`, Part001:1547, es una constante absoluta. No lo seguí más arriba de Part003:827.
+  - `strengthen`, Part000:2134, no tiene ningún consumidor en Part000–036.
+
+Lo que no hice: no crucé las 292 líneas de las 120 declaraciones con `∀ᶠ` contra las tablas de los encargos 20 a 33; sólo verifiqué que su lema se enuncia con `∀ᶠ`. El script que agrupa toma como enunciado hasta la primera línea con `:=` y no distingue un `∀ᶠ` de hipótesis de uno de conclusión; a mano revisé sólo los dos lemas que extraen un número con `eventually_atTop.1`.
+
+El siguiente paso es cruzar `local_splits` con el encargo de umbrales escondidos de Part018–036, para darle altura al umbral de `Trials`.

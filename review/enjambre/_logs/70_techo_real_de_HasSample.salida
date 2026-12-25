@@ -1,0 +1,12 @@
+El informe quedó guardado en `review/enjambre/70_techo_real_de_HasSample.md` con **ESTADO: PARCIAL**: el exponente `4/3` no quedó decidido.
+
+- **Lado superior:** ninguna restricción que leí en la interfaz baja el `4/3`. Revisé las que ligan `k`, `t`, `s`, `R` y `q·m`. Con `t ≍ s^{2/3}`, `k ≍ t²` y `R ≍ s` se cumplen todas a la vez, pero eso no prueba que el `4/3` sea óptimo: sólo que esa lista no alcanza.
+- **Cota nueva:** `4t ≤ s+1`, probada en papel con la misma mecánica que `radius_le` del gate 17 (déficit constante en vez de `(r, −r, 0, …)`). No corta el exponente; sirve para acotar el tamaño total del regular.
+- **Lado inferior:** hay un esquema de testigo con el banco `Bank.universal` y una muestra degenerada de un punto, que daría `k ≍ (s/log² s)^{4/3}`. Tiene dos huecos:
+  - no leí `Moment.Comparison` ni `intErr`, así que no sé si esa muestra es un `Sample`;
+  - no exhibí palabras `w` que cumplan `Rounded` con `R ≍ q·m` y `Balanced` a la vez.
+- **Traducción a `n`:** con `s < (ξ/4)·log₂ n` y `ξ ≤ 1`, la interfaz no certifica más que `k < ((ξ/4)·log₂ n + 1)^{4/3} ≤ (0,26 + o(1))·L^{4/3}`. El regular entero (`k + t + 2s` vértices) también es `O(L^{4/3})`. Esto depende de (B-inst) del gate 17, que no releí en Part013/014.
+
+Nada de esto está compilado en Lean ni tiene gate; las cuentas son contra las definiciones leídas en `~/howe82` (Part000, Part001 y Part004). El gate 17 lo di por bueno sin recompilar. No busqué antecedentes en `MAPA.md` ni en `documentos/`, sólo en el gate 17 y el informe 05.
+
+El siguiente paso concreto es escribir `4t ≤ s+1` en Lean y después leer `Comparison` para ver si el testigo degenerado sobrevive.

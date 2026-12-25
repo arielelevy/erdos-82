@@ -1,0 +1,6 @@
+'Gate110.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate110.restoration_uniform_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate110.restoration_uniform_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate110.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate110.threshold_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate110.restoration_uniform_height' depends on axioms: [propext, Classical.choice, Quot.sound]

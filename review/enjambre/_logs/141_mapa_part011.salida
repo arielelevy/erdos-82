@@ -1,0 +1,20 @@
+El mapa de `Part011.lean` está entregado en `review/enjambre/141_mapa_part011.md`. La sesión anterior no había dejado archivo, así que lo hice desde cero. Leí los 155 lemas con sus pruebas y describí 20 entradas. Nadie revisó todavía este informe.
+
+**Qué hace el archivo:** acota la función de partición `Z` (`½E ≤ Z ≤ 9^m·E`, `Z ≥ 3/8`), fija el costo de cada marca y elige las escalas. Después sólo lo usa `Part012`.
+
+**Su único `∀ᶠ` (línea 2046):**
+- Da `exp₃`, y sólo por la condición `log K ≥ 100/e`.
+- El umbral absoluto que el informe 24 dejó sin calcular es `log K ≥ 4045,7`. Es una cuenta numérica, no un lema.
+
+**Pérdida principal:** el factor `e^{2α}` por marca, con `α = 10⁶/δ²` (líneas 484 y 492).
+
+**Tres cambios baratos.** Ninguno baja la altura de la lectura global:
+1. **Condición sobre `e`:** alcanza con `(log K)^{162} ≥ 100/e`. Compila como lema local.
+2. **Exponente de `R`:** puede bajar de 820 a 163; la desigualdad que lo permite compila. Bajar también `J` (de 325 a unos 165) quedó como cuenta a mano.
+3. **Ventana angosta del informe 60:** las condiciones de escala (`Room`) la admiten, y ese lema compila. El primer choque es `Room.degree` (línea 2224): tal como está probado, exige normas de cruce del orden de `exp(−10⁶/δ²)`. Con las normas actuales, `tilt_window` sigue en `exp₄`.
+
+Los tres lemas compilan en Lean 4.36.0 con los tres axiomas habituales, pero no los enchufé a `Part012` ni al teorema final. No edité ni recompilé `~/howe82`. Durante el trabajo dejé dos archivos temporales en `/tmp`, fuera de mi carpeta; ya están borrados.
+
+**Siguiente paso:** averiguar si `exp(−(log L)^{1098})`, la norma que hoy se produce, puede hacerse mucho más chica. De eso depende que la ventana angosta sirva.
+
+ESTADO: PARCIAL — mapa de lectura con 155 de 155 lemas leídos y 20 entradas descritas; tres lemas locales compilan y ninguno baja la altura global.

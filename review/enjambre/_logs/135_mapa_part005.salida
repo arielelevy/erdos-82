@@ -1,0 +1,15 @@
+El mapa de `Part005.lean` está entregado en `review/enjambre/135_mapa_part005.md`, con `ESTADO: PARCIAL`, como pide el encargo. La sesión anterior no había dejado archivo, así que empecé de cero. Leí el archivo entero: 160 teoremas, 61 definiciones, 2 estructuras y 1 abreviatura. La tabla resume 16 teoremas y 7 definiciones.
+
+- **Qué es:** un archivo de herramientas (entropía, truncado de Fourier, colas, tests y constantes del ángulo). No tiene ningún `∀ᶠ` ni fija escalas en `n`.
+- **Dónde pierde:**
+  - `e^{1/γ}` en `sender_subset`, que aguas abajo vale `n^{1/(log log n)⁴}`.
+  - `|F|^{−l}` en `affine_restriction`, una pérdida polinomial que ya está presupuestada.
+  - `eps(C) = 1/(10⁴(C+1))`, la única constante de este archivo que termina en un exponente.
+- **Tres cambios baratos**, que compilan en Lean 4.36.0 como lemas locales con los tres axiomas habituales:
+  1. **`M = 5C`, `eps = 1/(12C)`:** es el más útil. Para `C = 512`, el exponente `2/α₂` baja de 7,11·10⁶ a 8,52·10³.
+  2. **`affine_restriction` con la pérdida real:** `(|H|/|F|)^l` en lugar de `|F|^{−l}`. En el peor caso no gana nada.
+  3. **`scale` con `5/9` en lugar de `1/9`:** mejora sólo constantes.
+
+**Para la tasa:** este archivo no es donde conviene atacar. Los tres cambios mejoran constantes o potencias fijas, no la altura de las exponenciales. El primero sirve si se quiere una `c` explícita.
+
+**Qué falta:** no integré los cambios ni recompilé de Part033 a Part036 con las constantes nuevas, así que su efecto aguas abajo es lectura. Tampoco hay gate de otro agente.

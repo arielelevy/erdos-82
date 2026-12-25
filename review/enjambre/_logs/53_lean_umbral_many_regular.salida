@@ -1,0 +1,12 @@
+`many_regular` ya tiene umbral explícito. El archivo compila sin errores ni `sorry`, y sus cuatro teoremas dependen sólo de los tres axiomas habituales. Todavía no tiene gate.
+
+- **Umbral:** para todo `C` real, la conclusión vale desde `L ≥ exp(max(128, √(2C)))`. Los cuatro `∀ᶠ` del original quedaron explícitos; no falta ninguno.
+- **Forma del encargo:** existe `N₀ ≤ exp(exp(max(128, √(2C)))) + 1` tal que la conclusión vale para todo `N ≥ N₀`, con `L = log N`. En el lema de Howe, `n` es el número de factores regulares, no el de vértices; por eso el umbral se enuncia primero en `L`.
+- **Altura:** es una exponencial de `√(2C)` en `L` y dos en `N`. Para `C` grande es exacta: todo umbral válido `T ≥ exp 128` cumple `T ≥ exp(√C)`, también probado en Lean.
+- **Control:** el enunciado original de Howe se recupera literalmente a partir del nuevo.
+
+Esto no cambia la lectura global `exp₄`, porque `many_regular` no era un cuello. El umbral de `mid_uniform`, que lo usa, sigue siendo lectura. El paso siguiente es volver explícito `senders_upper` (`Part008:927`), que es lo que falta ahí.
+
+El informe está en `review/enjambre/53_lean_umbral_many_regular.md` y el código en `review/enjambre/_gate53/Umbral.lean`.
+
+ESTADO: PROBADO — `many_regular` vale desde `L ≥ exp(max(128, √(2C)))`, compilado en Lean con los tres axiomas habituales.

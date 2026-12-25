@@ -1,0 +1,22 @@
+El mapa quedó entregado en `review/enjambre/130_mapa_part000.md`, con las siete secciones pedidas y `ESTADO: PARCIAL`.
+
+Cubrí los enunciados de los 124 teoremas y las 107 definiciones de `Part000.lean`; las pruebas las leí sólo en las líneas 1–962. No compilé ni edité nada en `~/howe82`.
+
+Lo que sirve para elegir dónde atacar la tasa:
+
+- **Part000 no fija ningún umbral en `n`.** Es interfaz más lemas finitos exactos; su único import es `Mathlib`.
+- **Los dos `∀ᶠ` con contenido están dentro de definiciones:** `SplitLemma` (l. 547) y `PoolLemma` (l. 557) se enuncian acá como `Prop` y se prueban en `split_of_trials` (Part017:524) y `pool_lemma` (Part015:113). La altura del umbral en función de `C` y `τ` se decide ahí.
+- **`Fourier.strengthen` (l. 2134) es código sin uso.** Es el único lema del archivo con un umbral sin tasa, pero la cadena `strengthen` no aparece en ningún otro lugar de Part000–036, así que no pesa.
+- **Las formas que la interfaz ya impone:**
+  - `Conclusion` (l. 501–505): error de cruce `exp(−(loglog N)^M)` y `⌈(loglog N)^B⌉` bloques.
+  - `PoolLemma` (l. 561): `density = exp(−log n/loglog n)`.
+  - `SplitLemma` (l. 546): la rama `τ = (loglog n)^{−b}` mete un `logloglog n` en el rango.
+- **Exponenciales genuinos:** sólo `fiber_card ≤ (2^{|c₃|+|T|})^{|H|}` (l. 2047) y el factor `C^{|J|}` de `kernel_bound` (l. 2161); los dos se consumen en Part009. No hay factoriales.
+
+Las tres propuestas de cambio barato van como ABIERTO, sin contrastar con los archivos donde se pagaría el cambio:
+
+1. Explicitar el umbral `N₀(C, …)` de `PoolLemma`.
+2. Separar las dos ramas de `τ` en `SplitLemma`, cada una con su umbral.
+3. Bajar `C^{|J|}` a `C^{|J| − #soporte}` en `kernel_bound`. Esta sale del enunciado, no de la prueba, que no leí.
+
+Salvedades de la tabla de usos: se hizo por `grep` del nombre desnudo y puede haber homónimos (están marcados con †). Para `Sites.clean` no encontré uso, pero no descarté Part007:1480 leyendo el tipo.

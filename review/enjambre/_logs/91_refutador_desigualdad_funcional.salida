@@ -1,0 +1,15 @@
+El informe está en `review/enjambre/91_refutador_desigualdad_funcional.md`, con **ESTADO: PARCIAL**. El mecanismo que propone el encargo queda refutado; la desigualdad escalar para `n` grande no la pude decidir. Es el trabajo de un solo agente, sin gate. El informe 77 no estaba en mi carpeta, así que no lo cotejé.
+
+**Refutado**
+- **El mecanismo «regular inducido, clase de traza grande, iterar adentro».**
+  - En `G(n,½)`, asintóticamente casi seguro no hay `U` y `W` con traza común si los dos tienen al menos `3 ln n/ln 2` vértices. Como `f(n)/log n → ∞` (Howe), el primer paso ya no existe para `n` grande.
+  - Iterar tampoco ayuda: todo el esquema rinde un solo regular más `O(log n)` vértices.
+  - Vale igual en modelos de aristas independientes con `p` acotada lejos de 0 y 1, incluidos los que dan `F = O(√n)`.
+- **La forma multiplicativa con `a + γb > 1`.** Contradice `f(n) ≤ n`. Para sacar `n^c` por esa vía sólo sirve `a + γb = 1` exacto.
+- **La forma aditiva «para todo `n`» al pie de la letra.** Falla en `n = 4`. Es un defecto menor, que se arregla pidiendo `n ≥ n₀`.
+
+**Sobrevive, abierto**
+- **La desigualdad escalar para `n ≥ n₀`.** Refutar la forma aditiva, o la multiplicativa con `a + γb < 1`, probaría que `f(n)` no es `n^{θ+o(1)}` para ningún `θ > 0`. Eso pide grafos con `F ≤ n^{1/2−ε}`, que hoy nadie sabe construir.
+- **La forma más débil que encontré que todavía da `n^c`.** Es `f(Kn) ≥ (1+δ)·f(n)`, con `K` y `δ` constantes. También sobrevive.
+
+**Siguiente paso:** el único mecanismo de extensión que veo en pie usa clases de grado (cuántos vecinos tiene cada vértice en `U`) en lugar de clases de traza. Propongo decidir primero si ese paso funciona en `G(n,½)`.

@@ -1,0 +1,13 @@
+La tabla con las 36 apariciones de `∀ᶠ` está escrita, y ninguna pide `n` por encima de `exp₄`. El conteo (16, 6, 0, 1, 5 y 8) coincide con el del encargo. Es una lectura de un solo agente: no compilé Lean ni hice cómputo numérico.
+
+- **En `exp₄` queda una fila:** Part014:1526 (`Post.parameters`). Es derivada, y sus cuellos son `tilt_window`, `prior_density` y `pattern_uniform`, que están en Part008 y Part013.
+- **SIN DECIDIR:** ninguna. También leí los dos filtros que el informe 16 había dejado «no decididos», y los dos dan `exp₃`.
+- **`Trials` (Part017:516):** da `exp₃`. Leí la cadena de filtros de Part028 a Part030 que faltaba, así que esa salvedad ya no hace falta.
+- **Matiz al informe 16:** `get_ordinary` no está entero en `exp₂`, porque hereda el `exp₃` de `Trials`. No cambia el máximo.
+- **Fuera del camino con el recorte 03:** cinco filas. En la prueba original de Howe tampoco superan `exp₄`.
+
+**Salvedad principal:** para 014:1526 tomé del informe 16 las alturas de los parámetros que recibe. Si alguna fuera mayor, esa fila subiría. El siguiente paso es releer la cadena que fija esos parámetros sin partir de aquel informe.
+
+El informe está en `review/enjambre/27_umbrales_014_017_032_033_b.md`.
+
+ESTADO: PARCIAL — 36 filas leídas: ninguna supera `exp₄`, una queda en `exp₄` (Part014:1526) y 0 SIN DECIDIR, tomando del informe 16 las alturas de los parámetros que recibe esa fila.

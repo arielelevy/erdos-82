@@ -1,0 +1,6 @@
+'Umbral50.prior_density_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Umbral50.prior_density_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Umbral50.prior_density_explicit_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Umbral50.prior_density_of_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Umbral50.choose_depth_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

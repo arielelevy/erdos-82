@@ -1,0 +1,15 @@
+El mapa está entregado en `review/enjambre/156_mapa_part026.md`, con `ESTADO: PARCIAL`: cubre los 41 enunciados del archivo, pero sólo leí enteras 4 de las 41 pruebas.
+
+- **Qué es el archivo.** `Part026.lean` no trata de grafos: es el tramo final del port de la conjetura de Marton (PFR) para grupos de torsión `m`, por el método entrópico de multidistancia. La atribución a Gowers–Green–Manners–Tao es mía, por la forma de los enunciados; el archivo no cita fuente.
+- **Qué exporta.** `Marton.ggmt : GGMT m (64·m³)` para `m ≥ 2` (l. 1886). La única elección libre es `η = 1/(32·m³)` (l. 1715).
+- **`∀ᶠ`.** No hay ninguno, ni exponenciales, factoriales o logaritmos: el archivo no aporta umbrales a la lectura `exp₄`. La única pérdida es polinomial en `m`.
+- **Quién lo usa.** Sólo Part027:8 (el paso al teorema final, con `m = 2`, o sea `C = 512`) y Part034:238, 256, 306 y 335. En Part034:335 también es `m = 2`; en los otros tres `m` está cuantificado antes del `∀ᶠ n`.
+- **Lo que falta decidir.** No seguí con qué `m` se instancian esos tres lemas de Part034 aguas abajo. Si `m` queda acotado, Part026 no es cuello de la tasa; `common_test` pide `m ≤ n`, así que una instancia con `m` creciente no está descartada.
+- **Cambios baratos.** Ninguno cambia un `exp_k`:
+  - Afinar `η` da a lo sumo `60·m³`: un control numérico (no es prueba) muestra que `η = 1/(29·m³)` ya falla en `m = 2`.
+  - Para `m = 2` la literatura tendría constantes mucho menores que 512; lo cito de memoria, sin fuente leída.
+  - `exists_ggmt_pos` (l. 1898) no tiene usuarios.
+
+El siguiente paso que dejé anotado es seguir el `m` de `nonbinary_obstruction` y `common_test` hasta el teorema final y ver cómo entra `entropyConstant m` en `rankRate`, `lengthScale` y `cut`.
+
+ESTADO: PARCIAL — mapa de lectura con 41 de 41 enunciados cubiertos y 4 pruebas leídas enteras.

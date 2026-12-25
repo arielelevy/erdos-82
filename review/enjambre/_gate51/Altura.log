@@ -1,0 +1,6 @@
+'Gate51.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate51.pattern_uniform_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate51.pattern_uniform_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate51.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate51.threshold_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate51.pattern_uniform_height' depends on axioms: [propext, Classical.choice, Quot.sound]

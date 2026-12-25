@@ -1,0 +1,19 @@
+**ESTADO: PARCIAL.** No pude leer la Proposición 4.1 en la fuente: la única copia que bajó es un escaneo sin capa de texto y acá no hay con qué renderizarlo.
+
+- **Copia localizada:** la de la página de Alon en Princeton (`web.math.princeton.edu/~nalon/PDFS/Publications2/Additive bases of vector spaces over prime fields.pdf`) responde y pesa 373 KB, pero son imágenes de 1 bit. Falta `pdftoppm` y la consola del frente está denegada.
+- **Otras copias:** la de la página de Linial no respondió (timeouts), la ruta vieja de Tel Aviv da 404, y ScienceDirect y CORE dan 403.
+- **Enunciado disponible:** sigue siendo sólo la paráfrasis de `review/nube/ANTECEDENTES.md` §3.1. No lo reconstruí de memoria.
+- **Implicación sobre el paso 2 de `RAMA_R.md`:** revisé los cuatro pasos de la deducción de `ANTECEDENTES.md` y cierran, condicionados a esa paráfrasis. Dan `T` de vértices distintos con `|T| = t` exacto y todos los residuos.
+- **De qué depende:** de que la proposición dé sumas de subconjuntos y la cota `Σ|A_i| ≤ (p−1)n`. El número de bases y la base del logaritmo no importan. Sin esa cota, el teorema principal solo no alcanza para `p` chico y `l` grande; la cuenta está en el informe.
+- **Fuente secundaria nueva:** un preprint de Keevash (arXiv:2612.28575, 17/12/2026) atribuye al artículo de 1991, Cor. 3.4, el paso «condición de permanente ⟹ subconjunto de tamaño `(p−1)n` cuyas sumas cubren `F_p^n`». Es compatible con la paráfrasis, pero no cita ninguna Prop. 4.1. Su Teorema 1.1 afirma lo mismo con `2(p−1)` bases; no leí su prueba.
+
+Siguiente paso: abrir la página 7 del PDF de Princeton (p. 209 de la revista) en una máquina con visor y copiar el enunciado. Hasta entonces la cita de `CITAS_PROPUESTAS.md` queda sin aplicar.
+
+Informe: `review/enjambre/117_alon_linial_meshulam_web.md`
+
+Sources:
+- [Copia de Princeton (escaneo)](https://web.math.princeton.edu/~nalon/PDFS/Publications2/Additive%20bases%20of%20vector%20spaces%20over%20prime%20fields.pdf)
+- [ScienceDirect](https://www.sciencedirect.com/science/article/pii/009731659190045I)
+- [arXiv:2612.28575](https://arxiv.org/abs/2612.28575)
+- [arXiv:1701.03366](https://arxiv.org/pdf/1701.03366)
+- [Copia de la página de Linial](https://www.cs.huji.ac.il/~nati/PAPERS/additive_base.pdf)

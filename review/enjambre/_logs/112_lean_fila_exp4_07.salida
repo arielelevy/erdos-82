@@ -1,0 +1,13 @@
+El encargo 112 está terminado: la versión de la fila 7 con `N₀` explícito compila en Lean, sólo con los tres axiomas habituales. Nadie más la revisó todavía.
+
+- **Qué fila es:** `CBS.restoration_uniform` (Part008:1355–1356), contada sobre las 19 filas `exp₄` de la conciliación 45. El número depende de si se cuentan las dos definiciones de Part000:142 y Part001:1371. Sin la primera, la 7 sería Part009:653; sin ninguna de las dos, Part009:1834.
+- **Umbral probado:** la conclusión vale para todo `n ≥ ⌈exp(exp(Y0))⌉`, con `Y0 = max((400C/δ)^{1/23}, 480, 2 log(5N+28), log 2A, 2 log((200+2N)/δ))`.
+- **Cota inferior, también en Lean:** si `C ≥ 1`, todo umbral válido `n₀ ≥ e⁴` cumple `n₀ ≥ exp(exp((C/2δ)^{1/23}))`. O sea que la altura no baja con otra prueba del mismo lema.
+- **¿Es `exp₄`?** Sí, y sólo por `pattern_uniform`; los demás filtros quedan en `exp₃` o menos. Que `(u+1)/δ` tenga altura 2 es lectura del código, no teorema.
+- **¿Baja a `exp₃`?** Sí, según la lectura, achicando la profundidad `d` de `choose_depth`, que fija `m = 2^{d+1}` y con él `δ`. Es el recorte del informe 40, y este lema no se toca. No recompilé ese recorte, y su gate (169) estaba recién empezado en mi copia.
+
+Falta acotar en Lean `(u+1)/δ` para los parámetros que construye `Post.parameters`. Con eso, la altura en la constante de #82 dejaría de ser lectura.
+
+El informe está en `review/enjambre/112_lean_fila_exp4_07.md`, y el Lean con su log en `review/enjambre/_gate112/`.
+
+ESTADO: PROBADO — `restoration_uniform` tiene `N₀` explícito compilado; su altura en la constante de #82 sigue siendo lectura.

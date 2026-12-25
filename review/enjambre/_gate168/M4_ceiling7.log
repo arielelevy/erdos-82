@@ -1,0 +1,21 @@
+M4_ceiling7.lean:35:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+M4_ceiling7.lean:93:30: error: Application type mismatch: The argument
+  h3
+has type
+  A * (s * L * log L ^ 8) ≤ A * (8 * W ^ 2)
+but is expected to have type
+  A * (s * L * log L ^ 8) ≤ A * (7 * W ^ 2)
+in the application
+  le_of_mul_le_mul_left h3
+'Gate39.obst_many_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate39.obst_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate39.tilt_needs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate39.obst_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate39.obst_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate39.moment_ceiling' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

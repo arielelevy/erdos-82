@@ -1,0 +1,18 @@
+Informe entregado en `review/enjambre/126_barrera_sin_modulo_N.md`, con `ESTADO: PARCIAL`.
+
+N″ queda escrita paso por paso y reducida a dos insumos que no cotejé: Barvinok–Hartigan 1.4 y la LLT de una copia (K1, sobre Isaev–McKay 4.4). No hay ningún paso que falle.
+
+- **Criterio del encargo:** N no está formalizada; el Lean de `~/howe82` es la prueba de Howe y no trata el modelo aleatorio. No hay contra qué cotejar línea por línea, así que `PROBADO` no era alcanzable.
+- **Lo que rehice:** las tres consecuencias de (OSC), la cota inferior local (H) en esta escala, los Lemas 4.7–4.9 de la v2 con su prueba, la identidad por aristas comunes, la suma sobre grados y el segundo momento en los cuatro rangos de `κ`. `n` no aparece en ningún paso.
+- **Pasos de N que usan más que la oscilación:** sólo los del modelo, que N″ toma como hipótesis:
+  - Chernoff sobre los tipos, para el tamaño de la ventana.
+  - La relación `y = ⌈c√n⌉`, `M ≥ wn/2`.
+  - La independencia de aristas dados los tipos.
+  - El paso de `W` Lipschitz a (OSC).
+
+  Dentro de la prueba, ningún paso leído usa los tipos fuera de (OSC). El uso más fino es `Ση⁰ = O(1)`, que pide todos los `p_e` de `S` a distancia `2λ`.
+- **Afinamiento:** en `A = ω/(2c²)` la `ω` se cancela, porque `c₀ ≤ 1/32` hace que el mínimo de `eq:c` sea el primer término. Queda `A = (2e/c₀)·e^{(C₂+1)/c₀}`, e `y₀` depende sólo de `p₀`. El informe 13 y el gate 18 siguen con la forma vieja; no los edité.
+- **Lo que no leí:** la prueba de K1 (v3 l. 440–560), de la que sólo vi el enunciado y las citas. El gate 18 tampoco leyó sus pasos 3–4. Las fuentes externas no están en el repo.
+- **Sin controles numéricos:** nada de esta cuenta se decide con cómputo chico.
+
+Siguiente paso: un gate de K1 con Isaev–McKay a la vista. Es lo único que separa a N″ de «probado módulo dos citas leídas», y sirve igual a N y a la barrera.

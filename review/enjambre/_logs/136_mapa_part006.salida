@@ -1,0 +1,14 @@
+El informe está entregado en `review/enjambre/136_mapa_part006.md`, con `ESTADO: PARCIAL`: cubre 20 entradas (unos 35 lemas y definiciones por firma y enunciado) de los 131 teoremas y 42 definiciones del archivo. Es lectura sola: no compilé nada, y no leí las pruebas de unos 115 teoremas.
+
+- **Qué es el archivo:** herramientas finitas, sin asintótica, en 18 secciones independientes: pérdida por fila de la comparación binomial, podas tipo Markov, álgebra de la norma de operador, condicionamiento, el tilt exponencial y el empaquetado de clases.
+- **`∀ᶠ`:** ninguno. Los umbrales están en los archivos que lo usan.
+- **Quién lo usa:**
+  - el tilt (`concentration`, `exists_optimizer`, `exception_bound`) va a `Part010`;
+  - `loss` y `rowError` van a `Part008`–`Part010`;
+  - `paired_families` y `norm_to_each_word` van a `Part013`, el archivo de `prior_density`.
+- **Pérdida dominante:** `rowLoss` (l. 1618) lleva `e^{2d}` con `d ≤ 2/γ = 20000/δ`, porque `concentration` fija `γ = δ/10000` (l. 1523). Es una exponencial en `1/δ` sobre la norma de operador exigida.
+- **Otras pérdidas:** `8^u` en `rowError` (l. 136) y `√|W|` al restringir la norma a una celda de palabra (l. 2139). No hay factoriales ni potencias altas de logaritmo.
+- **Cambio barato más claro:** pasar `γ` de `δ/10000` a `δ/8`. La prueba sólo usa `γ < δ/4`, y `e^{2d}` bajaría de `e^{40000/δ}` a `e^{32/δ}`. Es una constante dentro de la exponencial: no baja un nivel de `exp`. Falta ver si `Part010` tolera la mitad de exponente.
+- **Los otros dos candidatos** (reemplazar `8^u` por la razón de binomiales en la ventana central, y Hoeffding en `normalizer`) son mejoras de constante. El primero queda ABIERTO: no escribí la cota.
+
+No seguí `δ`, `K` y `ε` hasta sus valores en función de `L` (`Part008`, `Part010`, `Part013`), así que no sé cuánto de `e^{40000/δ}` llega a la tasa; tampoco confirmé que esta pérdida sea la de `CBS.tilt_window`. El siguiente paso es seguir `rowLoss` desde `Part010:1459` hasta el `∀ᶠ` que los fija.

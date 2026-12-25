@@ -1,0 +1,16 @@
+El lema abstracto quedó probado en Lean: `Gate54.inversion` compila sin errores ni avisos y depende sólo de `propext`, `Classical.choice` y `Quot.sound`.
+
+- **Enunciado:** para toda `f : ℕ → ℝ` y todos `C₀, K` reales, sin hipótesis de signo, si `f n ≥ C·log n` para todo `C ≥ C₀` y todo `n ≥ exp₄(K·C⁵·(log C)⁶)`, entonces existen `c > 0` y `n₀` con `f n ≥ c·log n·(log₄ n)^{1/5}/(log₅ n)^{6/5}` para `n ≥ n₀`.
+- **Exponentes:** salen los pedidos, `1/5` y `6/5`; no hay hallazgo en contra.
+- **Constante:** el testigo es `c = 1/max(K,1)`, que no es óptimo (en papel sale `max(K,1)^{-1/5}`). `n₀` no es explícito.
+
+Lo que no se hizo:
+- No hay corolario para `Erdos82.F`: no importé `Part036` ni instancié el lema. La hipótesis del umbral `exp₄` sigue siendo lectura candidata, no teorema, así que la tasa para `F(n)` no sube de etiqueta.
+- Sin gate de otro agente y sin mutaciones del enunciado.
+- No generalicé a otros `k, p, q` ni probé que la tasa sea óptima.
+
+Archivos, en `review/enjambre/`:
+- `54_lean_inversion_umbral_a_tasa.md`
+- `_gate54/Inversion.lean`
+
+ESTADO: PROBADO — `Gate54.inversion` compila con los tres axiomas habituales y enuncia lo pedido; es el lema abstracto, no una tasa para `F(n)`.

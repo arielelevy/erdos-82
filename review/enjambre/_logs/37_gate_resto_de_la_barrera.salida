@@ -1,0 +1,21 @@
+El gate del informe 05 está terminado y queda en **PARCIAL**. Pasan R1, R2, T5 y el Lean del 17. La conclusión «hace falta otra arquitectura» no se sigue.
+
+| Punto | Resultado |
+|---|---|
+| 1. R2 | Pasa. El testigo `G(n,p)` sirve para `16L+2 ≤ g ≤ 2n^{1/4}L+2`, rango que el informe 05 no escribía. |
+| 1. R1 | Pasa como cuenta, con `log(128g/L)` en vez de `log(g/L)` y sólo para `g` hasta cerca de `L^{3/2}`. |
+| 2. T5 | Pasa y ahora compila en Lean. Es una cota de `Pretrial`, no de `SplitLemma`. |
+| 3. D1 | Como cota superior queda probada en Lean y mejora: `10¹²·A ≤ ρ²·τ·k^{1/128}`, si `w ≥ 0` (vale en la instancia del Lean). Con las constantes del reservorio, el exponente baja de 1/600 a 1/767. Falta la suficiencia: que alguna potencia `A = L^c` realmente sirva. |
+| 3. Ley de presupuesto | Pasa para la iteración tal como está escrita; leí la prueba de `PoolLemma`, que a 05 le faltaba. |
+| 4. §4 de 05 | §4.1 y §4.2 pasan; §4.1 compila en Lean. §4.3 es una pregunta abierta. |
+| 4. §5 de 05 | Falla §5(a) para `1/3 < c < 1`. También falla §5(b), «hay que sacar el banco de trazas exactas». |
+| 5. Lean del 17 | Recompila sin errores y sus enunciados dicen lo que el 17 afirma. Compilé además la cota producto sin `rowbound`, que el 17 sólo argumentaba en papel. |
+
+**Lo nuevo:** en `G(n,½)` hay casi seguramente un `Ready` con banco de tamaño constante y `|X| ~ n^κ`, para todo `κ < 1/2`. El 17 había dejado esa pregunta abierta. La prueba es en papel y usa un teorema de Krivelevich–Sudakov–Wormald cuyo enunciado leí en la fuente. No da ninguna tasa ni dice nada sobre `F(n)`: en ese ejemplo el conjunto ya era regular y el banco no corrige nada.
+
+**Límites de este gate:**
+- Es de un solo agente, y lo nuevo (la cota de D1, ese ejemplo y los lemas del anexo) no tiene gate.
+- Soy del mismo modelo que escribió el 17, así que el punto 5 no es una revisión cruzada.
+- No existe una carpeta `_gate17`, así que compilé el anexo del 17 por entrada estándar en lugar de usar `lean_suelto.sh`.
+
+El informe es `review/enjambre/37_gate_resto_de_la_barrera.md`, el único archivo nuevo. No usé git para guardar nada.

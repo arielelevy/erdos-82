@@ -23,6 +23,11 @@
   `fixedUnit` y `divisor`, umbral de `Tiny`, Part028–030 y el factorial. (2) 06: régimen `F(G) < n^c`. (3) 07:
   `F(R − v)`, con sus citas sin leer (Hall, Burnside, KSW). (4) El resto de 05: R1, R2, D1 y §4–§5. Hasta
   entonces, nada de eso se cita como PROBADO. Tampoco los lemas en Lean propios de los gates 14, 15, 17 y 19.
+  **Hechos el 25/12 (objetivo `17442acd`, `review/enjambre/TANDAS_3_A_8.md`), cada uno por un agente:** 07 pasa en
+  sus cinco puntos (36); 04 y 05 siguen PARCIAL (34, 37; ⛔ «hace falta otra arquitectura»); 06 tiene tres
+  enunciados falsos y cuentas que pasan (35); los lemas de 14, 15, 17 y 19 recompilan (58, 59). Línea 1: dos
+  lectores por rango y ninguna fila sobre `exp₄`; lectura, no teorema. Línea 3: `Tres.lean` y el recorte de
+  `prior_density` compilan con gate (167, 169). Línea 4: ninguna ruta hacia `n^c` avanzó.
 - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): paso 2 de R ← Alon–Linial–Meshulam 1991 (fuente sin
   leer acá); caso de K1 ← Isaev–McKay 2025. Citas propuestas, sin aplicar: `review/nube/CITAS_PROPUESTAS.md`.
 - **Q₀ probada** como corolario (`Q0.lean`). El filtro Q₀ ⇒ #82 queda sin objeto; TR no se probó.

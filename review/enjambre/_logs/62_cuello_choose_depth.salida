@@ -1,0 +1,8 @@
+El informe quedó en `review/enjambre/62_cuello_choose_depth.md` con `ESTADO: PARCIAL`: la profundidad ya es logarítmica en el Lean y el cuello no está en `choose_depth`.
+
+- **`choose_depth` ya da profundidad logarítmica** (`Part008:417–426`). La desigualdad que enuncia equivale a `j ≥ (100C/l)·ln(4D/ε)`, así que el testigo mínimo es `d = ⌈(100C/l)·ln(4D/ε)⌉`. Entonces `2^{d+1}` ya es polinomial en `1/δ`, con exponente `100·ln2·C/l ≈ 69,3·C/l`.
+- **`O(log log)` no cabe en la cuenta del Lean.** `prior_depth` (`Part013:253–262`) usa exactamente esa desigualdad, que es falsa para `d = o(log(1/δ))`. Es una obstrucción a esta cuenta, no a toda prueba posible.
+- **La constante no es chica, y viene de `l`.** En las tres llamadas `C = H` y `l = capRate ξ σ D = min(ξ/8, σ/4096)/(2(D+1)·ln 2)` (`Part014:1501`). El exponente queda `≈ 96,1·H(D+1)/min(ξ/8, σ/4096)`; con parámetros de orden 1 ya es `≈ 6,3·10⁶`.
+- **Recortar `choose_depth` no baja nada**: gana a lo sumo el factor 2 del redondeo. El tamaño sale de la tasa `e^{−l·j/(100C)}` de `cap_decay`.
+
+No seguí la cadena `ξ, σ, D, H → l → m → δ → g` hasta el teorema final, así que no recalculé las alturas del informe 16. Tampoco leí `ScaleCB.choose` ni `cap_decay`; es el siguiente paso que dejo anotado. No compilé nada, porque no hay recorte que compilar.

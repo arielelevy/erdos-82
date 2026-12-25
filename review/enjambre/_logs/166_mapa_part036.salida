@@ -1,0 +1,15 @@
+El mapa de `Part036.lean` está entregado en `review/enjambre/166_mapa_part036.md`, con las 24 declaraciones del archivo cubiertas (22 teoremas y 2 definiciones). Leí `Part036` entero; de los archivos anteriores leí sólo los enunciados que cito, no sus pruebas, y no se compiló nada.
+
+- **Qué es:** el archivo de cierre. No elige parámetros ni prueba estimaciones asintóticas propias; nada de la tasa se decide acá.
+- **Contenido propio:** la etiqueta `senderTag` de los pasos de la cola, con probabilidad exacta `1/Q` por valor (l. 65). Con eso arma `single_lists : SingleLists 2` (l. 219), de ahí `direct_trials` (l. 253) y `Bounty.target` (l. 261) en una línea vía `from_direct`.
+- **`∀ᶠ`:** ninguno en el archivo. El único umbral de la cadena `single_lists → direct_trials` es el `∀ᶠ n` de `direct_strong` (Part035:1930), consumido en `trials_of_single` (Part035:2019). Los de `from_direct` (Part027:7) no los leí.
+- **Código muerto:** siete lemas no tienen ningún uso en `~/howe82` (por `grep`): `orig_map`, `original_inside`, `original_collision`, `sender_collision`, `tag_collision`, `safe_tail` y `placed`. Casi toda la sección de riesgo (l. 116–207) queda fuera del teorema final.
+- **Pérdida visible:** el parámetro `F = 2·densityCap(H,ε)^H`, que desarrollado es `exp(Θ(H³ + H²·J/ρ))` (Part035:2009, Part030:693). Es lectura de la fórmula; no verifiqué cómo acota a `H`. El resto es polinomial: cumpleaños `H²/Q` y pools de tamaño `n^{1−τ/256}`.
+- **Cambios baratos (sin compilar, ninguno mejora la tasa solo):**
+  1. Parametrizar `F` en `SingleLists`, para que un recorte de `densityCap` se propague sin tocar la prueba de `single_lists`.
+  2. `d₀ = 2` es libre: subirlo da margen en las escalas mínimas.
+  3. Borrar la sección muerta, para achicar la superficie que auditan los gates de umbrales.
+
+El siguiente paso para la tasa es seguir el `∀ᶠ` de `direct_strong` en `Part035` y tabular cómo crece `s.H (log n)`.
+
+ESTADO: PARCIAL — cubiertas las 24 declaraciones de 24; archivo de cierre sin `∀ᶠ` ni parámetros propios, con siete lemas sin uso.

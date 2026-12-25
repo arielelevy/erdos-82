@@ -1,0 +1,170 @@
+transcurrido: 10 min de 45
+01_tasa_tilt_window · terminó rc=0 · informe de 232 líneas · ESTADO: PARCIAL — el cuello se puede sacar de `tilt_window` tomando `b = b(C)` (bajaría a `exp₆`), con Part003–01
+02_tasa_choose_width · terminó rc=0 · informe de 212 líneas · ESTADO: PROBADO — `e^T` pasa a `(1+4000A/δ)^{40000}` cambiando sólo el testigo de `choose_sparse` (lema elaborado en
+03_tasa_get_smalls · terminó rc=0 · informe de 775 líneas · ESTADO: PROBADO, la extracción simultánea con un solo `ξ` está en Lean y encaja con `pool_lemma` (`1/ξ` en `exp₁`
+04_tasa_piso_del_metodo · terminó rc=0 · informe de 287 líneas · ESTADO: PARCIAL — las cuentas de tamaño están probadas y con los tres recortes queda `exp₄`, no `exp₃` (por `pri
+05_potencia_barrera_del_metodo · terminó rc=0 · informe de 300 líneas · ESTADO: PROBADO — la arquitectura muestra + emisores + banco de trazas exactas no certifica más de `O(log² n)` vért
+06_potencia_estructura_bajo_F_chico · terminó rc=0 · informe de 363 líneas · ESTADO: PARCIAL — las reducciones del régimen logarítmico quedan reescritas con sus exponentes bajo `F(G) < n^c` (s�
+07_potencia_regular_menos_vertice · terminó rc=0 · informe de 297 líneas · ESTADO: PARCIAL — `√m` probado para transitivos de orden potencia de primo y para Cayley sobre grupos resolubles (y 
+08_gate_ciego_H_K_43 · terminó rc=0 · informe de 270 líneas · ESTADO: PROBADO — los once puntos pasan: 4.1 (y su variante con `ω`), K1 y 4.3 quedan probadas a las escalas de la v2
+09_gate_ciego_N_v3 · terminó rc=0 · informe de 330 líneas · ESTADO: PARCIAL — N1 y N2 pasan en los seis puntos y la v3 prueba lo mismo que N, dadas 4.1 y K1; falla una frase del 
+10_antecedentes · terminó rc=0 · informe de 204 líneas · ESTADO: PARCIAL CON ANTECEDENTE: N2 y la forma de N1 están en un borrador público ajeno; para R, V, la tasa de L y `F(
+11_gate_ciego_enunciados_lean · terminó rc=0 · informe de 327 líneas · ESTADO: PROBADO, los dos enunciados son fieles: el final es `F(n)/log n → ∞` con `F(n)` el mínimo sobre todos los g
+12_cotejo_de_citas · terminó rc=0 · informe de 270 líneas · ESTADO: PARCIAL — Barvinok–Hartigan 1.4 e Isaev–McKay 4.4, 4.5 y 4.9 se leyeron en la fuente y coinciden con el us
+13_techo_bajo_raiz_de_n · terminó rc=0 · informe de 376 líneas · construcción con `F = o(√n)`.
+14_gate_lean_extraccion_simultanea · terminó rc=0 · informe de 213 líneas · ESTADO: PROBADO, los cinco puntos pasan: `Flat03.lean` prueba la extracción simultánea con `1/ξ ≤ exp₁(O(H·D/σ)
+15_gate_lean_choose_sparse · terminó rc=0 · informe de 132 líneas · ESTADO: PROBADO — el testigo logarítmico compila hasta el teorema final por dos caminos y nada usa el valor de `α`; 
+16_umbral_con_los_dos_recortes · terminó rc=0 · informe de 169 líneas · ESTADO: PARCIAL — lectura candidata con tabla verificada línea por línea: 02 + 03 dan `exp₄` y la tasa `(log₄ n)
+17_gate_barrera_cuadratica · terminó rc=0 · informe de 397 líneas · ESTADO: PARCIAL — T1–T3 pasan como teoremas sobre `HasSample` (y mejoran a `|X| < (|S|+1)^{4/3}`), pero `rowbound` e
+18_gate_techo_bajo_raiz · terminó rc=0 · informe de 194 líneas · ESTADO: PROBADO — los enunciados del informe 13 se sostienen con sus etiquetas (B, B1 y B2 siguen siendo «módulo N»
+19_gate_tilt_window · terminó rc=0 · informe de 171 líneas · ESTADO: PROBADO — el recorte `b = b(C)` compila como lema local y `Trials` es uniforme en `(b, M)` en Lean; el umbral 
+20_umbrales_000_007_a · terminó rc=0 · informe de 184 líneas · ESTADO: PARCIAL — 36 filas (coincide con lo esperado); 0 superan `exp₄`, 0 quedan en `exp₄` por cuenta propia (una
+21_umbrales_000_007_b · terminó rc=0 · informe de 192 líneas · ESTADO: PARCIAL — 36 filas de 36: ninguna `> exp₄`, 1 en `exp₄` (`log_power_large`, por `tilt_window` y `prior_den
+22_umbrales_008_009_a · terminó rc=0 · informe de 144 líneas · ESTADO: PARCIAL — 39 filas leídas (coincide el conteo); con los recortes 02 y 03, 8 quedan en `exp₄` (dos cuellos p
+23_umbrales_008_009_b · terminó rc=0 · informe de 207 líneas · ESTADO: PARCIAL — 39 filas leídas (28 + 11): 8 en `exp₄`, 14 en `exp₃`, 17 en `≤ exp₂`, ninguna por encima de
+24_umbrales_010_013_a · terminó rc=0 · informe de 139 líneas · ESTADO: PARCIAL — 37 filas (coincide el conteo), 0 por encima de `exp₄`, 7 en `exp₄` (`tilt_window` con `ρ` y `pr
+25_umbrales_010_013_b · terminó rc=0 · informe de 151 líneas · ESTADO: PARCIAL — 37 filas leídas (35 en el camino a `target`): 0 superan `exp₄`, 7 quedan en `exp₄` (Part013: 22
+26_umbrales_014_017_032_033_a · terminó rc=0 · informe de 170 líneas · ESTADO: PARCIAL — 36 filas (coincide con el conteo); ninguna `> exp₄` en el camino con los dos recortes, 1 en `exp�
+27_umbrales_014_017_032_033_b · terminó rc=0 · informe de 201 líneas · ESTADO: PARCIAL — 36 filas leídas: ninguna supera `exp₄`, una queda en `exp₄` (Part014:1526) y 0 SIN DECIDIR, tom
+28_umbrales_028_029_a · terminó rc=0 · informe de 167 líneas · ESTADO: PARCIAL — 39 filas (coincide el conteo); 0 por encima de `exp₄`, 0 en `exp₄`, 4 primitivos decididos en `�
+29_umbrales_028_029_b · terminó rc=0 · informe de 209 líneas · ESTADO: PARCIAL — 39 filas leídas: 0 por encima de `exp₄`, 0 en `exp₄`, 13 en `exp₃`, 23 en `≤ exp₂`, 3 que
+30_umbrales_030_031_a · terminó rc=0 · informe de 150 líneas · ESTADO: PARCIAL — 28 filas (28 + 0, coincide): 14 hipótesis y 2 conclusiones sin llamadores, que no son umbrales en e
+31_umbrales_030_031_b · terminó rc=0 · informe de 191 líneas · ESTADO: PARCIAL — 28 filas en Part030 y 0 en Part031: ninguna supera `exp₄`, 0 quedaron en `exp₄`, 8 en `exp₃`, 
+32_umbrales_034_036_a · terminó rc=0 · informe de 169 líneas · ESTADO: PARCIAL — 34 filas (conteo coincide): ninguna supera `exp₄`, 0 quedan en `exp₄`, el máximo leído es `exp
+33_umbrales_034_036_b · terminó rc=0 · informe de 199 líneas · ESTADO: PARCIAL — 36 filas (34 líneas): ninguna en `exp₄`, ninguna por encima y ninguna SIN DECIDIR; el máximo es 
+34_gate_piso_del_metodo · terminó rc=0 · informe de 157 líneas · ESTADO: PARCIAL — ningún punto falla: 2 y 3 pasan con correcciones menores (`W ≍ b`, `cycles_error ≈ H^{1778}`), 
+35_gate_regimen_F_chico · terminó rc=0 · informe de 238 líneas · ESTADO: REFUTADO — las cuentas de 06 pasan, pero la primera afirmación PROBADO que falla es §1.8 (la clase `{F < n^c
+36_gate_regular_menos_vertice · terminó rc=0 · informe de 183 líneas · ESTADO: PROBADO — los cinco puntos pasan con Hall, Burnside y KSW leídos (gate de un agente, Hall y Burnside en fuent
+37_gate_resto_de_la_barrera · terminó rc=0 · informe de 445 líneas · ESTADO: PARCIAL — pasan R1, R2, T5, §4.1–§4.2 y el Lean del 17, y D1 queda probada como cota superior (`10¹²·A 
+38_lean_tres_recortes_juntos · terminó rc=0 · informe de 119 líneas · ESTADO: PROBADO — `Tres.lean` compila con los tres axiomas habituales y usa los tres recortes hasta el teorema final, 
+39_recorte_pattern_uniform · terminó rc=0 · informe de 119 líneas · ESTADO: REFUTADO — con `tol` (el 80) fijo, ninguna elección de `senders` ni del 27 da un umbral logarítmico en `(u+1
+40_recorte_prior_density · terminó rc=0 · informe de 149 líneas · ESTADO: PROBADO — el recorte compila y llega al teorema final: `2^{d+1}` pasa a polinomial en `D/(lδ)`; que el umbral
+41_potencia_dentro_de_la_arquitectura · terminó rc=0 · informe de 208 líneas · ESTADO: PARCIAL — el lema L41 queda enunciado y su sublema S1 abierto; lo probado es un techo parcial: `Ready` obliga 
+42_potencia_ruta_nueva · terminó rc=0 · informe de 232 líneas · ESTADO: REFUTADO — la ruta por simetría (órbitas de automorfismos de inducidos, extensión global del principio O) c
+43_refutador_de_41 · terminó rc=0 · informe de 217 líneas · ESTADO: PARCIAL — C0, C1 y la implicación sobreviven, pero L41(c) equivale al objetivo `F(n) ≥ (log n)^{1+c}`, así
+44_refutador_de_42 · terminó rc=0 · informe de 212 líneas · ESTADO: REFUTADO — el lema principal de 42 (L-S: inducido vértice-transitivo de orden `n^c` en todo grafo) es falso, 
+45_conciliacion_de_umbrales · terminó rc=0 · informe de 249 líneas · ESTADO: PARCIAL — con los recortes 02 y 03 ninguna de las 244 filas con altura supera `exp₄`; quedan sin decidir Par
+46_umbrales_escondidos_000_017 · terminó rc=0 · informe de 137 líneas · ESTADO: PARCIAL — 356 líneas en 153 declaraciones; 0 umbrales escondidos decididos por encima de `exp₄`, 1 SIN DECI
+47_umbrales_escondidos_018_036 · terminó rc=0 · informe de 174 líneas · ESTADO: PARCIAL — 206 líneas sin `∀ᶠ` clasificadas (66 con condición propia) y 36 enunciados con el filtro dentr
+48_gate_alturas_de_parametros · terminó rc=0 · informe de 157 líneas · ESTADO: PROBADO — las trece alturas del informe 16 pasan, rehechas desde el Lean junto con `D/σ ≍ C⁵log⁶C`; es 
+49_lean_umbral_tilt_window · terminó rc=0 · informe de 75 líneas · ESTADO: PROBADO — `tilt_window` vale desde `N₀ ≤ ⌈exp(exp((6A/η)^{1/56}))⌉`, compilado con los tres axiomas h
+50_lean_umbral_prior_density · terminó rc=0 · informe de 93 líneas · ESTADO: PROBADO — `prior_density` con umbral explícito `N₀ = exp(max(1, (max(0, 8·2^(d+1)·a/δ))^{1/4}))` compila
+51_lean_umbral_pattern_uniform · terminó rc=0 · informe de 69 líneas · ESTADO: PROBADO — `pattern_uniform` vale para todo `N ≥ N₀` con `N₀ ≤ exp(exp(max(120, (400·C/δ)^{1/23}))) +
+52_lean_umbral_choose_depth · terminó rc=0 · informe de 73 líneas · ESTADO: PROBADO — `Umbral.lean` compila con los tres axiomas habituales; `choose_depth` con testigo `j ≤ 100·C/l·l
+53_lean_umbral_many_regular · terminó rc=0 · informe de 185 líneas · ESTADO: PROBADO — `many_regular` vale desde `L ≥ exp(max(128, √(2C)))`, compilado en Lean con los tres axiomas hab
+54_lean_inversion_umbral_a_tasa · terminó rc=0 · informe de 70 líneas · ESTADO: PROBADO — `Gate54.inversion` compila con los tres axiomas habituales y enuncia lo pedido, con exponentes `1/5`
+55_lean_D_explicita_en_03 · terminó rc=0 · informe de 118 líneas · ESTADO: PROBADO — `DenC.lean` compila con los tres axiomas habituales: `H = 512`, `σ` y `D` cerrados en `C`, `D ≤ c
+56_lean_umbral_target_flat · terminó rc=0 · informe de 81 líneas · ESTADO: PROBADO, sólo para el primer eslabón (los cinco filtros elementales de `four_at_once`, con `N0` explícito en 
+57_lean_umbral_cadena_de_02 · terminó rc=0 · informe de 113 líneas · ESTADO: PROBADO — `choose_budget`, primer `∀ᶠ` que depende del testigo, compila con `N₀` explícito, igual que l
+58_gate_lemas_de_los_gates_14_y_15 · terminó rc=0 · informe de 128 líneas · ESTADO: PROBADO — los nueve puntos pasan: cada archivo recompila con código 0 y los tres axiomas habituales, los enun
+59_gate_lemas_de_los_gates_17_y_19 · terminó rc=0 · informe de 195 líneas · ESTADO: PROBADO — los lemas en Lean de los gates 17 y 19 recompilan con los tres axiomas habituales y dicen lo que afi
+60_cuello_tilt_window_otra_ventana · terminó rc=0 · informe de 80 líneas · ESTADO: PARCIAL — toda ventana con `W/senders` polilogarítmico fuerza `exp₄` en `tilt_window` (Lema O, probado); la
+61_cuello_tilt_window_necesidad · terminó rc=0 · informe de 312 líneas · ESTADO: PARCIAL — probado en Lean que de `η` a `n` hacen falta dos exponenciales, `log L ≍ (A/η)^{1/56}`, y que `R
+62_cuello_choose_depth · terminó rc=0 · informe de 92 líneas · ESTADO: PARCIAL — cotejado línea por línea que `choose_depth` ya da `d = ⌈(100C/l)·ln(4D/ε)⌉` (logarítmico en
+63_cuello_many_regular_exponente_27 · terminó rc=0 · informe de 121 líneas · ESTADO: PARCIAL — el 27 es `24 + 1 + 2`, una sola escala `S` repartida en 13 lugares; se puede subir y abre margen has
+64_de_exp3_a_exp2 · terminó rc=0 · informe de 111 líneas · ESTADO: PARCIAL — en `exp₃` quedan la cadena de `ξ` (nueve filtros leídos, dominante si `1/ξ` sigue exponencial) 
+65_tamano_de_xi · terminó rc=0 · informe de 165 líneas · ESTADO: PARCIAL — dentro de la arquitectura de Howe (`Cap` + `cap_decay` + momentos dyádicos) `1/ξ ≥ exp(c·H·D)`
+66_parametros_del_banco · terminó rc=0 · informe de 145 líneas · ESTADO: PARCIAL — `T` de Howe no es óptimo (ínfimo `2·10⁴·log(2000A/δ)`, probado; 02 lo alcanza salvo factor 2)
+67_constante_c_de_la_tasa · terminó rc=0 · informe de 212 líneas · ESTADO: PARCIAL — `c = 10⁻⁶` candidata (límite `1,7723·10⁻⁶`, `K_∞ = 8,9344·10³²`), con `H = 512` expl�
+68_inversion_en_papel · terminó rc=0 · informe de 142 líneas · ESTADO: PARCIAL — la inversión está probada en papel para `exp₄`, `exp₃`, `exp₂` y `exp₁` con `c = 5^{6/5}K^
+69_que_umbral_da_potencia_de_log · terminó rc=0 · informe de 244 líneas · ESTADO: PARCIAL — la equivalencia con `N(C) ≤ exp(C^{1/c})` queda probada, y también que no basta con constantes po
+70_techo_real_de_HasSample · terminó rc=0 · informe de 108 líneas · ESTADO: PARCIAL — ninguna restricción leída de `HasSample` baja el `4/3` (se agrega `4t ≤ s+1`, en papel), y el te
+71_ruta_primos_lejos_de_modulos · terminó rc=0 · informe de 255 líneas · ESTADO: PARCIAL — el núcleo literal es vacuo (PROBADO, P1); en la variante lineal, la lejanía modular sin primalidad
+72_ruta_bifase_con_howe_de_endgame · terminó rc=0 · informe de 223 líneas · ESTADO: REFUTADO — el paso uniforme `(ρ,θ)` es falso para todo par fijo (Lema 1, spread 2, vía McKay–Wormald, sin
+73_ruta_congruencia_mas_casi_regular · terminó rc=0 · informe de 225 líneas · ESTADO: CORTADO — la ruta necesita un inducido de grados congruentes módulo `q ≥ 3` (aquí `q` polinomial), que es 
+74_ruta_banco_por_eleccion_aleatoria_dependiente · terminó rc=0 · informe de 230 líneas · ESTADO: REFUTADO — la existencia del conjunto DRC es cierta en todo grafo (Lema A), pero no alcanza para corregir grad
+75_ruta_dicotomia_grados_distintos · terminó rc=0 · informe de 203 líneas · ESTADO: PARCIAL — falta el sublema L2 (un grafo con `k` grados distintos tiene un regular inducido de orden `k^{c'}`),
+76_ruta_metodo_polinomial · terminó rc=0 · informe de 120 líneas · ESTADO: CORTADO — la existencia de `U` por Chevalley–Warning/Nullstellensatz repite el entierro de `R1_p2_rutas_nuev
+77_ruta_desigualdad_funcional · terminó rc=0 · informe de 207 líneas · ESTADO: REFUTADO — el primer lema de la ruta (clase de traza de tamaño `n^b` para un regular de orden `f(n^a)`) es fa
+78_ruta_uniformidad_local_o_estructura · terminó rc=0 · informe de 120 líneas · congelada.
+79_ruta_de_regular_menos_vertice_a_todo_grafo · terminó rc=0 · informe de 151 líneas · ESTADO: PARCIAL — TR(c) equivale (probado) a la existencia de regulares de `≥ n^c` vértices con `F(R − v) ≤ f(n
+80_ruta_contar_grafos_con_F_chico · terminó rc=0 · informe de 224 líneas · ESTADO: REFUTADO — el primer lema (estructura de baja entropía forzada por `F < n^c`) es falso para todo `c ∈ (½,1
+81_ruta_potencial_para_el_pelado · terminó rc=0 · informe de 201 líneas · ESTADO: PARCIAL — el lema del potencial es equivalente a `F(n) ≥ n^c` (probado), la varianza y todo potencial de dos
+82_ruta_escalera_de_spread · terminó rc=0 · informe de 248 líneas · ESTADO: PARCIAL — `g_{√n} = Ω(n)` queda refutado y el techo `g_s ≤ C√(n(s+1))` probado; la interpolación equiv
+83_ruta_absorbentes_por_casi_gemelos · terminó rc=0 · informe de 244 líneas · ESTADO: PARCIAL — L1 queda refutado sólo para `c > 4/5` (`G(n,½)`) y, donde vale (código-ventana), no da absorción
+84_ruta_grafos_F_criticos · terminó rc=0 · informe de 174 líneas · ESTADO: REFUTADO — el primer lema (todo vértice evitado) vale, pero la familia de máximos de un contraejemplo mínim
+85_refutador_primos_lejos_de_modulos · terminó rc=0 · informe de 207 líneas · ESTADO: CORTADO. El núcleo literal es verdadero sólo por vacuidad, su reparación lineal equivale a la cota de potenci
+86_refutador_bifase_con_howe_de_endgame · terminó rc=0 · informe de 157 líneas · ESTADO: REFUTADO — con Howe de endgame la bifase da `f(n) ≥ h(ρ n^{1−1/p}) ≤ h(n)` (nunca mejor que Howe direct
+87_refutador_congruencia_mas_casi_regular · terminó rc=0 · informe de 167 líneas · ESTADO: REFUTADO — el lema terminal es trivialmente cierto, pero la combinación no da un regular: el spread de `H` no
+88_refutador_banco_por_eleccion_aleatoria_dependiente · terminó rc=0 · informe de 189 líneas · ESTADO: REFUTADO — como reemplazo del banco dentro de la prueba de Howe: el banco por elección aleatoria dependiente 
+89_refutador_dicotomia_grados_distintos · terminó rc=0 · informe de 221 líneas · ESTADO: REFUTADO — como ruta: para `ε < 1/3` la primera rama es falsa en `G(n,½)` y para `ε > 1/3` el paso «primer
+90_refutador_metodo_polinomial · terminó rc=0 · informe de 131 líneas · ESTADO: REFUTADO — la deducción «grados congruentes mod `p` y `p > s` ⟹ regular» es falsa (dos `K_{p+1}` disjunto
+91_refutador_desigualdad_funcional · terminó rc=0 · informe de 177 líneas · ESTADO: PARCIAL — el mecanismo por clases de traza queda refutado en `G(n,½)` (usando Howe) y también `a + γb > 1`;
+92_refutador_uniformidad_local_o_estructura · terminó rc=0 · informe de 160 líneas · ESTADO: REFUTADO — el núcleo literal es falso (`G(m,½)`: (U) vacía por conteo y sin inducido vértice-transitivo de
+93_refutador_de_regular_menos_vertice_a_todo_grafo · terminó rc=0 · informe de 202 líneas · ESTADO: PARCIAL, el núcleo sobrevive a todas las familias del encargo y refutarlo exigiría `F = n^{o(1)}`, pero no est
+94_refutador_contar_grafos_con_F_chico · terminó rc=0 · informe de 185 líneas · ESTADO: REFUTADO — N1 es falso para `c > 2/3` (dado KSW, citado del repo) y vacuo para `c < ½`; N2 equivale a la meta
+95_refutador_potencial_para_el_pelado · terminó rc=0 · informe de 246 líneas · ESTADO: PARCIAL — el núcleo literal equivale a F(n) ≥ c'n^c y no se puede refutar sin refutar eso; quedan refutados
+96_refutador_escalera_de_spread · terminó rc=0 · informe de 168 líneas · ESTADO: REFUTADO — la premisa `g_{√n} = Ω(n)` es falsa (`g_{√n} ≤ √18·n^{3/4}`, testigo de rango uno, prueba
+97_refutador_absorbentes_por_casi_gemelos · terminó rc=0 · informe de 220 líneas · ESTADO: REFUTADO para todo `c > 1/2` (grafo aleatorio con sesgos lineales: `F ≤ C√(n log n)` y ningún par a distanc
+98_refutador_grafos_F_criticos · terminó rc=0 · informe de 173 líneas · ESTADO: REFUTADO — el paso «familia intersecante» contradice la propia minimalidad para `c < ½` (Lema 1 y Corolario
+99_conciliacion_000_007 · terminó rc=0 · informe de 190 líneas · ESTADO: PROBADO — con los recortes 02 y 03, y sólo como lectura sin gate, las 36 filas tienen altura y ninguna supera
+100_conciliacion_008_009 · terminó rc=0 · informe de 180 líneas · ESTADO: PROBADO — 39 filas en las dos tablas y en el `grep` (28 + 11), 0 discrepancias de altura, 0 SIN DECIDIR y ning
+101_conciliacion_010_013 · terminó rc=0 · informe de 203 líneas · ESTADO: PROBADO — las 37 filas tienen altura (36 acordadas por los dos lectores, Part012:952 decidida acá en `≤ exp
+102_conciliacion_014_017_032_033 · terminó rc=0 · informe de 283 líneas · ESTADO: PROBADO — en el sentido del criterio del encargo y como lectura sin gate: 36 filas (coincide con el `grep`), 2
+103_conciliacion_028_029 · terminó rc=0 · informe de 194 líneas · ESTADO: PROBADO — las 39 filas de Part028 y Part029 tienen altura acordada o decidida con la cuenta: 13 en `exp₃`, 2
+104_conciliacion_030_031 · terminó rc=0 · informe de 187 líneas · ESTADO: PROBADO — en el sentido del criterio del encargo: las 28 filas tienen altura acordada por los dos lectores o d
+105_conciliacion_034_036 · terminó rc=0 · informe de 203 líneas · ESTADO: PROBADO — por lectura, no como teorema de Lean: las 34 filas tienen altura (19 acordadas por los dos lectores 
+106_lean_fila_exp4_01 · terminó rc=0 · informe de 240 líneas · ESTADO: PROBADO — `log_power_large` vale desde `N₀ = ⌈exp(exp(max(x,0)^{1/p}))⌉`, exacto para `x ≥ 0` y `n ≥
+107_lean_fila_exp4_02 · terminó rc=0 · informe de 200 líneas · ESTADO: PROBADO — `Fila.lean` compila con los tres axiomas habituales y da `sender_log_small` para todo `L ≥ exp(max
+108_lean_fila_exp4_03 · terminó rc=0 · informe de 257 líneas · ESTADO: PROBADO — `tilt_window` vale para todo `n ≥ ⌈exp(exp((6A/η)^{1/56}))⌉`, compilado con los tres axiomas 
+109_lean_fila_exp4_04 · terminó rc=0 · informe de 112 líneas · ESTADO: PROBADO — `_gate109/Fila.lean` compila (rc 0, tres axiomas) con `pattern_uniform` para todo `N ≥ ⌈exp(exp(
+110_lean_fila_exp4_05 · terminó rc=0 · informe de 106 líneas · ESTADO: PROBADO — `restoration_uniform` (Part008:1356) vale para todo `m ≥ ⌈exp L₀⌉` con `L₀ = max(exp(max(1
+111_lean_fila_exp4_06 · terminó rc=0 · informe de 113 líneas · ESTADO: PARCIAL — compila con los tres axiomas el umbral explícito `L1(δ,v)` de `total_uniform` (Part009:653) para s
+112_lean_fila_exp4_07 · terminó rc=0 · informe de 92 líneas · ESTADO: PROBADO — `restoration_uniform` (Part008:1355) vale para todo `n ≥ ⌈exp(exp(Y0))⌉₊`, compilado con los
+113_lean_fila_exp4_08 · terminó rc=0 · informe de 94 líneas · ESTADO: PARCIAL — `ScaleCB.uniform` (fila 8) compila con testigos explícitos y `N₀ = ⌈exp(exp((6A/η)^{1/56}))⌉
+114_lean_fila_exp4_09 · terminó rc=0 · informe de 111 líneas · ESTADO: PROBADO — `_gate114/Fila.lean` compila con los tres axiomas habituales y da la fila Part009:1904 con `N₀` ex
+115_lean_fila_exp4_10 · terminó rc=0 · informe de 118 líneas · ESTADO: PARCIAL — la fila 10 es `Post.envelope` (Part013:22); compila con los tres axiomas la versión con `N₀ = exp
+116_filas_exp4_por_causa · terminó rc=0 · informe de 165 líneas · ESTADO: PARCIAL — 16 filas en `exp₄`, todas de los tres cuellos del informe 16 (cuatro llamadas) y ninguna de otra c
+117_alon_linial_meshulam_web · terminó rc=0 · informe de 102 líneas · ESTADO: PARCIAL — la copia de Princeton existe pero es un escaneo sin texto y acá no hay con qué leerlo; el enunciad
+118_borrador_ajeno_web · terminó rc=0 · informe de 147 líneas · ESTADO: PROBADO, los enunciados ajenos se citan de `paper/main.tex` (rama `main`, fragmentos literales vía lector web):
+119_literatura_posterior_web · terminó rc=0 · informe de 91 líneas · ESTADO: PARCIAL — cinco fuentes leídas (82.lean, README espectral, MathSpark, registro del techo, resumen de Dyson–
+120_inducidos_modulo_q_web · terminó rc=0 · informe de 137 líneas · ESTADO: PARCIAL — Ferber–Krivelevich está leído en su texto; Gallai, Caro, Scott y Alon–Friedland–Kalai, sólo
+121_enunciados_de_las_herramientas_web · terminó rc=0 · informe de 200 líneas · ESTADO: PARCIAL — cuatro de las cinco fuentes leídas en el HTML de arXiv (AKS 1.2 y 1.4, KSW 1.1, NST 1.3, JKLY 1–3
+122_estado_publico_del_problema_web · terminó rc=0 · informe de 148 líneas · ESTADO: PARCIAL: `formal-conjectures` y la base `teorth/erdosproblems`, leídas en la fuente el 24/12/2026, marcan #82 a
+123_revision_a_mano_de_la_v3 · terminó rc=0 · informe de 220 líneas · ESTADO: PARCIAL. Todos los pasos de las pruebas pasan con las citas supuestas; falla la frase del resumen (l. 69–71) y
+124_construccion_bajo_raiz_de_n · terminó rc=0 · informe de 236 líneas · ESTADO: PARCIAL — el primer momento en `Cay(Z_2^d,S)[W]` queda acotado por arriba (C2) y por abajo (C3) con prueba, y 
+125_refutador_construccion_bajo_raiz · terminó rc=0 · informe de 266 líneas · ESTADO: PARCIAL — Cayley exacto, geométrico duro de dimensión fija y productos tensorial y cartesiano balanceado que
+126_barrera_sin_modulo_N · terminó rc=0 · informe de 174 líneas · ESTADO: PARCIAL — N″ queda escrita paso por paso y reducida a BH13 1.4 y a la LLT de una copia (K1, sobre IM18 4.4),
+127_gate_censo_circulantes_primos · terminó rc=0 · informe de 255 líneas · ESTADO: PROBADO, por cómputo exhaustivo para todo primo p ≤ 31: el primer caso con F(R − v) < (p−1)/2 es p = 19, 
+128_corolarios_con_F_poco_mas_que_log · terminó rc=0 · informe de 213 líneas · ESTADO: PARCIAL — los tres corolarios quedan re-enunciados con su dependencia de `ω` y su rango útil (B₂ hasta `F`
+129_ramas_R_y_V_con_F_poco_mas_que_log · terminó rc=0 · informe de 236 líneas · ESTADO: PARCIAL — R y V re-enunciadas y probadas en papel hasta `ω` del orden de `ln m` (toda potencia `(ln m)^c`, `c
+130_mapa_part000 · terminó rc=0 · informe de 206 líneas · ESTADO: PARCIAL — mapa de lectura: cubiertos los enunciados de los 124 teoremas y las 107 definiciones del archivo (20
+131_mapa_part001 · terminó rc=0 · informe de 397 líneas · ESTADO: PARCIAL, mapa de lectura: leídos los 132 teoremas del archivo, 20 filas en la tabla de principales; dos recorte
+132_mapa_part002 · terminó rc=0 · informe de 185 líneas · ESTADO: PARCIAL — mapa de lectura: 37 de 158 teoremas leídos con prueba, unos 35 más sólo por enunciado y el resto 
+133_mapa_part003 · terminó rc=0 · informe de 231 líneas · ESTADO: PARCIAL — mapa de lectura: leídos los 122 teoremas y 52 definiciones de `Part003` (20 entradas descritas), lo
+134_mapa_part004 · terminó rc=0 · informe de 180 líneas · ESTADO: PARCIAL — mapa de lectura; cubiertos 20 ítems principales (unos 45 lemas nombrados) de 116 teoremas y 55 defi
+135_mapa_part005 · terminó rc=0 · informe de 274 líneas · ESTADO: PARCIAL — mapa de lectura: el archivo tiene 160 teoremas, 61 definiciones, 2 estructuras y 1 abreviatura, leí
+136_mapa_part006 · terminó rc=0 · informe de 149 líneas · ESTADO: PARCIAL — mapa de lectura: 20 entradas (unos 35 lemas y definiciones por firma y enunciado) de 131 teoremas y 
+137_mapa_part007 · terminó rc=0 · informe de 389 líneas · ESTADO: PARCIAL. Mapa de lectura: cubrí las 168 declaraciones del archivo (los 121 teoremas, 42 definiciones y 5 estruc
+138_mapa_part008 · terminó rc=0 · informe de 200 líneas · ESTADO: PARCIAL — cubiertos 20 lemas/definiciones principales con enunciado (más 10 por nombre y uso) de 125 teoremas
+139_mapa_part009 · terminó rc=0 · informe de 233 líneas · ESTADO: PARCIAL, mapa de lectura: leí los 103 teoremas del archivo y describo 20 entradas principales; tres lemas de me
+140_mapa_part010 · terminó rc=0 · informe de 255 líneas · ESTADO: PARCIAL — mapa de lectura: archivo leído entero (1972 líneas), 20 lemas y definiciones con enunciado de 119 
+141_mapa_part011 · terminó rc=0 · informe de 234 líneas · ESTADO: PARCIAL — mapa de lectura: 155 de 155 lemas leídos y 20 entradas descritas; tres lemas locales compilan y nin
+142_mapa_part012 · terminó rc=0 · informe de 195 líneas · ESTADO: PARCIAL — mapa de lectura: leídas las 130 declaraciones del archivo (88 teoremas, 35 definiciones, 7 estructu
+143_mapa_part013 · terminó rc=0 · informe de 205 líneas · ESTADO: PARCIAL — mapa de lectura: 101 de 101 teoremas leídos y 20 descritos; el único umbral alto propio es `prior_
+144_mapa_part014 · terminó rc=0 · informe de 205 líneas · ESTADO: PARCIAL — mapa de lectura: 20 lemas y definiciones principales descritos (más 9 auxiliares nombrados) de 94 t
+145_mapa_part015 · terminó rc=0 · informe de 224 líneas · ESTADO: PARCIAL — mapa de lectura: 20 filas de declaraciones principales sobre 138 (113 teoremas y 25 definiciones), c
+146_mapa_part016 · terminó rc=0 · informe de 160 líneas · ESTADO: PARCIAL — mapa de lectura: enunciados de los 110 lemas y 80 definiciones del archivo cubiertos, pruebas comple
+147_mapa_part017 · terminó rc=0 · informe de 181 líneas · ESTADO: PARCIAL — mapa de lectura: los 35 teoremas del archivo leídos y listados, y 20 filas con los principales (16 
+148_mapa_part018 · terminó rc=0 · informe de 159 líneas · ESTADO: PARCIAL — mapa de lectura completo: leídas las 90 declaraciones del archivo (84 lemas/teoremas y 6 definicion
+149_mapa_part019 · terminó rc=0 · informe de 179 líneas · ESTADO: PARCIAL — mapa de lectura completo: leídas las 128 declaraciones del archivo; no aporta ninguna cota ni umbra
+150_mapa_part020 · terminó rc=0 · informe de 137 líneas · ESTADO: PARCIAL — mapa de lectura: 140 declaraciones listadas de 140 (133 lemas, 7 definiciones), 20 con enunciado det
+151_mapa_part021 · terminó rc=0 · informe de 159 líneas · ESTADO: PARCIAL — mapa de lectura: leídas las 143 declaraciones del archivo (4 `def`, 137 lemas, 2 alias), 20 filas e
+152_mapa_part022 · terminó rc=0 · informe de 159 líneas · ESTADO: PARCIAL — mapa de lectura completo: cubiertas las 32 declaraciones del archivo (4 `def` y 28 `lemma`), 20 de e
+153_mapa_part023 · terminó rc=0 · informe de 392 líneas · ESTADO: PARCIAL — mapa de lectura con el archivo leído entero: 61 de 61 lemas o teoremas y 4 de 4 definiciones cubier
+154_mapa_part024 · terminó rc=0 · informe de 155 líneas · ESTADO: PARCIAL — mapa de lectura completo de `Part024.lean`: cubiertos los 17 lemas de 17 (0 definiciones, 0 `∀ᶠ`
+155_mapa_part025 · terminó rc=0 · informe de 392 líneas · ESTADO: PARCIAL — mapa completo de lectura: 39 de 39 lemas y teoremas, más 3 definiciones; además compila `GGMT m (3
+156_mapa_part026 · terminó rc=0 · informe de 157 líneas · ESTADO: PARCIAL — mapa de lectura: 41 de 41 enunciados cubiertos (20 + 4 finales en tabla, 14 auxiliares listados) y 4
+157_mapa_part027 · terminó rc=0 · informe de 193 líneas · ESTADO: PARCIAL — mapa de lectura: leídas las 163 declaraciones (103 teoremas, 60 definiciones); la tabla describe un
+158_mapa_part028 · terminó rc=0 · informe de 214 líneas · ESTADO: PARCIAL — mapa de lectura: 20 declaraciones principales descritas (más unas 15 mencionadas) de 123 lemas y 53
+159_mapa_part029 · terminó rc=0 · informe de 289 líneas · ESTADO: PARCIAL — mapa de lectura: el archivo se leyó entero; la tabla cubre 20 filas (22 de sus 108 declaraciones), 
+160_mapa_part030 · terminó rc=0 · informe de 197 líneas · ESTADO: PARCIAL — mapa de lectura: 37 de 96 teoremas leídos con prueba (l. 1–824, toda la parte con `∀ᶠ` y cons
+161_mapa_part031 · terminó rc=0 · informe de 187 líneas · ESTADO: PARCIAL — mapa de lectura: archivo leído entero, 20 entradas en la tabla principal (17 teoremas y 3 definicio
+162_mapa_part032 · terminó rc=0 · informe de 158 líneas · ESTADO: PARCIAL — mapa de lectura: enunciados de los 117 lemas y 51 definiciones leídos, 20 tabulados (más 10 mencio
+163_mapa_part033 · terminó rc=0 · informe de 245 líneas · ESTADO: PARCIAL — mapa de lectura: 97 de 97 teoremas leídos y 20 filas descritas; la mejora de constantes de §7.1 co
+164_mapa_part034 · terminó rc=0 · informe de 163 líneas · ESTADO: PARCIAL — mapa de lectura; leí los 90 lemas y 31 definiciones del archivo, y tabulé los 20 principales con s
+165_mapa_part035 · terminó rc=0 · informe de 202 líneas · ESTADO: PARCIAL — mapa de lectura: leí las 80 declaraciones (63 teoremas, 12 definiciones, 5 estructuras) y describo 
+166_mapa_part036 · terminó rc=0 · informe de 163 líneas · ESTADO: PARCIAL — cubiertas las 24 declaraciones de 24 (22 teoremas y 2 definiciones); archivo de cierre sin `∀ᶠ` 
+167_gate_de_38 · terminó rc=0 · informe de 97 líneas · ESTADO: PROBADO — `Tres.lean` recompila con los tres axiomas habituales, `target_tres` es el enunciado de la fuente, l
+168_gate_de_39 · terminó rc=0 · informe de 94 líneas · ESTADO: PARCIAL — la conclusión de 39 y todo su Lean pasan, también sin `rowbound` (raíz 79 en vez de 39); fallan d
+169_gate_de_40 · terminó rc=0 · informe de 146 líneas · ESTADO: PARCIAL — todo lo que 40 da como PROBADO en Lean pasa (recompilado, tres axiomas, enunciados cotejados con How

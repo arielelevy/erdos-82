@@ -1,0 +1,23 @@
+El cuello de `pattern_uniform` no se saca cambiando `senders`, ni cambiando `senders` y el 27 a la vez: la obstrucción está escrita en Lean y compila (rc 0, los tres axiomas habituales).
+
+- **Cuenta rehecha.** `senders` tiene dos techos y tres pisos:
+  - Techos: `moment_ratio` da `s ≲ L/(log L)^24` y `pattern_uniform` pide `s·(u+1)·log L ≤ δL/200`.
+  - Pisos: `many_regular` (`s ≥ C·L/(log L)^26`), `count_tolerance` (`s ≳ A·L/(log L)^40`) y `tilt_window` (`s ≥ (6A/η)·L/(log L)^80`).
+- **Origen de los exponentes.**
+  - 24 = 2·8 + 8: es el máximo que admite `moment_ratio` con `width = raw L 8`.
+  - 23 = 24 − 1: el `log L` es el de `d ≤ L^{u+1}`.
+  - 27 = 24 + 1 + 2: los dos de sobra absorben la constante de `many_regular`.
+- **Con el 27 fijo.** Para cualquier `s`, `many_regular` y `sender_log_small` juntos fuerzan `(log L)^25 ≥ 3200·A·(u+1)/δ`. La frase del informe 16 queda probada; lo más que se gana es pasar la raíz de 23 a 25.
+- **Con el 27 libre.** Tampoco alcanza: `count_tolerance` (`k·(1+tol) ≤ s²`) y `sender_log_small` fuerzan `(log L)^39 ≳ 141·A·(u+1)/δ`, sin pasar por el 27. El nivel sigue siendo `exp₄`.
+- **Lo que haría falta.** Un umbral logarítmico en `(u+1)/δ` exige cambiar también el 80 de `tol`, que viene del banco. No leí Part007 para saber si eso es posible: queda ABIERTO.
+
+Alcance: las obstrucciones valen conservando los enunciados de esos lemas; no descartan otra prueba de `pattern_uniform`. Las constantes 3200 y 141 son cuentas a mano, no están en Lean. La tabla de quién ata a `senders` es lectura de enunciados; no leí los cuerpos de `matrix`, `variance_small` ni `budget_strict`.
+
+`pattern_uniform` y `tilt_window` no son cuellos independientes: los dos cuelgan del par (`senders`, `tol`). No edité ningún archivo existente.
+
+Archivos en `review/enjambre/`:
+- `39_recorte_pattern_uniform.md`
+- `_gate39/Obst39.lean`
+- `_gate39/Obst39.log`
+
+ESTADO: REFUTADO — con `tol` (el 80) fijo, ninguna elección de `senders` ni del 27 da un umbral logarítmico en `(u+1)/δ`; queda abierto cambiar `tol`.

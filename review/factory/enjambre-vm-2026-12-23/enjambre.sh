@@ -183,18 +183,27 @@ sumar() {
 # Retoma, en su misma carpeta y con su misma conversación, los frentes que no terminaron con rc=0
 # (por ejemplo, cortados por el límite de uso). Los registros de la corrida anterior quedan con sufijo .1.
 reanudar() {
-  local plazo="${1:-$PLAZO_DEF}" par id x
+  local plazo="${1:-$PLAZO_DEF}" max="${2:-0}" par id x viva=0
   local -a pend=()
   [[ "$plazo" =~ ^[0-9]+$ ]] || { echo "el plazo tiene que ser un entero de segundos"; exit 2; }
   (( plazo >= 600 && plazo <= PLAZO_MAX )) || { echo "plazo fuera de rango: de 600 a $PLAZO_MAX s"; exit 2; }
+  [[ "$max" =~ ^[0-9]+$ ]] || { echo "el máximo de frentes tiene que ser un entero"; exit 2; }
   [[ -d "$BASE/frentes" ]] || { echo "no hay frentes que reanudar: primero 'arrancar'"; exit 2; }
-  if tmux has-session -t "$SESION" 2>/dev/null; then echo "ya hay un enjambre corriendo: 'parar' antes"; exit 2; fi
+  # Con un máximo se entra por bloques: la sesión puede estar viva y los frentes que corren (.vivo) se saltean.
+  if tmux has-session -t "$SESION" 2>/dev/null; then
+    (( max > 0 )) || { echo "ya hay un enjambre corriendo: 'parar' antes, o reanudar por bloques con un máximo"; exit 2; }
+    viva=1
+  else rm -f "$BASE"/logs/*.vivo; fi
   for par in "${TODOS[@]}"; do
     id="${par%%:*}"
     [[ -d "$BASE/frentes/$id" ]] || continue
     if [[ -f "$BASE/logs/$id.fin" && "$(cut -d' ' -f1 "$BASE/logs/$id.fin")" == 0 ]]; then continue; fi
+    [[ -f "$BASE/logs/$id.vivo" ]] && continue
+    # SOLO="99 100 167" limita la reanudación a esos números de encargo, para entrar por prioridad.
+    [[ -z "${SOLO:-}" || " $SOLO " == *" ${id%%_*} "* ]] || continue
     pend+=("$par")
   done
+  if (( max > 0 )); then pend=("${pend[@]:0:max}"); fi
   (( ${#pend[@]} > 0 )) || { echo "no hay frentes cortados: todos terminaron con rc=0"; return 0; }
   _login
   printf '%s\n' \
@@ -202,10 +211,13 @@ reanudar() {
     'donde quedaste, sin rehacer lo que ya está hecho. Rigen las mismas reglas comunes y la misma ruta de entrega.' \
     'Primero guardá en tu informe lo que ya tengas, con su ESTADO, y después seguí: puede volver a cortarse.' \
     "Tenés $(( plazo / 60 )) minutos." > "$BASE/logs/reanudar.prompt"
-  date -u +%s > "$BASE/inicio"; echo "$plazo" > "$BASE/plazo"
-  tmux new-session -d -s "$SESION" -n control "sleep $((plazo + 300)); tmux kill-session -t $SESION"
+  if (( ! viva )); then
+    date -u +%s > "$BASE/inicio"; echo "$plazo" > "$BASE/plazo"
+    tmux new-session -d -s "$SESION" -n control "sleep $((plazo + 300)); tmux kill-session -t $SESION"
+  fi
   for par in "${pend[@]}"; do
     id="${par%%:*}"
+    : > "$BASE/logs/$id.vivo"
     for x in salida err fin; do
       if [[ -f "$BASE/logs/$id.$x" ]]; then mv "$BASE/logs/$id.$x" "$BASE/logs/$id.$x.1"; fi
     done
@@ -221,12 +233,16 @@ _frente() {
   # Los frentes 10, 12, 36 y los que terminan en _web leen páginas de terceros: van con web y sin consola, para que un texto ajeno no pueda
   # hacerles ejecutar comandos en una máquina donde está el login de Claude.
   [[ "$id" == 10_* || "$id" == 12_* || "$id" == 36_* || "$id" == *_web ]] && herramientas="Read,Glob,Grep,Write,Edit,WebSearch,WebFetch"
-  if [[ "${4:-}" == continuar ]]; then extra=(--continue); entrada="$BASE/logs/reanudar.prompt"; fi
   cd "$BASE/frentes/$id"
+  # Se retoma la conversación sólo si quedó guardada; si el corte fue antes del primer turno, va de cero con su encargo.
+  if [[ "${4:-}" == continuar ]] && compgen -G "$HOME/.claude/projects/$(pwd | sed 's/[^A-Za-z0-9]/-/g')/*.jsonl" > /dev/null; then
+    extra=(--continue); entrada="$BASE/logs/reanudar.prompt"
+  fi
   timeout --signal=TERM --kill-after=60 "$plazo" \
     claude -p "${extra[@]}" --model "$modelo" --permission-mode acceptEdits --allowedTools "$herramientas" \
     < "$entrada" > "$BASE/logs/$id.salida" 2> "$BASE/logs/$id.err" || rc=$?
   echo "$rc $(date -u +%FT%TZ)" > "$BASE/logs/$id.fin"
+  rm -f "$BASE/logs/$id.vivo"
 }
 
 estado() {
@@ -251,13 +267,22 @@ juntar() {
     id="${par%%:*}"; d="$BASE/frentes/$id"
     [[ -d "$d" ]] || continue
     # Sólo la carpeta de entrega; el estado de git deja a la vista si un frente tocó algo más.
-    if [[ -d "$d/review/enjambre" ]]; then cp -r "$d/review/enjambre/." "$BASE/resultados/informes/"; fi
+    # Cada clon trae sembradas copias de informes ajenos, a veces el borrador de un frente que después siguió:
+    # de cada archivo queda la versión modificada más tarde (-u compara fechas y -p las conserva).
+    if [[ -d "$d/review/enjambre" ]]; then cp -rup "$d/review/enjambre/." "$BASE/resultados/informes/"; fi
     if ! git -C "$d" status --porcelain > "$BASE/resultados/logs/$id.status"; then
       echo "ERROR: git status falló en $id; el estado del clon no se pudo leer" > "$BASE/resultados/logs/$id.status"
     fi
     for x in salida err fin; do
       if [[ -f "$BASE/logs/$id.$x" ]]; then cp "$BASE/logs/$id.$x" "$BASE/resultados/logs/"; fi
     done
+  done
+  # El informe propio de cada frente y su carpeta _gate<número> mandan sobre toda copia sembrada en otro clon:
+  # una copia sembrada desde un juntado viejo puede tener fecha posterior a la del original.
+  for par in "${TODOS[@]}"; do
+    id="${par%%:*}"; d="$BASE/frentes/$id/review/enjambre"
+    if [[ -f "$d/$id.md" ]]; then cp -p "$d/$id.md" "$BASE/resultados/informes/"; fi
+    if [[ -d "$d/_gate${id%%_*}" ]]; then cp -rp "$d/_gate${id%%_*}/." "$BASE/resultados/informes/_gate${id%%_*}/"; fi
   done
   tar -C "$BASE" -czf "$BASE/resultados.tgz" resultados
   echo "listo: $BASE/resultados.tgz ($(find "$BASE/resultados/informes" -type f | wc -l) informes)"
@@ -276,5 +301,5 @@ case "${1:-}" in
   estado)   estado ;;
   juntar)   juntar ;;
   parar)    parar ;;
-  *) echo "uso: bash enjambre.sh instalar | arrancar <bundle> [plazo] | reanudar [plazo] | sumar <bundle> [plazo] [tanda] | estado | juntar | parar"; exit 2 ;;
+  *) echo "uso: bash enjambre.sh instalar | arrancar <bundle> [plazo] | reanudar [plazo] [máximo] | sumar <bundle> [plazo] [tanda] | estado | juntar | parar"; exit 2 ;;
 esac

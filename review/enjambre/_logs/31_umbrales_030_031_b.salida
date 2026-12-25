@@ -1,0 +1,21 @@
+La tabla de Part030 y Part031 está completa: ningún `∀ᶠ` de este rango pide `n` por encima de `exp₄`, y tampoco hay ninguno en `exp₄`. Es una lectura con escalas mínimas, sin gate y sin compilar nada.
+
+**Conteo:** hay 28 líneas con `∀ᶠ` en Part030 y 0 en Part031, como se esperaba.
+
+| Altura en `n` | Filas |
+|---|---|
+| `exp₄` o más | 0 |
+| `exp₃` | 8 (66, 188, 201, 313, 404, 445, 582, 627) |
+| `≤ exp₂` | 19 |
+| No es un umbral | 1 (626) |
+| SIN DECIDIR | 0 |
+
+- **Por qué no sube de `exp₃`:** estos lemas pertenecen a la rama `SplitLemma` y no reciben `ξ`, `m`, `δ`, `g` ni `η`. Lo más grande que entra es `divisor = ∏(2d_q)!`, de altura 2, y siempre con exponentes absolutos.
+- **`exp₃` se alcanza:** `bank_small` exige `(A+1)·log n ≥ divisor^{2048}`, así que no es sólo una cota superior.
+- **Camino a `target`:** 22 filas están en el camino. Las otras 6 son de `prepared_eventually` y `choices_eventually`, dos lemas que nadie usa.
+- **Punto ciego del conteo de 249:** contar líneas con `∀ᶠ` no ve los umbrales escondidos en `Tiny`, `Small` y definiciones como `FixedTest`. Listé los de Part030, que tampoco pasan de `exp₃`. Para afirmar que ningún `∀ᶠ` del proyecto supera `exp₄`, hay que sumarlos también en los demás archivos.
+- **Umbral absoluto muy grande:** con `τ = (log log n)^{−87}`, una cuenta de exponentes da `n ≥ exp₂(2,5·10¹⁴)`, aun con las demás constantes en 1. No cambia la altura en `C`, pero pesa en `n₀`.
+
+El informe quedó en `review/enjambre/31_umbrales_030_031_b.md`.
+
+ESTADO: PARCIAL — 28 filas, 0 por encima de `exp₄`, 0 en `exp₄` y 0 SIN DECIDIR.

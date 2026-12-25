@@ -1,0 +1,14 @@
+Terminé el encargo con **ESTADO: PARCIAL**. El informe está en `review/enjambre/63_cuello_many_regular_exponente_27.md`. Lo central: el 27 se puede subir y eso abre algo de margen, pero no baja el umbral de `exp₄`.
+
+- **De dónde sale el 27:** es `24 + 1 + 2`. El 24 cancela el de `senders` (`Part003:622`). El 1 es el `log L` que cuesta el factor `(5√senders)^k` en `mid_uniform`, y hace falta. El 2 sólo absorbe la constante.
+- **El 27 es una sola escala, `S = (log L)^27`:** es a la vez el radio interior y el umbral de decaimiento `exp(−S)`, y aparece en 13 lugares (Part008, 009, 010, 012 y 013) que tienen que cambiar juntos.
+- **El 24 no se puede mover:** ya está en el techo de `moment_ratio` (`24 = 2·8 + 8`). Por eso el 27 sólo puede bajar a 26, y eso no cambia nada.
+- **Subir el 27 sí se puede:** sus cotas superiores son del tipo `S ≤ c·L/polylog` y sólo agregan umbrales de altura 3. Eso deja bajar `senders` hasta `≈ A·L/log⁴⁰L`, donde lo frena `count_tolerance`. Ese piso lo fija el 80 de `tol`, no el 27.
+- **Cuánto margen abre:** `pattern_uniform` pasa de pedir `log²³L ≥ 400(u+1)/δ` a `log³⁹L ≳ (u+1)/δ`. Cambia la raíz, no el nivel, que sigue en `exp₄` con los recortes 02 y 03. Además `tilt_window` empeora en sentido contrario (su raíz baja de 56 a 40).
+- **Probado:** con las dos condiciones del encargo en el mismo `L` se sigue `S ≥ 200·C·(u+1)·log²L/δ`. Es álgebra de dos líneas y coincide con una obstrucción ya compilada en el informe 39.
+- **Sin probar:**
+  - La variante con `S` libre no la escribí ni la compilé.
+  - «Subir el 27 no rompe nada» es lectura mía: no leí entero `net_estimate` (Part012).
+  - No seguí de dónde sale el 80 de `tol`, que es lo único que permitiría bajar de nivel por esta vía.
+
+La ruta más barata no pasa por el 27: el recorte del informe 40 ya baja `pattern_uniform` de nivel sin tocar estas escalas, y le falta gate.

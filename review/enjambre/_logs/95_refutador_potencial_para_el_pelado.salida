@@ -1,0 +1,17 @@
+No refuté el núcleo tal como está, pero cayó la versión que lo haría útil: ningún potencial que mida sólo cuán irregulares son los grados sirve. El resultado es **ESTADO: PARCIAL**, y el informe está en `review/enjambre/95_refutador_potencial_para_el_pelado.md`. Todo es de un agente, sin gate.
+
+**El núcleo es el problema mismo (Prop. A, probada).** Que exista ese potencial `Φ`, con `Φ ≥ 1` en grafos irregulares y `Φ ≤ C·m^b`, equivale exactamente a `F(n) ≥ c'·n^{1−b/a}`. En un sentido, el pelado fuerza esa cota. En el otro, `(m/F)^a` es un potencial que funciona: alcanza borrar un vértice fuera del mayor inducido regular. Refutar el núcleo sería probar que `F(n)` no es polinomial. Sin esas dos cotas sobre `Φ`, el enunciado es vacuo.
+
+**Lo que sí queda refutado:**
+- **Prop. B:** ningún `Φ` que dependa en forma no decreciente de `Σ|d−d̄|^p` (con `p ≥ 1` fijos) y del spread sirve. Eso incluye `Σ(d−d̄)²`. El contraejemplo es un circulante de grado ≈ `m/2` menos una arista. Borre el vértice que borre, `S_p` crece por un factor del orden de `m`. Ese grafo no tiene `F` chico: lo que falla es el certificado.
+- **Prop. C:** con `p = 2`, tampoco alcanza borrar bloques de hasta `c·√(m/log m)` vértices. El testigo es un circulante al azar menos una arista.
+- Con el techo `F = O(√n)`, que tomé del repo sin releerlo, todo potencial válido cumple `b ≥ a/2`.
+
+**El entierro del repo no alcanza.** HG4 (`documentos/huecos_medidos_2026-08-16.md` §3) mide un pelado concreto contra el presupuesto de bits de (RAM); no es un teorema. Las Props. B y C son la obstrucción que faltaba escribir. En `historia/PARA_EL_QUE_SIGA_archivo_2026-10-08.md` no encontré, buscando por palabras clave, ningún entierro de potenciales sobre grados.
+
+**Controles** (13 s, script pegado en el informe):
+- B: se cumple en todos los órdenes probados (9 a 80, más 272 y 400). En `p = 4` y `p = 6` hay fallas, pero todas por debajo del umbral que usa la prueba.
+- C: `S₂` tras borrar `k` vértices sale cercano a `k·m/4`, con `k ≤ 16`, `m = 400` y `1600`.
+- Juego P: si quien borra ve sólo la secuencia de grados, lo mejor que garantiza da 1, 2, 2, 2, 3, 3, 4 para `n` = 1 a 7. A esos tamaños no se separa de `F`, y no dice nada asintótico.
+
+**Sigue abierto:** un `Φ` que sea cualquier función de la secuencia de grados, no necesariamente monótona. Equivale a que el resultado del juego P crezca como una potencia de `n`. El siguiente paso es extender la prueba de B a ese caso o calcular P hasta `n ≈ 10` en la VM. No leí el informe 81 porque no estaba en la carpeta.

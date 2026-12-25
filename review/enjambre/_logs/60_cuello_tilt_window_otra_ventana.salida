@@ -1,0 +1,8 @@
+El informe está entregado en `review/enjambre/60_cuello_tilt_window_otra_ventana.md`, con `ESTADO: PARCIAL`: hay una obstrucción probada y una ventana candidata, pero la candidata no está cotejada contra el lema que produce la ventana y no se compiló nada.
+
+- **Obstrucción (Lema O, PROBADO):** toda ventana cuyo cociente contra `senders` sea polilogarítmico fuerza `log L ≥ (2/η)^{1/p}`. Con `1/η` en `exp₂` (lectura de 16), eso deja la llamada en `exp₄`. La raíz 56-ésima no baja la altura, así que esto extiende el entierro de 01 a cualquier cambio de exponentes.
+- **De dónde sale la ventana:** `tol` no es una escala de `tilt_window`; es `δ·K`, con `K = A·L` y `δ = (log K)^{−80}` la tolerancia de `Trials` (`Part007:1368`, `Part012:148`).
+- **Propuesta (PARCIAL):** cambiar `δ` por `exp(−(log K)^c)`, con `c ∈ (0,1)` fijo. Con eso `tilt_window` pide `log L ≥ C·(log(A/η))^{1/c}` y la llamada bajaría a `exp₃`. Pasa las tres restricciones sobre `δ` que cotejé: `Part012:225`, `Part007:1046` y `Part013:14`. La cuarta que encontré, `Part003:1280`, no la cotejé, y tampoco las 17 hipótesis que consumen la ventana.
+- **Primer paso que falta:** leer cuántas celdas `N` tiene `Bool × Fin N` frente a `K`, y si `Safe` entrega la precisión de grados que pide la ventana estrecha. Si `N ≥ K/polylog`, la condición `distance M n ≤ δ·K` queda inalcanzable y la obstrucción sería total; si `N ≤ K^{1−ε}`, toca compilar la variante fuera de `~/howe82`.
+
+Aun si la propuesta cierra, 16 deja `prior_density` y `pattern_uniform` en `exp₄`, así que sola no baja la lectura global.

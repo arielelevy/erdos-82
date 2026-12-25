@@ -3,6 +3,9 @@
 Encargos y script: `review/factory/enjambre-vm-2026-12-23/`. Trece sesiones de Claude Code dentro de la VM, cada una
 de **un agente y sin gate**. **Nada de esto es un resultado aceptado ni sale del repo.**
 
+> **Tandas 3 a 8 (informes 20 a 169, objetivo `17442acd`, cerradas el 25/12 03:01 UTC):** resultados y etiquetas
+> aceptadas en `TANDAS_3_A_8.md`; la línea de estado de cada informe, en `ESTADOS_20_a_169.md`.
+
 ## Estado final · 24/12, 12:01 UTC (manda sobre lo de abajo, que es la foto de la madrugada)
 
 Segunda pasada por la VM, de 11:32 a 12:01 UTC, por pedido de Ariel. Los 19 frentes terminaron con `rc=0`.

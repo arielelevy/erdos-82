@@ -1,0 +1,5 @@
+'Gate109.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate109.fila_N0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate109.pattern_uniform_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate109.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate109.variante_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]

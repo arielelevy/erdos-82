@@ -1,0 +1,22 @@
+El informe está entregado en `review/enjambre/128_corolarios_con_F_poco_mas_que_log.md`, con **ESTADO: PARCIAL**.
+
+Los tres corolarios quedan re-enunciados con `F ≤ ω·ln n`, despejando la desigualdad cuantitativa que cada nota ya traía:
+
+| | Conclusión | Deja de decir algo cuando |
+|---|---|---|
+| **B₂** (simétrico) | `h ≥ N²/(2Cω·ln(eCω))`, `C = 10240`, para `N ≥ 2^20` | `ω ≳ N/(2C ln N)`, o sea `F` casi lineal |
+| **E₁** | `h ≥ (n²/8)·exp(−2ω/(cδ))` | `ω ≥ cδ²·ln n`, o sea `F ≳ δ² ln² n` |
+| **(P)** | `p ≥ n·exp(−√(ω ln n/c₀))`; robusta: `h ≥ n²·exp(−ω/(c₀δ))` | `ω ≥ c₀·ln n` (la robusta, `c₀δ² ln n`) |
+
+- **Pérdida en `ω`:** B₂ pierde un factor polinomial; E₁ y (P) pierden uno exponencial.
+- **«Primo de orden `n^{1−o(1)}`»:** con esta cota sale sólo para `ω = o(ln n)`.
+- **B₂ frente a Turán:** el independiente del grafo de soporte da `ρ ≥ 2/(ω ln n) − 1/N` y supera a B₂ desde `ω ≈ n^{1/40960}`. B₂ sólo aporta en el régimen «poco más que log». La cuenta de Turán la tomé del gate 35 (sin gate propio) y no la rehice.
+- **Pueden seguir siendo vacuos:** E₁ y (P) dicen algo sólo para `F < c ln² n`, y no se sabe si existe un grafo con ese `F`. Son vacuos si y sólo si `f(n) ≥ c ln² n` para `n` grande.
+- **La vía cualitativa por Bukh–Sudakov no pasa a `ω → ∞`:** pide `C`-Ramsey con `C` fijo, y la dependencia de `c(C, η)` en `C` no está leída en la fuente. La dejé como CORTADO.
+
+Por qué no es PROBADO:
+- En el Lean de Howe no encontré enunciados de B₂, E₁ ni (P), así que el cotejo línea por línea no tiene objeto. Lo busqué por nombre, no leyendo los 37 archivos.
+- Las tres desigualdades de partida las di por buenas (gate de un agente cada una); no rehice sus pruebas.
+- E₁ y (P) valen en forma de sucesiones, con umbral `n₀(ω, δ)` no explícito y `c`, `c₀` sin calcular.
+
+El siguiente paso que propongo es reescribir (E) de `RAMA_E.md` §2.1 como desigualdad no asintótica y sacar `c`; de ahí cuelgan los umbrales de E₁ y (P).

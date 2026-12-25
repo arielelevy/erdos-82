@@ -1,0 +1,17 @@
+Informe entregado en `review/enjambre/129_ramas_R_y_V_con_F_poco_mas_que_log.md`. Las dos ramas llegan a `ω = (ln m)^c` para todo `c < 1`, con prueba en papel de un solo agente y sin gate.
+
+- **V:** vale con constantes explícitas. Si `F ≤ ω ln m` y `ω ≤ ln m/392`, menos de la mitad de los vértices tienen `m^{1/5}` vecinos a distancia `≤ θm`, con `θ = e^{−98ω}/256`. Con sólo Ramsey en el cociente, el método no pasa de `ω ≈ ln m/38`.
+- **R:** la prueba original no escala, porque la diversidad citada de Bukh–Sudakov depende de `ω` sin constante explícita. Usando V como insumo, R vale hasta `ω ≤ ln m/392`, sobre todo `X` y con primos hasta `m^{1/16}`.
+- **R con sólo `hom ≤ ω ln m`:** vale mientras `ω ln(40ω) ≤ ln m/1800`. Este caso no es vacuo, porque los grafos aleatorios cumplen la hipótesis. Un producto lexicográfico muestra que el radio es casi óptimo.
+- **Más allá de `ln m`:** las dos valen para `ω < f(⌈m^{1/8}⌉)/35`, donde `f(n)` es el mínimo de `F` entre los grafos de `n` vértices. Dado #82, eso cubre `ω ≤ A ln m` para cada `A` fijo. Una potencia con `c > 1` pediría una cota inferior para `f` que sigue abierta.
+
+**Límites:**
+- No se conoce ningún grafo que cumpla `F ≤ ω ln m` en ese rango: los conocidos necesitan `ω` del orden de `√m/ln m`.
+- Los umbrales de `m` son enormes.
+- Ninguna de las dos ramas da una tasa para `F(n)`.
+
+El Lean de Howe no contiene R, V ni E₁, así que no hubo contra qué cotejar línea por línea. Por el criterio del encargo, eso deja el estado global en PARCIAL.
+
+El siguiente paso es un gate de otro agente sobre los Lemas 1 y 2 y el teorema de la sección 3.2.
+
+`ESTADO: PARCIAL`: R y V re-enunciadas y probadas en papel hasta `ω` del orden de `ln m`, sin gate ni contraparte en el Lean.

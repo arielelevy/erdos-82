@@ -1,0 +1,16 @@
+El encargo 61 está entregado con `ESTADO: PARCIAL`. El umbral `exp₄` es necesario para la `η` que hoy recibe `tilt_window`, pero no lo impone el lema: depende de cómo se elige `η`.
+
+**Probado en Lean** (siete lemas; compila con los tres axiomas habituales, sin gate):
+- **Umbral exacto:** la conclusión de `tilt_window` equivale a `6·tol ≤ η·senders`. Eso da `log L ≍ (A/η)^{1/56}`, o sea dos exponenciales de `(A/η)^{1/56}` a `n`, y ninguna otra prueba del mismo enunciado lo mejora.
+- **Chernoff o una unión más fina no ayudan:** el lema es determinista. Lo único que pierde la prueba escrita es una potencia 56, que no cambia la altura.
+- **El consumidor exige lo mismo:** `Ready` junto con `Budget` obliga a `(log L)^56 ≥ c·g·A²/δ`, sin pasar por `η`. Rehacer `choose_width` no quita esas dos exponenciales.
+
+**Queda como lectura, no como teorema:**
+- **De dónde sale el 4:** son esas dos exponenciales más las dos de `1/η` con los recortes 02 y 03, según la tabla del informe 16.
+- **Cómo bajaría:** el recorte del informe 40 reduce `1/η`, y el mismo `tilt_window` quedaría en `exp₃` o `exp₂`. El Lean de ese informe no tiene gate y no lo recompilé.
+
+**Límite:** la cota vale para la interfaz, que admite cualquier `h` dentro de la ventana. No probé que la `h` real de la construcción llegue a ese extremo.
+
+**Siguiente paso:** en el gate del informe 40, verificar la altura de `1/η` y `1/ρ` en `Post.parameters`, que es lo que decide el 4.
+
+El informe es `review/enjambre/61_cuello_tilt_window_necesidad.md` e incluye el Lean completo. Además del informe dejé la carpeta `review/enjambre/_gate61/`, con el `.lean` y su log, para poder recompilarlo.

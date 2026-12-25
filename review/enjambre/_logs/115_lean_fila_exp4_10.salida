@@ -1,0 +1,13 @@
+Informe entregado en `review/enjambre/115_lean_fila_exp4_10.md`, con **ESTADO: PARCIAL**: el Lean compila con los tres axiomas, pero el `N₀` explícito deja un campo como hipótesis.
+
+- **Fila 10:** es `Post.envelope` (Part013:22). Excluí Part001:1371, que las dos tablas dejan «SIN DECIDIR», e incluí Part003:995, que es paramétrica. Con otro criterio la décima sería Part009:1904 o Part013:236; está dicho en el informe.
+- **Cuenta del umbral:** el único filtro que depende de `ρ` es `tilt_window`, que pide `log L ≥ max(6A/ρ, 1)`. Con `L = log n` son dos exponenciales sobre `A/ρ`. Es `exp₄` sólo si `1/ρ` es de altura 2, dato que tomo del informe 16 y no cotejé.
+- **Lean (`review/enjambre/_gate115/Fila.lean`):** compila sin `sorry`, y los cuatro `#print axioms` dan `propext`, `Classical.choice` y `Quot.sound`.
+  - `tilt_explicit`: `tilt_window` con `N₀ = exp(max(6A/η, 1))`, sin hipótesis extra.
+  - `envelope_explicit`: `Envelope A L ξ ρ` para todo `L ≥ exp(max(6A/ρ, 9662408))`, **con `numeric A L` como hipótesis**.
+  - `envelope_eventually`: recupera el enunciado de Howe desde la versión explícita.
+  - `tilt_necessary`: la conclusión de `tilt_window` obliga a `6·tol A L ≤ η·senders L`.
+- **Por qué PARCIAL:** el umbral de `numeric A L` (`finish_budget`, Part003:1248) no se explicitó; cuelga de tres lemas que no leí. Depende sólo de `A`, no de `ρ` ni de `ξ`.
+- **¿Baja a `exp₃`?** No cambiando una constante. El filtro pide `log L ≥ 6A/ρ` donde bastaría la raíz 56-ésima, pero eso baja la constante y no la altura. La conclusión misma exige `log L ≳ (A/ρ)^{1/56}`; ese último paso está en papel, apoyado en `tilt_necessary`. Bajaría si `ρ` fuera de altura 1 río arriba, o cambiando los exponentes de `tol` y `senders` (80 y 24), que queda ABIERTO.
+
+Siguiente paso: explicitar `finish_budget` para quitar la hipótesis `numeric`.

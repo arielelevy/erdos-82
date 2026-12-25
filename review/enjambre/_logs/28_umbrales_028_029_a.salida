@@ -1,0 +1,20 @@
+Informe entregado en `review/enjambre/28_umbrales_028_029_a.md`. **ESTADO: PARCIAL**: ninguna fila por encima de `exp₄`, pero 10 filas del camino quedaron SIN DECIDIR.
+
+- **Conteo:** 22 + 17 = 39 líneas con `∀ᶠ`; coincide con lo esperado.
+- **Qué es el rango:** la aritmética de escalas (`DirectScale`) de la rama `SplitLemma`, no la de `Post.parameters`. Ningún parámetro de la tabla del informe 16 aparece acá, así que sus alturas no alcanzan para decidir estas filas.
+- **Camino:** el rango está en el camino a `target`, salvo `choices` (Part029:835–861), `Tiny.absorb` y `Small.scale`, que no tienen consumidores.
+
+| Clase | Filas | Altura en `n` |
+|---|---|---|
+| No son umbral en `n` (1 definición, 16 hipótesis, `reserve_large` sobre `d : ℕ`) | 18 | — |
+| Con condición explícita, decididas | 4 | `≤ exp₃` |
+| Derivadas del camino | 10 | SIN DECIDIR |
+| Fuera del camino o sin umbral propio | 7 | — |
+| En `exp₄` | 0 | |
+| `> exp₄` | 0 | |
+
+- **La fila más cara decidida** es `tail_large` (Part029:551): el filtro pide `log L ≥ C`, y con `C ≤ 2200/ρ²` da `n ≥ exp₂(2200/ρ²)`. Queda en `≤ exp₃` sólo si el `ρ` de `Rich5` es de altura 0. Leí que `local_splits` (Part014:1148) lo pasa sin achicar, pero no seguí la altura del `ρ` de `PoolLemma`: la di por buena del informe 16.
+- **Las 10 SIN DECIDIR** son `Tiny`-aritmética con exponentes absolutos (el margen más chico es `0,01125`, en `cycles_error`). Por una cuenta mía de una línea, no leída en la fuente, su altura en `n` es `máx(altura(K)+1, altura(c)+2)`. `K` es polinomio en `divisor d = ∏(2d_i)!`, `D`, `Q_fix`, `1/t`; `c = O(b/α + M)`.
+- **Lo que falta para cerrarlas** se elige fuera de Part028–029: `d_i` y `divisor d` en `choose_fixed`/`choose_prime_scale` (Part035:1733–1767), y `M`, `B`, `τ` en los llamadores de `split`. Quedan en `≤ exp₄` si y sólo si `K` tiene altura ≤ 3 y los exponentes altura ≤ 2. El informe 16 da «el factorial en `exp₃`» por bueno y yo tampoco lo releí.
+
+No hubo cómputo: sólo `grep` y `sed` sobre `~/howe82`, que existe y no se tocó.

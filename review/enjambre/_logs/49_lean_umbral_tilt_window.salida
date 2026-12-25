@@ -1,0 +1,9 @@
+**ESTADO: PROBADO.** `tilt_window` ya tiene umbral explícito en Lean. Compila con código de salida 0, sólo con los tres axiomas habituales y sin `sorry`. No tiene gate todavía.
+
+- **Umbral:** para todo `A ≥ 1` y `η > 0`, la conclusión original (con `L = log n`) vale desde un `N₀ ≤ ⌈exp(exp((6A/η)^{1/56}))⌉`. Los tres `∀ᶠ` del original quedan absorbidos. También está la versión en `L` real, y de ella se recupera el enunciado de Howe.
+- **Altura:** si `6A/η ≤ exp₂(X)`, entonces `N₀ ≤ ⌈exp₄(X)⌉`, probado en Lean.
+- **No se puede bajar de orden:** en `L ≥ A`, `L > 1` y `L/(log L)^24 ≥ 2`, la conclusión falla si `L < exp((3A/(2^80·η))^{1/56})`. Las dos cotas de `log L` difieren en un factor de alrededor de 2,73. Esto vale sólo para este lema, no para la prueba completa ni para `F(n)`.
+
+**Lo que falta:** la altura en `C` sigue siendo condicional. Que `1/η` tenga altura 2 en `poly(C)` es lectura del informe 16, y da `exp₄` con los recortes 02 y 03. `choose_width` (`Part009:1799`) entrega `η` sin cota inferior, así que el siguiente paso es enunciarlo con esa cota y componerlo con este lema. Después habría que hacer lo mismo con `ρ` en `envelope`.
+
+El informe está en `review/enjambre/49_lean_umbral_tilt_window.md` y el código en `review/enjambre/_gate49/Umbral.lean`.

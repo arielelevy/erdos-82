@@ -1,0 +1,16 @@
+El núcleo queda refutado y el informe está entregado en `review/enjambre/90_refutador_metodo_polinomial.md`, con `ESTADO: REFUTADO` en la última línea.
+
+- **La deducción es falsa (PROBADO, a mano, todo primo `p`).** «Grados congruentes mod `p` y `p > s`» no implica regular, porque el spread es del host y no se hereda en `G[U]`. Hay dos contraejemplos:
+  - **Disconexo:** dos `K_{p+1}` disjuntos, `U` = una copia más un vértice de la otra; grados `p` y `0`.
+  - **Conexo:** `K_{2p,2p}`, `U` = `p` vértices de un lado y todo el otro; grados `2p` y `p`.
+- **El paso de Chevalley–Warning ya estaba enterrado (CORTADO, cita leída en el archivo).** `documentos/R1_p2_rutas_nuevas_2026-08-17.md` §1 hace la cuenta: en el problema inducido hay una variable por restricción, la condición queda `p < 2`, y cierra con «No reabrir». Lo repiten `rutas_nuevas_2026-08-16.md` (R6) y `nota_bootstrap_y_barreras_EN.md`.
+- **La conclusión con `s` constante es falsa sólo módulo el Teorema A (PARCIAL).** Ese teorema da `F < m^{2/3+δ}` en spread ≤ 2, contra el `m/3^C` que daría el núcleo. Su etiqueta no coincide entre fuentes: `A/INFORME.md` dice «prueba candidata sin gate» y `AGENTS.md` «probado módulo gate de un agente».
+- **Control chico (MEDIDO, no prueba nada asintótico).** En hosts de spread 1 con `p = 2`, el mayor `U` modular supera a `F` (10 contra 8 en `m = 14`, 11 contra 9 en `m = 15`) y no es regular. El script está pegado en el informe.
+
+La forma más débil que todavía daría `n^c` es el endgame en spread ≤ 1, que sigue abierto; el método polinomial no le aporta nada.
+
+Quedó sin hacer:
+- No leí `76_ruta_metodo_polinomial.md`: no estaba en mi carpeta en ninguna de las dos revisiones.
+- No probé Paley, circulantes, incidencia ni código-ventana, porque los contraejemplos a mano ya son exactos.
+- No decidí si existe un `U` de orden `m/p^{O(1)}` con grados congruentes para `p ≥ 3`; no hace falta para matar el núcleo.
+- No leí Alon–Friedland–Kalai en la fuente, y las dos notas del repo dan umbrales distintos para ese teorema; el entierro no depende de eso.

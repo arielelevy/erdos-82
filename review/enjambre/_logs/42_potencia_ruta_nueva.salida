@@ -1,0 +1,28 @@
+Informe entregado en `review/enjambre/42_potencia_ruta_nueva.md`. **ESTADO: REFUTADO**: la ruta que propuse cae, y yo mismo refuté su primer lema. Nada tiene gate todavía.
+
+**La ruta.** Por simetría: llevar a todo grafo el principio de las órbitas que usa el informe 07 en los grafos transitivos (una órbita de un grupo de automorfismos induce un subgrafo regular). Su primer lema decía: existe `c > 0` tal que todo grafo de `n` vértices tiene un inducido vértice-transitivo de orden `n^c`. Eso daría `F(n) ≥ n^c` de inmediato, y no cae en ninguno de los diez entierros que listé (densidad, conteos aditivos globales, halvings, primos, Ramsey, gadgets, etc.).
+
+**La refutación (Teorema 3.4).** En `G(n,½)`, casi seguro ningún inducido de orden `≥ 4 log₂ n + 6` tiene un automorfismo sin puntos fijos, así que tampoco hay inducidos vértice-transitivos de ese orden. Se prueba con tres piezas elementales:
+- todo grupo transitivo tiene un elemento sin puntos fijos (Jordan, con prueba de una línea por Burnside);
+- un automorfismo sin puntos fijos tiene a lo sumo `C(m,2)/2 + m/4` órbitas sobre los pares;
+- una cota de unión de primer momento.
+
+**Filtro de entropía (Lema E), que extiende la refutación.** Si un método solo produce regulares de una familia con a lo sumo `2^{(1−η)C(m,2)}` grafos etiquetados de orden `m`, en `G(n,½)` no pasa de `O(log n/η)`. Por lo tanto, una ruta hacia `n^c` necesita certificados de entropía `C(m,2) − O(m log m)`.
+- **Entierra:** órbitas, circulantes, Toeplitz y Cayley, cografos, productos lexicográficos, y particiones con bloques homogéneos.
+- **No entierra:** la sustitución general ni las particiones equitativas sin bloques homogéneos; lo digo en el informe.
+
+**Los cinco testigos.**
+
+| Testigo | Resultado |
+|---|---|
+| Paley | La ruta funciona (el grafo es transitivo) |
+| Circulantes primos | Funciona en `R`; en `R − v` vale el techo de 07 |
+| `G ⊔ Ḡ` con `G` aleatorio | Probé el tope `8 log₂ n + 12` |
+| `Q_t[G]` | Solo una observación, sin cota |
+| Host código-ventana | No lo examiné |
+
+**Qué queda abierto.** El único sublema que sobrevive al filtro es la equidistribución local a escala `n^{c'}` en un bloque de un grafo determinista. Es la barrera `k`-local que el repo ya conoce, a otra escala: no es un escalón nuevo.
+
+**Control.** Exhaustivo hasta `m ≤ 6`, de segundos, con el script pegado en el informe. Confirma la cota de órbitas (es exacta en `m = 4` y `m = 6`) y la cota de unión. No prueba nada asintótico.
+
+No busqué si el Teorema 3.4 ya está publicado; es probablemente la cuenta clásica de asimetría de grafos aleatorios, y el informe no reclama novedad. Lo nuevo para el repo es usarla para enterrar la ruta por órbitas y para el filtro E.

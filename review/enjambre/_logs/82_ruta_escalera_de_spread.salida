@@ -1,0 +1,24 @@
+El informe está entregado en `review/enjambre/82_ruta_escalera_de_spread.md` con **ESTADO: PARCIAL**. El primer lema que haría falta, que todo grafo tenga un inducido con sólo dos grados (spread ≤ 1) de orden `n^c`, sigue abierto. Ninguna parte tiene gate.
+
+**Qué cambia en la ruta:**
+- **Refuté el dato de partida del encargo.** `g_{√n}(n) = Ω(n)` es falso: el mínimo sobre grafos de `n` vértices es `O(n^{3/4})`.
+- **Techo (T1, probado).** Hay una constante `C` y, para cada `n`, un grafo con `g_s ≤ C√(n(s+1))` en todas las escalas `s` a la vez. El grafo es aleatorio, con probabilidad de arista que crece con dos parámetros ocultos de los vértices (β-modelo). En `s = 0` recupera el orden `C√n` de Dyson–McKay. Consecuencia: si vale alguna interpolación `n^c·s^{c'}`, sus exponentes cumplen `c ≤ ½` y `c + c' ≤ 1`. La versión que llega a `Ω(n)` en `s = √n` no puede valer.
+- **La escalera se reduce a su último peldaño (T2, probado).** Hay alguna interpolación polinomial si y sólo si `g_1(n) ≥ n^{c₀}` para algún `c₀ > 0`. Los peldaños altos salen gratis y no ayudan.
+- **En el medio (T3, probado).** Para cada `K` vale `g_s ≥ K·s` en el rango `s₀ ≤ s ≤ κn`. Usa el Teorema 1.2 de Alon–Krivelevich–Sudakov, que cité del informe P del repo y no releí en el PDF.
+
+**Por qué no cierra.** Bajar el spread a la mitad en cada paso necesita conservar más de la mitad de los vértices. Ese paso ya está refutado en el repo (P1 del informe P), así que no lo repetí. La variante mínima que lo esquiva arranca de un inducido con spread menor que una potencia de su orden. Ahí falta un sublema que llamé **S82**: todo grafo tiene un inducido `H` de orden `n^τ` con spread `≤ |H|^{1−θ}`. Alon–Krivelevich–Sudakov sólo dan spread `ε|H|` con `ε` constante, y su cota se vuelve vacía si `ε` decrece. Aun con el lema de dos grados, faltaría pasar de spread 1 a regular, que es otro abierto del repo. La ruta no llega sola a `F ≥ n^c`.
+
+**Testigos:**
+
+| Testigo | Resultado |
+|---|---|
+| `G(n,½)` | no contradice el lema de dos grados |
+| `G ⊔ Ḡ` | sobrevive con el exponente intacto |
+| Sustituciones `Q_t[G]` | sobreviven, con `g_s(Q_t[G]) ≥ t·g_s(G)` |
+| Paley y circulantes primos | `g_1 ≥ n−1`; triviales para la escalera |
+| Host «código-ventana» | contiene `G(m/2,½)` como inducido; no es más duro que `G(n,½)` |
+| β-modelo de T1 | el testigo nuevo, y el más exigente de la lista |
+
+**Control (segundos, tamaño chico).** El paso de comparación de T1 se cumple con margen en 27.776 casos exhaustivos con `m = 6`. A `n = 16`, con `g_s` calculado exactamente, el β-modelo queda por debajo de `G(n,½)` en todo `s` de 1 a 5, como predice T1. A ese tamaño no dice nada sobre los exponentes. El script de `/tmp` se había perdido. Lo reescribí, lo volví a correr con la misma salida y lo pegué en el informe.
+
+No cotejé si Dyson–McKay ya enuncian el techo para `s > 0`.

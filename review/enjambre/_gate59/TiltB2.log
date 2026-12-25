@@ -1,0 +1,17 @@
+'Gate19.gap_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate19.prior_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate19.tilt_window_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate19.moment_window_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate19.tilt_window_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate19.tolB_eighty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Gate19.tilt_window_b : ∀ {A η : ℝ},
+  1 ≤ A →
+    0 < η →
+      ∀ (p : ℕ),
+        Real.log (6 * A / η) ≤ ↑p →
+          ∀ {L : ℝ},
+            Real.exp (Real.exp 1) ≤ L →
+              ∀ (h : ℝ),
+                |h - ↑(Bounty.Regular82.Scale.senders L) / 2| ≤ 3 * Gate19.tolB (24 + p) A L →
+                  |2 * (h / ↑(Bounty.Regular82.Scale.senders L)) - 1| ≤ η
+exit 0

@@ -1,0 +1,24 @@
+El recorte de `prior_density` está probado: compila en Lean y llega al teorema final, sólo con los tres axiomas habituales. Es trabajo de un agente, sin gate.
+
+- **El cuello no era la escala del banco.** Cambiar `(log L)⁴` por otra potencia fija sólo cambia la raíz, no la altura. Quedó en Lean que cualquier otra escala mueve la misma condición de lugar.
+- **`2^{d+1}` era un artefacto.** La prueba de Howe usa siempre el mismo `l`, pero esa cota mejora con cada par de convoluciones. Con eso basta `d ≍ H·log(D/(lδ))`, con `H` absoluta, y `2^{d+1}` pasa de exponencial en `1/l` a polinomial en `D/(lδ)`.
+- **Aguas abajo no se rompe nada.** Rehíce los lemas que lo consumen, con sus mismas conclusiones, hasta `target_fast`.
+- **Un paso más.** Apliqué la misma idea a la profundidad de `Flat03`. `target_flat_fast` compila con los recortes 02, 03 y 40 juntos, y `1/ξ` queda polinomial en `D/σ`.
+
+**Efecto en el umbral (lectura, PARCIAL):**
+
+| Umbral en `n` | 02 + 03 | más este recorte | más `Flat03` mejorado |
+|---|---|---|---|
+| `prior_density`, `pattern_uniform`, `tilt_window` | `exp₄` | `exp₃` | `exp₂` |
+| Rama `SplitLemma` (factorial) | `exp₃` | `exp₃` | `exp₃` |
+
+El cuello nuevo sería el factorial de la rama `SplitLemma`. La tasa candidata, que no es teorema, sería `F(n) ≥ c·log n·(log₃ n)^κ`, con `κ > 0` absoluta sin calcular. Depende de que ningún umbral sin leer supere `exp₃` y de datos que tomé de los informes 03, 04 y 16.
+
+**Lo que sigue:**
+1. Un gate de otra sesión sobre `Todo40.lean` y la tabla de alturas.
+2. Fijar el tamaño del umbral de `SplitLemma`, que el gate 34 dejó sin decidir.
+3. Avisar al frente 38 que, por esta lectura, ya no hace falta el recorte 01 para bajar la altura.
+
+No busqué en la literatura, así que no afirmo novedad. El informe está en `review/enjambre/40_recorte_prior_density.md` y el Lean en `review/enjambre/_gate40/`.
+
+ESTADO: PROBADO — el recorte compila y llega al teorema final; que el umbral en `n` baje a `exp₃` es lectura (PARCIAL).

@@ -1,0 +1,5 @@
+'Bounty.Regular82.Umbral57.budget_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Umbral57.budget_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Umbral57.cadena_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Umbral57.ready_resto' depends on axioms: [propext, Classical.choice, Quot.sound]
+salida=0

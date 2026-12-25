@@ -1,0 +1,18 @@
+El mapa de `Part015.lean` está terminado en `review/enjambre/145_mapa_part015.md`, con `ESTADO: PARCIAL` como pide el encargo y sin gate. La sesión anterior no había dejado archivo, así que lo hice entero.
+
+**Cobertura:** el archivo tiene 138 declaraciones (113 teoremas y 25 definiciones). Leí todos los enunciados y describí las 20 filas principales. Seguí en detalle sólo las pruebas que fijan constantes.
+
+- **Qué hace:** deduce `PoolLemma` de `SplitLemma` y del Marton entrópico `GGMT 2 C`. La única salida de ese bloque es `pool_of_ggmt`, que se usa una sola vez (Part017:563). Aparte, Part033 reusa los lemas de rango bajo, y Part017, 027 y 035 los de selección.
+- **Dónde pierde:**
+  - La pérdida principal es `1/ξ = 128·4^j`, con `j ≍ C·D/α`, repetida en tres vueltas.
+  - Le sigue `reassembly_budget`, que pide `n ≥ exp₂` de algo casi lineal en `C·D/σ`.
+  - No hay factoriales.
+
+**Cambios baratos:**
+1. **Profundidad rápida en `reassembly_budget` (PARCIAL, cuenta en papel):** usar ahí también la profundidad rápida del informe 40, cuyo Lean conserva la versión vieja en ese paso. Esa condición bajaría de `exp₂` a `exp₁` de un polinomio. No baja el umbral total, porque por encima queda la rama `SplitLemma`, en `exp₃`. Depende del informe 40, cuyo gate estaba recién empezado en mi copia.
+2. **Dos constantes de `ξ` (PROBADO en papel):** `ξ` mejora en un factor `10/3`, sin cambiar ninguna altura.
+3. **`error_window`:** pide `log log n ≳ 10^{166}`, y con el arreglo alcanza `2204`. No es nuevo: ya está en el informe 01 y lo revisó el gate 19.
+
+El siguiente paso que propongo es escribir en Lean el punto 1, sobre una copia de `_gate40/Todo40.lean`.
+
+ESTADO: PARCIAL — mapa de lectura completo de `Part015.lean`, sin gate.

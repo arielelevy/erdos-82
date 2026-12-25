@@ -1,0 +1,18 @@
+El gate del informe 39 queda en **PARCIAL**. La conclusión principal y todo su Lean pasan, pero dos frases del texto fallan. Está en `review/enjambre/168_gate_de_39.md`, con el Lean y los logs en `_gate168/`.
+
+**Lo que pasa**
+- `Obst39.lean` recompila sin errores, con seis teoremas y los tres axiomas habituales.
+- Las hipótesis de las dos obstrucciones principales, (O1) y (O3), salen de los lemas de Howe.
+- Las constantes 3200 y 2·10⁴ ahora están en Lean; en 39 eran cuentas a mano.
+- Seis mutaciones rompen la compilación, y el control sin mutar compila.
+- Se sostiene que, con `tol` fijo, ninguna elección de `senders` ni del 27 da un umbral logarítmico en `(u+1)/δ`.
+
+**Lo que falla en el texto de 39** (ninguna de las dos voltea la conclusión)
+- **Cota `exp(c·((u+1)/δ)^{1/39})`:** le falta la hipótesis `A ≤ L`. Compilé un contraejemplo sin ella y la versión corregida.
+- **«`w` sólo tiene techos lineales en `L`»:** es falso. `gap_window` impone un techo del orden de `A·L/(log(A·L))^325`.
+
+**Salvedad que 39 no pone.** El exponente 39 depende de `rowbound`, un campo que los gates 17 y 59 dan por prescindible (no recompilé el Lean de esos gates). Probé en Lean que la obstrucción sobrevive sin él, con raíz 79. Conviene citar «39 con `rowbound`, 79 sin él».
+
+**Pendiente**
+- Mi Lean nuevo no tiene gate.
+- Sigue abierto si `tol` admite un valor más chico, lo único que podría sacar el cuello por esta vía.

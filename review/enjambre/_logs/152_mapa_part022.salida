@@ -1,0 +1,10 @@
+El informe está entregado en `review/enjambre/152_mapa_part022.md`, con `ESTADO: PARCIAL`: `Part022.lean` no sirve para atacar la tasa. Lo leí entero (683 líneas, 32 declaraciones: 4 `def` y 28 `lemma`) y es infraestructura de teoría de la información portada de la formalización de PFR/Marton.
+
+- **Qué hace:** define la distancia de Ruzsa entrópica entre medidas y entre kernels (`rdistm`, `rdist`) y prueba simetría, no negatividad y desigualdad triangular. Además da copias independientes de rango finito y la equivalencia entre convergencia débil y convergencia átomo por átomo en espacios finitos.
+- **`∀ᶠ`:** no hay ninguno. Lo que aparece son `∀ᵐ` (casi seguro) y `Tendsto` sobre un filtro arbitrario, sin umbral en `n`.
+- **Constantes:** sólo `1/2` en la definición, `2` en `|H[κ] − H[η]| ≤ 2·rdist` y `1` en la triangular. No fija parámetros.
+- **Pérdidas y cambios baratos:** ninguno; no hay exponenciales, factoriales ni potencias de logaritmo.
+- **Dependencias:** importa `Part021` y usa piezas de `Part018` a `Part021`; lo consumen `Part023` a `Part025`. Esto sale de `grep` por nombre, sin compilar.
+- **Sin consumidor aparente:** `Kernel.rdist_triangle` y `Kernel.ent_of_diff_le` no aparecen usados fuera del archivo. Los de `Part023` a `Part026` son homónimos sobre variables aleatorias. Otros 12 nombres tampoco se usan fuera de `Part022` (11 en ningún lado, uno sólo dentro del archivo). Falta confirmarlo con el compilador.
+
+Para la tasa, el siguiente archivo a leer de esta cadena es `Part026` (secciones `SourceMartonPureTheorem` y `AnalyzeMinimizer`); lo digo por los nombres de sección, no lo leí.

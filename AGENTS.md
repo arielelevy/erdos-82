@@ -24,6 +24,14 @@
 >   (tamaños, `Tiny`, factorial), 06 (régimen `F < n^c`) y 07 (`F(R − v)`: `√m` en transitivos de orden potencia de
 >   primo y Cayley resolubles). **Abierto:** que ningún `∀ᶠ` supere `exp₄`; calcular `c`. Tabla de etiquetas
 >   aceptadas y lista de abiertos: `review/enjambre/LEEME.md`.
+>   **Tandas 3 a 8 (25/12, objetivo `17442acd`, 150 frentes más; `review/enjambre/TANDAS_3_A_8.md`):** los 249 `∀ᶠ`
+>   se leyeron dos veces por rango, con modelos distintos, y **ningún lector halló una fila sobre `exp₄`** con 02 y
+>   03; sigue siendo **lectura, no teorema** (el Lean no expone `N(C)`). Gates de un agente: 07 pasa en sus cinco
+>   puntos (36); 04 y 05 quedan PARCIAL (34, 37) y 06 con tres enunciados falsos (35). ⛔ «hace falta otra
+>   arquitectura» de 05. `Tres.lean` (recortes 01, 02 y 03 juntos) y el recorte de `prior_density` (40) **compilan**
+>   y pasan gate (167, 169); que 40 baje el umbral a `exp₃` es lectura. ⛔ Sacar el cuello de `pattern_uniform`
+>   cambiando `senders` o el 27 (39; gate 168). **Sin gate, PARCIAL:** los umbrales explícitos en Lean (49–57,
+>   106–115), `c = 10⁻⁶` candidata (67) y la inversión en papel (68). Ninguna de las 16 rutas hacia `n^c` avanzó.
 > - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): el paso 2 de R se deduciría de Alon–Linial–Meshulam
 >   1991, Prop. 4.1 (**fuente sin leer acá**), y un caso de K1 lo cubriría Isaev–McKay 2025 (arXiv:2508.18731), no
 >   citado en K ni en la v3. Citas propuestas y **sin aplicar**: `review/nube/CITAS_PROPUESTAS.md`.

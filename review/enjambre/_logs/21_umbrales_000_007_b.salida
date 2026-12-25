@@ -1,0 +1,20 @@
+Terminé la tabla de Part000 a Part007: ninguna de las 36 filas pide `n` por encima de `exp₄`, pero 4 quedaron SIN DECIDIR. El conteo con `grep -c` coincide con el esperado (6, 4, 3, 18, 4, 0, 0, 1). Es una lectura mía, sin gate.
+
+| Resultado | Filas |
+|---|---|
+| `> exp₄` | 0 |
+| `exp₄` | 1 |
+| `≤ exp₂` | 28 |
+| No es umbral en `n` | 3 (`strengthen`, con filtro genérico) |
+| SIN DECIDIR | 4 |
+
+- **La fila en `exp₄`** es `log_power_large` (Part003:995). Pide `log L ≥ max(x,1)` y llega a `exp₄` sólo por las llamadas desde `tilt_window` y `prior_density`, dos cuellos que el informe 16 ya tenía. Revisé sus 11 llamadas y ninguna pasa de ahí. Las alturas de `1/η`, `1/ρ`, `1/δ` y `2^{d+1}` las tomé del informe 16, sin rehacerlas.
+- **Las cuatro SIN DECIDIR** son `Exclusion`, `SplitLemma`, `PoolLemma` y `SampleConstruction`. Son definiciones en el camino a `target`, y su umbral se fija fuera de mi rango. `SampleConstruction` pide al menos `exp₄`, porque contiene a `tilt_window`. `Exclusion` es el máximo de las otras y no agrega altura.
+- **Código sin uso:** a 10 de las 36 filas no las usa nadie en el camino a `target`. Se pueden sacar del máximo si el otro lector coincide.
+- **Constante absoluta grande:** `eventually_scale` (Part001:1612) pide `log log n` del orden de `7,8·10²⁰`. No depende de `C` ni cambia la altura, pero pesa en cualquier `n₀` explícito.
+
+Lo primero que falta es el umbral de `Update.Trials` (Part017:512, con las elecciones de Part035), que decide `SplitLemma`. `PoolLemma` necesita además `piece_dichotomy` y `Reassembly`.
+
+El informe está en `review/enjambre/21_umbrales_000_007_b.md`.
+
+ESTADO: PARCIAL — 36 filas: ninguna `> exp₄`, 1 en `exp₄`, 28 `≤ exp₂`, 3 que no son umbral en `n` y 4 SIN DECIDIR.

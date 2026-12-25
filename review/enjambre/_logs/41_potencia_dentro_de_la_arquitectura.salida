@@ -1,0 +1,13 @@
+Informe entregado en `review/enjambre/41_potencia_dentro_de_la_arquitectura.md`. El lema pedido queda enunciado y **abierto**; lo que sí quedó probado, en papel y sin gate, es un techo parcial de la interfaz.
+
+- **C0 (PROBADO):** todo `Ready` obliga a que `G[X]` tenga densidad ½ con error `(t+3)/(2(k−1))` y dispersión de grados `≤ t`. Sale de los campos `ordinary` y `center`, leídos en Part000.
+- **C1 (PROBADO en papel):** en `G(n,p)` con `p ≠ ½` fijo, a.a.s. todo `Ready ∧ CanCorrect` tiene `k ≤ C(p)·log n` (unos `57·log n` en `p = ¼`). No usa `Sample`. Se apoya en T1(ii) del informe 05, que revisó el gate 17 y no yo.
+- **Consecuencia:** ningún lema de selección sobre `Ready` tal como está da `(log n)^{1+c}` en todo grafo. Es compatible con `no_bound` del gate 17: `X` tiene que ser un conjunto de densidad ½, y eso existe o no según el grafo. En `G(n,¼)` el trabajo lo hace la rama directa de `SplitLemma`.
+- **Lema L41(c) (ABIERTO):** bajo `F(G) < L^{1+c}` existe un `Ready` con `CanCorrect` y `|X| ≥ L^{1+c}`. La implicación a `F(n) ≥ L^{1+c}` es inmediata por `Assembly.finish` y no pasa por `HasSample`. Ningún valor de `c` está sostenido por una prueba.
+- **Sublema S1 (ABIERTO), el primer paso que no sé hacer:** sacar de «`F` chico» un `k`-conjunto de densidad ½ y dispersión `≤ L/8` con reparación exacta por `t ≤ L/8` emisores. Es el endgame (Q) del repo con holgura `t` en vez de 1.
+- **Para `n^c`:** se rompe en dos lugares. Elegir `X` sin mirar las aristas hacia `Y` da a lo sumo `O(L²/log L)` en `G(n,½)` (conteo del gate 17). Y en `p ≠ ½` tendría que darlo la rama directa, que el informe 05 topa en `L^{64/63}` con los exponentes escritos.
+- **Control:** enumeración exacta a `k ≤ 7`, con 0 violaciones de C0. El primer momento heurístico en `G(n,½)` es positivo hasta `k ≈ n^{2/3}`, así que ahí no hay obstrucción de conteo. No prueba existencia.
+
+No leí los informes A–L, `MAPA.md` ni el archivo histórico, por el plazo; `review/enjambre/06_…` no lo abrí. No hice, entonces, la búsqueda de rutas enterradas que pedía el encargo. El informe dice de `MAPA.md` y del 06 «hojeados, no leídos enteros» en §4 y «no leído» en Fuentes; vale lo segundo. El exponente `2/3` de Krivelevich–Sudakov–Wormald es cita de memoria, marcada así en el informe.
+
+ESTADO: PARCIAL — el lema L41 queda enunciado y su sublema S1 abierto; lo probado es que `Ready` obliga a densidad ½ en `X` y que en `G(n,p)` con `p ≠ ½` la interfaz certifica sólo `O(log n)`.

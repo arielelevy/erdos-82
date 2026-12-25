@@ -1,0 +1,15 @@
+Informe entregado en `review/enjambre/65_tamano_de_xi.md`, con **ESTADO: PARCIAL**. No pude hacer polinomial a `1/ξ`. Dentro de la prueba de Howe, tal como está armada, no se puede; fuera de ella la pregunta sigue abierta. Nada está compilado ni gateado, y no corrí cómputo.
+
+- **De dónde sale la exponencial (cotejado línea por línea contra el Lean):** `ξ` es el exponente de `opRate`, que trae un factor `4^{−depth}` (Part015:513, 468). `depth` tiene que ser al menos `100·H·log 8/capL` (`cap_energy`, Part008:100). Eso pasa porque el paso de `cap_contraction` (Part008:13) achica el déficit de entropía apenas un factor `1 − Θ(l/H)`: la definición de `Cap` sólo aprovecha la fracción `l` de la co-dimensión del subgrupo.
+- **Dentro de esa arquitectura no se baja (PROBADO en papel, dos lemas cortos):**
+  - **Lema A:** cualquier cap admisible cumple `l ≤ log|P|/log|F|`, lo que da `l ≈ 1/(4D log 2)`. Sale de tomar el subgrupo trivial en la definición de `Cap`.
+  - **Lema B:** con la cota de `cap_decay`, toda profundidad que dé alguna ganancia cumple `j > 100·H·log 2/l`.
+  - Juntos dan `1/ξ ≥ exp(c·H·D)`, con `c ≈ 266`, sea cual sea la norma o la extracción, mientras se use `Cap` con `cap_decay` y los momentos dyádicos.
+  - El factor `σ` de `capL` sí se podría recortar, pero eso no da un polinomio.
+- **Fuera de la arquitectura (ABIERTO):** para `1/ξ` polinomial hace falta una contracción constante por paso, o sea una hipótesis de dispersión más fuerte que `Cap l`. Miré un ejemplo con esferas de Hamming: sólo obliga a `ξ ≲ 1/(D·polylog D)`, así que no descarta un `ξ` polinomial.
+- **Qué altura ganaría el umbral (PARCIAL, lectura sobre la tabla del informe 16):** con `1/ξ` polinomial, los cuatro cuellos bajarían de `exp₄` a `exp₃`.
+  - No baja más: la rama `SplitLemma` y el factorial siguen en `exp₃`.
+  - Para eso no hace falta tocar `m = 2^{j+1}`, que es el mismo mecanismo de profundidad dentro de `Post.parameters`.
+  - Tasa candidata condicional: `F(n) ≥ c·log n·(log₃ n)^{1/5}/(log₄ n)^{6/5}`. Depende de un `ξ` polinomial que hoy nadie tiene.
+
+Siguiente paso: que un agente del otro modelo haga el gate de los Lemas A y B, y estudiar si alguna noción de cap «relativo» sobrevive a la extracción simultánea de `refine_all` y da contracción constante.

@@ -1,0 +1,17 @@
+El mapa de `Part017.lean` está completo, con los siete puntos del encargo. La sesión anterior no había dejado informe, así que lo hice desde cero. Leí entero el archivo: 752 líneas, 35 teoremas y 23 definiciones. No compilé nada y el mapa no tiene gate.
+
+- **Qué es:** un archivo de armado. Reduce `SplitLemma` a `Trials`, y el teorema final a `Trials` más la constante de Marton (`GGMT 2 H`).
+- **Umbrales:** hay un solo `∀ᶠ`, en la línea 516, dentro de la definición de `Trials`. `construct_sample` (líneas 547–551) junta además tres umbrales que vienen de Part014.
+- **Pérdidas:** no hay factoriales ni exponenciales iteradas. La única pérdida exponencial es la cota de unión sobre todos los mensajes en `cost` (línea 438).
+
+Los tres lugares para tocar son cuentas de papel:
+
+1. **Grado de la constante de Marton `64m³`, para los primos impares.** Es el único que movería el exponente de la tasa. Con una cota de orden `q^a` y `a < 3`, el `1/5` de la tasa candidata pasaría a `1/(2+a)`. Depende de la cuenta del informe 67, que no tiene gate, y no busqué si esa cota existe.
+2. **Constante `H = 512` para `m = 2`.** Bajarla sólo mejora la constante `c` candidata.
+3. **Holgura de `cost`.** El código pide `b ≤ Z^{-50}` y en `margin` alcanza `Z^{-7}`. Sólo mejora una constante, en una rama que hoy no manda.
+
+Las alturas `exp₃` y `exp₄` que cito vienen de los informes 26, 27 y 45; no las rehíce. El siguiente paso es buscar en la bibliografía una cota de Marton para torsión `q` con dependencia menor que `q³`.
+
+El informe es `review/enjambre/147_mapa_part017.md`.
+
+ESTADO: PARCIAL — mapa de lectura: leí y listé los 35 teoremas, 16 de ellos en la tabla de principales; las mejoras propuestas están sin compilar y sin gate.

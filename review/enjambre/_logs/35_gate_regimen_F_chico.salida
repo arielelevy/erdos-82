@@ -1,0 +1,23 @@
+El gate del informe 06 da **REFUTADO**: las cuentas cierran, pero dos frases de §1.8 rotuladas PROBADO son falsas como están escritas. Es un gate de un solo agente.
+
+**Pasan:** todas las desigualdades de §1 a §4, incluidas las cuatro que pedías rehacer (§1.2, §1.4, §1.5 y §2.1). También pasa la cota condicional de §5.2.
+
+**Fallan tres enunciados:**
+- **§1.8, injertos y lejanía:**
+  - La clase `{F < n^c}` no es estable por injertos de `n^c` vértices: se pierde un factor 2.
+  - Tampoco es cierto que «toda» lejanía a particiones sin tope caiga por encima de `n^{1+c}` ediciones. El contraejemplo es `G(n, ½)` con `2/3 < c < 1`, dada la cota de Krivelevich–Sudakov–Wormald.
+- **§1.9, equivalencia con `Q_lin(γ, η)`:** lo que está probado en el repo (P3) da sólo `γ′ < γ` en una de las direcciones.
+- **Tabla del resumen, fila de E₁, (P), R y V:** R no acota `F`; lo que pierde es la hipótesis. El propio §2.4 de 06 lo dice bien.
+
+**Las otras preguntas del encargo:**
+- **Testigos de §1.6:** existen y están en la clase, sin condiciones para `c > 1/2` (dado el Teorema 1.4 de AKS).
+- **¿Corolarios falsos o vacíos?** Los originales, con `F ≤ K log n`, son vacíos para `n` grande. Trasladados a `F < n^c` son falsos para `c > c*` en E₁, (P) y también V. Para R queda abierto.
+- **§5.2:** es una observación más una cota condicional, no una barrera probada. Sólo pude probar un límite del método.
+
+De paso salió que la cota de B₂ por Turán no necesita simetría. Ese resultado y los contraejemplos son nuevos de este gate y nadie más los revisó.
+
+Las cinco correcciones que pido a 06 son de enunciado; con ellas no me queda objeción a sus etiquetas PROBADO. No releí en la fuente las citas externas (AKS, Krivelevich–Sudakov–Wormald, Bukh–Sudakov, Dyson–McKay y Erdős 1947).
+
+El informe está en `review/enjambre/35_gate_regimen_F_chico.md`.
+
+ESTADO: REFUTADO — la primera afirmación PROBADO que falla es §1.8; las cuentas de 06 pasan y todo se arregla en los enunciados.

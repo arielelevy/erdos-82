@@ -1,0 +1,16 @@
+El mapa de `Part027.lean` está terminado en `review/enjambre/157_mapa_part027.md`, con `ESTADO: PARCIAL`, como pide el encargo. La sesión anterior no había dejado ningún archivo, así que lo hice completo. Leí las 163 declaraciones (103 teoremas y 60 definiciones); la tabla describe unas 25. No compilé nada y no tiene gate.
+
+- **Qué hace el archivo:** reduce el teorema final a `Update.Trials` y construye, con lemas finitos, la ley de los paquetes de vértices. Los lemas centrales son `survivor_bound` (línea 882), `packet_exception` (1910) y la interfaz `OnePacket` (1952).
+- **Umbrales:** no hay ningún `∀ᶠ` ni se elige ningún parámetro asintótico. Los valores los ponen los archivos 032 a 035.
+- **Mayor pérdida:** el largo de cada paquete queda libre entre `d` y `2d`. Eso obliga al factorial `(2d)!` en `Part034`.
+- **Lemas sin uso:** ocho no los usa nadie en el proyecto, así que no conviene mejorarlos.
+
+Los tres cambios baratos son cuentas en papel, y ninguno baja la altura actual del umbral (`exp₇`, o `exp₄` con los recortes):
+
+1. **Borrar siempre exactamente `p` coordenadas.** Quita el factorial. Es el lema del informe 04; el gate 34 aceptó el lema pero dejó sin decidir cómo encaja con `Part035`.
+2. **Llevar una densidad por paquete en vez de una uniforme.** El logaritmo de la pérdida pasa de cúbico a lineal en `H`, salvo un factor logarítmico.
+3. **Usar `δ = e^{−3L/4}` en `Split`.** El radio baja a cerca de 2/3 para valores grandes. Es una ganancia de constante, no de exponente.
+
+Agrandar `D` para acortar las rondas de borrado no sirve: mientras `p = ⌊√(2d)⌋`, las rondas no son el cuello.
+
+El siguiente paso sería escribir el segundo cambio en Lean, que es el más local. Sólo rinde si algún umbral con `H³` llega a ser el cuello.

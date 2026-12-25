@@ -1,0 +1,18 @@
+El informe está en `review/enjambre/120_inducidos_modulo_q_web.md` y queda **PARCIAL**. De los autores pedidos, sólo Ferber–Krivelevich se leyó en su propio texto. Los demás salen de abstracts, reseñas o citas de terceros, y cada enunciado lleva marcado su nivel de lectura.
+
+| Autores | Hipótesis | Orden garantizado | ¿Inducido? |
+|---|---|---|---|
+| Gallai (grados pares) | todo grafo | `≥ n/2` | sí |
+| Caro 1994 (impares) | sin aislados | `≥ (1−o(1))√(n/6)`, según una reseña | sí |
+| Scott 1992 (impares) | conexo, `n ≥ 2` | `≥ cn/log n` | sí |
+| Ferber–Krivelevich (impares) | sin aislados | `≥ n/10000` | sí |
+| Alon–Friedland–Kalai | `q` potencia de primo, más de `(q−1)n` aristas | subgrafo no vacío con grados divisibles por `q` | **no** |
+
+- **Conjetura de Scott módulo `q`:** son dos enunciados, y los dos están resueltos. El del grafo aleatorio lo probaron Ferber, Hardiman y Krivelevich. El de bipartitos con grados `≡ 1 (mod k)` lo probó Hunter, con orden `Ω(n/k)`.
+- **`q ≥ 3` en grafos arbitrarios:** no encontré ninguna cota lineal; Ferber, Hardiman y Krivelevich la llaman «a challenging problem». La búsqueda fue corta y no descarta que exista.
+- **Conjetura de Alon–Friedland–Kalai para `q` general:** un preprint del 3/12/2026 anuncia que es falsa para `q = 6`. No revisé su prueba.
+- **Relación con #82 (probado en el informe, tres líneas):** si todo grafo tiene un inducido de orden `≥ c·n` con grados congruentes entre sí módulo `q`, entonces `c ≤ F(q)/q`. Una cota lineal con `q` fijo no dice nada de #82; importa cómo depende `c` de `q`.
+
+**Lectura de fuentes:** usé un lector auxiliar para abrir las páginas, porque este frente no tiene uno propio. Es una excepción a «sin subagentes» y está declarada en el informe.
+
+**Qué falta:** cotejar los originales de Scott y de Alon–Friedland–Kalai en una máquina con `pdftotext` y OCR; los enlaces están en el informe. El texto de Caro 1994 no se pudo abrir (la editorial devolvió 403).

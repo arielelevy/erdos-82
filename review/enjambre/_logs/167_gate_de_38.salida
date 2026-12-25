@@ -1,0 +1,14 @@
+El gate del informe 38 pasa: `ESTADO: PROBADO`, con gate de un solo agente. El informe está en `review/enjambre/167_gate_de_38.md`.
+
+- **Recompilación:** `Tres.lean` (el sha256 es el que declara el 38) compila con salida 0, sin errores, avisos ni `sorry`. Mi salida coincide línea por línea con el log del autor.
+- **Axiomas:** `target_tres`, los otros 13 teoremas impresos y el barrido de las 389 constantes nuevas dependen sólo de `propext`, `Classical.choice` y `Quot.sound`.
+- **Enunciado final:** `target_tres` es idéntico a `Bounty.target` (Part036:261), no tiene hipótesis y usa la `Erdos82.F` de la fuente; el archivo no define nada en ese espacio de nombres.
+- **Enunciados intermedios:** dicen lo que afirma el informe. `pool_flat_uniform` da `D` y `N₀` antes que `M, B`, `exclude` elige `b = max(80, b₀)` al final, y `b₀`, `power_b` y los tres umbrales de `tilt_window` están como en el 38. No encontré hipótesis de más.
+- **Mutaciones:** seis, todas rechazadas. Cuatro son propias: `n₀` en lugar de `n₀²` en `exclude`, exponente `1/57` en `N80`, `M+1` en `Win` y 64 en `xi`. Dos repiten las del autor: `b` fijo en 80 y `bexp` con 23. La de `N80` falla por tiempo agotado, no por un objetivo sin cerrar.
+
+Lo que no decidí:
+- **Cadena `Tres.*`:** no la cotejé lema por lema contra Part008–Part017, ni la lista de sustituciones (72 = b−8, etc.). No afecta al teorema final, pero sí importa si se citan sus lemas intermedios.
+- **Otras tres mutaciones del autor:** no las repetí (`b ≥ 47`, `b₀` sin la parte de `η`, `ξ` con `depth`).
+- **Lecturas PARCIAL del 38:** las dos sobre `exp₄` y `eventually_room` no las revisé; siguen como PARCIAL.
+
+Tras el corte de sesión, una corrida dejó por error `m5/`, `m6/` y dos `.log` dentro de `_gate38/`. Los borré enseguida; `Tres.lean` y los logs del autor no se tocaron.

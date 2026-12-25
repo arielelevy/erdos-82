@@ -1,0 +1,23 @@
+La conciliación está terminada: con los recortes 02 y 03, las 36 filas de Part000 a Part007 tienen altura y ninguna supera `exp₄`. La marqué `ESTADO: PROBADO`, pero es lectura del código de un solo agente, sin gate.
+
+**El alcance del veredicto es una decisión mía.** El criterio del encargo dice «en el camino a `target`», y lo apliqué con los recortes 02 y 03, que es lo que miden las dos tablas. Leído a la letra sobre el `target` original de Howe (Part036:261), daría REFUTADO. Ahí tres filas llegan a `exp₇`: Part000:142, Part001:1371 y Part003:995. Es la lectura `exp₇` ya conocida, no un hallazgo nuevo.
+
+- **Conteo:** cada tabla trae 36 filas y coinciden línea por línea con el `grep`.
+- **Discrepancia de altura:** hay una sola, Part003:995 (`log_power_large`). Queda en `exp₄` por sus llamadas desde `tilt_window` y `prior_density`.
+- **Filas que estaban SIN DECIDIR:** las cuatro quedaron decididas, con la cuenta escrita:
+
+| Fila | Altura con 02 y 03 |
+|---|---|
+| Part000:547 `SplitLemma` | `exp₃` |
+| Part000:557 `PoolLemma` | `exp₃` |
+| Part001:1371 `SampleConstruction` | `exp₄` |
+| Part000:142 `Exclusion` | `exp₄` |
+
+**Límites:**
+- Las alturas suponen que cada constante elegida por existencia toma su valor mínimo; el término compilado no lo garantiza.
+- No fue una lectura ciega: antes de decidir leí los informes 16, 45, 46 y 48. Mis cinco decisiones coinciden con las del 45.
+- En Part008 y Part009 no abrí todos los filtros; en esos tomé la altura en la que coinciden sus dos lectores.
+
+Lo que sigue es un gate del otro modelo sobre la cuenta de `SplitLemma` (§3.1). También conviene aclarar en `M_umbrales.md` que esas tres filas son `exp₄` sólo con los recortes.
+
+El informe es `review/enjambre/99_conciliacion_000_007.md`.

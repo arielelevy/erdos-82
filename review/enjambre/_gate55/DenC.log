@@ -1,0 +1,63 @@
+DenC.lean:96:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.RankLE.pad`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+DenC.lean:109:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.cost_nonneg`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+DenC.lean:117:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.cost_symm`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+DenC.lean:195:0: warning: automatically included section variable(s) unused in theorem `Bounty.Regular82.Pool.cost_self`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Bounty.Regular82.Pool.pool_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Pool.xi_inv_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'target_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Pool.four_at_onceE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Rich.scalesE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Rich.rhoC_inv_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Size.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Size.four_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Size.pool_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.target_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bounty.Regular82.Size.sizes : ∃ c k,
+  0 ≤ c ∧
+    ∀ (C : ℝ),
+      1 ≤ C →
+        1 / Bounty.Regular82.Rich.sigC C ≤ c * C ^ k ∧
+          1 / Bounty.Regular82.Rich.rhoC C ≤ c * C ^ k ∧
+            Bounty.Regular82.Pool.Dflat (2 * C) (Bounty.Regular82.Rich.rhoC C) (Bounty.Regular82.Rich.sigC C) ≤
+                c * C ^ k ∧
+              (Bounty.Regular82.Pool.xi 512 (Bounty.Regular82.Rich.sigC C)
+                    (Bounty.Regular82.Pool.Dflat (2 * C) (Bounty.Regular82.Rich.rhoC C)
+                      (Bounty.Regular82.Rich.sigC C)))⁻¹ ≤
+                Real.exp (c * C ^ k)
+Bounty.Regular82.Size.pool_closed : ∀ (C : ℝ),
+  0 < C →
+    ∀ {M B : ℝ},
+      0 < M →
+        0 < B →
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∀ {V : Type} [inst : Fintype V] (G : SimpleGraph V) (R : Set V),
+              R.ncard = n →
+                Bounty.Regular82.Rich.IsRich G R (Bounty.Regular82.Rich.rhoC C) (Bounty.Regular82.Rich.sigC C) →
+                  (∀ S ⊆ R, Bounty.Regular82.Regular G S → ↑S.ncard ≤ 2 * C * Real.log ↑R.ncard) →
+                    Bounty.Regular82.Pool.Conclusion G R (Bounty.Regular82.Rich.sigC C)
+                      (Bounty.Regular82.Pool.Dflat (2 * C) (Bounty.Regular82.Rich.rhoC C)
+                        (Bounty.Regular82.Rich.sigC C))
+                      (Bounty.Regular82.Pool.xi 512 (Bounty.Regular82.Rich.sigC C)
+                        (Bounty.Regular82.Pool.Dflat (2 * C) (Bounty.Regular82.Rich.rhoC C)
+                          (Bounty.Regular82.Rich.sigC C)))
+                      M B (Real.exp (-(Real.log ↑n / Real.log (Real.log ↑n))))

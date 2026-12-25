@@ -1,0 +1,25 @@
+El informe está en `review/enjambre/23_umbrales_008_009_b.md`, con estado **PARCIAL**. Leí las 39 filas y ninguna supera `exp₄`. Es la lectura de un agente, sin gate.
+
+**Conteo:** 28 `∀ᶠ` en Part008 y 11 en Part009, como se esperaba. Comprobé con un `diff` que las líneas de la tabla son las que da `grep`.
+
+| Altura en `n` | Filas |
+|---|---|
+| `exp₄` | 8 |
+| `exp₃` | 14 |
+| `≤ exp₂` | 17 |
+| `> exp₄` | 0 |
+| SIN DECIDIR | 0 |
+
+- **Cuellos:** las ocho filas en `exp₄` salen de dos condiciones.
+  - `tilt_window` pide `log L ≥ 6A/η`.
+  - `sender_log_small`, que se usa vía `pattern_uniform`, pide `log L ≥ 400(u+1)/δ`.
+  - Con los parámetros que elige el código, los enunciados mismos piden esa altura; no es holgura de la prueba.
+- **Dependencia de los recortes:** sin el recorte 02, cuatro filas suben a `exp₅`: 008:1033, 009:1834, 009:1890 y 009:1904.
+- **Camino al teorema final:** están las 39 filas menos `M_pos_uniform` (008:1073), que no usa nadie.
+- **Diferencia con el informe 16:** ahí `linear_exp` va agrupado en `exp₃`, y por separado es `exp₂`. El máximo no cambia.
+
+**De qué depende:** tomé del informe 16 que `D` tiene altura 0 y `1/ξ` altura 1. Si `1/ξ` tuviera altura 2, las ocho filas de `exp₄` pasarían a `exp₅`. Tampoco está compilado el proyecto con los recortes 02 y 03 juntos.
+
+Para comparar con el otro lector conviene empezar por esas ocho filas y por las que tienen varias llamadas (008:885, 892, 1033, 1319 y 009:1760). En estas últimas, una llamada omitida cambiaría la altura.
+
+Un descuido: para el `diff` creé un archivo temporal en `/tmp`, fuera de mi carpeta, y lo borré enseguida.

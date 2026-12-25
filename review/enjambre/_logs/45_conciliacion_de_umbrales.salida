@@ -1,0 +1,20 @@
+Entregué los dos archivos; el resultado es PARCIAL: con los recortes 02 y 03 ninguna de las 244 filas con altura supera `exp₄`, y cinco filas quedan sin decidir. Todo es lectura del código, sin gate.
+
+- **Conteo:** `grep -c "∀ᶠ"` da 249 líneas (257 apariciones). Los catorce lectores traen 36, 39, 37, 36, 39, 28 y 34 filas por rango, y cada fila de cada lector casó con una línea real.
+- **Discrepancias:** 165 filas con la misma clase en los dos lectores y 38 compatibles (uno la rotula hipótesis, el otro la acota). Las 46 restantes las miré yo: decidí 41 y dejé 5 sin decidir. Ningún lector reporta una fila `> exp₄`.
+- **Rama `SplitLemma`/`Tiny`:** los lectores `a` dejaban la mayoría de estas filas sin decidir porque la altura del factorial se elige fuera de su rango. Las decidí en `exp₃`: `d_q` de altura 1, `divisor = ∏(2d_q)!` de altura 2, y umbrales polinomiales en `H`.
+  - Releí en el Lean `packet_log`, `eventual_fixed_test`, `fixedUnit` y `choose_fixed`.
+  - No releí `1/α ≍ q³` (Part005:603–606) ni los cuerpos de `Tiny`; ahí me apoyo en dos lectores.
+- **Filas en `exp₄`:** 19, todas colgadas de los tres cuellos conocidos (`tilt_window`, `prior_density`, `pattern_uniform`).
+- **Sin decidir:** Part014:1200, 1865, 1931, 1933 y Part015:1540. Con el recorte 03 quedan fuera del camino: en `Flat03.lean` sólo aparecen en comentarios. En la prueba original un lector no calculó su altura y el otro pone `≤ exp₄` por fila, lo que no cuadra a simple vista con la lectura `exp₇` sin el recorte.
+
+Tres salvedades al veredicto con recortes:
+- Las alturas de los parámetros de `Post.parameters` vienen del informe 16 y no las releí; si alguna fuera de altura 3, las 19 filas `exp₄` subirían.
+- Los `∀ᶠ` propios de `Flat03.lean` y `Sparse02.lean` no están entre las 249 filas.
+- Las 165 filas coincidentes no las cotejé una por una contra el Lean; la regla del script es mecánica sobre la celda de altura.
+
+Archivos en `review/enjambre/`:
+- `45_conciliacion_de_umbrales.md`
+- `M_umbrales.md`
+
+ESTADO: PARCIAL — con los recortes 02 y 03 ninguna de las 244 filas con altura supera `exp₄`; quedan sin decidir Part014:1200, 1865, 1931, 1933 y Part015:1540, que sólo están en el camino original.

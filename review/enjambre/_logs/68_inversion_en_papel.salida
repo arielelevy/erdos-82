@@ -1,0 +1,23 @@
+El informe está entregado en `review/enjambre/68_inversion_en_papel.md` con **ESTADO: PARCIAL**: la inversión está probada en papel, pero no hay cotejo línea por línea con el Lean, que no expone `N(C)`.
+
+- **Inversión:** si `F(n) ≥ C·log n` para todo real `C ≥ C₀ ≥ 1` y `n ≥ exp_k(K·C⁵log⁶C)`, entonces `F(n) ≥ a·log n·(log_k n)^{1/5}/(log_{k+1} n)^{6/5}` para `n ≥ n₀`. La constante es `a = 5^{6/5}·K^{−1/5}` y sale eligiendo `C = a·y^{1/5}/(log y)^{6/5}` con `y = log_k n`. Están los seis pasos escritos y la variante con `C` entero.
+- **El `6/5` es exacto relativo a la hipótesis:** la forma óptima es `F(n) ≥ g⁻¹(log_k n)·log n`, con `g(C) = K·C⁵log⁶C`, y `g⁻¹(y) ~ a·y^{1/5}/(log y)^{6/5}`. Una función modelo no decreciente cumple la hipótesis y alcanza esa cota, así que desde la hipótesis sola no mejoran ni `6/5`, ni `1/5`, ni `a`. El `6/5` sólo baja si baja el `log⁶C` del umbral.
+- **Otros umbrales:** la misma prueba vale para todo `k ≥ 1` con la misma `a`.
+
+| Umbral supuesto | Tasa |
+|---|---|
+| `exp₄` | `(log₄ n)^{1/5}/(log₅ n)^{6/5}` |
+| `exp₃` | `(log₃ n)^{1/5}/(log₄ n)^{6/5}` |
+| `exp₂` | `(log₂ n)^{1/5}/(log₃ n)^{6/5}` |
+| `exp₁` | `F(n) ≥ a·(log n)^{6/5}/(log₂ n)^{6/5}` |
+
+- **Cotejo con el Lean:** sólo leí el enunciado final, `theorem target` en `Part036.lean:261`. Es cualitativo (`F(n)/log n → ∞`) y no da umbral explícito en `n`, así que la inversión no tiene contraparte ahí.
+- **Control numérico** (script pegado en el informe, no es prueba): el umbral se cumple (`g(C)/y ≤ 1`) en los 14 casos válidos y `g⁻¹(y)/(a·φ(y))` baja de 3,5 a 1,05. La convergencia es lenta: a `y` moderado la forma óptima gana un factor entre 1,5 y 2,5 sobre la tasa enunciada.
+
+Quedan sin hacer:
+- La hipótesis de umbral `exp₄` sigue siendo lectura candidata del informe 16; no la revisé.
+- `K`, `C₀` y por lo tanto `a` y `n₀` no están calculados en ninguna parte.
+- El caso general `C^p·log^q C` y el segundo orden de `g⁻¹` están enunciados pero no escritos con resto.
+- Sin gate de otro modelo.
+
+ESTADO: PARCIAL — inversión probada en papel para `exp₄` a `exp₁` con `6/5` exacto relativo a la hipótesis; falta el cotejo con el Lean, que no es posible mientras no exponga `N(C)`.

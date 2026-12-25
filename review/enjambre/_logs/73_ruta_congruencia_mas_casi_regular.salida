@@ -1,0 +1,14 @@
+El informe está entregado en `review/enjambre/73_ruta_congruencia_mas_casi_regular.md`, con **ESTADO: CORTADO**: la ruta repite el entierro de la «escalera modular» del 22/08.
+
+- **Entierro citado.** La ruta necesita un inducido de grados congruentes módulo `q ≥ 3` (acá con `q` polinomial en `n`). `documentos/escalera_modular_LITERATURA_2026-08-22.md` ya lo deja como abierto de Caro–Krasikov–Roditty, con sólo `q = 2` probado (Gallai). `documentos/escaleras_alternativas_2026-08-22.md` anota además que los residuos no se heredan al borrar vértices. No encontré variante mínima que lo esquive.
+- **Núcleo.** Congruentes módulo `q` y spread `< q` ⇒ regular: probado, es trivial.
+- **Primer lema, forma simultánea.** Pedir las dos propiedades del mismo inducido equivale a `F(n) ≥ n^c` (probado): no reduce nada.
+- **Primer lema, forma secuencial.** Tomar un casi regular y buscar adentro un congruente es falso para todo `q ≥ 2`: la estrella `K_{1,q+1}` dentro de `K_{q+1,q+1}` tiene grados congruentes módulo `q` y no es regular.
+- **`G(n,½)`.** Un `r`-conjunto fijo tiene grados congruentes módulo `q` con probabilidad `≤ q·Π_{t<r}(1/q + 1/√t)` (probado). De ahí sale que esos inducidos tienen orden `≲ n/q` cuando `q³ log q ≤ n` y `q ≥ log n`; esa aritmética es a mano y sin gate.
+- **Control.** Exhaustivo sobre Paley 13 y 17, dos `G(16,½)`, `G ⊔ Ḡ` con 16 vértices y el circulante `p = 19`; el script y la salida están en el informe. Aun con host regular hay cientos de inducidos congruentes no regulares (260 en Paley 13, 4769 en el circulante, ambos módulo 2).
+
+Lo que quedó sin hacer:
+- **Testigos.** `Q_t[G]` y «código-ventana» no están hechos.
+- **Alon–Krivelevich–Sudakov, Teor. 1.2.** No lo leí en la fuente. Mi recuerdo del resumen es que la casi-regularidad es de razón `Δ/δ` y que con razón acotada el techo es `O(cn/log n)`, lo que contradice «orden lineal»; hay que cotejarlo antes de usar esa frase.
+- **Notas del entierro.** Las leí sólo en parte: de la primera, la cabecera y §§1–3; de la segunda, las líneas que devolvió un `grep`.
+- **Howe.** `~/howe82` no se consultó.

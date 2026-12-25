@@ -1,0 +1,16 @@
+El mapa de `Part010.lean` está entregado en `review/enjambre/140_mapa_part010.md`, con el archivo leído entero (1972 líneas) y 20 de sus 119 declaraciones con enunciado. La sesión anterior no había dejado archivo, así que se hizo desde cero.
+
+- **Qué es el archivo:** dos bloques independientes.
+  - El bloque Fourier (l. 1–1436) termina en `ScaleCB.Ready.numerator` (l. 1379), con error `≤ 1/L^N`; su único uso externo es `Part013:1010`.
+  - El bloque de muestreo (l. 1437–1972) termina en `Tilt.sample` (l. 1929), que da una muestra usable con probabilidad `≥ e^{−2K}`; lo usa `Part012:36`.
+- **`∀ᶠ`:** no hay ninguno en el archivo. Los umbrales entran como hipótesis (`Ready`, `Arc.Parameters`, `Room`, `Bounds`) y se descargan en `Part009`, `Part011` y `Part012`; este archivo no aporta filas a la tabla de umbrales.
+- **Pérdidas:** no hay factoriales ni torres. Hay exponenciales en `L·polylog` que se compensan entre sí y potencias altas de `log` heredadas (24, 27, 80, 325; y 162, 325, 820 desde `Part012` con `B = 80`).
+- **Umbral más pesado que nace acá:** `Room.big` (l. 1683), `10000·W³ ≤ K`. Por cuenta mía, sin gate, pide `log K ≳ 4046`, o sea `n ≳ exp(exp(4046))`: altura 2.
+- **Cuellos de `exp₄`:** `tilt_window`, `prior_density` y `pattern_uniform` no están en este archivo, así que ninguno de los tres cambios baratos baja la altura de torre. Los cambios son propuestas sin compilar:
+  1. Relajar `Room.big` a `2048·α·m² ≤ K ∧ 10⁴·W² ≤ K`: el exponente baja de 486 a 324. Falta ver si otros lemas de `Part011` que no leí usan el campo original.
+  2. En `markClip_bound` (l. 1020), usar la cota generatriz en lugar del conteo: mejora una constante en `α/δ`.
+  3. El exponente 325 de `cutoff` no lo fuerza `Part010`; acá alcanza con `cutoff ≳ log^{27} L`. Es un dato para quien ataque `tilt_window`, no una mejora por sí sola.
+
+No leí `Arc.parameter_window`, `total_uniform` (`Part009`) ni `eventually_room` (`Part011`), que es donde las hipótesis de este archivo se convierten en `∀ᶠ`. Por eso «las pérdidas no son de torre» vale para las hipótesis como están escritas acá, no para los umbrales con que se satisfacen. Ese es el siguiente paso.
+
+ESTADO: PARCIAL — mapa de lectura con 20 de 119 declaraciones enunciadas, ningún `∀ᶠ` en el archivo y cuentas propias sin gate.

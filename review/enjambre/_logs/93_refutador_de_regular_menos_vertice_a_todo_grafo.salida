@@ -1,0 +1,13 @@
+El informe del encargo 93 está completo en `review/enjambre/93_refutador_de_regular_menos_vertice_a_todo_grafo.md`, con `ESTADO: PARCIAL`: no pude matar el núcleo, y tampoco está probado. Es trabajo de un solo agente, sin gate. El informe 79 no estaba en la carpeta, así que no lo cotejé.
+
+El núcleo, con cuantificadores, dice que existe `c > 0` tal que, para `n` grande, `f(n) ≥ q̲(n^c)`. Acá `q̲(x)` es el mínimo de `F(R − v)` sobre los regulares `R` de orden al menos `x`.
+
+- **Refutarlo hoy no es posible con lo que hay (PROBADO).** Si fallara para todo `c`, habría grafos con `F = n^{o(1)}`, y el mejor techo conocido es `C√n`. Ninguna de las familias del encargo sirve de contraejemplo. El código-ventana cae porque contiene un `G(m/2,½)`, cuyo `F` es polinomial según una cita que no releí.
+- **«Se puede probar ahora» no tiene respaldo.** Dado el teorema de Howe, la transferencia de colas de `FILTRO_2` vale por vacuidad y no da ninguna tasa. Además, el núcleo no se deduce sólo de las cotas registradas para `f` y `q`. `AGENTS.md` y `MAPA.md` dicen que la transferencia «no se probó»; no los edité.
+- **La versión `c = 1` para todo `n` es falsa, si vale el censo del 13/11.** Hay grafos de orden 13 y 14 con `F = 4`, verificados por enumeración, y el censo da 5 para los regulares menos un vértice. Ese censo sigue sin gate.
+- **Ruta enterrada (PROBADO).** Todo módulo de un grafo regular induce un regular. Por eso no se puede regularizar un grafo no regular `G` metiéndolo como fibra de una sustitución.
+- **Forma más débil.** Basta que «`q(m) ≥ m^ε` implique `f(n) ≥ n^δ`». También sobrevive y sigue abierta, y por sí sola no da `n^c`, porque su premisa tampoco está probada.
+
+El criterio del encargo permitía poner `PROBADO` por haber sobrevivido a los ataques. Puse `PARCIAL` para que nadie lo lea como un teorema.
+
+El siguiente paso es revisar el informe 79 con dos preguntas: qué regular construye cuando `F(G) = n^{o(1)}`, y si `G` queda como módulo de ese regular.

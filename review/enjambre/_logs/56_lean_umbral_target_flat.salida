@@ -1,0 +1,15 @@
+`review/enjambre/_gate56/Umbral03.lean` compila en Lean 4.36.0 sin errores ni `sorry`, con sólo `propext`, `Classical.choice` y `Quot.sound`. El informe está en `review/enjambre/56_lean_umbral_target_flat.md` y cierra con `ESTADO: PROBADO`, limitado al primer eslabón.
+
+**Qué queda probado** (primer eslabón, con `N₀` explícito):
+- **`power_cost_explicit`**: para `n ≥ exp(2 log K / α)` vale `K·power n α ≤ power n (α/2)`.
+- **`err_lt_explicit`**: para `n ≥ exp(exp((log(1/ε))^{1/M} + 1))` vale `err n M < ε`.
+- **`four_elementary_explicit`**: desde un `N0(ρ, σ, M, H, D)` escrito como máximo de cinco términos, valen a la vez los cinco filtros elementales de `four_at_once`. El dominante es `exp(log 6/ξ)`; con la cota `xi_inv_le` de `Flat03.lean` eso da `exp₂` en `D`, igual que la fila correspondiente del informe 03.
+
+**Qué no:**
+- **`four_at_once` entero no tiene `N₀`.** Faltan sus otros dos filtros, `const_split` y `piece_dichotomy`. Tomé «primer eslabón» como los cinco elementales; si el encargo pedía el lema entero, esto es PARCIAL.
+- **`N0` es explícito en `D`, no en `C`.** `D` sale de `SplitLemma` por `obtain`, sin testigo en el término; ése es el primer paso que no se puede explicitar sin reescribir módulos de Howe.
+- **El `exp₅` de `target_flat` sigue siendo lectura candidata, no teorema.** Los demás eslabones van en una tabla con su línea y la altura tomada del informe 03; sólo releí `error_window`. Faltan en la tabla la línea de `gap_window`/`far_global_cost` y la lectura de `conditional_limit`/`construct_sample`.
+- **`xi`, `capL` y `depth` están copiadas** de `Flat03.lean`, que no es módulo importable; la coincidencia es por texto idéntico.
+- **Sin gate de otro agente.**
+
+Siguiente paso concreto: explicitar `error_window` (Part014:1797) y `wide_lim ≥ 4`, y después `tilt_window` (Part008:1032), que es el cuello y decide la altura.

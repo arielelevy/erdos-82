@@ -1,0 +1,18 @@
+El encargo 72 está terminado: la ruta bifase con Howe como endgame **cae**, y el informe cierra como `ESTADO: REFUTADO`. Nadie revisó todavía la prueba.
+
+- **Howe como endgame no mejora ninguna tasa (PROBADO).** La reducción aplica el teorema a un subgrafo de orden `M ≤ n`, así que da `h(M) ≤ h(n)`, que ya se tenía. Tampoco sale `n^c` de una retención mayor que ½: haría falta un endgame polinomial, y Howe no lo da.
+- **El paso uniforme `(ρ,θ)` es falso para todo par fijo.** Para `m` grande hay grafos de spread 2 en los que ningún subgrafo inducido de orden `≥ ρm` tiene spread `≤ 1`. La prueba está completa en el informe. Usa la fórmula de McKay–Wormald 1990 tal como la transcribe el repo; no volví a abrir el artículo.
+- **Cota aparte, sin McKay–Wormald (PROBADO).** `G(n,½)` ya obliga a que la pendiente sea `p ≤ 3/2`. Para la reducción del spread a la mitad, eso da retención `≤ 2^(−2/3) ≈ 0,63`.
+- **Consecuencia para el paper A y el unificado.** `thm:reduction`, `cor:weak` y `thm:ceiling` son implicaciones correctas, pero su hipótesis es falsa. El Problema (P) tiene respuesta **no**. Para `θ = ½` esto ya se deducía del lema `H_r` del repo, y el informe lo cita.
+
+**Control chico:** el cálculo exhaustivo hasta `m = 24` no muestra la caída; la retención queda cerca de 0,8, así que no confirma el lema ni lo contradice. Una heurística de primer momento ubica el cruce de ½ entre `m = 96` y `m = 192`. Eso explicaría la meseta medida en el paper a `m ≤ 44`.
+
+**Lo que no resuelve:**
+- No hay cota nueva para `F(n)`.
+- No probé que el grafo testigo tenga `F` grande, así que los enunciados restringidos a `F` chico siguen en pie.
+- La variante que esquiva la refutación («`F` ya es grande, o hay paso») equivale al problema `n^c`: no es un escalón más fácil.
+- No analicé el host código-ventana.
+
+**Siguiente paso:** un gate del Lema 1 por otro modelo, sobre todo del caso en que se borran pocos vértices. Si pasa, hay que corregir (P) en los dos manuscritos, con decisión de Ariel.
+
+El informe está en `review/enjambre/72_ruta_bifase_con_howe_de_endgame.md`.

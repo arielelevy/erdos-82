@@ -1,0 +1,23 @@
+Los tres recortes valen a la vez: `Tres.lean` compila y llega a `Erdos82.F n / log n → ∞`. No tiene `sorry` y usa sólo los tres axiomas habituales. El encargo ya estaba terminado antes del corte. Hoy sólo recompilé el mismo archivo y la salida fue idéntica a la guardada; el informe no cambió.
+
+- **Encaje:** tal como estaban, no encajaban. `Flat03` elige `D` y `ξ` después de `M` y `B`, y el recorte `b = b(C)` los necesita antes. Reescribí `const_split`, `four_at_once` y `pool_explicit` de `Flat03`. También repetí, con `b` en lugar de 80, los lemas de la fuente que dependen de ese exponente.
+- **Uso real:** un control dentro del archivo confirma que el teorema final usa los tres recortes y no las versiones originales que reemplazan. Cinco mutaciones de prueba dejan de compilar.
+- **Umbral explícito de `tilt_window`:** quedó escrito.
+  - Con el exponente 80, el `N₀` para `A = 4(C+1)` depende de `C`, `δ` y `g`, no sólo de `C`.
+  - Con `b` elegido según el recorte, el umbral es una constante absoluta.
+
+**Límites:**
+- No tiene gate de otro agente.
+- No da una tasa: el teorema final sigue siendo cualitativo.
+- Que el umbral global siga en `exp₄` es lectura, no teorema. Los cuellos que quedan son `prior_density` y `pattern_uniform`.
+
+**Siguiente paso:** un gate de otro agente sobre `Tres.lean`, empezando por `exclude`, `Post.parameters` y `pool_flat_uniform`.
+
+Si se recompila con la VM recién prendida, la primera carga puede pasar los dos minutos. Dos intentos míos con topes de unos 115 s se cortaron por eso, sin errores de Lean.
+
+Todo está en `review/enjambre/`:
+- `38_lean_tres_recortes_juntos.md`
+- `_gate38/Tres.lean`
+- `_gate38/Tres.log`
+
+ESTADO: PROBADO — `Tres.lean` compila con los tres axiomas habituales y usa los tres recortes hasta el teorema final; sin gate y sin tasa.

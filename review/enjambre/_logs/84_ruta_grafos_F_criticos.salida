@@ -1,0 +1,18 @@
+El encargo 84 quedó cerrado como **REFUTADO**: el informe ya estaba completo en disco. En esta pasada comprobé que estuviera entero y no lo cambié. Es trabajo de un solo agente, **sin gate**.
+
+En lo que sigue, `f(n)` es el mínimo de `F` sobre los grafos de `n` vértices, y un contraejemplo mínimo es un grafo extremal en el menor `n` con `f(n) < αn^c`, con `0 < α ≤ 1`.
+
+- **Todo vértice queda fuera de algún regular máximo (PROBADO).** Vale en todo contraejemplo mínimo, para todo `c ≤ 1`: `f(n−1) = f(n)`, porque el intervalo donde caen los dos valores contiene un solo entero.
+- **Los máximos forman una familia intersecante (REFUTADO para `c ≤ 1/2`).**
+  - En todo contraejemplo mínimo hay más de `n^{1−2c}/2` máximos disjuntos dos a dos.
+  - La refutación es bajo la hipótesis del propio núcleo; no afirma que exista un contraejemplo.
+  - Para `1/2 < c ≤ log₃ 2`, `P₄` la refuta sin condiciones.
+- **Por qué la ruta no sirve (PROBADO).** Para `c ≤ 1/2`, probar que la familia es siempre intersecante equivale a probar `f(n) ≥ αn^c` para todo `n`. No es un paso previo a la meta.
+- **Variante que esquiva el problema (ABIERTO).** `S(A)` dice que un grafo partido en al menos `k^A` conjuntos de orden `k`, todos regulares del mismo grado, tiene `F > k`. Está probado que `S(A)`, para algún `A`, equivale a una cota `n^c`. Es una reformulación, no un escalón más fácil.
+- **Control.** El recuento exhaustivo hasta 6 vértices es compatible con los lemas, y la desigualdad del segundo punto no falló en 996 casos. El caso de 7 vértices no terminó y no se usa.
+
+La ruta no da ninguna cota nueva para `f(n)`. Si se retoma, lo primero es decidir si `S(A)` con conjuntos independientes (grado 0) ya equivale a la meta. Si equivale, conviene cortarla.
+
+El informe está en `review/enjambre/84_ruta_grafos_F_criticos.md`.
+
+ESTADO: REFUTADO — todo vértice queda fuera de algún máximo, pero la familia de máximos de un contraejemplo mínimo nunca es intersecante si `c ≤ 1/2`, y pedirlo equivale a la meta.

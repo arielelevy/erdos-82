@@ -1,0 +1,11 @@
+El informe está entregado en `review/enjambre/88_refutador_banco_por_eleccion_aleatoria_dependiente.md` y cierra con `ESTADO: REFUTADO`, para la lectura «reemplazar el banco dentro de la prueba de Howe». La refutación descansa en el enunciado (B) del gate 17 (un agente), que leí pero no recompilé ni rehice.
+
+- **Existencia del banco:** vale con subconjuntos de tamaño constante, `s < (1−c')(1−c'')/c`, por el lema estándar de elección aleatoria dependiente, escrito en el informe. Como vale en todo grafo con `hom < n^c`, no agrega nada a esa hipótesis.
+- **«Chico» no puede crecer:** en la clase `hom < n^c` el testigo `G(n, n^{−c/2})` da `s ≤ 4/c`; en `G(n,½)` da `s ≤ 3,5·ln n`. Son dos cuentas de primer momento, escritas a contrarreloj y sin gate.
+- **No instancia el banco de Howe:** `Installed` (Part000:573–583) prescribe adyacencia y no adyacencia de cada vértice de banco con todos los `x`, los `y` y el resto del banco. Un vecindario común sólo da «adyacente», contra `≤ s` vértices.
+- **Aunque se lo instancie:** por (B) del gate 17, `HasSample` cumple `k < (s+1)^{4/3}` y exige un par completo de lados `(108s, k/2)`. Con este banco certifica a lo sumo `O(log^{4/3} n)` en `G(n,½)` y `O_c(1)` en `G(n, n^{−c/2})`.
+- **Lo que queda abierto:** un esquema de corrección nuevo, fuera de `HasSample`, con vecindarios unilaterales. No tiene argumento y falla en el primer paso: la traza del vértice agregado fuera de `T` no está controlada. No se puede refutar con un grafo sin refutar `F(n) ≥ n^c`.
+
+El control chico corrió en segundos (`G(512,½)` y Paley 509): el mínimo de vecinos comunes sobre 20.000 subconjuntos al azar ya es 0 en `s = 6`. El script está pegado en el informe y no prueba nada asintótico.
+
+No leí el informe 74: no estaba en mi carpeta. En `MAPA.md` y en el archivo de entierros no hay nada con el nombre «dependent random choice»; el entierro que aplica es el de los informes 05 y 17 del enjambre.

@@ -1,0 +1,21 @@
+Informe entregado en `review/enjambre/22_umbrales_008_009_a.md`: ninguna de las 39 filas supera `exp₄` con los recortes 02 y 03 aplicados, y ninguna quedó SIN DECIDIR.
+
+- **Conteo:** `grep -c "∀ᶠ"` da 28 en Part008 y 11 en Part009, 39 en total; coincide con lo esperado. Todos los filtros corren sobre `L = log n`.
+- **Alturas:** 8 filas en `exp₄`, 14 en `exp₃` y 17 en `≤ exp₂`.
+- **Cuellos en `exp₄`:** son dos primitivos; las otras seis filas son sus derivados, y las ocho están en el camino a `target`.
+  - `tilt_window` (Part008:1033), llamado con `η` desde `parameter_window`, pide `log L ≥ 6A/η`.
+  - `sender_log_small` (Part008:946), llamado desde `pattern_uniform` con `C = u+1` y `ε = δ/200`, pide `log L ≥ 400(u+1)/δ`.
+- **Fuera del camino:** una sola fila, `M_pos_uniform` (Part008:1073), que no tiene usos en el proyecto.
+
+**Salvedad sobre el código compilado.** `~/howe82` trae el `choose_sparse` original, sin el recorte 02. Con ese `α`, las filas 36, 37 y 39 (`parameter_window`, `uniform`, `choose`) piden `n ≥ exp₅`. Su clasificación en `exp₄` vale sólo con 02 aplicado, como pide el encargo.
+
+**Lo que di por bueno sin releer:**
+- las alturas de los parámetros del informe 16 §1;
+- los recortes 02 y 03 (no abrí `Sparse02`);
+- el tramo `construct_sample → target`.
+
+Las filas de lemas genéricos (`log_power`, `cutoff_large`, `tilt_window`, `exp_linear`) están clasificadas por su peor llamada. Las llamadas desde Part012–014 las vi sólo por `grep` de la línea de llamada, sin leer esos cuerpos.
+
+Para la comparación con el otro lector, espero diferencias en tres puntos: la fila 31 (`eventually_poly`, `exp₃` por `(2A+1)^u`), la fila 24 (`many_regular`, `≤ exp₂` sólo si `spaceRate D = O(X)`) y el criterio de peor llamada para los genéricos.
+
+ESTADO: PARCIAL — 39 filas leídas; con 02 y 03, 8 en `exp₄`, 14 en `exp₃`, 17 en `≤ exp₂`, 0 por encima de `exp₄` y 0 SIN DECIDIR; sin 02, las filas 36, 37 y 39 serían `exp₅`.

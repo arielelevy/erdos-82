@@ -1,0 +1,13 @@
+El mapa de `Part025.lean` ya había quedado completo antes del corte. En esta vuelta lo releí y sólo corregí un número de línea: `multiTau_min_sum_le` está en Part026:467, no en 468.
+
+- **Qué es el archivo:** define la multidistancia y prueba sus desigualdades, como pieza del teorema de Marton con torsión acotada. El mapa cubre 39 de 39 lemas y teoremas, más 3 definiciones.
+- **Para la tasa:** no contiene ningún cuello. No tiene ningún `∀ᶠ` de umbral, exponenciales, factoriales ni logaritmos, y sólo lo usa Part026.
+- **De dónde sale el `m³` de `64m³`:** dos de los tres factores `m` vienen de este archivo, de las desigualdades II y III. Según una cuenta mía en papel, sin gate, III ya es ajustada en el primer orden y en II sobra a lo sumo un `log m`.
+- **Mejora que compila:** la constante de Marton baja de `64m³` a `30m³ + 1`, sin errores y con los tres axiomas habituales. El código está en el informe. No tiene gate y falta propagarla por Part034 a Part036.
+- **Efecto de esa mejora:** leída sobre el informe 67, subiría la constante candidata `c` un factor de 1,57. No baja ningún logaritmo iterado ni el exponente de `C`, así que es de prioridad baja.
+
+Las otras dos mejoras que propongo se apoyan en enunciados citados de memoria, sin leer la fuente; en el informe figuran como abiertas.
+
+El informe está en `review/enjambre/155_mapa_part025.md`.
+
+ESTADO: PARCIAL — mapa de lectura completo (39 de 39 lemas y teoremas); `GGMT m (30m³+1)` compila, sin gate y sin propagar.

@@ -1,0 +1,17 @@
+El informe está entregado en `review/enjambre/83_ruta_absorbentes_por_casi_gemelos.md`, con **ESTADO: PARCIAL**: el primer lema no queda probado ni refutado en el rango que importa (`c ≤ ½`).
+
+**Primer lema (L1):** bajo `F(G) < n^c` existen `U` de orden `n^{c''}` y `n^{c'}` pares disjuntos fuera de `U` cuyas trazas sobre `U` difieren en entre 1 y `t` vértices.
+
+- **`G(n,½)`:** por primer momento, respecto de cualquier `U` de orden `≳ t·log n` hay menos de `2 log₂ n + 2` pares así. Junto con `F(G(n,½)) ≤ C n^{4/5}` (prueba elemental escrita en el informe), L1 queda refutado para `c > 4/5`. Ese rango no es el que la ruta buscaba, porque `f(n) ≤ C√n`.
+- **Corte útil:** `G(n,½)` cumple todo lo que el frente 06 deduce de `F` chico (`hom`, densidad, clases de gemelos) y viola la conclusión de L1. Ninguna prueba de L1 puede salir de esas consecuencias.
+- **Contar pares no alcanza:** las coordenadas de `U` que el absorbente puede mover son a lo sumo `t · rank_{F₂} A[V∖U, U]`. El primer lema correcto pide cobertura (L1⁺ en el informe).
+- **Código-ventana:** L1 vale con `m/4` pares y `|U| ≈ m/4`, pero todos corrigen los mismos `t` vértices; lo corregible es `≤ t log₂ m`. Probado sólo para `U ⊂ W` y pares fuera de `W`; el `F` de ese host no está calculado.
+- **Gemelos absolutos:** exactos o aproximados, sólo cocientan. Con `p` pares a distancia `≤ h` sale `F(G) ≥ 2 f(p/(4h+2))`, sin ganancia de exponente.
+- **Resto de testigos:** `G ⊔ Ḡ` obliga a exigir diferencia no vacía; Paley y circulantes primos son vacuos para L1 (son regulares); `Q_t[G]` queda PARCIAL, porque no verifiqué su definición y probé el análogo `G[I₂]`.
+- **Búsqueda previa:** no hay intento de absorción en el repo. La banda Hamming del 07/10 (`C2_banda_pesos.md`, leída) no corta la ruta.
+
+Los dos controles (segundos, biblioteca estándar, scripts pegados en el informe) son coherentes con las cuentas: el de `G(n,½)` usa `U` aleatorio, no adversario, y el del código-ventana alcanza la cota `tD` con 0 violaciones en 900 casos.
+
+**Sublema que falta:** bajo `F(G) < n^c` con `c ≤ ½`, un `U` de orden `n^{c''}` con `n^{c'}/t` diferencias de filas mod 2 independientes y de peso `≤ t`. Tampoco escribí el lema de absorción ni traté los grados de los propios pares.
+
+**Siguiente paso:** `F` exacto del código-ventana a `m = 64` en la VM, y decidir L1⁺ en cocientes primos.

@@ -1,0 +1,13 @@
+El informe está entregado en `review/enjambre/92_refutador_uniformidad_local_o_estructura.md` y cierra con `ESTADO: REFUTADO`. Las cuentas son de un agente, sin gate.
+
+- **Núcleo literal: falso.** Con `k = m^c` hay más patrones que inmersiones, así que ningún grafo cumple la rama de uniformidad patrón por patrón. El núcleo se reduce entonces a la rama de estructura, que equivale a «todo grafo tiene un inducido vértice-transitivo de orden polinomial».
+- **Rama de estructura: falla en `G(m,½)`.** A.a.s. no hay inducido vértice-transitivo de orden `≥ (2+ε) log₂ m`. Sale de un primer momento con un lema de conteo propio (`≤ 2^{C k log² k}` grafos vértice-transitivos etiquetados); la constante `C` está sin calcular.
+- **Lectura caritativa: tampoco es dicotomía.**
+  - Con `c > ½`, `G(m,½)` es uniforme, pero el techo de AKS (citado desde `AGENTS.md`, no releído) impide un regular de orden `m^c`.
+  - Para todo `c`, el grafo `W`-aleatorio con `W = ¼ + ½·1[x+y>1]` queda fuera de las dos ramas: la razón de cerezas es `13/12` y sus órbitas son `O(log m)`.
+- **Entierros.** La rama de estructura ya estaba refutada por otra cuenta en el informe 42 §3 (automorfismo sin puntos fijos, `< 4 log₂ n + 6`); son dos cuentas de un agente cada una, no un gate. La rama de uniformidad a `k ≫ log n` es la pared `k`-local de `OBJETIVO.md` §1 y (HEAVY)/(IND-D); esas citas están cotejadas con el texto.
+- **Forma más débil que daría `n^c`.** Cambiar «simetría» por «sesgo/incremento» lleva a la reducción bifase (P)+(Q), que sigue abierta y no es más débil que `F(n) ≥ n^c`.
+
+El control chico (conteo por fuerza bruta de vértice-transitivos, `k ≤ 6`) coincide con la cuenta a mano y está pegado en el informe.
+
+No hecho: el informe 78 no estaba en la carpeta y no lo leí. No trabajé grafos de incidencia. No decidí si el grafo `W`-aleatorio tiene `F ≥ m^c`. Nada de esto refuta #82 ni `F(n) ≥ n^c`.

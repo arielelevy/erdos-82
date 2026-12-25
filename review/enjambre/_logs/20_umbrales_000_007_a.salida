@@ -1,0 +1,28 @@
+Informe entregado en `review/enjambre/20_umbrales_000_007_a.md`: ninguna de las 36 filas de Part000–007 supera `exp₄`, y quedan 3 SIN DECIDIR.
+
+**Conteo.** `grep -c "∀ᶠ"` da 6, 4, 3, 18, 4, 0, 0 y 1: 36 en total, igual a lo esperado archivo por archivo.
+
+**Reparto de las 36 filas:**
+
+| Clase | Filas | Cuáles |
+|---|---|---|
+| `> exp₄` | 0 | — |
+| `exp₄` por cuenta propia | 0 | — |
+| `≤ exp₂` | 27 | el resto |
+| Paramétricas | 2 | Part003:995 (`log_power_large`) y Part004:1718 (`enlarged_sublinear`) |
+| SIN DECIDIR | 3 | Part000:547 (`SplitLemma`), Part000:557 (`PoolLemma`), Part001:1371 (`SampleConstruction`) |
+| No son umbral propio en `n` | 4 | Part000:142 (`Exclusion`) y las tres de `strengthen` |
+
+- **Las 3 SIN DECIDIR** son definiciones `Prop`: el umbral lo fija quien las prueba, en Part015 y Part017, fuera de mi rango.
+- **`log_power_large`** pide `log L ≥ max(x, 1)`, así que su altura es la de `x` más 2. Las llamadas de mi rango dan `≤ exp₂`; las de Part008:1037 y Part013:238 son dos de los cuellos `exp₄` del informe 16. Cualquier llamada con un `x` de altura 3 refutaría la lectura.
+- **`enlarged_sublinear`** pide `log L ≥ expandedBound C/ε` y hoy no tiene llamadores. Si alguien lo usara con un `ε` de altura 2 daría `exp₄`.
+- **Los umbrales más altos del rango que dependen de `C`** son `budget_strict` (`log L ≥ max(4A², 1,28·10¹⁰·A)`, con `A = 4(C+1)`) y `Rich.scales` (`log N ≥ 64/ρ = O(C² log C)`). El resto de las 27 son constantes absolutas.
+- **Constantes absolutas enormes o sin valor:** `eventually_scale` pide `log q ≥ 10⁶`, `variance_small` pide `log L ≳ 9,2·10¹¹`, y `K` de `Shift.transfers` y `N₀` de `central_threshold` son existenciales. No cambian la altura, pero pesan si se quiere calcular `c`.
+- **Sin usar:** 10 filas no tienen ningún llamador según `grep -w`.
+
+**Qué no hice:**
+- No releí las alturas de `η`, `δ` y `2^{d+1}`: las tomé del informe 16.
+- No leí `conditional_limit` ni quién usa `variance_fits`; «en el camino a `target`» está decidido por `grep`, no por el grafo de dependencias de Lean.
+- No corrí ningún script.
+
+ESTADO: PARCIAL — 36 filas, 0 superan `exp₄`, 0 quedan en `exp₄` por cuenta propia y 3 quedan SIN DECIDIR por ser definiciones cuya prueba está fuera del rango.

@@ -1,0 +1,21 @@
+El informe quedó en `review/enjambre/125_refutador_construccion_bajo_raiz.md`, con **ESTADO: PARCIAL** y sin gate. Los candidatos con simetría exacta caen, pero el núcleo en general no se puede matar así. Pedir «algún modelo con dependencia» con `F = o(√n)` equivale a `liminf f(n)/√n = 0`, que sigue abierto.
+
+**Descartado con prueba completa**
+- **Simetría exacta:** los Cayley y los transitivos son regulares, así que `F = n`. Con `t` órbitas, `F ≥ n/t`. Una construcción bajo `√n` tiene que tener muy poca simetría exacta.
+- **Transitivo menos un conjunto `W`:** sobrevive toda órbita `O` con `|O|·|W| < m`, donde `m` es el orden del grafo.
+- **Geométricos de radio fijo, con cualquier conjunto de puntos:** `F ≥ n/(2·9^d(⌊log₂n⌋+1))`, y el factor `log n` no se puede quitar en general. Con puntos uniformes y dimensión `d` fija, `F` es lineal a.a.s. para cualquier radio.
+- **Bolas de radios arbitrarios:** `F ≥ √(n/5^d)`.
+- **Productos de orden `N`:** el tensorial y el cartesiano de factores de igual orden dan `F ≥ √N`, sin pedir nada a los factores.
+
+**Donde no hay barrera**
+- Los productos lexicográfico, fuerte y cartesiano desbalanceado contienen el problema entero.
+- También lo contienen los inducidos de un Cayley y los geométricos sin cota de dimensión.
+
+**Lo que sigue abierto**
+- **Circulante primo aleatorio menos un vértice, y suma de Cayley aleatoria en `ℤ_p`:** la cota sube de `p^{2/9−o(1)}` (informe 07, para el circulante) a `p^{1/3−o(1)}`, dado el teorema de Krivelevich–Sudakov–Wormald, que tomé citado del informe 36. No llega a `√p`.
+- **Geométrico con probabilidad según la distancia:** falta el piso `√n` en dimensión 2 o más.
+- **Otros dos casos:** geométricos de dimensión `≥ c·log n` y subconjuntos de densidad intermedia de un Cayley.
+
+El primer paso que falta es un segundo momento con aristas dependientes en `ℤ_p`.
+
+Los controles numéricos chicos dieron 0 fallas y el script está pegado en el informe. Sólo prueban las construcciones finitas; el resultado lineal para puntos uniformes y la cota `p^{1/3−o(1)}` no tienen control numérico. No busqué antecedentes, así que no reclamo novedad.

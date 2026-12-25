@@ -1,0 +1,23 @@
+El mapa de `Part012.lean` está entregado en `review/enjambre/142_mapa_part012.md`, con los siete puntos del encargo. De la sesión cortada no había nada guardado, así que lo rehice entero. No se recompiló nada y no tiene gate.
+
+**Qué es el archivo.** Es empalme y parámetros: fija las escalas del muestreo con tilt, prueba la cota «lejos», arma la batería de chequeos y cierra la contabilidad de `Condition`. Tiene 130 declaraciones (88 teoremas, 35 definiciones, 7 estructuras); leí todas y tabulé 20 entradas principales.
+
+**Quién lo usa.** Sólo tres lemas salen del archivo:
+- `eventually_allowed` → Part013:587.
+- `eventually_sampling` → Part014:1544.
+- `select_for_moments` → Part014:1587.
+
+**Dónde se pierde, para la tasa** (lectura mía, no teorema):
+- **Cuello del archivo:** `eventually_room` (Part011:2045) pide `log K ≥ 100/c` y `100/e`. Part014 lo invoca con `c = 1/(2A)` y `e = ξ/(4A)`, lo que da `n ≥ exp₂(≈200A)`, o sea `A ≲ (log₂ n)/200`.
+- **Cuello siguiente:** la hipótesis `A ≤ (log L)^72` de `selected_of_sample` (l. 146 y 199).
+- **Constante enorme sin efecto en la altura:** `eventually_power` exige `log L ≥ 2^820` (l. 96–97).
+- **Altura general:** con `ξ, η, σ, D` fijos, ningún `∀ᶠ` del archivo pasa de `exp₂`. No hay factoriales.
+
+**Cambios baratos propuestos:**
+1. Recortar el umbral de `eventually_room` a `log K ≥ (100/c)^{1/162}`. Verifiqué en la fuente que `hc'` y `he'` se usan una sola vez cada uno, sólo para dar `100 ≤ c·W` y `100 ≤ e·W`, así que el recorte es local. Llevaría el cuello a `A ≤ (log L)^72`.
+2. En `eventually_power`, usar la holgura `b − a`: baja `2^820` a `2^41`. Sólo mejora constantes.
+3. Bajar los exponentes 1098/1099, que acá sólo necesitan ser ≥ 841. Toca cuatro archivos y no cambia ninguna altura.
+
+**Abierto:** no leí `ScaleCB.choose` ni `Ent.eventually_row_bound` (Part014:1536–1543), así que no sé si `ξ'` y `η` dependen de `A`; si dependen, el cuello cambia. De `variance_small` leí el enunciado pero no el umbral.
+
+ESTADO: PARCIAL — mapa de lectura: 130 declaraciones leídas, 20 entradas principales tabuladas, alturas de umbral y cuellos sin gate.

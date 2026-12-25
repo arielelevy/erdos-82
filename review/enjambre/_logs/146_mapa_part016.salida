@@ -1,0 +1,12 @@
+El mapa quedó entregado en `review/enjambre/146_mapa_part016.md`, con `ESTADO: PARCIAL`. Cubre los enunciados de los 110 lemas y las 80 definiciones del archivo; pruebas completas leí sólo unas 8.
+
+- **Qué es el archivo:** la caja de herramientas determinista del ensamblado final: el controlador/replay (`Replay.play`), la contabilidad entera de aristas entre grupos (`Plan`, `round_matrix`, `prescribe`), el banco que repara la cola (`bank_exists`, `Control.finish`), `Plan.finish` y el balance en línea `Packet.online`. El conjunto regular que devuelve tiene `|S| = |X| + N·|Z| + 2m`.
+- **`∀ᶠ`:** ninguno. Tampoco hay `exp`, `log` ni factoriales (grep sobre el archivo entero), así que no aporta umbrales a la cuenta `exp₄`/`exp₇`.
+- **Dependencias:** importa sólo `Part015` y usa `Regular` de `Part000`. Lo consumen `Part017` (`online` en l. 90, `Plan.finish` en l. 287, `play` en l. 331), `Part029:1971` (`bank_exists`) y `Part031:1531` (`round_matrix`). `Plan`, `Placed` y `Controller` aparecen además en 030, 032, 035 y 036.
+- **Dónde se pierde:** sólo polinomialmente. El error de cola es `K + (N−B)|Z|` y debe ser `≤ E`; el banco pide `b ≥ 4|T|E + 1` con `|T| ≥ (N−B)|Z|`. Eso da `b ≳ 4((N−B)|Z|)²`, y el banco ocupa `12b` vértices del host con adyacencias prescritas.
+- **Cambios baratos propuestos (los tres sin escribir ni compilar):**
+  1. Acotar los conteos cola–cola por `μ ± 4δ` en vez de `|Z|`: baja `E` y, con ello, `b` cuadráticamente. Es el más prometedor, pero obliga a tocar `Extends` y sus consumidores.
+  2. Construir el banco sobre la imagen de `Z ↪ T` en vez de sobre todo `T`: gana una constante o un factor `|Q|`, sin verificar.
+  3. Mejorar `Packet.online`: prioridad baja. Leí su consumidor (`Part017:77–97`) y usa la cota por coordenada como `budget Z β`, que el término `(N−B)|Z|` domina; sólo ganaría el factor `1/β`.
+
+Falta ver con qué tamaños se instancian `Plan` y `Bank` (`Part029:1960–1975`, `Part031:1789`, `Part035:1466`). Sin eso no se puede decidir si el cuadrado cola → banco pesa en la tasa. Que el costo de encontrar el banco inducido sea exponencial en `b` es lectura mía, no algo leído en este archivo.

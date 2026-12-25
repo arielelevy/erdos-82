@@ -1,0 +1,20 @@
+El mapa quedó entregado en `review/enjambre/160_mapa_part030.md`, con `ESTADO: PARCIAL`: leí con prueba 37 de los 96 teoremas del archivo (l. 1–824, donde están todos los `∀ᶠ` y las constantes). De los otros 59 sólo vi cabeceras y ocho enunciados completos.
+
+- **Qué es el archivo.** Es la contabilidad de parámetros de la etapa «DirectScale / Path82»: empaqueta `k = ⌈A·L⌉`, `H`, `J`, `Q`, `R`, `T`, `E`, `f`, `τ` en la estructura `Pretrial` (l. 334). `pretrial_eventually` (l. 622) prueba que ese paquete existe eventualmente en `n` para todo host `Rich5`. La segunda mitad es plomería probabilística sin asintótica (`Law.seed`, `Cell`, `RoundReplay.Engine`, `Packet`, `MatrixPass`).
+- **Los `∀ᶠ`.** Hay 28 apariciones, todas antes de la l. 628; 9 son conclusiones de teorema. Ninguna tiene umbral explícito: todas heredan de `Tiny` (sub-polinomial en `L`, sin tasa, Part028:1507).
+- **Quién lo usa.** `pretrial_eventually` se consume en Part035:1700 (`direct_for_types`), con `D = 2·densityCap^H` y `τ` constante o `(log log n)^{-b}`. `Spec.margin` se usa en Part036:245.
+- **Constantes fijadas.** `η = exp(−k^{1/3})`, `Z = exp(τL/4096)` con pérdida `Z^{-50}`, pool `n^{1−τ/256}`, error `k^{−1/32}`, escala `k^{1/128}`, y `densityCap H ε = exp((H+1)(2+100/ε)+(H+1)²)`.
+
+Las tres restricciones sobre `H` que salen de mi cuenta sobre las definiciones leídas (sin compilar, sin gate), de más blanda a más dura:
+
+| Origen | Condición | Cota aproximada |
+|---|---|---|
+| `densityCap^H` (l. 694, 596) | `log D ≤ k^{1/3}` | `H³/τ ≲ L^{1/3}` |
+| `messages` (Part029:830) | `(1+Hk)^{T·J·J} ≤ exp(τL/4096)` | `H² ≲ τ³L^{1/32}/log L` |
+| `labels_small` (Part029:637, entra por l. 56) | `Q·R·J + 2 ≤ k^{1/128}` | `H ≲ L^{1/1280}` |
+
+La última es la más dura y no vive en Part030. Su exponente exacto depende de `R`, que no desarrollé.
+
+Los tres cambios baratos que propongo están en el §7 del informe: `log(1/ε)` en lugar de `100/ε` dentro de `densityCap` (l. 723–725), subir el `1/3` de `η` hasta cerca de `15/16`, y bajar el `50` de `Z^{-50}`. Ninguno mueve la tasa mientras el `1/128` de `prepare_set` (Part029:1989) y `control_power` (Part028:1653) siga como está; ahí conviene mirar primero.
+
+Quedó sin hacer: seguir en Part032/035 cómo el `γ^{−n|P|}` de `Packet.terminal` (l. 1978) se convierte en `densityCap^H`; esa conexión es inferencia mía por la forma. El grep de usos posteriores fue por nombre corto, así que algún uso por notación de punto puede faltar.

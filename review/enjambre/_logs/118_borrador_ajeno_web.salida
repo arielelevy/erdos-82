@@ -1,0 +1,18 @@
+El cotejo está terminado. El informe 10 acierta en los dos casos: como enunciados, los del borrador de Charroin son más fuertes que N1 y N2.
+
+| Nuestro | Ajeno | Comparación |
+|---|---|---|
+| **N2** (`c√n` con falla `e^{−c'n^{1/4}}`) | Teorema 1.3 | Mismo modelo, orden y falla, y además constante explícita. Con `δ = 1` da N2 palabra por palabra. |
+| **N1** (correlación hasta `κ ≤ c₀y`) | Teorema 1.2(2) | Llega a `κ ≤ y/4`, admite cualquier ventana `O(y^{−1/2})` y pone `1+o(1)` donde N1 pone `K₀`. Da N1 con `C₀ = 0,505`. |
+
+- **Salvedad en N1:** el borrador no dice de qué depende su `o_y(1)`. La implicación es completa sólo si ese error es uniforme para `p₀` y `L` fijos. N1, en cambio, sí escribe su umbral `y₀(p₀,L)`.
+- **Versión citada en la v3:** los dos enunciados son iguales en el commit `78491047` y en `main`, así que la cita sirve como está.
+- **Constantes numéricas:** los valores 2,23149 y 1,57790 del borrador corresponden a `δ = 0,05`, según su propio texto. No son el mejor valor que permite su fórmula.
+- **Cómo se leyó:** la fuente la abrió el lector web, que es un agente auxiliar y devuelve citas literales cortas; yo no vi el archivo entero. Es el mismo desvío de la regla «sin subagentes» que declaró el 10.
+- **Qué no se revisó:** si las pruebas ajenas son correctas.
+
+Para la v3 propongo agregar, donde se enuncia la correlación (`prop:cor`), que el borrador ya anuncia una cota de esa forma hasta `y/4`.
+
+El informe está en `review/enjambre/118_borrador_ajeno_web.md`.
+
+ESTADO: PROBADO, con los enunciados ajenos citados de `paper/main.tex`: el Teorema 1.3 implica N2, y el 1.2(2) implica N1 salvo por la uniformidad del umbral.

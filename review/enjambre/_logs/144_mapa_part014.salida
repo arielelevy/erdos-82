@@ -1,0 +1,17 @@
+El mapa de `Part014.lean` quedó entregado en `review/enjambre/144_mapa_part014.md`, con los siete puntos del encargo. Es lectura de un agente, sin gate y sin recompilar nada.
+
+- **Qué es el archivo:** plomería de parámetros, sin análisis nuevo. Arma la etapa de preparación (`Trace.prepare`, `bank_preparation`), el lado pool (`get_blocks`, `get_smalls`, `iter_classes`) y el paquete `Post.Parameters` con `Parameters.realize`. Deja `Extraction` y `Reassembly` como hipótesis, que se prueban en Part015.
+- **Quién lo usa:** sólo Part015 (lema del pool) y Part017:546–558 (el ensamblaje). No contiene ninguno de los tres cuellos del informe 16; sólo les pasa `capRate` y `a = expandedBound C + 2`.
+- **Ojo con un nombre:** el `choose_sparse` de la línea 16 es `Trace.choose_sparse`, distinto del `Support82.choose_sparse` de Part009:1142 que recortó el frente 02.
+- **Dónde pierde:**
+  - Varios umbrales son de altura `exp₂` en `1/ξ`, `1/σ` y `C·2^{648}`.
+  - `error_window` (1803) pide `log log n ≳ 2^{M/2}`; con `M = 1100` eso es `n ≥ exp₂(2^{552})`.
+  - La composición triple de `ξ` en `get_smalls` es la que ya recortó el frente 03.
+  - No hay factoriales.
+- **Cambio barato con más efecto (candidato, sin escribir):** en `error_window`, usar la cota aditiva `log log n ≤ log log w + log 2`, que ya da `loglog_window` (1773), en vez de la multiplicativa. El umbral bajaría de `log log n ≳ 2^{M/2}` a `≳ M`. Los otros dos candidatos sólo bajan constantes dentro de `exp₂`.
+
+Los dos primeros candidatos no cambian la altura; el tercero mueve el umbral de `error_window` de bajo `exp₄` a bajo `exp₃`; ninguno toca los cuellos. Las alturas `exp_k` son cuentas a mano.
+
+Cobertura: 20 lemas y definiciones principales descritos, más 9 auxiliares nombrados, de 94 teoremas y 28 definiciones. Las líneas 190–296 (signos y caracteres) van sólo por índice, y no leí los umbrales de `SplitLemma`, `Bank.scaled` ni de los ocho eventos importados en `Post.parameters`.
+
+ESTADO: PARCIAL — mapa de lectura con 20 de las 122 declaraciones descritas en detalle; el resto, por índice.

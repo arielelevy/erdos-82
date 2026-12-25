@@ -1,0 +1,4 @@
+'Bounty.Regular82.Pool.power_cost_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Pool.err_lt_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Pool.four_elementary_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Thu Dec 24 16:51:37 UTC 2026

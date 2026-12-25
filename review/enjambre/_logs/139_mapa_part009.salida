@@ -1,0 +1,17 @@
+El mapa de `Part009.lean` está terminado y cubre los siete puntos del encargo. Leí el archivo entero (2001 líneas, 103 teoremas, 43 definiciones) y describo 20 entradas principales. No tiene gate.
+
+- **Qué hace:** acota el error de Fourier del conteo y elige los parámetros de esa parte. Todo sale por `ScaleCB.choose`, que se llama una sola vez (Part014:1541).
+- **Dónde se pierde más:** `choose_sparse` (línea 1142) usa `e^{−d} ≤ 1/d`, y después `choose_width` (línea 1793) pone ese costo en un exponente. El informe 02 ya lo resolvió.
+- **Qué queda después de eso:** el factor `|D|^n` con `|D| ≤ L^{u+1}`. Según el informe 39, que no tiene gate, no se saca cambiando sólo `senders`, ni `senders` y el 27 juntos.
+- **Tres cambios baratos:** ninguno baja la altura del umbral; sirven si se busca una constante explícita.
+  1. Pasar de `10r` a `2r` en `Budget.sparse` baja el grado de 40000 a 8000. Los dos lemas que hacen falta compilan en Lean.
+  2. Pagar mejor el costo por pivote achica `u` a un 0,6 de su valor, aproximadamente. El lema compila en Lean.
+  3. Tomar `δ` hasta 4 veces mayor es sólo cuenta en papel.
+
+Los tres lemas de Lean compilan con los tres axiomas habituales, pero no están puestos en el proyecto: nadie recompiló Part009 a Part036 con esos cambios.
+
+**Desvío de las reglas:** en la sesión anterior creé un archivo temporal en `/tmp`, fuera de mi carpeta, y lo borré en el mismo comando.
+
+El informe está en `review/enjambre/139_mapa_part009.md`.
+
+ESTADO: PARCIAL, es un mapa de lectura: 103 de 103 teoremas leídos, 20 entradas descritas y tres lemas de mejora que compilan, sin gate.

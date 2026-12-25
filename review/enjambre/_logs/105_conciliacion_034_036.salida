@@ -1,0 +1,15 @@
+La conciliación de Part034 a Part036 está cerrada: las 34 filas tienen altura, ninguna supera `exp₄` y ninguna queda SIN DECIDIR. Es la lectura de una prueba, no un teorema de Lean, y no tiene gate. Tampoco fue ciega: leí las dos tablas antes que el Lean, y soy del mismo modelo que el lector b.
+
+- **Conteo:** el `grep` da 15, 19 y 0, y coincide con las dos tablas. El lector b cuenta 36 filas porque separa dos líneas que traen dos filtros cada una.
+- **Acuerdo:** 19 filas ya tenían la misma altura en las dos tablas. Las otras 15 las decidí yo: 12 eran diferencias de rótulo o de cómo anotar hipótesis, y 3 estaban SIN DECIDIR en la tabla a.
+- **Las tres abiertas (Part035:1674, 1935 y 1965):** quedan en `exp₃`. Leí `scheduled_eventually` y todos sus filtros. Todo es polinomial en el largo `H` del paquete, y la condición más cara es `log n ≥ H^2048`.
+- **Máximo del rango:** `n ≥ exp₃(O(C³ log⁴ C))`. Viene del factorial de `fixedUnit`.
+
+El resultado depende de dos condiciones:
+
+- **Recorte 03:** sin él, las filas que dependen de `1/τ` pueden crecer, y eso no lo calculé.
+- **Escalas explícitas:** Part035:1734, 1753 y 1847 eligen sus escalas con `.exists`, sin cota en el término compilado. Las alturas valen si en su lugar se toma el umbral que da cada prueba. Escribir esas escalas explícitas es lo primero que falta.
+
+El informe, con la tabla única y las cuentas, está en `review/enjambre/105_conciliacion_034_036.md`.
+
+ESTADO: PROBADO — por lectura, no como teorema de Lean: las 34 filas tienen altura acordada o decidida con la cuenta, ninguna supera `exp₄` y el máximo es `exp₃`, con el recorte 03 y las escalas explícitas de cada filtro.

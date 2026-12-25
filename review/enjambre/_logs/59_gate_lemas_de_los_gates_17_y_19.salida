@@ -1,0 +1,14 @@
+El gate da **`ESTADO: PROBADO`**: los lemas en Lean de los gates 17 y 19 recompilan sin errores. Usan sólo los tres axiomas habituales y dicen lo que afirman sus informes. Es un gate de un solo agente, del mismo modelo que escribió los dos gates revisados.
+
+- **`no_bound`:** pasa. `S` y `D` se eligen antes que `a`, así que el diseño es fijo. `|X| = 4a+2` crece sin cota, aunque sólo toma valores que dan resto 2 al dividir por 4.
+- **`product_bound` y `avg_deficit_le_sum`:** pasan. «Sin usar `rowbound`» vale sólo para la cuenta final de `product_bound`, porque el teorema lo recibe como hipótesis; el informe 17 ya lo aclara.
+- **Lema local de `b = b(C)`:** pasa, con umbral `L ≥ e^e`, que no depende de `A` ni de `η`. Sigue siendo local y no da ninguna tasa.
+- **Los demás lemas del gate 19:** pasan, con una precisión. `pool_reordered` pide `M ≥ 1`, mientras que el `PoolLemma` original pide `M > 0`, y el informe 19 no lo dice. No afecta el uso que le da ese informe.
+
+Agregué cuatro lemas propios que compilan pero **no tienen gate**. Los dos que más aportan:
+- **`Gate59.B`:** prueba en Lean `|X|³ < (|S|+1)⁴`, que el informe 17 cerraba en papel.
+- **`Gate59.choose_sum`:** muestra que `Moment.choose` funciona sin `rowbound`, con una cota sobre la suma en su lugar.
+
+No revisé las partes en papel de los informes 17 y 19, como las alturas exponenciales o el conteo de §4.1, ni repetí los mutantes del 19.
+
+El informe está en `review/enjambre/59_gate_lemas_de_los_gates_17_y_19.md`. Además del archivo único pedido, creé `review/enjambre/_gate59/` con los `.lean` y sus registros de compilación.

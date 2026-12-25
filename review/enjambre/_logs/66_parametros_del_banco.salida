@@ -1,0 +1,15 @@
+El informe está entregado en `review/enjambre/66_parametros_del_banco.md`, con **ESTADO: PARCIAL**: la elección de Howe no es la óptima en `T`, y la lista de desigualdades no quedó completa aguas abajo.
+
+- **`T`: no es óptimo (PROBADO sobre los enunciados leídos).** `Budget.sparse` (Part009:1128) fuerza `α ≤ δ/(10⁴·log(2000A/δ))` y `choose_width` (Part009:1797) fuerza `T ≥ 2δ/α`. El ínfimo es entonces `T ≥ 2·10⁴·log(2000A/δ)`, contra `T = 1,6·10⁸·A/δ` de Howe. El recorte del frente 02 queda a un factor 2 de ese ínfimo; no se puede bajar más.
+- **`u`: óptimo.** `Budget.many` (Part009:1125) fuerza `u ≥ 12A/ξ' + 2` y Howe toma un natural por encima (Part009:1193). No leí dónde se consume `many`, así que no sé si el 12 tiene holgura.
+- **`η`, `σ`: óptimos salvo un factor absoluto ≤ 200**, dentro del enunciado de `choose_width` (peor caso `k = 2AL`, `w = kη`).
+- **`g`: óptimo dentro de `choose_depth`** (Part008:417–421). `g = 2^{j+1}` con `j` mínimo salvo una unidad, lo que da `g` polinomial en `1/δ` con exponente `≍ H/l`. Si esa forma es forzada por `RowBound` y `momentCost` queda ABIERTO: no los leí.
+- **`b`: no se elige.** Es una variable universal con `b ≤ 3` (Part009:1837, 1868, 1878). El `b = 24 + ⌈log(…)⌉` que el informe 16 atribuye al frente 01 es otro objeto y no lo localicé.
+
+Consecuencia para el umbral: reajustando `α, T, σ, η, u, j` dentro de lo leído, `tilt_window` sigue pidiendo `n ≥ exp₄`. Esto es PARCIAL, porque las alturas de `m` y `δ` y la forma de `tilt_window` las tomé del informe 16 sin releer.
+
+Lo que impide subir de etiqueta:
+- No leí los cuerpos de `total_uniform`, `sender_range` ni `Tilt.eventually_sampling`, de modo que la lista «completa» que pide el encargo sólo lo es para `Budget` y `Arc.tune`.
+- Las cotas son sobre los enunciados de los lemas, no sobre lo que el argumento necesita de verdad.
+
+No hubo cómputo. La sesión se cortó una vez; el trabajo se hizo en la reanudación.

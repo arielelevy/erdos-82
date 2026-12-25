@@ -1,0 +1,22 @@
+La tabla del encargo 25 está completa: en Part010 a Part013 ninguna fila supera `exp₄` y ninguna quedó SIN DECIDIR. Es una lectura de Lean de un solo agente, sin gate, y toma como dadas las alturas del informe 16.
+
+El conteo da 0, 1, 26 y 10, es decir 37 líneas con `∀ᶠ`, y coincide con lo esperado. Las líneas de la tabla coinciden con las del `grep`.
+
+| Altura en `n` | Filas |
+|---|---|
+| `> exp₄` | 0 |
+| `exp₄` | 7 (Part013: 22, 236, 249, 266, 274, 399 y 414) |
+| `exp₃` | 15 |
+| `≤ exp₂` | 14 |
+| no es un umbral en `n` | 1 (Part012:51, que nadie llama) |
+
+- **Origen de las siete filas en `exp₄`:** salen de sólo dos cuentas. Una es `tilt_window` con `ρ` (Part013:22). La otra es `prior_density` (Part013:236), que arrastra a las otras cinco.
+- **Camino a `target`:** están 35 de las 37. Quedan fuera Part012:51 y Part012:1789, que no tienen ningún uso.
+- **Pendientes del informe 16:** `eventually_select` (con `eventually_room`) y `eventually_condition` dan `exp₃`. `eventually_prepare` (Part014) queda fuera de mi rango y no lo decidí.
+- **Al comparar con el otro lector:** la fila Part012:952 puede figurar como `≤ exp₂` si se la clasifica por su único argumento. Yo puse la cota del lema 943, que da `exp₃`; lo aclara la nota 1 del informe.
+
+No rehíce `D/σ ≍ C⁵log⁶C`, la altura de `1/ξ` ni el recorte de 02. Si alguna de esas alturas sube, suben las filas que dependen de ella.
+
+El informe está en `review/enjambre/25_umbrales_010_013_b.md`.
+
+ESTADO: PARCIAL — 37 filas leídas, 0 por encima de `exp₄`, 7 en `exp₄` y 0 SIN DECIDIR, dadas las alturas del informe 16.

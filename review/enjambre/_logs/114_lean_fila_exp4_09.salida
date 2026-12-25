@@ -1,0 +1,13 @@
+El encargo 114 está terminado: la versión con `N₀` explícito compila y el informe está escrito. No le hizo un gate ningún otro agente.
+
+- **Fila 9:** es Part009:1904, el segundo filtro de `ScaleCB.choose`. Conté sólo las filas donde algún lector de las tablas 20 a 33 escribió `exp₄`. Con la lista conciliada del informe 45, la novena sería 009:1834, que es uno de los pasos de esta misma cuenta.
+- **Altura:** es `exp₄` con el recorte 02 y `exp₅` sin él. Sólo dos condiciones llegan ahí: `6A/η ≤ (log L)^56` y `400(u+1)/δ ≤ (log L)^23`. Las alturas de los parámetros las tomé de los informes 16 y 48; no están probadas en Lean.
+- **Lean:** `Fila.lean` compila sin `sorry` y sólo con los tres axiomas habituales. Da la fila para todo `n ≥ N₀`, con `N₀` por fórmula cerrada, y recupera el enunciado original como control. La fórmula cerrada usa el `α` de Howe, o sea la versión `exp₅`; el lema de base (`ready_at`) vale para cualquier `α`, también el del recorte 02.
+- **¿Baja a `exp₃`?** Cambiando las constantes de `choose`, no. Está probado en Lean que cualquier elección de `δ, α, u, W, η₀` obliga a `600·A·m ≤ ξ²(log L)^23`, y `m` es de altura 2 según esos informes.
+- **Qué la bajaría:** cambiar la profundidad `d` que fija `m`, como hace el informe 40 (`fastDepth`), junto con el recorte 02. Eso es lectura: no compilé esa combinación.
+
+El paso que sigue es aplicar `ready_at` a los parámetros de `Todo40.lean`, para tener esa bajada en Lean.
+
+El informe es `review/enjambre/114_lean_fila_exp4_09.md` y el código, `review/enjambre/_gate114/Fila.lean`.
+
+ESTADO: PROBADO — la fila Part009:1904 queda con `N₀` explícito en Lean, con los tres axiomas habituales.

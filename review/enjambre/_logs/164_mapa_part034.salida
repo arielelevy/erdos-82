@@ -1,0 +1,23 @@
+El informe está entregado en `review/enjambre/164_mapa_part034.md`, con `ESTADO: PARCIAL` (es un mapa de lectura). Leí `Part034.lean` entero: 2173 líneas, 90 lemas y 31 definiciones, y tabulé los 20 principales con su línea.
+
+- **Qué es el archivo:** pegamento entre el test modular de Part033 y el ensamblaje de Part035–036. Tiene cuatro capas:
+  - tests eventuales en `n`, binario y primo;
+  - contabilidad de tamaños de paquetes (`Parameters`, `TypeChoice.Eligible`);
+  - riesgos y `packet_offers`;
+  - la capa probabilística `Selection`, que termina en `Raw.finish`.
+- **`∀ᶠ`:** hay 11 grupos, todos antes de la línea 782; la capa `Selection` es finita y explícita. Ninguno trae un umbral con exponencial iterada escrito en este archivo. Si hay umbrales altos, están en cinco lemas de Part032–033 que no leí: `packet_parameters`, `nonbinary_test`, `eventual_nonbinary_free`, `packet_scale` y `uniform_priority_cost`.
+- **Por qué no da tasa:** toda la parte de escala se prueba como `Tiny` (`≤ L^a` para todo `a`, eventualmente), sin escribir nunca el umbral en `L`.
+- **Dónde se pierde:**
+  - `(2d)^{2d}` por la unión sobre inmersiones (líneas 1820 y 2101);
+  - `2·(2/κ)^{2d}` en la densidad (1435);
+  - `∏(2d_i)!` en `fixedUnit` (481);
+  - `d ≈ D(log L)^{2b/α}` con `α = α(512)` (53);
+  - `exp((log L)^M)` en `1/θ` (159);
+  - el `4096` en el exponente `n^{τ/4096}` que acota `k` (948).
+- **Usos posteriores:** `Raw.finish` y `raw_exists` se usan en Part035:152 y 174; `eventual_fixed_bound` y `eventual_binary_bound` en Part035:1734 y 1846; `packet_offers` en Part036:250. `redraw_length_density` (1161) no se usa en ningún lado.
+- **Cambios baratos candidatos, sin compilar:**
+  1. Elegir la inmersión como función del subconjunto elegido, lo que bajaría `(2d)^{2d}` a `≤ 4^d`.
+  2. Usar `redraw_length_density`, que ya está probado; probablemente no gana nada.
+  3. Pedir que `D` sea múltiplo de `mcm(1..2·max d_i)` en vez del producto de factoriales.
+
+No decidí cuál de esas pérdidas entra en la tasa final. Tampoco verifiqué que los `d_i` del factorial sean constantes en `n`: lo infiero de la línea 294 y de `splice d 1` en Part035:1775. El siguiente paso es leer `Ent.alpha` (Part033:250) y Part035:1840–1960, donde se instancian `d`, `W` y `K`: eso dice si el cambio 1 mueve algo.

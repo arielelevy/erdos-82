@@ -1,0 +1,13 @@
+El mapa de `Part019.lean` está completo, y la conclusión es que **ahí no hay nada que atacar para la tasa**. Leí las 128 declaraciones del archivo, 122 lemas o teoremas y 6 definiciones. La sesión anterior no había dejado informe, así que lo hice de cero.
+
+- **Qué es:** biblioteca auxiliar de teoría de la medida (núcleos condicionales, distribuciones condicionales y soporte finito). Alimenta la entropía y, desde ahí, el teorema de Marton.
+- **Umbrales y constantes:** no hay ningún `∀ᶠ`, ningún parámetro ni ninguna pérdida cuantitativa. Las entradas de `Part019` en `review/2026-12-23/m_listado.txt` son falsos positivos: hablan de «casi todo punto», no de `n` grande.
+- **Hacia atrás:** sólo depende de Mathlib. Una copia sin el `import` de `Part018` compila con 0 errores.
+- **Hacia adelante:** llega al teorema final únicamente a través de `Marton.entropic_bounded` (`Part026.lean:1865`). Lo comprobé en Lean sobre el grafo de dependencias de `Bounty.target`. De las 128 declaraciones, 52 intervienen en el teorema final y 76 no.
+- **Cambios baratos:** ninguno en este archivo mejora una cota. La constante de esa parte, `64·m³`, sale de elegir `η = 1/(32·m³)` en `Part026.lean:1822`. No analicé si se puede bajar ni si eso movería la tasa; queda **ABIERTO**.
+
+**Siguiente paso:** descartar `Part019` como blanco. Con el mismo script, que está en el informe, conviene confirmar si `Part018` y `Part020` a `Part025` también pasan sólo por `entropic_bounded`.
+
+El informe está en `review/enjambre/149_mapa_part019.md`. No toqué ningún otro archivo del repo ni `~/howe82`.
+
+ESTADO: PARCIAL — mapa de lectura completo, 128 de 128 declaraciones; el archivo no aporta ninguna cota ni umbral a la tasa.

@@ -1,0 +1,19 @@
+El mapa de `Part029.lean` está completo en `review/enjambre/159_mapa_part029.md`, con `ESTADO: PARCIAL`, como pide el encargo. La sesión anterior no había dejado archivo, así que lo hice desde cero.
+
+**Cobertura:** leí el archivo entero (2021 líneas). La tabla principal cubre 22 de sus 108 declaraciones, entre ellas 18 de los 78 teoremas. También están las 17 líneas con `∀ᶠ`.
+
+**Dónde se pierde más:** en la condición `3f ≤ k^{1/128}` (línea 610). Ahí `f` es del orden de `H¹⁶`, así que se pide `L ≥ H^{2048}`. Lo que fija la altura de la torre viene de afuera: el factorial `∏(2d_i)!` de Part034:481.
+
+**Tres cambios baratos.** Ninguno baja la altura de la torre; sólo achican exponentes o potencias de logaritmo:
+1. **Largo del bloque:** usar `D·d³` en lugar de `D·d⁵`, porque las pruebas sólo necesitan `d³`.
+2. **Cola:** usar `2·log L` en lugar de `(log L)²`.
+3. **Exponentes de los pools:** aflojarlos para pasar de `1/128` a `1/64`, con lo que la condición baja a `L ≥ H^{1024}`.
+
+**Qué compila:** cinco lemas sueltos con los valores nuevos, con los tres axiomas habituales. Los cambios 1 y 2 tienen compilados los lemas que tocan dentro de Part029; del 3, sólo la parte algebraica, y el resto está hecho a mano. No reconstruí la cadena hasta el teorema final.
+
+**Límites:**
+- Es la lectura de un solo agente, sin gate.
+- Las alturas en `n` las tomé de los informes 28 y 29, que también son parciales.
+- Usé un archivo temporal en `/tmp`, fuera de la carpeta del frente. Ya lo borré y lo anoté en el informe.
+
+Para la tasa, rinde más atacar el factorial de Part034 que cualquier punto de este archivo.

@@ -1,0 +1,17 @@
+El informe del encargo 94 quedó entregado en `review/enjambre/94_refutador_contar_grafos_con_F_chico.md`, con **ESTADO: REFUTADO**. Es de un agente y sin gate; el informe 80 no estaba en mi carpeta, así que no lo cotejé.
+
+Con `𝒜_c = {F < n^c}`, el núcleo cae por cuatro lados:
+
+- **La cota de conteo es falsa para `c > 2/3`.** Dado KSW (`F(G(n,½)) ≤ 2n^{2/3}` a.a.s.), casi todo grafo tiene `F < n^c` y `hom < n^c`, y el cociente tiende a 1, no a 0. Para `c < ½` es vacua: decidir si `𝒜_c` es vacía es la meta misma.
+- **La conclusión de estructura equivale a la meta.** «Todo grafo con `F < n^c` contiene un inducido de orden `n^{c'}` en `𝓔`» implica `F(n) ≥ n^{c₀}`, y recíprocamente vale vacuamente si `F(n) ≥ n^{c₀}`. No es una reducción.
+- **Para `c > ½` ninguna familia explícita sirve de `𝓔`.** Por primer momento sobre el grafo de AKS, `𝓔` necesita entropía de al menos `0,415·C(m,2)` y miembros con `hom = O(log m)`. Eso excluye cografos, perfectos, Paley, circulantes, Cayley e incidencia. Lo que sobrevive son familias casi aleatorias, donde `F` no se calcula a mano.
+- **El puente de contenedores ya estaba enterrado.** `documentos/nota_structural_intractability_draft_v0.md` §3.2, §6.3 y §8 lo descarta (borrador sin gate). La razón técnica que agrego: los prohibidos tienen orden `n^c`, no acotado.
+
+Salvedades:
+
+- **Citas sin abrir en la fuente.** KSW y AKS (§3.1 y Thm 1.4) están tomados del repo (`FILTRO_2.md` §4.2 y `historia/PARA_EL_QUE_SIGA_archivo_2026-10-08.md` §2). Los pasos que dependen de ellos van marcados «dado».
+- **Contenedores con uniformidad polinomial.** No verifiqué que ningún teorema de contenedores cubra ese caso; queda como abierto.
+- **Host código-ventana.** No lo evalué.
+- **Control.** El único cómputo es un exhaustivo a `n = 6` (script y salida pegados), ilustrativo y sin valor asintótico.
+
+ESTADO: REFUTADO — la cota de conteo es falsa para `c > 2/3` y vacua para `c < ½`, la conclusión de estructura equivale a la meta, y para `c > ½` toda `𝓔` explícita queda excluida.

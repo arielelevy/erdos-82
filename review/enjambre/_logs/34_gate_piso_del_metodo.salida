@@ -1,0 +1,23 @@
+El gate del informe 04 queda en **PARCIAL**: ningún punto falla, dos pasan con correcciones y dos no se pudieron decidir. El informe está en `review/enjambre/34_gate_piso_del_metodo.md`.
+
+| Punto de 04 | Veredicto | Motivo |
+|---|---|---|
+| §1 tamaño de `divisor` y de `b` | no se pudo decidir | La estructura (`∏ (2d_i)!` sobre los tipos fijos, `b ≥ d_i`) y la aritmética pasan. El insumo `log d_q ≍ q³ log C` no tiene línea citada en 04 y no llegué a rehacerlo. |
+| §2 umbral `Tiny`, `L ≥ H^{2048}` | pasa como cota inferior, con correcciones | Los nueve exponentes de la tabla coinciden con el Lean. |
+| §3 Part028–030 sin umbrales mayores que `exp₃` | pasa, con una salvedad | Los 112 renglones con `∀ᶠ`/`eventually` caen en los tramos citados. |
+| §5 «el factorial no es necesario» | no se pudo decidir | El lema local de borrado exacto cierra en papel; el encaje con el resto de la prueba no está verificado. |
+
+Correcciones al punto 2, ninguna cambia el máximo ni la altura `exp₃`:
+- **`W` no es constante.** En la instancia es `loss ρ (B − log u) (2b)` (Part035:1884–1886), de tamaño `≍ b`. Entonces `J ≍ H·b/τ` y el umbral real es `H^{2048}·b^{896}`, entre `H^{2048}` y `H^{2198}`.
+- **`cycles_error` pide cerca de `H^{1778}`, no `H^{356}`.** 04 omitió el banco `F` dentro de `error`.
+- **El `Θ` sólo está verificado por abajo.** Por arriba depende del tamaño de `b`, que fija `choose_binary` con umbrales que ninguno de los dos informes leyó.
+- `J` está en Part029:702 (`blocks`), no en 699.
+
+Salvedad del punto 3: `Tiny` es un `∀ᶠ` por definición y aparece fuera del tramo en Part030:702–709 (`densityCap_tiny`); no fija umbral propio.
+
+Lo que frena el punto 4:
+- **El ahorro depende de cambiar el número de rondas.** El Lean usa `n = ⌈d/p⌉` (`deletion_depth`, Part035:78–82); con ese `n` el mcm no gana ningún nivel. 04 supone `n = ⌈32(A log(2d+1)+2)⌉` y no muestra que eso aguante aguas abajo.
+- **`|I|` pasa de `2d` a `d+(n−1)p`.** Tres lemas toman `card I = 2*d` como igualdad en la hipótesis (Part035:144, 160 y 181); 04 dice que sólo se usa como cota superior y no lo verifiqué.
+- **`layout_fits` habría que reenunciarlo** con la longitud en `Λ_i`; no está escrito.
+
+Siguiente paso: leer `eps`, `M` y `eventual_fixed_test` (Part033:240–290, Part034:100) para fijar `d_q` con su línea. De ese dato cuelgan el `C³log⁴C` de los puntos 1 y 2 y el `C⁸log⁸C` del 4.

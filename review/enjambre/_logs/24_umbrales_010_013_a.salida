@@ -1,0 +1,19 @@
+La tabla está entregada en `review/enjambre/24_umbrales_010_013_a.md`: ninguna de las 37 filas de Part010–013 pide `n` por encima de `exp₄`, así que el rango no refuta la lectura.
+
+El conteo coincide con lo esperado (0, 1, 26 y 10). Las alturas de los parámetros (`1/ξ`, `m`, `1/δ`, `g`, `1/η₀`, `1/ρ`, `a`) las tomé del informe 16 con los dos recortes; no las rederivé.
+
+| Altura en `n` | Filas | Cuáles |
+|---|---|---|
+| `exp₄` | 7 | `envelope` (Part013:22, por `tilt_window` con `ρ`) y `prior_density` (Part013:236) con sus cinco derivados |
+| `exp₃` | 14 | entre ellas `eventually_select`, `far_global_cost`, `countWords_le`, `ratio_lean`, `eventually_condition` |
+| `≤ exp₂` | 14 | constantes absolutas o `L ≳ 1/ξ` |
+| no llegan al teorema | 2 | `eventually_qe` (Part012:51) y `sum_penalty` (Part012:1789), sin usos en el proyecto |
+
+- **Cuellos de `exp₄`:** son dos primitivos, `tilt_window` con `ρ` (que está en Part008:1032 y entra por `envelope`) y `prior_density`. Los dos piden `log L ≥ exp₂(O(X))` y ninguno tiene un logaritmo más. Coinciden con los cuellos del informe 16 que caen en este rango.
+- **Cuello que el informe 16 no lista:** `eventually_select` (Part012:190) pide `log(A·L) ≥ 3200A/ξ`, o sea `n ≥ exp₃`. No cambia la altura máxima.
+- **Sin leer:** `budget_strict` (Part003:1093), ingrediente de `envelope` a través de `eventually_numeric`, queda fuera de mi rango. Por su firma depende sólo de `A` y de una constante absoluta, pero su umbral no está verificado.
+- **Constante sin calcular:** `eventually_room` (Part011:2046) usa un little-o sin umbral explícito. Con `b = 80` fijo es una constante absoluta: afecta a `c`, no a la altura.
+
+Para el cotejo con el otro lector espero diferencias en tres filas: `eventually_select` en `exp₃`, `rounds` (Part012:943, que vale `exp₃` o `exp₂` según la llamada) y las dos sin usos.
+
+ESTADO: PARCIAL — 37 filas, 0 por encima de `exp₄`, 7 en `exp₄`, 0 SIN DECIDIR; queda sin leer `budget_strict` de Part003.

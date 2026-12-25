@@ -1,0 +1,20 @@
+El informe está entregado en `review/enjambre/116_filas_exp4_por_causa.md`, con `ESTADO: PARCIAL`: las alturas de los parámetros las tomé de los informes 16 y 48 y no las rehíce.
+
+- **Filas en `exp₄`:** 16, en Part008, Part009, Part013 y Part014. Los dos lectores de cada rango coinciden en todas. Las tablas 28 a 33 no aportan ninguna.
+- **Grupos:** son los tres cuellos del informe 16 y no hay un cuarto. Por llamada son cuatro, porque `tilt_window` se usa con `η` y con `ρ`.
+
+| Grupo | Definición de origen | Filas |
+|---|---|---|
+| `tilt_window` con `η` | Part008:1032–1037; `η` de `choose_width`, Part009:1799–1802 | 5 |
+| `tilt_window` con `ρ` | Part008:1032–1037 (mismo primitivo, ya contado arriba); `ρ` de `Tilt.eventually_sampling`, vía `envelope`, Part013:28 | 3 |
+| `sender_log_small` / `pattern_uniform` | Part008:945–948, con `C = u+1`, `ε = δ/200` | 7 |
+| `prior_density` | Part013:235–238, con `d` de `choose_depth` | 7 |
+
+  Suman más de 16 porque `uniform` y `choose` (Part009:1890 y 1904) están en dos grupos y `Post.parameters` (Part014:1526) en los cuatro.
+
+- **¿Un solo cambio las baja a todas?** En el punto de uso, no: son cuatro llamadas con cuatro argumentos distintos. Aguas arriba sí hay un origen común: los cuatro argumentos heredan su altura 2 de `m`, `g` y `2^{d+1}`, que son los tres `2^{j+1}` con `j` de `choose_depth` (Part008:417–421). Un cambio ahí bajaría las 16 a `exp₃`.
+- **De qué depende eso:** es lo que el informe 40 dice haber hecho con su recorte. No lo verifiqué: no leí su Lean y su gate (169) no había terminado. Lo que sí cotejé contra el Lean es la cadena de llamadas de las 16 filas y la dependencia de `δ`, `η` y `(u+1)/δ` respecto de `m` y `g`. La de `ρ` (su fórmula) y la de `e^T` con el recorte 02 las tomo del informe 16.
+
+Quedaron sin resolver dos cosas que anoto en el informe: la diferencia entre lectores en Part028–031 (10 + 10 filas sin decidir en un lector, decididas en `≤ exp₃` por el otro) y la tensión entre el informe 40 (`1/ξ` polinomial) y el 65 (`1/ξ ≥ exp(c·H·D)` dentro de la arquitectura).
+
+ESTADO: PARCIAL — 16 filas en `exp₄`, todas de los tres cuellos del informe 16 y con un solo origen aguas arriba (`choose_depth`), pero que un cambio ahí las baje a todas descansa en el informe 40, sin gate, y en alturas que no rehíce.

@@ -1,0 +1,15 @@
+El informe está entregado en `review/enjambre/100_conciliacion_008_009.md` con `ESTADO: PROBADO`, condicionado a los recortes 02 y 03 y a las alturas de parámetros del informe 16.
+
+- **Conteo:** 39 filas en cada tabla y 39 en `grep -c "∀ᶠ"` (28 en Part008, 11 en Part009), mismas líneas y mismos lemas.
+- **Discrepancias de altura:** ninguna. Las dos tablas dan 8 filas en `exp₄`, 14 en `exp₃` y 17 en `≤ exp₂`.
+- **Filas `> exp₄` o SIN DECIDIR:** ninguna, con 02 y 03 aplicados.
+- **Diferencias menores entre los lectores:** eran tres y ninguna cambia una altura. La única de fondo es cuántas filas suben a `exp₅` sin 02: son cuatro (008:1033, 009:1834, 1890 y 1904), no tres.
+- **Cuellos en `exp₄`:** `tilt_window` (008:1033) pide `log L ≥ 6A/η = 4800·A²·(e^T+g)/δ`, y `sender_log_small` (008:946) pide `log L ≥ 400(u+1)/δ`. Los dos son de altura 2 en `log L`, y la cuenta está escrita en el informe.
+
+En la segunda pasada releí el enunciado y la línea de filtros de las 39 filas; cada una usa exactamente los filtros que listan las dos tablas. De las pruebas largas leí el filtro y no el cálculo, que alcanza para la altura.
+
+El proyecto compilado en `~/howe82` no trae el recorte 02, y sin él esas cuatro filas son `exp₅`, porque `T = 1,6·10⁸·A/δ`. Leí el recorte en `review/enjambre/_gate_lean/Sparse02.lean`: da `T = 40000·log(1+4000A/δ)`, de altura 1, que es lo que las deja en `exp₄`. Que 02 y 03 compilan juntos lo tomo de los informes 15 y 38; no lo recompilé.
+
+Siguen dados por buenos, sin releer: las alturas de `u`, `1/ξ`, `m`, `1/δ`, `g` y `1/ρ` (informe 16 y gate 48), el recorte 03 y el tramo `construct_sample → target`. Los dos lectores comparten esa tabla de alturas, así que su acuerdo no es independiente en ese punto.
+
+ESTADO: PROBADO — 39 filas con altura acordada por los dos lectores y filtro releído por mí, ninguna por encima de `exp₄` con 02 y 03; sin 02, cuatro son `exp₅`.

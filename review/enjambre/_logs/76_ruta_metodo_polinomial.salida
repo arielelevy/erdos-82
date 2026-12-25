@@ -1,0 +1,25 @@
+Dejé el informe en `review/enjambre/76_ruta_metodo_polinomial.md`, con **ESTADO: CORTADO**. Ya incluye el control chico corrido.
+
+**La ruta falla por dos lados.**
+
+1. **REFUTADO: «`p > s` ⇒ `G[U]` regular».** El spread `s` mide los grados del grafo de partida. La congruencia mod `p` es de los grados dentro de `G[U]`, que van de `0` a `|U|−1` y no dependen de `s`. Contraejemplo: en `K_{3,3}` (spread 0, `p = 2`), `U = {a₁, b₁, b₂, b₃}` induce `K_{1,3}`. Sus grados son `3,1,1,1`: todos impares, y el subgrafo no es regular.
+2. **CORTADO: la existencia de `U` por Chevalley–Warning o el Nullstellensatz combinatorio.** Repite un entierro del repo:
+   - En el caso inducido hay `m` ecuaciones de grado 2 en `m` variables. Chevalley–Warning pide `2(p−1)m < m`, que es imposible para todo primo.
+   - El repo ya lo había descartado en `documentos/R1_p2_rutas_nuevas_2026-08-17.md` §1 («No reabrir»), en `historia/mapa_secciones_4bis_4septies.md` (Rama 2, «falla por un factor 2 exacto») y en la fila 14 de `documentos/equipo_2026-10-07/C2_renovacion.md`.
+
+**El lema que de verdad daría `n^c`.** Para que la congruencia dé regularidad hace falta `p ≥ |U|`. Junto con `|U| ≥ m/p^C`, eso da `F ≥ m^{1/(C+1)}`. Pero ese lema es `F(n) ≥ n^c` reformulado, la pregunta abierta, no un paso intermedio. No encontré una variante mínima que esquive el entierro dentro de Chevalley–Warning.
+
+**Testigos.** Están en la tabla del informe:
+- `G(n,½)`: (PM) queda vacío.
+- `G ⊔ Ḡ`: el spread puede ser lineal y (PM) queda vacío.
+- `Q_t[G]`: no lo refuta.
+- Paley y circulantes primos: son regulares, así que se aplica directamente el contraejemplo del punto 1.
+- Host «código-ventana»: sin datos; la falla del punto 1 no depende del host.
+
+**Control.** Recorrí por fuerza bruta (segundos, `python3`) tres grafos regulares: `K_{3,3}`, el circulante `C₉(±{1,2})` y Paley(13). Busqué conjuntos `U` con todos los grados de `G[U]` congruentes mod `p` que no sean regulares:
+- Con `p = 2` aparecen en los tres.
+- Con `p = 3` aparecen en Paley(13), con `|U| = 7` y grados `3,…,3,0`.
+
+El script y la salida están pegados en el informe. Es un control chico y no prueba nada asintótico.
+
+Nada de esto tiene gate.

@@ -1,0 +1,16 @@
+El informe está entregado en `review/enjambre/79_ruta_de_regular_menos_vertice_a_todo_grafo.md` con **ESTADO: PARCIAL**: la transferencia cuantitativa (TR) no queda probada, y la frase del encargo «se puede probar ahora» no se sostiene con lo que hay.
+
+- **Primer lema, enunciado exacto.** TR con exponente `c` equivale (PROBADO, elemental, escrito en el informe) a un enunciado de existencia: para todo `n` grande hay un regular `R` de `m ≥ n^c` vértices y un `v` con `F(R − v) ≤ f(n)`. De `q(m) ≥ m^γ` daría `f(n) ≥ n^{cγ}`, con `q(m)` el mínimo de `F(R − v)` sobre los regulares de `m` vértices.
+- **Por qué no cierra.** Que Q₀ sea cierta es una cota inferior de `q`; el lema pide una cota superior. Si `f ≥ n^a`, el lema vale trivialmente usando la conclusión (PROBADO). Si no, es el regularizador que `FILTRO_2.md` §7 dejó sin construir (el hueco de los rectángulos que cancelan grados). No lo marqué CORTADO porque esa nota es un hueco abierto, no un entierro.
+- **Variante no vacua.** Lema I(c): todo grafo de `n` vértices tiene un inducido de `≥ n^c − 1` vértices isomorfo a algún `R − v`. Implica TR(c) y es necesario para `f ≥ n^c` (PROBADO); el lema en sí queda ABIERTO.
+- **Testigos.**
+  - `G(n,½)`: sobrevive sin contenido y fija `c ≤ ½` para el Lema I; depende de KSW, que no releí.
+  - `G ⊔ Ḡ`: sobrevive con pérdida constante 2.
+  - `Q_t[G]`: sobrevive con `t` fijo; con `t` creciente queda ABIERTO.
+  - Paley y circulantes primos: son regulares, así que sólo sirven como candidatos a `R`, y ahí son inútiles porque toda familia con cota conocida da `F(R − v) ≥ √m`.
+  - «Código-ventana»: no evaluado.
+- **Control chico.** Enumeración exhaustiva de todos los grafos de `n ≤ 7` vértices, con el script pegado en el informe: `q(m) ≥ f(m−1)` y `F₀ ≥ F − 1` sin fallas, donde `F₀` es el mayor inducido de la forma `R − v`. Su mínimo coincide con `f` en `n = 5, 6, 7`, así que no muestra ventaja del Lema I a esos tamaños. No dice nada asintótico.
+
+Siguiente paso que dejé escrito: atacar el Lema I en su forma débil (dos grados consecutivos, sin conteo exacto), leyendo antes Alon–Krivelevich–Sudakov, que no leí. Aparte, decidir si existe alguna familia de regulares con `F(R − v) = o(√m)`.
+
+Es de un solo agente, sin gate. De `FILTRO_2.md` leí §2 y §7 por grep, no la nota entera. `~/howe82` existe y no hizo falta abrirlo.

@@ -1,0 +1,23 @@
+El mapa de `Part003.lean` está terminado en `review/enjambre/133_mapa_part003.md`. La sesión anterior no había dejado ningún archivo, así que lo hice entero ahora. Leí las 2137 líneas: 122 teoremas y 52 definiciones. El informe describe 20 entradas y lista los 18 `∀ᶠ`. No compilé nada en Lean y el informe no tiene gate.
+
+**Qué hace el archivo**
+- Prueba el redondeo por método del círculo.
+- Fija las escalas `senders`, `width`, `mult` y `tol`.
+- Cierra el costo de momentos.
+- Construye el banco que corrige grados.
+
+**Para la tasa**
+- Por cuenta propia sólo aporta umbrales de altura `≤ exp₂`; no tiene factoriales ni torres. Ninguno de los tres cambios baratos que propongo baja un nivel de exponencial.
+- Los exponentes 80, 24 y 8 están encadenados. El 8 de `width` es el mínimo que admite el tamaño que hoy se le pide al banco.
+
+**Para la constante `c`**
+- El umbral absoluto más grande que encontré es `log q ≥ 7,8·10²⁰`, con `q = width L`. Sale del radio del redondeo.
+- Según mi cuenta en papel, bajaría a unas decenas usando una holgura que `matrix` ya tiene. Es el cambio que más conviene compilar.
+
+**Resultado chico, en papel y sin gate**
+- El factor `(h+1)²` de `Transfers` puede bajar a lo sumo a orden `h`. Por esa vía el 8 de `width` bajaría, como mucho, a 7.
+
+**Sin usos por nombre en los archivos posteriores**
+- `exists_good_words`, `mult_min`, `eventually_rounded`, `budget`, `transfer_cost`, `ordinary_balance` y `fair`.
+
+ESTADO: PARCIAL — mapa de lectura completo de `Part003`, con tres cambios propuestos y ninguno compilado.

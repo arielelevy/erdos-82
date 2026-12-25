@@ -1,0 +1,11 @@
+El mapa de `Part035.lean` está terminado en `review/enjambre/165_mapa_part035.md`. La sesión anterior no había dejado archivo, así que lo hice entero en ésta. Leí las 2030 líneas: 80 declaraciones, de las que describo 20. No compilé nada y el informe no tiene gate.
+
+- **Qué es:** el ensamblado de la rama directa. Lleva de `SingleLists` a `Trials`, y sólo lo usa `Part036`. Siete de sus teoremas no los usa nadie.
+- **Dónde está el costo:** no encontré ningún cuello `exp₄`, lo que coincide con los informes 32, 33 y 45. Las alturas de los `∀ᶠ` las tomé de 32 y 45, no las rehíce. Su aporte es `exp₃` y sale del producto de factoriales `divisor = ∏(2dᵢ)!` (línea 1775).
+- **Cambios baratos (los tres PARCIAL):**
+  1. **Sacar el factorial** con el borrado exacto del informe 04. Es el único que bajaría una altura, y el gate 34 dejó su encaje sin decidir.
+  2. **Ajustar la cota de densidad** (`densityCap`), usando `2b` y `log(100/ε)`. Mejora el grado en `H`, pero no baja ninguna altura.
+  3. **Reemplazar los tres `.exists`** (líneas 1734, 1753 y 1847) por escalas explícitas. El informe 55 dice haberlo compilado; no lo verifiqué.
+- **Siguiente paso:** escribir en Lean `Raw.finish`, `packet_from_raw` y `packet_criterion` con `|I| ≤ 2d` en lugar de la igualdad. Eso ayudaría a decidir el primer cambio.
+
+ESTADO: PARCIAL — mapa de lectura completo del archivo: 80 declaraciones leídas y 20 descritas, sin cuello `exp₄`.

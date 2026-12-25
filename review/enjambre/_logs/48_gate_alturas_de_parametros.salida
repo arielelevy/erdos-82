@@ -1,0 +1,11 @@
+El gate pasa: ninguna de las trece alturas de la tabla del informe 16 está mal. El resultado está en `review/enjambre/48_gate_alturas_de_parametros.md`.
+
+- **Alturas:** con los recortes de 02 y 03, `σ`, `D` y `H` son de altura 0. `1/ξ`, `T`, `u`, `b` y `d` son de altura 1. `m`, `1/δ`, `g`, `1/η` y `1/ρ` son de altura 2. Rehíce cada cuenta desde el Lean, con archivo y línea.
+- **Base:** también rehíce `D/σ ≍ C⁵ log⁶ C`, que el 16 daba por buena. `D` no depende de `M` ni de `B` si se toman las elecciones mínimas.
+- **Tablas 20 a 33:** ninguna fila cambia por un error de altura. Comparé las alturas que declaran sus encabezados, no releí las filas una por una.
+- **Diez filas sin decidir del informe 28, y la condición del 30:** con estas alturas quedarían en `≤ exp₃`. Lo dejé como PARCIAL, porque apliqué la regla del 28 sin releer esas filas.
+- **Riesgo para la tabla unificada:** `H`, `D`, `d`, `σ`, `ρ`, `η` y `b` nombran cosas distintas según el archivo, y casi siempre de altura distinta. Por ejemplo, `H` es la constante 512 de Marton, pero también una longitud de altura 2. El informe trae la lista completa.
+
+**Límites:** es una lectura de un solo agente, y no fue ciega porque leí el 16 antes de rehacer las cuentas. Vale con elecciones mínimas donde el código usa elección clásica, así que ninguna altura es un enunciado de Lean. No compilé nada, y este gate no decide que `exp₄` sea el máximo.
+
+ESTADO: PROBADO — las trece alturas pasan como lectura con elecciones mínimas, y ninguna fila de las tablas 20 a 33 cambia por este motivo.

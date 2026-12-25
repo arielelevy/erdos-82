@@ -1,0 +1,16 @@
+El mapa de `Part018.lean` quedó entregado en `review/enjambre/148_mapa_part018.md`, con el archivo leído entero (1313 líneas, 90 declaraciones).
+
+**`Part018` no tiene nada que atacar para la tasa.** Es infraestructura de teoría de la medida copiada del proyecto PFR/«Marton»: independencia por bloques, copias independientes, igualdad en distribución y la clase `FiniteRange`.
+
+- **Umbrales:** no hay ningún `∀ᶠ` ni `atTop`; sólo «casi seguramente» (`∀ᵐ`), que no es un umbral en `n`. No aporta nada a la pregunta de si algún `∀ᶠ` supera `exp₄`.
+- **Constantes y pérdidas:** ninguna. Todos los enunciados son igualdades de medidas, independencias o existencias; no hay exponenciales, factoriales ni potencias de logaritmo.
+- **Lema de fondo:** `condIndep_copies` (l. 1152) y su variante `condIndep_copies'` (l. 1287), que dan copias condicionalmente independientes dado `Y` de rango finito.
+- **Dependencias hacia atrás:** importa `Part017`, pero no usa ningún identificador combinatorio del proyecto (comprobado por `grep`, no por el grafo de dependencias de Lean).
+- **Quién lo usa:** `Part020` a `Part026`. Los dos puntos donde entra `condIndep_copies` son `Part023:917` y `Part024:32`.
+- **Cambios baratos:** ninguno mejora una cota. Seis lemas no tienen uso fuera del archivo y se podrían borrar en un recorte; sólo abarata la compilación.
+
+Queda abierto qué constante de Marton/PFR usa la prueba y en qué archivo entra a la combinatoria. El bloque «Marton» va de `Part018` a `Part027` y reaparece en `Part034`, que es el candidato; no lo leí.
+
+Siguiente paso concreto: en el mapa de `Part023`/`Part024`, seguir lo que sale de `condIndep_copies'` hasta el teorema de tipo PFR, y en `Part034` anotar con qué exponente se invoca.
+
+ESTADO: PARCIAL — mapa de lectura completo: leídas las 90 declaraciones (84 lemas/teoremas y 6 definiciones), con unas 25 filas detalladas en la tabla; el archivo no tiene constantes, `∀ᶠ` ni pérdidas cuantitativas.

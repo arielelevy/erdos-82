@@ -1,0 +1,17 @@
+Entregué el informe en `review/enjambre/78_ruta_uniformidad_local_o_estructura.md`. El estado es **CORTADO**: la dicotomía repite dos callejones que el repo ya había cerrado. No tiene gate.
+
+- **Primer lema escrito:** lo fijé con sus cuantificadores, como (D_{c,c'}). Para todo grafo de `m` vértices y `k = ⌈m^c⌉`, vale (U) o vale (S). (U) dice que algún `d` tiene `N_d(G,k) ≥ (1−o(1))·C(m,k)·π_p(d,k) > 0`. (S) dice que algún inducido tiene un grupo de automorfismos con una órbita de tamaño `≥ m^{c'}`. Si fuera cierto daría `F(G) ≥ min(m^c, m^{c'})`.
+- **Primer paso que falla:**
+  - **Rama estructural:** queda vacía en los grafos genéricos. El informe 42 ya prueba que en `G(n,½)` todo inducido vértice-transitivo tiene menos de `4 log₂ n + 6` vértices, y en `G ⊔ Ḡ` menos de `8 log₂ n + 12` (§3, Teorema 3.4).
+  - **Rama uniforme:** para un grafo fijo, (U) ya es `F(G) ≥ m^c`, el problema abierto mismo, no un paso intermedio.
+  - **Forma de segundo momento:** es (COLA-e), y está refutada dentro de la clase por el host «código-ventana», con `Var/E² ≈ m^{0,264}` (`documentos/COLAe_sintesis_2026-09-02.md` §1, A1).
+- **Testigos:**
+  - Paley y circulantes primos pasan de forma trivial.
+  - En `G(n,½)` y `G ⊔ Ḡ` la dicotomía se reduce a (U), es decir, a `F ≥ m^c`.
+  - En las sustituciones `Q_t[G]` no aporta nada nuevo: sus órbitas visibles dan sólo `F(Q_t)`.
+  - El código-ventana mata la forma de segundo momento.
+- **Lo que quedó sin probar:**
+  - Que el código-ventana no tenga inducidos vértice-transitivos de orden polinomial que mezclen sus dos partes: queda PARCIAL.
+  - Que en `G ⊔ Ḡ` el conteo global se aparte del modelo producto: es sólo heurística.
+- **Control chico:** conté por fuerza bruta, para `m = 2…7`, las órbitas sobre pares de toda permutación sin puntos fijos. Siempre cumplen la cota del Lema 3.3 de 42, del que depende el paso estructural, con igualdad en `m = 2, 4, 6`. No prueba nada asintótico.
+- **Variante mínima que esquiva los dos callejones:** cambiar la rama estructural por estructura modular o de casi-gemelos, y la uniforme por la forma agregada (4a-ν). Eso es la vara de (RAM), congelada y abierta, así que no es una ruta nueva. Como siguiente paso barato queda acotar esos inducidos mezclados del código-ventana con la cuenta de órbitas de 42.

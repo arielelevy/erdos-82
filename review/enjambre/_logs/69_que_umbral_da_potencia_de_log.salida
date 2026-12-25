@@ -1,0 +1,21 @@
+El informe 69 está entregado como **PARCIAL**: la cuenta de la conversión quedó probada en papel, pero no leí uno por uno los 249 filtros `∀ᶠ` del Lean. No tiene gate y no compilé nada propio.
+
+- **La respuesta esperada se confirma, y es exacta.** `F(n) ≥ (log n)^{1+c}` para `n` grande equivale a `N(C) ≤ exp(C^{1/c})` para `C` grande.
+
+- **Parámetros polinomiales en `C` no alcanzan.** Las escalas del Lean ganan potencias de `log L`, no de `L`. Con `A = L^c`, el predicado `numeric` (Part003:1327) es falso para todo `L` grande, sea cual sea `ξ`. Con las escalas escritas, la rama de la muestra no pasa de `L·(log L)^{16}`, salvo constante.
+
+- **Qué es exponencial o peor hoy:**
+  - Los parámetros son `1/ξ`, `1/l`, `m`, `g`, `1/δ`, `1/α`, `e^T`, `1/η`, `1/ρ` (el de `Envelope`), `u`, las escalas `d_q`, la escala binaria `b` y `divisor`.
+  - Los recortes 02, 03 y 40 vuelven polinomiales a todos menos los tres últimos; eso lo tomo de esos informes.
+  - Para `d_q` probé `log max d_q ≥ κ·C³·log⁴C` sobre el filtro escrito, la mitad inferior que el gate 34 no había podido decidir.
+  - Por eso la rama directa pide `n ≥ exp₂(κ·C³·log⁴C)` aun sin el factorial.
+
+- **Techo de la rama directa.** Aun con todo eso arreglado, los campos de `Choices` y `Scheduled` (Part029) obligan a `c ≤ 1/1279`. Es una condición necesaria: no dice que ese valor se alcance.
+
+**Primer paso que falla:**
+- En la rama de la muestra es `count_tolerance` (Part003:1028), que no depende de `ξ`.
+- En la rama directa es la condición `d_q^{−α_q/2} ≤ σ` (Part034:116).
+
+**Siguiente paso:** un gate corto de las secciones 2 y 4. Después, decidir si `α_q` admite una cota uniforme en `q`, que es lo que más rinde.
+
+El informe está en `review/enjambre/69_que_umbral_da_potencia_de_log.md`.

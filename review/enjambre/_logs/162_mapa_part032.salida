@@ -1,0 +1,14 @@
+El mapa de `Part032.lean` está entregado en `review/enjambre/162_mapa_part032.md`, con los siete puntos del encargo. Leí los enunciados de los 117 lemas y las 51 definiciones, pero sólo 8 cuerpos de prueba; no recompilé nada ni derivé ninguna tasa.
+
+- **Qué es el archivo:** pegamento entre la escala (`DirectScale`, Parts 028–029) y el motor de rondas (Parts 030–031). Arma el perfil del plan (`Scheduled.profile`), el objeto `Control.Physical` con `Offers`/`Local`, el paso de residuos a patrones populares y la contabilidad de la ventana (`Packet.Window`, `Window.union`).
+- **Dónde se pierde:** la unión sobre `2^{n·H}` historias obliga a `n·H·log 2 ≤ τL/4096` (l. 1560) y a `n·H·w ≤ τL/4096` con `γ = e^{−w}` (l. 1561). De ahí sale `n ≤ L/(4096·τ⁻¹·H·(w+1))`, que ata el tamaño de bloque a `log n`. No hay factoriales ni torres en este archivo.
+- **Los `∀ᶠ`:** son dos lemas, `uniform_priority_cost` (l. 1708) y `eventual_window_room` (l. 1983). Ninguno fija un umbral propio: heredan los de `Tiny`/`Small` de quien instancia `D`, `σ`, `H`, `τ`.
+- **Uso posterior:** lo consumen sobre todo Part034 (`Checked`, `Choices.window`, `risk_of_support`) y Part035 (`Scheduled.profile`, `cyclic_windows`, `Offers`, `concentration`). Diez lemas no aparecen por nombre en 033–036, entre ellos `checked_of_data` y la versión `1/8` de `rich_split`; el `grep` es literal, así que pueden usarse a través de otro lema del mismo archivo.
+- **Cambios baratos candidatos (ninguno compilado):**
+  1. Los exponentes `k^{1/128}` (Part029:636–637) y `k^{−1/32}` (l. 1002), que con `k ≈ A·log n` son potencias de `log n`.
+  2. Repartir mejor el margen `112τ/4096` de la ventana; es mejora de constante, no de orden.
+  3. Reemplazar `Tiny` por la cota lineal que de verdad se usa en los dos `∀ᶠ`, lo que los haría efectivos sin bajar la tasa.
+
+Lo que falta para elegir dónde atacar: decidir cuál de las restricciones limita `A` como función de `L` — la ventana, los exponentes `1/128` o `messages` (Part029:830). Eso pide cruzar este mapa con el de Part029. No ubiqué la definición de `GoodOriginal`.
+
+ESTADO: PARCIAL — mapa de lectura: enunciados de los 117 lemas y 51 definiciones leídos, 20 tabulados (más 10 mencionados), 8 pruebas leídas; sin tasa derivada y sin gate.

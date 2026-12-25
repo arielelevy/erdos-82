@@ -1,0 +1,15 @@
+Informe entregado en `review/enjambre/58_gate_lemas_de_los_gates_14_y_15.md`, con `ESTADO: PROBADO`: los nueve puntos pasan.
+
+- **Recompilación propia:** `Cadena15.lean`, `Cuellos15.lean` y `_gate14/{orig,chk}/Flat03.lean` salen con código 0, sin errores ni `sorry`. Todos los `#print axioms` dan sólo `propext`, `Classical.choice` y `Quot.sound`.
+- **Enunciados del gate 15:** `choose_sparse_log`, la cadena `*_log`, `parameters_log`, `tilt_umbral`, `target_log`, `prior_density_forzosa` y `sender_log_forzosa` dicen lo que el informe 15 afirma. Las hipótesis de las dos «forzosas» y la conclusión de `tilt_umbral` coinciden letra por letra con las conclusiones de `prior_density`, `sender_log_small` y `tilt_window` de Howe.
+- **Vacuidad:** ninguno es vacuo. La hipótesis extra `exp(2δ/α) = peso A δ` la produce `choose_sparse_log`, y las hipótesis de las «forzosas» valen para `L` grande.
+- **Gate 14:** no escribió lemas propios. Su `Flat03.lean` es idéntico byte a byte al del frente 03; sólo agregó dos `example … := rfl` y `#check`/`#print`. Esos `rfl` entre pruebas certifican «mismo enunciado», no más, y eso es lo que el informe 14 afirma.
+- **Mutaciones:** las cinco fallan al recompilar. En m5 `target_flat` sigue limpio, porque `xi_inv_le` no está en la cadena al teorema final.
+
+Dos faltas menores, de redacción y no de Lean:
+- El informe 15 usa la letra `η` para dos cantidades distintas: `δ/(800A(P+g))` de `choose_width_log` y el campo `z.η = δ²/(320000A(P+g)²)`. El `η` que entra en `tilt_window` no queda atado a ningún campo de `z`.
+- El encargo presupone «lemas nuevos» del gate 14 que no existen.
+
+No revisé las pruebas internas de `Flat03.lean`, ni `weight_forced` (es del frente 02), ni rehíce el camino A del gate 15 (`rehacer.sh`/`final.sh`). El gate 14 es del mismo modelo que este cotejo.
+
+Las salidas de compilación quedaron en `/tmp/g58/`, fuera de la carpeta y sin versionar; el informe trae la tabla con códigos, líneas de error y axiomas.

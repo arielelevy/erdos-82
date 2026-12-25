@@ -1,0 +1,18 @@
+El informe está completo y guardado en `review/enjambre/86_refutador_bifase_con_howe_de_endgame.md`, con **ESTADO: REFUTADO** en la última línea. El informe 72 no estaba en la carpeta, así que no lo contrasté.
+
+El núcleo cae por tres razones independientes:
+
+- **Howe como endgame no mejora la tasa.** Howe no distingue spread y `f` es no decreciente, así que la bifase da `f(n) ≥ h(ρ·n^{1−1/p}) ≤ h(n)`: nunca más que Howe aplicado directo. Es una prueba de tres líneas, sin citas; el propio `rem:uniform` del paper lo anticipa.
+- **Retención `> ½` no da `n^c` con Howe.** `n^c` exige un endgame polinomial en spread `≤ 1` (el Problema (Q)), y Howe es cualitativo.
+- **El paso uniforme con `p > 1` es falso, así que `thm:reduction` es vacuo.**
+  - Para `θ ≥ ½` lo mata la barrera `H_r` con testigo `H_r(I_n)`, sin usar ¬#82 (`documentos/factory_2026-11-11/C2/INFORME.md`, fórmulas (3) y (4); `CIERRE.md` §1).
+  - Para `θ < ½` lo mata el Teorema A (spread 2 con `F < m^{2/3+δ}`).
+  - Ambos los cito con su etiqueta: C2 se declara «sin gate» en su cabecera y `CIERRE.md` le atribuye el gate G1; el Teorema A está probado módulo gate de un agente. No los re-derivé.
+
+En esta sesión agregué una precisión leída en C2: para `G` arbitrario la cota lleva un término en `spr(G)/|G|`, y la curva exacta `max(½, θ+(1−θ)/(2r))` vale para `G` vacío o completo, que alcanza para refutar.
+
+El control chico (exhaustivo, `N ≤ 16`, 0,3 s, script pegado en el informe) dio 15 casos y 0 violaciones de la cota, ajustada en tres. No prueba nada asintótico.
+
+La forma débil tampoco da `n^c`: con `ε_L → 0` el halving deja `n^{o(1)}` vértices, condicionado a la misma barrera. Quedan abiertos (Q) con cota mejor que la general y el descenso restringido a una familia fija.
+
+No corrí `G ⊔ Ḡ` ni el host «código-ventana». `G(n,½)`, Paley y los circulantes primos tampoco se corrieron: no tocan los dos primeros puntos, que son de enunciado, y para el tercero el testigo es `H_r`. Propongo, sin aplicar, anotar en `paper/retencion` que el paso uniforme está refutado; hoy figura como Problema (P) abierto.

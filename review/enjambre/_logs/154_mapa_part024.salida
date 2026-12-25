@@ -1,0 +1,15 @@
+El mapa de `Part024.lean` está entregado en `review/enjambre/154_mapa_part024.md`, con los 17 lemas del archivo cubiertos (no tiene definiciones).
+
+- **Qué es:** teoría de la información pura (entropía de Shannon y distancia de Ruzsa entrópica en grupos abelianos). Es el comienzo de la cadena tipo Marton/PFR que termina en `Marton.ggmt : GGMT m (64·m³)` en `Part026:1887`. No hay grafos ni `n`.
+- **`∀ᶠ`:** ninguno. Tampoco exponenciales, factoriales ni logaritmos, así que este archivo no aporta a la pregunta de si algún umbral supera `exp₄`.
+- **Constantes:**
+  - `d[X;−Y] ≤ 3·d[X;Y]` (l. 19).
+  - Factor 2 en `kvm_ineq_II` (l. 317).
+  - `H[X−aY] − H[X] ≤ 4|a|·d[X;Y]` (l. 779), la única pérdida no constante: es lineal en `|a|`.
+- **Uso posterior:** los tres lemas que importan son `kvm_ineq_I`, `ent_of_sum_le_ent_of_sum` y `ent_sub_zsmul_sub_ent_le`, usados en `Part025:422` y en `Part026:1033, 1384, 1441, 1456`. Cuatro lemas no se usan en ningún lado: `kvm_ineq_II`, `ent_sub_nsmul_le`, `ent_sub_nsmul_sub_ent_le` y `ent_add_nsmul_sub_ent_le`.
+- **Peso para la tasa:** todo entra sólo por la constante `64·m³`. En los enunciados que miré, `m` vale 2 (`Part027:8`, `Part034:335`) o es un parámetro cuantificado fuera de los `∀ᶠ` (`Part034:292`). No leí en `Part035:1734` cómo se elige ese `m = q`; si es una constante absoluta, el archivo es irrelevante para la tasa.
+- **Cambios baratos:** propuse tres, sin compilar ni probar ninguno. El único con efecto posible sobre el exponente de `m` es una dependencia logarítmica en `|a|` en lugar de lineal, y sólo importaría si `m` creciera.
+
+Dos dependencias quedaron sin ubicar por `grep`: `indepFun_of_identDistrib_pair` e `IdentDistrib.prodMkPfr`. La tabla de usos sale de `grep -w`, que no ve usos por alias.
+
+ESTADO: PARCIAL — mapa de lectura completo (17 de 17 lemas); las mejoras propuestas y la elección de `q` en `Part035` quedan sin verificar.

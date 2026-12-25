@@ -1,0 +1,13 @@
+El núcleo queda **refutado para todo `c > 1/2`**. Con `c < 1/2` fijo sigue abierto. El informe está completo, sin gate, en `review/enjambre/97_refutador_absorbentes_por_casi_gemelos.md`.
+
+- **Contraejemplo:** un grafo aleatorio con probabilidades de arista `1/2 + a_u + a_v`, con sesgos `a_v` repartidos en `[−1/8, 1/8]`. Cumple `F ≤ C√(n log n)` y todo par de vecindarios difiere en al menos `n/4` vértices, así que no hay ningún casi gemelo. La prueba va entera en el informe.
+- **La corrección de déficits también falla:** si se duplica cada vértice de ese grafo, quedan `n/2` pares de gemelos exactos y `F` sigue siendo `O(√(n log n))`. Intercambiar gemelos no cambia ningún grado. Con un vértice extra las diferencias dejan de ser vacías, y aun así no se corrige ningún déficit fuera de ese vértice y del intercambiado.
+- **Con `c` libre, el núcleo equivale a la meta** (`f(n) ≥ n^γ` para algún `γ > 0`): no es un paso intermedio. Refutarlo con un `c < 1/2` fijo exigiría bajar el techo `√n`.
+- **Los pares se fabrican gratis:** a cualquier grafo se le puede pegar un bloque de gemelos con `F` chico. Entonces «hay `n^{c'}` pares, luego `F ≥ n^{c''}`» equivale a una cota de potencia cuando `c'' > c'/2`.
+- **Forma más débil:** es una dicotomía entre grafos con muchos pares y grafos con pocos. Sobrevive a estos ataques, pero en los grafos con pocos pares esta ruta no propone nada.
+
+No encontré un entierro previo de esta ruta en el repo. El informe del frente 83 no estaba en mi carpeta, así que falta cotejarlo. Tampoco probé Paley, circulantes primos, grafos de incidencia ni el host «código-ventana». El control numérico fue de medio segundo y no mide `F` del contraejemplo: esa cota descansa sólo en la prueba escrita.
+
+Lo primero a revisar en un gate son los pasos 2 y 3 de la prueba de T1 (§2 del informe).
+
+ESTADO: REFUTADO para todo `c > 1/2`; con `c < 1/2` fijo, ABIERTO.

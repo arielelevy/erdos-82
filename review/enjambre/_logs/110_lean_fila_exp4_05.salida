@@ -1,0 +1,20 @@
+El encargo 110 quedó **PROBADO**: el umbral de la fila número 5 está explícito en Lean y compila sin `sorry`, con los tres axiomas habituales. Todavía no tiene gate.
+
+**La fila** es Part008:1356, `restoration_uniform`, quinta de las 17 que alguna de las tablas 20 a 33 pone en `exp₄`. La tabla conciliada `M_umbrales.md` cuenta dos filas más antes. Con ella la quinta sería `tilt_window`, que ya trató el frente 49.
+
+**Resultados en Lean:**
+- **Umbral explícito:** el lema vale para todo `m ≥ ⌈exp L₀⌉`, con `L₀ = max(exp(max(128, (400C/δ)^{1/23})), A, ((200+2N)/δ)²)`.
+- **Recíproca:** si la conclusión vale en un `L ≥ 4`, con `C ≥ 1`, entonces `C/(2δ) ≤ (log L)^23`. Con este enunciado, la dependencia en `C/δ` no baja de nivel.
+- **Traducción a alturas:** si `Y ≥ 128` acota a `A`, `400C/δ` y `(200+2N)/δ`, basta `m ≥ exp(exp Y)`.
+
+**¿Es `exp₄`?** Sí en la constante de Erdős 82, pero como lectura: usa las alturas de `1/δ` y `u` de los informes 16 y 48, que no están en Lean.
+
+**¿Baja a `exp₃`?** Sí, también como lectura. No sirve tocar las constantes del lema ni el exponente 24 de `senders`. Lo que sirve es la profundidad de `choose_depth`, como en el informe 40, porque baja un nivel a `1/δ`. No recompilé los archivos del 40, y el gate 169 que tengo en la carpeta es un borrador sin puntos decididos. Esto baja sólo esta fila, no el umbral total.
+
+**Dos incidencias:**
+- La hora de corte del encargo original (13:34 UTC) ya había pasado cuando arrancó la primera sesión.
+- Escribí un archivo auxiliar en `/tmp`, fuera de mi carpeta, y lo borré enseguida.
+
+El informe está en `review/enjambre/110_lean_fila_exp4_05.md` y el código en `review/enjambre/_gate110/Fila.lean`.
+
+ESTADO: PROBADO — `restoration_uniform` tiene umbral explícito compilado y recíproca en `C/δ`; las alturas `exp₄` y `exp₃` en la constante de Erdős 82 son lectura.

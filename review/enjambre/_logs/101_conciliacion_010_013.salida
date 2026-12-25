@@ -1,0 +1,23 @@
+El informe está completo en `review/enjambre/101_conciliacion_010_013.md`, con `ESTADO: PROBADO` según el criterio del encargo. Es una lectura del Lean, no un teorema, y no tiene gate.
+
+- **Conteo:** las dos tablas traen 37 filas y coinciden con `grep -c "∀ᶠ"` (0, 1, 26 y 10). Son las mismas líneas en las dos.
+- **Filas `> exp₄`:** ninguna, con los recortes 02 y 03 aplicados.
+- **Filas SIN DECIDIR:** ninguna, ni en 24 ni en 25.
+- **Discrepancia de altura:** una sola, `Part012:952` (`even_rounds`). La decidí en `≤ exp₂`, porque su único uso pide `L ≥ 256/ξ`. En las otras 36 los dos lectores coinciden.
+- **Reparto final:**
+
+| Altura | Filas |
+|---|---|
+| `exp₄` | 7, todas de Part013: 22, 236, 249, 266, 274, 399 y 414 |
+| `exp₃` | 14 |
+| `≤ exp₂` | 14 |
+| sin usos | 2 (`Part012:51` y `Part012:1789`) |
+
+- **Salvedades de 24 que quedan cerradas:** `budget_strict` da `≤ exp₂`. El umbral sin calcular de `eventually_room` es absoluto: alcanza con `log K ≥ 4050`.
+
+**De qué depende el resultado:**
+- **Recortes 02 y 03:** el código original de Howe no los trae. Sin 02, la fila `Part013:22` sube a `exp₅`.
+- **Alturas de los parámetros:** las tomé del informe 16 y del gate 48, sin rehacerlas.
+- **No fue ciego:** consulté `M_umbrales.md` y el informe 45 antes de cerrar. Las alturas coinciden en las 37 filas.
+
+Queda un cambio menor que no hice, porque no edito archivos existentes: marcar `Part012:1789` como «sin uso» en `M_umbrales.md`.

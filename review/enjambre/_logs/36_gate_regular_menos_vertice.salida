@@ -1,0 +1,22 @@
+El gate del informe 07 está entregado en `review/enjambre/36_gate_regular_menos_vertice.md`: los cinco puntos pasan con Hall, Burnside y KSW leídos, y hay dos cosas accesorias de §3.4 que no pasan.
+
+Las citas las bajó un subagente de lectura web, en versiones HTML; yo no abrí los PDF. Hall y Burnside están leídos en fuentes secundarias, no en los originales. No hice ningún cómputo: los controles de §6 de 07 no se reprodujeron.
+
+| # | Objeto | Veredicto | Salvedad |
+|---|---|---|---|
+| 1 | Principio **O** y Lema 2.1 | pasa | ninguna |
+| 2 | Cor. 2.2, Prop. 2.3 y 2.4 | pasa | 2.2 exige `m = p^a` con `a ≥ 2`; en 2.3 falta fijar `π` |
+| 3 | §3.1, techo `\|M\|` | pasa | falta escribir el paso «Sylow normal ⟹ `AGL(1,p)`» |
+| 4 | §3.2 Toeplitz y §3.3 composición | pasa | el «Uso» de 3.3 (Astra) no se revisó: sigue PARCIAL |
+| 5 | §3.4 con KSW | pasa el enunciado sobre casi todo `C` | la frase sobre clases de isomorfismo no pasa |
+
+- **Hall (2.3):** sólo se usa la existencia de un `π`-subgrupo de Hall en un grupo resoluble finito, y el enunciado leído la da para todo conjunto de primos `π`. `π` debe ser «los primos de `m` salvo `q`».
+- **Burnside (3.1):** el enunciado leído es «doblemente transitivo o con un Sylow `p`-subgrupo normal», y alcanza. Como el Sylow tiene orden `p`, es el grupo de traslaciones, y su normalizador es `AGL(1,p)` en las coordenadas dadas.
+- **KSW (3.4):** el Teorema 1.1 da, para todo `k = o(n^{2/3})`, un inducido `(k−1)/2`-regular de `k` vértices con alta probabilidad. Eso alcanza para `F(R − v) ≥ p^{2/9−o(1)}` en casi todo `C`. La probabilidad de falla es `o(1)` sin tasa.
+- **Hipótesis (S) de 2.4:** se puede cerrar por cita, cosa que 07 no hace. Burness–Guralnick (arXiv:2207.00608, Teor. 2.1, leído) dice que todo grupo finito de orden compuesto tiene un subgrupo propio `H` con `|H|² ≥ |G|`. Con eso `F(Cay(G,C) − v) ≥ √|G|` vale para todo grupo de orden compuesto. Depende de CFSG, y la referencia a la que lo atribuyen no se leyó.
+
+Lo que no pasa, las dos cosas en §3.4:
+- **Clases de isomorfismo:** el paso de «casi todo `C`» a «casi toda clase» usa el teorema de isomorfismo de circulantes primos, que 07 no cita ni se leyó. Además la cota «a lo sumo `(p−1)/2`» va en la dirección equivocada: haría falta falla `o(1/p)` y KSW no da tasa. Tiene arreglo, que dejé escrito sin gate; hasta entonces la frase queda PARCIAL.
+- **`p^{1/3−o(1)}` por un conjunto de Sidon:** no se decidió; la construcción no se leyó.
+
+Última línea del informe: `ESTADO: PROBADO`, con esas salvedades y como gate de un solo agente.

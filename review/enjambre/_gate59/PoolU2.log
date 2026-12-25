@@ -1,0 +1,9 @@
+'Bounty.Regular82.Update.trials_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Update.trials_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Pool.pool_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Pool.pool_reordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Update.slow_tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Pool.tau_le_step_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Pool.error_window_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.Regular82.Update.trials_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

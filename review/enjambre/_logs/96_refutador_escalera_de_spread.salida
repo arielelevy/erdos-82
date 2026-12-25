@@ -1,0 +1,20 @@
+El informe está entregado en `review/enjambre/96_refutador_escalera_de_spread.md`, con **ESTADO: REFUTADO**: la premisa «`g_{√n}(n) = Ω(n)`» del núcleo es falsa. La refutación es una prueba mía en papel, sin gate.
+
+- **Qué queda probado (Teorema R):** para `n` grande y todo `s ≥ 0`, `g_s(n) < max(30·(n² ln n)^{1/3}, √(18ns))`. El testigo es el grafo aleatorio de rango uno con `P(ij) = x_i·x_j`, `x_i = 1/2 + i/(2n)`; la prueba es Hoeffding más unión, unas 15 líneas.
+- **Consecuencia para la premisa:** `g_{√n}(n) ≤ √18·n^{3/4}`; orden lineal exige `s = Ω(n)`.
+- **Consecuencia para la interpolación:** con `s = n^σ` hace falta `c + c'σ ≤ max(2/3, (1+σ)/2)`, en particular `c + c'/3 ≤ 2/3` y `c + c' ≤ 1`.
+- **Lo que no queda refutado:** `g_1(n) ≥ n^c` sigue ABIERTO. El teorema sólo da `g_1 ≤ 30·(n² ln n)^{1/3}`, y no revisé qué da la construcción de AKS para spread 1.
+- **Lo trivial:** `g_s(n) ≥ s + 1`, así que todo el contenido del núcleo está en `c > 0`.
+- **Entierro en el repo:** no hay uno de la interpolación en `s`. Lo que el repo tiene es el extremo correcto, spread lineal: `g_{ηn}(n) ≥ c(η)·n` (`documentos/factory_2026-11-13/P/INFORME.md`, P4 y P5), compatible con el Teorema R. La fuente AKS Thm 1.2 no la leí acá.
+- **Forma más débil que daría `n^c`:** `g_1 ≥ n^c` más el endgame (Q) en spread `≤ 1`. Las dos están abiertas, y la escalera sola no da `F ≥ n^c`.
+
+Control chico (Python puro, 3,9 s, script pegado en el informe): un pelado codicioso sobre el testigo sigue la forma `≈ 1,6·√(ns)` para `s ≥ n^{1/3}` a `n = 400, 800, 1600`. No verifica el teorema, porque a esos tamaños su cota supera `n`.
+
+Quedó sin hacer:
+- Los hosts de incidencia y código-ventana no los ataqué.
+- La cuenta de primer momento para `G(n,½)` es heurística y va como PARCIAL.
+- `G ⊔ Ḡ`, `Q_t[G]`, Paley y circulantes los descarté con un argumento de una línea cada uno, sin correrlos.
+- El informe del frente 82 no estaba en mi carpeta, así que no lo leí.
+- La búsqueda en `historia/PARA_EL_QUE_SIGA_archivo_2026-10-08.md` fue parcial: sólo las primeras coincidencias de `spread`.
+
+Siguiente paso: gate del Teorema R por otro modelo. La pregunta que deja abierta es si vale `g_s(n) ≥ c·√(ns)` para `n^{1/3} ≤ s ≤ n`; hoy la ventana es `[s+1, √(18ns)]`.

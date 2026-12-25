@@ -1,0 +1,14 @@
+Ya terminé el mapa de `Part013.lean` y contrasté sus citas principales con la fuente. Está en `review/enjambre/143_mapa_part013.md`. La sesión anterior no había dejado archivo, así que lo rehíce entero. Es sólo lectura: no compilé nada y no tiene gate.
+
+- **Cobertura:** leí los 101 teoremas y el informe describe los 20 principales. También están las constantes, los diez `∀ᶠ`, las dependencias y los usos posteriores.
+- **Papel del archivo:** conecta el análisis de Part008 a Part012 con la preparación del grafo. Casi todo lo consume Part014; fuera de ahí sólo encontré `pad_prepared`, en Part017:556.
+- **Dónde se pierde la tasa:** el único umbral propio que llega a `exp₄` es `prior_density` (línea 235), y entra sólo por `prior_depth` (línea 248). `envelope` (línea 21) arrastra además `tilt_window`, que es de Part008. No hay factoriales. Las alturas las tomé de los informes 16 y 40, sin recalcularlas.
+
+**Tres cambios baratos:**
+1. **Profundidad rápida en `prior_depth`:** es el recorte del informe 40 y el único de los tres que baja la altura. Su gate (169) figura recién arrancado en mi copia.
+2. **Usar la raíz que el enunciado ya permite:** la raíz cuarta en `prior_density` y la 56 en `tilt_window`. Mejora exponentes, no la altura.
+3. **Cambiar `e^{−√L}` por `e^{−δL/100}`:** elimina la condición `L ≥ (100/δ)²`, tampoco baja la altura y obliga a tocar cuatro enunciados. Está sin compilar.
+
+El siguiente paso es cerrar el gate 169. Si pasa, conviene combinar los dos primeros cambios.
+
+ESTADO: PARCIAL — mapa de lectura completo, con 101 de 101 teoremas leídos y 20 descritos.

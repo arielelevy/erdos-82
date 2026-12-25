@@ -1,0 +1,18 @@
+El mapa de `Part001.lean` está terminado en `review/enjambre/131_mapa_part001.md`, con los siete puntos del encargo. La sesión anterior no había dejado informe, así que lo hice entero. Leí los 132 teoremas del archivo; 20 entradas van en la tabla de principales.
+
+**`Part001` no es el cuello de la tasa.** Sus umbrales propios son un polinomio en `C` para `log n` y constantes absolutas. No hay factoriales ni exponenciales iteradas.
+
+Encontré tres cambios baratos de constantes. **Ninguno baja la altura `exp₄`:** sirven para una constante explícita, no para el exponente. Compilan en Lean 4.36.0 como lemas locales, con los tres axiomas habituales. No tienen gate y no los conecté con el teorema final.
+
+| Cambio | Antes | Después | Estado |
+|---|---|---|---|
+| (a) Umbral del reservorio, sobre `log N` | `64/ρ`, del orden de `C² log C` | `max(256, (8/3)·log(1/ρ))`, del orden de `log C` | compila entero |
+| (b) Umbral de la matriz de redondeo | `log q ≥ 10⁶` y `log q ≥ 20000/r²` | `log q ≥ 100` y `(log q)³ ≥ 20000/r²` | compila entero |
+| (c) Bola chica por columna | `1/5000` | `1/210` | compilan dos piezas; falta el arrastre por `Part002` y `Part003` |
+
+- **Efecto de (a) en otros informes:** el 05 y el 37 toman `64/ρ ≤ L` como límite del rango de `F`. Ese límite viene de la prueba, no del enunciado. El rango útil no se mueve sólo por esto, porque el paso siguiente pide más.
+- **Siguiente paso:** hacer (c) en una copia propia de `Part002` y `Part003`. Según mi cuenta sin compilar, bajaría unas 2000 veces dos de los umbrales absolutos más grandes de esa cadena.
+
+**Desvío de las reglas:** guardé los dos scripts en `/tmp/f131`, fuera de mi carpeta, para compilarlos. Ya los borré; su contenido completo está en el anexo del informe. No modifiqué `~/howe82`.
+
+ESTADO: PARCIAL, mapa de lectura con los 132 teoremas leídos y 20 entradas en la tabla de principales.

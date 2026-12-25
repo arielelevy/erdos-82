@@ -1,0 +1,17 @@
+El informe está entregado en `review/enjambre/77_ruta_desigualdad_funcional.md`, con `ESTADO: REFUTADO`: cae el primer lema de la ruta por clases de traza, no la desigualdad funcional, que queda abierta.
+
+- **Primer lema, T(a,b):** pide un regular `R₁` de orden `≥ f(n^a)` con una clase de traza de tamaño `≥ n^b` que contenga un regular `R₂` empalmable. Daría `f(n) ≥ f(n^a) + f(n^b)` y, con `a + b > 1`, `(log n)^s` con `s > 1`; no da `n^c`.
+- **Refutación en `G(n,½)`:** por primer momento, a.a.s. ningún conjunto de `≥ 1,01·log₂ n` vértices tiene una clase de traza de tamaño `n^b`. Como `f(m)/log m → ∞`, T(a,b) falla para todo `n` grande y todo par `a, b > 0` fijo. Depende de la prueba formal ajena de la cabecera, que no verifiqué; sin ella queda la dicotomía «T falla en `n`, o `f(n^a) ≤ 1,01·log₂ n`».
+- **Variante truncada:** con `|R₁| ≤ (1−b)·log₂ n` sobrevive, pero la ganancia total iterada es `≤ log₂ n`. Es la recursión de Ramsey (CORTADO como ruta a `(log n)^{1+c}`).
+- **Empalme de grados:** dos regulares con traza común sólo se suman si la traza es vacía con grados iguales, o total con cogrados iguales. Testigo: `F(K_t ⊔ K̄_t) = t + 1`, no `2t`.
+- **Forma producto:** `f(n) ≥ f(n^a)·f(n^b)^γ` exige `a + γb ≤ 1` por el techo `C√n`; `n^c` sale sólo en el borde `a + γb = 1`.
+
+El control corrió en segundos: confirma `F(K_t ⊔ K̄_t) = t + 1` para `t ≤ 6`. En una muestra de `G(n,½)` con `n = 256` y `1024`, un `S` voraz baja la mayor clase de traza de `√n` en 8 pasos. Es un grafo por tamaño y un adversario voraz: ilustra, no prueba.
+
+Lo que no llegué a hacer:
+- **Testigos sin evaluar:** Paley, circulantes primos, `Q_t[G]` y código-ventana; `G ⊔ Ḡ` quedó PARCIAL.
+- **Informes sin leer:** 06, 07 y 13.
+- **Búsqueda previa:** un solo `grep` cuya salida se perdió en el corte, así que «no se intentó antes» queda PARCIAL.
+- **Lean:** `~/howe82` existe pero no abrí ningún archivo.
+
+Siguiente paso propuesto en el informe: la versión con cruce birregular en lugar de traza común, que esquiva el primer momento pero cae en el hueco abierto del Camino B (cruce con márgenes prescritos).

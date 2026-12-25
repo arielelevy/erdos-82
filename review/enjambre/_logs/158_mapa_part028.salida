@@ -1,0 +1,24 @@
+El informe está entregado en `review/enjambre/158_mapa_part028.md`, con los siete puntos del encargo y `ESTADO: PARCIAL`.
+
+Cobertura: 20 declaraciones principales descritas, de 123 lemas y 53 definiciones. Leí las pruebas enteras sólo en las líneas 388–700 y 1501–2137; del resto, sólo los enunciados.
+
+Lo que sirve para elegir dónde atacar la tasa:
+
+- **Qué es el archivo.** Plomería probabilística y de escalas, sin teorema de grafos de fondo: leyes por paquetes, un Chernoff propio con cola `2·exp(k t² − t u)`, la cota de unión `TagBound.cost` y el cálculo asintótico `DirectScale`.
+- **No es un cuello de nivel `exp₄`.** No hay factoriales ni logaritmos iterados en el archivo.
+- **Pérdida principal.** `Tiny` (línea 1508) significa «`≤ x^a` eventualmente, para todo `a > 0`», sin umbral. Los 17 enunciados con `∀ᶠ` pasan por ahí, así que `ready_eventually` y `message_bound` no dan umbral legible. El umbral real depende de las funciones `J, H, Z` que se enchufan en Part029–035, que no leí.
+- **Constantes fijadas.**
+  - `k = ⌈A·L⌉`, lineal en `L`.
+  - `cycles = ⌈k^{99/100}/(J·H)⌉` y `score = C·k^{31/32}`, ligadas por `1 + 31/32 < 2·(99/100)` (línea 1727), con holgura de exponente 0,01125.
+  - `control_power` pide `k^{1/128} ≥ 128`.
+  - `draw_single` da densidad `2·C^{|Z|}`, exponencial en el número de ranuras.
+- **Cambios baratos.** Ninguno baja un nivel de exponencial iterada.
+  1. Hacer `Tiny` efectivo, con módulo explícito: es el útil para decidir que ningún `∀ᶠ` supere `exp₄`.
+  2. Bajar `31/32` y `99/100`: candidato solamente, porque `score` se usa en Part030 y Part032 y ahí puede haber otra restricción que no leí.
+  3. Pasar de `exp(t²)` a `exp(t²/2)` en `exponential_coordinate`: sólo mejora una constante.
+
+Las estimaciones de umbral y la lectura de cómo `2·C^{|Z|}` fuerza `η` y `u` son cuentas mías a mano, marcadas como inferencia en el informe, sin control numérico ni Lean. Tampoco crucé con los informes de umbrales 20–33 y 45.
+
+Siguiente paso concreto: la tabla de instanciación en Part029:640–700 y Part030:340–600, con qué `J, H, Z, t, u, η` se llaman `Ready`, `message_bound` y `cost`.
+
+ESTADO: PARCIAL — mapa de lectura con 20 de 123 lemas descritos y pruebas leídas enteras sólo en 388–700 y 1501–2137.

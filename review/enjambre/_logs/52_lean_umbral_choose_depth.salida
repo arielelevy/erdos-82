@@ -1,0 +1,11 @@
+`review/enjambre/_gate52/Umbral.lean` compila sin errores ni avisos y sus tres teoremas dependen sólo de `propext`, `Classical.choice` y `Quot.sound`. El informe está en `review/enjambre/52_lean_umbral_choose_depth.md`.
+
+- **`choose_depth` (`Part008:417`)**: el original no tiene `∀ᶠ`; es un `∃ j` sin cota. La versión explícita acota el testigo: `j ≤ max 0 (100·C/l · log(4D/ε)) + 1`, con la misma conclusión. Su altura en `C` es lineal.
+- **`choose_budget` (`Part009:1189`)**: quedó sin ningún `∀ᶠ` ni existencial. Con `α₀ = δ²/(8·10⁷·A)` y `u₀ = ⌈(12A+2ξ)/ξ⌉₊`, vale `Budget A ξ δ L g u₀ ⌊α₀·L⌋₊` para todo `L ≥ N₀`, donde `N₀ = max(1, 2/α₀, 20000·(2A+1)/ξ², e·(2A+1)^{u₀} + 1)`.
+- **Control**: un tercer teorema recupera el enunciado original de `choose_budget` a partir del explícito.
+
+La altura de `N₀` en `C` queda abierta. `choose_budget` no menciona `C`: en sus propios parámetros `N₀` es polinomial en `1/δ` y una sola exponencial en `(A/ξ)·log A`. Traducir eso a `C` exige leer qué `A, ξ, δ` le pasa el llamador (`Part009:1906`), y no lo hice.
+
+Tampoco compilé `cb_moment` con cotas explícitas: ahí `j` entra como `g = 2^(j+1)`, lo que daría una exponencial en `C`, pero eso es lectura, no lema. No cotejé los números con la tabla del informe 16.
+
+ESTADO: PROBADO — los dos lemas compilan con umbral en forma cerrada y los tres axiomas habituales; la altura en `C` del umbral de `choose_budget` depende del llamador y queda abierta.

@@ -1,0 +1,12 @@
+Fila.lean:127:33: warning: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Gate112.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate112.restoration_uniform_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate112.restoration_uniform_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate112.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate112.threshold_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate112.height' depends on axioms: [propext, Classical.choice, Quot.sound]

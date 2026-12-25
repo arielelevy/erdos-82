@@ -1,0 +1,13 @@
+El informe está entregado en `review/enjambre/75_ruta_dicotomia_grados_distintos.md`, con **ESTADO: PARCIAL**: la ruta no achica el problema. Sin gate, y sin leer ninguna fuente externa en esta sesión.
+
+- **Primer lema (L1, la dicotomía):** ya es un teorema publicado (Long–Ploscaru, tomado de la transcripción del informe 10, que no lo cotejó con el PDF). Dice: o `hom(G) ≥ n^c`, o hay un inducido con `n^{(2−c)/3−o(1)}` grados distintos (`n^{1−c}` si `c ≥ ½`). Nunca da `m^{1−ε}`.
+- **Tope `2/3` (PROBADO acá):** a.a.s. en `G(n,½)` todo inducido de orden `m` tiene a lo sumo `10(m² ln n)^{1/3}` grados distintos, por cota de unión con Hoeffding.
+- **Segunda mitad (L2, «`k` grados distintos ⟹ regular de orden `k^{c'}`»):** ABIERTO, y equivalente al objetivo salvo el exponente (PROBADO, trivial). `F(n) ≥ n^{c'}` la implica sin usar los grados, y con L1 devuelve sólo `F(n) ≥ n^{2c'/(3+c')}`, que es peor. Es el primer paso que no cierra.
+- **Techo de L2 (PARCIAL):** el modelo de Dyson–McKay tiene `F ≤ C√n`; si además tiene `Θ(n)` grados distintos, entonces `c' ≤ ½` y la ruta topa en `n^{2/7}`. No verifiqué el rango de aptitudes ni escribí esa cuenta.
+- **Forma literal del núcleo:** REFUTADA sólo para `c > 2/3`, `ε < 1/3`, con testigo `G(n,½)`; depende de la cita de KSW (`F = Θ(n^{2/3})`), que nadie releyó.
+- **Testigos:** ninguno mata L1 ni ayuda a L2. Quedaron sin cuenta `Q_t[G]` y el «código-ventana».
+- **Antecedentes:** el hueco de L2 ya estaba señalado en `GATE3_cerrado_2026-08-22.md` [g-5] y en `escaleras_alternativas_2026-08-22.md` §3–§4. Son observaciones, no pruebas de imposibilidad, por eso no lo marqué CORTADO.
+- **Rama contraria:** con los lemas de JKLY, «pocos grados distintos» sólo devuelve un homogéneo, es decir L1 con peor exponente.
+- **Control:** exhaustivo en nueve muestras de `G(n,½)` con `n = 12, 14, 16`; a esos tamaños `F` y el máximo de grados distintos no se separan, así que no decide nada. El script está en el informe.
+
+Siguiente paso concreto: leer Dyson–McKay §3 para cerrar el techo `c' ≤ ½` y cotejar los dos teoremas de Long–Ploscaru con el PDF.

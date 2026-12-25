@@ -1,0 +1,18 @@
+El informe está entregado en `review/enjambre/44_refutador_de_42.md`, con `ESTADO: REFUTADO`: el lema principal de 42 es falso, como concluye su propio autor, y no encontré error en ninguna de sus pruebas.
+
+- **Lema principal (L-S):** «existe `c > 0` tal que todo grafo de `n` vértices tiene un inducido vértice-transitivo de orden `≥ n^c`». Está bien cuantificado, no es vacuo y equivale a la ruta por órbitas entera, así que refutarlo la refuta completa.
+- **Pruebas revisadas paso por paso:** cierran 3.1 a 3.4, el filtro de entropía (E y E′) y el testigo `G ⊔ Ḡ`. Rehice la aritmética de 3.4 y reconté las filas de la tabla de §4.
+- **Tres defectos menores**, ninguno toca una etiqueta PROBADO:
+  - La fila del producto lexicográfico pide `a ≥ 2` además de `b ≥ 2`; con `a = 1` la cota `m²/8` es falsa.
+  - «`F(G(n,½)) = Θ(n^{2/3})`» está escrito como hecho con la fuente sin leer. El abstract que el repo tiene leído (`documentos/equipo_2026-10-07/F3_primos_F_chico.md` §6) dice «about `n^{2/3}`», no `Θ`. No entra en ninguna prueba.
+  - E′ fija el orden en `m = n^c` exacto; lo correcto es «existe `m ∈ [n^c, n]`». La prueba es la misma.
+- **Alcance de E′:** sólo entierra rutas de certificado único. Una ruta por dicotomía (estructura o bloque pseudoaleatorio) no queda tocada. El informe 42 lo dice en una nota, no en el resumen.
+- **Entierros del repo:** no repite ninguno. El antecedente más cercano es ese mismo §6 de F3, que anota el principio de órbitas sobre `Aut(G)` del grafo entero sin cota ni refutación; 42 no lo cita.
+- **Contraejemplos:** no hallé ninguno contra 3.4, E ni `G ⊔ Ḡ`. El control de segundos (script pegado en el informe) confirma 3.3 hasta `m = 6` y el defecto del lexicográfico; en una muestra de `G(12,½)` el mayor inducido con automorfismo sin puntos fijos tiene 8 vértices, contra la cota 20,3.
+
+Queda sin hacer:
+- `Q_t[G]` y el host código-ventana: 42 no afirma nada ahí y yo tampoco los examiné.
+- De los documentos del repo que mencionan «vértice-transitivo» leí los pasajes, no los documentos enteros.
+- No busqué en la literatura si 3.4 está publicado.
+
+Es la lectura de un solo agente, de otro modelo que el autor; no es gate multiagente. Del informe 42 no sale ninguna ruta viva hacia `n^c`: su sublema abierto es la barrera `k`-local ya conocida.

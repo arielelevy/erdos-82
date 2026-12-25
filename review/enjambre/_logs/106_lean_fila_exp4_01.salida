@@ -1,0 +1,16 @@
+La fila `exp₄` número 1 quedó probada en Lean con `N₀` explícito. Compiló en dos corridas, sin errores, sin `sorry` y con los tres axiomas habituales. Nadie la revisó todavía: no tiene gate.
+
+- **Qué fila es:** `Scale.log_power_large` (Part003:994), que dice «`x ≤ (log L)^p` para todo `L` grande». La lista tiene 17 filas. Ésta entra porque uno de los dos lectores le pone `exp₄`; el otro la deja según quién la llame. Si no se la cuenta, la primera sería Part008:946.
+- **Umbral probado:** con `L = log n`, vale para todo `n ≥ N₀ = ⌈exp(exp(max(x,0)^{1/p}))⌉`. Para `x ≥ 0`, ese `N₀` es exacto entre los `n ≥ 3`.
+- **¿Es `exp₄`?** Sí, si `x` tiene altura 2: con `x = exp₂(X)` el umbral es exactamente `⌈exp₄(X − log p)⌉`. Que `x` tenga esa altura en `C`, en las llamadas de `tilt_window` y `prior_density`, es lectura, apoyada en el informe 16; no está en Lean.
+- **¿Baja a `exp₃`?**
+  - **Dentro del lema, no:** con `p` fijo está probado que ningún umbral válido es menor. Cambiar los exponentes fijos 56 y 4 sólo corre `X`.
+  - **Bajando `x` a altura 1, sí.** Para eso hay que cambiar la profundidad de `choose_depth` (Part008:417), que es lo que propone el informe 40. No verifiqué ese recorte y su gate figura recién arrancado en mi copia.
+
+**Lo que falta:** `choose_depth` no da una cota superior de la profundidad que elige. Sin ella no se puede escribir el umbral en función de `C`.
+
+El plazo del encargo (13:34 UTC) ya había pasado cuando arrancó la primera sesión, a las 17:04 UTC, así que usé el tiempo indicado a partir de ahí.
+
+El informe es `review/enjambre/106_lean_fila_exp4_01.md` y el Lean está en `review/enjambre/_gate106/Fila.lean`.
+
+ESTADO: PROBADO — `log_power_large` compila con `N₀` explícito y exacto; su altura `exp₄` en `C` sigue siendo lectura.

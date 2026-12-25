@@ -1,0 +1,16 @@
+El gate del informe 40 quedó entregado en `review/enjambre/169_gate_de_40.md`, con `ESTADO: PARCIAL`: todo lo que 40 da como PROBADO en Lean pasa, y lo único sin decidir es la tabla de alturas y la tasa de su §4.
+
+- **Recompilación:** los tres archivos de `_gate40/` compilan con rc 0, sin `sorry`, y sólo con `propext`, `Classical.choice` y `Quot.sound`.
+- **Enunciados:** `target_fast` y `target_flat_fast` enuncian lo mismo que el `target` de Howe. `RowBound`, `PriorBound`, `Parameters`, `SampleConstruction` y `PoolLemma` no están redefinidos. Los reemplazos tienen las hipótesis y la conclusión del original, más las cotas explícitas que dice 40.
+- **Mutaciones:** hice siete, cada una de una línea, y las siete rompen la compilación.
+- **Cuentas en papel:** rehíce `cap_double`, `cap_decay_fast`, `fastDepth_pow`, `fastDepth_spec` y el ejemplo de bits sesgados de §2.3 (cap del producto y momento `(1+b^g)^n`); coinciden.
+- **Hipótesis de más:** ninguna que cambie el alcance. `prior_density_at` pide `log L ≥ 8·2^N·a/δ` donde Howe usa `(log L)^4`; no cambia la altura.
+
+Dos precisiones para quien lea 40:
+
+- **Tamaños no expuestos:** `parameters_fast` descarta las cotas de `m` y `g`. Que `m`, `1/δ` y `g` sean polinomiales es lectura lema por lema, no un enunciado único en Lean.
+- **Grado sin calcular:** el grado «absoluto» depende de `H`, la constante de `Marton.exists_ggmt`, que es existencial.
+
+La tabla de alturas (`exp₄` → `exp₃` → `exp₂`) y la tasa candidata siguen como lectura, no teorema: dependen del informe 16, de los `∀ᶠ` no releídos y de la rama `SplitLemma`, que el gate 34 dejó sin decidir. Tampoco revisé la parte de `Todo40.lean` copiada de los recortes 02 y 03 más allá de que compila.
+
+Es un gate de un solo agente. La sesión se cortó una vez y se retomó sin rehacer nada.

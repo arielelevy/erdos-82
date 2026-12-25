@@ -1,0 +1,20 @@
+El mapa está entregado en `review/enjambre/138_mapa_part008.md`, con los siete puntos del encargo. No había informe previo de la sesión cortada, así que lo hice desde cero.
+
+**Cobertura.** El archivo tiene 125 teoremas y 20 definiciones. Cubrí 20 principales con línea y enunciado, más 10 por nombre y uso, y los 28 `∀ᶠ` con su condición. Las pruebas las leí sólo en l. 875–1439 y 1941–2069 (la aritmética de escala), además de `cb_moment`; del resto, sólo enunciados.
+
+**Qué es el archivo.** Es de servicio, sin teorema de grafos propio: decaimiento de energía y momentos de Fourier, signos del prior, los «para `L` grande» que consume Part009, y el análisis del arco.
+
+**Lo que sirve para elegir dónde atacar la tasa:**
+- **Umbrales exponenciales en un parámetro:** son tres.
+  - `tilt_window` (l. 1037) pide `log^56 L ≥ 6A/η`.
+  - `pattern_uniform` (l. 1343, vía `sender_log_small`) pide `log L ≥ 400C/δ`.
+  - `many_regular` (l. 1951) pide `log² L ≥ 2C`.
+  
+  Los demás son polinomiales en los parámetros.
+- **`pattern_uniform` no se cita fuera de Part008:** entra al resto sólo por `restoration_uniform`, en Part009:655.
+- **Cambio barato en `sender_log_small` (l. 946–953):** el filtro pide `log L ≥ 2C/ε`, pero la prueba sólo usa `log^23 L ≥ 2C/ε`. Cambiarlo baja el umbral de `pattern_uniform` de `exp(400C/δ)` a `exp((400C/δ)^{1/23})`; no baja la altura. Está leído, no compilado, y no lo cotejé con el informe 39.
+- **`cb_moment` (l. 429) no tiene `∀ᶠ`:** el costo va a `g = 2^{j+1}` y `δ = ε/2^{j+2}`, con `j ≈ 100C·log(4D/ε)/l`, o sea una potencia alta de `D/ε`. No verifiqué si ese `δ` llega a los umbrales exponenciales.
+
+**Lo que falta.** No leí Part009, 010 ni 013, así que no sé con qué `η`, `δ`, `D`, `C` se llaman estos lemas. Las alturas que doy son relativas a esos parámetros, y la columna de umbrales es lectura mía, sin compilar ni gate. El siguiente paso es leer Part009:640–660 y 1840–1900, y Part013:20–30 y 160–200.
+
+ESTADO: PARCIAL — mapa de lectura: 20 de 145 declaraciones con enunciado, los 28 `∀ᶠ` listados, pruebas leídas sólo en la aritmética de escala.

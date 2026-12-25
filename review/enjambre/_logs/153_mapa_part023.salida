@@ -1,0 +1,16 @@
+El mapa de `Part023.lean` está terminado y leído entero: cubre 61 de 61 lemas o teoremas y las 4 definiciones. Queda en PARCIAL, como pide el encargo.
+
+- **Qué es:** la biblioteca de distancia de Ruzsa entrópica para el teorema de Marton. No tiene grafos, ni `∀ᶠ`, ni parámetros que dependan de `n` o de `C`. Sólo la usan directamente Part024, Part025 y Part026.
+- **Para la tasa:** este archivo no sirve para bajar de `exp₄`. Sus pérdidas son sólo factores constantes.
+- **Mejora encontrada:** `ent_bsg` se usa en Part026 pagando un factor 2 que sobra. Con un lema de tres pasos, la constante de Marton baja de `64·m³` a `32·m³`, o sea de 512 a 256 para `m = 2`.
+    - **Estado:** está probada en Lean, sin `sorry` y con los tres axiomas habituales. La volví a compilar a partir del código pegado en el informe. No tiene gate, y no busqué si ya está en la literatura.
+- **Efecto en la tasa:** sólo cambia la constante, no los exponentes ni la altura. Según la fórmula del informe 67, que no revisé, la `c` límite pasaría de `1,77·10⁻⁶` a `2,69·10⁻⁶`. Es una cuenta, no un teorema.
+
+**Lo que falta:**
+1. Cambiar `entropyConstant` en Part034:220, que tiene el 64 escrito a mano.
+2. Recompilar Part026 a Part036 en una copia.
+3. Pasar el lema por un gate del otro modelo.
+
+En la primera sesión escribí por error un script en `/tmp`, fuera de mi carpeta, y lo borré enseguida. También borré mi carpeta de trabajo, así que lo único nuevo es `review/enjambre/153_mapa_part023.md`.
+
+ESTADO: PARCIAL — mapa completo del archivo; además compila `GGMT m (32·m³)`, sin gate.

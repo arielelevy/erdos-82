@@ -1,0 +1,13 @@
+El informe está entregado en `review/enjambre/119_literatura_posterior_web.md` con **ESTADO: PARCIAL**. No encontré ningún trabajo de 2023 en adelante con una tasa explícita por encima de `log n` para `F(n)`, ni una cota polinomial para el regular exacto en una clase determinista; es ausencia en lo buscado, no inexistencia.
+
+**Leído en la fuente** (cinco fuentes, ninguna da tasa):
+- **`formal-conjectures`, `82.lean`** (archivo completo): `erdos_82` sigue como `research open` con `sorry`. La variante del techo `O(√n (log n)^{3/4})` figura `solved`, con enlace a un registro externo del 19/12/2026 que formaliza sólo ese techo.
+- **README de `spectral-aks-constant-exponent`** (Charroin, 12/2026): dice que el resultado de Howe, Huffman, Kohlmeyer y Kruer es «strictly qualitative, no explicit quantitative rate» y que deja abiertas `(log n)^{1+δ}` y `n^c`. Sus teoremas propios dan potencias de `n`, pero para casi regulares bajo hipótesis espectral, no para el regular exacto. No compilé su Lean ni leí el PDF.
+- **`CBK47/MathSpark`**: casos finitos del lado del techo (`G(7) ≥ 32`, …, `G(18) ≥ 159`). No estaba en el informe del frente 10.
+- **Dyson–McKay, arXiv:2604.08215** (sólo el resumen, v3 del 13/08/2026): mejora la cota inferior general de `N_{≥k}`, que es un techo de `F(n)`.
+
+**No se pudo leer:**
+- **El original de Howe y otros.** `conjectures.io` devolvió 522. En `hexagonmath.org`, donde esos autores tienen otros trabajos, el buscador da cero resultados para el título y las páginas de autor sólo muestran trabajos de noviembre. Que la prueba es cualitativa descansa en los README de Charroin y en la recompilación del propio repo.
+- **`erdosproblems.com/82` y su foro:** 403 en las dos páginas, igual que le pasó al frente 10. Es el hueco principal, porque ahí se anunciaría primero una tasa.
+
+El siguiente paso es reintentar `conjectures.io` y abrir `erdosproblems.com/82` desde un navegador o una copia guardada.

@@ -1,0 +1,17 @@
+El informe está entregado en `review/enjambre/102_conciliacion_014_017_032_033.md`. Con los recortes 02 y 03, ninguna de las 36 filas del rango supera `exp₄` y no queda ninguna SIN DECIDIR. Es lectura de código por un agente, sin gate.
+
+- **Conteo:** las dos tablas existen y traen 36 filas cada una; `grep -c "∀ᶠ"` da 16+6+0+1+5+8 = 36. Coinciden.
+- **Fila en `exp₄`:** una sola, Part014:1526 `Post.parameters`. Los dos lectores coinciden, pero ambos toman del informe 16 las alturas de sus parámetros; no la releí.
+- **Las cinco que el lector a dejaba SIN DECIDIR** (014:1147, 014:1634, 015:65, 017:516, 032:1708): las decidí en `exp₃`, igual que el lector b.
+  - 014:1634: manda `log L ≥ 64/ξ`, con `1/ξ` de altura 1.
+  - Las otras cuatro (rama `SplitLemma`): manda `L ≥ divisor^{16}`, con `divisor = ∏(2d_q)!` y `log divisor = exp(O(C³log⁴C))`.
+- **Las cinco del camino original** (014:1200, 1865, 1931, 1933; 015:1540): fuera del camino con 03. Su umbral propio es `exp₄`, como decía b, pero entregan `1/ξ` de altura 3.
+- **Tabla única:** 26 filas acordadas por a y b, 10 decididas por mí con la cuenta escrita.
+
+Tres salvedades que pesan sobre el resultado:
+
+1. **`Trials` (017:516)** no está leída prueba por prueba. Los siete lemas con filtro de Part028–030 que usa `pretrial_eventually` los controlé por sus definiciones (todas polinomiales) y por un `grep` de los umbrales, no leyendo cada cuerpo. De esa fila cuelgan 014:1147 y 015:65.
+2. **`1/ξ` de altura 1 con 03** lo doy por bueno de los informes 16 y 14. De eso dependen la fila en `exp₄` y el `exp₃` de seis filas más.
+3. **Sin el recorte 03**, el `target` de Howe sí supera `exp₄` en este rango (por ejemplo, 014:713 pasa a `exp₅`). Es la lectura `exp₇` ya conocida; leí el criterio del encargo sobre el camino con recortes.
+
+ESTADO: PROBADO — en el sentido del criterio del encargo y como lectura sin gate: 36 filas con altura acordada o decidida, ninguna sobre `exp₄` con los recortes 02 y 03, una en `exp₄` (Part014:1526, no releída) y ninguna SIN DECIDIR.

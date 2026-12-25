@@ -1,0 +1,7 @@
+Fila.lean:40:4: warning: Unused tactic linter: `unfold L0 at this` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Gate107.sender_log_small_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate107.original_from_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate107.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0

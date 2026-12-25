@@ -1,0 +1,19 @@
+El mapa de `Part031.lean` está en `review/enjambre/161_mapa_part031.md`, con `ESTADO: PARCIAL` como pide el encargo. De la sesión anterior no había quedado archivo, así que lo rehíce entero.
+
+- **Cobertura:** leí las 2175 líneas. La tabla principal tiene 20 entradas (17 teoremas y 3 definiciones). El archivo tiene 108 teoremas y 43 definiciones.
+- **Qué hace:** es la contabilidad exacta que iguala los grados. Un potencial `Σcosh` controla el error y los últimos ciclos lo llevan a cero. También arma la matriz simétrica de aristas y el mensaje finito. Su resultado de salida es `GoodOriginal.schedule` (línea 2116), que usa Part035.
+- **`∀ᶠ`:** no hay ninguno, igual que en los encargos 30, 31 y 104.
+- **Dónde se pierde:**
+  - la masa `γ^(n·|J|)` (línea 210);
+  - el mensaje `(1+Hk)^{NJ}` (líneas 456 y 1761);
+  - el largo de la cola, `2·log(2000k)/l + 1` (línea 1218), que infla el banco.
+
+Ninguna de estas pérdidas llega a `exp₄`, según los umbrales que leyeron otros encargos. **La tasa no se decide en este archivo.**
+
+Hay tres mejoras posibles, y ninguna baja la altura del umbral:
+
+1. **Subir la tasa del potencial** de `θ/(1000JH)` a `θ/(51JH)`. La desigualdad que hace falta compila en Lean, en un control aparte. La cola se acorta unas 19 veces y el banco baja unas 380.
+2. **No tirar un factor `J²`** en `local_window` (Part028). El umbral de `cycles_error` bajaría de `H^{1778}` a cerca de `H^{178}`. Es cuenta en papel y no toca el umbral mayor, `H^{2048}`.
+3. **Usar la varianza en lugar del máximo** en `outsideEvent_scalar` (línea 608). Queda ABIERTO: falta una hipótesis de varianza que no verifiqué.
+
+Es lectura de un solo agente, sin gate, y no recompilé Part031. Los exponentes en `H` de partida (`H^{1778}`, `H^{2048}`) salen de los encargos 29 y 34, y los di por buenos.

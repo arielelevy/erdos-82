@@ -1,0 +1,16 @@
+El informe está terminado: `review/enjambre/80_ruta_contar_grafos_con_F_chico.md`, con `ESTADO: REFUTADO`. No tiene gate; sólo rehíce mis propias cuentas una segunda vez.
+
+El núcleo tiene dos mitades: que el factor de conteo tienda a cero, y que eso fuerce una estructura explícita. Leo «familia explícita» como familia de baja entropía: `log₂|𝒫_m| ≤ (1−η)·C(m,2)` con `η > 0`. Es una lectura mía, y el informe la pone como hipótesis.
+
+- **La estructura no aparece si `½ < c < 1` (PROBADO).** Hay grafos con `F < n^c` cuyos inducidos en cualquier familia de ese tipo tienen orden `O(log n)`, no `n^{c'}`. Entran ahí los cografos, el ancho modular acotado y toda propiedad hereditaria propia.
+- **El conteo tampoco distingue nada en ese rango (PROBADO).** Los grafos con `F < n^c` son al menos `2^{C(n,2) − O(n^{4−4c} ln² n)}`: en el orden `n²`, casi todos.
+- **El factor depende de `c`.**
+  - Para `c > 2/3` tiende a 1, así que la primera mitad también es falsa.
+  - Para `c < 2/3` es a lo sumo `2^{−n^{2−3c−o(1)}}`, si vale la cota inferior de Krivelevich–Sudakov–Wormald, cuya fuente no leí.
+- **Para `c ≤ ½` sigue ABIERTO.** Si la familia sirve para la ruta, el enunciado equivale a `F(n) ≥ n^c`. No es un escalón intermedio.
+
+**Testigos:** `G(n,½)` con `c > 2/3`, `G ⊔ Ḡ` y las sustituciones contradicen el lema en ese rango. Paley y los circulantes primos no cumplen la hipótesis. El host «código-ventana» no decide.
+
+**Control:** el conteo exhaustivo hasta 7 vértices es compatible con las cuentas y no prueba nada asintótico.
+
+**Siguiente paso:** no seguir esta ruta con familias de baja entropía. Lo único con contenido propio es decidir si `P(F(G(m,½)) < m^{c″})` puede ser `2^{−Ω(m²)}` para algún `c″ < ½`. Es necesario para llegar a `n^c`, pero no alcanza.

@@ -1,0 +1,10 @@
+El núcleo queda **CORTADO** como ruta: es verdadero, pero por vacuidad, así que no da ninguna potencia. Todo es en papel, de un solo agente y sin gate. El informe está en `review/enjambre/85_refutador_primos_lejos_de_modulos.md`.
+
+- **El núcleo literal es vacuo (PROBADO).** Convertir en módulo cualquier conjunto de `⌈n^ε⌉` vértices cuesta a lo sumo `n^{1+ε}` ediciones, que es menos que `δn²` para `n` grande. Ningún grafo grande cumple la hipótesis. `RAMA_E.md` ya había visto el mismo defecto en E₀.
+- **Pedir módulos de tamaño lineal no lo arregla (PROBADO).** Para `δ ≤ η/10`, con módulos de tamaño entre `ηn` y `(1−η)n`, el enunciado equivale a `F ≥ n^c` para todos los primos. La lejanía se consigue gratis: se sustituye `G` en un grafo de Paley de orden fijo y se cuelga un vértice pendiente de cada copia. Sin la palabra «primo», equivale a la meta completa, `F(n) ≥ n^c`.
+- **Con distancia relativa sigue ABIERTO.** Pedir un costo de al menos `δ|M|(n−|M|)` para cada `M` no es vacuo y el entierro anterior no lo alcanza. Tampoco daría la meta por sí solo.
+- **Dónde seguir atacándolo.** Probé que alterar al azar una fracción `δ` de los pares de cualquier grafo ya cumple esa hipótesis relativa. La pregunta concreta es entonces si `F ≥ n^c` vale para todo grafo así perturbado.
+
+Los controles chicos dieron 0 fallas: 300 casos de primalidad y 12 de la cota de `F` por fuerza bruta. No calculé `F` ni la distancia para el host «código-ventana». Tampoco leí el informe 71, porque no estaba en mi carpeta.
+
+Usé la etiqueta `CORTADO`, de las reglas comunes, y no una de las tres del encargo: `REFUTADO` haría pensar que el enunciado es falso, y `PROBADO`, que la ruta sirve.

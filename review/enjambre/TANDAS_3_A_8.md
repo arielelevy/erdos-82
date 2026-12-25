@@ -93,7 +93,11 @@ confirmado por cómputo exhaustivo hasta `p = 31` (127); el censo de regulares d
 
 ## Línea 4 · hacia `F(n) ≥ n^c`: ninguna ruta avanzó
 
-Dieciséis rutas; quince con refutador desde el arranque (la 70 no tuvo). Con dos agentes de acuerdo quedan **caídas**: simetría y
+**Estado final (174, un agente, sin gate propio):** son 17 rutas, 16 con refutador: 0 PROBADO, 2 REFUTADO (simetría; bifase
+con Howe), 3 CORTADO (congruencia, método polinomial, uniformidad o estructura), 12 PARCIAL. Ninguna avanzó. El reparto que
+sigue es el del 24/12, anterior a ese cierre.
+
+La ruta 70 no tuvo refutador. Con dos agentes de acuerdo quedan **caídas**: simetría y
 órbitas (42 y 44), bifase con Howe de endgame (72 y 86), congruencia más casi-regular (73 y 87), banco por elección
 aleatoria dependiente (74 y 88), método polinomial (76 y 90), uniformidad local o estructura (78 y 92), conteo de
 grafos con `F` chico (80 y 94) y grafos `F`-críticos (84 y 98). Varias caen porque su primer lema equivale a la meta.
@@ -121,7 +125,10 @@ Techo: el modelo de Cayley aleatorio no da una construcción con `F = o(√n)` (
 
 ## Abierto
 
-1. Gate de otro agente para los umbrales explícitos en Lean (49 a 57 y 106 a 115) y para 60, 61 y 67. Las cuentas en papel
+1. Gate de otro agente para los umbrales explícitos en Lean (49 a 57 y 106 a 115). 60, 61 y 67 ya tienen gate de lectura de
+   un agente (173, no ciego, sin compilar): 61 §2 pasa (la cota inferior pide `(6A/η)^{1/56}/2,73 > max(log A, 565)`); de 60
+   pasan los lemas O y S, y falla la frase «fuerza `exp₄`» sin la altura de `1/η`; 67 pasa en la aritmética y queda PARCIAL.
+   Las cuentas en papel
    de 65, 68 y 69 ya tienen gate de un agente (172, no ciego): 68 pasa salvo su segundo orden; 65 pasa para la cadena con
    `cap_decay`; 69 pasa en §1, §2 y §5. En 69 quedan sin decidir la lista de filtros de §3, la cota `exp₂` de la rama
    directa como cota de `N(C)` y `ε ≤ 1,9·10^{−10}`.

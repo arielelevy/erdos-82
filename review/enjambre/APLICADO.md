@@ -64,7 +64,7 @@ mandó al repositorio de los autores de la prueba y ningún manuscrito cambió, 
 
 | Informe | Resultado | Estado | Dónde quedó |
 |---|---|---|---|
-| 42 y 44; 72 y 86; 73 y 87; 74 y 88; 76 y 90; 78 y 92; 80 y 94; 84 y 98 | ocho rutas caen, con autor y refutador de acuerdo | REFUTADO por dos agentes, sin gate aparte: en las etiquetas del repo, PARCIAL | `TANDAS_3_A_8.md`, `MAPA.md` |
+| 42 y 44; 72 y 86; 73 y 87; 74 y 88; 76 y 90; 78 y 92; 80 y 94; 84 y 98 | ocho rutas caen, con autor y refutador de acuerdo | Etiquetas finales (174): 42 y 72, REFUTADO con gate de un agente; 73, 76 y 78, CORTADO; 74, 80 y 84, PARCIAL. Que dos agentes coincidan no es un gate | `TANDAS_3_A_8.md`, `MAPA.md` |
 | 41 y 43; 71 y 85; 75 y 89; 77 y 91; 79 y 93; 81 y 95; 82 y 96; 83 y 97; 70 | sin lema probado | PARCIAL | ídem |
 | 124, 125, 126 | el modelo de Cayley aleatorio no da `F = o(√n)`; barrera sin «módulo N» | PARCIAL | `TANDAS_3_A_8.md` |
 | 128, 129 | corolarios y ramas R y V con `F` poco más que `log` | PARCIAL, papel | ídem |

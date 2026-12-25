@@ -27,7 +27,9 @@
   `prior_density` compilan con gate (167, 169). Línea 4: ninguna ruta hacia `n^c` avanzó.
   **Ola 2, 25/12 (171 y 172, un agente, no ciego, sin compilar):** 40 y 65 cotejados, `1/ξ` polinomial en `D/σ`; la cota
   exponencial de 65 es sólo de la cadena con `cap_decay`. 68 pasa salvo su segundo orden; 69, con tres puntos sin decidir.
-  Abiertos de los cuellos: `tol`, las alturas en Lean (`N(C)`), la rama `SplitLemma` y el gate de 60, 61 y 67.
+  Abiertos de los cuellos: `tol`, las alturas en Lean (`N(C)`), la rama `SplitLemma`.
+  **Ola 3, 25/12 (173 y 174, un agente, no ciego):** 61 pasa en su §2; 60 y 67 quedan PARCIAL. Líneas 3 y 4 cerradas en
+  PARCIAL: los tres cuellos siguen y ninguna de las 17 rutas hacia `n^c` avanzó. La tasa con `log₄` sigue siendo lectura.
   **Cierre (25/12):** lectura completa de los 150 informes por la coordinadora, sin cambios de estado. Qué vale y dónde
   se aplicó: `review/enjambre/APLICADO.md`; datos: `review/enjambre/DATOS.md`; figuras y resumen: `README.md`. Mapa de
   los 37 archivos de la prueba: informes 130–166 (lectura). Mejoras de constantes que compilan sin gate (153, 155,
@@ -36,7 +38,7 @@
   2011 Thm 3). Revisión ciega de un agente de otro modelo y control de la coordinadora
   (`review/2026-12-25/REVISION_paperA_hipotesis_i.md`). ⛔ `r* = ¾` y `r* ≥ 0,70` de §5.1: `H_{m/4}(K_1)` retiene `½` en
   los siete órdenes. `thm:reduction`, `cor:weak` y `thm:ceiling` quedan vacíos; `thm:band`, `thm:types` y (Q) no
-  dependen. Ariel decidió el 25/12 reescribirlo (opción A de `review/2026-12-25/PROPUESTA_cambio_paperA.md`); en curso. Censo de circulantes primos `p ≤ 31` rehecho por
+  dependen. Ariel decidió el 25/12 reescribirlo (opción A de `review/2026-12-25/PROPUESTA_cambio_paperA.md`); reescrito y compilado, sin gate del texto nuevo. Censo de circulantes primos `p ≤ 31` rehecho por
   otro agente (127, gate no ciego); el de regulares de orden ≤ 14 sigue sin gate.
 - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): paso 2 de R ← Alon–Linial–Meshulam 1991 (fuente sin
   leer acá); caso de K1 ← Isaev–McKay 2025. Citas propuestas, sin aplicar: `review/nube/CITAS_PROPUESTAS.md`.

@@ -30,9 +30,11 @@
 >   arquitectura» de 05. `Tres.lean` (recortes 01, 02 y 03 juntos) y el recorte de `prior_density` (40) **compilan**
 >   y pasan gate (167, 169); que 40 baje el umbral a `exp₃` es lectura. ⛔ Sacar el cuello de `pattern_uniform`
 >   cambiando `senders` o el 27 (39; gate 168). **Sin gate, PARCIAL:** los umbrales explícitos en Lean (49–57,
->   106–115), `c = 10⁻⁶` candidata (67), y 60 y 61. **Ola 2 (171 y 172, un agente, no ciego, sin compilar):** 40 y 65
+>   106–115), `c = 10⁻⁶` candidata (67). **Ola 2 (171 y 172, un agente, no ciego, sin compilar):** 40 y 65
 >   cotejados, `1/ξ` queda polinomial en `D/σ`, y la cota exponencial de 65 vale sólo para la cadena con `cap_decay`; 68 pasa
->   salvo su segundo orden; en 69 quedan tres puntos sin decidir. Ninguna de las 16 rutas hacia `n^c` avanzó.
+>   salvo su segundo orden; en 69 quedan tres puntos sin decidir. **Ola 3 (173 y 174, un agente, no ciego):** 61 pasa en su §2; 60 y 67
+>   quedan PARCIAL (⛔ «toda ventana polilogarítmica fuerza `exp₄`» sin la altura de `1/η`). Líneas 3 y 4 cerradas en PARCIAL: los
+>   tres cuellos siguen y ninguna de las 17 rutas hacia `n^c` avanzó (2 REFUTADO, 3 CORTADO, 12 PARCIAL).
 >   **Cierre de la lectura (25/12):** la coordinadora leyó enteros los 150 informes de las tandas 3 a 8
 >   (`review/enjambre/LECTURA_coordinadora.md`); ningún cuerpo contradice su línea de estado. Qué resultado vale, con
 >   qué evidencia y dónde quedó aplicado: `review/enjambre/APLICADO.md`. Dónde está cada dato: `review/enjambre/DATOS.md`.

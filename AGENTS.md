@@ -70,7 +70,8 @@
 >   presentarlo como novedad. No dice nada de `f(n)`. **No sale del repo sin gate multiagente.**
 >   Las ventanas disjuntas también son suyas. N ya está en `v3_propuesta.tex` (`GATE_v3.md`, un agente: pasa).
 >   **Manuscrito v3 entero y compilado el 25/12:** `paper/v3/main.tex` (22 pp; `review/2026-12-25/INFORME_v3.md`). Lo releyó
->   sólo quien lo integró: **el gate del manuscrito, de otro modelo, está en curso, sin resultado**.
+>   sólo quien lo integró. **Gate del manuscrito, de un agente de otro modelo (Fable 5.2, 25/12):** pasa como lectura, sin
+>   bloqueantes ni graves y con 9 hallazgos menores **sin aplicar** (`review/2026-12-25/GATE_manuscrito_v3.md`). No reemplaza el multiagente.
 >   Su material nuevo, apéndice incluido, **no tiene revisión a mano**, y el texto lo dice.
 >   Segundo gate de N, de una sesión en la nube (`review/nube/GATE2_N.md`): pasa con H y K1 supuestas, y la v3
 >   enuncia lo mismo que N. **Aplicado en la v3 el 25/12:** la salvedad de que la 4.3 se prueba con `K₀` donde la v2

@@ -54,8 +54,9 @@
   `c` sin calcular. Gate de un agente (`GATE_N.md`): pasa. Charroin ya reclama ese orden en su borrador: no
   presentarlo como novedad. No dice nada de `f(n)`. **No sale del repo sin gate multiagente.**
   Las ventanas disjuntas también son suyas. N ya está en `v3_propuesta.tex` (`GATE_v3.md`, un agente: pasa).
-  **Manuscrito v3 entero y compilado el 25/12:** `paper/v3/main.tex` (`review/2026-12-25/INFORME_v3.md`); el gate del
-  manuscrito, de otro modelo, está en curso, sin resultado.
+  **Manuscrito v3 entero y compilado el 25/12:** `paper/v3/main.tex` (`review/2026-12-25/INFORME_v3.md`). Gate del
+  manuscrito, de un agente de otro modelo: pasa como lectura, con 9 hallazgos menores sin aplicar
+  (`review/2026-12-25/GATE_manuscrito_v3.md`).
   Su material nuevo, apéndice incluido, **no tiene revisión a mano**, y el texto lo dice.
   Segundo gate de N, de una sesión en la nube (`review/nube/GATE2_N.md`): pasa con H y K1 supuestas, y la v3
   enuncia lo mismo que N. **Aplicado en la v3 el 25/12:** la salvedad de que la 4.3 se prueba con `K₀` donde la v2

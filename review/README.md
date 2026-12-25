@@ -30,7 +30,8 @@ another agent. **Each review is by one agent. None of them is peer review.**
 
 Git history was rewritten on 25 December. A commit hash written in a report before that date may not exist in this
 repository any more; hashes of other people's repositories are unaffected. The records in `factory/` are left as written.
-An independent review of the two rewritten manuscripts is under way, with no result yet
+One AI agent of another model reviewed the v3 manuscript: it passes as a reading, with nine minor findings not applied yet
+([report](2026-12-25/GATE_manuscrito_v3.md)). The review of paper A is under way, with no result yet
 ([task](2026-12-25/encargo-gate-manuscritos.md)).
 
 A number in parentheses in the main page, such as (13), is a report in `enjambre/`.

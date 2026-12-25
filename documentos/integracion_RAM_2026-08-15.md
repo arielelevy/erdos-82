@@ -112,7 +112,7 @@ Auditoría de `(TRANS)-compatible ⟸ (RATIO-EQ) ⟸ (SMOOTH)` (`TRANS_compatibl
 
 - **La reducción a dimensión 1** (RATIO_EQ §1: singleton + re-condicionamiento de `u₀`):
   identidades Probadas y verificadas en código ✓. **La circularidad del switching**: ya
-  verificada el 14 ("PROBADA sin (TD) — PASA", commit `a2381e6` (sha anterior a la reescritura del 25/12)) ✓.
+  verificada el 14 ("PROBADA sin (TD) — PASA", commit `a8fe018`) ✓.
 - **⚠ Hallazgo (simplificación, nadie la había escrito)**: de los TRES movimientos
   elementales de S1 §4 (bit `a`, bit `b`, arista interna), **sólo el movimiento-`a`
   necesita la anti-concentración** de (S2b-cond)/(S3). Los otros dos son **resueltos por

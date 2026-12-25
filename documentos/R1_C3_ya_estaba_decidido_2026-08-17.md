@@ -41,7 +41,7 @@ kswaps_B2_A1A2_2026-08-11.md §2 (el Bloque 2 ES el bloque de C3):
 la rama estructural a escala `ω(log m)`» — que es el resultado negativo de `C3`.
 
 ⚠ **Y yo lo empeoré hoy**: propagué «`C3` es el experimento de mayor valor del proyecto» a
-`CLAUDE.md`, `MAPA.md`, `README.md` y el índice, en el commit `512aa16` (sha anterior a la reescritura del 25/12). Corregido acá y en
+`CLAUDE.md`, `MAPA.md`, `README.md` y el índice, en el commit `7d9fa74`. Corregido acá y en
 los cuatro. Es literalmente el patrón que la regla del repo describe: *uno corrige donde está
 trabajando y los documentos que se leen PRIMERO se quedan con la versión vieja* — sólo que esta
 vez la versión vieja se propagó hacia adelante.

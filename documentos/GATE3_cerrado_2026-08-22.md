@@ -169,7 +169,7 @@ Comparé el `lo` de la v2 contra el **mínimo sobre las cuatro muestras** de la 
 (`m = 24`: v1 min = 12) y no contra **la misma semilla** (`24082`: v1 = 14, v2 = 14).
 De ahí salió el «la v1 subcertificaba por 2 unidades ya a `m = 24`», que es **falso**: son
 idénticos. También escribí que la v1 «no cerró ni un intervalo», y cerró **8 de 20** — los
-mismos ocho que la v2. Las dos afirmaciones estaban en el commit `5776204` (sha anterior a la reescritura del 25/12) y en `CLAUDE.md`,
+mismos ocho que la v2. Las dos afirmaciones estaban en el commit `ba2a8a6` y en `CLAUDE.md`,
 y quedan corregidas acá.
 
 > **Regla nueva: para comparar dos instrumentos, aparear por SEMILLA. Un mínimo sobre

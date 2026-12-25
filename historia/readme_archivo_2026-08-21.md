@@ -1,3 +1,6 @@
+> **ARCHIVO (21/08/2026).** Copia del README de la raíz a esa fecha: su «estado vigente» ya no rige y sus enlaces
+> relativos parten de la raíz del repo. Estado actual: [README](../README.es.md).
+
 # Erdős Problem #82 — estado vigente: (RAM) cerrada, **R1** abierta
 
 > **Este README dice el estado vigente y nada más.** No hay registro de jornada acá: el

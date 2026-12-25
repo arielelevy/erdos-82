@@ -1,3 +1,6 @@
+> **ARCHIVO (25/12/2026).** Copia del README de la raíz a esa fecha: su «estado vigente» ya no rige y sus enlaces
+> relativos parten de la raíz del repo. Estado actual: [README](../README.es.md).
+
 # Erdős Problem #82 — estado vigente (23/12/2026): hay prueba formal ajena en Lean, cualitativa
 
 > **Este README dice el estado vigente y nada más.** El registro histórico está en

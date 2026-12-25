@@ -2,7 +2,7 @@
 
 **Objeto gateado:** `documentos/iteracion_raices_2026-09-04.md` en su estado del 05/09
 (con la cabecera de retracción ya puesta), más lo que sus conclusiones dejaron escrito en
-`CLAUDE.md` y `MAPA.md` (commit `0a2aa40` (sha anterior a la reescritura del 25/12) y el árbol de trabajo).
+`CLAUDE.md` y `MAPA.md` (commit `24190c6` y el árbol de trabajo).
 **Contexto leído entero:** `iteracion_MW_2026-09-03.md` (§1, §2, §3, §4, §5, §8, §9, §11),
 `torre_filas_2026-09-04.md`, `raices_J0_forzado_2026-09-05.md`, y los cuatro scripts del autor.
 

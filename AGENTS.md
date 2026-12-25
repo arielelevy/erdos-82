@@ -48,11 +48,12 @@
 >   §5.1: `H_{m/4}(K_1)` retiene exactamente `½` en los siete órdenes de la tabla; la búsqueda no lo encontró.
 >   `thm:reduction`, `cor:weak` y `thm:ceiling` son implicaciones válidas y vacías; `thm:band`, `thm:types` (condicional)
 >   y (Q) no dependen de (i). `paper/unificado/` repite el enunciado. **Ariel decidió el 25/12 reescribirlo** alrededor
->   del resultado negativo (opción A de `review/2026-12-25/PROPUESTA_cambio_paperA.md`; encargo en `encargo-paperA.md`, en curso). Pendiente aparte: 121 ve `n^δ` donde el repo cita `1/5` fijo en
+>   del resultado negativo (opción A de `review/2026-12-25/PROPUESTA_cambio_paperA.md`; reescrito y compilado el 25/12,
+>   `INFORME_paperA.md`; **el texto nuevo no tiene gate**). Pendiente aparte: 121 ve `n^δ` donde el repo cita `1/5` fijo en
 >   Bukh–Sudakov (hay que abrir el PDF).
 > - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): el paso 2 de R se deduciría de Alon–Linial–Meshulam
->   1991, Prop. 4.1 (**fuente sin leer acá**), y un caso de K1 lo cubriría Isaev–McKay 2025 (arXiv:2508.18731), no
->   citado en K ni en la v3. Citas propuestas y **sin aplicar**: `review/nube/CITAS_PROPUESTAS.md`.
+>   1991, Prop. 4.1 (**fuente sin leer acá**), y un caso de K1 lo cubriría Isaev–McKay 2025 (arXiv:2508.18731): la v3
+>   lo cita como relacionado, sin comprobarlo; K no lo cita. Las otras citas propuestas, **sin aplicar**: `review/nube/CITAS_PROPUESTAS.md`.
 >   El frente 10 del enjambre dice además que N2 y la forma de N1 están en un borrador público ajeno (sin cotejar).
 > - **Q₀ probada** como corolario (`Q0.lean`). El filtro Q₀ ⇒ #82 queda sin objeto; TR no se probó.
 > - Los corolarios «si `F ≤ K log n`…» con `K` fijo son vacuos para `n` grande. E₁, (P) y B₂ valen en forma cuantitativa.
@@ -65,7 +66,9 @@
 > - **Solapamiento lineal (N):** 4.3 vale hasta `κ ≤ c₀y` y da `F(G) ≥ c√n` a.a.s. en el modelo aleatorio, con
 >   `c` sin calcular. Gate de un agente (`GATE_N.md`): pasa. Charroin ya reclama ese orden en su borrador: no
 >   presentarlo como novedad. No dice nada de `f(n)`. **No sale del repo sin gate multiagente.**
->   Las ventanas disjuntas también son suyas. N ya está en `v3_propuesta.tex` (`GATE_v3.md`, un agente: pasa; sin compilar).
+>   Las ventanas disjuntas también son suyas. N ya está en `v3_propuesta.tex` (`GATE_v3.md`, un agente: pasa).
+>   **Manuscrito v3 entero y compilado el 25/12:** `paper/v3/main.tex` (22 pp; `review/2026-12-25/INFORME_v3.md`). Lo releyó
+>   sólo quien lo integró: **falta el gate del manuscrito, de otro modelo**.
 >   Su material nuevo, apéndice incluido, **no tiene revisión a mano**, y el texto lo dice.
 >   Segundo gate de N, de una sesión en la nube (`review/nube/GATE2_N.md`): pasa con H y K1 supuestas, y la v3
 >   enuncia lo mismo que N. **Aplicado en la v3 el 25/12:** la salvedad de que la 4.3 se prueba con `K₀` donde la v2
@@ -641,7 +644,8 @@ donde el teorema pedía el máximo sobre `J₀` condicionado).
 ## Infraestructura — trampas ya pagadas
 
 - ⚠ **Python, LaTeX y VMs de esta sección son de agosto; lo actual está en la cabecera.** Al 23/12 no hay
-  `pdflatex` ni ortools en la PC: ni el paper ni los testigos CP-SAT se hacen en local.
+  `pdflatex` ni ortools en la PC: los testigos CP-SAT no se hacen en local. Los papers se compilan con tectonic en un
+  contenedor WSLC (comando en `paper/v3/LEEME.md`).
 - Python (agosto): `C:\Users\ArielLevy\AppData\Local\Microsoft\WindowsApps\python3.13.exe` (el del
   PATH de Git Bash no tiene numpy). **Tiene ortools (CP-SAT), pypdf y matplotlib** ⟹
   testigos chicos, lectura de PDFs y figuras se hacen en LOCAL. Con `PYTHONIOENCODING=utf-8`

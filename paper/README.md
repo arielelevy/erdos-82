@@ -19,9 +19,9 @@ The local [`.tex`](publicados/regular_induced_typebased.tex) has one small fix m
 
 | Folder | What it is | Status on 25 December 2026 | Read |
 |---|---|---|---|
-| [`v3/`](v3/LEEME.md) | Replacement text for v2: both hypotheses become propositions, and the bound becomes `F(G) ≥ c√n` in the model | **Draft.** Single-agent AI reviews; not compiled; not read by hand by any person. It credits François Charroin with priority for the order `√n` | [state and sources](v3/LEEME.md) (Spanish), [text](../review/2026-12-23/v3_propuesta.tex) |
-| [`retencion/`](retencion/) | “Paper A”: there is no uniform contraction step for the degree spread | **Draft, rewritten on 25 December** around the negative result, and not compiled since. **`main.pdf` is the old version**, built on a hypothesis that is false | [`main.tex`](retencion/main.tex), [review](../review/2026-12-25/REVISION_paperA_hipotesis_i.md) (Spanish) |
-| [`unificado/`](unificado/) | A longer manuscript: paper A plus the work on Ramsey graphs | **Draft, being revised.** Not compiled since the rewrite. **`main.pdf` is the old version** | [`main.tex`](unificado/main.tex) |
+| [`v3/`](v3/LEEME.md) | Full manuscript of version 3: both hypotheses of v2 become propositions, and the bound becomes `F(G) ≥ c√n` in the model | **Draft, compiled on 25 December.** Single-agent AI reviews of the new proofs; the integrated manuscript was re-read only by the agent that assembled it; not read by hand by any person. It credits François Charroin with priority for the order `√n` | [PDF](v3/main.pdf), [state and sources](v3/LEEME.md) (Spanish) |
+| [`retencion/`](retencion/) | “Paper A”: there is no uniform contraction step for the degree spread | **Draft, rewritten and compiled on 25 December** around the negative result. The new text has no independent review | [PDF](retencion/main.pdf), [review](../review/2026-12-25/REVISION_paperA_hipotesis_i.md) (Spanish) |
+| [`unificado/`](unificado/) | A longer manuscript: paper A plus the work on Ramsey graphs | **Draft, being revised.** Compiled on 25 December. The rewritten part has no independent review | [PDF](unificado/main.pdf) |
 
 ## Stopped
 

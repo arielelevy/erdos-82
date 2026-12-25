@@ -21,7 +21,7 @@ another agent. **Each review is by one agent. None of them is peer review.**
 | Folder | Contents |
 |---|---|
 | [`2026-12-23/`](2026-12-23/) | The proof of #82: provenance, recompilation, how it works (C, D), its rate (E, L), corollaries (F, `Q0.lean`). Hypotheses 4.1 and 4.3 (H, I, K), note N, and the draft text for v3 |
-| [`2026-12-25/`](2026-12-25/) | Paper A: review of its false hypothesis and the proposed change |
+| [`2026-12-25/`](2026-12-25/) | Paper A: review of its false hypothesis, the proposed change and the rewrite. Version 3: [report on the integrated manuscript](2026-12-25/INFORME_v3.md) |
 | [`enjambre/`](enjambre/) | 169 numbered reports from 24 and 25 December, plus three later checks (170–172). 01–19: first changes to the proof, and their reviews. 20–33, 45–48 and 99–105: threshold reading. 34–37, 58–59 and 167–169: reviews. 38–40: more changes to the proof. 41–44 and 70–98: routes to `F(n) ≥ n^c`. 49–57 and 106–116: explicit thresholds in Lean. 60–69: bottlenecks and the rate. 117–129: literature and side checks. 130–166: a map of each of the 37 Lean files. The Lean code is in the `_gate*` folders. [Data index](enjambre/DATOS.md) |
 | [`nube/`](nube/) | Second reviews of H, K, 4.3 and N, and a search for earlier work |
 | [`2026-12-14/`](2026-12-14/) | “New paths”: lemmas proved and refuted in mid-December, and a reading of Charroin's public draft |

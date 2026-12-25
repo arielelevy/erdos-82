@@ -3,8 +3,9 @@
 Encargo: `review/2026-12-25/encargo-paperA.md` (opción A de `PROPUESTA_cambio_paperA.md`).
 Objetivo de Lienzo `17442acd12fdf9d28e3755f5`.
 
-**Estado: los cuatro puntos están entregados. Los dos `.tex` están SIN COMPILAR** (no hay LaTeX en esta PC) y los
-`main.pdf` son de la versión anterior. Nada de esto tuvo gate multiagente. No enviar todavía.
+**Estado: los cuatro puntos están entregados. Los dos `.tex` compilan** (25/12, tectonic en contenedor; comando en
+`paper/v3/LEEME.md`) y los `main.pdf` son los nuevos: 13 páginas en `retencion/` y 34 en `unificado/`. Se miró cada página:
+sin `??` ni escapes sueltos; un renglón del unificado se pasa 1,5 pt. Nada de esto tuvo gate multiagente. No enviar todavía.
 
 ## 1. Qué afirma ahora cada paper
 
@@ -159,7 +160,6 @@ prueba del propio teorema. La cuenta de pendiente que se apoyaba en él se retir
 
 ## 6. Sin verificar
 
-- La compilación y el PDF renderizado.
 - La prueba del Thm 3 de McKay: se leyó el enunciado y se usa como caja negra.
 - McKay–Wormald 1990: no se abrió. El texto lo nombra sólo a través de McKay y de KSW.
 - Los enunciados que no dependen de (i) (`thm:band`, `lem:sel`, `thm:types` y las secciones Ramsey del unificado): no se
@@ -172,5 +172,5 @@ tiene lector web propio; devolvió 403 y no aportó contenido.
 ARCHIVO: paper/retencion/main.tex
 ARCHIVO: paper/unificado/main.tex
 ARCHIVO: review/2026-12-25/INFORME_paperA.md
-RESUMEN: Los dos papers quedan reescritos alrededor del resultado negativo, sin referencias rotas y sin compilar. No se encontró antecedente publicado y no se reclama prioridad. Quedan seis puntos para la coordinadora; el principal es que las introducciones todavía dan #82 por abierto.
+RESUMEN: Los dos papers quedan reescritos alrededor del resultado negativo, sin referencias rotas y compilados. No se encontró antecedente publicado y no se reclama prioridad. Los puntos 1, 2, 3 y 5 de la §5 están cerrados; quedan el 4 y el 6.
 ESTADO: COMPLETO

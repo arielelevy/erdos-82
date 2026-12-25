@@ -39,7 +39,7 @@ mandó al repositorio de los autores de la prueba y ningún manuscrito cambió, 
 | Informe | Resultado | Evidencia | Estado | Dónde quedó |
 |---|---|---|---|---|
 | 16 | con 02 y 03 la lectura baja de `exp₇` a `exp₄`; tres cuellos | tabla línea por línea | PARCIAL: lectura candidata | `AGENTS.md`, `MAPA.md`, `README.md` |
-| 20 a 33 | los 249 `∀ᶠ`, dos lectores por rango y de modelos distintos: ninguna fila sobre `exp₄` con 02 y 03 | lectura | PARCIAL | ídem |
+| 20 a 33 | los 249 `∀ᶠ`, dos lectores por rango y de modelos distintos: ninguna fila sobre `exp₄` con 02 y 03 | lectura; gate 170 de un agente, no ciego: pasa como lectura | PARCIAL: no es teorema | ídem |
 | 45, 99 a 105 | conciliación de los dos lectores | lectura; 99, 101, 103 y 105 no fueron ciegos; 45 decidió 46 filas sin segundo lector | PARCIAL | `TANDAS_3_A_8.md` |
 | 46, 47 | umbrales escondidos (`.exists`, `Tiny`): ninguno sobre `exp₃` con escalas mínimas; tres `.exists` de Part035 sin cota | lectura | PARCIAL | ídem |
 | 48 | las trece alturas de parámetros | gate no ciego | PARCIAL | ídem |

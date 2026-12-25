@@ -25,7 +25,7 @@
 >   aceptadas y lista de abiertos: `review/enjambre/LEEME.md`.
 >   **Tandas 3 a 8 (25/12, objetivo `17442acd`, 150 frentes más; `review/enjambre/TANDAS_3_A_8.md`):** los 249 `∀ᶠ`
 >   se leyeron dos veces por rango, con modelos distintos, y **ningún lector halló una fila sobre `exp₄`** con 02 y
->   03; sigue siendo **lectura, no teorema** (el Lean no expone `N(C)`). Gates de un agente: 07 pasa en sus cinco
+>   03; sigue siendo **lectura, no teorema** (el Lean no expone `N(C)`; gate 170, un agente no ciego: pasa como lectura). Gates de un agente: 07 pasa en sus cinco
 >   puntos (36); 04 y 05 quedan PARCIAL (34, 37) y 06 con tres enunciados falsos (35). ⛔ «hace falta otra
 >   arquitectura» de 05. `Tres.lean` (recortes 01, 02 y 03 juntos) y el recorte de `prior_density` (40) **compilan**
 >   y pasan gate (167, 169); que 40 baje el umbral a `exp₃` es lectura. ⛔ Sacar el cuello de `pattern_uniform`

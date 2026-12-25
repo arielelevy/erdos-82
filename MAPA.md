@@ -23,7 +23,7 @@
   **Gates que faltaban al cierre de `2f665948`, hechos el 25/12 (objetivo `17442acd`, `review/enjambre/TANDAS_3_A_8.md`), cada uno por un agente:** 07 pasa en
   sus cinco puntos (36); 04 y 05 siguen PARCIAL (34, 37; ⛔ «hace falta otra arquitectura»); 06 tiene tres
   enunciados falsos y cuentas que pasan (35); los lemas de 14, 15, 17 y 19 recompilan (58, 59). Línea 1: dos
-  lectores por rango y ninguna fila sobre `exp₄`; lectura, no teorema. Línea 3: `Tres.lean` y el recorte de
+  lectores por rango y ninguna fila sobre `exp₄`; lectura, no teorema (gate 170, un agente no ciego: pasa como lectura). Línea 3: `Tres.lean` y el recorte de
   `prior_density` compilan con gate (167, 169). Línea 4: ninguna ruta hacia `n^c` avanzó.
   **Cierre (25/12):** lectura completa de los 150 informes por la coordinadora, sin cambios de estado. Qué vale y dónde
   se aplicó: `review/enjambre/APLICADO.md`; datos: `review/enjambre/DATOS.md`; figuras y resumen: `README.md`. Mapa de

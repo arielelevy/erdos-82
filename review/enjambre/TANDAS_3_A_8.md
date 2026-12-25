@@ -52,6 +52,11 @@ Qué vale y dónde quedó aplicado: `APLICADO.md`. Dónde está cada dato: `DATO
   `Part035` sin cota.
 - **Por qué no es teorema:** las alturas son lectura; los `∀ᶠ` propios de `Flat03.lean` y `Sparse02.lean` no están
   entre las 249 filas; el teorema compilado sigue siendo cualitativo y no expone `N(C)` (68).
+- **Gate del veredicto (170, 25/12): pasa como lectura, no como teorema.** Un agente de otro modelo que los dos
+  lectores, **no ciego**. Rehízo desde el Lean las 19 filas `exp₄` y las cinco del camino original, y leyó una
+  muestra de 28 con regla escrita antes: ninguna altura subestimada. `local_splits` queda en ≤ `exp₃` (cota, no
+  valor exacto). `Flat03.lean` tiene tres `∀ᶠ`, ≤ `exp₃`; `Sparse02.lean`, ninguno. No releyó las 249 filas ni
+  compiló. La coordinadora cotejó con el Lean `tilt_window`, `prior_density` y `sender_log_small`: coinciden.
 - Inversión de umbral a tasa: probada en papel para `exp₄` a `exp₁` (68) y como lema abstracto en Lean (54). Sin gate.
 - Constante: `c = 10⁻⁶` candidata, con `n₀ = exp₄(2,4·10⁴¹)` (67). Lectura sin gate; vacua a todo tamaño accesible.
 

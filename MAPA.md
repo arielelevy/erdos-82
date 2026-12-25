@@ -1,4 +1,4 @@
-# MAPA — Erdős #82 — 2026-10-08 (actualizado 2026-12-23)
+# MAPA — Erdős #82 — 2026-10-08 (actualizado 2026-12-25)
 
 **#82, 23/12 (objetivo `2f665948`): HAY PRUEBA FORMAL AJENA Y COMPILA. Manda sobre todo «#82 abierto» de más abajo.**
 `F(n)/log n → ∞`, de Howe, Huffman, Kohlmeyer y Kruer. Recompilada en erdos4 (Lean 4.36.0): sólo `propext`,
@@ -28,6 +28,12 @@
   enunciados falsos y cuentas que pasan (35); los lemas de 14, 15, 17 y 19 recompilan (58, 59). Línea 1: dos
   lectores por rango y ninguna fila sobre `exp₄`; lectura, no teorema. Línea 3: `Tres.lean` y el recorte de
   `prior_density` compilan con gate (167, 169). Línea 4: ninguna ruta hacia `n^c` avanzó.
+  **Cierre (25/12):** lectura completa de los 150 informes por la coordinadora, sin cambios de estado. Qué vale y dónde
+  se aplicó: `review/enjambre/APLICADO.md`; datos: `review/enjambre/DATOS.md`; figuras y resumen: `README.md`. Mapa de
+  los 37 archivos de la prueba: informes 130–166 (lectura). Mejoras de constantes que compilan sin gate (153, 155,
+  163 y lemas locales): PARCIAL, ninguna baja una altura. **Paper A:** 72 y 86 dan por falsa la hipótesis (i) de
+  `thm:reduction`; revisión ciega en curso, manuscrito sin tocar. Censo de circulantes primos `p ≤ 31` rehecho por
+  otro agente (127, gate no ciego); el de regulares de orden ≤ 14 sigue sin gate.
 - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): paso 2 de R ← Alon–Linial–Meshulam 1991 (fuente sin
   leer acá); caso de K1 ← Isaev–McKay 2025. Citas propuestas, sin aplicar: `review/nube/CITAS_PROPUESTAS.md`.
 - **Q₀ probada** como corolario (`Q0.lean`). El filtro Q₀ ⇒ #82 queda sin objeto; TR no se probó.
@@ -44,8 +50,9 @@
   Las ventanas disjuntas también son suyas. N ya está en `v3_propuesta.tex` (`GATE_v3.md`, un agente: pasa; sin compilar).
   Su material nuevo, apéndice incluido, **no tiene revisión a mano**, y el texto lo dice.
   Segundo gate de N, de una sesión en la nube (`review/nube/GATE2_N.md`): pasa con H y K1 supuestas, y la v3
-  enuncia lo mismo que N. **Pendiente en la v3:** el resumen dice que las dos hipótesis «are proved here»; para la
-  4.3 se prueba `K₀` donde la v2 pedía `1+o(1)`, y falta esa salvedad (l. 71). `c` es vacua a todo `n` accesible.
+  enuncia lo mismo que N. **Aplicado en la v3 el 25/12:** la salvedad de que la 4.3 se prueba con `K₀` donde la v2
+  pedía `1+o(1)` (informe 123 §3) y la nota de que la forma de la Prop. 4.3 tampoco es nueva (118). Estado y
+  pendientes: `paper/v3/LEEME.md`. `c` es vacua a todo `n` accesible.
 - Ramas R y V (`c540774b`, ola 2): los dos primeros lemas están **probados, con gate de un agente**
   (`review/2026-12-23/ramas_RV/GATE_RV.md`). R: diversidad + Fourier. V: reducción a E₁. Bajo `F ≤ K log n` las
   dos son vacuas para `n` grande, y ninguna acerca una tasa. Ariel aceptó la ola el 23/12 con un desvío: un solo

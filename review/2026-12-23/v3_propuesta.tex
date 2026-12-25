@@ -17,6 +17,10 @@
 % Decidido por Ariel (23/12): la redaccion sobre F. Charroin (80eccdb1) y que
 % la frase "checked by hand" no cubre lo nuevo (71e1953e).
 %
+% 25/12: aplicadas la salvedad del resumen y de la introduccion (informe 123
+% del enjambre, seccion 3) y la nota de que la forma de la Prop. 4.3 tampoco
+% es nueva (informe 118). Sigue sin compilar y sin revision a mano.
+%
 % Al integrar: las macros \vTwo... son numeros fijos de la v2; reemplazarlas
 % por \ref a las etiquetas que se indican al lado.
 % ======================================================================
@@ -66,9 +70,11 @@ statement at exponent level'' to ``requires no correlation hypothesis'' by:}
 \medskip
 and we prove a lower bound of the conjectured order: $F(G)\ge c\sqrt n$ asymptotically
 almost surely, for a constant $c>0$ depending on the model that we do not compute. A lower
-bound of this order was announced earlier by Charroin \cite{Cha26}. The two inputs that
-version~2 left as hypotheses, a local limit lower bound for inhomogeneous degree sequences
-and a correlation estimate for overlapping sets, are proved here.
+bound of this order was announced earlier by Charroin \cite{Cha26}. Version~2 left two
+inputs as hypotheses. We prove the first, a local limit lower bound for inhomogeneous degree
+sequences, at the scales where it was assumed. We prove the second, a correlation estimate
+for overlapping sets, in a modified form that suffices here: with a constant factor in place
+of $1+o(1)$, and for overlaps up to a small multiple of the order of the sets.
 
 \medskip
 \noindent\emph{In the introduction, replace the text from ``What we prove is the statement
@@ -78,7 +84,8 @@ at exponent level'' up to ``What this paper contains'' by:}
 What we prove is a lower bound of the right order, without the constant. Version~2 of this
 paper proved $F(G)\ge n^{1/2-\epsilon}$ conditionally on two hypotheses. Both inputs are
 now proved, in the form in which they are needed, as Propositions~\ref{prop:llt}
-and~\ref{prop:cor}.
+and~\ref{prop:cor}. For the second, this means a constant factor in place of $1+o(1)$; see
+Remark~\ref{rem:cor}.
 
 \setcounter{section}{1}
 \setcounter{theorem}{3}
@@ -174,7 +181,10 @@ $\abs S=\abs{S'}=y$ and $\kappa:=\abs{S\cap S'}\in[2,c_0y]$,
 \]
 \end{proposition}
 
-The proof is also in Appendix~\ref{sec:app}.
+The proof is also in Appendix~\ref{sec:app}. The form of the estimate is not claimed as new:
+the draft \cite{Cha26} announces a bound of this shape, with $1+o(1)$ in place of $K_0$, for
+overlaps up to $\kappa\le y/4$. What is specific to the present text is the route through one
+copy and the explicit dependence of the threshold and the constants on $p_0$ and $L$.
 
 \begin{remark}[Range and method]\label{rem:cor}
 Hypothesis~4.3 of version~2 asked for this estimate with $1+o(1)$ in place of $K_0$, on
@@ -823,7 +833,8 @@ high degree}, European J.\ Combin.\ \textbf{11} (1990), 565--580.
 %  3. "What this paper contains", punto 3: "the two hypotheses" -> "the two
 %     inputs, proved in Appendix A"; agregar las ventanas disjuntas.
 %  4. "Note on version 1": agregar que la v2 dejaba dos hipotesis, llegaba a
-%     n^{1/2-eps} y que la v3 las prueba. "the unproved local limit input
+%     n^{1/2-eps} y que la v3 las prueba: la primera a sus escalas, la segunda
+%     con un factor constante en lugar de 1+o(1). "the unproved local limit input
 %     (Hypothesis 4.1)" -> citar la Proposicion 4.1.
 %  5. Seccion 4, comienzo: la ventana pasa a w = omega*y^{-1/2}, con (4.1) de
 %     este texto. "By Chernoff, a.a.s. M = wn(1+o(1))" -> definir ventana

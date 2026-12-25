@@ -9,6 +9,36 @@ cortes por el cupo de Claude. La línea de estado de cada uno, textual, está en
 Por eso las etiquetas de abajo salen del criterio del objetivo, no de una revisión propia: **PROBADO o REFUTADO sólo
 con gate de otro agente; si no, PARCIAL**, diga lo que diga el autor.
 
+**Después (25/12):** la coordinadora leyó enteros los 150 informes. Registro fila por fila en
+`LECTURA_coordinadora.md`. **Ningún cuerpo contradice su línea de estado**, así que `ESTADOS_20_a_169.md` no cambió y
+las etiquetas de abajo siguen en pie. Los archivos Lean siguen sin abrir. Lo que la lectura agrega:
+
+- **Gates que no fueron cruzados o ciegos:** 37 es del mismo modelo que 17; 58, que el gate 14; 59, que 17 y 19. Los
+  conciliadores 99, 101, 103 y 105 y el gate 48 no fueron ciegos. En 45, 46 filas las decidió sólo el conciliador.
+  El gate 127 no fue ciego y cubre sólo los circulantes.
+- **Línea 1:** el 249 cuenta líneas. Sin el recorte 02 varias filas quedan en `exp₅`, y en el literal de Howe, en
+  `exp₇`. Los umbrales explícitos en Lean (49–57, 106–115) fijan «parámetro → `N₀`»; la altura en `C` sigue siendo
+  lectura. 108 y 109 no son independientes de 49, 61 y 51; 110 y 112 tratan la misma fila. 116 no concilió la tensión
+  entre 40 y 65.
+- **Mapa de la prueba (130–166):** compilan sin gate y sin integrar lemas locales de 131, 135, 137, 139, 141 y 159,
+  la constante de Marton `32·m³` (153) y `30·m³+1` (155), y las constantes del potencial de 163, que llegan a
+  `Bounty.target`. Ninguno baja una altura. 153 y 155 son dos vías que nadie combinó; 137 y 163, dos variantes sin
+  comparar. Mover el exponente `1/5` pide un Marton con mejor dependencia en `q` (147, 151, 163). Las constantes «de la
+  literatura» de 151 y 156 son de memoria: no citarlas. Los `∀ᶠ` de la rama directa pasan por `Tiny`, sin umbral
+  escrito (158, 160, 162, 164), y 165 marca tres `.exists` sin número. 166 lista siete lemas sin uso.
+- **Línea 4:** un REFUTADO de autor más refutador no tiene gate aparte: queda PARCIAL. 43 muestra que L41 equivale al
+  objetivo. 82 y 96 refutan `g_{√n} = Ω(n)`. Deslices a no copiar: `F(G(n,½)) ≈ √n` en 77, 79 y 81 (Krivelevich,
+  Sudakov y Wormald dan `n^{2/3}`), un inciso de 92, y 87 omite la densidad.
+- **Paper A:** 72 y 86 dicen que la hipótesis (i) de `thm:reduction`, el Problema (P), es falsa. 86 la deduce de la
+  barrera `H_r` del 11/11 y del Teorema A, que ya estaban en el repo. Los manuscritos no lo reflejan.
+- **v3:** 118 muestra que tampoco la forma de N1 es nueva; 123 da el texto de la salvedad del resumen. Las dos cosas
+  se aplicaron al `.tex` el 25/12. El refuerzo a `1+o(1)` de 123 §4 no tiene gate.
+- **Citas:** 121 lee `n^δ` en Bukh–Sudakov donde el repo cita `1/5` fijo; 90 marca una discrepancia de umbrales en
+  Alon–Friedland–Kalai; 126 deja N″ módulo Barvinok–Hartigan 1.4 y K1.
+- **Incidentes:** nueve frentes dejaron scripts en `/tmp` de la VM (33, 43, 58, 87, 95, 123, 131, 135, 159).
+
+Qué vale y dónde quedó aplicado: `APLICADO.md`. Dónde está cada dato: `DATOS.md`.
+
 ## Línea 1 · ¿la tasa con `log₄` es teorema? No. Sigue siendo lectura, y no apareció ningún umbral mayor
 
 - Las 249 líneas con `∀ᶠ` de `Part000`–`Part036` se leyeron dos veces por rango, con modelos distintos (20 a 33), y se

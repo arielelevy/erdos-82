@@ -32,6 +32,18 @@
 >   y pasan gate (167, 169); que 40 baje el umbral a `exp₃` es lectura. ⛔ Sacar el cuello de `pattern_uniform`
 >   cambiando `senders` o el 27 (39; gate 168). **Sin gate, PARCIAL:** los umbrales explícitos en Lean (49–57,
 >   106–115), `c = 10⁻⁶` candidata (67) y la inversión en papel (68). Ninguna de las 16 rutas hacia `n^c` avanzó.
+>   **Cierre de la lectura (25/12):** la coordinadora leyó enteros los 150 informes de las tandas 3 a 8
+>   (`review/enjambre/LECTURA_coordinadora.md`); ningún cuerpo contradice su línea de estado. Qué resultado vale, con
+>   qué evidencia y dónde quedó aplicado: `review/enjambre/APLICADO.md`. Dónde está cada dato: `review/enjambre/DATOS.md`.
+>   Los informes 130–166 son un mapa de los 37 archivos de la prueba (lectura de un agente por archivo). **Compilan sin
+>   gate y sin integrar, PARCIAL:** lemas locales de 131, 135, 137, 139, 141 y 159; la constante de Marton `32·m³` (153)
+>   y `30·m³+1` (155) en lugar de `64·m³`; y las constantes del potencial de 163, que llegan a `Bounty.target`. Ninguno
+>   baja una altura. El exponente `1/5` de la tasa candidata viene de `1/α_q ≍ q³`: moverlo pide un Marton con mejor
+>   dependencia en `q`. No citar las constantes «de la literatura» que dan 151 y 156: son de memoria.
+>   **Paper A:** 72 y 86 dicen que la hipótesis (i) de `thm:reduction` (Problema (P)) es falsa; 86 la deduce de la
+>   barrera `H_r` del 11/11 y del Teorema A, ya en el repo. Sin gate propio: revisión ciega pedida por Ariel el 25/12.
+>   **El manuscrito no se toca sin su decisión.** Pendiente aparte: 121 ve `n^δ` donde el repo cita `1/5` fijo en
+>   Bukh–Sudakov (hay que abrir el PDF).
 > - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): el paso 2 de R se deduciría de Alon–Linial–Meshulam
 >   1991, Prop. 4.1 (**fuente sin leer acá**), y un caso de K1 lo cubriría Isaev–McKay 2025 (arXiv:2508.18731), no
 >   citado en K ni en la v3. Citas propuestas y **sin aplicar**: `review/nube/CITAS_PROPUESTAS.md`.
@@ -50,8 +62,9 @@
 >   Las ventanas disjuntas también son suyas. N ya está en `v3_propuesta.tex` (`GATE_v3.md`, un agente: pasa; sin compilar).
 >   Su material nuevo, apéndice incluido, **no tiene revisión a mano**, y el texto lo dice.
 >   Segundo gate de N, de una sesión en la nube (`review/nube/GATE2_N.md`): pasa con H y K1 supuestas, y la v3
->   enuncia lo mismo que N. **Pendiente en la v3:** el resumen dice que las dos hipótesis «are proved here»; para la
->   4.3 se prueba `K₀` donde la v2 pedía `1+o(1)`, y falta esa salvedad (l. 71). `c` es vacua a todo `n` accesible.
+>   enuncia lo mismo que N. **Aplicado en la v3 el 25/12:** la salvedad de que la 4.3 se prueba con `K₀` donde la v2
+>   pedía `1+o(1)` (resumen e introducción; informe 123 §3), y la nota de que la forma de la Prop. 4.3 tampoco es nueva
+>   frente al borrador de Charroin (118). Estado y pendientes de la v3: `paper/v3/LEEME.md`. `c` es vacua a todo `n` accesible.
 > - Ramas R y V (`c540774b`, ola 2): los dos primeros lemas están **probados, con gate de un agente**
 >   (`review/2026-12-23/ramas_RV/GATE_RV.md`). R: diversidad + Fourier. V: reducción a E₁. Bajo `F ≤ K log n` las
 >   dos son vacuas para `n` grande, y ninguna acerca una tasa. Ariel aceptó la ola el 23/12 con un desvío: un solo
@@ -138,11 +151,15 @@
 > ⛔ Enterrados: EST sin spread, COLAPSO A1, cota 3/5 en cografos, «toda obstrucción es sustitución».
 > **Cómputo: PROHIBIDO en la PC local** (orden de Ariel); va a la VM. **Al 23/12 la que se usa es `erdos4`**
 > (F80als_v7, grupo `ERDOS_EUS2`, eastus2, suscripción MPN «Azure PC 6», con `--subscription`, por `az vm run-command`). Es compartida: avisar a la supervisora antes de
-> prenderla y desasignarla al terminar. La de noviembre era `erdos3`, hoy sin arrancar
-> (F80als_v7, `ERDOS_WUS2`/westus2, IP <IP-RETIRADA>, `azureuser`, `secretos/erdos_key.pem`,
-> suscripción Visual Studio Enterprise del tenant innerBI; `az login --tenant e4644ccc-…` si no
-> se ve). `erdos`/`erdos2` ya no existen: la sección de infraestructura de abajo es histórica en
-> eso. Python local: `python` del PATH (3.15.2 el 23/12; tiene numpy y pypdf, **no** ortools ni matplotlib).
+> prenderla y desasignarla al terminar. Quedó desasignada el 25/12 a las 04:09 UTC; Ariel espera que esa suscripción
+> deje de andar, así que antes del próximo uso hay que ver qué suscripción queda en pie. Lo que había en ella y dónde
+> está ahora: `review/enjambre/DATOS.md`. La de noviembre era `erdos3`
+> (F80als_v7, `ERDOS_WUS2`/westus2, `azureuser`, suscripción Visual Studio Enterprise del tenant innerBI).
+> ⛔ **`erdos3` NO se usa hasta el 31/12/2026 inclusive** (Ariel, 25/12): no prenderla ni mandarle trabajo. Gasta el
+> crédito de la suscripción de innerBI, que tiene tope; si se agota se caen servicios de otros proyectos. Lo pesado
+> tampoco va a la PC: se posterga o se le pregunta a Ariel. El `reverificar_qa` de la ola 2, que depende de trazas
+> guardadas en `erdos3`, queda postergado. `erdos`/`erdos2` ya no existen: la sección de infraestructura de abajo es
+> histórica en eso. Python local: `python` del PATH (3.15.2 el 23/12; tiene numpy y pypdf, **no** ortools ni matplotlib).
 > «Factory» = objetivos y olas de Lienzo (objetivo `ab6c5cbfba82a725448b33f3`).
 > Próxima ronda pedida por Ariel: todo el esfuerzo sobre #82, blanco TC-2/endgame.
 

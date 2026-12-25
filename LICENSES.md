@@ -15,7 +15,8 @@ Apache 2.0). The original proof belongs to its authors. The changes made here ar
 `review/enjambre/`.
 
 **Work by others.** Short quotations from papers belong to their authors. Older commits contain copies of third-party
-articles that were later removed. They are not covered by these licenses.
+articles that were later removed, and one is still in the tree. They are not covered by these licenses. Their references and
+the license of each one are in [`documentos/REFERENCIAS_articulos_ajenos.md`](documentos/REFERENCIAS_articulos_ajenos.md).
 
 **How to cite.** Ariel Levy, *Erdős Problem #82: working notes on regular induced subgraphs*, 2026,
 <https://github.com/arielelevy/erdos-82>. For the type-based model, cite arXiv:2608.08169.

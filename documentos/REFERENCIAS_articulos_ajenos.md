@@ -1,7 +1,7 @@
 # Artículos ajenos que estuvieron en este repo
 
 25/12/2026. Referencias y licencias de los 27 artículos de otros autores que se versionaron enteros (8 PDF y 20 textos
-extraídos; uno está dos veces). Los PDF y los textos de `O1_lit/` salieron del árbol en `70fad20`.
+extraídos; uno está dos veces). Los PDF y los textos de `O1_lit/` salieron del árbol en `70fad20`; no queda ninguna copia en él.
 El 25/12/2026 se reescribió el historial y se sacaron de él los 21 artículos que no se pueden redistribuir o están sin confirmar
 (22 archivos, incluido `codigo/kssstxt.txt`). Los 6 con CC BY 4.0 siguen en el historial.
 

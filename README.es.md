@@ -8,9 +8,10 @@ Cuaderno de trabajo de Ariel Levy, de julio a diciembre de 2026, hecho con agent
   siempre? Erdős, Fajtlowicz y Staton preguntaron, hacia 1980, si su tamaño tiene que crecer más rápido que `log n`.
 - **Lo resolvieron otros.** En diciembre de 2026 Will Howe, Grant Huffman, Jensen Kohlmeyer y Liam Kruer dieron una
   prueba formal en Lean de que sí. Nosotros no encontramos esa prueba.
-- **Qué aporta este repo.** Una recompilación independiente de su prueba, tres cambios sobre ella que compilan y bajan
-  sus umbrales según nuestra lectura, pruebas en borrador para un modelo aleatorio, y el registro de lo que intentamos y
-  de lo que se cayó.
+- **Qué aporta este repo.** Una recompilación independiente de su prueba, [cuatro recortes](#los-cuatro-recortes) sobre
+  ella con los que el teorema sigue saliendo en Lean, pruebas en borrador para un modelo aleatorio, y el registro de lo
+  que intentamos y de lo que se cayó. Que un recorte compile no prueba que el umbral haya mejorado. Según nuestra lectura
+  algunos lo bajan; nadie lo probó.
 - **Qué sigue abierto.** Una tasa explícita para `F(n)/log n` y una cota de potencia `F(n) ≥ n^c`.
 
 Casi todas las revisiones de acá las hizo **un solo agente de IA**. Nada tiene revisión por pares. La mayoría de las
@@ -34,12 +35,23 @@ entre ellos, y todos los grados tienen que coincidir. `F(n)` es el mínimo de `F
 | Resultado | Estado | Leer |
 |---|---|---|
 | **La prueba de #82** | Ajena. Un port público compila en Lean 4.36.0 sólo con `propext`, `Classical.choice` y `Quot.sound`. La recompilamos desde un clon fresco y cotejamos el enunciado con `formal-conjectures`. No pudimos conseguir el envío original | [procedencia](review/2026-12-23/A_procedencia.md), [recompilación](review/2026-12-23/B_recompilacion.md) |
-| **Tres cambios sobre esa prueba** | Compilan hasta el teorema final. A cada uno lo revisó un agente de IA | [qué vale](review/enjambre/APLICADO.md) |
+| **Cuatro recortes sobre esa prueba** | El teorema sigue saliendo en Lean; el 01 sólo llegó en un archivo junto con 02 y 03. A cada uno lo revisó un agente de IA | [tabla](#los-cuatro-recortes), [qué vale](review/enjambre/APLICADO.md) |
 | **Una tasa explícita** | **Lectura, no teorema.** Ver [más abajo](#la-prueba-por-dentro) | [lectura de umbrales](review/enjambre/TANDAS_3_A_8.md) |
 | **Las dos hipótesis de arXiv:2608.08169 v2** | Pruebas en borrador, revisadas por un agente cada vez. La 4.3 se prueba con un factor constante donde la v2 pedía `1+o(1)` | [4.1](review/2026-12-23/H_hipotesis_4_1.md), [4.3](review/2026-12-23/I_hipotesis_4_3.md), [límite local](review/2026-12-23/K_llt_una_copia.md) |
 | **`F(G) ≥ c√n` en el modelo aleatorio por tipos** | Prueba en borrador, `c` sin calcular. **La prioridad del orden `√n` es de François Charroin**: su borrador, anterior, lo afirma con constante explícita | [nota](review/2026-12-23/N_solapamiento_lineal.md), [su borrador](https://github.com/FrancoisCharroin/levy-regular-induced-subgraphs) |
 | **No hay paso uniforme que contraiga la dispersión de grados** | Borrador. Responde que no a una pregunta nuestra; un grafo explícito de 8 vértices ya resuelve el caso de las mitades. Lo revisó un agente de IA | [revisión](review/2026-12-25/REVISION_paperA_hipotesis_i.md) |
-| **108 valores exactos de `F`** | Certificados, con verificador independiente | [datos y código](paper/publicados/gist_108/README.md) |
+| **`F(G)` de 108 grafos del modelo por tipos** | Exacto, certificado con CP-SAT. No son valores de `F(n)` | [datos y código](paper/publicados/gist_108/README.md) |
+
+**¿Alcanza el factor constante de la 4.3 para `c√n`?** Sí, hasta donde llega el borrador. Se usa en el segundo momento
+dentro de una ventana de tipos, para solapamientos `2 ≤ κ ≤ c₀y` de dos conjuntos de `y` vértices. Da una probabilidad
+acotada por abajo, y las ventanas disjuntas la llevan cerca de 1 ([nota, §4](review/2026-12-23/N_solapamiento_lineal.md),
+prueba del Teorema 1.4 en [`paper/v3/main.tex`](paper/v3/main.tex)). Pasó dos revisiones de un agente cada una
+([primera](review/2026-12-23/GATE_N.md), [segunda](review/nube/GATE2_N.md)); la segunda supone la hipótesis 4.1 y el
+límite local de una copia.
+
+**Qué comprueban los 108 valores.** [`verificar_108.py`](paper/publicados/gist_108/verificar_108.py) reconstruye cada grafo
+guardado, pide un conjunto regular de orden `F` cuyo tamaño y grados se chequean fuera del solver, y exige `INFEASIBLE` en
+`F+1` para todo grado. La cota superior confía en CP-SAT.
 
 Los papers, y cuáles son públicos, están en [`paper/README.md`](paper/README.md).
 
@@ -71,8 +83,9 @@ ese umbral baja de siete a cuatro exponenciales iteradas, y tres lemas lo mantie
   ([39](review/enjambre/39_recorte_pattern_uniform.md), revisado por un agente).
 - `prior_density`: el [recorte 40](review/enjambre/40_recorte_prior_density.md) compila hasta el teorema final y lo
   revisó un agente. Que baje el umbral es lectura. Si la lectura vale, la candidata pasaría a `log₃`.
-- `tilt_window`: el [recorte 02](review/enjambre/02_tasa_choose_width.md) achica lo que recibe. El lema mismo no tiene ningún
-  recorte revisado en Lean.
+- `tilt_window`: el [recorte 02](review/enjambre/02_tasa_choose_width.md) achica lo que recibe.
+  El [recorte 01](review/enjambre/01_tasa_tilt_window.md) cambia el lema mismo, pero según nuestra lectura no baja nada
+  sumado a 02 y 03.
 
 Hacia `F(n) ≥ n^c` probamos 17 rutas: 0 probadas, 2 refutadas, 3 cortadas y 12 parciales. Ninguna avanzó. Ese resumen
 ([174](review/enjambre/174_cierre_lineas_3_y_4.md)) es de un solo agente y no tiene revisión.
@@ -120,12 +133,29 @@ Marton, PFR) devuelve estructura de subgrupo.
 
 El teorema es cualitativo: dice que hay un umbral, no dónde está. Leímos dos veces los 249 filtros «para todo `n`
 grande», con modelos distintos. Tal como está la prueba, el mayor umbral que leímos tiene siete exponenciales iteradas.
-Con dos de nuestros cambios (02 y 03) ningún lector encontró uno por encima de cuatro. Eso sugiere la tasa candidata
+Con dos de nuestros recortes (02 y 03) ningún lector encontró uno por encima de cuatro. Eso sugiere la tasa candidata
 
 > `F(n) ≥ c · log n · (log₄ n)^{1/5} / (log₅ n)^{6/5}`, con `log_k` el logaritmo iterado `k` veces.
 
-**Es una lectura, no un teorema.** El Lean no expone el umbral y `c` no está calculada. Convertir la lectura en prueba
-pide rehacer los umbrales con testigos explícitos.
+**Es una lectura, no un teorema.** Para que lo sea falta probar un umbral explícito `N(A)`, desde el cual
+`F(n) ≥ A·log n`, con su dependencia en `A`: testigos explícitos donde el Lean sólo dice que existen, todos los umbrales
+compuestos, y las constantes ocultas calculadas (de ellas sale `c`). El paso de ese umbral a la tasa ya está hecho en
+papel, no en Lean ([68](review/enjambre/68_inversion_en_papel.md), revisado por un agente en
+[172](review/enjambre/172_gate_65_68_69.md)).
+
+### Los cuatro recortes
+
+| Recorte | Qué cambia | Hasta dónde compila | Lo revisó (un agente cada vez) | Umbral (**lectura**) |
+|---|---|---|---|---|
+| [01](review/enjambre/01_tasa_tilt_window.md) | el exponente 80 de la tolerancia depende de `C` | solo, un lema local; teorema final con 02 y 03 | [19](review/enjambre/19_gate_tilt_window.md) (Opus 5.6), [167](review/enjambre/167_gate_de_38.md) (Fable 5.2) | sumado a 02 y 03 no baja nada |
+| [02](review/enjambre/02_tasa_choose_width.md) | otro testigo en `choose_sparse`: un peso pasa de exponencial a polinomial | teorema final | [15](review/enjambre/15_gate_lean_choose_sparse.md) (Opus 5.6) | con 03, de siete a cuatro exponenciales |
+| [03](review/enjambre/03_tasa_get_smalls.md) | los cuatro bloques se extraen a la vez | teorema final | [14](review/enjambre/14_gate_lean_extraccion_simultanea.md) (Fable 5.2) | solo, de siete a cinco |
+| [40](review/enjambre/40_recorte_prior_density.md) | un orden de momento más corto en `prior_density` | teorema final | [169](review/enjambre/169_gate_de_40.md) (Fable 5.2) | con 02 y 03, de cuatro a tres |
+
+Se compilaron juntos: 01 + 02 + 03 en [`Tres.lean`](review/enjambre/_gate38/Tres.lean), y 02 + 03 + 40 en
+[`Todo40.lean`](review/enjambre/_gate40/Todo40.lean). No consta ningún archivo que compile 01 y 40 juntos. La última
+columna sale de los informes [16](review/enjambre/16_umbral_con_los_dos_recortes.md), 03, 40 y
+[170](review/enjambre/170_gate_veredicto_linea_1.md); las revisiones del Lean no la cubren.
 
 Cuatro de los ingredientes habían aparecido acá por separado: la hipótesis de Ramsey, los vecindarios ricos, las filas
 como vectores sobre `F₂` y los grados módulo `q`. No teníamos el teorema inverso, y contábamos conjuntos regulares donde

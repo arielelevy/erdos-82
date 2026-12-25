@@ -14,12 +14,13 @@ Jensen Kohlmeyer and Liam Kruer, taken from the public port at
 Apache 2.0). The original proof belongs to its authors. The changes made here are described in the reports of
 `review/enjambre/`.
 
-**Work by others.** Short quotations from papers belong to their authors. Older commits contain copies of third-party
-articles that were later removed, and one is still in the tree. They are not covered by these licenses. Their references and
-the license of each one are in [`documentos/REFERENCIAS_articulos_ajenos.md`](documentos/REFERENCIAS_articulos_ajenos.md).
+**Work by others.** Short quotations from papers belong to their authors. No copy of a third-party article is in the tree.
+Older commits still contain the six published under CC BY 4.0; the other copies were also removed from the history. None of
+them is covered by these licenses. Their references and the license of each one are in [`documentos/REFERENCIAS_articulos_ajenos.md`](documentos/REFERENCIAS_articulos_ajenos.md).
 
 **How to cite.** Ariel Levy, *Erdős Problem #82: working notes on regular induced subgraphs*, 2026,
 <https://github.com/arielelevy/erdos-82>. For the type-based model, cite arXiv:2608.08169.
+The same data, in machine-readable form, is in [`CITATION.cff`](CITATION.cff).
 
 *En español: textos, figuras y datos con CC BY 4.0; código con MIT; archivos Lean con Apache 2.0, porque parten de un
 port con esa licencia.*

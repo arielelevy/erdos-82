@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use these notes, please cite them as below. For the type-based model, cite arXiv:2608.08169."
+title: "Erdős Problem #82: working notes on regular induced subgraphs"
+authors:
+  - family-names: "Levy"
+    given-names: "Ariel"
+repository-code: "https://github.com/arielelevy/erdos-82"
+references:
+  - type: generic
+    title: "The lower-bound problem for regular induced subgraphs of type-based random graphs"
+    authors:
+      - family-names: "Levy"
+        given-names: "Ariel"
+    year: 2026
+    url: "https://arxiv.org/abs/2608.08169"

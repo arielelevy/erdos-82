@@ -213,8 +213,8 @@ CAMINOS = [
     ("5. La prueba de #82 y su tasa", "5. The proof of #82 and its rate", [
         ("aj", 3, "Prueba formal de Howe, Huffman, Kohlmeyer y Kruer. Acá se recompiló.",
          "Formal proof by Howe, Huffman, Kohlmeyer and Kruer. Recompiled here."),
-        ("ok", 4, "Tres recortes de esa prueba compilan hasta el teorema final.",
-         "Three trims of that proof compile up to the final theorem."),
+        ("ok", 4, "Cuatro recortes de esa prueba compilan hasta el teorema final.",
+         "Four trims of that proof compile up to the final theorem."),
         ("par", 4, "La lectura de sus umbrales sugiere una tasa explícita. No es teorema.",
          "Reading its thresholds suggests an explicit rate. Not a theorem."),
     ]),

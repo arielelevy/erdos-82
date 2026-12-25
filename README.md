@@ -8,8 +8,9 @@ Working notes by Ariel Levy, July to December 2026, written with AI agents.
   Erdős, Fajtlowicz and Staton asked, around 1980, whether its size must grow faster than `log n`.
 - **It was solved by others.** In December 2026 Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer gave a formal
   proof in Lean that it does. We did not find that proof.
-- **What this repository adds.** An independent recompilation of their proof, three changes to it that compile and lower
-  its thresholds as we read them, draft proofs for a random model, and a record of what we tried and what failed.
+- **What this repository adds.** An independent recompilation of their proof, [four trims](#the-four-trims) of it with
+  which the theorem still follows in Lean, draft proofs for a random model, and a record of what we tried and what failed.
+  That a trim compiles does not show that the threshold improved. We read that some lower it; nobody has proved that.
 - **What is still open.** An explicit rate for `F(n)/log n`, and a power bound `F(n) ≥ n^c`.
 
 Almost every check here was made by **a single AI agent**. Nothing here has been peer reviewed. Most notes are in
@@ -34,12 +35,23 @@ them, and all degrees must agree. `F(n)` is the minimum of `F(G)` over all graph
 | Result | Status | Read |
 |---|---|---|
 | **The proof of #82** | By others. A public port compiles in Lean 4.36.0 with only `propext`, `Classical.choice` and `Quot.sound`. We recompiled it from a fresh clone and compared the statement with `formal-conjectures`. We could not obtain the original submission | [provenance](review/2026-12-23/A_procedencia.md), [recompilation](review/2026-12-23/B_recompilacion.md) |
-| **Three changes to that proof** | They compile up to the final theorem. Each was reviewed by one AI agent | [what holds](review/enjambre/APLICADO.md) |
+| **Four trims of that proof** | The theorem still follows in Lean; trim 01 has reached it only in a file with 02 and 03. Each was reviewed by one AI agent | [table](#the-four-trims), [what holds](review/enjambre/APLICADO.md) |
 | **An explicit rate** | **A reading, not a theorem.** See [below](#inside-the-proof) | [threshold reading](review/enjambre/TANDAS_3_A_8.md) |
 | **The two hypotheses of arXiv:2608.08169 v2** | Draft proofs, single-agent AI reviews. Hypothesis 4.3 is proved with a constant factor where v2 asked for `1+o(1)` | [4.1](review/2026-12-23/H_hipotesis_4_1.md), [4.3](review/2026-12-23/I_hipotesis_4_3.md), [local limit theorem](review/2026-12-23/K_llt_una_copia.md) |
 | **`F(G) ≥ c√n` in the type-based random model** | Draft proof, `c` not computed. **François Charroin has priority for the order `√n`**: his earlier draft claims it with an explicit constant | [note](review/2026-12-23/N_solapamiento_lineal.md), [his draft](https://github.com/FrancoisCharroin/levy-regular-induced-subgraphs) |
 | **No uniform contraction step for the degree spread** | Draft. A negative answer to a question of our own; an explicit graph on 8 vertices already settles the halving case. Reviewed by one AI agent | [review](review/2026-12-25/REVISION_paperA_hipotesis_i.md) |
-| **108 exact values of `F`** | Certified, with an independent verifier | [data and code](paper/publicados/gist_108/README.md) |
+| **`F(G)` for 108 graphs of the type-based model** | Exact, certified with CP-SAT. They are not values of `F(n)` | [data and code](paper/publicados/gist_108/README.md) |
+
+**Is the constant factor in 4.3 enough for `c√n`?** Yes, as far as the draft goes. It is used in the second moment inside
+one window of types, for overlaps `2 ≤ κ ≤ c₀y` of two sets of `y` vertices. It gives a probability bounded below, and
+disjoint windows bring it close to 1 ([note, §4](review/2026-12-23/N_solapamiento_lineal.md), proof of Theorem 1.4 in
+[`paper/v3/main.tex`](paper/v3/main.tex)). Two single-agent reviews passed it
+([first](review/2026-12-23/GATE_N.md), [second](review/nube/GATE2_N.md)); the second assumes hypothesis 4.1 and the
+one-copy local limit theorem.
+
+**What the 108 values check.** [`verificar_108.py`](paper/publicados/gist_108/verificar_108.py) rebuilds each stored graph,
+asks for a regular set of order `F` whose size and degrees are checked outside the solver, and requires `INFEASIBLE` at
+`F+1` for every degree. The upper bound trusts CP-SAT.
 
 The papers, and which of them are public, are listed in [`paper/README.md`](paper/README.md).
 
@@ -73,8 +85,9 @@ bring that threshold down from seven to four iterated exponentials, and three le
 - `prior_density`: [trim 40](review/enjambre/40_recorte_prior_density.md) compiles up to the final theorem and was
   reviewed by one agent. That it lowers the threshold is a reading. If the reading holds, the candidate would move to
   `log₃`.
-- `tilt_window`: [trim 02](review/enjambre/02_tasa_choose_width.md) shrinks what it receives. The lemma itself has no reviewed
-  trim in Lean.
+- `tilt_window`: [trim 02](review/enjambre/02_tasa_choose_width.md) shrinks what it receives.
+  [Trim 01](review/enjambre/01_tasa_tilt_window.md) changes the lemma itself, but as we read it, it lowers nothing on top
+  of 02 and 03.
 
 Towards `F(n) ≥ n^c` we tried 17 routes: 0 proved, 2 refuted, 3 cut and 12 partial. None moved forward. That summary
 ([174](review/enjambre/174_cierre_lineas_3_y_4.md)) is by a single agent and has not been reviewed.
@@ -121,12 +134,29 @@ returns subgroup structure.
 
 The theorem is qualitative: it says that a threshold exists, not where. We read all 249 “for all large `n`” filters
 twice, with different models. As the proof stands, the largest threshold we read is seven iterated exponentials high.
-With two of our changes (02 and 03) no reader found one above four. That suggests the candidate rate
+With two of our trims (02 and 03) no reader found one above four. That suggests the candidate rate
 
 > `F(n) ≥ c · log n · (log₄ n)^{1/5} / (log₅ n)^{6/5}`, where `log_k` is the logarithm iterated `k` times.
 
-**This is a reading, not a theorem.** The Lean code does not expose the threshold, and `c` is not computed. Turning the
-reading into a proof means redoing the thresholds with explicit witnesses.
+**This is a reading, not a theorem.** To make it one, what is missing is a proof of an explicit threshold `N(A)`, from
+which `F(n) ≥ A·log n`, with its dependence on `A`: explicit witnesses where the Lean code only says that they exist, all
+thresholds composed, and the hidden constants computed (`c` follows from them). Going from that threshold to the rate is
+already done on paper, not in Lean ([68](review/enjambre/68_inversion_en_papel.md), reviewed by one agent in
+[172](review/enjambre/172_gate_65_68_69.md)).
+
+### The four trims
+
+| Trim | What changes | How far it compiles | Reviewed by (one agent each) | Threshold (**a reading**) |
+|---|---|---|---|---|
+| [01](review/enjambre/01_tasa_tilt_window.md) | the exponent 80 of the tolerance depends on `C` | alone, a local lemma; final theorem with 02 and 03 | [19](review/enjambre/19_gate_tilt_window.md) (Opus 5.6), [167](review/enjambre/167_gate_de_38.md) (Fable 5.2) | lowers nothing on top of 02 and 03 |
+| [02](review/enjambre/02_tasa_choose_width.md) | another witness in `choose_sparse`: a weight goes from exponential to polynomial | final theorem | [15](review/enjambre/15_gate_lean_choose_sparse.md) (Opus 5.6) | with 03, from seven to four exponentials |
+| [03](review/enjambre/03_tasa_get_smalls.md) | the four blocks are extracted at once | final theorem | [14](review/enjambre/14_gate_lean_extraccion_simultanea.md) (Fable 5.2) | alone, from seven to five |
+| [40](review/enjambre/40_recorte_prior_density.md) | a shorter moment order in `prior_density` | final theorem | [169](review/enjambre/169_gate_de_40.md) (Fable 5.2) | with 02 and 03, from four to three |
+
+Compiled together: 01 + 02 + 03 in [`Tres.lean`](review/enjambre/_gate38/Tres.lean), and 02 + 03 + 40 in
+[`Todo40.lean`](review/enjambre/_gate40/Todo40.lean). No file we know of compiles 01 and 40 together. The last column comes
+from reports [16](review/enjambre/16_umbral_con_los_dos_recortes.md), 03, 40 and
+[170](review/enjambre/170_gate_veredicto_linea_1.md); the reviews of the Lean code do not cover it.
 
 Four of the ingredients had appeared here separately: the Ramsey assumption, rich neighbourhoods, rows as vectors over
 `F₂`, and degrees modulo `q`. We did not have the inverse theorem, and we were counting regular sets where they build one.

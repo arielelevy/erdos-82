@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1396" width="760" height="1396" role="img" aria-labelledby="t d">
+  <title id="t">Inside the proof of #82</title>
+  <desc id="d">Four blocks: the inverse theorem feeds the direct branch and the main construction; the direct branch proves Trials, which the main construction uses to reach the theorem. Next to each block, the work done in this repository. Below, the height of the thresholds as read: seven exponentials, or four with two trims.</desc>
+  <style>
+    text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; font-size: 22px; }
+    .h1 { font-size: 29px; font-weight: 700; }
+    .h2 { font-size: 25px; font-weight: 700; }
+    .b { font-weight: 700; }
+    .g { fill: #475569; }
+    .c { text-anchor: middle; }
+    .fondo { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+    .panel { fill: #f1f5f9; }
+    .bloque { fill: #e0ecff; stroke: #2563eb; stroke-width: 2; }
+    .riel { stroke: #94a3b8; stroke-width: 4; fill: none; }
+    .guia { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 3 6; }
+    .flecha { stroke: #475569; stroke-width: 3; fill: none; }
+    .punta { fill: #475569; }
+    .ok { fill: #15803d; } .par { fill: #b45309; } .no { fill: #b91c1c; }
+    .fin { fill: #64748b; } .aj { fill: #2563eb; }
+    .hueco { fill: #ffffff; }
+    .trazo { stroke: #ffffff; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .arista { stroke: #94a3b8; stroke-width: 3; }
+    .arista-si { stroke: #2563eb; stroke-width: 7; }
+    .vert { fill: #ffffff; stroke: #475569; stroke-width: 3; }
+    .vert-si { fill: #2563eb; stroke: #2563eb; stroke-width: 3; }
+    .num-si { fill: #ffffff; font-weight: 700; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e6edf3; }
+      .g { fill: #a8b3c0; }
+      .fondo { fill: #0d1117; stroke: #3d444d; }
+      .panel { fill: #171d26; }
+      .bloque { fill: #14233d; stroke: #58a6ff; }
+      .riel { stroke: #6e7a88; }
+      .guia { stroke: #303842; }
+      .flecha { stroke: #a8b3c0; } .punta { fill: #a8b3c0; }
+      .ok { fill: #3fb950; } .par { fill: #e3a03a; } .no { fill: #ff7b72; }
+      .fin { fill: #8b98a7; } .aj { fill: #58a6ff; }
+      .hueco { fill: #0d1117; }
+      .trazo { stroke: #0d1117; }
+      .arista { stroke: #6e7a88; }
+      .arista-si { stroke: #58a6ff; }
+      .vert { fill: #0d1117; stroke: #a8b3c0; }
+      .vert-si { fill: #58a6ff; stroke: #58a6ff; }
+      .num-si { fill: #0d1117; }
+    }
+  </style>
+  <rect class="fondo" x="1" y="1" width="758" height="1394" rx="12"/>
+  <text x="30" y="48" class="h1">Inside the proof of #82</text>
+  <text x="30" y="82" class="g">Formal proof by Howe, Huffman, Kohlmeyer and Kruer: 37 Lean</text>
+  <text x="30" y="111" class="g">files. The grouping is our reading.</text>
+  <text x="64" y="158" class="b">The proof, theirs</text>
+  <text x="424" y="158" class="b">What we did here</text>
+  <rect class="bloque" x="64" y="176" width="332" height="175" rx="10"/>
+  <text x="80" y="212" class="h2">Inverse theorem</text>
+  <text x="80" y="240" class="g">Part018–026</text>
+  <text x="80" y="272">Entropic Marton (PFR). A</text>
+  <text x="80" y="301">concentrated sum of rows</text>
+  <text x="80" y="330">yields a subgroup.</text>
+  <circle class="par" cx="436" cy="205" r="12"/><path class="hueco" d="M436 197 a8 8 0 0 1 0 16 z"/>
+  <text x="460" y="212">Constant 64·m³ → 32·m³ or</text>
+  <text x="460" y="241">30·m³+1. Compiles, not</text>
+  <text x="460" y="270">reviewed.</text>
+  <rect class="bloque" x="64" y="395" width="332" height="175" rx="10"/>
+  <text x="80" y="431" class="h2">Direct branch</text>
+  <text x="80" y="459" class="g">Part027–036</text>
+  <text x="80" y="491">Scales, degrees mod q and an</text>
+  <text x="80" y="520">exact finish. Proves the</text>
+  <text x="80" y="549">statement “Trials”.</text>
+  <circle class="par" cx="436" cy="424" r="12"/><path class="hueco" d="M436 416 a8 8 0 0 1 0 16 z"/>
+  <text x="460" y="431">Better potential constant</text>
+  <text x="460" y="460">(1/α drops 625-fold).</text>
+  <text x="460" y="489">Compiles, not reviewed.</text>
+  <rect class="bloque" x="64" y="614" width="332" height="220" rx="10"/>
+  <text x="80" y="650" class="h2">Main construction</text>
+  <text x="80" y="678" class="g">Part000–017</text>
+  <text x="80" y="710">Rich neighbourhoods, a</text>
+  <text x="80" y="739">reserve bank, a change of</text>
+  <text x="80" y="768">measure, and gluing. The</text>
+  <text x="80" y="797">three bottlenecks sit here.</text>
+  <circle class="ok" cx="436" cy="643" r="12"/><path class="trazo" d="M430 643 l4 5 l8 -9"/>
+  <text x="460" y="650">Trim 02 (Part009): a</text>
+  <text x="460" y="679">logarithmic witness.</text>
+  <circle class="ok" cx="436" cy="707" r="12"/><path class="trazo" d="M430 707 l4 5 l8 -9"/>
+  <text x="460" y="714">Trim 03 (Part014): four</text>
+  <text x="460" y="743">blocks at once.</text>
+  <circle class="ok" cx="436" cy="771" r="12"/><path class="trazo" d="M430 771 l4 5 l8 -9"/>
+  <text x="460" y="778">Trim 40 (Part013):</text>
+  <text x="460" y="807">prior_density.</text>
+  <rect class="bloque" x="64" y="878" width="332" height="156" rx="10"/>
+  <text x="80" y="914" class="h2">F(n)/log n → ∞</text>
+  <text x="80" y="942" class="g">Part036:261</text>
+  <text x="80" y="974">Qualitative: it gives no</text>
+  <text x="80" y="1003">rate.</text>
+  <circle class="ok" cx="436" cy="907" r="12"/><path class="trazo" d="M430 907 l4 5 l8 -9"/>
+  <text x="460" y="914">Recompiled: only Lean's</text>
+  <text x="460" y="943">three standard axioms.</text>
+  <circle class="ok" cx="436" cy="971" r="12"/><path class="trazo" d="M430 971 l4 5 l8 -9"/>
+  <text x="460" y="978">Q₀ follows as a</text>
+  <text x="460" y="1007">corollary.</text>
+  <path class="flecha" d="M230 351 V383"/><path class="punta" d="M230 394 l-9 -14 h18 z"/>
+  <path class="flecha" d="M230 570 V602"/><path class="punta" d="M230 613 l-9 -14 h18 z"/>
+  <path class="flecha" d="M230 834 V866"/><path class="punta" d="M230 877 l-9 -14 h18 z"/>
+  <path class="flecha" d="M64 263.5 H34 V724.0 H52"/><path class="punta" d="M63 724.0 l-14 -9 v18 z"/>
+  <rect class="panel" x="16" y="1082" width="728" height="218" rx="10"/>
+  <text x="36" y="1118" class="b">From which n does it hold? A reading, not a theorem</text>
+  <text x="36" y="1167">original</text>
+  <rect class="fin" x="204" y="1144" width="36" height="30" rx="4"/>
+  <rect class="fin" x="246" y="1144" width="36" height="30" rx="4"/>
+  <rect class="fin" x="288" y="1144" width="36" height="30" rx="4"/>
+  <rect class="fin" x="330" y="1144" width="36" height="30" rx="4"/>
+  <rect class="fin" x="372" y="1144" width="36" height="30" rx="4"/>
+  <rect class="fin" x="414" y="1144" width="36" height="30" rx="4"/>
+  <rect class="fin" x="456" y="1144" width="36" height="30" rx="4"/>
+  <text x="506" y="1167">7 exponentials</text>
+  <text x="36" y="1209">with 02 and 03</text>
+  <rect class="par" x="204" y="1186" width="36" height="30" rx="4"/>
+  <rect class="par" x="246" y="1186" width="36" height="30" rx="4"/>
+  <rect class="par" x="288" y="1186" width="36" height="30" rx="4"/>
+  <rect class="par" x="330" y="1186" width="36" height="30" rx="4"/>
+  <text x="380" y="1209">4 exponentials</text>
+  <text x="36" y="1252" class="g">Each box is one iterated exponential in the threshold. Trim 40</text>
+  <text x="36" y="1281" class="g">may bring it to 3: a reading, still undecided.</text>
+  <circle class="ok" cx="44" cy="1329" r="12"/><path class="trazo" d="M38 1329 l4 5 l8 -9"/>
+  <text x="68" y="1336">proved or compiled; reviewed by one AI agent</text>
+  <circle class="par" cx="44" cy="1362" r="12"/><path class="hueco" d="M44 1354 a8 8 0 0 1 0 16 z"/>
+  <text x="68" y="1369">compiles without review, or is a reading</text>
+</svg>

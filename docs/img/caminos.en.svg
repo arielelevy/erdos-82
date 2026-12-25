@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 2067" width="760" height="2067" role="img" aria-labelledby="t d">
+  <title id="t">The roads taken, and how each one ended</title>
+  <desc id="d">Five lines of work on a five-stage time axis. Each mark says how a result ended: proved and reviewed by one agent, partial, refuted, closed, or by others.</desc>
+  <style>
+    text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; font-size: 22px; }
+    .h1 { font-size: 29px; font-weight: 700; }
+    .h2 { font-size: 25px; font-weight: 700; }
+    .b { font-weight: 700; }
+    .g { fill: #475569; }
+    .c { text-anchor: middle; }
+    .fondo { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+    .panel { fill: #f1f5f9; }
+    .bloque { fill: #e0ecff; stroke: #2563eb; stroke-width: 2; }
+    .riel { stroke: #94a3b8; stroke-width: 4; fill: none; }
+    .guia { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 3 6; }
+    .flecha { stroke: #475569; stroke-width: 3; fill: none; }
+    .punta { fill: #475569; }
+    .ok { fill: #15803d; } .par { fill: #b45309; } .no { fill: #b91c1c; }
+    .fin { fill: #64748b; } .aj { fill: #2563eb; }
+    .hueco { fill: #ffffff; }
+    .trazo { stroke: #ffffff; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .arista { stroke: #94a3b8; stroke-width: 3; }
+    .arista-si { stroke: #2563eb; stroke-width: 7; }
+    .vert { fill: #ffffff; stroke: #475569; stroke-width: 3; }
+    .vert-si { fill: #2563eb; stroke: #2563eb; stroke-width: 3; }
+    .num-si { fill: #ffffff; font-weight: 700; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e6edf3; }
+      .g { fill: #a8b3c0; }
+      .fondo { fill: #0d1117; stroke: #3d444d; }
+      .panel { fill: #171d26; }
+      .bloque { fill: #14233d; stroke: #58a6ff; }
+      .riel { stroke: #6e7a88; }
+      .guia { stroke: #303842; }
+      .flecha { stroke: #a8b3c0; } .punta { fill: #a8b3c0; }
+      .ok { fill: #3fb950; } .par { fill: #e3a03a; } .no { fill: #ff7b72; }
+      .fin { fill: #8b98a7; } .aj { fill: #58a6ff; }
+      .hueco { fill: #0d1117; }
+      .trazo { stroke: #0d1117; }
+      .arista { stroke: #6e7a88; }
+      .arista-si { stroke: #58a6ff; }
+      .vert { fill: #0d1117; stroke: #a8b3c0; }
+      .vert-si { fill: #58a6ff; stroke: #58a6ff; }
+      .num-si { fill: #0d1117; }
+    }
+  </style>
+  <rect class="fondo" x="1" y="1" width="758" height="2065" rx="12"/>
+  <text x="30" y="48" class="h1">The roads taken, and how each one ended</text>
+  <text x="30" y="80" class="g">Erdős #82, August to December 2026</text>
+  <circle class="ok" cx="44" cy="111" r="12"/><path class="trazo" d="M38 111 l4 5 l8 -9"/>
+  <text x="68" y="118">proved or compiled; reviewed by one AI agent</text>
+  <circle class="par" cx="44" cy="144" r="12"/><path class="hueco" d="M44 136 a8 8 0 0 1 0 16 z"/>
+  <text x="68" y="151">partial, conditional, or a reading</text>
+  <circle class="no" cx="44" cy="177" r="12"/><path class="trazo" d="M39 172 l10 10 M49 172 l-10 10"/>
+  <text x="68" y="184">refuted</text>
+  <rect class="fin" x="33" y="199" width="22" height="22" rx="3"/><path class="trazo" d="M39 210 h10"/>
+  <text x="68" y="217">closed, or no progress</text>
+  <path class="aj" d="M44 229 l14 14 l-14 14 l-14 -14 z"/>
+  <text x="68" y="250">result by others</text>
+  <rect class="panel" x="16" y="291" width="728" height="333" rx="10"/>
+  <text x="36" y="327" class="h2">1. Random model and the √n ceiling</text>
+  <text x="80" y="363" class="c g">Aug</text>
+  <text x="230" y="363" class="c g">Sep–Oct</text>
+  <text x="380" y="363" class="c g">Nov</text>
+  <text x="530" y="363" class="c g">14–23 Dec</text>
+  <text x="680" y="363" class="c g">24–25 Dec</text>
+  <line class="guia" x1="40" y1="391" x2="720" y2="391"/>
+  <line class="riel" x1="63.0" y1="391" x2="530.0" y2="391"/>
+  <circle class="no" cx="63.0" cy="391" r="12"/><path class="trazo" d="M58.0 386 l10 10 M68.0 386 l-10 10"/>
+  <circle class="par" cx="97.0" cy="391" r="12"/><path class="hueco" d="M97.0 383 a8 8 0 0 1 0 16 z"/>
+  <circle class="ok" cx="530.0" cy="391" r="12"/><path class="trazo" d="M524.0 391 l4 5 l8 -9"/>
+  <circle class="no" cx="50" cy="434" r="12"/><path class="trazo" d="M45 429 l10 10 M55 429 l-10 10"/>
+  <text x="76" y="441">v1: our proof of the √n ceiling was not valid. Dyson and</text>
+  <text x="76" y="470">McKay proved it.</text>
+  <circle class="par" cx="50" cy="499" r="12"/><path class="hueco" d="M50 491 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="506">v2: F ≥ n^(1/2−ε) in the model, conditional on two</text>
+  <text x="76" y="535">hypotheses.</text>
+  <circle class="ok" cx="50" cy="564" r="12"/><path class="trazo" d="M44 564 l4 5 l8 -9"/>
+  <text x="76" y="571">Draft: both hypotheses, and F ≥ c√n in the model. Priority</text>
+  <text x="76" y="600">for the order √n is Charroin's.</text>
+  <rect class="panel" x="16" y="646" width="728" height="268" rx="10"/>
+  <text x="36" y="682" class="h2">2. Ramsey as a floor</text>
+  <text x="80" y="718" class="c g">Aug</text>
+  <text x="230" y="718" class="c g">Sep–Oct</text>
+  <text x="380" y="718" class="c g">Nov</text>
+  <text x="530" y="718" class="c g">14–23 Dec</text>
+  <text x="680" y="718" class="c g">24–25 Dec</text>
+  <line class="guia" x1="40" y1="746" x2="720" y2="746"/>
+  <line class="riel" x1="80.0" y1="746" x2="230.0" y2="746"/>
+  <circle class="par" cx="80.0" cy="746" r="12"/><path class="hueco" d="M80.0 738 a8 8 0 0 1 0 16 z"/>
+  <rect class="fin" x="219.0" y="735" width="22" height="22" rx="3"/><path class="trazo" d="M225.0 746 h10"/>
+  <circle class="par" cx="50" cy="789" r="12"/><path class="hueco" d="M50 781 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="796">Two better constants for log n, conditional on an unproved</text>
+  <text x="76" y="825">lemma.</text>
+  <rect class="fin" x="39" y="843" width="22" height="22" rx="3"/><path class="trazo" d="M45 854 h10"/>
+  <text x="76" y="861">Frozen. Homogeneous sets stop at 2·log₂ n, so this road</text>
+  <text x="76" y="890">cannot reach #82.</text>
+  <rect class="panel" x="16" y="936" width="728" height="210" rx="10"/>
+  <text x="36" y="972" class="h2">3. Ramsey as a hypothesis</text>
+  <text x="80" y="1008" class="c g">Aug</text>
+  <text x="230" y="1008" class="c g">Sep–Oct</text>
+  <text x="380" y="1008" class="c g">Nov</text>
+  <text x="530" y="1008" class="c g">14–23 Dec</text>
+  <text x="680" y="1008" class="c g">24–25 Dec</text>
+  <line class="guia" x1="40" y1="1036" x2="720" y2="1036"/>
+  <line class="riel" x1="63.0" y1="1036" x2="97.0" y2="1036"/>
+  <circle class="par" cx="63.0" cy="1036" r="12"/><path class="hueco" d="M63.0 1028 a8 8 0 0 1 0 16 z"/>
+  <rect class="fin" x="86.0" y="1025" width="22" height="22" rx="3"/><path class="trazo" d="M92.0 1036 h10"/>
+  <circle class="par" cx="50" cy="1079" r="12"/><path class="hueco" d="M50 1071 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1086">Lemmas on graphs whose homogeneous sets stay below C·log n.</text>
+  <rect class="fin" x="39" y="1104" width="22" height="22" rx="3"/><path class="trazo" d="M45 1115 h10"/>
+  <text x="76" y="1122">Stopped at a local limit theorem for one fixed graph.</text>
+  <rect class="panel" x="16" y="1168" width="728" height="441" rx="10"/>
+  <text x="36" y="1204" class="h2">4. Deterministic reductions</text>
+  <text x="80" y="1240" class="c g">Aug</text>
+  <text x="230" y="1240" class="c g">Sep–Oct</text>
+  <text x="380" y="1240" class="c g">Nov</text>
+  <text x="530" y="1240" class="c g">14–23 Dec</text>
+  <text x="680" y="1240" class="c g">24–25 Dec</text>
+  <line class="guia" x1="40" y1="1268" x2="720" y2="1268"/>
+  <line class="riel" x1="230.0" y1="1268" x2="697.0" y2="1268"/>
+  <circle class="ok" cx="230.0" cy="1268" r="12"/><path class="trazo" d="M224.0 1268 l4 5 l8 -9"/>
+  <circle class="ok" cx="380.0" cy="1268" r="12"/><path class="trazo" d="M374.0 1268 l4 5 l8 -9"/>
+  <circle class="ok" cx="513.0" cy="1268" r="12"/><path class="trazo" d="M507.0 1268 l4 5 l8 -9"/>
+  <circle class="no" cx="547.0" cy="1268" r="12"/><path class="trazo" d="M542.0 1263 l10 10 M552.0 1263 l-10 10"/>
+  <circle class="no" cx="663.0" cy="1268" r="12"/><path class="trazo" d="M658.0 1263 l10 10 M668.0 1263 l-10 10"/>
+  <rect class="fin" x="686.0" y="1257" width="22" height="22" rx="3"/><path class="trazo" d="M692.0 1268 h10"/>
+  <circle class="ok" cx="50" cy="1311" r="12"/><path class="trazo" d="M44 1311 l4 5 l8 -9"/>
+  <text x="76" y="1318">Structure forced by a small F: graft filter, prime</text>
+  <text x="76" y="1347">quotients.</text>
+  <circle class="ok" cx="50" cy="1376" r="12"/><path class="trazo" d="M44 1376 l4 5 l8 -9"/>
+  <text x="76" y="1383">Halving with a fixed pair is equivalent to #82.</text>
+  <circle class="ok" cx="50" cy="1412" r="12"/><path class="trazo" d="M44 1412 l4 5 l8 -9"/>
+  <text x="76" y="1419">Quantitative lemmas B₂, E₁ and (P).</text>
+  <circle class="no" cx="50" cy="1448" r="12"/><path class="trazo" d="M45 1443 l10 10 M55 1443 l-10 10"/>
+  <text x="76" y="1455">Lemmas A₀, B₀ and C₀.</text>
+  <circle class="no" cx="50" cy="1484" r="12"/><path class="trazo" d="M45 1479 l10 10 M55 1479 l-10 10"/>
+  <text x="76" y="1491">The uniform step of paper A: an 8-vertex graph already</text>
+  <text x="76" y="1520">breaks its halving case.</text>
+  <rect class="fin" x="39" y="1538" width="22" height="22" rx="3"/><path class="trazo" d="M45 1549 h10"/>
+  <text x="76" y="1556">16 routes to F(n) ≥ n^c: eight fail, eight end without a</text>
+  <text x="76" y="1585">lemma.</text>
+  <rect class="panel" x="16" y="1631" width="728" height="304" rx="10"/>
+  <text x="36" y="1667" class="h2">5. The proof of #82 and its rate</text>
+  <text x="80" y="1703" class="c g">Aug</text>
+  <text x="230" y="1703" class="c g">Sep–Oct</text>
+  <text x="380" y="1703" class="c g">Nov</text>
+  <text x="530" y="1703" class="c g">14–23 Dec</text>
+  <text x="680" y="1703" class="c g">24–25 Dec</text>
+  <line class="guia" x1="40" y1="1731" x2="720" y2="1731"/>
+  <line class="riel" x1="530.0" y1="1731" x2="697.0" y2="1731"/>
+  <path class="aj" d="M530.0 1717 l14 14 l-14 14 l-14 -14 z"/>
+  <circle class="ok" cx="663.0" cy="1731" r="12"/><path class="trazo" d="M657.0 1731 l4 5 l8 -9"/>
+  <circle class="par" cx="697.0" cy="1731" r="12"/><path class="hueco" d="M697.0 1723 a8 8 0 0 1 0 16 z"/>
+  <path class="aj" d="M50 1760 l14 14 l-14 14 l-14 -14 z"/>
+  <text x="76" y="1781">Formal proof by Howe, Huffman, Kohlmeyer and Kruer.</text>
+  <text x="76" y="1810">Recompiled here.</text>
+  <circle class="ok" cx="50" cy="1839" r="12"/><path class="trazo" d="M44 1839 l4 5 l8 -9"/>
+  <text x="76" y="1846">Three trims of that proof compile up to the final theorem.</text>
+  <circle class="par" cx="50" cy="1875" r="12"/><path class="hueco" d="M50 1867 a8 8 0 0 1 0 16 z"/>
+  <text x="76" y="1882">Reading its thresholds suggests an explicit rate. Not a</text>
+  <text x="76" y="1911">theorem.</text>
+  <text x="30" y="1975" class="b">Still open</text>
+  <text x="30" y="2005">An explicit rate for F(n)/log n that is a theorem, and the bound</text>
+  <text x="30" y="2034">F(n) ≥ n^c.</text>
+</svg>

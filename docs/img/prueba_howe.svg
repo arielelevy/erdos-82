@@ -1,165 +1,127 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1410 770" width="1410" height="770" role="img" aria-labelledby="t d">
-  <title id="t">La prueba de Howe y otros, por bloques, y lo que hizo este repo sobre ella</title>
-  <desc id="d">Los 37 archivos Lean agrupados en tres filas: de Trials al teorema, el teorema inverso de Marton y la rama directa que prueba Trials. Debajo de cada bloque, los recortes y mejoras del repo y los puntos de contacto con su trabajo anterior.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1396" width="760" height="1396" role="img" aria-labelledby="t d">
+  <title id="t">La prueba de #82 por dentro</title>
+  <desc id="d">Cuatro bloques: el teorema inverso alimenta la rama directa y la construcción principal; la rama directa prueba Trials, que usa la construcción principal para llegar al teorema. Al lado de cada bloque, lo hecho en este repo. Abajo, la altura de los umbrales según la lectura: siete exponenciales, o cuatro con dos recortes.</desc>
   <style>
-    text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
-    .h1 { font-size: 22px; font-weight: 700; }
-    .h2 { font-size: 13px; fill: #334155; }
-    .lane { font-size: 13px; font-weight: 700; }
-    .tag { font-size: 10.5px; fill: #64748b; }
-    .t { font-size: 12.5px; font-weight: 700; }
-    .s { font-size: 11px; fill: #334155; }
-    .leg { font-size: 12px; }
-    .b { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.5; }
-    .cu { fill: #fee2e2; stroke: #dc2626; stroke-width: 1.5; }
-    .aj { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.5; }
-    .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
-    .par { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
-    .con { fill: #ffffff; stroke: #2563eb; stroke-width: 1.2; }
-    .a { fill: none; stroke: #64748b; stroke-width: 1.5; marker-end: url(#f); }
+    text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; font-size: 22px; }
+    .h1 { font-size: 29px; font-weight: 700; }
+    .h2 { font-size: 25px; font-weight: 700; }
+    .b { font-weight: 700; }
+    .g { fill: #475569; }
+    .c { text-anchor: middle; }
+    .fondo { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+    .panel { fill: #f1f5f9; }
+    .bloque { fill: #e0ecff; stroke: #2563eb; stroke-width: 2; }
+    .riel { stroke: #94a3b8; stroke-width: 4; fill: none; }
+    .guia { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 3 6; }
+    .flecha { stroke: #475569; stroke-width: 3; fill: none; }
+    .punta { fill: #475569; }
+    .ok { fill: #15803d; } .par { fill: #b45309; } .no { fill: #b91c1c; }
+    .fin { fill: #64748b; } .aj { fill: #2563eb; }
+    .hueco { fill: #ffffff; }
+    .trazo { stroke: #ffffff; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .arista { stroke: #94a3b8; stroke-width: 3; }
+    .arista-si { stroke: #2563eb; stroke-width: 7; }
+    .vert { fill: #ffffff; stroke: #475569; stroke-width: 3; }
+    .vert-si { fill: #2563eb; stroke: #2563eb; stroke-width: 3; }
+    .num-si { fill: #ffffff; font-weight: 700; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e6edf3; }
+      .g { fill: #a8b3c0; }
+      .fondo { fill: #0d1117; stroke: #3d444d; }
+      .panel { fill: #171d26; }
+      .bloque { fill: #14233d; stroke: #58a6ff; }
+      .riel { stroke: #6e7a88; }
+      .guia { stroke: #303842; }
+      .flecha { stroke: #a8b3c0; } .punta { fill: #a8b3c0; }
+      .ok { fill: #3fb950; } .par { fill: #e3a03a; } .no { fill: #ff7b72; }
+      .fin { fill: #8b98a7; } .aj { fill: #58a6ff; }
+      .hueco { fill: #0d1117; }
+      .trazo { stroke: #0d1117; }
+      .arista { stroke: #6e7a88; }
+      .arista-si { stroke: #58a6ff; }
+      .vert { fill: #0d1117; stroke: #a8b3c0; }
+      .vert-si { fill: #58a6ff; stroke: #58a6ff; }
+      .num-si { fill: #0d1117; }
+    }
   </style>
-  <defs>
-    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
-    </marker>
-  </defs>
-
-  <rect x="0" y="0" width="1410" height="770" fill="#ffffff"/>
-  <rect x="0.75" y="0.75" width="1408.5" height="768.5" rx="10" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
-
-  <text x="20" y="38" class="h1">La prueba de Howe y otros, por bloques, y lo que hizo este repo sobre ella</text>
-  <text x="20" y="60" class="h2">37 archivos Lean (Part000 a Part036), unas 69.000 líneas. Agrupados según los mapas 130 a 166 de review/enjambre/: lectura de un agente por archivo, sin gate.</text>
-
-  <rect x="10" y="100" width="1390" height="160" fill="#f8fafc"/>
-  <rect x="10" y="444" width="1390" height="176" fill="#f8fafc"/>
-
-  <text x="20" y="146" class="lane">De «Trials»</text>
-  <text x="20" y="164" class="lane">al teorema</text>
-  <text x="20" y="320" class="lane">Teorema inverso</text>
-  <text x="20" y="338" class="lane">(ajeno, portado)</text>
-  <text x="20" y="490" class="lane">«Trials»:</text>
-  <text x="20" y="508" class="lane">la rama directa</text>
-
-  <!-- ===== fila 1 ===== -->
-  <rect class="b" x="185" y="118" width="205" height="64" rx="8"/>
-  <text x="197" y="134" class="tag">Part000</text>
-  <text x="197" y="152" class="t">Interfaz y riqueza</text>
-  <text x="197" y="170" class="s">Rich5: n^(1/5) excepciones</text>
-  <path class="a" d="M390 150 H409"/>
-
-  <rect class="b" x="410" y="118" width="205" height="64" rx="8"/>
-  <text x="422" y="134" class="tag">Part001 a 004</text>
-  <text x="422" y="152" class="t">Reservorio, Fourier, banco</text>
-  <text x="422" y="170" class="s">construcción de la muestra</text>
-  <path class="a" d="M615 150 H634"/>
-
-  <rect class="b" x="635" y="118" width="205" height="64" rx="8"/>
-  <text x="647" y="134" class="tag">Part005 a 007</text>
-  <text x="647" y="152" class="t">Entropía, tilt, emisores</text>
-  <text x="647" y="170" class="s">aquí se usa GGMT</text>
-  <path class="a" d="M840 150 H859"/>
-
-  <rect class="cu" x="860" y="118" width="205" height="64" rx="8"/>
-  <text x="872" y="134" class="tag">Part008 a 013</text>
-  <text x="872" y="152" class="t">Escalas y pegamento</text>
-  <text x="872" y="170" class="s">los tres cuellos en exp₄</text>
-  <path class="a" d="M1065 150 H1084"/>
-
-  <rect class="b" x="1085" y="118" width="205" height="64" rx="8"/>
-  <text x="1097" y="134" class="tag">Part014 a 017</text>
-  <text x="1097" y="152" class="t">Pool y ensamblado</text>
-  <text x="1097" y="170" class="s">de Trials al límite</text>
-  <path class="a" d="M1280 182 V291"/>
-
-  <!-- notas fila 1 -->
-  <rect class="con" x="185" y="194" width="150" height="22" rx="11"/>
-  <text x="197" y="209" class="s">R1 y riqueza (agosto)</text>
-  <rect class="con" x="635" y="194" width="150" height="22" rx="11"/>
-  <text x="647" y="209" class="s">tilt: RAM (ago. y sep.)</text>
-  <rect class="ok" x="860" y="194" width="196" height="22" rx="11"/>
-  <text x="872" y="209" class="s">recorte 02: Part009, gate 15</text>
-  <rect class="ok" x="860" y="222" width="196" height="22" rx="11"/>
-  <text x="872" y="237" class="s">recorte 40: Part013, gate 169</text>
-  <rect class="ok" x="1085" y="194" width="186" height="22" rx="11"/>
-  <text x="1097" y="209" class="s">recorte 03: Part014, gate 14</text>
-
-  <!-- ===== fila 2 ===== -->
-  <rect class="b" x="185" y="292" width="880" height="64" rx="8"/>
-  <text x="197" y="308" class="tag">Part018 a 026</text>
-  <text x="197" y="326" class="t">Marton (PFR) entrópico para grupos de torsión m</text>
-  <text x="197" y="344" class="s">exporta un solo enunciado: GGMT m (64·m³). Con m = 2, la constante es 512</text>
-  <path class="a" d="M820 292 V183"/>
-  <path class="a" d="M737 356 V461"/>
-
-  <rect class="aj" x="1085" y="292" width="205" height="64" rx="8"/>
-  <text x="1097" y="308" class="tag">Part027:7 y Part036:261</text>
-  <text x="1097" y="326" class="t">F(n)/log n → ∞</text>
-  <text x="1097" y="344" class="s">cualitativa: no da tasa</text>
-
-  <!-- notas fila 2 -->
-  <rect class="par" x="185" y="368" width="356" height="22" rx="11"/>
-  <text x="197" y="383" class="s">constante 64·m³ → 30·m³+1 y 32·m³ (153, 155): compila, sin gate</text>
-  <rect class="par" x="760" y="368" width="305" height="22" rx="11"/>
-  <text x="772" y="383" class="s">piso C_q &gt; log⌊√q⌋/(2·log 2): en papel, sin gate (151)</text>
-  <text x="185" y="412" class="s">Es la herramienta que el repo no tuvo: convierte «la suma de muchas filas tiene un átomo pesado» en «las filas viven en una clase de un subgrupo».</text>
-
-  <!-- ===== fila 3 ===== -->
-  <rect class="b" x="185" y="462" width="205" height="64" rx="8"/>
-  <text x="197" y="478" class="tag">Part027</text>
-  <text x="197" y="496" class="t">Paquetes y registros</text>
-  <text x="197" y="514" class="s">piezas finitas</text>
-  <path class="a" d="M390 494 H409"/>
-
-  <rect class="b" x="410" y="462" width="205" height="64" rx="8"/>
-  <text x="422" y="478" class="tag">Part028 a 032</text>
-  <text x="422" y="496" class="t">Escalas, agenda y grados</text>
-  <text x="422" y="514" class="s">potencial cosh; cierre exacto</text>
-  <path class="a" d="M615 494 H634"/>
-
-  <rect class="b" x="635" y="462" width="205" height="64" rx="8"/>
-  <text x="647" y="478" class="tag">Part033</text>
-  <text x="647" y="496" class="t">Test de residuos módulo q</text>
-  <text x="647" y="514" class="s">rectángulos de rango bajo</text>
-  <path class="a" d="M840 494 H859"/>
-
-  <rect class="b" x="860" y="462" width="205" height="64" rx="8"/>
-  <text x="872" y="478" class="tag">Part034 y 035</text>
-  <text x="872" y="496" class="t">Selección y ensamblado</text>
-  <text x="872" y="514" class="s">factorial ∏(2dᵢ)!: su exp₃</text>
-  <path class="a" d="M1065 494 H1084"/>
-
-  <rect class="b" x="1085" y="462" width="205" height="64" rx="8"/>
-  <text x="1097" y="478" class="tag">Part036</text>
-  <text x="1097" y="496" class="t">Cierre: prueba Trials</text>
-  <text x="1097" y="514" class="s">direct_trials (036:253)</text>
-  <path class="a" d="M1280 462 V357"/>
-
-  <!-- notas fila 3 -->
-  <rect class="con" x="410" y="538" width="205" height="22" rx="11"/>
-  <text x="422" y="553" class="s">igualar grados: halving (oct., nov.)</text>
-  <rect class="par" x="635" y="538" width="205" height="22" rx="11"/>
-  <text x="647" y="553" class="s">potencial: 1/α baja 625 veces (163)</text>
-  <rect class="par" x="635" y="564" width="205" height="22" rx="11"/>
-  <text x="647" y="579" class="s">compila hasta el final, sin gate</text>
-  <rect class="con" x="635" y="590" width="205" height="22" rx="11"/>
-  <text x="647" y="605" class="s">filas sobre F₂; cruce modular; (ZS)</text>
-  <text x="860" y="553" class="s">el factorial nace en Part034:481</text>
-  <text x="860" y="569" class="s">borrado exacto (04 §5): sin decidir</text>
-
-  <!-- leyenda -->
-  <rect class="b" x="20" y="640" width="26" height="18" rx="4"/>
-  <text x="54" y="654" class="leg">bloque de la prueba ajena</text>
-  <rect class="cu" x="230" y="640" width="26" height="18" rx="4"/>
-  <text x="264" y="654" class="leg">donde están los cuellos</text>
-  <rect class="ok" x="430" y="640" width="26" height="18" rx="9"/>
-  <text x="464" y="654" class="leg">nuestro: compila, con gate de un agente</text>
-  <rect class="par" x="720" y="640" width="26" height="18" rx="9"/>
-  <text x="754" y="654" class="leg">nuestro: compila sin gate, o en papel</text>
-  <rect class="con" x="1000" y="640" width="26" height="18" rx="9"/>
-  <text x="1034" y="654" class="leg">donde el repo había pasado cerca</text>
-
-  <text x="20" y="690" class="h2">Cuellos: tilt_window (Part008:1033), pattern_uniform (Part008:1340) y prior_density (Part013:236). Lectura de umbrales: exp₇ en el original, exp₄ con 02 y 03, exp₃ con 40.</text>
-  <text x="20" y="712" class="h2">Tasa candidata con 02 y 03: F(n) ≥ c · log n · (log₄ n)^(1/5) / (log₅ n)^(6/5), con log_k el logaritmo iterado k veces. No es teorema: el Lean no expone el umbral N(C).</text>
-  <text x="20" y="734" class="h2">Ninguna mejora de constantes baja una altura. El exponente 1/5 viene de 1/α_q ≍ q³: moverlo pide un Marton con mejor dependencia en q (abierto).</text>
-  <text x="20" y="756" class="h2">Hecho a mano el 25/12/2026. Los números entre paréntesis son informes de review/enjambre/.</text>
+  <rect class="fondo" x="1" y="1" width="758" height="1394" rx="12"/>
+  <text x="30" y="48" class="h1">La prueba de #82 por dentro</text>
+  <text x="30" y="82" class="g">Prueba formal de Howe, Huffman, Kohlmeyer y Kruer: 37 archivos</text>
+  <text x="30" y="111" class="g">Lean. El agrupamiento es nuestra lectura.</text>
+  <text x="64" y="158" class="b">La prueba, de ellos</text>
+  <text x="424" y="158" class="b">Lo que hicimos acá</text>
+  <rect class="bloque" x="64" y="176" width="332" height="175" rx="10"/>
+  <text x="80" y="212" class="h2">Teorema inverso</text>
+  <text x="80" y="240" class="g">Part018–026</text>
+  <text x="80" y="272">Marton (PFR) con entropía.</text>
+  <text x="80" y="301">Una suma de filas</text>
+  <text x="80" y="330">concentrada da un subgrupo.</text>
+  <circle class="par" cx="436" cy="205" r="12"/><path class="hueco" d="M436 197 a8 8 0 0 1 0 16 z"/>
+  <text x="460" y="212">Constante 64·m³ → 32·m³ o</text>
+  <text x="460" y="241">30·m³+1. Compila, sin</text>
+  <text x="460" y="270">revisión.</text>
+  <rect class="bloque" x="64" y="395" width="332" height="175" rx="10"/>
+  <text x="80" y="431" class="h2">Rama directa</text>
+  <text x="80" y="459" class="g">Part027–036</text>
+  <text x="80" y="491">Escalas, grados módulo q y</text>
+  <text x="80" y="520">cierre exacto. Prueba el</text>
+  <text x="80" y="549">enunciado «Trials».</text>
+  <circle class="par" cx="436" cy="424" r="12"/><path class="hueco" d="M436 416 a8 8 0 0 1 0 16 z"/>
+  <text x="460" y="431">Mejor constante del</text>
+  <text x="460" y="460">potencial (1/α baja 625</text>
+  <text x="460" y="489">veces). Compila, sin</text>
+  <text x="460" y="518">revisión.</text>
+  <rect class="bloque" x="64" y="614" width="332" height="220" rx="10"/>
+  <text x="80" y="650" class="h2">Construcción principal</text>
+  <text x="80" y="678" class="g">Part000–017</text>
+  <text x="80" y="710">Vecindarios ricos, banco de</text>
+  <text x="80" y="739">reserva, cambio de medida y</text>
+  <text x="80" y="768">pegamento. Acá están los</text>
+  <text x="80" y="797">tres cuellos.</text>
+  <circle class="ok" cx="436" cy="643" r="12"/><path class="trazo" d="M430 643 l4 5 l8 -9"/>
+  <text x="460" y="650">Recorte 02 (Part009):</text>
+  <text x="460" y="679">testigo logarítmico.</text>
+  <circle class="ok" cx="436" cy="707" r="12"/><path class="trazo" d="M430 707 l4 5 l8 -9"/>
+  <text x="460" y="714">Recorte 03 (Part014):</text>
+  <text x="460" y="743">cuatro bloques a la vez.</text>
+  <circle class="ok" cx="436" cy="771" r="12"/><path class="trazo" d="M430 771 l4 5 l8 -9"/>
+  <text x="460" y="778">Recorte 40 (Part013):</text>
+  <text x="460" y="807">prior_density.</text>
+  <rect class="bloque" x="64" y="878" width="332" height="156" rx="10"/>
+  <text x="80" y="914" class="h2">F(n)/log n → ∞</text>
+  <text x="80" y="942" class="g">Part036:261</text>
+  <text x="80" y="974">Cualitativo: no da una tasa.</text>
+  <circle class="ok" cx="436" cy="907" r="12"/><path class="trazo" d="M430 907 l4 5 l8 -9"/>
+  <text x="460" y="914">Recompilado: sólo los</text>
+  <text x="460" y="943">tres axiomas habituales</text>
+  <text x="460" y="972">de Lean.</text>
+  <circle class="ok" cx="436" cy="1000" r="12"/><path class="trazo" d="M430 1000 l4 5 l8 -9"/>
+  <text x="460" y="1007">Q₀ sale como corolario.</text>
+  <path class="flecha" d="M230 351 V383"/><path class="punta" d="M230 394 l-9 -14 h18 z"/>
+  <path class="flecha" d="M230 570 V602"/><path class="punta" d="M230 613 l-9 -14 h18 z"/>
+  <path class="flecha" d="M230 834 V866"/><path class="punta" d="M230 877 l-9 -14 h18 z"/>
+  <path class="flecha" d="M64 263.5 H34 V724.0 H52"/><path class="punta" d="M63 724.0 l-14 -9 v18 z"/>
+  <rect class="panel" x="16" y="1082" width="728" height="218" rx="10"/>
+  <text x="36" y="1118" class="b">¿Desde qué n vale? Lectura, no teorema</text>
+  <text x="36" y="1167">original</text>
+  <rect class="fin" x="204" y="1144" width="36" height="30" rx="4"/>
+  <rect class="fin" x="246" y="1144" width="36" height="30" rx="4"/>
+  <rect class="fin" x="288" y="1144" width="36" height="30" rx="4"/>
+  <rect class="fin" x="330" y="1144" width="36" height="30" rx="4"/>
+  <rect class="fin" x="372" y="1144" width="36" height="30" rx="4"/>
+  <rect class="fin" x="414" y="1144" width="36" height="30" rx="4"/>
+  <rect class="fin" x="456" y="1144" width="36" height="30" rx="4"/>
+  <text x="506" y="1167">7 exponenciales</text>
+  <text x="36" y="1209">con 02 y 03</text>
+  <rect class="par" x="204" y="1186" width="36" height="30" rx="4"/>
+  <rect class="par" x="246" y="1186" width="36" height="30" rx="4"/>
+  <rect class="par" x="288" y="1186" width="36" height="30" rx="4"/>
+  <rect class="par" x="330" y="1186" width="36" height="30" rx="4"/>
+  <text x="380" y="1209">4 exponenciales</text>
+  <text x="36" y="1252" class="g">Cada cuadro es una exponencial iterada en el umbral. El recorte</text>
+  <text x="36" y="1281" class="g">40 quizás baje a 3: es lectura, sin decidir.</text>
+  <circle class="ok" cx="44" cy="1329" r="12"/><path class="trazo" d="M38 1329 l4 5 l8 -9"/>
+  <text x="68" y="1336">probado o compilado; lo revisó un agente de IA</text>
+  <circle class="par" cx="44" cy="1362" r="12"/><path class="hueco" d="M44 1354 a8 8 0 0 1 0 16 z"/>
+  <text x="68" y="1369">compila sin revisión, o es lectura</text>
 </svg>

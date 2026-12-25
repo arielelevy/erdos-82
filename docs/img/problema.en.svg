@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 732" width="760" height="732" role="img" aria-labelledby="t d">
+  <title id="t">What is a regular induced subgraph?</title>
+  <desc id="d">Left: a graph on 8 vertices with the degree of each. Right: the same graph with a 5-cycle marked, its only regular induced subgraph of maximum order.</desc>
+  <style>
+    text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; font-size: 22px; }
+    .h1 { font-size: 29px; font-weight: 700; }
+    .h2 { font-size: 25px; font-weight: 700; }
+    .b { font-weight: 700; }
+    .g { fill: #475569; }
+    .c { text-anchor: middle; }
+    .fondo { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+    .panel { fill: #f1f5f9; }
+    .bloque { fill: #e0ecff; stroke: #2563eb; stroke-width: 2; }
+    .riel { stroke: #94a3b8; stroke-width: 4; fill: none; }
+    .guia { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 3 6; }
+    .flecha { stroke: #475569; stroke-width: 3; fill: none; }
+    .punta { fill: #475569; }
+    .ok { fill: #15803d; } .par { fill: #b45309; } .no { fill: #b91c1c; }
+    .fin { fill: #64748b; } .aj { fill: #2563eb; }
+    .hueco { fill: #ffffff; }
+    .trazo { stroke: #ffffff; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .arista { stroke: #94a3b8; stroke-width: 3; }
+    .arista-si { stroke: #2563eb; stroke-width: 7; }
+    .vert { fill: #ffffff; stroke: #475569; stroke-width: 3; }
+    .vert-si { fill: #2563eb; stroke: #2563eb; stroke-width: 3; }
+    .num-si { fill: #ffffff; font-weight: 700; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e6edf3; }
+      .g { fill: #a8b3c0; }
+      .fondo { fill: #0d1117; stroke: #3d444d; }
+      .panel { fill: #171d26; }
+      .bloque { fill: #14233d; stroke: #58a6ff; }
+      .riel { stroke: #6e7a88; }
+      .guia { stroke: #303842; }
+      .flecha { stroke: #a8b3c0; } .punta { fill: #a8b3c0; }
+      .ok { fill: #3fb950; } .par { fill: #e3a03a; } .no { fill: #ff7b72; }
+      .fin { fill: #8b98a7; } .aj { fill: #58a6ff; }
+      .hueco { fill: #0d1117; }
+      .trazo { stroke: #0d1117; }
+      .arista { stroke: #6e7a88; }
+      .arista-si { stroke: #58a6ff; }
+      .vert { fill: #0d1117; stroke: #a8b3c0; }
+      .vert-si { fill: #58a6ff; stroke: #58a6ff; }
+      .num-si { fill: #0d1117; }
+    }
+  </style>
+  <rect class="fondo" x="1" y="1" width="758" height="730" rx="12"/>
+  <text x="30" y="48" class="h1">What is a regular induced subgraph?</text>
+  <text x="200" y="96" class="c b">A graph G on 8 vertices</text>
+  <text x="560" y="96" class="c b">Its largest regular one</text>
+  <line class="arista" x1="200.0" y1="168.0" x2="278.0" y2="224.7"/>
+  <line class="arista" x1="278.0" y1="224.7" x2="248.2" y2="316.3"/>
+  <line class="arista" x1="248.2" y1="316.3" x2="151.8" y2="316.3"/>
+  <line class="arista" x1="151.8" y1="316.3" x2="122.0" y2="224.7"/>
+  <line class="arista" x1="122.0" y1="224.7" x2="200.0" y2="168.0"/>
+  <line class="arista" x1="285.2" y1="132.7" x2="200.0" y2="168.0"/>
+  <line class="arista" x1="285.2" y1="132.7" x2="278.0" y2="224.7"/>
+  <line class="arista" x1="200.0" y1="395.0" x2="248.2" y2="316.3"/>
+  <line class="arista" x1="200.0" y1="395.0" x2="151.8" y2="316.3"/>
+  <line class="arista" x1="62.1" y1="294.8" x2="151.8" y2="316.3"/>
+  <line class="arista" x1="62.1" y1="294.8" x2="122.0" y2="224.7"/>
+  <circle class="vert" cx="200.0" cy="168.0" r="20"/>
+  <text x="200" y="176" class="c">3</text>
+  <circle class="vert" cx="278.0" cy="224.7" r="20"/>
+  <text x="278" y="232.7" class="c">3</text>
+  <circle class="vert" cx="248.2" cy="316.3" r="20"/>
+  <text x="248.2" y="324.3" class="c">3</text>
+  <circle class="vert" cx="151.8" cy="316.3" r="20"/>
+  <text x="151.8" y="324.3" class="c">4</text>
+  <circle class="vert" cx="122.0" cy="224.7" r="20"/>
+  <text x="122" y="232.7" class="c">3</text>
+  <circle class="vert" cx="285.2" cy="132.7" r="20"/>
+  <text x="285.2" y="140.7" class="c">2</text>
+  <circle class="vert" cx="200.0" cy="395.0" r="20"/>
+  <text x="200" y="403" class="c">2</text>
+  <circle class="vert" cx="62.1" cy="294.8" r="20"/>
+  <text x="62.1" y="302.8" class="c">2</text>
+  <line class="arista-si" x1="560.0" y1="168.0" x2="638.0" y2="224.7"/>
+  <line class="arista-si" x1="638.0" y1="224.7" x2="608.2" y2="316.3"/>
+  <line class="arista-si" x1="608.2" y1="316.3" x2="511.8" y2="316.3"/>
+  <line class="arista-si" x1="511.8" y1="316.3" x2="482.0" y2="224.7"/>
+  <line class="arista-si" x1="482.0" y1="224.7" x2="560.0" y2="168.0"/>
+  <line class="arista" x1="645.2" y1="132.7" x2="560.0" y2="168.0"/>
+  <line class="arista" x1="645.2" y1="132.7" x2="638.0" y2="224.7"/>
+  <line class="arista" x1="560.0" y1="395.0" x2="608.2" y2="316.3"/>
+  <line class="arista" x1="560.0" y1="395.0" x2="511.8" y2="316.3"/>
+  <line class="arista" x1="422.1" y1="294.8" x2="511.8" y2="316.3"/>
+  <line class="arista" x1="422.1" y1="294.8" x2="482.0" y2="224.7"/>
+  <circle class="vert-si" cx="560.0" cy="168.0" r="20"/>
+  <text x="560" y="176" class="c num-si">2</text>
+  <circle class="vert-si" cx="638.0" cy="224.7" r="20"/>
+  <text x="638" y="232.7" class="c num-si">2</text>
+  <circle class="vert-si" cx="608.2" cy="316.3" r="20"/>
+  <text x="608.2" y="324.3" class="c num-si">2</text>
+  <circle class="vert-si" cx="511.8" cy="316.3" r="20"/>
+  <text x="511.8" y="324.3" class="c num-si">2</text>
+  <circle class="vert-si" cx="482.0" cy="224.7" r="20"/>
+  <text x="482" y="232.7" class="c num-si">2</text>
+  <circle class="vert" cx="645.2" cy="132.7" r="20"/>
+  <circle class="vert" cx="560.0" cy="395.0" r="20"/>
+  <circle class="vert" cx="422.1" cy="294.8" r="20"/>
+  <text x="40" y="444" class="g">Each number is a degree: how</text>
+  <text x="40" y="473" class="g">many lines meet there. They</text>
+  <text x="40" y="502" class="g">are not all equal.</text>
+  <text x="400" y="444" class="g">Keep 5 vertices and every line</text>
+  <text x="400" y="473" class="g">between them. Each has degree</text>
+  <text x="400" y="502" class="g">2: F(G) = 5.</text>
+  <rect class="panel" x="20" y="562" width="720" height="150" rx="10"/>
+  <text x="40" y="598" class="b">The question of Erdős, Fajtlowicz and Staton</text>
+  <text x="40" y="630">F(n) is the smallest F(G) over all graphs on n vertices. Does it</text>
+  <text x="40" y="659">grow faster than log n? Yes: Howe, Huffman, Kohlmeyer and Kruer</text>
+  <text x="40" y="688">proved it in Lean.</text>
+</svg>

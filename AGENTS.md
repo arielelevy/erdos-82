@@ -56,7 +56,9 @@
 >   negativa pasa como lectura. ⛔ **La §4.3 no pasa:** el Lema 4.5 (`lem:window`), supuesto, es **falso** para `q ≠ ½`
 >   (testigo `p ≡ q ± w/2`; la coordinadora rehízo la cuenta), así que `thm:types` (`m^{2/5−o(1)}`) queda condicional a un
 >   supuesto falso; su frase «`m^{2/3−o(1)}` unconditionally» no tiene prueba y el segundo momento del esquema no cierra.
->   No citar `thm:types`. El unificado hereda los tres. **Sin corregir: espera a Ariel.** Pendiente aparte: 121 ve `n^δ` donde el repo cita `1/5` fijo en
+>   No citar `thm:types`. **Corregido el 25/12 en los dos manuscritos** (`INFORME_correccion_paperA.md`): la §4.3 ya no supone
+>   lemas y cita como ajeno al texto el Teor. 1.4 de la v3 (`c√m`, sin publicar, prioridad de Charroin); ninguna cota de `F`
+>   sale ya del paso de banda. Diff leído por la coordinadora; **falta la revisión de Fable**. Pendiente aparte: 121 ve `n^δ` donde el repo cita `1/5` fijo en
 >   Bukh–Sudakov (hay que abrir el PDF).
 > - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): el paso 2 de R se deduciría de Alon–Linial–Meshulam
 >   1991, Prop. 4.1 (**fuente sin leer acá**), y un caso de K1 lo cubriría Isaev–McKay 2025 (arXiv:2508.18731): la v3

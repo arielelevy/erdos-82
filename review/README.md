@@ -33,7 +33,9 @@ repository any more; hashes of other people's repositories are unaffected. The r
 One AI agent of another model reviewed the v3 manuscript: it passes as a reading, with nine minor findings
 ([report](2026-12-25/GATE_manuscrito_v3.md)), since dealt with ([what changed](2026-12-25/INFORME_menores_v3.md)). The same agent reviewed paper A
 ([report](2026-12-25/GATE_paperA.md)): the negative results pass as a reading, but Section 4.3 does not. A lemma it assumes
-is false when the density is not ½, so the bound `m^{2/5−o(1)}` for type graphs has no support there. Not corrected yet.
+is false when the density is not ½, so the bound `m^{2/5−o(1)}` for type graphs had no support there.
+It has been replaced by a quotation from the unpublished version 3 ([changes](2026-12-25/INFORME_correccion_paperA.md)); the
+independent review of that correction is pending.
 
 A number in parentheses in the main page, such as (13), is a report in `enjambre/`.
 

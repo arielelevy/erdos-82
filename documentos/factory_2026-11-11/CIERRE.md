@@ -125,7 +125,7 @@ chico**, pegado al endgame Q; caso mínimo nombrado: **TC-2** (de spread 2 a spr
   coordinadora de Lienzo.
 - 13/11: la VM se desalocó y se volvió a arrancar entre olas. Su estado lo maneja la coordinadora:
   no leer «queda encendida» como estado vigente. La regla SSH del NSG admite ahora dos IPs públicas
-  de la PC, la anterior y <IP-RETIRADA>; la nueva se agregó con autorización de Ariel.
+  de la PC, la anterior y una nueva; la nueva se agregó con autorización de Ariel.
 
 ## 8. Continuación del 13/11 (olas 4 y 5) — `documentos/factory_2026-11-13/`
 

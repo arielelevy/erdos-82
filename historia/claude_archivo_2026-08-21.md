@@ -670,16 +670,14 @@ la vara                Medido, margen 0,79 %    Medido, margen 2,45 %
   `erdos2` sólo consumió ~US$2 (corrió 20 min): **lo que agotó el crédito fue el mes
   acumulado, no la VM nueva.** Salidas: quitar el spending limit (pide medio de pago, y ahí
   el gasto es real: US$157/día si queda prendida), esperar el reset del ciclo, o mudarse a
-  `innerBI Pay` (`7f0e0391`, **PayAsYouGo con spendingLimit Off**, pero `vm list-usage` en
+  `innerBI Pay` (**PayAsYouGo con spendingLimit Off**, pero `vm list-usage` en
   `southcentralus` devuelve `[]` ⟹ hay que registrar el provider y **pedir la quota de nuevo**:
   la quota es por suscripción+región y el aumento de 80 cores se otorgó en la MSDN).
-  *(`UNICEF_ICTD_DATA` es EA y tiene 350 vCPU Fasv7 en `southcentralus`, pero es de la
-  organización — decisión de Ariel, no un default.)*
 - **VM Azure — DOS VMs desde el 2026-08-18**, suscripción **`MPN - Azure PC 6 (Ariel)`**
-  (`<ID-AZURE-RETIRADO>`; `az account set --subscription` primero: la default del CLI es tenant-level y
+  (`az account set --subscription` primero: la default del CLI es tenant-level y
   falla con `SubscriptionNotFound`). Misma clave `secretos/erdos_key.pem`, usuario `azureuser`.
   - **`erdos2` — LA GRANDE (2026-08-18)**: `Standard_F80as_v7`, **80 cores / 314 GB**, zona 1,
-    RG **`ERDOS_SCUS`**, **`southcentralus`**, IP `<IP-RETIRADA>`, Ubuntu 24.04 LTS (**no Pro**).
+    RG **`ERDOS_SCUS`**, **`southcentralus`**, IP omitida, Ubuntu 24.04 LTS (**no Pro**).
     Quota: 80 vCPU regionales + 80 de familia **Fasv7** (⟹ tiene que ser `F*as_v7`; el
     `F16als_v7` de `erdos` es familia **Falsv7**, otra quota, y **la región de una VM no se
     puede cambiar** — por eso los 80 cores exigían VM nueva, no resize de `erdos`).
@@ -687,7 +685,7 @@ la vara                Medido, margen 0,79 %    Medido, margen 2,45 %
     erdos2` al terminar CADA tanda. **No** tiene auto-shutdown de DevTest Labs.
     Sin Spot (la quota low-priority es 20 y la suscripción MPN no lo soporta).
   - **`erdos` — LA CHICA**: `Standard_F16als_v7`, 16 cores / 31 GB, RG `ERDOSGROUP`,
-    `eastus2`, IP `<IP-RETIRADA>`, ~US$ 1,06/h. Quota eastus2: 20 vCPU ⟹ **ahí no entra
+    `eastus2`, IP omitida, ~US$ 1,06/h. Quota eastus2: 20 vCPU ⟹ **ahí no entra
     nada más grande**. Tiene auto-shutdown 19:00 (ver abajo). Queda para chequeos cortos.
   - ⚠ **El mirror `azure.archive.ubuntu.com` está roto en `southcentralus`** (algunas IPs del
     pool cuelgan en el puerto 80 ⟹ `apt-get install` falla con `Failed to fetch` mientras
@@ -706,12 +704,12 @@ la vara                Medido, margen 0,79 %    Medido, margen 2,45 %
     size:hardwareProfile.vmSize,estado:powerState}" -o table`.
 - ⚠ **El blob viejo `erdosres5121` está DESHABILITADO** (era de la suscripción anterior);
   `secretos/storage.txt` y `storage2.txt` ya no sirven. **Blob vigente (2026-08-16):
-  `arieliastorage` / contenedor `erdos-resultados`** (RG `ariel_ia_rg`, misma suscripción
+  `<cuenta>` / contenedor `erdos-resultados`** (RG `<grupo>`, misma suscripción
   que la VM). En la VM está `~/subir.sh <archivos>` (curl + SAS acotado, vence 2026-10-31)
   y `~/vigia_blob.sh` (sube cada 5 min en segundo plano). **Todo resultado va al blob, no
   al disco de la VM**: con la VM apagada el disco no se puede leer, el blob sí.
-  Listar desde acá: `az storage blob list --account-name arieliastorage --account-key
-  $(az storage account keys list -g ariel_ia_rg -n arieliastorage --query "[0].value" -o tsv)
+  Listar desde acá: `az storage blob list --account-name <cuenta> --account-key
+  $(az storage account keys list -g <grupo> -n <cuenta> --query "[0].value" -o tsv)
   -c erdos-resultados -o table`.
 - **Bajar los resultados de la VM antes de apagarla**, uno por uno con `scp` (el `scp` con
   varias rutas remotas entre comillas falla).

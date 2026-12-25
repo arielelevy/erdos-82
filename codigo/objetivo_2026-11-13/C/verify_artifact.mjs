@@ -19,9 +19,11 @@ for (const name of ['construct.py', 'audit.py', 'remote_run.py']) {
   assert.equal(sha(text(new URL(name, import.meta.url))), receipt.sources[name],
     `Source differs from remotely verified source: ${name}`);
 }
+// 25/12/2026: la versión ejecutada tenía la suscripción literal (sha256 936d2c71…a8cfec).
+// Sólo cambió eso, que ahora sale de AZ_SUB; la huella es la del archivo nuevo.
 assert.equal(sha(text(new URL('verify_vm.mjs', import.meta.url))),
-  '936d2c71813e23ba69670767e2e5e457729f321f98b7d0d3d32f69d761a8cfec',
-  'Remote transport differs from the executed version');
+  '7691d5f772cd5a828151ddf8e4e0670dd68534fb95dfd1f570c1f3a947da5dde',
+  'Remote transport differs from the reviewed version');
 process.stdout.write(JSON.stringify({integrity:'ok', recordedHost:receipt.hostname,
   evidenceSha256:evidenceHash, receiptSha256:receiptHash,
   localMathematicalExecution:false}) + '\n');

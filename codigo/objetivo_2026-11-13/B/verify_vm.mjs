@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
+if (!process.env.AZ_SUB) throw new Error('Falta AZ_SUB: id de la suscripción de Azure');
 const azurePython = 'C:/Program Files/Microsoft SDKs/Azure/CLI2/python.exe';
 const sources = ['q0_enum.cpp', 'census.py', 'test_q0.py', 'summarize.py'];
 const hashes = sources.map(name => {
@@ -15,7 +16,7 @@ const sourceCheck = `printf '%s\\n' ${hashes.map(line => `'${line}'`).join(' ')}
 const script = readFileSync(new URL('./verify.sh', import.meta.url), 'utf8')
   .replace(/\r\n/g, '\n').replace('# SOURCE_CHECK', sourceCheck);
 const result = spawnSync(azurePython, ['-IBm', 'azure.cli', 'vm', 'run-command', 'invoke',
-  '--subscription', '<ID-AZURE-RETIRADO>', '-g', 'ERDOS_WUS2',
+  '--subscription', process.env.AZ_SUB, '-g', 'ERDOS_WUS2',
   '-n', 'erdos3', '--command-id', 'RunShellScript', '--scripts', script, '-o', 'json'],
   { encoding: 'utf8', timeout: 260000, windowsHide: true, maxBuffer: 1048576 });
 if (result.error) throw result.error;

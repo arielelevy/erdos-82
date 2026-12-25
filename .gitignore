@@ -21,3 +21,18 @@ codigo/equipo_2026-10-07/F3_resultados/arxiv*.txt
 
 # cache de graphify
 graphify-out/
+
+# correspondencia privada y sus resúmenes (repo público)
+documentos/correspondencia_*.md
+memoria/resumen/charroin-correspondencia.md
+memoria/decision/dyson-mckay.md
+review/factory/53b93a1e3d57-ola-1-borrador-charroin.md
+
+# artículos de otros autores (se citan, no se redistribuyen)
+codigo/equipo_2026-10-07/O1_lit/
+documentos/objetivo_2026-11-13/A/pdf/
+documentos/factory_2026-11-13/P/aks_0710.2106v2.pdf
+paper/publicados/mckay2011_subgraphs_dense_1002.3018.pdf
+
+# temporales de Factory
+.temp/

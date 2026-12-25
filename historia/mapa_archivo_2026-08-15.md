@@ -493,7 +493,7 @@ esta entrada en largo). Lo de §4duodecies vale entero; lo que cambió hoy:
 La crítica de Dyson–McKay (12/08, verificada punto por punto: correcta) desarmó las dos
 pruebas de la v1 (arXiv:2608.08169); su v3 (arXiv:2604.08215v3, 13/08) probó la cota
 superior con `√(2e)` por vía logística, **dejando explícitamente la dirección inversa**
-("that nice idea was entirely yours"). La v2 —reposicionada: conjetura de optimalidad +
+(correspondencia privada). La v2 —reposicionada: conjetura de optimalidad +
 Teorema condicional `F ≥ n^{1/2−ε}` bajo (LLT)+(COR) + lemas incondicionales nuevos
 (traza uniforme, overlap grande por anticoncentración, segundo momento ponderado)— pasó
 un **gate adversarial de 3 revisores** (cazó un bug de paridad en (LLT) pre-publicación)

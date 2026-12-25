@@ -36,7 +36,7 @@
   2011 Thm 3). Revisión ciega de un agente de otro modelo y control de la coordinadora
   (`review/2026-12-25/REVISION_paperA_hipotesis_i.md`). ⛔ `r* = ¾` y `r* ≥ 0,70` de §5.1: `H_{m/4}(K_1)` retiene `½` en
   los siete órdenes. `thm:reduction`, `cor:weak` y `thm:ceiling` quedan vacíos; `thm:band`, `thm:types` y (Q) no
-  dependen. Manuscrito sin tocar: `review/2026-12-25/PROPUESTA_cambio_paperA.md` espera decisión de Ariel. Censo de circulantes primos `p ≤ 31` rehecho por
+  dependen. Ariel decidió el 25/12 reescribirlo (opción A de `review/2026-12-25/PROPUESTA_cambio_paperA.md`); en curso. Censo de circulantes primos `p ≤ 31` rehecho por
   otro agente (127, gate no ciego); el de regulares de orden ≤ 14 sigue sin gate.
 - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): paso 2 de R ← Alon–Linial–Meshulam 1991 (fuente sin
   leer acá); caso de K1 ← Isaev–McKay 2025. Citas propuestas, sin aplicar: `review/nube/CITAS_PROPUESTAS.md`.

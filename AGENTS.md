@@ -46,8 +46,8 @@
 >   exhaustivo de la coordinadora: `review/2026-12-25/REVISION_paperA_hipotesis_i.md`. ⛔ «`r* = ¾`» y «`r* ≥ 0,70`» de
 >   §5.1: `H_{m/4}(K_1)` retiene exactamente `½` en los siete órdenes de la tabla; la búsqueda no lo encontró.
 >   `thm:reduction`, `cor:weak` y `thm:ceiling` son implicaciones válidas y vacías; `thm:band`, `thm:types` (condicional)
->   y (Q) no dependen de (i). `paper/unificado/` repite el enunciado. **El manuscrito no se toca sin decisión de Ariel:**
->   opciones en `review/2026-12-25/PROPUESTA_cambio_paperA.md`. Pendiente aparte: 121 ve `n^δ` donde el repo cita `1/5` fijo en
+>   y (Q) no dependen de (i). `paper/unificado/` repite el enunciado. **Ariel decidió el 25/12 reescribirlo** alrededor
+>   del resultado negativo (opción A de `review/2026-12-25/PROPUESTA_cambio_paperA.md`; encargo en `encargo-paperA.md`, en curso). Pendiente aparte: 121 ve `n^δ` donde el repo cita `1/5` fijo en
 >   Bukh–Sudakov (hay que abrir el PDF).
 > - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): el paso 2 de R se deduciría de Alon–Linial–Meshulam
 >   1991, Prop. 4.1 (**fuente sin leer acá**), y un caso de K1 lo cubriría Isaev–McKay 2025 (arXiv:2508.18731), no
@@ -660,6 +660,8 @@ donde el teorema pedía el máximo sobre `J₀` condicionado).
   del enunciado y no una más fuerte.** `codigo/certificar_clase.py`.
 - Grafos casi-regulares son el **peor caso** del ILP de `F`: a `m ≥ 36` no certifica en
   local con presupuestos de minutos.
+- **El árbol se limpió el 25/12 para publicar el repo.** No versionar correos ni sus resúmenes, artículos de otros
+  autores, IPs ni ids de suscripción: están en `.gitignore` o en `secretos/`. Los scripts leen `AZ_SUB`.
 - `pkill` no existe en este Git Bash: `Stop-Process -Id <pid> -Force`.
 - ⚠⚠⚠ **AZURE: la suscripción quedó DISABLED el 18/08 por CRÉDITO agotado** (oferta
   `MSDN_2014-09-01` con `spendingLimit: On`) ⟹ las dos VMs desalocadas y `vm start` da
@@ -667,13 +669,13 @@ donde el teorema pedía el máximo sobre `J₀` condicionado).
   ".../subscriptions/<id>?api-version=2020-01-01"` (el activity log NO lo registra).
   Aritmética: crédito ~US$150/mes contra US$6,544/h de `erdos2` ⟹ ~23 h/mes.
   **★ Ariel dice que la VM vuelve el 22/08.** VMs: `erdos2` (F80als_v7, 80 cores,
-  `ERDOS_WUS2`/**westus2**, IP **<IP-RETIRADA>**, suscripcion **Visual Studio Enterprise**
+  `ERDOS_WUS2`/**westus2**, suscripcion **Visual Studio Enterprise**
   del tenant innerBI — ⚠ NO la MPN; refrescar con `az account list --refresh`, el cache
   miente. Reconstruida: **sin ortools ni Julia**, Ubuntu 24.04 sin pip ⟹ hace falta
   `apt install python3-venv` + venv) y `erdos` (F16als_v7, 16 cores,
-  `ERDOSGROUP`/eastus2, IP <IP-RETIRADA>, **auto-shutdown 19:00**). Clave
+  `ERDOSGROUP`/eastus2, **auto-shutdown 19:00**). Clave
   `secretos/erdos_key.pem`, usuario `azureuser`.
-- **Blob vigente: `arieliastorage` / `erdos-resultados`** (RG `ariel_ia_rg`).
+- **Blob vigente:** cuenta y contenedor en `secretos/infra_azure.md` (no se versiona).
   ⚠⚠ **`~/subir.sh` y `~/vigia_blob.sh` NO EXISTEN en la `erdos2` reconstruida** (22/08):
   hay que bajar por `scp` a mano o recrearlos. Con la VM apagada el disco no se lee, asi que
   **todo resultado se baja ANTES de desalocar**.

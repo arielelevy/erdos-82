@@ -1,9 +1,0 @@
-code=0
-stdout:
-code=0 C:\Users\ArielLevy\AppData\Local\Python\pythoncore-3.14-64\python.exe codigo/factory_2026-11-13/S/S_verifica.py
-med_h1s2_24_seed40619_gnp h1 15 SAT 15 + UNSAT 16 | F 12 SAT 12 + UNSAT 13 | guardado 15 12 OK
-med_h1s2_28_seed40623_gnp h1 17 SAT 17 + UNSAT 18 | F 13 SAT 13 + UNSAT 14 | guardado 17 13 OK
-
-OK: ESTADO listo para integrar y 1 prueba(s) declarada(s) en verde
-
-stderr:

@@ -611,14 +611,14 @@ f(n) ≤ (√(2e)+o(1))·√n = 2,3316·√n     TEOREMA DE DYSON–McKAY (arXiv
 de McKay) enunciaba esa cota como teorema propio; la **crítica de Dyson–McKay del 12/08
 la refutó**, se verificó punto por punto y es correcta: las dos pruebas de la v1 no
 cierran. Su v3 probó la cota por vía logística, dejando explícitamente la dirección
-inversa (*"that nice idea was entirely yours"*).
+inversa (correspondencia privada).
 
 La **v2 está enviada como replacement** (`submit/7951719`, 14/08), reposicionada:
 **conjetura de optimalidad + Teorema condicional `F ≥ n^{1/2−ε}` bajo (LLT)+(COR) +
 lemas incondicionales nuevos** (traza uniforme, overlap grande por anticoncentración,
 ponderado). Pasó un gate adversarial de tres revisores —que cazó un bug de paridad en
 (LLT) antes de publicar— más dos pasadas a mano.
-Correspondencia y pendientes: [`documentos/correspondencia_DM_2026-08.md`](documentos/correspondencia_DM_2026-08.md).
+Correspondencia y pendientes: correspondencia privada, no versionada.
 
 **Lección que quedó como regla del repo:** *nada sale con etiqueta superior a su estado
 interno.* La v1 enunció como Teoremas lo que el mapa tenía Abierto.
@@ -773,7 +773,7 @@ PRIMERO** — no al que estabas editando.
 ### (f) Lo que quedó acreditado afuera
 
 La **dirección inversa** de la cota superior (que `√n` es óptimo, no sólo alcanzable) es
-aporte propio y así lo reconoce Dyson–McKay en su v3: *"that nice idea was entirely yours"*.
+aporte propio y así lo reconoce Dyson–McKay en su v3.
 La v1 nuestra enunció de más y su crítica la refutó — **las dos cosas son parte del
 resultado**, y la segunda dejó la regla del repo: *nada sale con etiqueta superior a su
 estado interno*.

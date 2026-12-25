@@ -66,7 +66,7 @@ para `n ≤ 28` (T §0.6), muy por encima de `f(n)`.
 
 ## Reglas de la ola
 
-- **Cómputo sólo en la VM `erdos3`** (`azureuser@<IP-RETIRADA>`, clave
+- **Cómputo sólo en la VM `erdos3`** (`azureuser@<ip>`, clave
   `secretos/erdos_key.pem`; Julia en `~/julia-1.12.6/bin/julia`, Python con ortools en
   `~/venv/bin/python`). En la PC local sólo edición y chequeos de segundos. La VM es
   compartida con otro proyecto: **tope de 24 hilos por frente**, corridas desacopladas con

@@ -13,9 +13,10 @@ for (const name of files) {
   commands.push(`printf '%s' '${Buffer.from(texts[name]).toString('base64')}' | base64 -d > ${name}`);
 }
 commands.push('python3 remote_run.py');
+if (!process.env.AZ_SUB) throw new Error('Falta AZ_SUB: id de la suscripción de Azure');
 const azurePython = 'C:/Program Files/Microsoft SDKs/Azure/CLI2/python.exe';
 const response = spawnSync(azurePython, ['-IBm', 'azure.cli', 'vm', 'run-command', 'invoke',
-  '--subscription', '<ID-AZURE-RETIRADO>', '-g', 'ERDOS_WUS2',
+  '--subscription', process.env.AZ_SUB, '-g', 'ERDOS_WUS2',
   '-n', 'erdos3', '--command-id', 'RunShellScript', '--scripts', commands.join('\n'), '-o', 'json'],
   {encoding:'utf8', timeout:260000, windowsHide:true, maxBuffer:1048576});
 if (response.error) throw response.error;

@@ -5,7 +5,7 @@
 > punto por punto — los dos contraejemplos numéricos son correctos) + su v3
 > (arXiv:2604.08215v3, anunciada 13/08) que prueba `N_{≥k} ≥ ((2e)^{-1}−o(1))k²` por tipos
 > logísticos `p_ij = σ(X_i+X_j)`, sin cota inferior, sin claim de optimalidad y sin citarnos.
-> Brendan dejó explícitamente la dirección inversa: *"that nice idea was entirely yours"*.
+> Brendan dejó explícitamente la dirección inversa (correspondencia privada).
 
 ## Versionado (respuesta a la duda)
 

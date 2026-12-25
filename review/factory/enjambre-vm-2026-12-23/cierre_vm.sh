@@ -8,7 +8,7 @@
 # No toca la sesión de Claude guardada en la VM ni borra nada ahí.
 # Que compile no es un gate: falta que otro agente coteje los enunciados con los del proyecto.
 set -uo pipefail
-SUB="<ID-AZURE-RETIRADO>-cfb4-4c52-b115-21123ef7f888"; RG="ERDOS_EUS2"; VM="erdos4"
+SUB="${AZ_SUB:?Falta AZ_SUB: id de la suscripción de Azure}"; RG="ERDOS_EUS2"; VM="erdos4"
 AQUI="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$AQUI/../../.." && pwd)"
 GATE="$REPO/review/enjambre/_gate_lean"

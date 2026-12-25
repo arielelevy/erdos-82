@@ -43,6 +43,43 @@ entre ellos, y todos los grados tienen que coincidir. `F(n)` es el mínimo de `F
 
 Los papers, y cuáles son públicos, están en [`paper/README.md`](paper/README.md).
 
+## Qué tan cerca quedamos de probar el problema 82, y por qué no llegamos
+
+<img src="docs/img/cercania.svg" width="640" alt="Tres metas: F(n)/log n → ∞, probada por otros; una tasa explícita, candidata y no teorema; F(n) ≥ n^c, abierta. Debajo de cada una, dónde se cortó cada camino de este repo. El mismo contenido está en el texto que sigue.">
+
+Hay tres metas, cada una más fuerte que la anterior. **No probamos ninguna.**
+
+- **`F(n)/log n → ∞`** es el problema 82. Lo probaron Howe, Huffman, Kohlmeyer y Kruer, en Lean y
+  todavía sin artículo ni revisión por pares. Acá recompilamos un port público, y compila.
+- **Una tasa explícita** sigue abierta. Tenemos una candidata con `log₄`, el logaritmo iterado cuatro veces.
+  Es una lectura, no un teorema.
+- **`F(n) ≥ n^c`** no es parte del problema 82. Sigue abierta.
+
+Dónde se cortó cada camino hacia el problema 82:
+
+- **Ramsey como piso.** No podía alcanzar ni saliendo todo bien: el mayor homogéneo puede quedarse en `2·log₂ n`.
+- **Ramsey como hipótesis.** Faltó un teorema de límite local para un grafo *fijo*. Los de dimensión creciente que
+  cotejamos suponen aristas al azar ([índice](documentos/R1_INDICE_2026-08-17.md)).
+- **Reducciones.** Varios enunciados resultaron equivalentes al propio problema 82. No eran un escalón más fácil.
+- **Frente a la prueba de ellos.** No teníamos el teorema inverso (PFR). Además contábamos conjuntos regulares, y ellos
+  construyen uno.
+
+En la tasa, el Lean no dice desde qué `n` vale el teorema. Según nuestra lectura, con dos de nuestros recortes (02 y 03)
+ese umbral baja de siete a cuatro exponenciales iteradas, y tres lemas lo mantienen ahí:
+
+- `pattern_uniform`: con la tolerancia del banco fija, cambiar los emisores o el exponente 27 no lo saca
+  ([39](review/enjambre/39_recorte_pattern_uniform.md), revisado por un agente).
+- `prior_density`: el [recorte 40](review/enjambre/40_recorte_prior_density.md) compila hasta el teorema final y lo
+  revisó un agente. Que baje el umbral es lectura. Si la lectura vale, la candidata pasaría a `log₃`.
+- `tilt_window`: el [recorte 02](review/enjambre/02_tasa_choose_width.md) achica lo que recibe. El lema mismo no tiene ningún
+  recorte revisado en Lean.
+
+Hacia `F(n) ≥ n^c` probamos 17 rutas: 0 probadas, 2 refutadas, 3 cortadas y 12 parciales. Ninguna avanzó. Ese resumen
+([174](review/enjambre/174_cierre_lineas_3_y_4.md)) es de un solo agente y no tiene revisión.
+
+**Qué haría falta.** Para la tasa, escribir en Lean el umbral como función explícita. Para `n^c`, como primer paso, una
+ruta cuyo primer lema no equivalga a la meta.
+
 ## Los caminos recorridos
 
 <img src="docs/img/caminos.svg" width="640" alt="Cinco líneas de trabajo sobre un eje de agosto a diciembre de 2026, con una marca que dice cómo terminó cada resultado. El mismo contenido está en el texto que sigue.">

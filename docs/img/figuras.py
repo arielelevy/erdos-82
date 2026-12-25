@@ -441,10 +441,87 @@ def prueba(i, nombre):
         "repository. Below, the height of the thresholds as read: seven exponentials, or four with two trims.")[i])
 
 
+# ---------------------------------------------------------------- qué tan cerca quedamos
+
+# Fuentes, afirmación por afirmación: review/2026-12-25/INFORME_cercania.md.
+# (marca, trazo del borde, fórmula es, en, estado es, en, [(obstáculo es, en)])
+METAS = [
+    ("aj", "", "F(n)/log n → ∞  (problema #82)", "F(n)/log n → ∞  (problem #82)",
+     "Probada por Howe, Huffman, Kohlmeyer y Kruer. Acá se recompiló un port público.",
+     "Proved by Howe, Huffman, Kohlmeyer and Kruer. We recompiled a public port.",
+     [("Ramsey como piso: los homogéneos pueden quedarse en 2·log₂ n.",
+       "Ramsey as a floor: homogeneous sets can stop at 2·log₂ n."),
+      ("Ramsey como hipótesis: faltó un límite local para un grafo fijo.",
+       "Ramsey as a hypothesis: a local limit theorem for one fixed graph was missing."),
+      ("Reducciones: varias resultaron equivalentes a #82 y no acercaban.",
+       "Reductions: several turned out equivalent to #82, so no closer."),
+      ("Frente a su prueba: no teníamos el teorema inverso y contábamos en vez de construir.",
+       "Next to their proof: we lacked the inverse theorem, and counted instead of building.")]),
+    ("par", "14 8", "Una tasa explícita", "An explicit rate",
+     "Candidata, con log₄. Es una lectura, no un teorema.",
+     "Candidate, with log₄. A reading, not a theorem.",
+     [("El Lean no dice desde qué n vale.", "The Lean code does not say from which n it holds."),
+      ("pattern_uniform: cambiar sólo los emisores no alcanza.",
+       "pattern_uniform: changing only the senders is not enough."),
+      ("prior_density: el recorte compila; cuánto baja el umbral es lectura.",
+       "prior_density: the trim compiles; how much it lowers the threshold is a reading."),
+      ("tilt_window: el recorte 02 achica lo que recibe; el lema sigue igual.",
+       "tilt_window: trim 02 shrinks what it receives; the lemma is unchanged.")]),
+    ("abierta", "3 7", "F(n) ≥ n^c  (más fuerte que #82)", "F(n) ≥ n^c  (stronger than #82)",
+     "Abierta.", "Open.",
+     [("17 rutas, ninguna avanzó: 0 probadas, 2 refutadas, 3 cortadas, 12 parciales. Resumen de un agente, sin "
+       "revisión.",
+       "17 routes, none moved forward: 0 proved, 2 refuted, 3 cut, 12 partial. Summary by one agent, not "
+       "reviewed.")]),
+]
+
+
+def cercania(i, nombre):
+    L = Lienzo()
+    titulo = ("Qué tan cerca quedamos", "How close we got")[i]
+    L.texto(30, 48, titulo, "h1")
+    y = L.parrafo(30, 82, ("Tres metas, cada una más fuerte que la anterior. Cada barra es un obstáculo con el que "
+                           "chocamos.",
+                           "Three goals, each stronger than the one before. Each bar is an obstacle we ran "
+                           "into.")[i], 700, "g")
+    y += 4
+    for n, (tipo, trazo, es, en, ees, een, cortes) in enumerate(METAS):
+        x = 16 + 30 * n
+        y0, arriba = y, len(L.p)
+        if tipo == "abierta":
+            L.add(f'<circle class="flecha" cx="{x+28}" cy="{y+30}" r="12" stroke-dasharray="3 4"/>')
+            L.texto(x + 28, y + 37, "?", "c b")
+        else:
+            L.marca(tipo, x + 28, y + 30)
+        L.texto(x + 52, y + 38, (es, en)[i], "h2")
+        y = L.parrafo(x + 20, y + 72, (ees, een)[i], 710 - x, "b") + 6
+        for corte in cortes:
+            L.add(f'<path class="riel" d="M{x+20} {y-7} h22"/><path class="flecha" d="M{x+45} {y-20} v26"/>')
+            y = L.parrafo(x + 60, y, corte[i], 670 - x) + 8
+        borde = f' stroke-dasharray="{trazo}"' if trazo else ""
+        L.p.insert(arriba, f'  <rect class="bloque" x="{x}" y="{y0}" width="{744-x}" height="{y - y0 - 14}" rx="10"{borde}/>')
+    y += 16
+    L.texto(30, y, ("Qué haría falta", "What it would take")[i], "b")
+    y = L.parrafo(30, y + 30, ("Tasa: escribir en Lean el umbral como función explícita.",
+                               "Rate: write the threshold in Lean as an explicit function.")[i], 700)
+    y = L.parrafo(30, y, ("n^c: para empezar, una ruta cuyo primer lema no equivalga a la meta.",
+                          "n^c: to begin with, a route whose first lemma is not equivalent to the goal.")[i], 700)
+    y = L.parrafo(30, y + 8, ("Borde lleno: probado. A trazos: candidato. Punteado: abierto. Las posiciones y los "
+                              "tamaños no están a escala.",
+                              "Solid border: proved. Dashed: candidate. Dotted: open. Positions and sizes are not "
+                              "to scale.")[i], 700, "g")
+    L.guardar(nombre, y - 6, titulo, (
+        "Tres metas. F(n)/log n → ∞ la probaron otros; la tasa explícita es una candidata leída, no un teorema; "
+        "F(n) ≥ n^c está abierta. Debajo de cada una, el obstáculo donde se cortó cada camino de este repositorio.",
+        "Three goals. F(n)/log n → ∞ was proved by others; the explicit rate is a candidate from a reading, not a "
+        "theorem; F(n) ≥ n^c is open. Under each, the obstacle where each road of this repository stopped.")[i])
+
+
 if __name__ == "__main__":
     for i, sufijo in enumerate((".svg", ".en.svg")):
+        cercania(i, "cercania" + sufijo)
         problema(i, "problema" + sufijo)
         caminos(i, "caminos" + sufijo)
         rutas(i, "rutas" + sufijo)
         prueba(i, "prueba_howe" + sufijo)
-    print("8 figuras escritas; ejemplo verificado: F(G) = 5, único máximo")
+    print("10 figuras escritas; ejemplo verificado: F(G) = 5, único máximo")

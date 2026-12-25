@@ -43,6 +43,45 @@ them, and all degrees must agree. `F(n)` is the minimum of `F(G)` over all graph
 
 The papers, and which of them are public, are listed in [`paper/README.md`](paper/README.md).
 
+## How close we got to proving Problem 82, and why we did not get there
+
+<img src="docs/img/cercania.en.svg" width="640" alt="Three goals: F(n)/log n → ∞, proved by others; an explicit rate, a candidate and not a theorem; F(n) ≥ n^c, open. Under each, where each road of this repository stopped. The same content is in the text below.">
+
+There are three goals, each stronger than the one before. **We proved none of them.**
+
+- **`F(n)/log n → ∞`** is Problem 82. Howe, Huffman, Kohlmeyer and Kruer proved it, in Lean, with no
+  article or peer review yet. We recompiled a public port, and it compiles.
+- **An explicit rate** is still open. We have a candidate with `log₄`, the logarithm iterated four times. It is
+  a reading, not a theorem.
+- **`F(n) ≥ n^c`** is not part of Problem 82. It is open.
+
+Where each road to Problem 82 stopped:
+
+- **Ramsey as a floor.** It could not suffice even if everything worked: the largest homogeneous set can stop at
+  `2·log₂ n`.
+- **Ramsey as a hypothesis.** A local limit theorem for one *fixed* graph was missing. The growing-dimension ones we
+  checked assume random edges ([index](documentos/R1_INDICE_2026-08-17.md)).
+- **Reductions.** Several statements turned out to be equivalent to Problem 82 itself. They were not an easier step.
+- **Next to their proof.** We did not have the inverse theorem (PFR). We were also counting regular sets, where they
+  build one.
+
+For the rate, the Lean code does not say from which `n` the theorem holds. As we read it, two of our trims (02 and 03)
+bring that threshold down from seven to four iterated exponentials, and three lemmas keep it there:
+
+- `pattern_uniform`: with the bank tolerance fixed, changing the senders or the exponent 27 does not remove it
+  ([39](review/enjambre/39_recorte_pattern_uniform.md), reviewed by one agent).
+- `prior_density`: [trim 40](review/enjambre/40_recorte_prior_density.md) compiles up to the final theorem and was
+  reviewed by one agent. That it lowers the threshold is a reading. If the reading holds, the candidate would move to
+  `log₃`.
+- `tilt_window`: [trim 02](review/enjambre/02_tasa_choose_width.md) shrinks what it receives. The lemma itself has no reviewed
+  trim in Lean.
+
+Towards `F(n) ≥ n^c` we tried 17 routes: 0 proved, 2 refuted, 3 cut and 12 partial. None moved forward. That summary
+([174](review/enjambre/174_cierre_lineas_3_y_4.md)) is by a single agent and has not been reviewed.
+
+**What it would take.** For the rate, writing the threshold in Lean as an explicit function. For `n^c`, as a first
+step, a route whose first lemma is not equivalent to the goal.
+
 ## The roads taken
 
 <img src="docs/img/caminos.en.svg" width="640" alt="Five lines of work on a time axis from August to December 2026, with a mark for how each result ended. The same content is in the text below.">

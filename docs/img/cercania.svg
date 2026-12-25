@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1252" width="760" height="1252" role="img" aria-labelledby="t d">
+  <title id="t">Qué tan cerca quedamos</title>
+  <desc id="d">Tres metas. F(n)/log n → ∞ la probaron otros; la tasa explícita es una candidata leída, no un teorema; F(n) ≥ n^c está abierta. Debajo de cada una, el obstáculo donde se cortó cada camino de este repositorio.</desc>
+  <style>
+    text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; font-size: 22px; }
+    .h1 { font-size: 29px; font-weight: 700; }
+    .h2 { font-size: 25px; font-weight: 700; }
+    .b { font-weight: 700; }
+    .g { fill: #475569; }
+    .c { text-anchor: middle; }
+    .fondo { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+    .panel { fill: #f1f5f9; }
+    .bloque { fill: #e0ecff; stroke: #2563eb; stroke-width: 2; }
+    .riel { stroke: #94a3b8; stroke-width: 4; fill: none; }
+    .guia { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 3 6; }
+    .flecha { stroke: #475569; stroke-width: 3; fill: none; }
+    .punta { fill: #475569; }
+    .ok { fill: #15803d; } .par { fill: #b45309; } .no { fill: #b91c1c; }
+    .fin { fill: #64748b; } .aj { fill: #2563eb; }
+    .hueco { fill: #ffffff; }
+    .trazo { stroke: #ffffff; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .arista { stroke: #94a3b8; stroke-width: 3; }
+    .arista-si { stroke: #2563eb; stroke-width: 7; }
+    .vert { fill: #ffffff; stroke: #475569; stroke-width: 3; }
+    .vert-si { fill: #2563eb; stroke: #2563eb; stroke-width: 3; }
+    .num-si { fill: #ffffff; font-weight: 700; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e6edf3; }
+      .g { fill: #a8b3c0; }
+      .fondo { fill: #0d1117; stroke: #3d444d; }
+      .panel { fill: #171d26; }
+      .bloque { fill: #14233d; stroke: #58a6ff; }
+      .riel { stroke: #6e7a88; }
+      .guia { stroke: #303842; }
+      .flecha { stroke: #a8b3c0; } .punta { fill: #a8b3c0; }
+      .ok { fill: #3fb950; } .par { fill: #e3a03a; } .no { fill: #ff7b72; }
+      .fin { fill: #8b98a7; } .aj { fill: #58a6ff; }
+      .hueco { fill: #0d1117; }
+      .trazo { stroke: #0d1117; }
+      .arista { stroke: #6e7a88; }
+      .arista-si { stroke: #58a6ff; }
+      .vert { fill: #0d1117; stroke: #a8b3c0; }
+      .vert-si { fill: #58a6ff; stroke: #58a6ff; }
+      .num-si { fill: #0d1117; }
+    }
+  </style>
+  <rect class="fondo" x="1" y="1" width="758" height="1250" rx="12"/>
+  <text x="30" y="48" class="h1">Qué tan cerca quedamos</text>
+  <text x="30" y="82" class="g">Tres metas, cada una más fuerte que la anterior. Cada barra es</text>
+  <text x="30" y="111" class="g">un obstáculo con el que chocamos.</text>
+  <rect class="bloque" x="16" y="144" width="728" height="386" rx="10"/>
+  <path class="aj" d="M44 160 l14 14 l-14 14 l-14 -14 z"/>
+  <text x="68" y="182" class="h2">F(n)/log n → ∞  (problema #82)</text>
+  <text x="36" y="216" class="b">Probada por Howe, Huffman, Kohlmeyer y Kruer. Acá se recompiló</text>
+  <text x="36" y="245" class="b">un port público.</text>
+  <path class="riel" d="M36 273 h22"/><path class="flecha" d="M61 260 v26"/>
+  <text x="76" y="280">Ramsey como piso: los homogéneos pueden quedarse en</text>
+  <text x="76" y="309">2·log₂ n.</text>
+  <path class="riel" d="M36 339 h22"/><path class="flecha" d="M61 326 v26"/>
+  <text x="76" y="346">Ramsey como hipótesis: faltó un límite local para un grafo</text>
+  <text x="76" y="375">fijo.</text>
+  <path class="riel" d="M36 405 h22"/><path class="flecha" d="M61 392 v26"/>
+  <text x="76" y="412">Reducciones: varias resultaron equivalentes a #82 y no</text>
+  <text x="76" y="441">acercaban.</text>
+  <path class="riel" d="M36 471 h22"/><path class="flecha" d="M61 458 v26"/>
+  <text x="76" y="478">Frente a su prueba: no teníamos el teorema inverso y</text>
+  <text x="76" y="507">contábamos en vez de construir.</text>
+  <rect class="bloque" x="46" y="544" width="698" height="299" rx="10" stroke-dasharray="14 8"/>
+  <circle class="par" cx="74" cy="574" r="12"/><path class="hueco" d="M74 566 a8 8 0 0 1 0 16 z"/>
+  <text x="98" y="582" class="h2">Una tasa explícita</text>
+  <text x="66" y="616" class="b">Candidata, con log₄. Es una lectura, no un teorema.</text>
+  <path class="riel" d="M66 644 h22"/><path class="flecha" d="M91 631 v26"/>
+  <text x="106" y="651">El Lean no dice desde qué n vale.</text>
+  <path class="riel" d="M66 681 h22"/><path class="flecha" d="M91 668 v26"/>
+  <text x="106" y="688">pattern_uniform: cambiar sólo los emisores no alcanza.</text>
+  <path class="riel" d="M66 718 h22"/><path class="flecha" d="M91 705 v26"/>
+  <text x="106" y="725">prior_density: el recorte compila; cuánto baja el umbral</text>
+  <text x="106" y="754">es lectura.</text>
+  <path class="riel" d="M66 784 h22"/><path class="flecha" d="M91 771 v26"/>
+  <text x="106" y="791">tilt_window: el recorte 02 achica lo que recibe; el lema</text>
+  <text x="106" y="820">sigue igual.</text>
+  <rect class="bloque" x="76" y="857" width="668" height="188" rx="10" stroke-dasharray="3 7"/>
+  <circle class="flecha" cx="104" cy="887" r="12" stroke-dasharray="3 4"/>
+  <text x="104" y="894" class="c b">?</text>
+  <text x="128" y="895" class="h2">F(n) ≥ n^c  (más fuerte que #82)</text>
+  <text x="96" y="929" class="b">Abierta.</text>
+  <path class="riel" d="M96 957 h22"/><path class="flecha" d="M121 944 v26"/>
+  <text x="136" y="964">17 rutas, ninguna avanzó: 0 probadas, 2 refutadas, 3</text>
+  <text x="136" y="993">cortadas, 12 parciales. Resumen de un agente, sin</text>
+  <text x="136" y="1022">revisión.</text>
+  <text x="30" y="1075" class="b">Qué haría falta</text>
+  <text x="30" y="1105">Tasa: escribir en Lean el umbral como función explícita.</text>
+  <text x="30" y="1134">n^c: para empezar, una ruta cuyo primer lema no equivalga a la</text>
+  <text x="30" y="1163">meta.</text>
+  <text x="30" y="1200" class="g">Borde lleno: probado. A trazos: candidato. Punteado: abierto.</text>
+  <text x="30" y="1229" class="g">Las posiciones y los tamaños no están a escala.</text>
+</svg>

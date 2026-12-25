@@ -31,8 +31,9 @@ another agent. **Each review is by one agent. None of them is peer review.**
 Git history was rewritten on 25 December. A commit hash written in a report before that date may not exist in this
 repository any more; hashes of other people's repositories are unaffected. The records in `factory/` are left as written.
 One AI agent of another model reviewed the v3 manuscript: it passes as a reading, with nine minor findings
-([report](2026-12-25/GATE_manuscrito_v3.md)), since dealt with ([what changed](2026-12-25/INFORME_menores_v3.md)). The review of paper A is under way, with no result yet
-([task](2026-12-25/encargo-gate-manuscritos.md)).
+([report](2026-12-25/GATE_manuscrito_v3.md)), since dealt with ([what changed](2026-12-25/INFORME_menores_v3.md)). The same agent reviewed paper A
+([report](2026-12-25/GATE_paperA.md)): the negative results pass as a reading, but Section 4.3 does not. A lemma it assumes
+is false when the density is not ½, so the bound `m^{2/5−o(1)}` for type graphs has no support there. Not corrected yet.
 
 A number in parentheses in the main page, such as (13), is a report in `enjambre/`.
 

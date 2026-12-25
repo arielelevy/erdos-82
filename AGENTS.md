@@ -51,7 +51,12 @@
 >   `thm:reduction`, `cor:weak` y `thm:ceiling` son implicaciones válidas y vacías; `thm:band`, `thm:types` (condicional)
 >   y (Q) no dependen de (i). `paper/unificado/` repite el enunciado. **Ariel decidió el 25/12 reescribirlo** alrededor
 >   del resultado negativo (opción A de `review/2026-12-25/PROPUESTA_cambio_paperA.md`; reescrito y compilado el 25/12,
->   `INFORME_paperA.md`; el gate del texto nuevo está en curso, sin resultado). Pendiente aparte: 121 ve `n^δ` donde el repo cita `1/5` fijo en
+>   `INFORME_paperA.md`).
+>   **Gate del texto nuevo, de un agente de otro modelo (Fable 5.2, 25/12; `review/2026-12-25/GATE_paperA.md`):** la parte
+>   negativa pasa como lectura. ⛔ **La §4.3 no pasa:** el Lema 4.5 (`lem:window`), supuesto, es **falso** para `q ≠ ½`
+>   (testigo `p ≡ q ± w/2`; la coordinadora rehízo la cuenta), así que `thm:types` (`m^{2/5−o(1)}`) queda condicional a un
+>   supuesto falso; su frase «`m^{2/3−o(1)}` unconditionally» no tiene prueba y el segundo momento del esquema no cierra.
+>   No citar `thm:types`. El unificado hereda los tres. **Sin corregir: espera a Ariel.** Pendiente aparte: 121 ve `n^δ` donde el repo cita `1/5` fijo en
 >   Bukh–Sudakov (hay que abrir el PDF).
 > - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): el paso 2 de R se deduciría de Alon–Linial–Meshulam
 >   1991, Prop. 4.1 (**fuente sin leer acá**), y un caso de K1 lo cubriría Isaev–McKay 2025 (arXiv:2508.18731): la v3

@@ -20,8 +20,8 @@ The local [`.tex`](publicados/regular_induced_typebased.tex) has one small fix m
 | Folder | What it is | Status on 25 December 2026 | Read |
 |---|---|---|---|
 | [`v3/`](v3/LEEME.md) | Full manuscript of version 3: both hypotheses of v2 become propositions, and the bound becomes `F(G) ≥ c√n` in the model | **Draft, compiled on 25 December.** Single-agent AI reviews of the new proofs; the integrated manuscript was re-read only by the agent that assembled it; not read by hand by any person. It credits François Charroin with priority for the order `√n` | [PDF](v3/main.pdf), [state and sources](v3/LEEME.md) (Spanish) |
-| [`retencion/`](retencion/) | “Paper A”: there is no uniform contraction step for the degree spread | **Draft, rewritten and compiled on 25 December** around the negative result. The new text has no independent review | [PDF](retencion/main.pdf), [review](../review/2026-12-25/REVISION_paperA_hipotesis_i.md) (Spanish) |
-| [`unificado/`](unificado/) | A longer manuscript: paper A plus the work on Ramsey graphs | **Draft, being revised.** Compiled on 25 December. The rewritten part has no independent review | [PDF](unificado/main.pdf) |
+| [`retencion/`](retencion/) | “Paper A”: there is no uniform contraction step for the degree spread | **Draft, rewritten and compiled on 25 December** around the negative result. One AI agent reviewed it: the negative results pass as a reading; Section 4.3 does not, because a lemma it assumes is false ([report](../review/2026-12-25/GATE_paperA.md)). Not corrected yet | [PDF](retencion/main.pdf), [review](../review/2026-12-25/REVISION_paperA_hipotesis_i.md) (Spanish) |
+| [`unificado/`](unificado/) | A longer manuscript: paper A plus the work on Ramsey graphs | **Draft, being revised.** Compiled on 25 December. It repeats the Section 4.3 of paper A that did not pass review ([report](../review/2026-12-25/GATE_paperA.md)). The rest has no independent review | [PDF](unificado/main.pdf) |
 
 ## Stopped
 

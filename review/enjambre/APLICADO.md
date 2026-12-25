@@ -72,7 +72,7 @@ mandó al repositorio de los autores de la prueba y ningún manuscrito cambió, 
 
 | Informe | Qué dice | Por qué no se aplicó |
 |---|---|---|
-| 72, 86 | la hipótesis (i) de `thm:reduction` del paper A es falsa; el Problema (P) tiene respuesta «no» | toca manuscritos. Ariel pidió una revisión ciega antes; el manuscrito no se cambia sin su decisión |
+| 72, 86 | la hipótesis (i) de `thm:reduction` del paper A es falsa; el Problema (P) tiene respuesta «no» | **Válido desde el 25/12:** revisión ciega de otro modelo (`review/2026-12-25/REVISION_paperA_hipotesis_i.md`) y control exhaustivo de la coordinadora sobre `H_2(K_1)` y los siete órdenes de la tabla. Aplicado en `AGENTS.md`, `MAPA.md` y `README.md`. **No aplicado en los manuscritos:** opciones en `review/2026-12-25/PROPUESTA_cambio_paperA.md`, decide Ariel |
 | 121 | el exponente de Bukh–Sudakov aparece como `1/5` en el repo y como `n^δ` en la fuente leída por web | hay que abrir el PDF; es una cita de agosto |
 | 117 | Alon–Linial–Meshulam, Prop. 4.1 | no se pudo leer: escaneo sin texto |
 | 123 §4 | la prueba de la v3 ya daría `1+o(1)` | una sesión, sin gate |
@@ -85,5 +85,6 @@ mandó al repositorio de los autores de la prueba y ningún manuscrito cambió, 
 1. Que ningún `∀ᶠ` supere `exp₄`: es lectura. El Lean no expone `N(C)`, así que la tasa con `log₄` no es teorema.
 2. Los 19 informes de umbrales explícitos (49 a 57 y 106 a 115) y los 9 lemas de mejora de constantes: sin gate cruzado.
 3. La tensión entre 40 y 65 sobre si el recorte de `prior_density` baja a `exp₃`.
-4. 72 y 86, en revisión.
+4. 72 y 86: revisados el 25/12 (un agente, ciego). Falta decidir el cambio en los manuscritos, leer el original de
+   McKay–Wormald 1990 y buscar si el resultado negativo ya está en la literatura.
 5. Gate multiagente de cualquiera de las filas de arriba.

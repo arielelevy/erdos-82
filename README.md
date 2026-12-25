@@ -50,7 +50,7 @@ Cada afirmación del repo lleva una de estas: **Probado**, **Reducción**, **Con
 | Hipótesis 4.1 y 4.3 de arXiv:2608.08169 v2 | Probadas en borrador, con gates de un agente. La 4.3, con un factor constante donde la v2 pedía `1+o(1)` | [4.1](review/2026-12-23/H_hipotesis_4_1.md), [4.3](review/2026-12-23/I_hipotesis_4_3.md), [LLT](review/2026-12-23/K_llt_una_copia.md) |
 | `F(G) ≥ c√n` en el modelo aleatorio por tipos | Probado en borrador, `c` sin calcular. François Charroin anunció antes ese orden, con constante explícita | [nota N](review/2026-12-23/N_solapamiento_lineal.md), [cotejo](review/enjambre/118_borrador_ajeno_web.md) |
 | Borrador v3 del paper | Texto de reemplazo para la v2. Sin compilar y sin revisión a mano | [v3](paper/v3/LEEME.md) |
-| Paper A (reducción bifase) | Sin enviar. Dos informes dicen que su hipótesis (i) es falsa; en revisión | [72](review/enjambre/72_ruta_bifase_con_howe_de_endgame.md), [86](review/enjambre/86_refutador_bifase_con_howe_de_endgame.md) |
+| Paper A (reducción bifase) | Sin enviar. Su hipótesis (i) es falsa: un grafo de 8 vértices ya refuta el Problema (P). Revisión ciega de un agente; el manuscrito espera decisión | [revisión](review/2026-12-25/REVISION_paperA_hipotesis_i.md), [propuesta](review/2026-12-25/PROPUESTA_cambio_paperA.md), [72](review/enjambre/72_ruta_bifase_con_howe_de_endgame.md), [86](review/enjambre/86_refutador_bifase_con_howe_de_endgame.md) |
 
 Lectura de entrada para quien vaya a trabajar: [`AGENTS.md`](AGENTS.md) y después [`MAPA.md`](MAPA.md).
 
@@ -91,6 +91,9 @@ el análisis de Fourier no transporta. Quedaron abiertas las ramas de `k`-swaps 
 
 - **Paper A: reducción bifase por spread.** Un paso que retiene una fracción del grafo bajando la dispersión de grados,
   más un final en dispersión acotada, daría `F(n) ≥ n^c`. [`paper/retencion/`](paper/retencion/). No se envió.
+  El 25/12 quedó establecido que ese paso uniforme no existe: un grafo de 8 vértices ya lo impide para toda retención
+  mayor que `½` ([revisión](review/2026-12-25/REVISION_paperA_hipotesis_i.md)). La banda de tipos del mismo texto no
+  depende de él.
 - **Cruce modular.** Reformular con grados iguales módulo `q`. Cerrado con razón medida: su techo es
   `F_mod/f ≈ 1`, donde haría falta `≫ log n`.
 - **F chico (septiembre y octubre).** Suponer `F(G) ≤ K log n` y sacar estructura. Sobreviven: el **filtro del injerto**

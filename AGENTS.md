@@ -40,9 +40,14 @@
 >   y `30·m³+1` (155) en lugar de `64·m³`; y las constantes del potencial de 163, que llegan a `Bounty.target`. Ninguno
 >   baja una altura. El exponente `1/5` de la tasa candidata viene de `1/α_q ≍ q³`: moverlo pide un Marton con mejor
 >   dependencia en `q`. No citar las constantes «de la literatura» que dan 151 y 156: son de memoria.
->   **Paper A:** 72 y 86 dicen que la hipótesis (i) de `thm:reduction` (Problema (P)) es falsa; 86 la deduce de la
->   barrera `H_r` del 11/11 y del Teorema A, ya en el repo. Sin gate propio: revisión ciega pedida por Ariel el 25/12.
->   **El manuscrito no se toca sin su decisión.** Pendiente aparte: 121 ve `n^δ` donde el repo cita `1/5` fijo en
+>   **Paper A:** ⛔ la hipótesis (i) de `thm:reduction` es **falsa** para todo `(ρ,θ) ∈ (0,1)²` y el Problema (P) tiene
+>   respuesta **no**. Testigo elemental para `ρ > ½`: `H_r(K_1)`, ya con `H_2(K_1)` de 8 vértices; para `ρ ≤ ½`, grafo
+>   aleatorio de spread 2 (72), dado McKay 2011 Thm 3. Revisión ciega de un agente de otro modelo (Opus 5.6) y control
+>   exhaustivo de la coordinadora: `review/2026-12-25/REVISION_paperA_hipotesis_i.md`. ⛔ «`r* = ¾`» y «`r* ≥ 0,70`» de
+>   §5.1: `H_{m/4}(K_1)` retiene exactamente `½` en los siete órdenes de la tabla; la búsqueda no lo encontró.
+>   `thm:reduction`, `cor:weak` y `thm:ceiling` son implicaciones válidas y vacías; `thm:band`, `thm:types` (condicional)
+>   y (Q) no dependen de (i). `paper/unificado/` repite el enunciado. **El manuscrito no se toca sin decisión de Ariel:**
+>   opciones en `review/2026-12-25/PROPUESTA_cambio_paperA.md`. Pendiente aparte: 121 ve `n^δ` donde el repo cita `1/5` fijo en
 >   Bukh–Sudakov (hay que abrir el PDF).
 > - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): el paso 2 de R se deduciría de Alon–Linial–Meshulam
 >   1991, Prop. 4.1 (**fuente sin leer acá**), y un caso de K1 lo cubriría Isaev–McKay 2025 (arXiv:2508.18731), no

@@ -31,8 +31,12 @@
   **Cierre (25/12):** lectura completa de los 150 informes por la coordinadora, sin cambios de estado. Qué vale y dónde
   se aplicó: `review/enjambre/APLICADO.md`; datos: `review/enjambre/DATOS.md`; figuras y resumen: `README.md`. Mapa de
   los 37 archivos de la prueba: informes 130–166 (lectura). Mejoras de constantes que compilan sin gate (153, 155,
-  163 y lemas locales): PARCIAL, ninguna baja una altura. **Paper A:** 72 y 86 dan por falsa la hipótesis (i) de
-  `thm:reduction`; revisión ciega en curso, manuscrito sin tocar. Censo de circulantes primos `p ≤ 31` rehecho por
+  163 y lemas locales): PARCIAL, ninguna baja una altura. **Paper A:** la hipótesis (i) de `thm:reduction` es **falsa**
+  para todo `(ρ,θ)` y el Problema (P) tiene respuesta **no** (testigo `H_2(K_1)`, 8 vértices; para `ρ ≤ ½`, dado McKay
+  2011 Thm 3). Revisión ciega de un agente de otro modelo y control de la coordinadora
+  (`review/2026-12-25/REVISION_paperA_hipotesis_i.md`). ⛔ `r* = ¾` y `r* ≥ 0,70` de §5.1: `H_{m/4}(K_1)` retiene `½` en
+  los siete órdenes. `thm:reduction`, `cor:weak` y `thm:ceiling` quedan vacíos; `thm:band`, `thm:types` y (Q) no
+  dependen. Manuscrito sin tocar: `review/2026-12-25/PROPUESTA_cambio_paperA.md` espera decisión de Ariel. Censo de circulantes primos `p ≤ 31` rehecho por
   otro agente (127, gate no ciego); el de regulares de orden ≤ 14 sigue sin gate.
 - **Antecedentes** (`review/nube/ANTECEDENTES.md`, un agente): paso 2 de R ← Alon–Linial–Meshulam 1991 (fuente sin
   leer acá); caso de K1 ← Isaev–McKay 2025. Citas propuestas, sin aplicar: `review/nube/CITAS_PROPUESTAS.md`.

@@ -7,7 +7,7 @@
 | Qué | Dónde | Cuánto |
 |---|---|---|
 | Informes de los frentes | `review/enjambre/NN_*.md` | 169 informes (01 a 169) |
-| Lean de los recortes y de los gates, con su registro de compilación | `review/enjambre/_gate*/` y `_gate_lean/` | 30 carpetas |
+| Lean de los recortes y de los gates, con su registro de compilación | `review/enjambre/_gate*/` (incluye `_gate_lean/`) | 29 carpetas |
 | Registros de cada frente: salida, error, estado y fin | `review/enjambre/_logs/` | 676 archivos |
 | Estado que declara cada autor, 20 a 169 | `ESTADOS_20_a_169.md` | 150 filas |
 | Lectura completa de la coordinadora, 20 a 169 | `LECTURA_coordinadora.md` | 150 filas |

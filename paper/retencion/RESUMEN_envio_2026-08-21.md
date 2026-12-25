@@ -1,5 +1,9 @@
 # RESUMEN DE ENVÍO — Paper A (v2, 2026-08-21) — para la decisión de Ariel
 
+> ⛔ **NO VIGENTE (25/12): no enviar ni citar.** Describe la versión del 21/08. La hipótesis (i) de su Theorem 2.2 es
+> falsa para todo `(ρ,θ) ∈ (0,1)²` (`../../review/2026-12-25/REVISION_paperA_hipotesis_i.md`) y el paper se reescribió
+> alrededor de ese resultado negativo (`../../review/2026-12-25/INFORME_paperA.md`). Lo de abajo se conserva como registro.
+
 > La regla del repo: nada sale bajo tu nombre sin resumen previo y tu decisión.
 > Esto es todo lo que el paper afirma, cómo se verificó, y qué riesgos quedan.
 

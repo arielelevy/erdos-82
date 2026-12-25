@@ -1,5 +1,9 @@
 # PLAN — el paper unificado A + B + R1: «Second-order obstructions for regular induced subgraphs»
 
+> ⛔ **25/12: plan histórico.** La hipótesis (i) de la reducción del paper A es falsa para todo `(ρ,θ) ∈ (0,1)²`
+> (`../review/2026-12-25/REVISION_paperA_hipotesis_i.md`): la reducción ya no puede ser la parte positiva del unificado.
+> Además, #82 tiene prueba formal ajena, así que ya no figura como abierto. Estado actual: cabecera de `../MAPA.md`.
+
 > **Cierre de investigación 08/10:** ronda cerrada por Ariel, balance en
 > `../documentos/equipo_2026-10-08/CIERRE.md`. Se conserva 7/12 para Q4[R_r[G]] con
 > revisión independiente de un agente, sin gate multiagente ni novedad bibliográfica verificada.
